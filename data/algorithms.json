@@ -232,5 +232,44 @@
     "summary": "",
     "refs": [],
     "classical": true
+  },
+  {
+    "id": "sr25519",
+    "name": "Sr25519 (Schnorr over Ristretto25519)",
+    "aka": "",
+    "standard": "",
+    "status": "",
+    "family": "",
+    "use": "",
+    "sizes": {},
+    "summary": "",
+    "refs": [],
+    "classical": true
+  },
+  {
+    "id": "bls12-377",
+    "name": "BLS12-377 (pairing-friendly curve)",
+    "aka": "",
+    "standard": "",
+    "status": "",
+    "family": "",
+    "use": "",
+    "sizes": {},
+    "summary": "",
+    "refs": [],
+    "classical": true
+  },
+  {
+    "id": "ecdsa-stark-curve",
+    "name": "ECDSA over the STARK curve",
+    "aka": "",
+    "standard": "",
+    "status": "",
+    "family": "",
+    "use": "",
+    "sizes": {},
+    "summary": "",
+    "refs": [],
+    "classical": true
   }
 ]

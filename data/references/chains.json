@@ -109,9 +109,9 @@
   },
   {
     "id": "CH-013",
-    "title": "The quantum gap is closing",
+    "title": "The Quantum Gap is Closing",
     "publisher": "Circle",
-    "date": "2026-12-03",
+    "date": "2026-08-31",
     "url": "https://www.circle.com/blog/the-quantum-gap-is-closing",
     "kind": "official",
     "accessed": "2026-12-09"
@@ -1005,6 +1005,24 @@
     "date": "2026-07-09",
     "url": "https://www.finma.ch/en/news/2026/07/20260709-mm-am-05-26/",
     "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-113",
+    "title": "Circle's Preparations for the Post-Quantum Era",
+    "publisher": "Circle",
+    "date": "2026-12-04",
+    "url": "https://www.circle.com/blog/circles-preparations-for-the-post-quantum-era",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-114",
+    "title": "Sui mainnet-v1.85.3 release notes (protocol version 145)",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-07",
+    "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
+    "kind": "code",
     "accessed": "2026-12-09"
   }
 ]

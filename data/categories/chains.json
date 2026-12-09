@@ -97,7 +97,8 @@
       ],
       "today": [
         "eddsa-ed25519",
-        "ecdsa-secp256k1"
+        "ecdsa-secp256k1",
+        "sr25519"
       ],
       "params": "ML-DSA-65, Falcon-512, Falcon-1024",
       "milestone": {
@@ -261,10 +262,11 @@
       "url": "https://www.arc.network",
       "layers": {
         "accounts": {
-          "level": "live",
-          "text": "Post-quantum signatures supported since public mainnet (16 Sep 2026), opt-in [[CH-011]]",
+          "level": "partial",
+          "text": "Arc mainnet verifies SLH-DSA-SHA2-128s signatures on-chain, for applications to use alongside standard signatures; native post-quantum transaction signing is \"next\" [[CH-113]]. Transactions are still signed with ECDSA, and no final post-quantum transaction signature has been selected (Aug 2026) [[CH-013]]",
           "refs": [
-            "CH-011"
+            "CH-113",
+            "CH-013"
           ]
         },
         "consensus": {
@@ -281,18 +283,19 @@
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "SLH-DSA-SHA2-128s; hybrid with ECDSA expected during migration",
+      "params": "SLH-DSA-SHA2-128s (on-chain verification); transaction signature scheme not yet selected; hybrid with ECDSA planned",
       "milestone": {
-        "text": "Quantum-secure private state next; validators later [[CH-012]]",
+        "text": "Native post-quantum transaction signing next; Arc Privacy Sector to launch with post-quantum encryption [[CH-113]]",
         "refs": [
-          "CH-012"
+          "CH-113"
         ]
       },
       "details": [
         {
-          "text": "Circle's stablecoin-native L1; public mainnet launched 16 Sep 2026 with post-quantum signatures supported from day one (opt-in, so users can create quantum-resistant wallets) [[CH-011]]",
+          "text": "Circle's stablecoin-native L1; public mainnet launched 16 Sep 2026 [[CH-011]]. Circle's 4 Dec 2026 post says Arc mainnet supports on-chain verification of SLH-DSA-SHA2-128s (FIPS 205), usable alongside standard signatures, and that native post-quantum transaction signing is next [[CH-113]]",
           "refs": [
-            "CH-011"
+            "CH-011",
+            "CH-113"
           ]
         },
         {
@@ -302,7 +305,7 @@
           ]
         },
         {
-          "text": "Scheme: Circle states that Arc supports SLH-DSA, the NIST hash-based standard (on-chain verification of SLH-DSA-SHA2-128s per Circle's 3 Dec statement); hybrid ECDSA support is expected during migration [[CH-013]]",
+          "text": "Scheme: in Aug 2026 Circle wrote that Arc supports SLH-DSA but \"has not selected a final post-quantum signature for signing transactions\"; Arc uses ECDSA for transaction signatures and will keep ECDSA in a hybrid mode once a scheme is selected [[CH-013]]",
           "refs": [
             "CH-013"
           ]
@@ -321,9 +324,10 @@
           ]
         },
         {
-          "text": "Arc is the first major L1 where holders can keep assets in post-quantum-signed accounts on mainnet today [[CH-011]]",
+          "text": "Arc is one of the first major L1s where applications can verify post-quantum (SLH-DSA) signatures on mainnet today; accounts still sign transactions with ECDSA [[CH-113]] [[CH-013]]",
           "refs": [
-            "CH-011"
+            "CH-113",
+            "CH-013"
           ]
         }
       ],
@@ -427,9 +431,10 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "ML-DSA-65 accounts live on mainnet (protocol 145, PR #28830; flag mldsa65_auth seen on-chain on 9 Dec) [[CH-020]]; SLH-DSA vaults H1 2027 [[CH-021]]",
+          "text": "ML-DSA-65 account signatures enabled on mainnet from protocol version 145 (PR #28830, merged 3 Dec [[CH-020]]; shipped in mainnet-v1.85.3, 7 Dec [[CH-114]]; mainnet ran protocol 145 with mldsa65_auth = true on 9 Dec), ahead of the Sui blog's \"Mainnet in Q1 2027\" target [[CH-021]]; SLH-DSA vaults targeted H1 2027 [[CH-021]]",
           "refs": [
             "CH-020",
+            "CH-114",
             "CH-021"
           ]
         },
@@ -464,9 +469,10 @@
           ]
         },
         {
-          "text": "ML-DSA-65 shipped in the devnet and testnet release notes (Oct 2026); mainnet account authentication was first targeted for Q1 2027, subject to audits [[CH-022]]",
+          "text": "ML-DSA-65 shipped in the devnet and testnet release notes (Oct 2026) [[CH-022]]; the Sui blog says native ML-DSA-65 accounts are \"available now on Testnet\", with \"native account authentication on Mainnet in Q1 2027\" and quantum-safe vaults targeted for mainnet in H1 2027 [[CH-021]]",
           "refs": [
-            "CH-022"
+            "CH-022",
+            "CH-021"
           ]
         },
         {
@@ -476,9 +482,10 @@
           ]
         },
         {
-          "text": "Update 3-9 Dec: ML-DSA-65 account signatures were enabled on mainnet in protocol 145 (merged 3 Dec); the draft's query of Sui mainnet on 9 Dec shows protocol 145 with mldsa65_auth = true. Open PRs (8 Dec) add ML-DSA-44 network keys for validators and a post-quantum signature over consensus blocks and checkpoints [[CH-020]]",
+          "text": "Update 3-9 Dec: ML-DSA-65 account signatures were enabled on mainnet in protocol version 145 (PR #28830, merged 3 Dec 2026) [[CH-020]], shipped in the mainnet-v1.85.3 release of 7 Dec [[CH-114]]; a query of Sui mainnet (GraphQL) on 9 Dec returned protocol version 145 with mldsa65_auth = true (epoch 1336). Open PRs (8 Dec) add ML-DSA-44 network keys for validators and a post-quantum signature over consensus blocks and checkpoints [[CH-020]]",
           "refs": [
-            "CH-020"
+            "CH-020",
+            "CH-114"
           ]
         },
         {
@@ -805,7 +812,9 @@
         "fn-dsa",
         "hash-based-proofs"
       ],
-      "today": [],
+      "today": [
+        "ecdsa-stark-curve"
+      ],
       "params": "Falcon-512 (smart accounts, tested); hash-based Starknet L1 (proposed)",
       "milestone": {
         "text": "Starknet L1 mainnet Q1 2027 (proposed) [[CH-039]]",
@@ -1362,7 +1371,9 @@
         "ml-dsa",
         "hash-based-other"
       ],
-      "today": [],
+      "today": [
+        "sr25519"
+      ],
       "params": "Falcon (accounts), ML-DSA (consensus), hash-based and hybrid accounts (draft RFC)",
       "milestone": {
         "text": "No date published [[CH-063]]",
@@ -2078,7 +2089,9 @@
       "schemes": [
         "hash-based-proofs"
       ],
-      "today": [],
+      "today": [
+        "bls12-377"
+      ],
       "params": "Hash-based zero-knowledge proofs; post-quantum signing and encryption schemes not named",
       "milestone": {
         "text": "Staged upgrades through 2027, complete by 2028 [[CH-094]]",
