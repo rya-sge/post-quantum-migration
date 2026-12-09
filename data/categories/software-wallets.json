@@ -1,0 +1,391 @@
+{
+  "id": "software-wallets",
+  "title": "Software wallets",
+  "intro": "A chain can accept post-quantum signatures and still leave its users exposed until their wallet can create, back up and sign with the new keys. Wallets also decide how users move funds from exposed keys, and whether an address can be kept through the upgrade. Each wallet therefore has its own post-quantum timeline, separate from the chains it supports [[SW-006]].",
+  "as_of": "2026-12-09",
+  "layers": [
+    "status"
+  ],
+  "entries": [
+    {
+      "id": "metamask",
+      "name": "MetaMask",
+      "url": "https://metamask.io",
+      "kind": "browser extension and mobile wallet (EVM)",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No published post-quantum plan or release; only an experimental proof of concept, not intended for merging, opened on 7 Dec 2026 [[SW-001]] (searched 2026-12-09)",
+          "refs": [
+            "SW-001"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The proof of concept adds post-quantum accounts on EIP-8141 frame transactions against a local devnet, each account using ML-DSA-44 or leanSPHINCS as examples, \"not a recommendation\" of an algorithm [[SW-001]] [[SW-002]] [[SW-003]].",
+          "refs": [
+            "SW-001",
+            "SW-002",
+            "SW-003"
+          ]
+        },
+        {
+          "text": "Its upgrade path keeps the address: an EIP-7702 upgrade to a \"PQ DeleGator\", the post-quantum key derived from the Secret Recovery Phrase [[SW-001]] [[SW-003]].",
+          "refs": [
+            "SW-001",
+            "SW-003"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "phantom",
+      "name": "Phantom",
+      "url": "https://phantom.com",
+      "kind": "browser extension and mobile wallet (Solana, EVM, Bitcoin)",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published by Phantom (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Chain context: the Solana Foundation targets 31 Mar 2027 for holders to be able to secure assets with post-quantum cryptography and says no action is needed today [[SW-004]].",
+          "refs": [
+            "SW-004"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "trust-wallet",
+      "name": "Trust Wallet",
+      "url": "https://trustwallet.com",
+      "kind": "mobile and browser extension multi-chain wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published by Trust Wallet (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Only external proposals exist in its open-source wallet-core repository, e.g. a post-quantum suite opened by an outside contributor on 8 Dec 2026, not reviewed [[SW-005]].",
+          "refs": [
+            "SW-005"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "coinbase-wallet",
+      "name": "Coinbase Wallet / Base app",
+      "url": "https://www.base.org",
+      "kind": "mobile and smart wallet (Base Account, passkeys)",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published for the wallet itself; Base's roadmap names no wallet (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Chain context: Base targets Q1 2027 for post-quantum signature support and account migration, and tells self-custody users to watch their wallet provider's channels [[SW-006]].",
+          "refs": [
+            "SW-006"
+          ]
+        },
+        {
+          "text": "Coinbase's July 2026 post-quantum post covers its custody key management and says a concrete Base plan will follow [[SW-007]].",
+          "refs": [
+            "SW-007"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "rabby",
+      "name": "Rabby",
+      "url": "https://rabby.io",
+      "kind": "browser extension and mobile EVM wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published by Rabby (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "exodus",
+      "name": "Exodus",
+      "url": "https://www.exodus.com",
+      "kind": "desktop, mobile and extension multi-chain wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published by Exodus (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "pera",
+      "name": "Pera (Algorand)",
+      "url": "https://perawallet.app",
+      "kind": "mobile and web wallet (Algorand, EVM)",
+      "layers": {
+        "status": {
+          "level": "live",
+          "text": "Quantum Accounts available today: Algorand accounts secured with FALCON-1024; users create one or rekey an existing account while keeping its address [[SW-008]] [[SW-009]].",
+          "refs": [
+            "SW-008",
+            "SW-009"
+          ]
+        }
+      },
+      "schemes": [
+        "fn-dsa"
+      ],
+      "today": [],
+      "params": "FALCON-1024",
+      "milestone": {
+        "text": "Live (help article updated 4 Dec 2026) [[SW-009]]",
+        "date": "2026-12",
+        "refs": [
+          "SW-009"
+        ]
+      },
+      "details": [
+        {
+          "text": "Only the Algorand account is protected: EVM addresses in the same wallet are not quantum-resilient [[SW-009]].",
+          "refs": [
+            "SW-009"
+          ]
+        },
+        {
+          "text": "The Algorand Foundation says native Falcon accounts are supported across Algorand SDKs, AlgoKit and Pera Wallet [[SW-010]].",
+          "refs": [
+            "SW-010"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "slush",
+      "name": "Slush (Sui)",
+      "url": "https://slush.app",
+      "kind": "browser extension and mobile wallet (Sui)",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published by Slush (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Chain context: ML-DSA-65 accounts are live on Sui testnet since 26 Nov 2026 and enabled for mainnet from protocol version 145; Sui says wallet, SDK and CLI support will arrive alongside [[SW-012]] [[SW-011]].",
+          "refs": [
+            "SW-012",
+            "SW-011"
+          ]
+        },
+        {
+          "text": "Sui's docs say the Sui Ledger app does not sign with ML-DSA-65 yet [[SW-013]].",
+          "refs": [
+            "SW-013"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "electrum",
+      "name": "Electrum",
+      "url": "https://electrum.org",
+      "kind": "desktop and Android Bitcoin wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published by Electrum; a user request for a key-exposure migration guide was redirected to the docs repository [[SW-014]] (searched 2026-12-09)",
+          "refs": [
+            "SW-014"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "sparrow",
+      "name": "Sparrow",
+      "url": "https://sparrowwallet.com",
+      "kind": "desktop Bitcoin wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published; the maintainer states that real post-quantum protection requires a Bitcoin soft fork, which a wallet cannot add on its own [[SW-015]] (searched 2026-12-09)",
+          "refs": [
+            "SW-015"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "7 Dec 2026: the maintainer declined a change marking coins whose public key is already exposed, wary of quantum messaging on every address [[SW-016]].",
+          "refs": [
+            "SW-016"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "bitcoin-core",
+      "name": "Bitcoin Core wallet",
+      "url": "https://bitcoincore.org",
+      "kind": "full-node wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No wallet post-quantum plan published; Bitcoin Core developers made post-quantum signatures their top priority at protocol level on 3 Dec 2026 [[SW-017]] (searched 2026-12-09)",
+          "refs": [
+            "SW-017"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "5 Dec 2026: a contributor opened an unmerged proof of concept adding hash-based \"PQSB-segwit\" locks to the wallet, still requiring an ordinary signature alongside [[SW-018]].",
+          "refs": [
+            "SW-018"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "Of the eleven wallets listed, only Pera ships post-quantum accounts to users today [[SW-009]].",
+      "refs": [
+        "SW-009"
+      ]
+    },
+    {
+      "text": "Sui enables ML-DSA-65 accounts on mainnet, but Slush has published nothing and the Sui Ledger app cannot sign with ML-DSA-65 yet [[SW-012]] [[SW-013]].",
+      "refs": [
+        "SW-012",
+        "SW-013"
+      ]
+    },
+    {
+      "text": "Base targets Q1 2027 and Solana 31 Mar 2027 for post-quantum accounts, yet no mainstream EVM or Solana wallet has published a plan; MetaMask has only an unmerged proof of concept [[SW-006]] [[SW-004]] [[SW-001]].",
+      "refs": [
+        "SW-006",
+        "SW-004",
+        "SW-001"
+      ]
+    },
+    {
+      "text": "Bitcoin wallets wait for a soft fork: none can offer post-quantum protection on its own [[SW-015]].",
+      "refs": [
+        "SW-015"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "Before moving funds to a post-quantum account, check that your wallet can sign with it and back it up; a chain's announcement is not enough.",
+      "refs": []
+    },
+    {
+      "text": "Where a wallet offers a post-quantum account, check what it covers: Pera's protects the Algorand account only, not EVM addresses in the same app [[SW-009]].",
+      "refs": [
+        "SW-009"
+      ]
+    },
+    {
+      "text": "Upgrade paths that keep the address (rekeying, EIP-7702 delegation) avoid moving funds; prefer the wallet's own documented path over third-party tools [[SW-009]] [[SW-001]].",
+      "refs": [
+        "SW-009",
+        "SW-001"
+      ]
+    }
+  ]
+}

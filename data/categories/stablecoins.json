@@ -1,0 +1,252 @@
+{
+  "id": "stablecoins",
+  "title": "Stablecoin issuers",
+  "intro": "A stablecoin is only as safe as the keys that mint, freeze and redeem it, and the signatures that move it between chains. Those keys belong to the issuer, not to the chain: even on a chain that migrates to post-quantum signatures, an issuer's mint or attestation key that stays on elliptic curves remains a single point of failure. Issuers that run on many chains also need one migration path per chain [[ST-001]].",
+  "as_of": "2026-12-09",
+  "layers": [
+    "status"
+  ],
+  "entries": [
+    {
+      "id": "tether",
+      "name": "Tether (USDT)",
+      "url": "https://tether.io",
+      "kind": "fiat-backed stablecoin issuer",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published by Tether for USDT or its mint keys (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "4 Dec 2026: media paraphrased Tether's CEO saying the industry is advancing post-quantum upgrades on a strict timeline; the remarks were about Bitcoin, not USDT [[ST-008]].",
+          "refs": [
+            "ST-008"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "circle",
+      "name": "Circle (USDC, EURC, CCTP)",
+      "url": "https://www.circle.com",
+      "kind": "fiat-backed stablecoin issuer; runs CCTP and the Arc L1",
+      "layers": {
+        "status": {
+          "level": "planned",
+          "text": "4 Dec 2026: Circle's post-quantum program includes USDC and CCTP; its upgradeable contracts, USDC among them, will initially accept classical and post-quantum signatures together, one chain at a time across 30+ chains [[ST-001]]. Arc mainnet already verifies SLH-DSA-SHA2-128s signatures on chain [[ST-001]].",
+          "refs": [
+            "ST-001"
+          ]
+        }
+      },
+      "schemes": [
+        "slh-dsa"
+      ],
+      "today": [],
+      "params": "SLH-DSA-SHA2-128s (on-chain verification on Arc mainnet); no scheme named yet for USDC or CCTP. Today: CCTP attestations in ECDSA signature format, Arc transactions in ECDSA (curve not named by Circle).",
+      "milestone": {
+        "text": "Most core post-quantum transition work frontloaded into early 2027; no date for the USDC contracts or CCTP attestations [[ST-001]]",
+        "date": "2027",
+        "refs": [
+          "ST-001"
+        ]
+      },
+      "details": [
+        {
+          "text": "CCTP attestations are 65-byte signatures in ECDSA signature format (r, s, v), per Circle's developer docs [[ST-004]].",
+          "refs": [
+            "ST-004"
+          ]
+        },
+        {
+          "text": "Arc uses ECDSA for transaction signatures and has not selected a final post-quantum signature for signing transactions (31 Aug 2026); native post-quantum transaction signing is next (4 Dec 2026) [[ST-002]] [[ST-001]].",
+          "refs": [
+            "ST-002",
+            "ST-001"
+          ]
+        },
+        {
+          "text": "Circle's May 2026 roadmap is phased: a quantum-secure signature scheme in beta at Arc mainnet launch, then validator signature hardening and off-chain infrastructure [[ST-003]] [[ST-005]].",
+          "refs": [
+            "ST-003",
+            "ST-005"
+          ]
+        },
+        {
+          "text": "Circle says it will never ask for private keys or recovery phrases, including for a post-quantum upgrade [[ST-001]]. Media first reported the USDC/CCTP extension on 3 Dec 2026 [[ST-006]].",
+          "refs": [
+            "ST-001",
+            "ST-006"
+          ]
+        },
+        {
+          "text": "None of Circle's post-quantum sources mentions EURC.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "sky",
+      "name": "Sky (USDS/DAI)",
+      "url": "https://sky.money",
+      "kind": "decentralised, over-collateralised stablecoin protocol (formerly MakerDAO)",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published for USDS, DAI or Sky's governance and bridge contracts; the Sky forum has only passing community mentions (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "ethena",
+      "name": "Ethena (USDe)",
+      "url": "https://ethena.fi",
+      "kind": "synthetic dollar protocol",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published; Ethena's documentation does not mention quantum (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Mint and redeem orders are signed as EIP-712 orders (EIP-1271 for smart-contract wallets), per Ethena's docs [[ST-009]].",
+          "refs": [
+            "ST-009"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "paxos",
+      "name": "Paxos (USDP, PYUSD issuer)",
+      "url": "https://paxos.com",
+      "kind": "regulated fiat-backed stablecoin issuer",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published for USDP, PYUSD or PAXG (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "ripple",
+      "name": "Ripple (RLUSD)",
+      "url": "https://ripple.com",
+      "kind": "fiat-backed stablecoin issuer on the XRP Ledger and Ethereum",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published for RLUSD itself; Ripple's XRP Ledger roadmap does not mention RLUSD, and nothing was found for RLUSD on Ethereum (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Chain context: Ripple's XRP Ledger roadmap (20 Apr 2026) integrates candidate post-quantum schemes alongside elliptic-curve signatures on Devnet, with ML-DSA proof-of-concept work on AlphaNet, targeting full transition no later than 2028 [[ST-007]].",
+          "refs": [
+            "ST-007"
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "first-digital",
+      "name": "First Digital (FDUSD)",
+      "url": "https://www.firstdigitallabs.com",
+      "kind": "fiat-backed stablecoin issuer",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published for FDUSD (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-09)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-09"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "Of the seven issuers listed, only Circle has published a post-quantum plan for its token; none of the others has said how the keys that mint, administer, freeze or redeem their token will migrate.",
+      "refs": []
+    },
+    {
+      "text": "CCTP attestations are ECDSA-format signatures today and no post-quantum replacement scheme or date has been named [[ST-004]] [[ST-001]].",
+      "refs": [
+        "ST-004",
+        "ST-001"
+      ]
+    },
+    {
+      "text": "Tokens issued on Ethereum, TRON and other chains depend on each chain's own migration; no issuer says what it will do on chains that have no post-quantum plan.",
+      "refs": []
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "Check two things separately: the host chain's post-quantum plan, and the issuer's plan for its own contracts and mint or attestation keys.",
+      "refs": []
+    },
+    {
+      "text": "Circle plans contracts that accept classical and post-quantum signatures together, chain by chain; watch Circle's official channels for holder guidance rather than third-party messages, and never share a recovery phrase for an \"upgrade\" [[ST-001]].",
+      "refs": [
+        "ST-001"
+      ]
+    },
+    {
+      "text": "For cross-chain transfers, burn-and-mint by the issuer (CCTP) moves the trust to the issuer's attestation key: follow that key's migration as closely as the chains'.",
+      "refs": []
+    }
+  ]
+}
