@@ -1,7 +1,7 @@
 {
   "id": "chains",
   "title": "Blockchains",
-  "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the consensus (validator) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
+  "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
   "as_of": "2026-12-09",
   "layers": [
     "accounts",
@@ -15,14 +15,14 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "ML-DSA-65 keys live on mainnet, opt-in (Jul 2026) [[CH-001]]",
+          "text": "{{ml-dsa|ML-DSA-65}} keys live on mainnet, opt-in (Jul 2026) [[CH-001]]",
           "refs": [
             "CH-001"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Hybrid consensus Q1 2027: an extra ML-DSA validator key, nearcore 2.16; full post-quantum consensus end-2027 [[CH-002]]",
+          "text": "{{hybrid-signature|Hybrid}} {{consensus|consensus}} Q1 2027: an extra ML-DSA {{validator|validator}} key, nearcore 2.16; full post-quantum consensus end-2027 [[CH-002]]",
           "refs": [
             "CH-002"
           ]
@@ -55,7 +55,7 @@
           ]
         },
         {
-          "text": "NEAR notes that post-quantum threshold signing (MPC) is not yet mature, which affects its Chain Signatures network and any MPC-based custody [[CH-001]]",
+          "text": "NEAR notes that post-quantum {{tss|threshold signing}} ({{mpc}}) is not yet mature, which affects its Chain Signatures network and any MPC-based custody [[CH-001]]",
           "refs": [
             "CH-001"
           ]
@@ -67,7 +67,7 @@
           ]
         },
         {
-          "text": "Address model: implicit accounts use the hex public key as account ID, and the access keys of named accounts are public on-chain, so keys are exposed from creation",
+          "text": "Address model: implicit accounts use the hex public key as account ID, and the access keys of named accounts are public on-chain, so {{public-key-exposure|keys are exposed}} from creation",
           "refs": []
         }
       ],
@@ -107,7 +107,7 @@
       },
       "details": [
         {
-          "text": "Runtime 488 (5 Nov 2026) added opt-in wallets signed with ML-DSA-65, Falcon-512 or Falcon-1024, plus \"hashed\" accounts that rotate keys after each transaction and quantum-safe multisig and proxy addresses [[CH-004]]",
+          "text": "Runtime 488 (5 Nov 2026) added opt-in wallets signed with {{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} or Falcon-1024, plus \"hashed\" accounts that rotate keys after each transaction and quantum-safe multisig and proxy addresses [[CH-004]]",
           "refs": [
             "CH-004"
           ]
@@ -117,7 +117,7 @@
           "refs": []
         },
         {
-          "text": "Existing Sr25519/Ed25519 wallets are unchanged; EVM accounts stay on ECDSA; hardware wallets need explicit support [[CH-004]]",
+          "text": "Existing Sr25519/{{eddsa|Ed25519}} wallets are unchanged; EVM accounts stay on {{ecdsa}}; hardware wallets need explicit support [[CH-004]]",
           "refs": [
             "CH-004"
           ]
@@ -130,7 +130,7 @@
           ]
         },
         {
-          "text": "Address model: Substrate-style SS58 addresses encode the public key, so keys are exposed from creation",
+          "text": "Address model: Substrate-style SS58 addresses encode the public key, so {{public-key-exposure|keys are exposed}} from creation",
           "refs": []
         }
       ],
@@ -143,7 +143,7 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "Native Falcon-1024 accounts live on mainnet (v5.0.0, Aug 2026), supported in the Pera wallet [[CH-007]]",
+          "text": "Native {{fn-dsa|Falcon-1024}} accounts live on mainnet (v5.0.0, Aug 2026), supported in the Pera wallet [[CH-007]]",
           "refs": [
             "CH-007"
           ]
@@ -184,7 +184,7 @@
           ]
         },
         {
-          "text": "Roadmap: post-quantum multisig (including hybrid classical + post-quantum signers), treasury migration and staking from post-quantum accounts; research on a post-quantum VRF and consensus signatures, paper expected early 2027; broad quantum resilience by end 2027 [[CH-008]]",
+          "text": "Roadmap: post-quantum multisig (including {{hybrid-signature|hybrid}} classical + post-quantum signers), treasury migration and staking from post-quantum accounts; research on a post-quantum VRF and consensus signatures, paper expected early 2027; broad quantum resilience by end 2027 [[CH-008]]",
           "refs": [
             "CH-008"
           ]
@@ -196,7 +196,7 @@
           ]
         },
         {
-          "text": "Address model: addresses encode the Ed25519 public key, so keys are exposed from creation",
+          "text": "Address model: addresses encode the {{eddsa|Ed25519}} public key, so keys are exposed from creation",
           "refs": []
         }
       ],
@@ -209,14 +209,14 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "Post-quantum since 2018 (XMSS, hash-based) [[CH-009]]",
+          "text": "Post-quantum since 2018 ({{xmss}}, hash-based) [[CH-009]]",
           "refs": [
             "CH-009"
           ]
         },
         "consensus": {
           "level": "na",
-          "text": "Not applicable on QRL 1.0 (proof-of-work); QRL 2.0 proof-of-stake validators sign with ML-DSA-87 on testnet [[CH-010]]",
+          "text": "Not applicable on QRL 1.0 (proof-of-work); QRL 2.0 proof-of-stake validators sign with {{ml-dsa|ML-DSA-87}} on testnet [[CH-010]]",
           "refs": [
             "CH-010"
           ]
@@ -236,7 +236,7 @@
       },
       "details": [
         {
-          "text": "QRL has run since June 2018 with XMSS hash-based signatures for every transaction: the only major chain post-quantum from genesis [[CH-009]]",
+          "text": "QRL has run since June 2018 with XMSS {{hash-based-signature|hash-based signatures}} for every transaction: the only major chain post-quantum from genesis [[CH-009]]",
           "refs": [
             "CH-009"
           ]
@@ -248,7 +248,7 @@
           ]
         },
         {
-          "text": "XMSS is stateful (a key must never reuse its one-time indices), an operational constraint for anyone holding keys; QRL 2.0 moves to stateless ML-DSA-87 [[CH-009]]",
+          "text": "XMSS is {{stateful-signature|stateful}} (a key must never reuse its one-time indices), an operational constraint for anyone holding keys; QRL 2.0 moves to stateless ML-DSA-87 [[CH-009]]",
           "refs": [
             "CH-009"
           ]
@@ -263,7 +263,7 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "Arc mainnet verifies SLH-DSA-SHA2-128s signatures on-chain, for applications to use alongside standard signatures; native post-quantum transaction signing is \"next\" [[CH-113]]. Transactions are still signed with ECDSA, and no final post-quantum transaction signature has been selected (Aug 2026) [[CH-013]]",
+          "text": "Arc mainnet verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures on-chain, for applications to use alongside standard signatures; native post-quantum transaction signing is \"next\" [[CH-113]]. Transactions are still signed with {{ecdsa}}, and no final post-quantum transaction signature has been selected (Aug 2026) [[CH-013]]",
           "refs": [
             "CH-113",
             "CH-013"
@@ -292,14 +292,14 @@
       },
       "details": [
         {
-          "text": "Circle's stablecoin-native L1; public mainnet launched 16 Sep 2026 [[CH-011]]. Circle's 4 Dec 2026 post says Arc mainnet supports on-chain verification of SLH-DSA-SHA2-128s (FIPS 205), usable alongside standard signatures, and that native post-quantum transaction signing is next [[CH-113]]",
+          "text": "Circle's stablecoin-native L1; public mainnet launched 16 Sep 2026 [[CH-011]]. Circle's 4 Dec 2026 post says Arc mainnet supports on-chain verification of SLH-DSA-SHA2-128s ({{fips|FIPS 205}}), usable alongside standard signatures, and that native post-quantum transaction signing is next [[CH-113]]",
           "refs": [
             "CH-011",
             "CH-113"
           ]
         },
         {
-          "text": "Circle's Post-Quantum Security Roadmap (whitepaper, May 2026) is phased: post-quantum signature scheme in beta at launch, then quantum-secure private EVM state, validator signature hardening, and off-chain infrastructure (access control, cloud, HSMs) and account recovery [[CH-012]]",
+          "text": "Circle's Post-Quantum Security Roadmap (whitepaper, May 2026) is phased: post-quantum signature scheme in beta at launch, then quantum-secure private EVM state, validator signature hardening, and off-chain infrastructure (access control, cloud, {{hsm|HSMs}}) and account recovery [[CH-012]]",
           "refs": [
             "CH-012"
           ]
@@ -347,7 +347,7 @@
         },
         "consensus": {
           "level": "partial",
-          "text": "Prototype with all four signature paths post-quantum: hash-based Ax votes, Falcon-512 for blocks and gossip, ML-KEM for validator links [[CH-017]]",
+          "text": "Prototype with all four signature paths post-quantum: hash-based Ax votes, {{fn-dsa|Falcon-512}} for blocks and gossip, {{ml-kem}} for validator links [[CH-017]]",
           "refs": [
             "CH-017"
           ]
@@ -380,19 +380,19 @@
           ]
         },
         {
-          "text": "Anza's technical update (3 Dec): a private prototype cluster where every signature is post-quantum (votes with Ax, hash-based and XMSS-like; transactions, blocks and gossip with Falcon-512; validator links with ML-KEM) reached consensus and sustained about 18,400 transfers/s on 8 validators (simple workload, not a mainnet projection) [[CH-017]]",
+          "text": "Anza's technical update (3 Dec): a private prototype cluster where every signature is post-quantum (votes with Ax, hash-based and {{xmss}}-like; transactions, blocks and gossip with Falcon-512; validator links with ML-{{kem}}) reached consensus and sustained about 18,400 transfers/s on 8 validators (simple workload, not a mainnet projection) [[CH-017]]",
           "refs": [
             "CH-017"
           ]
         },
         {
-          "text": "PQ Key Registry (new native program): a wallet derives post-quantum keys from its existing seed phrase and registers a 32-byte commitment (refundable deposit about 0.0014 SOL), possibly for several schemes; if Ed25519 breaks, the chain switches and the wallet keeps its address and funds [[CH-016]]",
+          "text": "PQ Key Registry (new native program): a wallet derives post-quantum keys from its existing seed phrase and registers a 32-byte commitment (refundable deposit about 0.0014 SOL), possibly for several schemes; if {{eddsa|Ed25519}} breaks, the chain switches and the wallet keeps its address and funds [[CH-016]]",
           "refs": [
             "CH-016"
           ]
         },
         {
-          "text": "Transaction size already raised from 1,232 to 4,096 bytes (fits Falcon, XMSS and the smallest ML-DSA), with a further increase planned; Agave releases every 4-6 weeks allow quick scheme changes [[CH-017]]",
+          "text": "Transaction size already raised from 1,232 to 4,096 bytes (fits Falcon, XMSS and the smallest {{ml-dsa}}), with a further increase planned; Agave releases every 4-6 weeks allow quick scheme changes [[CH-017]]",
           "refs": [
             "CH-017"
           ]
@@ -431,7 +431,7 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "ML-DSA-65 account signatures enabled on mainnet from protocol version 145 (PR #28830, merged 3 Dec [[CH-020]]; shipped in mainnet-v1.85.3, 7 Dec [[CH-114]]; mainnet ran protocol 145 with mldsa65_auth = true on 9 Dec), ahead of the Sui blog's \"Mainnet in Q1 2027\" target [[CH-021]]; SLH-DSA vaults targeted H1 2027 [[CH-021]]",
+          "text": "{{ml-dsa|ML-DSA-65}} account signatures enabled on mainnet from protocol version 145 (PR #28830, merged 3 Dec [[CH-020]]; shipped in mainnet-v1.85.3, 7 Dec [[CH-114]]; mainnet ran protocol 145 with mldsa65_auth = true on 9 Dec), ahead of the Sui blog's \"Mainnet in Q1 2027\" target [[CH-021]]; {{slh-dsa}} vaults targeted H1 2027 [[CH-021]]",
           "refs": [
             "CH-020",
             "CH-114",
@@ -476,7 +476,7 @@
           ]
         },
         {
-          "text": "Existing addresses and recovery phrases are kept (address aliases); hybrid Ed25519 + ML-DSA multisig will be supported [[CH-021]]",
+          "text": "Existing addresses and recovery phrases are kept (address aliases); hybrid {{eddsa|Ed25519}} + ML-DSA multisig will be supported [[CH-021]]",
           "refs": [
             "CH-021"
           ]
@@ -530,7 +530,7 @@
       },
       "details": [
         {
-          "text": "AIP-137 (status Accepted) adds opt-in SLH-DSA-SHA2-128s accounts, relying only on SHA-256 security [[CH-023]]",
+          "text": "AIP-137 (status Accepted) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-256 security [[CH-023]]",
           "refs": [
             "CH-023"
           ]
@@ -603,13 +603,13 @@
       },
       "details": [
         {
-          "text": "Ripple's roadmap (Ayo Akinyele, 20 Apr 2026), full readiness by 2028: phase 1 Q-Day recovery (the network stops accepting classical signatures and funds move to post-quantum accounts, ownership possibly proven with post-quantum zero-knowledge proofs based on the existing seed) [[CH-026]]",
+          "text": "Ripple's roadmap (Ayo Akinyele, 20 Apr 2026), full readiness by 2028: phase 1 Q-Day recovery (the network stops accepting classical signatures and funds move to post-quantum accounts, ownership possibly proven with post-quantum {{zk-proof|zero-knowledge proofs}} based on the existing seed) [[CH-026]]",
           "refs": [
             "CH-026"
           ]
         },
         {
-          "text": "Phase 2, planning and experimentation (H1 2026): risk assessment, performance impact, NIST schemes tested (ML-DSA on AlphaNet); Project Eleven builds a hybrid post-quantum signing prototype including validator tests and a post-quantum custody wallet prototype [[CH-026]]",
+          "text": "Phase 2, planning and experimentation (H1 2026): risk assessment, performance impact, {{nist}} schemes tested ({{ml-dsa}} on AlphaNet); Project Eleven builds a hybrid post-quantum signing prototype including validator tests and a post-quantum custody wallet prototype [[CH-026]]",
           "refs": [
             "CH-026"
           ]
@@ -652,7 +652,7 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "Stack: ML-DSA-65 accounts in Cosmos SDK v0.55, opt-in per chain (new account and transfer, no in-place migration) [[CH-029]]. Cosmos Hub: not enabled (SDK v0.53.8) [[CH-030]]",
+          "text": "Stack: {{ml-dsa|ML-DSA-65}} accounts in Cosmos SDK v0.55, opt-in per chain (new account and transfer, no in-place migration) [[CH-029]]. Cosmos Hub: not enabled (SDK v0.53.8) [[CH-030]]",
           "refs": [
             "CH-029",
             "CH-030"
@@ -660,7 +660,7 @@
         },
         "consensus": {
           "level": "partial",
-          "text": "Stack: ML-DSA-65 validator keys in CometBFT v0.40, rotation without hard fork [[CH-031]]. Cosmos Hub: ed25519 only (checked on-chain 3 Dec) [[CH-030]]",
+          "text": "Stack: ML-DSA-65 validator keys in CometBFT v0.40, rotation without {{hard-fork|hard fork}} [[CH-031]]. Cosmos Hub: ed25519 only (checked on-chain 3 Dec) [[CH-030]]",
           "refs": [
             "CH-031",
             "CH-030"
@@ -708,7 +708,7 @@
           ]
         },
         {
-          "text": "Key-management tooling: the new cosmos/kms remote signer supports ML-DSA signing with AWS KMS and PKCS#11 HSM backends [[CH-029]]",
+          "text": "Key-management tooling: the new cosmos/kms remote signer supports ML-DSA signing with AWS KMS and PKCS#11 {{hsm}} backends [[CH-029]]",
           "refs": [
             "CH-029"
           ]
@@ -739,7 +739,7 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "ML-DSA verification in Soroban smart accounts live on mainnet (Protocol 30, verified 3 Dec); classic accounts still Ed25519 [[CH-036]]",
+          "text": "{{ml-dsa}} verification in Soroban {{smart-account|smart accounts}} live on mainnet (Protocol 30, verified 3 Dec); classic accounts still {{eddsa|Ed25519}} [[CH-036]]",
           "refs": [
             "CH-036"
           ]
@@ -795,7 +795,7 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "Post-quantum smart accounts possible today (experimental) [[CH-038]]",
+          "text": "Post-quantum {{smart-account|smart accounts}} possible today (experimental) [[CH-038]]",
           "refs": [
             "CH-038"
           ]
@@ -825,13 +825,13 @@
       },
       "details": [
         {
-          "text": "StarkWare roadmap (30 Jun 2026): STARK proofs are hash-based (already post-quantum); phase 1 replaces Pedersen hashing with BLAKE2 and adds post-quantum consensus signatures (e.g. Falcon-512); phase 2 brings migration tools for existing contracts; phase 3 depends on Ethereum [[CH-038]]",
+          "text": "StarkWare roadmap (30 Jun 2026): {{stark}} proofs are hash-based (already post-quantum); phase 1 replaces Pedersen hashing with BLAKE2 and adds post-quantum consensus signatures (e.g. {{fn-dsa|Falcon-512}}); phase 2 brings migration tools for existing contracts; phase 3 depends on Ethereum [[CH-038]]",
           "refs": [
             "CH-038"
           ]
         },
         {
-          "text": "Accounts: native account abstraction lets users deploy post-quantum accounts today (S2morrow Falcon-512 wallet; OpenZeppelin post-quantum account contracts), experimental and not yet audited for production custody [[CH-038]]",
+          "text": "Accounts: native {{account-abstraction|account abstraction}} lets users deploy post-quantum accounts today (S2morrow Falcon-512 wallet; OpenZeppelin post-quantum account contracts), experimental and not yet audited for production custody [[CH-038]]",
           "refs": [
             "CH-038"
           ]
@@ -852,7 +852,7 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "Falcon-512 and ML-DSA-44 on the Nile testnet [[CH-040]]; Justin Sun targets a complete solution in Q1 2027 (media) [[CH-041]]",
+          "text": "{{fn-dsa|Falcon-512}} and {{ml-dsa|ML-DSA-44}} on the Nile testnet [[CH-040]]; Justin Sun targets a complete solution in Q1 2027 (media) [[CH-041]]",
           "refs": [
             "CH-040",
             "CH-041"
@@ -889,7 +889,7 @@
           ]
         },
         {
-          "text": "A hybrid phase with ECDSA + post-quantum signatures is planned before the full transition; TIP-899's own estimates show throughput falling sharply as the post-quantum share grows [[CH-040]]",
+          "text": "A hybrid phase with {{ecdsa}} + post-quantum signatures is planned before the full transition; TIP-899's own estimates show throughput falling sharply as the post-quantum share grows [[CH-040]]",
           "refs": [
             "CH-040"
           ]
@@ -922,7 +922,7 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "ML-DSA-44 tz5 accounts in the protocol (Ushuaia, Jun 2026) but disabled on mainnet; enabled on Quantumnet [[CH-043]] [[CH-044]]",
+          "text": "{{ml-dsa|ML-DSA-44}} tz5 accounts in the protocol (Ushuaia, Jun 2026) but disabled on mainnet; enabled on Quantumnet [[CH-043]] [[CH-044]]",
           "refs": [
             "CH-043",
             "CH-044"
@@ -930,7 +930,7 @@
         },
         "consensus": {
           "level": "partial",
-          "text": "Quantumnet replaces BLS attestations with XMSS + STARK aggregation (experimental) [[CH-044]]",
+          "text": "Quantumnet replaces {{bls|BLS}} attestations with {{xmss}} + {{stark}} aggregation (experimental) [[CH-044]]",
           "refs": [
             "CH-044"
           ]
@@ -966,7 +966,7 @@
           ]
         },
         {
-          "text": "Mainnet activation requires future protocol amendments (including stateful addresses to attach post-quantum keys to existing addresses); no date [[CH-043]]",
+          "text": "Mainnet activation requires future protocol amendments (including {{stateful-signature|stateful}} addresses to attach post-quantum keys to existing addresses); no date [[CH-043]]",
           "refs": [
             "CH-043"
           ]
@@ -981,7 +981,7 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "ML-DSA signing available behind an experimental flag [[CH-046]]",
+          "text": "{{ml-dsa}} signing available behind an experimental flag [[CH-046]]",
           "refs": [
             "CH-046"
           ]
@@ -1013,25 +1013,25 @@
           ]
         },
         {
-          "text": "Planned steps: (1) post-quantum schemes for signing and encryption, (2) support from ecosystem partners (wallets, MPC, exchanges, SDKs), (3) migration of parties from elliptic-curve/RSA keys to post-quantum keys [[CH-046]]",
+          "text": "Planned steps: (1) post-quantum schemes for signing and encryption, (2) support from ecosystem partners (wallets, {{mpc}}, exchanges, SDKs), (3) migration of parties from elliptic-curve/RSA keys to post-quantum keys [[CH-046]]",
           "refs": [
             "CH-046"
           ]
         },
         {
-          "text": "Canton's cryptography is pluggable; transaction-view encryption is still classical, which matters for harvest-now-decrypt-later given Canton's privacy model [[CH-046]]",
+          "text": "Canton's cryptography is pluggable; transaction-view encryption is still classical, which matters for {{hndl|harvest-now-decrypt-later}} given Canton's privacy model [[CH-046]]",
           "refs": [
             "CH-046"
           ]
         },
         {
-          "text": "On 30 Nov 2026 Digital Asset pointed to the CIRG assessment: NIST post-quantum standards considered safe for now, crypto-agility recommended [[CH-047]]",
+          "text": "On 30 Nov 2026 Digital Asset pointed to the CIRG assessment: {{nist}} post-quantum standards considered safe for now, {{crypto-agility|crypto-agility}} recommended [[CH-047]]",
           "refs": [
             "CH-047"
           ]
         },
         {
-          "text": "Community proposals to the Canton Development Fund: Quanton (native ML-DSA, SLH-DSA, FN-DSA verification) [[CH-048]] and Post-Quantum Assets (opt-in hash-based authorisation for token-standard assets) [[CH-049]]",
+          "text": "Community proposals to the Canton Development Fund: Quanton (native ML-DSA, {{slh-dsa}}, {{fn-dsa}} verification) [[CH-048]] and Post-Quantum Assets (opt-in hash-based authorisation for token-standard assets) [[CH-049]]",
           "refs": [
             "CH-048",
             "CH-049"
@@ -1098,7 +1098,7 @@
           ]
         },
         {
-          "text": "Privacy chains also face harvest-now-decrypt-later on encrypted notes; the Tachyon project addresses this",
+          "text": "Privacy chains also face {{hndl|harvest-now-decrypt-later}} on encrypted notes; the Tachyon project addresses this",
           "refs": []
         },
         {
@@ -1117,14 +1117,14 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Hegotá Q1 2027 targeted for a post-quantum execution layer (EIP-8141 frames, EIP-8288); post-quantum smart accounts via ERC-4337 meanwhile [[CH-054]]",
+          "text": "Hegotá Q1 2027 targeted for a post-quantum execution layer (EIP-8141 frames, EIP-8288); post-quantum {{smart-account|smart accounts}} via ERC-4337 meanwhile [[CH-054]]",
           "refs": [
             "CH-054"
           ]
         },
         "consensus": {
           "level": "partial",
-          "text": "pq-devnets (XMSS + leanVM); a consensus-layer path for Q1 2027 being explored [[CH-055]] [[CH-054]]",
+          "text": "pq-devnets ({{xmss}} + leanVM); a consensus-layer path for Q1 2027 being explored [[CH-055]] [[CH-054]]",
           "refs": [
             "CH-055",
             "CH-054"
@@ -1154,7 +1154,7 @@
           ]
         },
         {
-          "text": "The plan replaces validator BLS signatures with the hash-based leanXMSS, aggregated with a minimal zkVM (leanVM), moves data availability to post-quantum commitments, and lets users migrate accounts via account abstraction (EIP-8141) [[CH-055]]",
+          "text": "The plan replaces validator {{bls|BLS}} signatures with the hash-based leanXMSS, aggregated with a minimal zkVM (leanVM), moves data availability to post-quantum commitments, and lets users migrate accounts via {{account-abstraction|account abstraction}} (EIP-8141) [[CH-055]]",
           "refs": [
             "CH-055"
           ]
@@ -1166,7 +1166,7 @@
           ]
         },
         {
-          "text": "Every EOA that has sent a transaction has an exposed public key",
+          "text": "Every {{eoa}} that has sent a transaction has an exposed public key",
           "refs": []
         },
         {
@@ -1177,7 +1177,7 @@
           ]
         },
         {
-          "text": "BN254 warning (6 Dec): the EF says BN254 should be treated as insecure even against classical attackers; L1 and ordinary wallets are unaffected, but Tornado Cash, RAILGUN, Privacy Pools and rollups or bridges using BN254 proofs are concerned [[CH-057]]",
+          "text": "{{bn254}} warning (6 Dec): the EF says BN254 should be treated as insecure even against classical attackers; L1 and ordinary wallets are unaffected, but Tornado Cash, RAILGUN, Privacy Pools and rollups or {{bridge|bridges}} using BN254 proofs are concerned [[CH-057]]",
           "refs": [
             "CH-057"
           ]
@@ -1224,7 +1224,7 @@
       },
       "details": [
         {
-          "text": "Official roadmap (4 Dec 2026): Q1 2027 native post-quantum signature verification (NIST schemes first) and an account-migration path; H1 2027 full upgrade of core protocol, proving, networking and settlement (including bridge verification) [[CH-058]] [[CH-059]]",
+          "text": "Official roadmap (4 Dec 2026): Q1 2027 native post-quantum signature verification (NIST schemes first) and an account-migration path; H1 2027 full upgrade of core protocol, proving, networking and settlement (including {{bridge|bridge}} verification) [[CH-058]] [[CH-059]]",
           "refs": [
             "CH-058",
             "CH-059"
@@ -1295,14 +1295,14 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "A new post-quantum key type for accounts targeted for 2027 (FN-DSA, fallback ML-DSA) [[CH-062]]",
+          "text": "A new post-quantum key type for accounts targeted for 2027 ({{fn-dsa}}, fallback {{ml-dsa}}) [[CH-062]]",
           "refs": [
             "CH-062"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Hybrid Ed25519 + FN-DSA event signing planned; post-quantum TLS first [[CH-062]]",
+          "text": "Hybrid {{eddsa|Ed25519}} + FN-DSA event signing planned; post-quantum TLS first [[CH-062]]",
           "refs": [
             "CH-062"
           ]
@@ -1331,7 +1331,7 @@
           ]
         },
         {
-          "text": "Sequence: post-quantum TLS node-to-node, then post-quantum TLS for clients, then hybrid Ed25519 + FN-DSA signing of consensus events, then a new post-quantum key type for user accounts, targeted 2027; falls back to ML-DSA if FN-DSA (FIPS 206) is delayed [[CH-062]]",
+          "text": "Sequence: post-quantum TLS node-to-node, then post-quantum TLS for clients, then hybrid Ed25519 + FN-DSA signing of consensus events, then a new post-quantum key type for user accounts, targeted 2027; falls back to ML-DSA if FN-DSA ({{fips|FIPS 206}}) is delayed [[CH-062]]",
           "refs": [
             "CH-062"
           ]
@@ -1352,7 +1352,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Web3 Foundation roadmap: Falcon for accounts [[CH-063]]; draft RFC for hash-based and hybrid post-quantum accounts [[CH-064]]",
+          "text": "Web3 Foundation roadmap: {{fn-dsa|Falcon}} for accounts [[CH-063]]; draft RFC for hash-based and hybrid post-quantum accounts [[CH-064]]",
           "refs": [
             "CH-063",
             "CH-064"
@@ -1360,7 +1360,7 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "Roadmap: ML-DSA (Dilithium) for GRANDPA, BABE and other consensus signatures [[CH-063]]",
+          "text": "Roadmap: {{ml-dsa}} (Dilithium) for GRANDPA, BABE and other consensus signatures [[CH-063]]",
           "refs": [
             "CH-063"
           ]
@@ -1462,7 +1462,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Phase 0: post-quantum verification precompiles for smart accounts (BEP-736, draft), testnet about Jan 2027 [[CH-066]]; phase 2: opt-in post-quantum keys keeping addresses (hard fork) [[CH-067]]",
+          "text": "Phase 0: post-quantum verification {{precompile|precompiles}} for {{smart-account|smart accounts}} (BEP-736, draft), testnet about Jan 2027 [[CH-066]]; phase 2: opt-in post-quantum keys keeping addresses ({{hard-fork|hard fork}}) [[CH-067]]",
           "refs": [
             "CH-066",
             "CH-067"
@@ -1503,7 +1503,7 @@
           ]
         },
         {
-          "text": "Phase 0, verification tools: BEP-736 (draft) adds precompiles to verify ML-DSA-44 and SLH-DSA-SHA2-128s, so ERC-4337 smart accounts can use post-quantum signatures; testnet targeted in 4-8 weeks (about Jan 2027) [[CH-066]]",
+          "text": "Phase 0, verification tools: BEP-736 (draft) adds precompiles to verify {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-128s}}, so ERC-4337 smart accounts can use post-quantum signatures; testnet targeted in 4-8 weeks (about Jan 2027) [[CH-066]]",
           "refs": [
             "CH-066"
           ]
@@ -1577,13 +1577,13 @@
           ]
         },
         {
-          "text": "Guidance from Matt Corallo for wallets and custody setups: make sure they can sign in tapscript paths, and start integrating SLH-DSA / SHRINCS (hash-based) into the signing stack [[CH-072]]",
+          "text": "Guidance from Matt Corallo for wallets and custody setups: make sure they can sign in tapscript paths, and start integrating {{slh-dsa}} / SHRINCS (hash-based) into the signing stack [[CH-072]]",
           "refs": [
             "CH-072"
           ]
         },
         {
-          "text": "Existing drafts: BIP-360 (Pay-to-Merkle-Root) adds an output type like Taproot without the quantum-exposed key-path spend (no post-quantum signature by itself) [[CH-073]]; BIP-361 proposes a phased sunset of legacy signatures [[CH-074]]",
+          "text": "Existing drafts: BIP-360 (Pay-to-Merkle-Root) adds an output type like {{taproot}} without the quantum-exposed key-path spend (no post-quantum signature by itself) [[CH-073]]; BIP-361 proposes a phased sunset of legacy signatures [[CH-074]]",
           "refs": [
             "CH-073",
             "CH-074"
@@ -1623,7 +1623,7 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "CPS-0030 merged [[CH-078]]; ML-DSA-44 KES proposal (28 Nov) [[CH-079]]; Falcon studied [[CH-080]]",
+          "text": "CPS-0030 merged [[CH-078]]; {{ml-dsa|ML-DSA-44}} KES proposal (28 Nov) [[CH-079]]; {{fn-dsa|Falcon}} studied [[CH-080]]",
           "refs": [
             "CH-078",
             "CH-079",
@@ -1648,7 +1648,7 @@
       },
       "details": [
         {
-          "text": "No post-quantum scheme on mainnet; payment and staking keys use Ed25519 [[CH-078]]",
+          "text": "No post-quantum scheme on mainnet; payment and staking keys use {{eddsa|Ed25519}} [[CH-078]]",
           "refs": [
             "CH-078"
           ]
@@ -1661,7 +1661,7 @@
           ]
         },
         {
-          "text": "Proposals under review: CIP-0197 \"Post-Quantum ZK Signatures for HD Wallets\" protects existing wallets without forcing address migration [[CH-076]]; CIP-0206 \"ML-DSA and SLH-DSA signature verification builtins\" for Plutus smart contracts [[CH-077]]",
+          "text": "Proposals under review: CIP-0197 \"Post-Quantum ZK Signatures for HD Wallets\" protects existing wallets without forcing address migration [[CH-076]]; CIP-0206 \"ML-DSA and {{slh-dsa}} signature verification builtins\" for Plutus smart contracts [[CH-077]]",
           "refs": [
             "CH-076",
             "CH-077"
@@ -1703,7 +1703,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Depends on Cardano's migration; the 2027 roadmap prioritises crypto-agility (media) [[CH-081]]",
+          "text": "Depends on Cardano's migration; the 2027 roadmap prioritises {{crypto-agility|crypto-agility}} (media) [[CH-081]]",
           "refs": [
             "CH-081"
           ]
@@ -1734,7 +1734,7 @@
           ]
         },
         {
-          "text": "Privacy data makes harvest-now-decrypt-later relevant. No Midnight-specific scheme or date published [[CH-084]]",
+          "text": "Privacy data makes {{hndl|harvest-now-decrypt-later}} relevant. No Midnight-specific scheme or date published [[CH-084]]",
           "refs": [
             "CH-084"
           ]
@@ -1750,7 +1750,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "ECDSA EOAs deprecated by Jan 2036, subject to governance [[CH-085]]",
+          "text": "{{ecdsa}} {{eoa|EOAs}} deprecated by Jan 2036, subject to governance [[CH-085]]",
           "refs": [
             "CH-085"
           ]
@@ -1777,7 +1777,7 @@
       },
       "details": [
         {
-          "text": "OP Labs committed (14 Jan 2026) to deprecating ECDSA externally-owned accounts across OP Mainnet and the Superchain by January 2036, subject to governance; accounts must delegate to post-quantum smart accounts [[CH-085]]",
+          "text": "OP Labs committed (14 Jan 2026) to deprecating ECDSA externally-owned accounts across OP Mainnet and the Superchain by January 2036, subject to governance; accounts must delegate to post-quantum {{smart-account|smart accounts}} [[CH-085]]",
           "refs": [
             "CH-085"
           ]
@@ -1836,7 +1836,7 @@
           ]
         },
         {
-          "text": "Already done: Aztec's design protects historical state and encrypted logs against harvest-now-decrypt-later; an internal version with a post-quantum rollup side is running [[CH-086]]",
+          "text": "Already done: Aztec's design protects historical state and encrypted logs against {{hndl|harvest-now-decrypt-later}}; an internal version with a post-quantum rollup side is running [[CH-086]]",
           "refs": [
             "CH-086"
           ]
@@ -1930,7 +1930,7 @@
         },
         "consensus": {
           "level": "na",
-          "text": "Depends on the host chain; the zero-knowledge proof component is to migrate [[CH-090]]",
+          "text": "Depends on the host chain; the {{zk-proof|zero-knowledge proof}} component is to migrate [[CH-090]]",
           "refs": [
             "CH-090"
           ]
@@ -1949,7 +1949,7 @@
       },
       "details": [
         {
-          "text": "Zama's FHE (TFHE) is lattice-based and already post-quantum for confidentiality: data encrypted on-chain today is not exposed to quantum attack [[CH-090]]",
+          "text": "Zama's FHE (TFHE) is {{lattice|lattice-based}} and already post-quantum for confidentiality: data encrypted on-chain today is not exposed to quantum attack [[CH-090]]",
           "refs": [
             "CH-090"
           ]
@@ -2052,7 +2052,7 @@
           ]
         },
         {
-          "text": "Arbitrum inherits Ethereum's L1 timeline; users could adopt post-quantum smart-contract wallets via account abstraction once available [[CH-093]]",
+          "text": "Arbitrum inherits Ethereum's L1 timeline; users could adopt post-quantum smart-contract wallets via {{account-abstraction|account abstraction}} once available [[CH-093]]",
           "refs": [
             "CH-093"
           ]
@@ -2073,7 +2073,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Accelerated (4 Dec): SNARK-compatible post-quantum signing and encryption of private records [[CH-094]]",
+          "text": "Accelerated (4 Dec): {{snark}}-compatible post-quantum signing and encryption of private records [[CH-094]]",
           "refs": [
             "CH-094"
           ]
@@ -2102,7 +2102,7 @@
       },
       "details": [
         {
-          "text": "4 Dec 2026: founder Howard Wu published \"Accelerating Aleo's Post-Quantum Upgrade\": upgrades in stages throughout 2027 and the transition to post-quantum cryptography complete by 2028, moving to formally verified post-quantum cryptography; a February 2026 submission to DARPA had already identified hash-based zero-knowledge proofs as the path [[CH-094]]",
+          "text": "4 Dec 2026: founder Howard Wu published \"Accelerating Aleo's Post-Quantum Upgrade\": upgrades in stages throughout 2027 and the transition to post-quantum cryptography complete by 2028, moving to formally verified post-quantum cryptography; a February 2026 submission to DARPA had already identified hash-based {{zk-proof|zero-knowledge proofs}} as the path [[CH-094]]",
           "refs": [
             "CH-094"
           ]
@@ -2126,7 +2126,7 @@
           ]
         },
         {
-          "text": "Today: account keys and signatures use an Edwards curve over BLS12-377 and records are encrypted with elliptic-curve keys. An Aleo address is itself a curve point, so every account's public key is visible from creation, and encrypted records are exposed to harvest-now-decrypt-later until the upgrade [[CH-095]]",
+          "text": "Today: account keys and signatures use an Edwards curve over BLS12-377 and records are encrypted with elliptic-curve keys. An Aleo address is itself a curve point, so every account's public key is visible from creation, and encrypted records are exposed to {{hndl|harvest-now-decrypt-later}} until the upgrade [[CH-095]]",
           "refs": [
             "CH-095"
           ]
@@ -2141,7 +2141,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Accelerated (3 Dec): opt-in post-quantum transaction signing natively on the P-Chain and X-Chain; new precompiles for post-quantum smart-contract wallets on the C-Chain [[CH-096]]",
+          "text": "Accelerated (3 Dec): opt-in post-quantum transaction signing natively on the P-Chain and X-Chain; new {{precompile|precompiles}} for post-quantum smart-contract wallets on the C-Chain [[CH-096]]",
           "refs": [
             "CH-096"
           ]
@@ -2187,14 +2187,14 @@
           ]
         },
         {
-          "text": "Today: X-, P- and C-Chain transactions use ECDSA (secp256k1) and validators use BLS12-381; there is still no post-quantum proposal in the official ACP index [[CH-098]] (an earlier community idea proposed hybrid validator signing [[CH-099]])",
+          "text": "Today: X-, P- and C-Chain transactions use {{ecdsa}} (secp256k1) and validators use BLS12-381; there is still no post-quantum proposal in the official ACP index [[CH-098]] (an earlier community idea proposed hybrid validator signing [[CH-099]])",
           "refs": [
             "CH-098",
             "CH-099"
           ]
         },
         {
-          "text": "From the full article: nodes talk over TLS 1.3, so consensus needs no redesign; Avalanche Warp Messaging's aggregated BLS signatures will be replaced; interim advice is single-use addresses, especially fresh addresses for each P-Chain staking period [[CH-096]]",
+          "text": "From the full article: nodes talk over TLS 1.3, so consensus needs no redesign; Avalanche Warp Messaging's aggregated {{bls|BLS}} signatures will be replaced; interim advice is single-use addresses, especially fresh addresses for each P-Chain staking period [[CH-096]]",
           "refs": [
             "CH-096"
           ]
@@ -2210,7 +2210,7 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "No published plan; native account abstraction would allow post-quantum accounts, none published [[CH-100]] (searched 2026-12-09)",
+          "text": "No published plan; native {{account-abstraction|account abstraction}} would allow post-quantum accounts, none published [[CH-100]] (searched 2026-12-09)",
           "refs": [
             "CH-100"
           ]
@@ -2245,7 +2245,7 @@
           ]
         },
         {
-          "text": "Accounts: ZKsync has native account abstraction, so a smart account could verify ML-DSA, Falcon or SLH-DSA signatures without a protocol change, but no audited post-quantum account has been published; default accounts use ECDSA (secp256k1)",
+          "text": "Accounts: ZKsync has native account abstraction, so a {{smart-account|smart account}} could verify {{ml-dsa}}, {{fn-dsa|Falcon}} or {{slh-dsa}} signatures without a protocol change, but no audited post-quantum account has been published; default accounts use {{ecdsa}} (secp256k1)",
           "refs": []
         },
         {
@@ -2264,7 +2264,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Announced 4 Dec: post-quantum migration top priority; users and validators sign with secp256k1 ECDSA today [[CH-101]] [[CH-102]]",
+          "text": "Announced 4 Dec: post-quantum migration top priority; users and validators sign with secp256k1 {{ecdsa}} today [[CH-101]] [[CH-102]]",
           "refs": [
             "CH-101",
             "CH-102"
@@ -2272,7 +2272,7 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "HyperBFT has no BLS or aggregation, so validator signatures are easier to migrate [[CH-101]]",
+          "text": "HyperBFT has no {{bls|BLS}} or aggregation, so validator signatures are easier to migrate [[CH-101]]",
           "refs": [
             "CH-101"
           ]
@@ -2326,7 +2326,7 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "ML-DSA-65 and SLH-DSA-SHA2-128s verification live on devnet (3 Dec) for smart contracts and smart accounts; Amoy testnet and mainnet next (hard fork) [[CH-104]]",
+          "text": "{{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA-SHA2-128s}} verification live on devnet (3 Dec) for smart contracts and {{smart-account|smart accounts}}; Amoy testnet and mainnet next (hard fork) [[CH-104]]",
           "refs": [
             "CH-104"
           ]
@@ -2415,7 +2415,7 @@
       },
       "details": [
         {
-          "text": "No published or funded post-quantum effort; ECDSA (secp256k1) as in Bitcoin, with the same exposure categories (P2PK-style outputs, reused addresses)",
+          "text": "No published or funded post-quantum effort; {{ecdsa}} (secp256k1) as in Bitcoin, with the same exposure categories (P2PK-style outputs, reused addresses)",
           "refs": []
         }
       ],
@@ -2469,7 +2469,7 @@
         },
         "consensus": {
           "level": "none",
-          "text": "No published plan; threshold BLS, chain-key and vetKeys need post-quantum threshold schemes [[CH-106]] (searched 2026-12-09)",
+          "text": "No published plan; threshold {{bls|BLS}}, chain-key and vetKeys need post-quantum threshold schemes [[CH-106]] (searched 2026-12-09)",
           "refs": [
             "CH-106"
           ]
@@ -2496,7 +2496,7 @@
           ]
         },
         {
-          "text": "What would need to change (as listed in the thread): consensus threshold BLS signatures and key generation (which also relies on pairing-based encryption), chain-key signatures, vetKeys (encrypted data exposed to harvest-now-decrypt-later), Internet Identity / WebAuthn, canister signatures and certified data [[CH-106]]",
+          "text": "What would need to change (as listed in the thread): consensus threshold BLS signatures and key generation (which also relies on pairing-based encryption), chain-key signatures, vetKeys (encrypted data exposed to {{hndl|harvest-now-decrypt-later}}), Internet Identity / WebAuthn, canister signatures and certified data [[CH-106]]",
           "refs": [
             "CH-106"
           ]
@@ -2548,7 +2548,7 @@
       },
       "details": [
         {
-          "text": "All TON wallets (v1-v5, highload) and validators use Ed25519; before 3 Dec no post-quantum proposal, working group or roadmap had been published [[CH-110]]",
+          "text": "All TON wallets (v1-v5, highload) and validators use {{eddsa|Ed25519}}; before 3 Dec no post-quantum proposal, working group or roadmap had been published [[CH-110]]",
           "refs": [
             "CH-110"
           ]
@@ -2625,13 +2625,13 @@
       ]
     },
     {
-      "text": "Rollups, bridges and apps verifying BN254 proofs must re-examine them: the Ethereum Foundation says BN254 should be treated as insecure, even against classical attackers [[CH-057]]",
+      "text": "Rollups, bridges and apps verifying {{bn254}} proofs must re-examine them: the Ethereum Foundation says BN254 should be treated as insecure, even against classical attackers [[CH-057]]",
       "refs": [
         "CH-057"
       ]
     },
     {
-      "text": "Post-quantum threshold signing (MPC) is not yet mature, which holds back threshold-signing networks such as NEAR Chain Signatures and ICP's threshold BLS [[CH-001]] [[CH-106]]",
+      "text": "Post-quantum {{tss|threshold signing}} ({{mpc}}) is not yet mature, which holds back threshold-signing networks such as NEAR Chain Signatures and ICP's threshold {{bls|BLS}} [[CH-001]] [[CH-106]]",
       "refs": [
         "CH-001",
         "CH-106"
@@ -2640,7 +2640,7 @@
   ],
   "takeaways": [
     {
-      "text": "Hash-based signatures (SPHINCS/SHRINCS, XMSS) are becoming the choice for Bitcoin, Ethereum accounts, Zcash and Arbitrum, while lattice schemes dominate Sui, NEAR, Solana and Cosmos: wallets and signing services need to support both families [[CH-071]] [[CH-054]] [[CH-021]]",
+      "text": "{{hash-based-signature|Hash-based signatures}} (SPHINCS/SHRINCS, {{xmss}}) are becoming the choice for Bitcoin, Ethereum accounts, Zcash and Arbitrum, while lattice schemes dominate Sui, NEAR, Solana and Cosmos: wallets and signing services need to support both families [[CH-071]] [[CH-054]] [[CH-021]]",
       "refs": [
         "CH-071",
         "CH-054",
@@ -2648,7 +2648,7 @@
       ]
     },
     {
-      "text": "If you rely on zk-rollup or bridge proofs built on BN254, check how the project responds to the Ethereum Foundation's BN254 warning [[CH-057]]",
+      "text": "If you rely on zk-rollup or bridge proofs built on {{bn254}}, check how the project responds to the Ethereum Foundation's BN254 warning [[CH-057]]",
       "refs": [
         "CH-057"
       ]
@@ -2660,7 +2660,7 @@
       ]
     },
     {
-      "text": "Algorithms are fragmented (ML-DSA-44/65, Falcon-512/1024, SLH-DSA, chain-specific hash-based schemes): check that your wallet, hardware device or key-management provider supports the scheme your chain picks; post-quantum threshold signing is still immature [[CH-001]]",
+      "text": "Algorithms are fragmented ({{ml-dsa|ML-DSA-44}}/65, {{fn-dsa|Falcon-512}}/1024, {{slh-dsa}}, chain-specific hash-based schemes): check that your wallet, hardware device or key-management provider supports the scheme your chain picks; post-quantum {{tss|threshold signing}} is still immature [[CH-001]]",
       "refs": [
         "CH-001"
       ]
@@ -2673,7 +2673,7 @@
       ]
     },
     {
-      "text": "Regulated holders and their providers face deadlines: Swiss FINMA expects a post-quantum roadmap by mid-2027 that includes distributed ledger technology, and asks for crypto-agility from outsourcing providers [[CH-112]]",
+      "text": "Regulated holders and their providers face deadlines: Swiss FINMA expects a post-quantum roadmap by mid-2027 that includes distributed ledger technology, and asks for {{crypto-agility|crypto-agility}} from outsourcing providers [[CH-112]]",
       "refs": [
         "CH-112"
       ]

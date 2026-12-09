@@ -29,7 +29,7 @@
       },
       "details": [
         {
-          "text": "The proof of concept adds post-quantum accounts on EIP-8141 frame transactions against a local devnet, each account using ML-DSA-44 or leanSPHINCS as examples, \"not a recommendation\" of an algorithm [[SW-001]] [[SW-002]] [[SW-003]].",
+          "text": "The proof of concept adds post-quantum accounts on EIP-8141 frame transactions against a local devnet, each account using {{ml-dsa|ML-DSA-44}} or leanSPHINCS as examples, \"not a recommendation\" of an algorithm [[SW-001]] [[SW-002]] [[SW-003]].",
           "refs": [
             "SW-001",
             "SW-002",
@@ -213,7 +213,7 @@
           ]
         },
         {
-          "text": "The Algorand Foundation says native Falcon accounts are supported across Algorand SDKs, AlgoKit and Pera Wallet [[SW-010]].",
+          "text": "The Algorand Foundation says native {{fn-dsa|Falcon}} accounts are supported across Algorand SDKs, AlgoKit and Pera Wallet [[SW-010]].",
           "refs": [
             "SW-010"
           ]
@@ -241,7 +241,7 @@
       },
       "details": [
         {
-          "text": "Chain context: ML-DSA-65 accounts are live on Sui testnet since 26 Nov 2026 and enabled for mainnet from protocol version 145; Sui says wallet, SDK and CLI support will arrive alongside [[SW-012]] [[SW-011]].",
+          "text": "Chain context: {{ml-dsa|ML-DSA-65}} accounts are live on Sui testnet since 26 Nov 2026 and enabled for mainnet from protocol version 145; Sui says wallet, SDK and CLI support will arrive alongside [[SW-012]] [[SW-011]].",
           "refs": [
             "SW-012",
             "SW-011"
@@ -348,7 +348,7 @@
       ]
     },
     {
-      "text": "Sui enables ML-DSA-65 accounts on mainnet, but Slush has published nothing and the Sui Ledger app cannot sign with ML-DSA-65 yet [[SW-012]] [[SW-013]].",
+      "text": "Sui enables {{ml-dsa|ML-DSA-65}} accounts on mainnet, but Slush has published nothing and the Sui Ledger app cannot sign with ML-DSA-65 yet [[SW-012]] [[SW-013]].",
       "refs": [
         "SW-012",
         "SW-013"

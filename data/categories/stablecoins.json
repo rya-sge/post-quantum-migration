@@ -43,7 +43,7 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "4 Dec 2026: Circle's post-quantum program includes USDC and CCTP; its upgradeable contracts, USDC among them, will initially accept classical and post-quantum signatures together, one chain at a time across 30+ chains [[ST-001]]. Arc mainnet already verifies SLH-DSA-SHA2-128s signatures on chain [[ST-001]].",
+          "text": "4 Dec 2026: Circle's post-quantum program includes USDC and CCTP; its upgradeable contracts, USDC among them, will initially accept classical and post-quantum signatures together, one chain at a time across 30+ chains [[ST-001]]. Arc mainnet already verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures on chain [[ST-001]].",
           "refs": [
             "ST-001"
           ]
@@ -63,7 +63,7 @@
       },
       "details": [
         {
-          "text": "CCTP attestations are 65-byte signatures in ECDSA signature format (r, s, v), per Circle's developer docs [[ST-004]].",
+          "text": "CCTP attestations are 65-byte signatures in {{ecdsa}} signature format (r, s, v), per Circle's developer docs [[ST-004]].",
           "refs": [
             "ST-004"
           ]
@@ -76,7 +76,7 @@
           ]
         },
         {
-          "text": "Circle's May 2026 roadmap is phased: a quantum-secure signature scheme in beta at Arc mainnet launch, then validator signature hardening and off-chain infrastructure [[ST-003]] [[ST-005]].",
+          "text": "Circle's May 2026 roadmap is phased: a quantum-secure signature scheme in beta at Arc mainnet launch, then {{validator|validator}} signature hardening and off-chain infrastructure [[ST-003]] [[ST-005]].",
           "refs": [
             "ST-003",
             "ST-005"
@@ -104,7 +104,7 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published for USDS, DAI or Sky's governance and bridge contracts; the Sky forum has only passing community mentions (searched 2026-12-09)",
+          "text": "No post-quantum plan published for USDS, DAI or Sky's governance and {{bridge|bridge}} contracts; the Sky forum has only passing community mentions (searched 2026-12-09)",
           "refs": []
         }
       },
@@ -186,7 +186,7 @@
       },
       "details": [
         {
-          "text": "Chain context: Ripple's XRP Ledger roadmap (20 Apr 2026) integrates candidate post-quantum schemes alongside elliptic-curve signatures on Devnet, with ML-DSA proof-of-concept work on AlphaNet, targeting full transition no later than 2028 [[ST-007]].",
+          "text": "Chain context: Ripple's XRP Ledger roadmap (20 Apr 2026) integrates candidate post-quantum schemes alongside elliptic-curve signatures on Devnet, with {{ml-dsa}} proof-of-concept work on AlphaNet, targeting full transition no later than 2028 [[ST-007]].",
           "refs": [
             "ST-007"
           ]
@@ -222,7 +222,7 @@
       "refs": []
     },
     {
-      "text": "CCTP attestations are ECDSA-format signatures today and no post-quantum replacement scheme or date has been named [[ST-004]] [[ST-001]].",
+      "text": "CCTP attestations are {{ecdsa}}-format signatures today and no post-quantum replacement scheme or date has been named [[ST-004]] [[ST-001]].",
       "refs": [
         "ST-004",
         "ST-001"

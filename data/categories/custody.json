@@ -1,7 +1,7 @@
 {
   "id": "custody",
   "title": "Custody, MPC and HSM",
-  "intro": "Institutions rarely hold keys in a wallet app: they use MPC platforms, hardware security modules (HSMs) or cloud key-management services. A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. MPC custody also needs new threshold protocols for each post-quantum signature family, which are still research [[CU-009]] [[CU-002]].",
+  "intro": "Institutions rarely hold keys in a wallet app: they use {{mpc}} platforms, hardware security modules ({{hsm|HSMs}}) or cloud key-management services. A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. MPC custody also needs new threshold protocols for each post-quantum signature family, which are still research [[CU-009]] [[CU-002]].",
   "as_of": "2026-12-09",
   "layers": [
     "status"
@@ -15,7 +15,7 @@
       "layers": {
         "status": {
           "level": "partial",
-          "text": "1 Oct 2026: rotated a funded NEAR mainnet account from Ed25519 to ML-DSA-65, the key held in a software HSM, not in MPC [[CU-001]]. 3 Dec 2026: building post-quantum signing (ML-DSA and hash-based schemes) and researching threshold post-quantum signatures [[CU-002]].",
+          "text": "1 Oct 2026: rotated a funded NEAR mainnet account from {{eddsa|Ed25519}} to {{ml-dsa|ML-DSA-65}}, the key held in a software {{hsm}}, not in {{mpc}} [[CU-001]]. 3 Dec 2026: building post-quantum signing (ML-DSA and hash-based schemes) and researching threshold post-quantum signatures [[CU-002]].",
           "refs": [
             "CU-001",
             "CU-002"
@@ -57,7 +57,7 @@
       "layers": {
         "status": {
           "level": "partial",
-          "text": "26 May 2026: with Silence Laboratories, completed the first post-quantum transaction simulation by a regulated custodian on MPC wallet infrastructure, using an ML-DSA (FIPS 204) based MPC protocol [[CU-003]].",
+          "text": "26 May 2026: with Silence Laboratories, completed the first post-quantum transaction simulation by a regulated custodian on {{mpc}} wallet infrastructure, using an {{ml-dsa}} ({{fips|FIPS 204}}) based MPC protocol [[CU-003]].",
           "refs": [
             "CU-003"
           ]
@@ -76,7 +76,7 @@
       },
       "details": [
         {
-          "text": "9 Jul 2026: Bitcoin quantum-risk tools (risk score, UTXO selection, moving funds off exposed addresses); BitGo says they are not a substitute for a protocol-level post-quantum signature upgrade [[CU-004]].",
+          "text": "9 Jul 2026: Bitcoin quantum-risk tools (risk score, {{utxo}} selection, moving funds off exposed addresses); BitGo says they are not a substitute for a protocol-level post-quantum signature upgrade [[CU-004]].",
           "refs": [
             "CU-004"
           ]
@@ -92,7 +92,7 @@
       "layers": {
         "status": {
           "level": "partial",
-          "text": "Deploying post-quantum cryptography within its HSM infrastructure and running post-quantum algorithms in production today; signing of clients' on-chain assets with post-quantum schemes is not described [[CU-005]].",
+          "text": "Deploying post-quantum cryptography within its {{hsm}} infrastructure and running post-quantum algorithms in production today; signing of clients' on-chain assets with post-quantum schemes is not described [[CU-005]].",
           "refs": [
             "CU-005"
           ]
@@ -107,7 +107,7 @@
       },
       "details": [
         {
-          "text": "Anchorage argues HSM-based custody can adopt new standards faster than MPC-based approaches [[CU-005]].",
+          "text": "Anchorage argues HSM-based custody can adopt new standards faster than {{mpc}}-based approaches [[CU-005]].",
           "refs": [
             "CU-005"
           ]
@@ -123,7 +123,7 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "CoreKMS, which protects about 99.9% of the assets Coinbase custodies, runs on MPC; a post-quantum version (PQ-CoreKMS) combining secure enclaves, secret sharing and threshold cryptography is to be delivered within a year of 23 Jul 2026, with full lattice-based MPC over the following two to three years [[CU-006]].",
+          "text": "CoreKMS, which protects about 99.9% of the assets Coinbase custodies, runs on {{mpc}}; a post-quantum version (PQ-CoreKMS) combining secure enclaves, secret sharing and threshold cryptography is to be delivered within a year of 23 Jul 2026, with full {{lattice|lattice-based}} MPC over the following two to three years [[CU-006]].",
           "refs": [
             "CU-006"
           ]
@@ -183,7 +183,7 @@
       "layers": {
         "status": {
           "level": "partial",
-          "text": "Hybrid X25519 + ML-KEM key agreement in production on SSH, TLS 1.3 and VPN connections; the API, key derivation and signing modules can accommodate post-quantum signatures once blockchains support them [[CU-009]].",
+          "text": "Hybrid X25519 + {{ml-kem}} key agreement in production on SSH, TLS 1.3 and VPN connections; the API, key derivation and signing modules can accommodate post-quantum signatures once blockchains support them [[CU-009]].",
           "refs": [
             "CU-009"
           ]
@@ -203,7 +203,7 @@
       },
       "details": [
         {
-          "text": "Taurus notes that tier-1 HSMs already support every post-quantum signature family, while MPC needs a new threshold protocol for each family [[CU-009]].",
+          "text": "Taurus notes that tier-1 {{hsm|HSMs}} already support every post-quantum signature family, while {{mpc}} needs a new threshold protocol for each family [[CU-009]].",
           "refs": [
             "CU-009"
           ]
@@ -219,7 +219,7 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "Ledger group plan, not specific to Ledger Enterprise: the Secure Channel between Ledger products and Ledger HSMs will migrate to quantum-resistant algorithms on both Ledger OS and Ledger HSMs; ML-KEM and ML-DSA are experimental Ledger SDK APIs [[CU-010]].",
+          "text": "Ledger group plan, not specific to Ledger Enterprise: the Secure Channel between Ledger products and Ledger {{hsm|HSMs}} will migrate to quantum-resistant algorithms on both Ledger OS and Ledger HSMs; {{ml-kem}} and {{ml-dsa}} are experimental Ledger SDK APIs [[CU-010]].",
           "refs": [
             "CU-010"
           ]
@@ -248,7 +248,7 @@
       "layers": {
         "status": {
           "level": "live",
-          "text": "ML-KEM and ML-DSA integrated in Luna firmware since v7.9 (Jul 2025) [[CU-011]]; FIPS 140-3 Level 3 certificate #5450 (Luna T7, 29 Jul 2026) lists ML-DSA, ML-KEM and LMS [[CU-013]] [[CU-012]].",
+          "text": "{{ml-kem}} and {{ml-dsa}} integrated in Luna firmware since v7.9 (Jul 2025) [[CU-011]]; {{fips|FIPS 140-3}} Level 3 certificate #5450 (Luna T7, 29 Jul 2026) lists ML-DSA, ML-{{kem}} and LMS [[CU-013]] [[CU-012]].",
           "refs": [
             "CU-011",
             "CU-013",
@@ -271,7 +271,7 @@
       },
       "details": [
         {
-          "text": "No SLH-DSA or XMSS on the certificate [[CU-013]].",
+          "text": "No {{slh-dsa}} or {{xmss}} on the certificate [[CU-013]].",
           "refs": [
             "CU-013"
           ]
@@ -287,7 +287,7 @@
       "layers": {
         "status": {
           "level": "live",
-          "text": "Quantum Protect firmware for the u.trust GP HSM Se-Series supports ML-KEM, ML-DSA, LMS/HSS and XMSS/XMSS-MT; SLH-DSA is in progress [[CU-014]]. LMS, ML-KEM and ML-DSA passed NIST algorithm testing on 14 Oct 2025 [[CU-015]].",
+          "text": "Quantum Protect firmware for the u.trust GP {{hsm}} Se-Series supports {{ml-kem}}, {{ml-dsa}}, LMS/HSS and {{xmss}}/XMSS-MT; {{slh-dsa}} is in progress [[CU-014]]. LMS, ML-{{kem}} and ML-DSA passed {{nist}} algorithm testing on 14 Oct 2025 [[CU-015]].",
           "refs": [
             "CU-014",
             "CU-015"
@@ -319,7 +319,7 @@
       "layers": {
         "status": {
           "level": "live",
-          "text": "ML-DSA, ML-KEM and SLH-DSA available from firmware v13.8 with the PostQuantum feature enabled [[CU-016]].",
+          "text": "{{ml-dsa}}, {{ml-kem}} and {{slh-dsa}} available from firmware v13.8 with the PostQuantum feature enabled [[CU-016]].",
           "refs": [
             "CU-016"
           ]
@@ -349,7 +349,7 @@
       "layers": {
         "status": {
           "level": "live",
-          "text": "AWS KMS ML-DSA signing keys generally available since 13 Jun 2025, held in FIPS 140-3 Level 3 validated HSMs [[CU-017]]; ML-KEM keys and CloudHSM ML-DSA support are documented [[CU-018]] [[CU-019]].",
+          "text": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, held in {{fips|FIPS 140-3}} Level 3 validated {{hsm|HSMs}} [[CU-017]]; {{ml-kem}} keys and CloudHSM ML-DSA support are documented [[CU-018]] [[CU-019]].",
           "refs": [
             "CU-017",
             "CU-018",
@@ -372,7 +372,7 @@
       },
       "details": [
         {
-          "text": "No SLH-DSA key type is documented [[CU-018]].",
+          "text": "No {{slh-dsa}} key type is documented [[CU-018]].",
           "refs": [
             "CU-018"
           ]
@@ -388,7 +388,7 @@
       "layers": {
         "status": {
           "level": "live",
-          "text": "Quantum-safe signatures (ML-DSA, SLH-DSA) and key encapsulation (ML-KEM) generally available since 29 Jul 2026 [[CU-020]], at the software protection level [[CU-021]].",
+          "text": "Quantum-safe signatures ({{ml-dsa}}, {{slh-dsa}}) and {{kem|key encapsulation}} ({{ml-kem}}) generally available since 29 Jul 2026 [[CU-020]], at the software protection level [[CU-021]].",
           "refs": [
             "CU-020",
             "CU-021"
@@ -443,7 +443,7 @@
   ],
   "gaps": [
     {
-      "text": "No custodian offers production threshold (MPC) post-quantum signing; BitGo has run a simulation and Fireblocks and Coinbase describe research [[CU-003]] [[CU-002]] [[CU-006]].",
+      "text": "No custodian offers production threshold ({{mpc}}) post-quantum signing; BitGo has run a simulation and Fireblocks and Coinbase describe research [[CU-003]] [[CU-002]] [[CU-006]].",
       "refs": [
         "CU-003",
         "CU-002",
@@ -451,14 +451,14 @@
       ]
     },
     {
-      "text": "No HSM or cloud KMS listed here offers FN-DSA (Falcon), which several chains use or plan; SLH-DSA is offered only by Entrust and by Google Cloud KMS at the software level [[CU-016]] [[CU-021]].",
+      "text": "No {{hsm}} or cloud KMS listed here offers {{fn-dsa}} (Falcon), which several chains use or plan; {{slh-dsa}} is offered only by Entrust and by Google Cloud KMS at the software level [[CU-016]] [[CU-021]].",
       "refs": [
         "CU-016",
         "CU-021"
       ]
     },
     {
-      "text": "Among the HSMs listed, only Thales has a FIPS 140-3 certificate that lists post-quantum algorithms [[CU-013]].",
+      "text": "Among the {{hsm|HSMs}} listed, only Thales has a {{fips|FIPS 140-3}} certificate that lists post-quantum algorithms [[CU-013]].",
       "refs": [
         "CU-013"
       ]
@@ -472,20 +472,20 @@
   ],
   "takeaways": [
     {
-      "text": "Ask your custodian which post-quantum signature families it can sign with (lattice, hash-based, Falcon), on which chains, and by when; the answer differs between HSM and MPC set-ups [[CU-009]].",
+      "text": "Ask your custodian which post-quantum signature families it can sign with (lattice, hash-based, {{fn-dsa|Falcon}}), on which chains, and by when; the answer differs between {{hsm}} and {{mpc}} set-ups [[CU-009]].",
       "refs": [
         "CU-009"
       ]
     },
     {
-      "text": "Key-exchange protection (ML-KEM in TLS or internal links) and post-quantum signing of on-chain assets are different milestones: check which one a custodian's announcement covers [[CU-009]] [[CU-005]].",
+      "text": "Key-exchange protection ({{ml-kem}} in TLS or internal links) and post-quantum signing of on-chain assets are different milestones: check which one a custodian's announcement covers [[CU-009]] [[CU-005]].",
       "refs": [
         "CU-009",
         "CU-005"
       ]
     },
     {
-      "text": "If you rely on an HSM or a cloud KMS, check that the exact parameter set a chain uses is supported, and whether it is validated or only available [[CU-013]] [[CU-021]].",
+      "text": "If you rely on an {{hsm}} or a cloud KMS, check that the exact parameter set a chain uses is supported, and whether it is validated or only available [[CU-013]] [[CU-021]].",
       "refs": [
         "CU-013",
         "CU-021"
