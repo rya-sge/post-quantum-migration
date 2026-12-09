@@ -1,0 +1,56 @@
+<h1>Harvest now, decrypt later, or forge later?</h1>
+
+<p>Most writing about the quantum threat starts with one scenario: someone records encrypted traffic today and
+decrypts it years from now, once a quantum computer exists. That scenario is real, but it is mostly about secrecy.
+Blockchains are public by design, so their main risk is a different one: forged signatures. Telling the two apart
+explains why the order of migration differs between, say, a messaging app and a blockchain.</p>
+
+<h2>Harvest now, decrypt later: a threat to secrets</h2>
+
+<p>When two computers set up an encrypted connection, they agree on a secret key using public-key cryptography, today
+mostly elliptic-curve key exchange. An attacker who records the whole exchange cannot read it now. With a quantum
+computer, they could later recover the key and read everything. This is {{hndl|harvest now, decrypt later}}. Anything that must stay secret for
+ten or twenty years is already at risk, because the recording can happen today.</p>
+
+<p>That is why key exchange moved first. Standards bodies tell organisations to protect long-lived secrets early
+[[GU-013]], and much of the web already uses a {{kem}}, ML-KEM, alongside the classical exchange: Cloudflare reported
+that about 73% of human traffic reaching it was post-quantum encrypted by December 2026 [[TL-008]].</p>
+
+<h2>Forgery: a threat to authority</h2>
+
+<p>A {{digital-signature|digital signature}} does not hide anything. It proves who approved a message: this transaction, this block, this
+price. A quantum attacker who derives a private key from its public key can sign as the owner. Unlike decryption,
+forgery cannot be prepared by recording traffic today and acting decades later on old messages: a forged signature is
+only useful while the key still controls something, such as coins, a validator seat, a bridge or an admin role.</p>
+
+<p>For a blockchain this is the central risk:</p>
+
+<ul>
+<li>the ledger is public, so there is little secret to decrypt;</li>
+<li>keys control value directly, and many stay in use for years;</li>
+<li>public keys are often already visible (see the <a href="what-is-exposed.html">previous lesson</a>), so the
+attacker's input is already collected.</li>
+</ul>
+
+<p>In that sense blockchains face their own version of "harvest now": the exposed public keys are harvested today, and
+the theft happens on the day a {{crqc}} arrives. The defence is to move value under post-quantum signatures before
+then.</p>
+
+<h2>Where secrecy still matters around a chain</h2>
+
+<p>Some parts of the ecosystem do carry secrets and so face the decrypt-later risk as well:</p>
+
+<ul>
+<li>the encrypted channel between a hardware wallet and its companion app or server (the "channel" layer on the
+<a href="../hardware-wallets.html">hardware wallets page</a>);</li>
+<li>communication between the parties of a custody setup, and backups of key shares;</li>
+<li>privacy chains and applications that put encrypted data on chain, where the ciphertext is stored forever.</li>
+</ul>
+
+<h2>Why the deadlines are what they are</h2>
+
+<p>The UK NCSC puts discovery and planning first, by 2028, and the highest-priority migrations by 2031 [[GU-012]].
+For a blockchain, "highest priority" usually means signatures that control large amounts for a long time: exchange and
+custody wallets, bridge and oracle signers, and validator keys. The difference between the two threats is also why
+this site rates signatures and key exchange separately wherever both apply, and why the
+<a href="../chains.html">blockchains page</a> is about signatures above all.</p>

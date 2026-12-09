@@ -1,20 +1,59 @@
-"""The Learn section: `learn/index.html` and one page per lesson. Phase 1 stub."""
+"""The Learn section: `learn/index.html` and one page per lesson (pq-roadmap-site#D4).
+
+A lesson is an HTML fragment from `content/learn/`; its `<h1>` becomes the page title, its markers are rendered
+like those of the data, and the page ends with the lesson's own reference list.
+"""
 
 from __future__ import annotations
 
-from ..sitedata import Site
-from .base import PageContext, coming_soon, esc, page
+from ..sitedata import LESSON_TITLE, Site
+from .base import PageContext, esc, markers, page, ref_list
 
 
 def render(site: Site) -> dict[str, str]:
-    pages = {}
-    index_ctx = PageContext("learn/index.html")
-    links = "".join(
-        f'<li><a href="{index_ctx.link(f"learn/{lesson["slug"]}.html")}">{esc(lesson["title"])}</a></li>'
-        for lesson in site.lessons
-    )
-    pages[index_ctx.path] = page("Learn", (f"<ol>{links}</ol>\n" if links else "") + coming_soon("The Learn section"), site, index_ctx)
-    for lesson in site.lessons:
-        ctx = PageContext(f"learn/{lesson['slug']}.html")
-        pages[ctx.path] = page(lesson["title"], coming_soon("This lesson"), site, ctx)
+    pages = {"learn/index.html": _index(site)}
+    lessons = site.lessons
+    for position, lesson in enumerate(lessons):
+        previous = lessons[position - 1] if position > 0 else None
+        following = lessons[position + 1] if position + 1 < len(lessons) else None
+        ctx = PageContext(_lesson_path(lesson))
+        body = "\n".join(
+            part for part in (
+                f'<p class="as-of">Lesson {position + 1} of {len(lessons)}</p>',
+                markers(LESSON_TITLE.sub("", lesson["html"], count=1), site, ctx),
+                _pager(previous, following, ctx),
+                ref_list(site, ctx),
+            ) if part
+        )
+        pages[ctx.path] = page(lesson["title"], body, site, ctx)
     return pages
+
+
+def _lesson_path(lesson: dict) -> str:
+    return f"learn/{lesson['slug']}.html"
+
+
+def _index(site: Site) -> str:
+    ctx = PageContext("learn/index.html")
+    if not site.lessons:
+        return page("Learn", '<p class="notice">The lessons are coming.</p>', site, ctx)
+    items = "".join(
+        f'<li><a href="{ctx.link(_lesson_path(lesson))}">{esc(lesson["title"])}</a></li>' for lesson in site.lessons
+    )
+    body = (
+        "<p>Short lessons for readers without a cryptography background, meant to be read in order. "
+        "Each takes a few minutes; the &ldquo;?&rdquo; next to a term gives its definition, and the numbers in "
+        "brackets link to the sources.</p>\n"
+        f'<ol class="lessons">{items}</ol>\n'
+        f'<p>Looking for one word? See the <a href="{ctx.link("terms.html")}">terms</a>.</p>'
+    )
+    return page("Learn", body, site, ctx)
+
+
+def _pager(previous: dict | None, following: dict | None, ctx: PageContext) -> str:
+    links = [f'<a href="{ctx.link("learn/index.html")}">All lessons</a>']
+    if previous:
+        links.insert(0, f'<a href="{ctx.link(_lesson_path(previous))}" rel="prev">Previous: {esc(previous["title"])}</a>')
+    if following:
+        links.append(f'<a href="{ctx.link(_lesson_path(following))}" rel="next">Next: {esc(following["title"])}</a>')
+    return '<nav class="pager" aria-label="Lessons">' + " · ".join(links) + "</nav>"

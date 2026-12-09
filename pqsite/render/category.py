@@ -59,9 +59,10 @@ def _status_table(category: dict, site: Site, ctx: PageContext) -> str:
 def _status_row(entry: dict, layers: list[str], show_today: bool, site: Site, ctx: PageContext) -> str:
     cells = [_name_cell(entry)]
     cells += [_layer_cell((entry.get("layers") or {}).get(layer), site, ctx) for layer in layers]
-    cells.append(f"<td>{_algorithm_links(entry.get('schemes', []), site, ctx)}{_params(entry)}</td>")
+    cells.append(f"<td>{_algorithm_links(entry.get('schemes', []), 'none', site, ctx)}{_params(entry)}</td>")
     if show_today:
-        cells.append(f"<td>{_algorithm_links(entry.get('today', []), site, ctx)}</td>")
+        # An empty `today` means the source does not say, not that the entry uses no signature.
+        cells.append(f"<td>{_algorithm_links(entry.get('today', []), 'not stated', site, ctx)}</td>")
     cells.append(f"<td>{_milestone(entry.get('milestone'), site, ctx)}</td>")
     return "<tr>" + "".join(cells) + "</tr>"
 
@@ -79,12 +80,12 @@ def _layer_cell(cell: dict | None, site: Site, ctx: PageContext) -> str:
     return f'<td>{status_badge(cell.get("level", ""))}<br>{text_with_refs(cell, site, ctx)}</td>'
 
 
-def _algorithm_links(algo_ids: list[str], site: Site, ctx: PageContext) -> str:
+def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: PageContext) -> str:
     links = [
         f'<a href="{ctx.link(f"algorithms/{esc(algo_id)}.html")}">{esc(site.algorithms.get(algo_id, {}).get("name", algo_id))}</a>'
         for algo_id in algo_ids
     ]
-    return ", ".join(links) if links else '<span class="muted">none</span>'
+    return ", ".join(links) if links else f'<span class="muted">{esc(when_empty)}</span>'
 
 
 def _params(entry: dict) -> str:

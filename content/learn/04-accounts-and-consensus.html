@@ -1,0 +1,59 @@
+<h1>Accounts and consensus: two migrations, not one</h1>
+
+<p>A blockchain uses signatures in two different places. Users sign transactions with the keys of their accounts.
+Validators sign blocks and votes with their own keys to run {{consensus|consensus}}. Both kinds of key fall to the same quantum
+attack, but they are replaced in very different ways, by different people, on different schedules. That is why the
+<a href="../chains.html">blockchains page</a> rates every chain twice: an accounts column and a consensus column.</p>
+
+<h2>Two kinds of key</h2>
+
+<p>On Ethereum, an ordinary account signs with {{ecdsa}} on the secp256k1 curve. Each {{validator|validator}} signs its blocks
+and attestations with a {{bls|BLS}} signature on the BLS12-381 curve [[LE-008]]. BLS has a special property: thousands of
+signatures on the same message can be combined into one short signature, which is how Ethereum checks votes from
+hundreds of thousands of validators in every epoch without drowning in data. Other chains use other pairs, often
+{{eddsa}} for both, but the split is the same.</p>
+
+<h2>Migrating accounts</h2>
+
+<p>Account keys belong to millions of users. Replacing them means:</p>
+
+<ul>
+<li>the protocol must accept a post-quantum signature, through a new account or output type, a {{precompile|precompile}} that
+verifies it cheaply, or account code that checks it;</li>
+<li>wallets, hardware wallets and custody systems must be able to create and use the new keys;</li>
+<li>every holder must act, moving funds to a new address or attaching a new key to the account. Coins whose owners
+never act, including lost coins, stay behind on the old scheme.</li>
+</ul>
+
+<p>Because it depends on users, account migration is usually opt-in at first, then encouraged, and on some chains
+eventually enforced by switching the old scheme off.</p>
+
+<h2>Migrating consensus</h2>
+
+<p>Validator keys belong to a much smaller group of operators who already upgrade their software for every
+{{hard-fork|hard fork}}. Coordination is easier, but the engineering is harder:</p>
+
+<ul>
+<li>post-quantum signatures are much larger than BLS or EdDSA signatures, and there is no drop-in replacement for BLS
+aggregation;</li>
+<li>Ethereum researchers therefore work on hash-based signatures whose many copies are compressed with a proof, and on
+freezing their parameters (leanSPHINCS and leanXMSS), while the Ethereum Foundation favours bringing a post-quantum
+execution layer first, with Hegotá in the first quarter of 2027 [[TL-040]];</li>
+<li>a transition step is a hybrid: validators keep their classical key and add a post-quantum one. NEAR, for example,
+plans hybrid consensus with an extra ML-DSA validator key in the first quarter of 2027 [[TL-043]].</li>
+</ul>
+
+<h2>Why the two columns move apart</h2>
+
+<p>A chain can let users open post-quantum accounts while its validators still sign with BLS, or the reverse. Each half
+leaves a different risk:</p>
+
+<ul>
+<li><strong>Accounts migrated, consensus not</strong>: users' coins are protected, but a quantum attacker who takes
+over enough validator keys could still disrupt or rewrite the chain.</li>
+<li><strong>Consensus migrated, accounts not</strong>: the chain itself keeps running safely, but any exposed account
+can be emptied by whoever derives its key.</li>
+</ul>
+
+<p>When you read a chain's row, read both columns: a "Live" status in one of them is only half the story. The
+<a href="../gaps.html">gaps page</a> lists the chains where one half lags behind the other.</p>

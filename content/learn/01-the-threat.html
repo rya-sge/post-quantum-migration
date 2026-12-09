@@ -1,0 +1,66 @@
+<h1>The threat: what a quantum computer would break</h1>
+
+<p>A {{quantum-computer|quantum computer}} is not simply a faster computer. For most tasks it would bring no gain at all. For a few
+mathematical problems, though, it could find answers that no ordinary computer can reach in any useful time. Some of
+those problems happen to be the ones that protect today's public-key cryptography. This lesson sorts what would be
+broken from what would only be weakened, and says what the authorities currently tell organisations to do about it.</p>
+
+<h2>Broken: public-key cryptography based on factoring and discrete logarithms</h2>
+
+<p>In 1994 Peter Shor described a quantum algorithm that factors large numbers and computes discrete logarithms
+efficiently [[LE-001]]. This is {{shor-algorithm}}. Those two problems are the foundation of almost every public-key
+scheme in use today:</p>
+
+<ul>
+<li>RSA, whose security rests on the difficulty of factoring;</li>
+<li>elliptic-curve signatures such as {{ecdsa}} (Bitcoin, Ethereum accounts), {{eddsa}} (Solana, many other chains)
+and {{schnorr|Schnorr}} (Bitcoin Taproot), whose security rests on the elliptic-curve discrete logarithm;</li>
+<li>pairing-based schemes such as {{bls|BLS}} signatures (Ethereum validators) and the {{bn254}} curve used by many
+zero-knowledge proof verifiers, which rest on the same kind of problem.</li>
+</ul>
+
+<p>With a large enough quantum computer, an attacker who knows a public key could compute the matching private key.
+Whoever holds the private key can sign anything: move coins, approve a bridge transfer, publish a false price. The
+machine able to do this is called a {{crqc}}, a cryptographically relevant quantum computer. None is known to exist
+today.</p>
+
+<h2>Weakened only: hash functions and symmetric ciphers</h2>
+
+<p>The other famous quantum algorithm, {{grover-algorithm}}, speeds up brute-force search [[LE-002]]. The gain is
+quadratic, not exponential: searching a space of 2<sup>128</sup> keys would take on the order of 2<sup>64</sup> quantum
+steps, and those steps have to run one after another. Hash functions such as SHA-256 and Keccak and symmetric
+ciphers such as AES therefore stay usable; where a long safety margin is wanted, larger sizes restore it. This is why
+the new standards keep today's hash functions and build some post-quantum signatures from them alone
+(<a href="../algorithms/slh-dsa.html">SLH-DSA</a>).</p>
+
+<h2>The replacements already exist</h2>
+
+<p>In August 2024 {{nist}} published its first post-quantum standards: {{ml-kem}} for key exchange [[GU-004]],
+{{ml-dsa}} for signatures [[GU-005]], and {{slh-dsa}}, a signature built only from hash functions [[GU-006]].
+They run on ordinary computers; nobody needs a quantum computer to use them. The work is to replace the old
+algorithms everywhere they are used, which for a blockchain means wallets, accounts, validators, bridges and
+oracles (see the <a href="../algorithms/index.html">algorithms</a> pages).</p>
+
+<h2>When? What the authorities say</h2>
+
+<p>This site gives no forecast of its own. What follows is what the agencies have published:</p>
+
+<ul>
+<li>NIST's transition report, final since 27 October 2026, sets quantum-vulnerable signatures and key exchange
+(RSA, ECDSA, EdDSA, ECDH) as deprecated after 2030 and disallowed after 2035 [[GU-002]]. On 3 December 2026 NIST
+said it remains confident in its post-quantum standards, asked organisations to accelerate migration aggressively,
+and announced a more aggressive timeline, not yet published at the time of this snapshot [[GU-001]].</li>
+<li>The US National Security Agency advised on 2 December 2026 an immediate acceleration of the transition, after
+frontier AI companies disclosed findings affecting some cryptography in use [[GU-011]].</li>
+<li>The UK National Cyber Security Centre sets three milestones: discovery and planning by 2028, the highest-priority
+migrations by 2031, and the whole migration by 2035 [[GU-012]].</li>
+</ul>
+
+<p>The estimates of how big a quantum computer must be keep shrinking: a March 2026 paper cut the number of qubits
+needed to break 256-bit elliptic-curve cryptography by about twenty times compared with earlier estimates [[TL-048]].
+Not every recent alarm is about quantum computing: in December 2026 two AI companies said their models had found
+weaknesses in some classical cryptography, while stating that the NIST post-quantum standards are not affected
+[[TL-034]]. Either way, the advice converges: move to the new standards, and start with what is hardest to change.</p>
+
+<p>The <a href="../guidance.html">guidance page</a> follows these positions as they change, and the
+<a href="../timeline.html">timeline</a> lists each announcement.</p>

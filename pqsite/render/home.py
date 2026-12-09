@@ -1,16 +1,97 @@
-"""The overview page, `index.html`. Phase 1 stub: links to the status pages; the overview comes in phase 2."""
+"""The overview page, `index.html`: where each category stands, counted from the data, never typed by hand."""
 
 from __future__ import annotations
 
-from ..sitedata import Site
-from .base import STATUS_NAV, PageContext, coming_soon, esc, page
+from collections import Counter
+
+from ..sitedata import CATEGORY_TITLES, LEGEND, Site
+from .base import PageContext, esc, page, ref_list, status_badge, text_with_refs, time_tag
+
+# LEGEND's order runs from most to least advanced; an entry is counted once, at its most advanced layer.
+LEVEL_RANK = {level: rank for rank, level in enumerate(LEGEND)}
+NOT_RECORDED = "not-recorded"
+LATEST_NEWS_COUNT = 5
 
 
 def render(site: Site) -> dict[str, str]:
     ctx = PageContext("index.html")
-    links = "".join(f'<li><a href="{ctx.link(target)}">{esc(label)}</a></li>' for target, label in STATUS_NAV)
-    body = (
-        "<p>Who is moving to post-quantum cryptography, with which algorithm, by when, and what is still missing.</p>\n"
-        f"<ul>{links}</ul>\n{coming_soon('The overview')}"
+    sections = [
+        _intro(site, ctx),
+        "<h2>Where each category stands</h2>",
+        "<p>Each entry is counted once, at the most advanced status of its layers "
+        "(for blockchains, the better of accounts and consensus). The category page gives every layer.</p>",
+        _overview_table(site, ctx),
+        _more_links(ctx),
+        _latest_news(site, ctx),
+        ref_list(site, ctx),
+    ]
+    return {ctx.path: page("Post-quantum roadmap", "\n".join(section for section in sections if section), site, ctx)}
+
+
+def _intro(site: Site, ctx: PageContext) -> str:
+    snapshot = f"Snapshot of {time_tag(site.snapshot)}." if site.snapshot else "No data yet."
+    return (
+        "<p>This site tracks how blockchains, oracles, bridges, wallets, stablecoin issuers, custody providers and "
+        "rollup proof systems are moving to post-quantum cryptography: which algorithm, by when, and what is still "
+        "missing. Every status cites its source, so you can check it yourself. It is a snapshot prepared with Claude, "
+        "not investment advice and not a security audit of any project.</p>\n"
+        f'<p class="as-of">{snapshot} New to the topic? Start with <a href="{ctx.link("learn/index.html")}">Learn</a>.</p>'
     )
-    return {ctx.path: page("Post-quantum roadmap", body, site, ctx)}
+
+
+def entry_level(entry: dict) -> str:
+    """The most advanced level among an entry's layers; "not-recorded" when it has none."""
+    levels = [cell.get("level") for cell in (entry.get("layers") or {}).values() if cell.get("level") in LEVEL_RANK]
+    return min(levels, key=LEVEL_RANK.__getitem__, default=NOT_RECORDED)
+
+
+def _overview_table(site: Site, ctx: PageContext) -> str:
+    head = '<th scope="col">Category</th><th scope="col">Entries</th>'
+    head += "".join(f'<th scope="col">{status_badge(level)}</th>' for level in LEGEND)
+    rows = "\n".join(_overview_row(category_id, title, site, ctx) for category_id, title in CATEGORY_TITLES.items())
+    return (
+        '<div class="table-scroll"><table class="overview-table">\n'
+        "<caption>Entries per status, by category</caption>\n"
+        f"<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table></div>"
+    )
+
+
+def _overview_row(category_id: str, title: str, site: Site, ctx: PageContext) -> str:
+    category = site.categories.get(category_id)
+    link = f'<a href="{ctx.link(f"{category_id}.html")}">{esc((category or {}).get("title") or title)}</a>'
+    if category is None:
+        return f'<tr><th scope="row">{link}</th><td colspan="{len(LEGEND) + 1}" class="muted">data coming</td></tr>'
+    entries = category.get("entries", [])
+    counts = Counter(entry_level(entry) for entry in entries)
+    cells = "".join(_count_cell(counts[level], LEGEND[level].word) for level in LEGEND)
+    unrecorded = f' <span class="muted">({counts[NOT_RECORDED]} not recorded)</span>' if counts[NOT_RECORDED] else ""
+    return f'<tr><th scope="row">{link}</th><td>{len(entries)}{unrecorded}</td>{cells}</tr>'
+
+
+def _count_cell(count: int, word: str) -> str:
+    if not count:
+        return f'<td class="muted" aria-label="0 {esc(word)}">0</td>'
+    return f'<td aria-label="{count} {esc(word)}"><strong>{count}</strong></td>'
+
+
+def _more_links(ctx: PageContext) -> str:
+    links = (
+        ("guidance.html", "Guidance and regulation", "what standards bodies and governments ask for, and by when"),
+        ("timeline.html", "Timeline", "announcements and advisories, newest first"),
+        ("gaps.html", "Gaps", "what each category still lacks"),
+        ("algorithms/index.html", "Algorithms", "the post-quantum schemes and the classical ones they replace"),
+    )
+    items = "".join(f'<li><a href="{ctx.link(target)}">{esc(label)}</a>: {esc(what)}</li>' for target, label, what in links)
+    return f"<h2>Also on this site</h2>\n<ul>{items}</ul>"
+
+
+def _latest_news(site: Site, ctx: PageContext) -> str:
+    events = sorted(site.timeline, key=lambda event: str(event.get("date", "")), reverse=True)[:LATEST_NEWS_COUNT]
+    if not events:
+        return ""
+    items = "".join(
+        f'<li>{time_tag(str(event.get("date", "")))} <strong>{esc(event.get("who", ""))}</strong>: '
+        f'{text_with_refs({"text": event.get("what", ""), "refs": event.get("refs", [])}, site, ctx)}</li>'
+        for event in events
+    )
+    return f'<h2>Latest news</h2>\n<ul class="timeline">{items}</ul>\n<p><a href="{ctx.link("timeline.html")}">The whole timeline</a></p>'

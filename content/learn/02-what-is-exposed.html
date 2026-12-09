@@ -1,0 +1,57 @@
+<h1>What is exposed on chain</h1>
+
+<p>Shor's algorithm needs a public key to work on. A blockchain publishes a great deal, but not always the public
+key itself: often it shows only a hash of the key, and a hash gives a quantum attacker nothing to start from. Whether
+your key is exposed therefore depends on how the chain builds its addresses and on how you have used yours. This is
+called {{public-key-exposure|public-key exposure}}.</p>
+
+<h2>Bitcoin: it depends on the output type</h2>
+
+<p>Bitcoin uses the {{utxo}} model: coins sit in outputs, each locked by a small script. The script type decides what
+the world can see [[LE-003]]:</p>
+
+<ul>
+<li><strong>Pay to public key (P2PK)</strong>, used by the earliest coins, writes the public key itself into the
+output. Those keys are exposed from the moment the coins were created.</li>
+<li><strong>Pay to public key hash (P2PKH)</strong> and its SegWit successor lock coins to a hash of the key. The key
+appears only when the coins are spent. An address used once and emptied reveals nothing that still guards funds; an
+address that receives again after a spend has its key on display.</li>
+<li><strong>{{taproot}} (P2TR)</strong> outputs carry a public key directly, a design choice that makes them compact and
+private against today's observers [[LE-004]]. Against a quantum attacker, every Taproot output is exposed from the
+start.</li>
+</ul>
+
+<p>Bitcoin developers are discussing new output types that keep keys hidden and allow post-quantum signatures, such
+as BIP-360 [[CH-073]]. The <a href="../chains.html">blockchains page</a> follows where they stand.</p>
+
+<h2>Account chains: the first transaction reveals the key</h2>
+
+<p>On Ethereum, an {{eoa}} address is derived from a hash of the account's public key [[LE-005]]. Before the account
+sends anything, only the hash is known. But an ECDSA signature lets anyone recover the public key that made it, so the
+first outgoing transaction reveals the key for good. Accounts are meant to be reused, so nearly every active account
+has an exposed key. Most account-based chains work the same way.</p>
+
+<p>Some chains skip the hash entirely. A Solana address is the account's Ed25519 public key, written in base 58
+[[LE-006]]: every Solana account is exposed from its creation, used or not.</p>
+
+<h2>The window during a transaction</h2>
+
+<p>Even a key that has never been shown is revealed when you broadcast a transaction that spends from it. Between that
+moment and the block that includes it, a fast enough attacker could compute the key and send a competing transaction.
+Hiding keys therefore protects coins at rest; it does not make spending safe once quantum computers are fast. Only a
+post-quantum signature does that.</p>
+
+<h2>What this means for a holder</h2>
+
+<ul>
+<li>Exposed keys are the first at risk: old P2PK coins, reused Bitcoin addresses, Taproot outputs, any account that
+has sent a transaction on an account chain, every Solana account.</li>
+<li>Coins behind an unexposed hash are safer for now, but still need to move to a post-quantum scheme before they are
+spent in a world with quantum computers.</li>
+<li>Chains can prepare a last resort. One Ethereum proposal describes an emergency {{hard-fork|hard fork}} that would freeze
+ordinary transactions and let users prove, with a quantum-safe proof, that they know the seed their key came from,
+before moving their funds to a new kind of account [[LE-007]].</li>
+</ul>
+
+<p>The next lesson explains why this signature threat matters more to blockchains than the better-known risk to
+encrypted data.</p>
