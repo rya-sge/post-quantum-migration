@@ -1,0 +1,6 @@
+# Internal-audience drafts and working notes, kept out of the public repository
+draft/
+
+# Python
+__pycache__/
+*.pyc
