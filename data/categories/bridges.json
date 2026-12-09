@@ -54,7 +54,7 @@
       "params": "CCTP attestations: ECDSA today. Post-quantum scheme for CCTP not named; Circle's Arc chain already verifies SLH-DSA.",
       "milestone": {"text": "Chain by chain, not dated", "refs": ["BR-009"]},
       "details": [
-        {"text": "3 Dec 2026: Circle's post-quantum program extends to USDC and CCTP [[BR-009]]; CCTP attestations currently use ECDSA [[BR-010]]; upgradeable USDC contracts are to accept classical and post-quantum signatures in parallel; Circle works chain by chain.", "refs": ["BR-009", "BR-010"]},
+        {"text": "3 Dec 2026 (media report; Circle's own post followed on 4 Dec): Circle's post-quantum program extends to USDC and CCTP [[BR-009]]; CCTP attestations currently use ECDSA [[BR-010]]; upgradeable USDC contracts are to accept classical and post-quantum signatures in parallel; Circle works chain by chain.", "refs": ["BR-009", "BR-010"]},
         {"text": "Circle's Arc chain already verifies SLH-DSA signatures on mainnet [[BR-008]].", "refs": ["BR-008"]}
       ],
       "as_of": "2026-12-09"
