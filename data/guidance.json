@@ -1,0 +1,82 @@
+[
+  {
+    "id": "nist",
+    "authority": "NIST",
+    "country": "US",
+    "latest": {"text": "Statement on recent research (3 Dec 2026): NIST remains confident in its post-quantum standards, asks organisations to aggressively accelerate migration, and announces a revised, more aggressive deprecation timeline, not yet published as of 9 Dec 2026 [[GU-001]]. Before it, IR 8547 was finalised on 27 Oct 2026 [[GU-002]]. FIPS 206 (FN-DSA) and the HQC draft are still pending.", "date": "2026-12-03", "refs": ["GU-001", "GU-002"]},
+    "algorithms": "ML-KEM, ML-DSA, SLH-DSA (FN-DSA and HQC pending)",
+    "hybrid": "Allowed",
+    "deadlines": "Classical public-key cryptography deprecated after 2030, disallowed after 2035",
+    "links": [
+      {"text": "Post-Quantum Cryptography project (hub) [[GU-003]]", "refs": ["GU-003"]},
+      {"text": "Final standards (Aug 2024): FIPS 203 ML-KEM [[GU-004]], FIPS 204 ML-DSA [[GU-005]], FIPS 205 SLH-DSA [[GU-006]]", "refs": ["GU-004", "GU-005", "GU-006"]},
+      {"text": "SP 800-227, recommendations for key-encapsulation mechanisms (Sep 2025) [[GU-007]]", "refs": ["GU-007"]},
+      {"text": "SP 800-208, stateful hash-based signatures LMS and XMSS, relevant for firmware signing and hash-based blockchain designs [[GU-008]]", "refs": ["GU-008"]},
+      {"text": "IR 8547, transition to post-quantum cryptography standards (final, 27 Oct 2026): the migration timeline (2030 / 2035) [[GU-002]]", "refs": ["GU-002"]},
+      {"text": "NIST will revise the SP 800-52r2 TLS guidelines to add post-quantum algorithms (19 Nov 2026) [[GU-009]]", "refs": ["GU-009"]},
+      {"text": "Additional signatures, round 3 (9 candidates) [[GU-010]]", "refs": ["GU-010"]},
+      {"text": "Related, US: NSA advisory press release (2 Dec 2026) [[GU-011]]", "refs": ["GU-011"]}
+    ]
+  },
+  {
+    "id": "ncsc",
+    "authority": "NCSC",
+    "country": "UK",
+    "latest": {"text": "Statement on recent post-quantum research (1 Dec 2026): Anthropic's lattice work is no real threat to ML-KEM or ML-DSA; advice unchanged; keep the 2031 focus; build crypto-agility [[GU-015]]. Followed by advice to act urgently on migration (2 Dec 2026) [[GU-016]].", "date": "2026-12-02", "refs": ["GU-015", "GU-016"]},
+    "algorithms": "NIST algorithms",
+    "hybrid": "Accepted as a transition",
+    "deadlines": "Discovery 2028, priority migration 2031, complete 2035",
+    "links": [
+      {"text": "Timelines for migration to post-quantum cryptography (Mar 2025): the 2028 / 2031 / 2035 milestones [[GU-012]]", "refs": ["GU-012"]},
+      {"text": "Next steps in preparing for post-quantum cryptography (white paper, v2 Aug 2024): algorithm choices [[GU-013]]", "refs": ["GU-013"]},
+      {"text": "Using TLS to protect data (updated Oct 2026 with post-quantum profiles) [[GU-014]]", "refs": ["GU-014"]},
+      {"text": "NCSC statement on recent post-quantum cryptography research (1 Dec 2026) [[GU-015]]", "refs": ["GU-015"]},
+      {"text": "NCSC advises urgent action on post-quantum migration (2 Dec 2026) [[GU-016]]", "refs": ["GU-016"]},
+      {"text": "Financial sector: G7 Cyber Expert Group, coordinated post-quantum roadmap for the financial sector (Jan 2026) [[GU-017]]", "refs": ["GU-017"]}
+    ]
+  },
+  {
+    "id": "anssi",
+    "authority": "ANSSI",
+    "country": "FR",
+    "latest": {"text": "G7 call to action on the post-quantum transition, led by ANSSI (3 Sep 2026) [[GU-022]]; first security visas with post-quantum cryptography (Jun 2026). No ANSSI reaction to the December 2026 disclosures found yet (searched 2026-12-09).", "date": "2026-09-03", "refs": ["GU-022"]},
+    "algorithms": "NIST and others",
+    "hybrid": "Required",
+    "deadlines": "Post-quantum cryptography in product qualification from 2027; no non-PQC purchases after 2030",
+    "links": [
+      {"text": "ANSSI post-quantum hub (positions, publications, news; also the IPsec and SSHv2 guides and ANSSI's views on crypto-agility, 19 Jan 2026) [[GU-018]]", "refs": ["GU-018"]},
+      {"text": "FAQ on post-quantum cryptography (Oct 2025): hybridisation essential in the short and medium term [[GU-019]]", "refs": ["GU-019"]},
+      {"text": "ANSSI position on post-quantum migration (2022, follow-up 2023) [[GU-020]]", "refs": ["GU-020"]},
+      {"text": "Technical guide (2 Feb 2026): post-quantum transition of TLS 1.3 [[GU-021]]", "refs": ["GU-021"]},
+      {"text": "G7 call to action on the post-quantum transition, ANSSI-led (3 Sep 2026) [[GU-022]]", "refs": ["GU-022"]}
+    ]
+  },
+  {
+    "id": "finma",
+    "authority": "FINMA",
+    "country": "CH",
+    "latest": {"text": "Guidance 05/2026 \"Quantum computing\" (9 Jul 2026): board-approved strategy; post-quantum roadmap by mid-2027; cryptographic inventory including distributed ledger technology and outsourced services; crypto-agility required for software and data outsourcing (new and existing contracts); hybrid for critical data [[GU-023]]. No Swiss authority reaction to the December 2026 disclosures found yet (searched 2026-12-09).", "date": "2026-07-09", "refs": ["GU-023"]},
+    "algorithms": "NIST",
+    "hybrid": "Recommended for critical data",
+    "deadlines": "Board-approved post-quantum roadmap by mid-2027",
+    "links": [
+      {"text": "FINMA Guidance 05/2026 \"Quantum computing\" (9 Jul 2026) [[GU-023]]", "refs": ["GU-023"]},
+      {"text": "SIF / FIND, Action Plan to a Quantum-Safe Financial Future (Mar 2025): a seven-step voluntary plan for Swiss financial institutions [[GU-028]]", "refs": ["GU-028"]}
+    ]
+  },
+  {
+    "id": "ch-federal",
+    "authority": "BACS / Federal Council",
+    "country": "CH",
+    "latest": {"text": "The Council of States adopted the motion for a national post-quantum roadmap (16 Sep 2026); it asks for a risk-based migration strategy by end 2027, with cantons, academia, regulators and industry. Next: the National Council [[GU-027]] [[GU-026]].", "date": "2026-09-16", "refs": ["GU-027", "GU-026"]},
+    "algorithms": "NIST",
+    "hybrid": "Not stated",
+    "deadlines": "Risk-based national migration strategy by end 2027 (motion)",
+    "links": [
+      {"text": "BACS technology considerations (post-quantum technology brief 8 Dec 2025; assessment 15 Nov 2024) [[GU-024]]", "refs": ["GU-024"]},
+      {"text": "Swiss Government PKI and PQC (FOITT/BIT): RSA phase-out planning for the federal PKI [[GU-025]]", "refs": ["GU-025"]},
+      {"text": "Motion 26.3628 Juillard, national roadmap for the transition to post-quantum cryptography: the Federal Council recommended acceptance (except point i) [[GU-026]]", "refs": ["GU-026"]},
+      {"text": "Council of States adopted the motion on 16 Sep 2026 [[GU-027]]", "refs": ["GU-027"]}
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {"id": "HW-001", "title": "Preparing for post-quantum cryptography", "publisher": "Ledger", "date": "2026-12-03", "url": "https://www.ledger.com/blog-preparing-post-quantum-cryptography", "kind": "official", "accessed": "2026-12-09"},
+  {"id": "HW-002", "title": "Trezor Safe 7: the first quantum-ready hardware wallet", "publisher": "Trezor", "date": "", "url": "https://trezor.io/guides/trezor-devices/trezor-safe-7/the-first-quantum-ready-hardware-wallet", "kind": "official", "accessed": "2026-12-09"},
+  {"id": "HW-003", "title": "Blockstream quarterly update, Q3 2026", "publisher": "Blockstream", "date": "2026", "url": "https://blog.blockstream.com/blockstream-quarterly-update-q3-2026/", "kind": "official", "accessed": "2026-12-09"},
+  {"id": "HW-004", "title": "Post-quantum cryptography", "publisher": "Tangem", "date": "", "url": "https://tangem.com/en/blog/post/post-quantum-cryptography/", "kind": "official", "accessed": "2026-12-09"},
+  {"id": "HW-005", "title": "Create an ML-DSA account", "publisher": "Cosmos SDK documentation", "date": "", "url": "https://docs.cosmos.network/sdk/latest/keys/create-ml-dsa-account", "kind": "official", "accessed": "2026-12-09"},
+  {"id": "HW-006", "title": "Design for a Bitcoin cryptography upgrade", "publisher": "Delving Bitcoin (Bitcoin developers)", "date": "2026-12-07", "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338", "kind": "official", "accessed": "2026-12-09"}
+]

@@ -1,0 +1,224 @@
+{
+  "id": "bridges",
+  "title": "Cross-chain bridges",
+  "intro": "A bridged (wrapped) token is only as safe as the signatures or proofs that authorise minting and unlocking on the destination chain. If those break, an attacker can mint unbacked tokens or drain the locked collateral, even if both chains are post-quantum. What must migrate depends on the trust model. Guardian or validator committees (Wormhole, Axelar, Hyperlane validators, deBridge): a quorum of off-chain signers authorises a transfer, so every signer key and every destination-chain verifier contract must become post-quantum. Configurable verifier networks (LayerZero DVNs, Chainlink CCIP DONs): one or several verifier networks chosen per app, so each verifier network and the app's chosen configuration. Issuer attestation (Circle CCTP): the issuer's attestation key and the mint contracts on every chain. Canonical rollup bridges (Base, Arbitrum, OP chains, Polygon PoS, Starknet): L1 contracts verify fraud or validity proofs or checkpoints, so the proof systems (watch BN254) and L1 itself. Intent and liquidity networks (Across, deBridge DLN): relayers or solvers fill and settlement is verified later, so the settlement oracle or verification and the user signatures. The most urgent bridge-specific item is BN254: on 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers and asked rollups, bridges and apps using BN254 proofs to re-examine their defences [[BR-001]]. Bridges also carry ordinary operational risk: Wormhole stopped supporting Linea, Moca and Plume on 2 Dec 2026, and inbound transfers keep working only while 13 of 19 Guardians still sign [[BR-015]].",
+  "as_of": "2026-12-09",
+  "layers": ["status"],
+  "entries": [
+    {
+      "id": "layerzero",
+      "name": "LayerZero",
+      "url": "https://layerzero.network",
+      "kind": "Configurable verifier networks (DVNs); Zero guardians",
+      "layers": {
+        "status": {"level": "partial", "text": "Zero guardians sign with ML-DSA; hard forks scheduled; the DVN path is not detailed [[BR-003]] [[BR-004]].", "refs": ["BR-003", "BR-004"]}
+      },
+      "schemes": ["ml-dsa"],
+      "today": [],
+      "params": "DVN signatures (classical) for messaging; Zero guardians: ML-DSA.",
+      "milestone": {"text": "Zero and ATLAS end-to-end post-quantum by 5 Feb 2027; DVN path not detailed", "date": "2027-02-05", "refs": ["BR-003"]},
+      "details": [
+        {"text": "5 Dec 2026: end-to-end quantum resistance for Zero and ATLAS targeted by 5 Feb 2027; Zero's execution, its Guardians (ML-DSA signatures) and the Jolt Pro prover are already post-quantum according to LayerZero; next are user custody and consensus [[BR-003]]. Hard forks scheduled 18 Dec 2026, 8 Jan, 22 Jan and 5 Feb 2027 [[BR-004]].", "refs": ["BR-003", "BR-004"]},
+        {"text": "Research: Aerie, aggregating 32,000 post-quantum signatures in under a second [[BR-005]].", "refs": ["BR-005"]},
+        {"text": "Open point for OFT tokens (e.g. Stargate): messages are secured by the DVNs each app configures; no migration path for classical DVN signatures has been published yet.", "refs": []}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "chainlink",
+      "name": "Chainlink CCIP",
+      "url": "https://chain.link/cross-chain",
+      "kind": "Chainlink DONs + risk management network",
+      "layers": {
+        "status": {"level": "planned", "text": "Platform-wide hybrid post-quantum rollout announced; CCIP not itemised separately and no algorithms named [[BR-006]] [[BR-007]].", "refs": ["BR-006", "BR-007"]}
+      },
+      "schemes": [],
+      "today": [],
+      "params": "Hybrid classical + NIST PQC announced for the platform; algorithms not named by Chainlink.",
+      "milestone": {"text": "2027 (products not itemised)", "date": "2027", "refs": ["BR-007"]},
+      "details": [
+        {"text": "Chainlink's post-quantum announcement (7–8 Dec 2026) covers the whole platform: hybrid classical + NIST post-quantum cryptography, modular components, rollout in 2027 [[BR-006]] [[BR-007]]. CCIP is not itemised separately and no algorithms are named.", "refs": ["BR-006", "BR-007"]}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "circle-cctp",
+      "name": "Circle CCTP",
+      "url": "https://www.circle.com/cross-chain-transfer-protocol",
+      "kind": "Issuer attestation (Circle attestation service)",
+      "layers": {
+        "status": {"level": "planned", "text": "Circle's post-quantum program covers USDC and CCTP; contracts to accept classical and post-quantum signatures in parallel [[BR-009]].", "refs": ["BR-009"]}
+      },
+      "schemes": [],
+      "today": [],
+      "params": "CCTP attestations: ECDSA today. Post-quantum scheme for CCTP not named; Circle's Arc chain already verifies SLH-DSA.",
+      "milestone": {"text": "Chain by chain, not dated", "refs": ["BR-009"]},
+      "details": [
+        {"text": "3 Dec 2026: Circle's post-quantum program extends to USDC and CCTP [[BR-009]]; CCTP attestations currently use ECDSA [[BR-010]]; upgradeable USDC contracts are to accept classical and post-quantum signatures in parallel; Circle works chain by chain.", "refs": ["BR-009", "BR-010"]},
+        {"text": "Circle's Arc chain already verifies SLH-DSA signatures on mainnet [[BR-008]].", "refs": ["BR-008"]}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "base",
+      "name": "Base canonical bridge",
+      "url": "https://www.base.org",
+      "kind": "Canonical rollup bridge: OP Stack proofs on Ethereum",
+      "layers": {
+        "status": {"level": "planned", "text": "Bridge verification is part of the H1 2027 full-stack upgrade [[BR-011]].", "refs": ["BR-011"]}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "H1 2027", "date": "2027", "refs": ["BR-011"]},
+      "details": [
+        {"text": "Bridge verification is part of Base's H1 2027 full-stack upgrade; post-quantum accounts (Q1 2027) can start withdrawals, but finalisation still depends on the proof system and Ethereum [[BR-011]].", "refs": ["BR-011"]}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "polygon-pos",
+      "name": "Polygon PoS bridge",
+      "url": "https://polygon.technology",
+      "kind": "Canonical bridge: Heimdall validator checkpoints on Ethereum",
+      "layers": {
+        "status": {"level": "planned", "text": "Checkpoint signatures to migrate with Ethereum; rate limits during the transition [[BR-012]].", "refs": ["BR-012"]}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "Roadmap early 2027", "date": "2027", "refs": ["BR-012"]},
+      "details": [
+        {"text": "Checkpoints and validator signatures migrate in line with Ethereum; Polygon plans rate limits and extra safeguards on the Ethereum bridge during the transition [[BR-012]].", "refs": ["BR-012"]}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "arbitrum",
+      "name": "Arbitrum canonical bridge",
+      "url": "https://arbitrum.io",
+      "kind": "Canonical rollup bridge: fraud proofs (mostly hash-based) on Ethereum",
+      "layers": {
+        "status": {"level": "planned", "text": "Offchain Labs post-quantum working group; follows Ethereum [[BR-013]].", "refs": ["BR-013"]}
+      },
+      "schemes": ["slh-dsa"],
+      "today": [],
+      "params": "Offchain Labs prefers SPHINCS (hash-based).",
+      "milestone": {"text": "Proposal to the Arbitrum DAO (not dated)", "refs": ["BR-013"]},
+      "details": [
+        {"text": "Fraud proofs are largely hash-based, but accounts, sequencer and L1 settlement are not; Offchain Labs prefers SPHINCS and will align with Ethereum [[BR-013]].", "refs": ["BR-013"]}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "starknet",
+      "name": "Starknet",
+      "url": "https://www.starknet.io",
+      "kind": "STARK validity proofs (hash-based)",
+      "layers": {
+        "status": {"level": "planned", "text": "A proposed hash-based Starknet L1 would take over settlement and the bridge (binding vote pending) [[BR-014]].", "refs": ["BR-014"]}
+      },
+      "schemes": ["hash-based-proofs"],
+      "today": [],
+      "milestone": {"text": "Testnet ~mid-January 2027, mainnet Q1 2027 (vote pending)", "date": "2027-01", "refs": ["BR-014"]},
+      "details": [
+        {"text": "Validity proofs are hash-based STARKs; StarkWare proposes moving settlement to its own hash-based Starknet L1 (binding vote pending) [[BR-014]].", "refs": ["BR-014"]}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "wormhole",
+      "name": "Wormhole",
+      "url": "https://wormhole.com",
+      "kind": "Guardian committee: 13-of-19 Guardians (elliptic curve)",
+      "layers": {
+        "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "params": "13-of-19 Guardian signatures (elliptic curve).",
+      "milestone": {"text": "None published", "refs": []},
+      "details": [
+        {"text": "Transfers and messages are authorised by 13 of 19 Guardians; destination contracts verify those signatures before minting wrapped tokens [[BR-015]]. Both the Guardian keys and every destination verifier would need upgrading.", "refs": ["BR-015"]},
+        {"text": "No post-quantum statement found as of 9 Dec 2026. Media notes that assets bridged into a chain that becomes post-quantum (e.g. Solana) still depend on Wormhole's classical Guardians [[BR-016]].", "refs": ["BR-016"]}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "axelar",
+      "name": "Axelar",
+      "url": "https://www.axelar.network",
+      "kind": "Guardian / validator committee: proof-of-stake validator set",
+      "layers": {
+        "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published", "refs": []},
+      "details": [
+        {"text": "Proof-of-stake validators verify messages. Separately, Axelar proposed ending integrations with 23 networks (vote closing 6 Dec 2026, withdrawals until 14 Jan 2027) [[BR-017]]: check your exposure if you hold Axelar-bridged assets on those chains.", "refs": ["BR-017"]}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "hyperlane",
+      "name": "Hyperlane",
+      "url": "https://hyperlane.xyz",
+      "kind": "Modular security: validator sets per route",
+      "layers": {
+        "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published", "refs": []},
+      "details": [
+        {"text": "Security relies on validator signatures and settlement contracts that are classical today.", "refs": []}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "across",
+      "name": "Across",
+      "url": "https://across.to",
+      "kind": "Intent network: relayers, optimistic settlement (UMA)",
+      "layers": {
+        "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published", "refs": []},
+      "details": [
+        {"text": "Security relies on relayer signatures and settlement contracts that are classical today.", "refs": []}
+      ],
+      "as_of": "2026-12-09"
+    },
+    {
+      "id": "debridge",
+      "name": "deBridge",
+      "url": "https://debridge.finance",
+      "kind": "Intent network (DLN) + validator-signed messaging",
+      "layers": {
+        "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published", "refs": []},
+      "details": [
+        {"text": "Security relies on validator and relayer signatures and settlement contracts that are classical today.", "refs": []}
+      ],
+      "as_of": "2026-12-09"
+    }
+  ],
+  "gaps": [
+    {"text": "BN254: the Ethereum Foundation says BN254 should be treated as insecure even against classical attackers; bridges and rollups whose proofs are verified with BN254 must re-examine their defences [[BR-001]].", "refs": ["BR-001"]},
+    {"text": "Five of the twelve bridges tracked (Wormhole, Axelar, Hyperlane, Across, deBridge) have no published post-quantum plan (searched 2026-12-09).", "refs": []},
+    {"text": "LayerZero: no migration path is published for the classical DVN signatures that secure OFT tokens (e.g. Stargate) [[BR-003]].", "refs": ["BR-003"]},
+    {"text": "Chainlink CCIP is not itemised in Chainlink's platform-wide plan, and no algorithms are named [[BR-006]].", "refs": ["BR-006"]},
+    {"text": "Circle CCTP's migration is chain by chain and not dated [[BR-009]].", "refs": ["BR-009"]},
+    {"text": "Every Ethereum-settled bridge ultimately depends on Ethereum's own post-quantum timeline (EF goal: before end-2027; Hegotá in Q1 2027 for the execution layer) [[BR-002]].", "refs": ["BR-002"]}
+  ],
+  "takeaways": [
+    {"text": "A wrapped asset inherits the weakest link among its source chain, its destination chain and the bridge. For long-term holdings, native issuance (or issuer burn-and-mint such as CCTP) carries fewer post-quantum dependencies than a third-party wrapped token.", "refs": []},
+    {"text": "List bridged holdings by bridge (Wormhole, LayerZero/OFT, Axelar, CCTP, canonical L2 bridges) and follow each bridge's post-quantum plan separately from the chain's.", "refs": []},
+    {"text": "Check whether a bridge or rollup you rely on has its proofs verified on Ethereum with BN254, and look for the operator's remediation plan [[BR-001]].", "refs": ["BR-001"]},
+    {"text": "Most bridges have no published plan yet (Wormhole, Axelar, Hyperlane, Across, deBridge): ask their operators, and weigh it when choosing a bridge.", "refs": []}
+  ]
+}
