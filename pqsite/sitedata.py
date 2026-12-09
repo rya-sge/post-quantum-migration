@@ -44,12 +44,13 @@ REFERENCE_PREFIXES: dict[str, str] = {
 
 REFERENCE_KINDS = ("official", "media", "x", "paper", "code", "third-party")
 
-# The closed list of algorithm ids (plan §3.6); adding one is a plan change.
+# The closed list of algorithm ids (plan §3.6, extended by D20); adding one is a plan change.
 ALGORITHM_IDS = (
     "ml-kem", "ml-dsa", "slh-dsa", "fn-dsa", "hqc", "xmss", "lms", "shrincs",
     "hash-based-other", "hash-based-proofs", "lattice-fhe",
     "ecdsa-secp256k1", "ecdsa-p256", "eddsa-ed25519", "schnorr-secp256k1",
     "bls12-381", "bn254", "rsa",
+    "sr25519", "bls12-377", "ecdsa-stark-curve",  # pq-roadmap-site#D20
 )
 
 
