@@ -1,0 +1,89 @@
+"""The privacy and about pages (pq-roadmap-site#D2, #D9, #D15)."""
+
+from __future__ import annotations
+
+from ..sitedata import CATEGORY_TITLES, LEGEND, Site
+from .base import AUTHOR_LINKS, PageContext, esc, external_link, page, status_badge, time_tag
+
+GITHUB_PRIVACY_STATEMENT = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+GITHUB_PAGES_DATA_COLLECTION = (
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection"
+)
+
+
+def render(site: Site) -> dict[str, str]:
+    return {"privacy.html": _privacy(site), "about.html": _about(site)}
+
+
+def _author_list() -> str:
+    return "<ul>" + "".join(f"<li>{external_link(url, esc(label))}</li>" for url, label in AUTHOR_LINKS) + "</ul>"
+
+
+def _privacy(site: Site) -> str:
+    ctx = PageContext("privacy.html")
+    body = f"""<p>This site is a set of static pages. It collects nothing about you.</p>
+<h2>What the site does not do</h2>
+<ul>
+<li>No cookies.</li>
+<li>No browser storage of any kind.</li>
+<li>No analytics, no tracking pixels, no advertising.</li>
+<li>No request to any other host: fonts, styles and images all come from this site, and the pages run no script.
+A Content Security Policy in every page tells your browser to block anything else.</li>
+<li>No comment section and no form.</li>
+</ul>
+<h2>The host</h2>
+<p>The pages are served by GitHub Pages, run by GitHub, Inc. As the host, GitHub receives the data every web
+request carries, including your IP address, and logs visitors' IP addresses for security purposes.
+See {external_link(GITHUB_PAGES_DATA_COLLECTION, "GitHub Pages: data collection")} and
+{external_link(GITHUB_PRIVACY_STATEMENT, "the GitHub General Privacy Statement")}.</p>
+<h2>Links to other sites</h2>
+<p>Links to sources and profiles are plain links: nothing is loaded from those sites until you follow one,
+and your browser is asked to send them no referrer. Once there, their own privacy policy applies.</p>
+<h2>Contact</h2>
+<p>Write to the author through their profiles:</p>
+{_author_list()}"""
+    return page("Privacy", body, site, ctx)
+
+
+def _about(site: Site) -> str:
+    ctx = PageContext("about.html")
+    categories = "".join(
+        f'<li><a href="{ctx.link(f"{category_id}.html")}">{esc(title)}</a></li>'
+        for category_id, title in CATEGORY_TITLES.items()
+    )
+    legend_rows = "".join(
+        f"<tr><td>{status_badge(level)}</td><td>{esc(entry.meaning)}</td></tr>" for level, entry in LEGEND.items()
+    )
+    snapshot = f"The data is a snapshot as of {time_tag(site.snapshot)}; " if site.snapshot else ""
+    body = f"""<p>This site tracks who is moving to post-quantum cryptography, with which algorithm, and by when,
+and what is still missing. It covers:</p>
+<ul>{categories}</ul>
+<p>It also follows <a href="{ctx.link("guidance.html")}">guidance from standards bodies and governments</a> and
+keeps a <a href="{ctx.link("timeline.html")}">timeline</a> of announcements.</p>
+<h2 id="legend">Status legend</h2>
+<p>Each status is shown by a shape and a word as well as a colour.</p>
+<div class="table-scroll"><table class="legend-table">
+<thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+<tbody>{legend_rows}</tbody>
+</table></div>
+<h2>Sources</h2>
+<ul>
+<li>Every live, partial or planned status cites at least one source; the numbers in brackets link to the
+page's reference list.</li>
+<li>Primary sources come first: the project's own announcements, specifications, code and governance forums.</li>
+<li>Media reports are marked &ldquo;media&rdquo;; posts on X are marked &ldquo;on X&rdquo;.</li>
+<li>&ldquo;No published plan found&rdquo; means a search on the date given found nothing; it is not a claim that
+no work exists.</li>
+<li>{snapshot}each entry shows its own &ldquo;as of&rdquo; date.</li>
+</ul>
+<h2>How it is built</h2>
+<p>The facts live in JSON data files. A short Python program using only the standard library checks every
+reference and turns the data into these static pages, which GitHub Pages serves. The pages use no JavaScript,
+no web fonts and nothing from another host; the &ldquo;?&rdquo; help next to a term is a native browser popover.
+See the <a href="{ctx.link("privacy.html")}">privacy page</a>.</p>
+<h2>Disclaimer</h2>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice.
+Check the sources before relying on a status.</p>
+<h2>Author</h2>
+{_author_list()}"""
+    return page("About", body, site, ctx)

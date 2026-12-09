@@ -1,0 +1,40 @@
+"""Data to HTML: the registry of page groups and the one call that writes them all (plan §3.2, §3.7).
+
+Each page-group module exposes `render(site) -> {output path: html}`; P2 seats each own one or two.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Callable
+
+from ..sitedata import Site
+from . import accounts, algorithms, category, gaps, guidance, home, learn, references, static_pages, terms, timeline
+
+PAGES: dict[str, Callable[[Site], dict[str, str]]] = {
+    "home": home.render,
+    "category": category.render,
+    "guidance": guidance.render,
+    "timeline": timeline.render,
+    "learn": learn.render,
+    "algorithms": algorithms.render,
+    "terms": terms.render,
+    "gaps": gaps.render,
+    "references": references.render,
+    "accounts": accounts.render,
+    "static": static_pages.render,
+}
+
+
+def render_site(site: Site, out_dir: Path) -> list[Path]:
+    """Write every page of every group under `out_dir`; two groups claiming one path is a bug, raised."""
+    written: dict[str, str] = {}
+    for group, render_group in PAGES.items():
+        for relative, page_html in render_group(site).items():
+            if relative in written:
+                raise ValueError(f"{relative} written by both {written[relative]} and {group}")
+            written[relative] = group
+            path = Path(out_dir) / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(page_html, encoding="utf-8")
+    return [Path(out_dir) / relative for relative in written]

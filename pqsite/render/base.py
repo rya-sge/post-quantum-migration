@@ -1,0 +1,232 @@
+"""The shared layout and the inline pieces every page uses: escaping, reference markers, "?" help, badges.
+
+Every page goes through `page()`, which fills `templates/base.html` (header, nav, footer, CSP).
+Text from the data goes through `text()`: escaped first, then its `[[REF]]` and `{{term}}` markers
+are turned into markup (plan pq-roadmap-site §3.6, pq-roadmap-site#D6, #D7, #D17).
+"""
+
+from __future__ import annotations
+
+import html
+import string
+from datetime import date
+from functools import cache
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from ..sitedata import CATEGORY_TITLES, LEGEND, REF_MARKER, TERM_MARKER, Site
+
+SITE_NAME = "Post-quantum roadmap"
+TEMPLATE_PATH = Path(__file__).resolve().parents[2] / "templates" / "base.html"
+
+AUTHOR_LINKS = (
+    ("https://x.com/ADCDIII", "X: @ADCDIII"),
+    ("https://www.linkedin.com/in/ryan-sge", "LinkedIn: ryan-sge"),
+)
+
+# Header nav (plan §3.7): output path -> label.
+MAIN_NAV = (
+    ("index.html", "Status"),
+    ("learn/index.html", "Learn"),
+    ("algorithms/index.html", "Algorithms"),
+    ("terms.html", "Terms"),
+    ("gaps.html", "Gaps"),
+    ("references.html", "References"),
+    ("accounts.html", "Accounts"),
+    ("about.html", "About"),
+)
+STATUS_NAV = tuple((f"{category_id}.html", title) for category_id, title in CATEGORY_TITLES.items()) + (
+    ("guidance.html", "Guidance"),
+    ("timeline.html", "Timeline"),
+)
+
+REFERENCE_KIND_LABELS = {
+    "official": "official",
+    "media": "media",
+    "x": "on X",
+    "paper": "paper",
+    "code": "code",
+    "third-party": "third party",
+}
+
+
+class PageContext:
+    """What one page being rendered needs to remember: where it sits, what it cited, its popover ids."""
+
+    def __init__(self, path: str) -> None:
+        self.path = path
+        self.depth = path.count("/")
+        self.cited: list[str] = []
+        self._popover_count = 0
+
+    @property
+    def root(self) -> str:
+        return "../" * self.depth
+
+    def link(self, target: str) -> str:
+        """A link from this page to an output path given from the site root."""
+        return self.root + target
+
+    def cite(self, ref_id: str) -> int:
+        if ref_id not in self.cited:
+            self.cited.append(ref_id)
+        return self.cited.index(ref_id) + 1
+
+    def next_popover_id(self, term_id: str) -> str:
+        self._popover_count += 1
+        return f"t-{term_id}-{self._popover_count}"
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def is_web_url(url: object) -> bool:
+    return isinstance(url, str) and urlsplit(url).scheme in ("http", "https")
+
+
+def external_link(url: str, label_html: str) -> str:
+    """A plain link to another host, sending no referrer; a non-web URL is shown as text, never linked."""
+    if not is_web_url(url):
+        return label_html
+    return f'<a href="{esc(url)}" rel="noopener noreferrer">{label_html}</a>'
+
+
+def human_date(iso: str) -> str:
+    """'2026-12-09' -> '9 December 2026'; a partial or odd date is shown as given."""
+    try:
+        parsed = date.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return esc(iso)
+    return f"{parsed.day} {parsed.strftime('%B')} {parsed.year}"
+
+
+def time_tag(iso: str) -> str:
+    return f'<time datetime="{esc(iso)}">{human_date(iso)}</time>' if iso else ""
+
+
+# --- markers ---------------------------------------------------------------------------------
+
+
+def text(s: str, site: Site, ctx: PageContext) -> str:
+    """Escape a data string, then render its markers."""
+    return markers(esc(s or ""), site, ctx)
+
+
+def markers(safe_html: str, site: Site, ctx: PageContext) -> str:
+    """Render the `[[REF]]` and `{{term}}` / `{{term|label}}` markers inside HTML that is already safe."""
+    with_refs = REF_MARKER.sub(lambda match: ref_marker(match.group(1), site, ctx), safe_html)
+    return TERM_MARKER.sub(lambda match: term_help(match.group(1), match.group(2), site, ctx), with_refs)
+
+
+def text_with_refs(item: dict, site: Site, ctx: PageContext) -> str:
+    """An item's `text` with markers, followed by a marker for each of its `refs` not already inline."""
+    item_text = item.get("text", "")
+    inline = set(REF_MARKER.findall(item_text))
+    trailing = "".join(ref_marker(ref_id, site, ctx) for ref_id in item.get("refs", []) if ref_id not in inline)
+    return text(item_text, site, ctx) + trailing
+
+
+def ref_marker(ref_id: str, site: Site, ctx: PageContext) -> str:
+    ref_id = ref_id.strip()
+    if ref_id not in site.refs:
+        return f'<span class="ref-missing">[{esc(ref_id)}?]</span>'
+    number = ctx.cite(ref_id)
+    return f'<sup class="ref"><a href="#ref-{esc(ref_id)}" aria-label="Reference {number}">[{number}]</a></sup>'
+
+
+def term_help(term_id: str, label: str | None, site: Site, ctx: PageContext) -> str:
+    """The term's words, then a "?" button opening a native popover (no JS); a link where popover is unsupported."""
+    term = site.terms.get(term_id)
+    if term is None:
+        return esc(label or term_id)
+    name = esc(term.get("term", term_id))
+    shown = label if label is not None else name  # label arrives already escaped
+    popover_id = ctx.next_popover_id(term_id)
+    more_href = esc(ctx.link(f"terms.html#{term_id}"))
+    return (
+        f'<span class="term">{shown}'
+        f'<button type="button" class="help" popovertarget="{popover_id}" aria-label="What is {name}?">?</button>'
+        f'<a class="help-link" href="{more_href}" aria-label="What is {name}?">?</a>'
+        f'<span popover id="{popover_id}" class="help-pop"><strong>{name}</strong>: {esc(term.get("short", ""))} '
+        f'<a href="{more_href}">more</a></span></span>'
+    )
+
+
+def ref_list(site: Site, ctx: PageContext) -> str:
+    """This page's reference list, in the order of first citation; empty when the page cites nothing."""
+    if not ctx.cited:
+        return ""
+    items = "\n".join(_ref_item(ref_id, site.refs[ref_id]) for ref_id in ctx.cited)
+    return f'<section class="references" id="references">\n<h2>References</h2>\n<ol>\n{items}\n</ol>\n</section>'
+
+
+def _ref_item(ref_id: str, ref: dict) -> str:
+    parts = [external_link(ref.get("url", ""), esc(ref.get("title", ref_id)))]
+    parts += [esc(ref[key]) for key in ("publisher", "date") if ref.get(key)]
+    kind = ref.get("kind", "")
+    if kind:
+        parts.append(f'<span class="kind kind-{esc(kind)}">{esc(REFERENCE_KIND_LABELS.get(kind, kind))}</span>')
+    if ref.get("accessed"):
+        parts.append(f"accessed {esc(ref['accessed'])}")
+    return f'<li id="ref-{esc(ref_id)}">{", ".join(parts)} <span class="ref-id">{esc(ref_id)}</span></li>'
+
+
+def status_badge(level: str) -> str:
+    entry = LEGEND.get(level)
+    if entry is None:
+        return f'<span class="status">{esc(level)}</span>'
+    return (
+        f'<span class="status status-{esc(level)}" title="{esc(entry.meaning)}">'
+        f'<span class="shape" aria-hidden="true">{entry.shape}</span> {esc(entry.word)}</span>'
+    )
+
+
+def legend_line(ctx: PageContext) -> str:
+    badges = " ".join(status_badge(level) for level in LEGEND)
+    return f'<p class="legend">Legend: {badges} <a href="{ctx.link("about.html#legend")}">what they mean</a></p>'
+
+
+def coming_soon(what: str) -> str:
+    return f'<p class="notice">{esc(what)} is being written (coming in phase 2).</p>'
+
+
+# --- layout ----------------------------------------------------------------------------------
+
+
+@cache
+def _template() -> string.Template:
+    return string.Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
+
+
+def _nav_list(links: tuple[tuple[str, str], ...], ctx: PageContext) -> str:
+    items = []
+    for target, label in links:
+        current = ' aria-current="page"' if target == ctx.path else ""
+        items.append(f'<li><a href="{ctx.link(target)}"{current}>{esc(label)}</a></li>')
+    return "<ul>" + "".join(items) + "</ul>"
+
+
+def _footer(site: Site, ctx: PageContext) -> str:
+    snapshot = f"Snapshot: {time_tag(site.snapshot)}." if site.snapshot else "Snapshot: no data yet."
+    links = [f'<li><a href="{ctx.link("privacy.html")}">Privacy</a></li>', f'<li><a href="{ctx.link("about.html")}">About</a></li>']
+    links += [f"<li>{external_link(url, esc(label))}</li>" for url, label in AUTHOR_LINKS]
+    return (
+        f"<p>{snapshot} Each entry shows its own &ldquo;as of&rdquo; date.</p>\n"
+        "<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). "
+        "Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>\n"
+        f'<ul class="footer-links">{"".join(links)}</ul>'
+    )
+
+
+def page(title: str, body: str, site: Site, ctx: PageContext) -> str:
+    """A whole HTML page: the layout, nav, footer and CSP meta around `body` (already HTML)."""
+    return _template().substitute(
+        title=esc(title),
+        site_name=esc(SITE_NAME),
+        root=ctx.root,
+        main_nav=_nav_list(MAIN_NAV, ctx),
+        status_nav=_nav_list(STATUS_NAV, ctx),
+        body=body,
+        footer=_footer(site, ctx),
+    )

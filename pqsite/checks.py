@@ -1,0 +1,162 @@
+"""Checks on the built site, run by `build.py` after writing it (plan §3.4, the hard rule, pq-roadmap-site#D2).
+
+Every page carries the CSP and referrer meta tags; internal links and their #fragments resolve; nothing is
+loaded from another host (only a plain `<a href>` may point there, with rel="noopener noreferrer"); no
+inline script, style or event handler; no cookie or browser-storage call in any shipped file.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from html.parser import HTMLParser
+from pathlib import Path
+from posixpath import dirname, normpath
+from urllib.parse import unquote, urlsplit
+
+from .sitedata import Problem, error
+
+URL_ATTRIBUTES = frozenset({"href", "src", "srcset", "action", "formaction", "poster", "data", "cite", "background", "manifest"})
+TEXT_SUFFIXES = frozenset({".html", ".css", ".js", ".json", ".txt", ".svg", ".xml", ".webmanifest"})
+STORAGE_CALL = re.compile(r"document\.cookie|localStorage|sessionStorage")
+CSS_REMOTE = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.-]*:)?//|@import", re.IGNORECASE)
+REQUIRED_CSP = ("default-src 'self'", "script-src 'none'")
+
+
+@dataclass
+class _Link:
+    tag: str
+    attribute: str
+    url: str
+    rel: str
+    line: int
+
+
+@dataclass
+class _ParsedPage:
+    ids: set[str] = field(default_factory=set)
+    links: list[_Link] = field(default_factory=list)
+    csp: str = ""
+    referrer: str = ""
+    problems: list[str] = field(default_factory=list)
+
+
+class _PageParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parsed = _ParsedPage()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = {name: value or "" for name, value in attrs}
+        line = self.getpos()[0]
+        self._note_meta(tag, attributes)
+        self._note_inline_code(tag, attributes, line)
+        if "id" in attributes:
+            self.parsed.ids.add(attributes["id"])
+        for name in URL_ATTRIBUTES & attributes.keys():
+            for url in _urls_of(name, attributes[name]):
+                self.parsed.links.append(_Link(tag, name, url, attributes.get("rel", ""), line))
+
+    handle_startendtag = handle_starttag
+
+    def _note_meta(self, tag: str, attributes: dict[str, str]) -> None:
+        if tag != "meta":
+            return
+        if attributes.get("http-equiv", "").lower() == "content-security-policy":
+            self.parsed.csp = attributes.get("content", "")
+        if attributes.get("name", "").lower() == "referrer":
+            self.parsed.referrer = attributes.get("content", "")
+
+    def _note_inline_code(self, tag: str, attributes: dict[str, str], line: int) -> None:
+        handlers = [name for name in attributes if name.startswith("on")]
+        if handlers:
+            self.parsed.problems.append(f"line {line}: inline event handler {', '.join(handlers)} on <{tag}>")
+        if "style" in attributes:
+            self.parsed.problems.append(f"line {line}: inline style attribute on <{tag}>")
+        if tag == "style" or (tag == "script" and "src" not in attributes):
+            self.parsed.problems.append(f"line {line}: inline <{tag}> element")
+
+
+def _urls_of(attribute: str, value: str) -> list[str]:
+    if attribute == "srcset":
+        return [candidate.strip().split()[0] for candidate in value.split(",") if candidate.strip()]
+    return [value.strip()]
+
+
+def run(out_dir: Path) -> list[Problem]:
+    out_dir = Path(out_dir)
+    pages = {path.relative_to(out_dir).as_posix(): _parse(path) for path in sorted(out_dir.rglob("*.html"))}
+    problems = []
+    for relative, parsed in pages.items():
+        problems += _check_page(relative, parsed, pages, out_dir)
+    for path in sorted(out_dir.rglob("*")):
+        problems += _check_shipped_file(path, out_dir)
+    return problems
+
+
+def _parse(path: Path) -> _ParsedPage:
+    parser = _PageParser()
+    parser.feed(path.read_text(encoding="utf-8"))
+    parser.close()
+    return parser.parsed
+
+
+def _check_page(relative: str, parsed: _ParsedPage, pages: dict[str, _ParsedPage], out_dir: Path) -> list[Problem]:
+    problems = [error(relative, message) for message in parsed.problems]
+    missing_csp = [part for part in REQUIRED_CSP if part not in parsed.csp]
+    if missing_csp:
+        problems.append(error(relative, f"Content-Security-Policy meta tag missing or without {', '.join(missing_csp)}"))
+    if parsed.referrer != "no-referrer":
+        problems.append(error(relative, 'missing <meta name="referrer" content="no-referrer">'))
+    for link in parsed.links:
+        message = _link_problem(link, relative, pages, out_dir)
+        if message:
+            problems.append(error(relative, f"line {link.line}: <{link.tag} {link.attribute}=\"{link.url}\">: {message}"))
+    return problems
+
+
+def _link_problem(link: _Link, relative: str, pages: dict[str, _ParsedPage], out_dir: Path) -> str:
+    parts = urlsplit(link.url)
+    scheme = parts.scheme.lower()
+    if scheme in ("http", "https") or link.url.startswith("//"):
+        return _remote_link_problem(link, parts.netloc)
+    if scheme == "data":
+        return "" if link.tag in ("img", "link") else "data: URL outside an image or icon"
+    if scheme == "mailto":
+        return "" if link.tag == "a" else "mailto: outside a link"
+    if scheme:
+        return f"URL scheme {scheme}: not allowed"
+    return _internal_link_problem(parts.path, parts.fragment, relative, pages, out_dir)
+
+
+def _remote_link_problem(link: _Link, host: str) -> str:
+    if link.tag != "a" or link.attribute != "href":
+        return f"loads from another host ({host})"
+    rel = set(link.rel.lower().split())
+    return "" if {"noopener", "noreferrer"} <= rel else 'link to another host without rel="noopener noreferrer"'
+
+
+def _internal_link_problem(path: str, fragment: str, relative: str, pages: dict[str, _ParsedPage], out_dir: Path) -> str:
+    if path.startswith("/"):
+        return "root-absolute path; the site may be served under a sub-path, use a relative link"
+    target = relative if not path else normpath(f"{dirname(relative)}/{unquote(path)}".lstrip("/"))
+    if target.startswith(".."):
+        return "points outside the site"
+    if path.endswith("/") or (out_dir / target).is_dir():
+        target = f"{target.rstrip('/')}/index.html"
+    if not (out_dir / target).is_file():
+        return f"internal link target {target} does not exist"
+    if fragment and target in pages and unquote(fragment) not in pages[target].ids:
+        return f"no element with id {fragment!r} in {target}"
+    return ""
+
+
+def _check_shipped_file(path: Path, out_dir: Path) -> list[Problem]:
+    if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+        return []
+    relative = path.relative_to(out_dir).as_posix()
+    content = path.read_text(encoding="utf-8", errors="replace")
+    problems = [error(relative, f"browser storage or cookie call: {match}") for match in sorted(set(STORAGE_CALL.findall(content)))]
+    if path.suffix.lower() == ".css" and CSS_REMOTE.search(content):
+        problems.append(error(relative, "CSS url() to another host, or an @import"))
+    return problems

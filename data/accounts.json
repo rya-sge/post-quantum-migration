@@ -1,0 +1,30 @@
+[
+  {
+    "handle": "VitalikButerin",
+    "name": "Vitalik Buterin",
+    "kind": "person",
+    "role": "Ethereum co-founder",
+    "orgs": [
+      "ethereum-foundation"
+    ],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://vitalik.eth.limo/",
+    "checked": "fixture"
+  },
+  {
+    "handle": "ethereum",
+    "name": "Ethereum",
+    "kind": "org",
+    "role": "Ethereum project account",
+    "orgs": [
+      "ethereum-foundation"
+    ],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://ethereum.org/",
+    "checked": "fixture"
+  }
+]
