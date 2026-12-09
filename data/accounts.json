@@ -1,30 +1,931 @@
 [
   {
-    "handle": "VitalikButerin",
-    "name": "Vitalik Buterin",
-    "kind": "person",
-    "role": "Ethereum co-founder",
-    "orgs": [
-      "ethereum-foundation"
+    "handle": "AleoHQ",
+    "name": "Aleo",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
     ],
+    "evidence": "https://aleo.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Algorand",
+    "name": "Algorand",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://algorand.co/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "AlgoFoundation",
+    "name": "Algorand Foundation",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "anssi_fr",
+    "name": "ANSSI (French national cybersecurity agency)",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-standards"
+    ],
+    "evidence": "https://cyber.gouv.fr/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "AnthropicAI",
+    "name": "Anthropic",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-cryptography-research"
+    ],
+    "evidence": "https://www.anthropic.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "anza_xyz",
+    "name": "Anza",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-solana"
+    ],
+    "evidence": "https://www.anza.xyz/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "aptoslabs",
+    "name": "Aptos Labs",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://aptoslabs.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "arc",
+    "name": "Arc (Circle's L1)",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.arc.network/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "avalabs",
+    "name": "Ava Labs",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.avalabs.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "avax",
+    "name": "Avalanche",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.avax.network/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "aztecnetwork",
+    "name": "Aztec",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
     "topics": [
       "pq-ethereum"
     ],
-    "evidence": "https://vitalik.eth.limo/",
-    "checked": "fixture"
+    "evidence": "https://aztec.network/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "base",
+    "name": "Base",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://www.base.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "BitBoxSwiss",
+    "name": "BitBox (Shift Crypto)",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-wallets-custody"
+    ],
+    "evidence": "https://bitbox.swiss/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Blockstream",
+    "name": "Blockstream",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-bitcoin"
+    ],
+    "evidence": "https://blockstream.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "BlockstreamJade",
+    "name": "Blockstream Jade",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-wallets-custody"
+    ],
+    "evidence": "https://blockstream.com/jade/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "BNBChain",
+    "name": "BNB Chain",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.bnbchain.org/en",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Cardano",
+    "name": "Cardano",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://cardano.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Cardano_CF",
+    "name": "Cardano Foundation",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://cardanofoundation.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "chainlink",
+    "name": "Chainlink",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-oracles-bridges"
+    ],
+    "evidence": "https://chain.link/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "circle",
+    "name": "Circle",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-oracles-bridges"
+    ],
+    "evidence": "https://www.circle.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "cloudflare",
+    "name": "Cloudflare",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-cryptography-research"
+    ],
+    "evidence": "https://www.cloudflare.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "cosmos",
+    "name": "Cosmos",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://cosmos.network/",
+    "checked": "2026-12-09"
   },
   {
     "handle": "ethereum",
     "name": "Ethereum",
     "kind": "org",
-    "role": "Ethereum project account",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://blog.ethereum.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "ethereumfndn",
+    "name": "Ethereum Foundation",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://blog.ethereum.org/2026/12/08/pqai-2",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "FINMA_media",
+    "name": "FINMA (Swiss Financial Market Supervisory Authority)",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-standards"
+    ],
+    "evidence": "https://www.finma.ch/en/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "hedera",
+    "name": "Hedera",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://hedera.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "hyperliquidx",
+    "name": "Hyperliquid",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://hyperliquid.xyz/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "jump_",
+    "name": "Jump Crypto (Firedancer)",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-solana"
+    ],
+    "evidence": "https://jumpcrypto.com/firedancer/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "LayerZero_Core",
+    "name": "LayerZero",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-oracles-bridges"
+    ],
+    "evidence": "https://layerzero.network/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "leanEthereum",
+    "name": "Lean Ethereum",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://leanroadmap.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Ledger",
+    "name": "Ledger",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-wallets-custody"
+    ],
+    "evidence": "https://www.ledger.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "monad",
+    "name": "Monad",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.monad.xyz/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Mysten_Labs",
+    "name": "Mysten Labs",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.mystenlabs.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "nearprotocol",
+    "name": "NEAR Protocol",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.near.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "NIST",
+    "name": "NIST",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-standards"
+    ],
+    "evidence": "https://www.nist.gov/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Optimism",
+    "name": "Optimism",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://www.optimism.io/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Polkadot",
+    "name": "Polkadot",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://polkadot.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "0xPolygon",
+    "name": "Polygon",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://polygon.technology/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "provablehq",
+    "name": "Provable",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://provable.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "PythNetwork",
+    "name": "Pyth Network",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-oracles-bridges"
+    ],
+    "evidence": "https://www.pyth.network/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "qrledger",
+    "name": "QRL (Quantum Resistant Ledger)",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.theqrl.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Ripple",
+    "name": "Ripple",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://ripple.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "SolanaFndn",
+    "name": "Solana Foundation",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-solana"
+    ],
+    "evidence": "https://github.com/solana-foundation",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Starknet",
+    "name": "Starknet",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.starknet.io/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "StarkWareLtd",
+    "name": "StarkWare",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://starkware.co/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "StellarOrg",
+    "name": "Stellar Development Foundation",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://stellar.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "SuiNetwork",
+    "name": "Sui",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.sui.io/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "SuiFoundation",
+    "name": "Sui Foundation",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.sui.io/blog/making-sui-quantum-ready",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "tangem",
+    "name": "Tangem",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-wallets-custody"
+    ],
+    "evidence": "https://tangem.com/en/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "tezos",
+    "name": "Tezos",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://tezos.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "trailofbits",
+    "name": "Trail of Bits",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-cryptography-research"
+    ],
+    "evidence": "https://www.trailofbits.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "trezor",
+    "name": "Trezor",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-wallets-custody"
+    ],
+    "evidence": "https://trezor.io/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "ncsc",
+    "name": "UK National Cyber Security Centre (NCSC)",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-standards"
+    ],
+    "evidence": "https://www.ncsc.gov.uk/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "CISAgov",
+    "name": "US Cybersecurity and Infrastructure Security Agency (CISA)",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-standards"
+    ],
+    "evidence": "https://www.cisa.gov/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "nsagov",
+    "name": "US National Security Agency (NSA)",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-standards"
+    ],
+    "evidence": "https://www.nsa.gov/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Web3foundation",
+    "name": "Web3 Foundation",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://web3.foundation/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "wormhole",
+    "name": "Wormhole",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-oracles-bridges"
+    ],
+    "evidence": "https://wormhole.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "XRPLF",
+    "name": "XRPL Foundation",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://xrpl.org/community",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "zcash",
+    "name": "Zcash",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://z.cash/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "alinush",
+    "name": "Alin Tomescu",
+    "kind": "person",
+    "role": "Cryptographer, author of AIP-137 at Aptos Labs",
+    "orgs": [
+      "aptos-labs"
+    ],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://alinush.github.io/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "darosior",
+    "name": "Antoine Poinsot",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-bitcoin"
+    ],
+    "evidence": "https://github.com/darosior",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "asanso",
+    "name": "Antonio Sanso",
+    "kind": "person",
+    "role": "Cryptography researcher at Ethereum Foundation",
     "orgs": [
       "ethereum-foundation"
     ],
     "topics": [
       "pq-ethereum"
     ],
-    "evidence": "https://ethereum.org/",
-    "checked": "fixture"
+    "evidence": "https://blog.intothesymmetry.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "bwesterb",
+    "name": "Bas Westerbaan",
+    "kind": "person",
+    "role": "Post-quantum research at Cloudflare",
+    "orgs": [
+      "cloudflare"
+    ],
+    "topics": [
+      "pq-cryptography-research"
+    ],
+    "evidence": "https://github.com/bwesterb",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "ChrisPeikert",
+    "name": "Chris Peikert",
+    "kind": "person",
+    "role": "Chief Scientific Officer at Algorand",
+    "orgs": [
+      "algorand"
+    ],
+    "topics": [
+      "pq-cryptography-research",
+      "pq-other-chains"
+    ],
+    "evidence": "https://web.eecs.umich.edu/~cpeikert/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Khovr",
+    "name": "Dmitry Khovratovich",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://leanroadmap.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "el33th4xor",
+    "name": "Emin Gün Sirer",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://www.cs.cornell.edu/people/egs/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "Ethan_Heilman",
+    "name": "Ethan Heilman",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-bitcoin"
+    ],
+    "evidence": "https://www.ethanheilman.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "1HowardWu",
+    "name": "Howard Wu",
+    "kind": "person",
+    "role": "Founder at Provable",
+    "orgs": [
+      "provable"
+    ],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "evidence": "https://github.com/howardwu",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "cryptoquick",
+    "name": "Hunter Beast",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-bitcoin"
+    ],
+    "evidence": "https://cryptoquick.com/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "secparam",
+    "name": "Ian Miers",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-cryptography-research"
+    ],
+    "evidence": "https://github.com/imichaelmiers",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "isabelfoxenduke",
+    "name": "Isabel Foxen Duke",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-bitcoin"
+    ],
+    "evidence": "https://github.com/Isabelfoxenduke",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "lopp",
+    "name": "Jameson Lopp",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-bitcoin"
+    ],
+    "evidence": "https://www.lopp.net/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "n1ckler",
+    "name": "Jonas Nick",
+    "kind": "person",
+    "role": "Director of Research at Blockstream",
+    "orgs": [
+      "blockstream"
+    ],
+    "topics": [
+      "pq-bitcoin"
+    ],
+    "evidence": "https://nickler.ninja/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "drakefjustin",
+    "name": "Justin Drake",
+    "kind": "person",
+    "role": "Researcher at Ethereum Foundation",
+    "orgs": [
+      "ethereum-foundation"
+    ],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://leanroadmap.org/",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "tcoratger",
+    "name": "Thomas Coratger",
+    "kind": "person",
+    "role": "Researcher at Ethereum Foundation",
+    "orgs": [
+      "ethereum-foundation"
+    ],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://github.com/tcoratger",
+    "checked": "2026-12-09"
+  },
+  {
+    "handle": "VitalikButerin",
+    "name": "Vitalik Buterin",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-ethereum"
+    ],
+    "evidence": "https://leanroadmap.org/",
+    "checked": "2026-12-09"
   }
 ]

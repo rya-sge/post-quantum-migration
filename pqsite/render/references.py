@@ -1,11 +1,121 @@
-"""The global References page, `references.html`. Phase 1 stub."""
+"""The global References page, `references.html`: every source of every section, and where it is cited.
+
+Grouped by reference file in the nav order (plan pq-roadmap-site §3.6, #D7). "Cited on" is read from the
+pages the other groups render, so it always matches the reference lists those pages show.
+"""
 
 from __future__ import annotations
 
-from ..sitedata import Site
-from .base import PageContext, coming_soon, page
+import re
+
+from ..sitedata import CATEGORY_TITLES, REFERENCE_PREFIXES, Site
+from .base import REFERENCE_KIND_LABELS, PageContext, esc, external_link, page
+
+PAGE_PATH = "references.html"
+
+# Reference file -> section heading, in the nav order: the eight categories, then the reader sections.
+SECTION_TITLES: dict[str, str] = {
+    **CATEGORY_TITLES,
+    "guidance": "Guidance and regulation",
+    "timeline": "Timeline",
+    "learn": "Learn",
+    "algorithms": "Algorithms",
+    "terms": "Terms",
+}
+
+KIND_EXPLANATIONS = (
+    ("official", "the organisation's own blog, documentation, security page or press release"),
+    ("x", "a post on X by the organisation or one of its people"),
+    ("code", "source code, a pull request or an issue in the project's own repository"),
+    ("paper", "a research paper or a standard"),
+    ("media", "a news report: a lead to the primary source, never the basis of a status"),
+    ("third-party", "someone else's analysis of the organisation: a lead only"),
+)
+
+CITED_REF_LINK = re.compile(r'href="#ref-([^"]+)"')
+PAGE_TITLE = re.compile(r"<h1>(.*?)</h1>", re.DOTALL)
 
 
 def render(site: Site) -> dict[str, str]:
-    ctx = PageContext("references.html")
-    return {ctx.path: page("References", coming_soon("The global reference list"), site, ctx)}
+    ctx = PageContext(PAGE_PATH)
+    citing_pages = _pages_citing_each_reference(site)
+    body = [_intro(site, ctx)]
+    for file_name, ref_ids in _references_by_file(site):
+        body.append(_section(file_name, ref_ids, site, citing_pages, ctx))
+    return {ctx.path: page("References", "\n".join(body), site, ctx)}
+
+
+def _pages_citing_each_reference(site: Site) -> dict[str, list[tuple[str, str]]]:
+    """Reference id -> [(page path, page title)] of every other page whose reference list holds it."""
+    from . import PAGES  # imported here: the registry imports this module
+
+    citing: dict[str, list[tuple[str, str]]] = {}
+    for group, render_group in PAGES.items():
+        if group == "references":
+            continue
+        for path, page_html in sorted(render_group(site).items()):
+            title_match = PAGE_TITLE.search(page_html)
+            title = title_match.group(1).strip() if title_match else path
+            for ref_id in dict.fromkeys(CITED_REF_LINK.findall(page_html)):
+                citing.setdefault(ref_id, []).append((path, title))
+    return citing
+
+
+def _references_by_file(site: Site) -> list[tuple[str, list[str]]]:
+    """(reference file, its reference ids in id order), the files in section order, unknown files last."""
+    by_file: dict[str, list[str]] = {}
+    for ref_id, file_name in site.ref_files.items():
+        by_file.setdefault(file_name, []).append(ref_id)
+    order = list(SECTION_TITLES) + sorted(set(by_file) - set(SECTION_TITLES))
+    return [(file_name, sorted(by_file[file_name])) for file_name in order if by_file.get(file_name)]
+
+
+def _intro(site: Site, ctx: PageContext) -> str:
+    kinds = "\n".join(
+        f'<li><span class="kind kind-{esc(kind)}">{esc(REFERENCE_KIND_LABELS[kind])}</span>: {esc(meaning)}</li>'
+        for kind, meaning in KIND_EXPLANATIONS
+    )
+    sections = " · ".join(
+        f'<a href="#section-{esc(file_name)}">{esc(SECTION_TITLES.get(file_name, file_name))}</a>'
+        for file_name, _ in _references_by_file(site)
+    )
+    return (
+        f"<p>Every source the site cites ({len(site.refs)} references), grouped by the section whose data cites it. "
+        "Each entry links to the source and back to the pages that cite it. A source cited in several sections "
+        "can appear once in each.</p>\n"
+        "<p>Each reference is marked with its kind:</p>\n"
+        f'<ul class="kinds">\n{kinds}\n</ul>\n'
+        "<p>A status on this site rests on primary sources (official, X, code, paper). Media reports and "
+        "third-party analyses are leads: they are listed when they add context, never as the only basis of a "
+        "status. Links to sources leave this site.</p>\n"
+        f'<p class="sections">Sections: {sections}</p>'
+    )
+
+
+def _section(file_name: str, ref_ids: list[str], site: Site, citing_pages: dict, ctx: PageContext) -> str:
+    title = SECTION_TITLES.get(file_name, file_name)
+    prefix = REFERENCE_PREFIXES.get(file_name, "")
+    items = "\n".join(_reference_item(ref_id, site.refs[ref_id], citing_pages.get(ref_id, []), ctx) for ref_id in ref_ids)
+    prefix_note = f' <span class="ref-id">({esc(prefix)}-…, {len(ref_ids)})</span>' if prefix else ""
+    return (
+        f'<section class="references" id="section-{esc(file_name)}">\n'
+        f"<h2>{esc(title)}{prefix_note}</h2>\n<ul>\n{items}\n</ul>\n</section>"
+    )
+
+
+def _reference_item(ref_id: str, ref: dict, cited_on: list[tuple[str, str]], ctx: PageContext) -> str:
+    parts = [external_link(ref.get("url", ""), esc(ref.get("title") or ref_id))]
+    parts += [esc(ref[key]) for key in ("publisher", "date") if ref.get(key)]
+    kind = ref.get("kind", "")
+    if kind:
+        parts.append(f'<span class="kind kind-{esc(kind)}">{esc(REFERENCE_KIND_LABELS.get(kind, kind))}</span>')
+    if ref.get("accessed"):
+        parts.append(f"accessed {esc(ref['accessed'])}")
+    if cited_on:
+        links = ", ".join(
+            f'<a href="{esc(ctx.link(path))}#ref-{esc(ref_id)}">{title}</a>' for path, title in cited_on
+        )
+        cited = f'<br><span class="cited-on">Cited on: {links}</span>'
+    else:
+        cited = '<br><span class="cited-on muted">Not cited on any page yet.</span>'
+    return f'<li id="ref-{esc(ref_id)}"><span class="ref-id">{esc(ref_id)}</span> {", ".join(parts)}{cited}</li>'
