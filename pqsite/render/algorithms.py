@@ -1,20 +1,153 @@
-"""The Algorithms section: `algorithms/index.html` and one page per algorithm id. Phase 1 stub."""
+"""The Algorithms section (plan D5): `algorithms/index.html` grouped by family, and one page per algorithm id.
+
+"Who uses it" is derived from the category data through `Site.users_of`, never typed by hand.
+"""
 
 from __future__ import annotations
 
-from ..sitedata import Site
-from .base import PageContext, coming_soon, esc, page
+from ..sitedata import CATEGORY_TITLES, Site
+from .base import PageContext, esc, page, ref_list, text_with_refs
+
+# Index groups, in reading order: the post-quantum families, then the classical schemes being replaced.
+POST_QUANTUM_FAMILIES = {
+    "lattice": "Lattice-based",
+    "hash-based": "Hash-based signatures",
+    "code-based": "Code-based",
+    "hash-based-proofs": "Hash-based proof systems",
+    "fhe": "Fully homomorphic encryption",
+}
+CLASSICAL_FAMILIES = {
+    "classical-ecc": "Elliptic-curve signatures",
+    "classical-pairing": "Pairing-based curves and signatures",
+    "classical-rsa": "RSA",
+}
+FACT_LABELS = (
+    ("aka", "Also known as"),
+    ("standard", "Standard"),
+    ("status", "Status"),
+    ("use", "Used for"),
+)
 
 
 def render(site: Site) -> dict[str, str]:
-    pages = {}
-    index_ctx = PageContext("algorithms/index.html")
-    links = "".join(
-        f'<li><a href="{index_ctx.link(f"algorithms/{esc(algo_id)}.html")}">{esc(algorithm.get("name", algo_id))}</a></li>'
-        for algo_id, algorithm in site.algorithms.items()
-    )
-    pages[index_ctx.path] = page("Algorithms", f"<ul>{links}</ul>\n{coming_soon('The Algorithms section')}", site, index_ctx)
+    pages = {"algorithms/index.html": _index_page(site)}
     for algo_id, algorithm in site.algorithms.items():
-        ctx = PageContext(f"algorithms/{algo_id}.html")
-        pages[ctx.path] = page(algorithm.get("name", algo_id), coming_soon("This page"), site, ctx)
+        pages[f"algorithms/{algo_id}.html"] = _algorithm_page(algo_id, algorithm, site)
     return pages
+
+
+# --- the index -------------------------------------------------------------------------------
+
+
+def _index_page(site: Site) -> str:
+    ctx = PageContext("algorithms/index.html")
+    post_quantum = {algo_id: a for algo_id, a in site.algorithms.items() if not a.get("classical")}
+    classical = {algo_id: a for algo_id, a in site.algorithms.items() if a.get("classical")}
+    sections = [
+        "<p>The post-quantum schemes the projects on this site use or plan to use, grouped by the mathematics "
+        "their security rests on, then the classical schemes they replace. Each page gives the standard, the sizes, "
+        "what a quantum computer does to the scheme, and which projects use it, taken from the status data.</p>",
+        "<h2>Post-quantum</h2>",
+        _family_groups(post_quantum, POST_QUANTUM_FAMILIES, site, ctx),
+        '<h2 id="classical">Classical schemes being replaced</h2>',
+        "<p>These rest on factoring or on discrete logarithms, which Shor's algorithm solves on a large enough "
+        "quantum computer.</p>",
+        _family_groups(classical, CLASSICAL_FAMILIES, site, ctx),
+    ]
+    return page("Algorithms", "\n".join(sections), site, ctx)
+
+
+def _family_groups(algorithms: dict[str, dict], family_titles: dict[str, str], site: Site, ctx: PageContext) -> str:
+    known = list(family_titles)
+    unknown = sorted({a.get("family", "") for a in algorithms.values()} - set(known))
+    groups = []
+    for family in known + unknown:
+        members = [(algo_id, a) for algo_id, a in algorithms.items() if a.get("family", "") == family]
+        if not members:
+            continue
+        title = family_titles.get(family) or (family.replace("-", " ").capitalize() if family else "Other")
+        items = "".join(_index_item(algo_id, a, site, ctx) for algo_id, a in members)
+        groups.append(f"<h3>{esc(title)}</h3>\n<ul class=\"algorithm-list\">{items}</ul>")
+    return "\n".join(groups)
+
+
+def _index_item(algo_id: str, algorithm: dict, site: Site, ctx: PageContext) -> str:
+    name = esc(algorithm.get("name", algo_id))
+    aka = f" ({esc(algorithm['aka'])})" if algorithm.get("aka") else ""
+    standard = f": {esc(algorithm['standard'])}" if algorithm.get("standard") else ""
+    user_count = len(site.users_of(algo_id))
+    used = f' <span class="muted">used by {user_count} {"entry" if user_count == 1 else "entries"}</span>' if user_count else ""
+    return f'<li><a href="{ctx.link(f"algorithms/{esc(algo_id)}.html")}">{name}</a>{aka}{standard}{used}</li>'
+
+
+# --- one algorithm ---------------------------------------------------------------------------
+
+
+def _algorithm_page(algo_id: str, algorithm: dict, site: Site) -> str:
+    ctx = PageContext(f"algorithms/{algo_id}.html")
+    group = "classical scheme being replaced" if algorithm.get("classical") else "post-quantum scheme"
+    family = (CLASSICAL_FAMILIES | POST_QUANTUM_FAMILIES).get(algorithm.get("family", ""), algorithm.get("family", ""))
+    sections = [
+        f'<p class="kind-of">{esc(group.capitalize())}{": " + esc(family) if family else ""}. '
+        f'<a href="{ctx.link("algorithms/index.html")}">All algorithms</a></p>',
+        _facts(algorithm),
+        _summary(algorithm, site, ctx),
+        _sizes(algorithm),
+        _users(algo_id, algorithm, site, ctx),
+        ref_list(site, ctx),
+    ]
+    return page(algorithm.get("name", algo_id), "\n".join(section for section in sections if section), site, ctx)
+
+
+def _facts(algorithm: dict) -> str:
+    rows = "".join(
+        f'<tr><th scope="row">{esc(label)}</th><td>{esc(algorithm[key])}</td></tr>'
+        for key, label in FACT_LABELS
+        if algorithm.get(key)
+    )
+    return f'<table class="facts"><tbody>{rows}</tbody></table>' if rows else ""
+
+
+def _summary(algorithm: dict, site: Site, ctx: PageContext) -> str:
+    if not algorithm.get("summary"):
+        return ""
+    return f"<h2>In short</h2>\n<p>{text_with_refs({'text': algorithm['summary'], 'refs': algorithm.get('refs', [])}, site, ctx)}</p>"
+
+
+def _sizes(algorithm: dict) -> str:
+    sizes = algorithm.get("sizes") or {}
+    if not sizes:
+        return ""
+    rows = "".join(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td></tr>' for label, value in sizes.items())
+    return (
+        '<h2>Sizes</h2>\n<div class="table-scroll"><table class="sizes">'
+        '<thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>"
+    )
+
+
+def _users(algo_id: str, algorithm: dict, site: Site, ctx: PageContext) -> str:
+    users = site.users_of(algo_id)
+    how = "sign with it today" if algorithm.get("classical") else "use it, test it or plan to use it"
+    heading = "<h2>Who uses it</h2>"
+    if not users:
+        return f'{heading}\n<p class="muted">No project on this site lists it.</p>'
+    by_category: dict[str, list[dict]] = {}
+    for category_id, entry in users:
+        by_category.setdefault(category_id, []).append(entry)
+    groups = []
+    for category_id in [c for c in CATEGORY_TITLES if c in by_category] + [c for c in by_category if c not in CATEGORY_TITLES]:
+        category_title = (site.categories.get(category_id) or {}).get("title") or CATEGORY_TITLES.get(category_id, category_id)
+        items = "".join(_user_item(category_id, entry, ctx) for entry in by_category[category_id])
+        groups.append(
+            f'<h3><a href="{ctx.link(f"{esc(category_id)}.html")}">{esc(category_title)}</a></h3>\n<ul>{items}</ul>'
+        )
+    count = len(users)
+    intro = f"<p>{count} {'entry' if count == 1 else 'entries'} on this site {how}, from the status data.</p>"
+    return "\n".join([heading, intro] + groups)
+
+
+def _user_item(category_id: str, entry: dict, ctx: PageContext) -> str:
+    target = ctx.link(f"{esc(category_id)}.html") + f"#e-{esc(entry.get('id', ''))}"
+    params = f' <span class="params">{esc(entry["params"])}</span>' if entry.get("params") else ""
+    return f'<li><a href="{target}">{esc(entry.get("name", entry.get("id", "")))}</a>{params}</li>'

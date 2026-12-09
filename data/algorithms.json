@@ -2,274 +2,417 @@
   {
     "id": "ml-kem",
     "name": "ML-KEM",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "aka": "CRYSTALS-Kyber",
+    "standard": "FIPS 203",
+    "status": "final standard (Aug 2024)",
+    "family": "lattice",
+    "use": "key encapsulation (KEM)",
+    "sizes": {
+      "ML-KEM-512": "encapsulation key 800 B, ciphertext 768 B",
+      "ML-KEM-768": "encapsulation key 1,184 B, ciphertext 1,088 B",
+      "ML-KEM-1024": "encapsulation key 1,568 B, ciphertext 1,568 B",
+      "shared secret": "32 B (all parameter sets)"
+    },
+    "summary": "ML-KEM lets two parties agree on a shared secret key over an open network; it replaces elliptic-curve Diffie-Hellman, not signatures [[AL-001]]. Its security rests on the module learning-with-errors (MLWE) problem over structured lattices, for which no efficient classical or quantum algorithm is known [[AL-001]]. It is already deployed in hybrid form (X25519MLKEM768) in TLS. On blockchains it protects links between nodes and the infrastructure around wallets and custody, not transactions.",
+    "refs": [
+      "AL-001"
+    ],
     "classical": false
   },
   {
     "id": "ml-dsa",
     "name": "ML-DSA",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "aka": "CRYSTALS-Dilithium",
+    "standard": "FIPS 204",
+    "status": "final standard (Aug 2024)",
+    "family": "lattice",
+    "use": "signature",
+    "sizes": {
+      "ML-DSA-44": "public key 1,312 B, signature 2,420 B",
+      "ML-DSA-65": "public key 1,952 B, signature 3,309 B",
+      "ML-DSA-87": "public key 2,592 B, signature 4,627 B"
+    },
+    "summary": "ML-DSA is NIST's general-purpose post-quantum signature scheme, built with the Fiat-Shamir-with-aborts technique [[AL-002]]. Its security rests on module lattice problems (MLWE and a variant of module SIS), believed hard for quantum computers too [[AL-002]]. Its keys and signatures are tens of times larger than ECDSA's 33-byte keys and 64-byte signatures, which costs block space and fees on a chain. The three parameter sets target NIST security categories 2, 3 and 5 [[AL-002]].",
+    "refs": [
+      "AL-002"
+    ],
     "classical": false
   },
   {
     "id": "slh-dsa",
     "name": "SLH-DSA",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "aka": "SPHINCS+",
+    "standard": "FIPS 205",
+    "status": "final standard (Aug 2024)",
+    "family": "hash-based",
+    "use": "signature",
+    "sizes": {
+      "128s / 128f": "public key 32 B, signature 7,856 B (s) or 17,088 B (f)",
+      "192s / 192f": "public key 48 B, signature 16,224 B (s) or 35,664 B (f)",
+      "256s / 256f": "public key 64 B, signature 29,792 B (s) or 49,856 B (f)"
+    },
+    "summary": "SLH-DSA is a stateless hash-based signature: a hypertree of Merkle trees of one-time and few-time keys, so the signer keeps no counter [[AL-003]] [[AL-004]]. Its security rests only on properties of the hash function (SHA-2 or SHAKE), the most conservative assumption among the standards [[AL-003]]. A quantum computer only speeds up generic hash search (Grover), which the parameter sets already account for [[AL-005]]. The price is size: keys are tiny but signatures run from about 7.8 KB to 50 KB; the \"s\" sets are small and slow to sign, the \"f\" sets fast and larger [[AL-003]].",
+    "refs": [
+      "AL-003",
+      "AL-004",
+      "AL-005"
+    ],
     "classical": false
   },
   {
     "id": "fn-dsa",
-    "name": "FN-DSA (Falcon)",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "name": "FN-DSA",
+    "aka": "Falcon",
+    "standard": "FIPS 206 (draft, not yet published)",
+    "status": "selected by NIST; standard pending",
+    "family": "lattice",
+    "use": "signature",
+    "sizes": {
+      "Falcon-512": "public key 897 B, signature 666 B",
+      "Falcon-1024": "public key 1,793 B, signature 1,280 B"
+    },
+    "summary": "FN-DSA is the NIST name for Falcon, a hash-and-sign signature over NTRU lattices [[AL-006]]. It has the smallest public key plus signature of the selected post-quantum signatures, which makes it attractive for blockchains [[AL-006]]. Its security rests on the short integer solution problem over NTRU lattices; signing needs Gaussian sampling with floating-point arithmetic, which is hard to implement in constant time [[AL-006]]. The FIPS 206 standard was still not public on 9 Dec 2026 [[AL-007]].",
+    "refs": [
+      "AL-006",
+      "AL-007"
+    ],
     "classical": false
   },
   {
     "id": "hqc",
     "name": "HQC",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "aka": "Hamming Quasi-Cyclic",
+    "standard": "expected FIPS 207 (pending)",
+    "status": "selected by NIST in March 2025 as a backup KEM; standard pending",
+    "family": "code-based",
+    "use": "key encapsulation (KEM)",
+    "sizes": {
+      "HQC-1": "encapsulation key 2,241 B, ciphertext 4,433 B",
+      "HQC-3": "encapsulation key 4,514 B, ciphertext 8,978 B",
+      "HQC-5": "encapsulation key 7,237 B, ciphertext 14,421 B",
+      "shared secret": "32 B"
+    },
+    "summary": "HQC is a key-encapsulation mechanism that NIST selected as a backup to ML-KEM [[AL-008]]. Its security rests on decoding random quasi-cyclic codes, a different mathematical family from lattices, so a break of ML-KEM would not carry over [[AL-008]] [[AL-009]]. Its keys and ciphertexts are larger than ML-KEM's [[AL-009]]. No blockchain uses it yet.",
+    "refs": [
+      "AL-008",
+      "AL-009"
+    ],
     "classical": false
   },
   {
     "id": "xmss",
     "name": "XMSS",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "aka": "eXtended Merkle Signature Scheme",
+    "standard": "RFC 8391; NIST SP 800-208",
+    "status": "standardised (RFC 2018, NIST 2020)",
+    "family": "hash-based",
+    "use": "signature (stateful)",
+    "sizes": {
+      "XMSS-SHA2_10_256": "public key 64 B (68 B with its type code), signature 2,500 B, 2^10 signatures per key",
+      "XMSS-SHA2_20_256": "public key 64 B (68 B with its type code), signature 2,820 B, 2^20 signatures per key"
+    },
+    "summary": "XMSS signs with WOTS+ one-time keys whose public keys are the leaves of a Merkle tree; the tree's root is the public key [[AL-010]]. Its security rests only on the hash function [[AL-010]]. It is stateful: the signer must never use a one-time key twice, so the key's state must be stored and protected against rollback or cloning [[AL-011]]. QRL has used XMSS since 2018, and Ethereum's validator plan uses an XMSS variant (leanXMSS) [[AL-012]].",
+    "refs": [
+      "AL-010",
+      "AL-011",
+      "AL-012"
+    ],
     "classical": false
   },
   {
     "id": "lms",
     "name": "LMS",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "aka": "Leighton-Micali Signatures",
+    "standard": "RFC 8554; NIST SP 800-208",
+    "status": "standardised (RFC 2019, NIST 2020)",
+    "family": "hash-based",
+    "use": "signature (stateful)",
+    "sizes": {
+      "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8": "public key 56 B, signature 1,452 B, 2^10 signatures per key"
+    },
+    "summary": "LMS is a stateful hash-based signature, a Merkle tree of Leighton-Micali one-time keys, standardised alongside XMSS [[AL-013]] [[AL-011]]. Its security rests only on SHA-256 or SHAKE [[AL-013]]. Like XMSS it needs careful state management, so NIST recommends it mainly for uses such as firmware signing, where the signer is a controlled device [[AL-011]]. On this site it appears in hardware security modules and secure firmware.",
+    "refs": [
+      "AL-013",
+      "AL-011"
+    ],
     "classical": false
   },
   {
     "id": "shrincs",
     "name": "SHRINCS",
     "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "standard": "proposal (Delving Bitcoin design, 7 Dec 2026)",
+    "status": "proposed for Bitcoin; not standardised",
+    "family": "hash-based",
+    "use": "signature",
+    "sizes": {
+      "signature": "about 548 to 5,777 B, depending on the spending path (design of 7 Dec 2026)"
+    },
+    "summary": "SHRINCS is a hash-based signature scheme designed for Bitcoin, from the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-014]]. The 7 Dec 2026 \"Design for a Bitcoin cryptography upgrade\" makes SHRINCS the mandatory spending path of a new output type, with signatures from about 548 to 5,777 bytes [[AL-015]]. Its security rests only on hash functions, like Bitcoin's own proof of work [[AL-014]]. It is not a NIST standard.",
+    "refs": [
+      "AL-014",
+      "AL-015"
+    ],
     "classical": false
   },
   {
     "id": "hash-based-other",
     "name": "Other hash-based signatures",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "aka": "Lamport, WOTS, Bonsai, leanSPHINCS, leanXMSS, Ax",
+    "standard": "various (no single standard)",
+    "status": "chain-specific designs and proposals",
+    "family": "hash-based",
+    "use": "signature",
+    "sizes": {
+      "Lamport one-time": "about 8 KB signature and 16 KB public key at 256-bit hashes (one use per key)",
+      "WOTS+ (n = 32, w = 16)": "signature 2,144 B (67 chain values of 32 B), one use per key",
+      "others": "depend on the design; see each chain's page"
+    },
+    "summary": "This group collects hash-based signatures that are not XMSS, LMS, SLH-DSA or SHRINCS: one-time schemes such as Lamport and Winternitz (WOTS+), and chain-specific variants such as Zcash's Bonsai, Ethereum's leanSPHINCS and leanXMSS, and Solana's Ax [[AL-014]] [[AL-012]]. All rest only on the security of a hash function [[AL-010]]. One-time schemes must never sign twice with the same key, so they are used for single spends, vaults or as building blocks of larger trees [[AL-010]]. The parameters of each variant are on the chain's own page.",
+    "refs": [
+      "AL-014",
+      "AL-012",
+      "AL-010"
+    ],
     "classical": false
   },
   {
     "id": "hash-based-proofs",
-    "name": "Hash-based proof systems (STARK-style)",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "name": "Hash-based proof systems",
+    "aka": "STARKs and related",
+    "standard": "no single standard",
+    "status": "in production (rollups); proposed for consensus aggregation",
+    "family": "hash-based-proofs",
+    "use": "proof system",
+    "sizes": {
+      "proof": "tens to a few hundred KB, depending on the statement and the parameters"
+    },
+    "summary": "STARK-style proof systems prove that a computation was done correctly using only hash functions and error-correcting codes, with no trusted setup [[AL-016]]. Because they need no elliptic curves or pairings, they are believed to resist quantum computers, up to the generic Grover speed-up on hashing [[AL-016]] [[AL-005]]. Rollups use them to prove their state to Ethereum, and several chains plan to use them to aggregate many post-quantum signatures into one proof. A STARK verified on Ethereum inside an elliptic-curve SNARK wrapper (often over BN254) loses that property at the wrapper.",
+    "refs": [
+      "AL-016",
+      "AL-005"
+    ],
     "classical": false
   },
   {
     "id": "lattice-fhe",
-    "name": "Lattice-based FHE (TFHE)",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "name": "Lattice-based FHE",
+    "aka": "TFHE",
+    "standard": "no NIST standard",
+    "status": "in production (Zama)",
+    "family": "fhe",
+    "use": "encryption (fully homomorphic)",
+    "sizes": {
+      "note": "keys and ciphertexts far larger than classical ones; they depend on the parameter set"
+    },
+    "summary": "Fully homomorphic encryption lets a node compute on encrypted data without decrypting it; TFHE is a fast scheme for it based on the torus [[AL-017]]. Its security rests on the learning-with-errors problem over lattices, so data it encrypts today is not exposed to quantum attack [[AL-017]] [[AL-018]]. On this site it appears through Zama, whose confidential smart contracts use it; the signatures of the host chain remain a separate question.",
+    "refs": [
+      "AL-017",
+      "AL-018"
+    ],
     "classical": false
   },
   {
     "id": "ecdsa-secp256k1",
     "name": "ECDSA (secp256k1)",
     "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "standard": "SEC 2 (curve); FIPS 186-5 (ECDSA)",
+    "status": "classical; quantum-vulnerable",
+    "family": "classical-ecc",
+    "use": "signature",
+    "sizes": {
+      "public key": "33 B compressed (65 B uncompressed)",
+      "signature": "64 B (r, s), 71-72 B in DER encoding"
+    },
+    "summary": "ECDSA over the secp256k1 curve signs transactions on Bitcoin, Ethereum and most EVM chains [[AL-019]] [[AL-020]]. Its security rests on the elliptic-curve discrete logarithm problem, about 128-bit security against classical attackers. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]; a March 2026 estimate puts that at fewer than about 1,500 logical qubits for 256-bit curves [[AL-022]]. Any coin whose public key is visible on-chain is therefore exposed once such a machine exists.",
+    "refs": [
+      "AL-019",
+      "AL-020",
+      "AL-021",
+      "AL-022"
+    ],
     "classical": true
   },
   {
     "id": "ecdsa-p256",
     "name": "ECDSA (P-256)",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "aka": "secp256r1",
+    "standard": "FIPS 186-5; SP 800-186",
+    "status": "classical; NIST deprecates it after 2030 and disallows it after 2035",
+    "family": "classical-ecc",
+    "use": "signature",
+    "sizes": {
+      "public key": "33 B compressed (65 B uncompressed)",
+      "signature": "64 B (r, s)"
+    },
+    "summary": "ECDSA over NIST's P-256 curve is the standard signature of passkeys, secure elements, HSMs and TLS certificates [[AL-020]] [[AL-023]]. Its security rests on the elliptic-curve discrete logarithm problem. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. NIST plans to deprecate quantum-vulnerable signatures such as this one after 2030 and disallow them after 2035 [[AL-024]].",
+    "refs": [
+      "AL-020",
+      "AL-023",
+      "AL-021",
+      "AL-024"
+    ],
     "classical": true
   },
   {
     "id": "eddsa-ed25519",
     "name": "EdDSA (Ed25519)",
     "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "standard": "RFC 8032; FIPS 186-5",
+    "status": "classical; quantum-vulnerable",
+    "family": "classical-ecc",
+    "use": "signature",
+    "sizes": {
+      "public key": "32 B",
+      "signature": "64 B"
+    },
+    "summary": "Ed25519 is the EdDSA signature over the Edwards form of Curve25519, used by Solana, Stellar, Algorand, Cardano, TON, Sui and many validator sets [[AL-025]]. It is deterministic and easy to implement safely; its security rests on the elliptic-curve discrete logarithm problem [[AL-025]] [[AL-020]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. On chains where the address is the Ed25519 public key itself, every account is exposed from its creation.",
+    "refs": [
+      "AL-025",
+      "AL-020",
+      "AL-021"
+    ],
     "classical": true
   },
   {
     "id": "schnorr-secp256k1",
-    "name": "Schnorr (secp256k1)",
+    "name": "Schnorr (secp256k1, BIP-340)",
     "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "standard": "BIP-340",
+    "status": "classical; quantum-vulnerable",
+    "family": "classical-ecc",
+    "use": "signature",
+    "sizes": {
+      "public key": "32 B (x-only)",
+      "signature": "64 B"
+    },
+    "summary": "BIP-340 Schnorr signatures over secp256k1 sign Bitcoin's Taproot spends and allow key and signature aggregation [[AL-026]]. Their security rests on the elliptic-curve discrete logarithm problem on secp256k1 [[AL-026]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent.",
+    "refs": [
+      "AL-026",
+      "AL-021"
+    ],
     "classical": true
   },
   {
     "id": "bls12-381",
-    "name": "BLS12-381",
+    "name": "BLS signatures (BLS12-381)",
     "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "standard": "IETF CFRG drafts (BLS signatures, pairing-friendly curves)",
+    "status": "classical; quantum-vulnerable",
+    "family": "classical-pairing",
+    "use": "signature (aggregatable)",
+    "sizes": {
+      "public key": "48 B (in G1) or 96 B (in G2)",
+      "signature": "96 B (in G2) or 48 B (in G1); one aggregate signature for many signers"
+    },
+    "summary": "BLS signatures over the pairing-friendly BLS12-381 curve can be aggregated: thousands of validator signatures fold into one [[AL-027]] [[AL-028]]. That is why Ethereum, Avalanche, Tezos and other chains use them for consensus votes. Their security rests on discrete-logarithm problems in the curve's groups and in the pairing's target group, about 128-bit classically [[AL-028]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]], and post-quantum signatures do not aggregate this easily, which makes consensus the harder migration.",
+    "refs": [
+      "AL-027",
+      "AL-028",
+      "AL-021"
+    ],
     "classical": true
   },
   {
     "id": "bn254",
     "name": "BN254",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "aka": "alt_bn128",
+    "standard": "EIP-196, EIP-197 (Ethereum precompiles)",
+    "status": "classical; the Ethereum Foundation says to treat it as insecure (6 Dec 2026)",
+    "family": "classical-pairing",
+    "use": "pairing curve for SNARK proofs",
+    "sizes": {
+      "G1 point": "64 B (uncompressed encoding of EIP-196)",
+      "G2 point": "128 B",
+      "Groth16 proof": "256 B (two G1 points and one G2 point)"
+    },
+    "summary": "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-029]] [[AL-030]]. It was designed for about 128-bit security, but the extended tower number field sieve lowered its classical security to roughly 100 bits [[AL-031]]. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers [[AL-032]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]].",
+    "refs": [
+      "AL-029",
+      "AL-030",
+      "AL-031",
+      "AL-032",
+      "AL-021"
+    ],
     "classical": true
   },
   {
     "id": "rsa",
     "name": "RSA",
     "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "standard": "RFC 8017; FIPS 186-5",
+    "status": "classical; NIST deprecates it after 2030 and disallows it after 2035",
+    "family": "classical-rsa",
+    "use": "signature and encryption",
+    "sizes": {
+      "RSA-2048": "public key 256 B (modulus), signature 256 B",
+      "RSA-3072": "public key 384 B, signature 384 B"
+    },
+    "summary": "RSA signs and encrypts with a public modulus that is the product of two secret primes [[AL-033]] [[AL-020]]. Its security rests on the difficulty of factoring that modulus. Shor's algorithm factors it in polynomial time on a large enough quantum computer [[AL-021]]. Blockchains rarely use it, but it is everywhere around them (TLS certificates, HSMs, cloud key services); NIST plans to deprecate it after 2030 and disallow it after 2035 [[AL-024]].",
+    "refs": [
+      "AL-033",
+      "AL-020",
+      "AL-021",
+      "AL-024"
+    ],
     "classical": true
   },
   {
     "id": "sr25519",
-    "name": "Sr25519 (Schnorr over Ristretto25519)",
-    "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "name": "Sr25519",
+    "aka": "Schnorr over Ristretto25519",
+    "standard": "no formal standard (schnorrkel library)",
+    "status": "classical; quantum-vulnerable",
+    "family": "classical-ecc",
+    "use": "signature and VRF",
+    "sizes": {
+      "public key": "32 B",
+      "signature": "64 B"
+    },
+    "summary": "Sr25519 is a Schnorr signature over the Ristretto encoding of Curve25519, implemented in the schnorrkel library; it is the default account key of Polkadot and other Substrate chains [[AL-034]] [[AL-035]]. Its security rests on the elliptic-curve discrete logarithm problem on Curve25519 [[AL-035]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Substrate addresses encode the public key, so every account is exposed from its creation.",
+    "refs": [
+      "AL-034",
+      "AL-035",
+      "AL-021"
+    ],
     "classical": true
   },
   {
     "id": "bls12-377",
-    "name": "BLS12-377 (pairing-friendly curve)",
+    "name": "BLS12-377",
     "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "standard": "Zexe paper (curve definition)",
+    "status": "classical; quantum-vulnerable",
+    "family": "classical-pairing",
+    "use": "pairing curve for SNARKs and signatures",
+    "sizes": {
+      "G1 point": "48 B compressed",
+      "G2 point": "96 B compressed"
+    },
+    "summary": "BLS12-377 is a pairing-friendly curve designed in the Zexe paper so that a second curve can be built on top of it for recursive SNARK proofs [[AL-036]]. Aleo builds its account keys on an Edwards curve defined over it, and Celo uses it for BLS signatures. Its security rests on discrete-logarithm problems in its groups and pairing target group [[AL-036]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]].",
+    "refs": [
+      "AL-036",
+      "AL-021"
+    ],
     "classical": true
   },
   {
     "id": "ecdsa-stark-curve",
-    "name": "ECDSA over the STARK curve",
+    "name": "ECDSA (STARK curve)",
     "aka": "",
-    "standard": "",
-    "status": "",
-    "family": "",
-    "use": "",
-    "sizes": {},
-    "summary": "",
-    "refs": [],
+    "standard": "Starknet documentation (curve definition)",
+    "status": "classical; quantum-vulnerable",
+    "family": "classical-ecc",
+    "use": "signature",
+    "sizes": {
+      "public key": "one field element of about 252 bits (32 B)",
+      "signature": "two field elements (r, s), 64 B"
+    },
+    "summary": "Starknet's default account contracts sign with ECDSA over the STARK curve, an elliptic curve defined over Starknet's 252-bit prime field [[AL-037]]. Its security rests on the elliptic-curve discrete logarithm problem on that curve. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Starknet's proofs are hash-based, but accounts signing with this curve still have to migrate; account abstraction lets them change scheme.",
+    "refs": [
+      "AL-037",
+      "AL-021"
+    ],
     "classical": true
   }
 ]
