@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "CH-001",
+    "title": "ML-DSA-65 signing enabled on NEAR mainnet (on X)",
+    "publisher": "NEAR Protocol",
+    "date": "2026-07-20",
+    "url": "https://x.com/NEARProtocol/status/2091951343606862032",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-002",
+    "title": "NEAR hybrid post-quantum consensus in Q1 2027 (report of the official X post)",
+    "publisher": "PANews",
+    "date": "2026-12-09",
+    "url": "https://panews.io/articles/01a2568d-9c75-72ee-ba26-06ccf2048219",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-003",
+    "title": "NEP #645: post-quantum (ML-DSA) access keys",
+    "publisher": "NEAR Protocol",
+    "date": "2026",
+    "url": "https://github.com/near/neps/pull/645",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-004",
+    "title": "Bittensor protocol changes: quantum wallets (runtime 488)",
+    "publisher": "Taostats",
+    "date": "2026-11-05",
+    "url": "https://taostats.io/docs/concepts/protocol-changes/quantum-wallets",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-005",
+    "title": "Opentensor on Anthropic's lattice results and Bittensor's PQ wallets (on X)",
+    "publisher": "Opentensor Foundation",
+    "date": "2026-12",
+    "url": "https://x.com/opentensor/status/2127817185670070572",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-006",
+    "title": "Bittensor's const says TAO holders need not migrate to post-quantum wallets",
+    "publisher": "TAO Media",
+    "date": "2026-12-05",
+    "url": "https://www.tao.media/bittensors-const-says-tao-holders-need-not-migrate-to-post-quantum-wallets/",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-007",
+    "title": "How Algorand uses post-quantum signatures",
+    "publisher": "Algorand Foundation",
+    "date": "2026",
+    "url": "https://algorand.co/blog/how-algorand-uses-post-quantum-signatures",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-008",
+    "title": "Algorand post-quantum cryptography roadmap",
+    "publisher": "Algorand Foundation",
+    "date": "2026",
+    "url": "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-009",
+    "title": "QRL 2.0 (Project Zond)",
+    "publisher": "The QRL Foundation",
+    "date": "",
+    "url": "https://www.theqrl.org/2/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-010",
+    "title": "Celebrating 8 years of QRL",
+    "publisher": "The QRL Foundation",
+    "date": "2026-06",
+    "url": "https://www.theqrl.org/blog/celebrating-8-years/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-011",
+    "title": "Circle launches Arc mainnet",
+    "publisher": "Circle",
+    "date": "2026-09-16",
+    "url": "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-012",
+    "title": "Circle's Post-Quantum Security Roadmap (whitepaper)",
+    "publisher": "Circle",
+    "date": "2026-05-30",
+    "url": "https://community.arc.io/public/blogs/circles-post-quantum-security-roadmap-securing-blockchains-smart-contracts-and-digital-assets-for-the-quantum-era-2026-05-30",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-013",
+    "title": "The quantum gap is closing",
+    "publisher": "Circle",
+    "date": "2026-12-03",
+    "url": "https://www.circle.com/blog/the-quantum-gap-is-closing",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-014",
+    "title": "Which blockchains are preparing for the post-quantum era: Circle, Polygon, Solana and more",
+    "publisher": "crypto.news",
+    "date": "2026-12-03",
+    "url": "https://crypto.news/which-blockchains-are-preparing-for-the-post-quantum-era-circle-polygon-solana-and-more/",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-015",
+    "title": "Circle announces founding validator cohort for Arc",
+    "publisher": "Circle",
+    "date": "2026-09",
+    "url": "https://www.circle.com/pressroom/circle-announces-founding-validator-cohort-and-major-integrations-for-arc-ahead-of-september-16-mainnet-launch",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-016",
+    "title": "Solana is going post-quantum",
+    "publisher": "Solana Foundation",
+    "date": "2026-12-03",
+    "url": "https://solana.com/news/solana-is-going-post-quantum",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-017",
+    "title": "Solana's post-quantum path in the AI era",
+    "publisher": "Anza",
+    "date": "2026-12-03",
+    "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-018",
+    "title": "Solana post-quantum announcement (on X)",
+    "publisher": "Solana",
+    "date": "2026-12-03",
+    "url": "https://x.com/solana/status/2128392754850054634",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-019",
+    "title": "Solana documentation: accounts",
+    "publisher": "Solana Foundation",
+    "date": "",
+    "url": "https://solana.com/docs/core/accounts",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-020",
+    "title": "Sui PR #28830: enable ML-DSA-65 account signatures on mainnet (protocol 145)",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-03",
+    "url": "https://github.com/MystenLabs/sui/pull/28830",
+    "kind": "code",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-021",
+    "title": "Making Sui quantum-ready",
+    "publisher": "Sui / Mysten Labs",
+    "date": "2026",
+    "url": "https://www.sui.io/blog/making-sui-quantum-ready",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-022",
+    "title": "Sui testnet-v1.82.2 release notes",
+    "publisher": "Mysten Labs",
+    "date": "2026-10",
+    "url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.82.2",
+    "kind": "code",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-023",
+    "title": "AIP-137: post-quantum Aptos accounts via SLH-DSA-SHA2-128s",
+    "publisher": "Aptos Foundation",
+    "date": "",
+    "url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-024",
+    "title": "Aptos brings quantum-resistant signatures to devnet ahead of governance vote",
+    "publisher": "Finwire",
+    "date": "2026-12-08",
+    "url": "https://finwire.io/news/crypto-news/aptos-brings-quantum-resistant-signatures-to-devnet-ahead-of-governance-vote",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-025",
+    "title": "Aptos devnet on-chain feature flags (0x1::features::Features)",
+    "publisher": "Aptos Labs",
+    "date": "2026-12-03",
+    "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-026",
+    "title": "Post-quantum readiness on the XRP Ledger",
+    "publisher": "Ripple",
+    "date": "2026-04-20",
+    "url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-027",
+    "title": "Ayo Akinyele on fast-tracking a one-time-key contingency for XRPL (on X)",
+    "publisher": "Ayo Akinyele (Ripple)",
+    "date": "2026-12-03",
+    "url": "https://x.com/ja_akinyele/status/2128372090474525085",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-028",
+    "title": "Ripple CEO says firm moving faster to make XRP quantum-safe",
+    "publisher": "The Block",
+    "date": "2026-12-04",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-04-ripple-ceo-says-firm-moving-faster-to-make-xrp-quantum-safe-as-crypto-scrambles-to-upgrade-security-450165",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-029",
+    "title": "Cosmos SDK v0.55 release notes",
+    "publisher": "Cosmos",
+    "date": "2026",
+    "url": "https://docs.cosmos.network/sdk/latest/upgrade/v0.55-release",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-030",
+    "title": "Cosmos Hub upgrade history",
+    "publisher": "Cosmos",
+    "date": "",
+    "url": "https://docs.cosmos.network/hub/latest/upgrade/history",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-031",
+    "title": "Cosmos SDK documentation: migrate a validator key to ML-DSA",
+    "publisher": "Cosmos",
+    "date": "",
+    "url": "https://docs.cosmos.network/sdk/latest/keys/migrate-validator-ml-dsa",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-032",
+    "title": "Post-Quantum Ledger Security 2026.1",
+    "publisher": "Cosmos",
+    "date": "2026",
+    "url": "https://cosmos.network/blog/post-quantum-ledger-security-20261",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-033",
+    "title": "Cosmos SDK documentation: create an ML-DSA account",
+    "publisher": "Cosmos",
+    "date": "",
+    "url": "https://docs.cosmos.network/sdk/latest/keys/create-ml-dsa-account",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-034",
+    "title": "Cosmos SDK documentation: post-quantum keys",
+    "publisher": "Cosmos",
+    "date": "",
+    "url": "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-035",
+    "title": "CosmJS issue #1986: ML-DSA key support",
+    "publisher": "CosmJS",
+    "date": "",
+    "url": "https://github.com/cosmos/cosmjs/issues/1986",
+    "kind": "code",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-036",
+    "title": "Protocol 30 upgrade guide",
+    "publisher": "Stellar Development Foundation",
+    "date": "2026",
+    "url": "https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-037",
+    "title": "Introducing the Quantum Preparedness Plan",
+    "publisher": "Stellar Development Foundation",
+    "date": "2026-06-09",
+    "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-038",
+    "title": "The architecture advantage: Starknet's quantum-readiness roadmap",
+    "publisher": "StarkWare",
+    "date": "2026-06-30",
+    "url": "https://starkware.co/blog/the-architecture-advantage-starknets-quantum-readiness-roadmap/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-039",
+    "title": "Eli Ben-Sasson proposes a hash-based Starknet L1 (on X)",
+    "publisher": "Eli Ben-Sasson (StarkWare)",
+    "date": "2026-12-03",
+    "url": "https://x.com/EliBenSasson/status/2128529650976473282",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-040",
+    "title": "TIP-899: Post-Quantum Signature Support",
+    "publisher": "TRON",
+    "date": "2026-07-01",
+    "url": "https://github.com/tronprotocol/tips/issues/899",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-041",
+    "title": "Solana and TRON set Q1 2027 targets for post-quantum security upgrades",
+    "publisher": "PrimeXBT",
+    "date": "2026-12-03",
+    "url": "https://primexbt.com/news/solana-and-tron-set-q1-2027-targets-for-post-quantum-security-upgrades/",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-042",
+    "title": "Justin Sun says TRON is ready for post-quantum security on mainnet",
+    "publisher": "The Crypto Times",
+    "date": "2026-10-12",
+    "url": "https://www.cryptotimes.io/2026/10/12/justin-sun-says-tron-is-ready-for-post-quantum-security-on-mainnet/",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-043",
+    "title": "Ushuaia protocol upgrade announcement",
+    "publisher": "Nomadic Labs",
+    "date": "2026-06",
+    "url": "https://research-development.nomadic-labs.com/ushuaia-announcement.html",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-044",
+    "title": "Introducing Quantumnet",
+    "publisher": "Tezos Spotlight",
+    "date": "2026-09-24",
+    "url": "https://spotlight.tezos.com/introducing-quantumnet/index.html",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-045",
+    "title": "Heads-up: post-quantum user keys",
+    "publisher": "Tezos Agora forum",
+    "date": "2026",
+    "url": "https://forum.tezosagora.org/t/heads-up-post-quantum-user-keys/6980",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-046",
+    "title": "Digital Asset position on post-quantum cryptography",
+    "publisher": "Digital Asset",
+    "date": "2026-08-26",
+    "url": "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-047",
+    "title": "CIRG statement 1: initial assessment",
+    "publisher": "Cryptography Incident Review Group",
+    "date": "2026-11-30",
+    "url": "https://cirg.org/statements/1/",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-048",
+    "title": "Canton Development Fund proposal: Quanton",
+    "publisher": "Canton Foundation (community proposal)",
+    "date": "",
+    "url": "https://github.com/canton-foundation/canton-dev-fund/pull/222",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-049",
+    "title": "Canton Development Fund proposal: Post-Quantum Assets",
+    "publisher": "Canton Foundation (community proposal)",
+    "date": "",
+    "url": "https://github.com/canton-foundation/canton-dev-fund/pull/1120",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-050",
+    "title": "ZIP 2005: quantum recoverability",
+    "publisher": "Zcash",
+    "date": "",
+    "url": "https://zips.z.cash/zip-2005",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-051",
+    "title": "Zcash holders back SPHINCS-based Bonsai signatures; NU8 testnet",
+    "publisher": "TokenPost",
+    "date": "2026-12-08",
+    "url": "https://www.tokenpost.com/news/technology/71463",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-052",
+    "title": "ZIP 258: NU6.3 deployment",
+    "publisher": "Zcash",
+    "date": "2026",
+    "url": "https://zips.z.cash/zip-0258",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-053",
+    "title": "ZIP 259: NU7 deployment",
+    "publisher": "Zcash",
+    "date": "2026",
+    "url": "https://zips.z.cash/zip-0259",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-054",
+    "title": "PQAI #2: cryptographic war mode",
+    "publisher": "Ethereum Foundation",
+    "date": "2026-12-08",
+    "url": "https://blog.ethereum.org/2026/12/08/pqai-2",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-055",
+    "title": "Ethereum post-quantum (EF Post-Quantum team)",
+    "publisher": "Ethereum Foundation",
+    "date": "",
+    "url": "https://pq.ethereum.org/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-056",
+    "title": "Quantum resistance (Ethereum roadmap)",
+    "publisher": "ethereum.org",
+    "date": "",
+    "url": "https://ethereum.org/roadmap/security/quantum-resistance/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-057",
+    "title": "BN254 security warning",
+    "publisher": "Ethereum Foundation",
+    "date": "2026-12-06",
+    "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-058",
+    "title": "Base post-quantum roadmap",
+    "publisher": "Base",
+    "date": "2026-12-04",
+    "url": "https://www.base.org/blog/post-quantum-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-059",
+    "title": "Base post-quantum roadmap announcement (on X)",
+    "publisher": "Base",
+    "date": "2026-12-04",
+    "url": "https://x.com/base/status/2128930491281662306",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-060",
+    "title": "Flexible and upgradeable account authentication",
+    "publisher": "Monad",
+    "date": "2026",
+    "url": "https://monad.xyz/blog/flexible-and-upgradeable-account-authentication",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-061",
+    "title": "Monad post-quantum roadmap",
+    "publisher": "Monad",
+    "date": "2026",
+    "url": "https://monad.xyz/blog/post-quantum-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-062",
+    "title": "Post-quantum cryptography and blockchain",
+    "publisher": "Hedera",
+    "date": "2026-04-10",
+    "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-063",
+    "title": "Post-quantum cryptography roadmap for Polkadot and JAM",
+    "publisher": "Web3 Foundation",
+    "date": "2025",
+    "url": "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-064",
+    "title": "Polkadot Fellowship RFC #165: hash-based and hybrid post-quantum accounts (draft)",
+    "publisher": "Polkadot Fellowship",
+    "date": "2026-04",
+    "url": "https://github.com/polkadot-fellows/RFCs/pull/165",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-065",
+    "title": "CHIP-2026-06: post-quantum and hybrid signatures (draft)",
+    "publisher": "Bitcoin Cash Research",
+    "date": "2026-06",
+    "url": "https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-066",
+    "title": "BEP-736: post-quantum signature verification precompiles (draft)",
+    "publisher": "BNB Chain",
+    "date": "",
+    "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-067",
+    "title": "BNB Chain's next steps in post-quantum security",
+    "publisher": "BNB Chain",
+    "date": "2026-12-03",
+    "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-068",
+    "title": "BSC post-quantum cryptography migration report",
+    "publisher": "BNB Chain",
+    "date": "2026-05",
+    "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-069",
+    "title": "BNB Chain post-quantum roadmap (on X)",
+    "publisher": "BNB Chain",
+    "date": "2026-12-03",
+    "url": "https://x.com/BNBCHAIN/status/2128519917926511102",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-070",
+    "title": "BEP-713: post-quantum roadmap for BNB Smart Chain (proposed)",
+    "publisher": "BNB Chain",
+    "date": "2026-12",
+    "url": "https://github.com/bnb-chain/BEPs/pull/713",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-071",
+    "title": "Design for a Bitcoin cryptography upgrade",
+    "publisher": "Delving Bitcoin (Bitcoin developers)",
+    "date": "2026-12-07",
+    "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-072",
+    "title": "Bitcoin Core developers make post-quantum signatures their top priority (on X)",
+    "publisher": "Matt Corallo",
+    "date": "2026-12-03",
+    "url": "https://x.com/TheBlueMatt/status/2128598941738709310",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-073",
+    "title": "BIP-360: Pay-to-Merkle-Root",
+    "publisher": "Bitcoin BIPs repository",
+    "date": "",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-074",
+    "title": "BIP-361: sunset of legacy signatures",
+    "publisher": "Bitcoin BIPs repository",
+    "date": "",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-075",
+    "title": "Example transaction moving a 2009-2010 P2PK mining reward",
+    "publisher": "mempool.space",
+    "date": "2026-12-03",
+    "url": "https://mempool.space/tx/c123066c94dab16ce63f845ab05623b98543fa2a8882c013a6ee9c37e7813efb",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-076",
+    "title": "CIP-0197: post-quantum ZK signatures for HD wallets (under review)",
+    "publisher": "Cardano Foundation (CIP repository)",
+    "date": "",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1242",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-077",
+    "title": "CIP-0206: ML-DSA and SLH-DSA signature verification builtins (under review)",
+    "publisher": "Cardano Foundation (CIP repository)",
+    "date": "",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1300",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-078",
+    "title": "CPS-0030: quantum-secure settlement layer",
+    "publisher": "Cardano Foundation (CIP repository)",
+    "date": "2026-04",
+    "url": "https://github.com/cardano-foundation/CIPs/blob/master/CPS-0030/README.md",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-079",
+    "title": "ML-DSA-44 KES leaf for post-quantum consensus (proposal)",
+    "publisher": "Cardano Foundation (CIP repository)",
+    "date": "2026-11-28",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1341",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-080",
+    "title": "Measured impact of Falcon on Cardano (proposal)",
+    "publisher": "Cardano Foundation (CIP repository)",
+    "date": "",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1320",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-081",
+    "title": "Hoskinson outlines Cardano's post-quantum framework",
+    "publisher": "cryptonews.net",
+    "date": "2026-12",
+    "url": "https://cryptonews.net/news/analytics/33867229/",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-082",
+    "title": "CPS-0027: approaches to post-quantum signatures",
+    "publisher": "Cardano Foundation (CIP repository)",
+    "date": "2026-01",
+    "url": "https://github.com/cardano-foundation/CIPs/blob/master/CPS-0027/README.md",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-083",
+    "title": "IOG Research: Cardano Vision 2026",
+    "publisher": "IOG Research",
+    "date": "2026",
+    "url": "https://app.cgov.io/governance/5ad10ad39f49a0f93ac91e70482f114fdbcbc05b20ac774dbe23a82efbcb820a:0",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-084",
+    "title": "Hoskinson outlines post-quantum plans for Cardano",
+    "publisher": "Grafa",
+    "date": "2026-12",
+    "url": "https://grafa.com/en/news/crypto/hoskinson-outlines-post-quantum-plans-for-cardano",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-085",
+    "title": "A post-quantum roadmap for the Superchain",
+    "publisher": "OP Labs",
+    "date": "2026-01-14",
+    "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-086",
+    "title": "Accelerating post-quantum Aztec",
+    "publisher": "Aztec",
+    "date": "2026-12-03",
+    "url": "https://aztec.network/blog/accelerating-post-quantum-aztec",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-087",
+    "title": "Post-quantum Aztec",
+    "publisher": "Aztec",
+    "date": "2026-10-15",
+    "url": "https://aztec.network/blog/post-quantum-aztec",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-088",
+    "title": "Stacks (STX) in 2027: 6 catalysts and milestones to watch",
+    "publisher": "crypto.news",
+    "date": "2026",
+    "url": "https://crypto.news/stacks-stx-in-2027-6-catalysts-and-milestones-to-watch/",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-089",
+    "title": "Future-proofing Stacks toward post-quantum cryptography readiness",
+    "publisher": "Stacks forum",
+    "date": "2026-10",
+    "url": "https://forum.stacks.org/t/future-proofing-stacks-toward-post-quantum-cryptography-readiness/18185",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-090",
+    "title": "Zama Protocol litepaper",
+    "publisher": "Zama",
+    "date": "",
+    "url": "https://docs.zama.org/protocol/zama-protocol-litepaper",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-091",
+    "title": "Monero roadmap",
+    "publisher": "Monero Project",
+    "date": "",
+    "url": "https://www.getmonero.org/resources/roadmap/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-092",
+    "title": "Offchain Labs forms post-quantum working group, favours SPHINCS",
+    "publisher": "TokenPost",
+    "date": "2026-12-05",
+    "url": "https://www.tokenpost.com/news/technology/69191",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-093",
+    "title": "Post-quantum cryptography risk in Arbitrum smart contracts: a technical overview (community thread)",
+    "publisher": "Arbitrum forum",
+    "date": "",
+    "url": "https://forum.arbitrum.foundation/t/post-quantum-cryptography-risk-in-arbitrum-smart-contracts-a-technical-overview/31027",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-094",
+    "title": "Howard Wu: Accelerating Aleo's post-quantum upgrade (on X)",
+    "publisher": "Howard Wu (Aleo)",
+    "date": "2026-12-04",
+    "url": "https://x.com/1HowardWu/status/2128663321192915325",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-095",
+    "title": "Aleo documentation: accounts",
+    "publisher": "Aleo",
+    "date": "",
+    "url": "https://developer.aleo.org/concepts/accounts",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-096",
+    "title": "Emin Gün Sirer: On cryptography, frontier threats, and Avalanche (on X)",
+    "publisher": "Emin Gün Sirer (Ava Labs)",
+    "date": "2026-12-03",
+    "url": "https://x.com/el33th4xor/status/2128527396370280708",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-097",
+    "title": "Solana, Ethereum and major blockchains advance post-quantum roadmaps",
+    "publisher": "The Block",
+    "date": "2026-12-03",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-098",
+    "title": "Avalanche Community Proposals (ACP) index",
+    "publisher": "Avalanche Foundation",
+    "date": "",
+    "url": "https://github.com/avalanche-foundation/ACPs",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-099",
+    "title": "ACP idea: staged transition to quantum-resistant cryptography (community)",
+    "publisher": "Avalanche forum",
+    "date": "",
+    "url": "https://forum.avax.network/t/acp-idea-staged-transition-to-quantum-resistant-cryptography-aip-qr-001/7055",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-100",
+    "title": "Matter Labs Q1 2026 deliverables report",
+    "publisher": "Matter Labs",
+    "date": "2026",
+    "url": "https://forum.zknation.io/t/matter-labs-q1-2026-deliverables-report/972",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-101",
+    "title": "Hyperliquid: post-quantum migration is the highest priority (on X)",
+    "publisher": "Hyperliquid",
+    "date": "2026-12-04",
+    "url": "https://x.com/HyperliquidX/status/2128757622732197970",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-102",
+    "title": "Hyperliquid docs: signing",
+    "publisher": "Hyperliquid",
+    "date": "",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/signing",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-103",
+    "title": "Hyperliquid docs: bridge",
+    "publisher": "Hyperliquid",
+    "date": "",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/bridge",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-104",
+    "title": "Polygon post-quantum readiness",
+    "publisher": "Polygon Labs",
+    "date": "2026-12-03",
+    "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-105",
+    "title": "Polygon post-quantum readiness (on X)",
+    "publisher": "Polygon",
+    "date": "2026-12-03",
+    "url": "https://x.com/0xpolygon/status/2128574481497034859",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-106",
+    "title": "Post-quantum cryptography on ICP: where do we stand? (community thread)",
+    "publisher": "DFINITY forum",
+    "date": "2026-12-03",
+    "url": "https://forum.dfinity.org/t/post-quantum-cryptography-on-icp-where-do-we-stand-after-the-joint-industry-statement-and-how-do-we-get-this-on-the-roadmap/76737",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-107",
+    "title": "Concern about quantum resistance and the longevity of the ICP protocol (DFINITY reply)",
+    "publisher": "DFINITY forum",
+    "date": "2025-01",
+    "url": "https://forum.dfinity.org/t/concern-about-quantum-resistance-and-the-longevity-of-the-icp-protocol/38826",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-108",
+    "title": "What is ICP's post-quantum migration plan for threshold BLS? (community question)",
+    "publisher": "DFINITY forum",
+    "date": "2026-08",
+    "url": "https://forum.dfinity.org/t/what-is-icps-post-quantum-migration-plan-for-threshold-bls-and-bls-based-randomness/75099",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-109",
+    "title": "TON Core status: PQ keys within two weeks; contingency plan",
+    "publisher": "TON Core",
+    "date": "2026-12-05",
+    "url": "https://t.me/tonstatus/263",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-110",
+    "title": "TON documentation: signing",
+    "publisher": "TON",
+    "date": "",
+    "url": "https://docs.ton.org/contracts/techniques/signing",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-111",
+    "title": "TON Core status: evaluating post-quantum algorithms",
+    "publisher": "TON Core",
+    "date": "2026-12-03",
+    "url": "https://t.me/tonstatus/262",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-112",
+    "title": "FINMA Guidance 05/2026: quantum computing",
+    "publisher": "FINMA",
+    "date": "2026-07-09",
+    "url": "https://www.finma.ch/en/news/2026/07/20260709-mm-am-05-26/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  }
+]
