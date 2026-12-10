@@ -11,7 +11,7 @@ from pathlib import Path
 import build
 from pqsite import checks
 
-CSP_META = """<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'">"""
+CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{checks.SITE_CONTENT_SECURITY_POLICY}">'
 REFERRER_META = '<meta name="referrer" content="no-referrer">'
 
 
@@ -140,6 +140,34 @@ class OutputChecksTest(unittest.TestCase):
     def test_weakened_csp_without_default_self(self) -> None:
         weakened = """<meta http-equiv="Content-Security-Policy" content="default-src *; script-src 'none'">"""
         self.assert_flagged("<p>x</p>", "without default-src 'self'", head=f"{weakened}\n{REFERRER_META}")
+
+    def test_csp_weakened_by_an_added_source(self) -> None:
+        cases = (
+            ("default-src 'self' https://evil.example", "without default-src 'self'"),
+            ("script-src 'none' 'unsafe-inline'", "without script-src 'none'"),
+        )
+        for weakened_part, expected in cases:
+            directive = weakened_part.split()[0]
+            policy = "; ".join(
+                weakened_part if part.split()[0] == directive else part
+                for part in checks.SITE_CONTENT_SECURITY_POLICY.split("; ")
+            )
+            with self.subTest(policy=policy):
+                meta = f'<meta http-equiv="Content-Security-Policy" content="{policy}">'
+                self.assert_flagged("<p>x</p>", expected, head=f"{meta}\n{REFERRER_META}")
+
+    def test_csp_with_an_extra_directive(self) -> None:
+        policy = checks.SITE_CONTENT_SECURITY_POLICY + "; connect-src https://evil.example"
+        meta = f'<meta http-equiv="Content-Security-Policy" content="{policy}">'
+        self.assert_flagged("<p>x</p>", "extra directive connect-src", head=f"{meta}\n{REFERRER_META}")
+
+    def test_csp_directive_order_and_case_do_not_matter(self) -> None:
+        policy = "; ".join(reversed(checks.SITE_CONTENT_SECURITY_POLICY.upper().split("; ")))
+        self.assertEqual(checks.csp_problems(policy), [])
+
+    def test_template_carries_the_site_policy(self) -> None:
+        template = (Path(build.__file__).resolve().parent / "templates" / "base.html").read_text(encoding="utf-8")
+        self.assertIn(f'content="{checks.SITE_CONTENT_SECURITY_POLICY}"', template)
 
     def test_missing_referrer_policy(self) -> None:
         self.assert_flagged("<p>x</p>", 'missing <meta name="referrer" content="no-referrer">', head=CSP_META)

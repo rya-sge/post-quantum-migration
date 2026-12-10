@@ -20,7 +20,11 @@ URL_ATTRIBUTES = frozenset({"href", "src", "srcset", "action", "formaction", "po
 TEXT_SUFFIXES = frozenset({".html", ".css", ".js", ".json", ".txt", ".svg", ".xml", ".webmanifest"})
 STORAGE_CALL = re.compile(r"document\.cookie|localStorage|sessionStorage")
 CSS_REMOTE = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.-]*:)?//|@import", re.IGNORECASE)
-REQUIRED_CSP = ("default-src 'self'", "script-src 'none'")
+# The site's policy (templates/base.html); every page must carry exactly this one, directive by directive,
+# so a policy weakened by an added source or directive fails (pq-roadmap-site#D2).
+SITE_CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'"
+)
 
 
 @dataclass
@@ -103,15 +107,37 @@ def _parse(path: Path) -> _ParsedPage:
 
 def _check_page(relative: str, parsed: _ParsedPage, pages: dict[str, _ParsedPage], out_dir: Path) -> list[Problem]:
     problems = [error(relative, message) for message in parsed.problems]
-    missing_csp = [part for part in REQUIRED_CSP if part not in parsed.csp]
-    if missing_csp:
-        problems.append(error(relative, f"Content-Security-Policy meta tag missing or without {', '.join(missing_csp)}"))
+    problems += [error(relative, message) for message in csp_problems(parsed.csp)]
     if parsed.referrer != "no-referrer":
         problems.append(error(relative, 'missing <meta name="referrer" content="no-referrer">'))
     for link in parsed.links:
         message = _link_problem(link, relative, pages, out_dir)
         if message:
             problems.append(error(relative, f"line {link.line}: <{link.tag} {link.attribute}=\"{link.url}\">: {message}"))
+    return problems
+
+
+def csp_directives(policy: str) -> dict[str, frozenset[str]]:
+    """A CSP string as {directive: its sources}, names and sources lower-cased, order ignored."""
+    directives = {}
+    for part in policy.split(";"):
+        words = part.lower().split()
+        if words:
+            directives[words[0]] = frozenset(words[1:])
+    return directives
+
+
+def csp_problems(policy: str) -> list[str]:
+    """How a page's policy differs from the site's: a missing, changed or added directive is a problem."""
+    if not policy.strip():
+        return ["Content-Security-Policy meta tag missing"]
+    expected, found = csp_directives(SITE_CONTENT_SECURITY_POLICY), csp_directives(policy)
+    problems = []
+    for name, sources in expected.items():
+        if found.get(name) != sources:
+            has = f"{name} {' '.join(sorted(found[name]))}" if name in found else "nothing"
+            problems.append(f"Content-Security-Policy without {name} {' '.join(sorted(sources))} (has: {has})")
+    problems += [f"Content-Security-Policy has an extra directive {name}" for name in found if name not in expected]
     return problems
 
 
