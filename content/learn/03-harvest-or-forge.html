@@ -21,7 +21,11 @@ that about 73% of human traffic reaching it was post-quantum encrypted by Decemb
 <p>A {{digital-signature|digital signature}} does not hide anything. It proves who approved a message: this transaction, this block, this
 price. A quantum attacker who derives a private key from its public key can sign as the owner. Unlike decryption,
 forgery cannot be prepared by recording traffic today and acting decades later on old messages: a forged signature is
-only useful while the key still controls something, such as coins, a validator seat, a bridge or an admin role.</p>
+only useful while the key still controls something, such as coins, a validator seat, a bridge or an admin role.
+Proof-of-stake chains also guard against old validator keys being used to rewrite history: a node that syncs from
+scratch without a recent trusted checkpoint could be shown a fake history signed with keys that no longer hold any
+stake (a long-range attack), so Ethereum's specifications let a syncing node start from a trusted weak-subjectivity checkpoint
+[[LE-012]].</p>
 
 <p>For a blockchain this is the central risk:</p>
 

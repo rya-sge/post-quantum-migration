@@ -29,7 +29,11 @@ as BIP-360 [[CH-073]]. The <a href="../chains.html">blockchains page</a> follows
 <p>On Ethereum, an {{eoa}} address is derived from a hash of the account's public key [[LE-005]]. Before the account
 sends anything, only the hash is known. But an ECDSA signature lets anyone recover the public key that made it, so the
 first outgoing transaction reveals the key for good. Accounts are meant to be reused, so nearly every active account
-has an exposed key. Most account-based chains work the same way.</p>
+has an exposed key. Ethereum and some others work this way; many account chains expose the key from the start, or
+keep it in the chain's state: see <a href="../chains.html#e-solana">Solana</a>,
+<a href="../chains.html#e-stellar">Stellar</a>, <a href="../chains.html#e-algorand">Algorand</a>,
+<a href="../chains.html#e-polkadot">Polkadot</a>, <a href="../chains.html#e-near">NEAR</a> (implicit accounts) and
+<a href="../chains.html#e-ton">TON</a>.</p>
 
 <p>Some chains skip the hash entirely. A Solana address is the account's Ed25519 public key, written in base 58
 [[LE-006]]: every Solana account is exposed from its creation, used or not.</p>
