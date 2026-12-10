@@ -15,9 +15,10 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "{{ml-dsa|ML-DSA-65}} keys live on mainnet, opt-in (Jul 2026) [[CH-001]]",
+          "text": "{{ml-dsa|ML-DSA-65}} keys live on mainnet, opt-in (Jul 2026) [[CH-001]] [[CH-003]]",
           "refs": [
-            "CH-001"
+            "CH-001",
+            "CH-003"
           ]
         },
         "consensus": {
