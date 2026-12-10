@@ -2,7 +2,7 @@
   "id": "oracles",
   "title": "Oracles and cross-chain messaging",
   "intro": "{{oracle|Oracles}} and cross-chain messaging protocols are signer networks: prices and messages are accepted because a quorum of operators signed them. Today those signatures are elliptic-curve ({{ecdsa}}, {{eddsa|Ed25519}}, {{schnorr|Schnorr}}) or pairing-based ({{bls|BLS}}), all in the scope of the NSA advisory of 2 December 2026 [[OR-014]]. An attacker able to forge a quorum could push false prices (liquidations, mispriced collateral) or mint bridged tokens, a risk independent of whether the host chain itself is post-quantum safe. Even when an oracle migrates, the verifying contract on each destination chain must accept the new signatures, so timelines depend on each chain's gas costs and {{precompile|precompiles}}. Several {{bridge|bridges}} and apps also verify {{bn254}}-based proofs, which, the Ethereum Foundation now says, \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-013]].",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "layers": ["status"],
   "entries": [
     {
@@ -11,19 +11,19 @@
       "url": "https://chain.link",
       "kind": "Decentralized oracle networks (DONs): node and DON signatures",
       "layers": {
-        "status": {"level": "planned", "text": "Implementation started; top priority since Q4 2026; {{hybrid-signature|hybrid}} classical + {{nist}} post-quantum cryptography announced for the whole platform [[OR-001]] [[OR-004]].", "refs": ["OR-001", "OR-004"]}
+        "status": {"level": "planned", "text": "7 Dec 2026: implementation under way and a top priority since Q4 2026; {{hybrid-signature|hybrid}} classical + post-quantum cryptography, building on {{nist}} standards, planned for the platform, rollout set for 2027. No algorithm named [[OR-001]].", "refs": ["OR-001"]}
       },
-      "schemes": ["ml-kem", "ml-dsa"],
+      "schemes": [],
       "today": [],
-      "params": "Today: node / DON signatures (incl. BLS). Target: hybrid classical + NIST PQC; ML-KEM and ML-DSA reported by media, not named by Chainlink.",
-      "milestone": {"text": "Rollout in 2027 (timelines may change)", "date": "2027", "refs": ["OR-004"]},
+      "params": "Today: node / DON signatures (incl. BLS). Target: hybrid classical + post-quantum, built on NIST standards and blockchain-ecosystem standards; no algorithm or parameter set named by Chainlink.",
+      "milestone": {"text": "Rollout set for 2027; exact timelines subject to change [[OR-001]]", "date": "2027", "refs": ["OR-001"]},
       "details": [
         {"text": "7–8 Dec 2026: Chainlink published \"Chainlink's Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats\" and said on X that it is implementing post-quantum cryptography across its platform [[OR-001]] [[OR-002]].", "refs": ["OR-001", "OR-002"]},
-        {"text": "Approach: hybrid cryptography, combining established classical algorithms with NIST-standardised post-quantum algorithms, secure as long as either holds; modular infrastructure so cryptographic components can be replaced without redesigning the protocol; new tools in the Chainlink Runtime Environment (CRE) to assess quantum risk [[OR-003]].", "refs": ["OR-003"]},
-        {"text": "The work became the top priority in Q4 2026, with researchers including Ari Juels, Dan Boneh, Christian Cachin, Lorenz Breidenbach and Gregory Neven; full rollout in 2027, timelines may change [[OR-004]].", "refs": ["OR-004"]},
+        {"text": "Approach: hybrid cryptography, combining established classical algorithms with post-quantum schemes, secure as long as either holds; implementations build on NIST standards and blockchain-ecosystem standards; crypto-agile design so components can be replaced without redesigning the protocol; new Chainlink Runtime Environment (CRE) capabilities to manage post-quantum risk [[OR-001]].", "refs": ["OR-001"]},
+        {"text": "The work became a top priority in Q4 2026, with researchers including Ari Juels, Dan Boneh, Christian Cachin, Lorenz Breidenbach and Gregory Neven [[OR-001]]. Media reports (8 Dec 2026) named {{ml-kem}} and {{ml-dsa}}; Chainlink's post names them only in a researcher's biography, not as its choice [[OR-003]] [[OR-004]].", "refs": ["OR-001", "OR-003", "OR-004"]},
         {"text": "Not yet published: the exact algorithms, and which products (data feeds, CCIP, DONs) get them first.", "refs": []}
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-11"
     },
     {
       "id": "layerzero",
@@ -31,20 +31,20 @@
       "url": "https://layerzero.network",
       "kind": "Configurable verifier networks (DVNs) for messaging; Zero guardians",
       "layers": {
-        "status": {"level": "planned", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report that Zero guardians already sign with {{ml-dsa}} and that {{hard-fork|hard forks}} lead to end-to-end quantum resistance for Zero and ATLAS by 5 Feb 2027 (see details); no LayerZero primary source for it found (searched 2026-12-10).", "refs": ["OR-018"]}
+        "status": {"level": "planned", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report {{ml-dsa}} guardian signatures and a 5 Feb 2027 date (see details); no LayerZero primary source for either found (searched 2026-12-11).", "refs": ["OR-018"]}
       },
-      "schemes": ["ml-dsa"],
+      "schemes": ["hash-based-proofs"],
       "today": [],
-      "params": "Today: DVN signatures (classical) for messaging. Zero guardians: ML-DSA.",
-      "milestone": {"text": "Zero and ATLAS end-to-end post-quantum by 5 Feb 2027", "date": "2027-02-05", "refs": ["OR-005"]},
+      "params": "Today: DVN signatures (classical) for messaging. Zero proving: lattice-based Akita commitments and a hash-based Jolt Pro prototype (LayerZero blog, read 2026-12-10). Guardian signature scheme: ML-DSA according to media only.",
+      "milestone": {"text": "No date in a LayerZero primary source (searched 2026-12-11); media report 5 Feb 2027 (see details)", "refs": []},
       "details": [
-        {"text": "5 Dec 2026: LayerZero accelerated its plan: Zero and ATLAS end-to-end quantum-resistant by 5 Feb 2027 [[OR-005]].", "refs": ["OR-005"]},
-        {"text": "Already post-quantum according to LayerZero: Zero's state-transition execution, {{guardian|Guardians}} signing with ML-DSA, and the Jolt Pro prover. Next: user custody and {{consensus|consensus}} [[OR-005]].", "refs": ["OR-005"]},
-        {"text": "Scheduled hard forks: HF01 18 Dec 2026, HF02 8 Jan 2027, HF03 22 Jan 2027, HF04 5 Feb 2027 [[OR-006]].", "refs": ["OR-006"]},
+        {"text": "Media report (5 Dec 2026): LayerZero accelerated its plan, with Zero and ATLAS end-to-end quantum-resistant by 5 Feb 2027 [[OR-005]].", "refs": ["OR-005"]},
+        {"text": "The same media report says Zero's state-transition execution, its {{guardian|Guardians}} (signing with ML-DSA) and the Jolt Pro prover are already post-quantum, with user custody and {{consensus|consensus}} next; LayerZero's own blog post covers only the prover [[OR-005]] [[OR-018]].", "refs": ["OR-005", "OR-018"]},
+        {"text": "Media report scheduled hard forks: HF01 18 Dec 2026, HF02 8 Jan 2027, HF03 22 Jan 2027, HF04 5 Feb 2027 [[OR-006]].", "refs": ["OR-006"]},
         {"text": "Research: Aerie, aggregating 32,000 post-quantum signatures in under a second (LayerZero Labs, a16z crypto, CMU, Imperial College) [[OR-007]].", "refs": ["OR-007"]},
         {"text": "Open point: the plan covers Zero and ATLAS; how the classical {{dvn}} signatures securing OFT and omnichain messages migrate is not detailed yet.", "refs": []}
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-11"
     },
     {
       "id": "chronicle",
@@ -52,18 +52,19 @@
       "url": "https://chroniclelabs.org",
       "kind": "Scribe: aggregated Schnorr signatures; optimistic verification in ScribeOptimistic",
       "layers": {
-        "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
+        "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-11)", "refs": []}
       },
       "schemes": [],
       "today": ["schnorr-secp256k1"],
       "params": "Scribe's own Schnorr variant over secp256k1 (Keccak-256 challenge, Ethereum-address commitment; not BIP-340). Signatures are checked on-chain only if challenged in ScribeOptimistic.",
       "milestone": {"text": "None published", "refs": []},
       "details": [
-        {"text": "{{oracle}} network originating in MakerDAO/Sky; its Scribe contracts use aggregated {{schnorr|Schnorr}} signatures in a custom variant over secp256k1, not BIP-340 [[OR-016]]; the ScribeOptimistic version verifies them on-chain only if a poke is challenged [[OR-017]]. An elliptic-curve scheme in scope of the NSA advisory [[OR-008]].", "refs": ["OR-008"]},
-        {"text": "No post-quantum statement or roadmap found as of 9 Dec 2026. A third-party review (Dec 2026) also found no post-quantum scheme in Chronicle's primary documentation [[OR-009]].", "refs": ["OR-009"]},
+        {"text": "{{oracle}} network originating in MakerDAO/Sky; its Scribe contracts use aggregated {{schnorr|Schnorr}} signatures in a custom variant over secp256k1, not BIP-340 [[OR-016]]; the ScribeOptimistic version verifies them on-chain only if a poke is challenged [[OR-017]]. An elliptic-curve scheme in scope of the NSA advisory [[OR-014]].", "refs": ["OR-016", "OR-017", "OR-014"]},
+        {"text": "Scribe aggregates signers' public keys by summing them, which is open to rogue-key attacks; the specification requires a proof of possession, which can be an {{ecdsa}} signature, so a post-quantum Scribe would have to replace that step too [[OR-016]].", "refs": ["OR-016"]},
+        {"text": "No post-quantum statement or roadmap found as of 11 Dec 2026. A third-party review (Dec 2026) also found no post-quantum scheme in Chronicle's primary documentation [[OR-009]].", "refs": ["OR-009"]},
         {"text": "Aggregated Schnorr has no drop-in post-quantum equivalent: a post-quantum version needs either many individual post-quantum signatures (large, costly on-chain) or a proof-based aggregation.", "refs": []}
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-11"
     },
     {
       "id": "redstone",
@@ -125,6 +126,7 @@
   "gaps": [
     {"text": "Four of the six oracle and messaging networks tracked (Chronicle, RedStone, Wormhole, Pyth) have no published post-quantum plan (searched 2026-12-09). All four still sign with elliptic curves: Chronicle with aggregated {{schnorr|Schnorr}} [[OR-016]], RedStone with {{ecdsa}} [[OR-010]], Wormhole's {{guardian|Guardians}} [[OR-011]] and Pyth's routers with ECDSA [[OR-012]].", "refs": ["OR-016", "OR-010", "OR-011", "OR-012"]},
     {"text": "Chainlink has not published which algorithms it will use or which products (data feeds, CCIP, DONs) migrate first [[OR-001]].", "refs": ["OR-001"]},
+    {"text": "LayerZero's 5 Feb 2027 date and its {{ml-dsa}} guardian signatures appear only in media reports; LayerZero's own blog covers the post-quantum prover [[OR-005]] [[OR-018]].", "refs": ["OR-005", "OR-018"]},
     {"text": "LayerZero's plan covers Zero and ATLAS; no migration path is published for the classical {{dvn}} signatures securing OFT and omnichain messages [[OR-005]].", "refs": ["OR-005"]},
     {"text": "Every destination-chain verifier contract must accept the new signatures (Pyth Pro alone has verifier contracts on EVM chains, Solana, Aptos, Cardano and others [[OR-015]]), so an oracle's migration also waits on each chain's gas costs and {{precompile|precompiles}}; BNB Chain's post-quantum verification precompiles, for example, are still a draft [[CH-066]].", "refs": ["OR-015", "CH-066"]},
     {"text": "Aggregated {{schnorr|Schnorr}} (Chronicle's Scribe) has no drop-in post-quantum equivalent [[OR-008]].", "refs": ["OR-008"]},

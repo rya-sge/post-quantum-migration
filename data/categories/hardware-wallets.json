@@ -2,7 +2,7 @@
   "id": "hardware-wallets",
   "title": "Hardware wallets",
   "intro": "\"Post-quantum support\" in a hardware wallet mixes up three different things. Device integrity (secure boot, firmware signing, attestation) protects that the device runs genuine firmware; long-lived devices need post-quantum roots of trust before Q-Day. The channel (the key exchange between the device and its app or server) protects the confidentiality of communication, against {{hndl|harvest-now-decrypt-later}}. Coin keys (signing transactions) protect the funds themselves, and are only useful once each chain accepts post-quantum signatures. Key constraints: post-quantum signatures are 1–8 KB (against 64 B), keys are larger, and current {{secure-element|secure elements}} have no post-quantum accelerators, so signing is slow (seconds to tens of seconds for hash-based schemes). No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: those chains do not accept them yet. Chain-side limits are already visible: the Cosmos documentation states that Ledger devices sign with secp256k1 only, so Cosmos {{ml-dsa}} accounts cannot use a hardware wallet [[HW-005]]; Bittensor's post-quantum wallets are software-only for now.",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "layers": ["integrity", "channel", "coin-keys"],
   "entries": [
     {
@@ -10,20 +10,22 @@
       "name": "Ledger",
       "url": "https://www.ledger.com",
       "layers": {
-        "integrity": {"level": "planned", "text": "{{ml-dsa}} for signed updates and Genuine Check planned [[HW-001]].", "refs": ["HW-001"]},
-        "channel": {"level": "planned", "text": "{{hybrid-signature|Hybrid}} {{ml-kem}} Secure Channel in 2027 [[HW-001]].", "refs": ["HW-001"]},
-        "coin-keys": {"level": "planned", "text": "ML-{{kem}} and ML-DSA experimental in the SDK (June 2026); post-quantum accelerators in Ledger Atom in 2027 [[HW-001]].", "refs": ["HW-001"]}
+        "integrity": {"level": "planned", "text": "The signed-update process and Genuine Check will migrate to quantum-resistant algorithms, on Ledger OS and Ledger {{hsm|HSMs}}; no algorithm or date named [[HW-001]].", "refs": ["HW-001"]},
+        "channel": {"level": "planned", "text": "2027: a {{hybrid-signature|hybrid}} Secure Channel \"with post-quantum algorithms built in\"; no algorithm named [[HW-001]].", "refs": ["HW-001"]},
+        "coin-keys": {"level": "planned", "text": "{{ml-kem}} and {{ml-dsa}} experimental APIs in the Ledger SDK (June 2026); a hardened SDK version and post-quantum accelerators in Ledger Atom in 2027 [[HW-001]].", "refs": ["HW-001"]}
       },
       "schemes": ["ml-kem", "ml-dsa"],
       "today": [],
-      "milestone": {"text": "Official roadmap published 3 Dec 2026: secure-element post-quantum accelerators in Ledger Atom and a hybrid Secure Channel in 2027", "date": "2027", "refs": ["HW-001"]},
+      "params": "ML-KEM and ML-DSA in the SDK (experimental; mid-range parameter sets recommended as the default, not named). Secure Channel, signed updates and Genuine Check: algorithms not named.",
+      "milestone": {"text": "2027: secure-element post-quantum accelerators in Ledger Atom, a hybrid Secure Channel and a hardened SDK [[HW-001]]", "date": "2027", "refs": ["HW-001"]},
       "details": [
         {"text": "Official post (3 Dec 2026): ML-KEM and ML-DSA were added to the Ledger SDK as experimental tools in June 2026; Ledger OS can receive new algorithms through signed updates [[HW-001]].", "refs": ["HW-001"]},
-        {"text": "Current {{secure-element|secure elements}} have no post-quantum accelerator, so support starts in software. 2027: first secure-element post-quantum hardware accelerators in Ledger Atom, and a hybrid post-quantum Secure Channel between the device and Ledger's {{hsm|HSMs}}; signed updates and Genuine Check move to post-quantum later [[HW-001]].", "refs": ["HW-001"]},
+        {"text": "Current {{secure-element|secure elements}} have no post-quantum accelerator, so support starts in software. 2027: first secure-element post-quantum hardware accelerators in Ledger Atom, and a hybrid Secure Channel \"with post-quantum algorithms built in\" between Ledger products and Ledger's {{hsm|HSMs}}; the signed-update process and Genuine Check will migrate to quantum-resistant algorithms, with no date given. The post names no algorithm for any of these [[HW-001]].", "refs": ["HW-001"]},
+        {"text": "The first SDK version has no side-channel countermeasures, which is why its ML-KEM and ML-DSA are experimental; in April 2026 Ledger's Donjon team recovered key material from an open-source ML-KEM implementation through electromagnetic emissions in under a minute [[HW-001]].", "refs": ["HW-001"]},
         {"text": "Ledger says users need not move funds or buy a new device now, and should keep Ledger OS and apps updated [[HW-001]].", "refs": ["HW-001"]},
         {"text": "Benchmark: two Ledger devices were among those on which Blockstream Research produced {{hash-based-signature|hash-based post-quantum signatures}} (Q3 2026) [[HW-003]].", "refs": ["HW-003"]}
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-11"
     },
     {
       "id": "trezor",
@@ -94,9 +96,9 @@
       "today": [],
       "milestone": {"text": "No official roadmap found (searched 2026-12-09)", "refs": []},
       "details": [
-        {"text": "Bitcoin-only and air-gapped; no post-quantum roadmap published. It will follow Bitcoin's timeline (the SHRINCS / P-521 output design) [[HW-006]].", "refs": ["HW-006"]}
+        {"text": "Bitcoin-only and air-gapped; Coinkite has published no post-quantum roadmap (searched 2026-12-11). Post-quantum coin keys would first need Bitcoin itself to change: the Bitcoin developers' design of 7 Dec 2026 (SHRINCS, with a P-521 spending path) is still under discussion [[HW-006]].", "refs": ["HW-006"]}
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-11"
     },
     {
       "id": "tangem",
@@ -105,15 +107,15 @@
       "layers": {
         "integrity": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
-        "coin-keys": {"level": "none", "text": "Classical signing; card firmware cannot be updated after manufacture (searched 2026-12-09)", "refs": []}
+        "coin-keys": {"level": "none", "text": "Classical signing; nothing published on post-quantum coin keys (searched 2026-12-11)", "refs": []}
       },
       "schemes": [],
       "today": [],
       "milestone": {"text": "No official roadmap found (searched 2026-12-09)", "refs": []},
       "details": [
-        {"text": "No post-quantum signing implemented; Tangem's own post-quantum guide notes that protection depends on chains upgrading [[HW-004]]. Card firmware is written once and cannot be updated, so existing cards cannot gain post-quantum signing: a replacement would be needed.", "refs": ["HW-004"]}
+        {"text": "No post-quantum signing implemented; Tangem's own post-quantum guide says Tangem \"can only do what the underlying blockchain allows\" and that no major consumer hardware wallet signs Bitcoin or Ethereum transactions with post-quantum algorithms yet [[HW-004]]. The guide says nothing on whether existing cards could gain post-quantum signing.", "refs": ["HW-004"]}
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-11"
     },
     {
       "id": "keystone",
@@ -134,16 +136,15 @@
     }
   ],
   "gaps": [
-    {"text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: Ledger's ML-DSA is experimental in its SDK [[HW-001]] and Trezor Safe 7 uses post-quantum cryptography only for firmware and attestation [[HW-002]]. Those chains do not accept such signatures yet: Bitcoin's upgrade is a design under discussion [[HW-006]] and Ethereum targets before end-2027 [[BR-002]].", "refs": ["HW-001", "HW-002", "HW-006", "BR-002"]},
+    {"text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: Ledger's ML-DSA is experimental in its SDK [[HW-001]] and Trezor Safe 7 uses post-quantum cryptography only for firmware and attestation [[HW-002]]. Those chains do not accept such signatures yet: Bitcoin's upgrade is a design under discussion [[HW-006]], and the Ethereum Foundation's PQAI #2 (8 Dec 2026) favours the Hegotá upgrade, in Q1 2027 [[BR-002]].", "refs": ["HW-001", "HW-002", "HW-006", "BR-002"]},
     {"text": "Chains that already offer post-quantum accounts cannot always use hardware wallets: Cosmos {{ml-dsa}} accounts cannot, as Ledger devices sign with secp256k1 only [[HW-005]].", "refs": ["HW-005"]},
     {"text": "Current {{secure-element|secure elements}} have no post-quantum accelerators; Ledger's first ones arrive with Ledger Atom in 2027 [[HW-001]].", "refs": ["HW-001"]},
-    {"text": "Existing Tangem cards cannot gain post-quantum signing, as their firmware cannot be updated [[HW-004]].", "refs": ["HW-004"]},
-    {"text": "BitBox, Coldcard, Tangem and Keystone have no official post-quantum roadmap (searched 2026-12-09). BitBox02 Nova only took part in Blockstream's hash-based signing benchmark [[HW-003]], Coldcard will follow Bitcoin's own upgrade [[HW-006]], and Tangem's guide says protection depends on chains upgrading [[HW-004]].", "refs": ["HW-003", "HW-006", "HW-004"]}
+        {"text": "BitBox, Coldcard, Tangem and Keystone have no official post-quantum roadmap (searched 2026-12-11). BitBox02 Nova only took part in Blockstream's hash-based signing benchmark [[HW-003]], Coldcard has published nothing while Bitcoin's own design is under discussion [[HW-006]], and Tangem's guide says protection depends on chains upgrading [[HW-004]].", "refs": ["HW-003", "HW-006", "HW-004"]}
   ],
   "takeaways": [
     {"text": "Keep the device's firmware and apps updated: post-quantum support arrives by firmware update, and only once each chain accepts post-quantum signatures [[HW-001]].", "refs": ["HW-001"]},
     {"text": "Hash-based signing (SHRINCS, {{slh-dsa}}) works on current devices but is slow: expect seconds to minutes per signature [[HW-003]].", "refs": ["HW-003"]},
     {"text": "Where a chain's post-quantum path uses seed-derived keys (Solana's registry, same-address rotation on Aptos and Sui), check that the device and the wallet software derive the keys compatibly.", "refs": []},
-    {"text": "Watch Ledger Atom (2027) and Trezor firmware once Bitcoin's BIPs land (drafts due end of January 2027) [[HW-001]] [[HW-006]].", "refs": ["HW-001", "HW-006"]}
+    {"text": "Watch Ledger Atom (2027) [[HW-001]], and Trezor and Coldcard firmware once Bitcoin's design becomes BIPs [[HW-006]].", "refs": ["HW-001", "HW-006"]}
   ]
 }
