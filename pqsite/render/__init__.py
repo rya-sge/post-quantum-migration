@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Callable
 
 from ..sitedata import Site
-from . import accounts, algorithms, category, gaps, guidance, home, learn, references, static_pages, terms, timeline
+from . import accounts, algorithms, category, gaps, guidance, home, learn, references, search, static_pages, terms, timeline
 
 PAGES: dict[str, Callable[[Site], dict[str, str]]] = {
     "home": home.render,
@@ -22,6 +22,7 @@ PAGES: dict[str, Callable[[Site], dict[str, str]]] = {
     "gaps": gaps.render,
     "references": references.render,
     "accounts": accounts.render,
+    "search": search.render,
     "static": static_pages.render,
 }
 

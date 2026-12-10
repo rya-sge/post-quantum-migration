@@ -3,17 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="$site_subtitle">
 <title>$doc_title</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="${root}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="${root}favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="${root}favicon-192.png">
+<link rel="apple-touch-icon" href="${root}favicon-192.png">
 <link rel="stylesheet" href="${root}style.css">
+<script src="${root}site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
+<div class="brand-line">
+<a class="logo-link" href="$logo_link" target="_blank" rel="noopener noreferrer"><img class="logo" src="${root}logo-64.png" alt="" width="32" height="32"><span class="visually-hidden">The author's blog, access-denied (opens in a new tab)</span></a>
+<div class="brand-text">
 <a class="brand" href="${root}index.html">$site_name</a>
+<p class="subtitle">$site_subtitle</p>
+</div>
+</div>
 <nav class="main-nav" aria-label="Sections">$main_nav</nav>
 <nav class="status-nav" aria-label="Status pages">$status_nav</nav>
 </header>

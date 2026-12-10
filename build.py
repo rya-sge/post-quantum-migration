@@ -4,6 +4,10 @@
     python3 -I build.py            validate, write the site, check what was written
     python3 -I build.py --check    validate only
 
+The market-cap ranks come from `~/.cache/pq-roadmap/market-rank.json` (`--rank-file` to change it), written by
+`tools/cmc_rank.py`; without it the site builds unranked. A chain with a `cmc_id` the file lacks is an error
+(pq-roadmap-site-v2 §3.2, #D5).
+
 Exits 1 on any error, from validation (nothing is written) or from the checks on the output (left for
 inspection). Warnings are printed and the build goes on.
 """
@@ -28,7 +32,7 @@ BUILD_OUTPUT_MARKER = ".nojekyll"
 
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
-    site = sitedata.load(args.data, args.content)
+    site = sitedata.load(args.data, args.content, rank_file=args.rank_file)
     if _report("validation", site.validate()):
         return 1
     if args.check:
@@ -51,6 +55,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--check", action="store_true", help="validate the data only; write nothing")
     parser.add_argument("--data", type=Path, default=REPO_DIR / "data", help="data folder (default: data)")
     parser.add_argument("--content", type=Path, default=REPO_DIR / "content", help="content folder (default: content)")
+    parser.add_argument("--rank-file", type=Path, default=None,
+                        help=f"market-cap rank file (default: {sitedata.DEFAULT_RANK_FILE})")
     parser.add_argument("--out", type=Path, default=REPO_DIR / "docs", help="output folder (default: docs)")
     return parser.parse_args(argv)
 

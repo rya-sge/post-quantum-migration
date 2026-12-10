@@ -7,8 +7,9 @@ their order and descriptions come from `data/families.json` (pq-roadmap-site-v2#
 from __future__ import annotations
 
 from ..sitedata import CATEGORY_TITLES, Site
-from .base import PageContext, esc, page, ref_list, text, text_with_refs
+from .base import PageContext, esc, human_date, page, ref_list, text, text_with_refs
 
+SECURITY_KIND_LABELS = {"paper": "paper", "blog": "blog post", "news": "news", "advisory": "advisory", "standard": "standard"}
 FACT_LABELS = (
     ("aka", "Also known as"),
     ("standard", "Standard"),
@@ -89,6 +90,7 @@ def _algorithm_page(algo_id: str, algorithm: dict, site: Site) -> str:
         f'<p class="kind-of">{esc(group.capitalize())}{": " + esc(family) if family else ""}. '
         f'<a href="{ctx.link("algorithms/index.html")}">All algorithms</a></p>',
         _facts(algorithm, site, ctx),
+        _security_research(algorithm, site, ctx),
         _summary(algorithm, site, ctx),
         _sizes(algorithm),
         _users(algo_id, algorithm, site, ctx),
@@ -109,6 +111,23 @@ def _facts(algorithm: dict, site: Site, ctx: PageContext) -> str:
     # Every table needs the scroll wrapper: the stylesheet gives tables a
     # min-width, so a bare table widens the whole page on a phone.
     return f'<div class="table-scroll"><table class="facts"><tbody>{rows}</tbody></table></div>'
+
+
+def _security_research(algorithm: dict, site: Site, ctx: PageContext) -> str:
+    """What published research says about the scheme's security, newest first (pq-roadmap-site-v2#D9)."""
+    entries = sorted(algorithm.get("security") or [], key=lambda item: str(item.get("date", "")), reverse=True)
+    heading = '<h2 id="security-research">Security research</h2>'
+    if entries:
+        items = "".join(
+            f'<li><time datetime="{esc(item.get("date", ""))}">{human_date(str(item.get("date", "")))}</time> '
+            f'<span class="kind">{esc(SECURITY_KIND_LABELS.get(item.get("kind", ""), item.get("kind", "")))}</span> '
+            f'{text_with_refs({"text": item.get("finding", ""), "refs": item.get("refs", [])}, site, ctx)}</li>'
+            for item in entries
+        )
+        return f'{heading}\n<ul class="security-research">{items}</ul>'
+    if algorithm.get("security_searched"):
+        return f'{heading}\n<p>No published security result found (searched {esc(algorithm["security_searched"])}).</p>'
+    return ""
 
 
 def _summary(algorithm: dict, site: Site, ctx: PageContext) -> str:

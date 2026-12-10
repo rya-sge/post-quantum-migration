@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 
 from ..sitedata import CATEGORY_TITLES, LEGEND, Site
-from .base import PageContext, esc, page, ref_list, status_badge, text_with_refs, time_tag
+from .base import SITE_NAME, PageContext, esc, page, ref_list, status_badge, text_with_refs, time_tag
 
 # LEGEND's order runs from most to least advanced; an entry is counted once, at its most advanced layer.
 LEVEL_RANK = {level: rank for rank, level in enumerate(LEGEND)}
@@ -25,7 +25,7 @@ def render(site: Site) -> dict[str, str]:
         _latest_news(site, ctx),
         ref_list(site, ctx),
     ]
-    return {ctx.path: page("Post-quantum roadmap", "\n".join(section for section in sections if section), site, ctx)}
+    return {ctx.path: page(SITE_NAME, "\n".join(section for section in sections if section), site, ctx)}
 
 
 def _intro(site: Site, ctx: PageContext) -> str:

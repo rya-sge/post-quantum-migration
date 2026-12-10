@@ -1,9 +1,9 @@
-"""The privacy and about pages (pq-roadmap-site#D2, #D9, #D15)."""
+"""The privacy and about pages (pq-roadmap-site#D2, #D9, #D15; pq-roadmap-site-v2#D2, #D15, #D20)."""
 
 from __future__ import annotations
 
 from ..sitedata import CATEGORY_TITLES, LEGEND, Site
-from .base import AUTHOR_LINKS, PageContext, esc, external_link, page, status_badge, time_tag
+from .base import AUTHOR_LINKS, LOGO_LINK, PageContext, contact_note, esc, external_link, page, status_badge, time_tag
 
 GITHUB_PRIVACY_STATEMENT = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
 GITHUB_PAGES_DATA_COLLECTION = (
@@ -27,10 +27,14 @@ def _privacy(site: Site) -> str:
 <li>No cookies.</li>
 <li>No browser storage of any kind.</li>
 <li>No analytics, no tracking pixels, no advertising.</li>
-<li>No request to any other host: fonts, styles and images all come from this site, and the pages run no script.
+<li>No request to any other host: fonts, styles, images and the one script all come from this site.
 A Content Security Policy in every page tells your browser to block anything else.</li>
 <li>No comment section and no form.</li>
 </ul>
+<h2>The one script</h2>
+<p>The pages run one small script, <code>site.js</code>, served by this site. It filters the list on the
+search page and sorts the status tables when you click a heading. It sends nothing and stores nothing: it makes
+no network request and uses no cookie or browser storage. Every page reads and works without it.</p>
 <h2>The host</h2>
 <p>The pages are served by GitHub Pages, run by GitHub, Inc. As the host, GitHub receives the data every web
 request carries, including your IP address, and logs visitors' IP addresses for security purposes.
@@ -78,12 +82,16 @@ no work exists.</li>
 </ul>
 <h2>How it is built</h2>
 <p>The facts live in JSON data files. A short Python program using only the standard library checks every
-reference and turns the data into these static pages, which GitHub Pages serves. The pages use no JavaScript,
-no web fonts and nothing from another host; the &ldquo;?&rdquo; help next to a term is a native browser popover.
+reference and turns the data into these static pages, which GitHub Pages serves. The pages use no web fonts and
+nothing from another host; the &ldquo;?&rdquo; help next to a term is a native browser popover. One small local
+script filters the search page and sorts the tables; it sends and stores nothing, and the pages work without it.
 See the <a href="{ctx.link("privacy.html")}">privacy page</a>.</p>
+<h2 id="contact">Corrections</h2>
+{contact_note(ctx)}
 <h2>Disclaimer</h2>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice.
 Check the sources before relying on a status.</p>
 <h2>Author</h2>
-{_author_list()}"""
+{_author_list()}
+<p class="muted">The logo is the author's, from {external_link(LOGO_LINK, "the access-denied blog")}.</p>"""
     return page("About", body, site, ctx)

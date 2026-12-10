@@ -2,7 +2,8 @@
 
 Every page carries the CSP and referrer meta tags; internal links and their #fragments resolve; nothing is
 loaded from another host (only a plain `<a href>` may point there, with rel="noopener noreferrer"); no
-inline script, style or event handler; no cookie or browser-storage call in any shipped file.
+inline script, style or event handler; no cookie or browser-storage call in any shipped file; the one script,
+`site.js`, makes no network request and writes no HTML (pq-roadmap-site-v2 §3.1, #D2).
 """
 
 from __future__ import annotations
@@ -19,11 +20,17 @@ from .sitedata import Problem, error
 URL_ATTRIBUTES = frozenset({"href", "src", "srcset", "action", "formaction", "poster", "data", "cite", "background", "manifest"})
 TEXT_SUFFIXES = frozenset({".html", ".css", ".js", ".json", ".txt", ".svg", ".xml", ".webmanifest"})
 STORAGE_CALL = re.compile(r"document\.cookie|localStorage|sessionStorage")
+# What a shipped script must never call (pq-roadmap-site-v2 §3.1): network, indexedDB, code from strings, HTML writes;
+# cookies and the other storage are refused in every shipped file by STORAGE_CALL.
+SCRIPT_FORBIDDEN_CALL = re.compile(
+    r"\bfetch\b|XMLHttpRequest|\bimport\s*\(|WebSocket|EventSource|sendBeacon|indexedDB|"
+    r"\beval\b|new\s+Function\b|\binnerHTML\b|\bouterHTML\b|insertAdjacentHTML|document\.write"
+)
 CSS_REMOTE = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.-]*:)?//|@import", re.IGNORECASE)
 # The site's policy (templates/base.html); every page must carry exactly this one, directive by directive,
 # so a policy weakened by an added source or directive fails (pq-roadmap-site#D2).
 SITE_CONTENT_SECURITY_POLICY = (
-    "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'"
+    "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
 )
 
 
@@ -185,4 +192,6 @@ def _check_shipped_file(path: Path, out_dir: Path) -> list[Problem]:
     problems = [error(relative, f"browser storage or cookie call: {match}") for match in sorted(set(STORAGE_CALL.findall(content)))]
     if path.suffix.lower() == ".css" and CSS_REMOTE.search(content):
         problems.append(error(relative, "CSS url() to another host, or an @import"))
+    if path.suffix.lower() == ".js":
+        problems += [error(relative, f"forbidden call in a shipped script: {match.group(0)}") for match in SCRIPT_FORBIDDEN_CALL.finditer(content)]
     return problems

@@ -8,6 +8,7 @@ markers are turned into markup (plan pq-roadmap-site §3.6, pq-roadmap-site#D6, 
 from __future__ import annotations
 
 import html
+import re
 import string
 from datetime import date
 from functools import cache
@@ -16,7 +17,10 @@ from urllib.parse import urlsplit
 
 from ..sitedata import CATEGORY_TITLES, LEGEND, REF_MARKER, STD_MARKER, TERM_MARKER, Site
 
-SITE_NAME = "Post-quantum roadmap"
+SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
+SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
+LOGO_LINK = "https://rya-sge.github.io/access-denied/"  # the header logo's target (#D20)
+CONTACT_URL = "https://x.com/ADCDIII"  # the contact note (#D15)
 TEMPLATE_PATH = Path(__file__).resolve().parents[2] / "templates" / "base.html"
 
 AUTHOR_LINKS = (
@@ -33,6 +37,7 @@ MAIN_NAV = (
     ("gaps.html", "Gaps"),
     ("references.html", "References"),
     ("accounts.html", "Accounts"),
+    ("search.html", "Search"),
     ("about.html", "About"),
 )
 STATUS_NAV = tuple((f"{category_id}.html", title) for category_id, title in CATEGORY_TITLES.items()) + (
@@ -168,6 +173,30 @@ def term_help(term_id: str, label: str | None, site: Site, ctx: PageContext) -> 
     )
 
 
+HTML_TAG = re.compile(r"<[^>]+>")
+
+
+def plain_text(s: str, site: Site) -> str:
+    """A data string as plain words: standards by name, terms by label, references dropped, spaces collapsed."""
+    with_standards = STD_MARKER.sub(lambda match: site.standards.get(match.group(1), {}).get("name", match.group(1)), s or "")
+    without_refs = REF_MARKER.sub("", with_standards)
+    with_terms = TERM_MARKER.sub(
+        lambda match: match.group(2) if match.group(2) is not None else site.terms.get(match.group(1), {}).get("term", match.group(1)),
+        without_refs,
+    )
+    return " ".join(with_terms.split())
+
+
+def html_plain_text(fragment: str, site: Site) -> str:
+    """An HTML fragment (a lesson) as plain words, its tags stripped and its markers resolved."""
+    return plain_text(html.unescape(HTML_TAG.sub(" ", fragment)), site)
+
+
+def contact_note(ctx: PageContext) -> str:
+    """"Something missing or wrong?" with the X link (pq-roadmap-site-v2#D15); a plain link, no form."""
+    return f'<p class="contact-note">Something missing or wrong? Tell me on X: {external_link(CONTACT_URL, "@ADCDIII")}</p>'
+
+
 def ref_list(site: Site, ctx: PageContext) -> str:
     """This page's reference list, in the order of first citation; empty when the page cites nothing."""
     if not ctx.cited:
@@ -230,6 +259,7 @@ def _footer(site: Site, ctx: PageContext) -> str:
         f"<p>{snapshot} Each entry shows its own &ldquo;as of&rdquo; date.</p>\n"
         "<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). "
         "Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>\n"
+        f"{contact_note(ctx)}\n"
         f'<ul class="footer-links">{"".join(links)}</ul>'
     )
 
@@ -242,6 +272,8 @@ def page(title: str, body: str, site: Site, ctx: PageContext) -> str:
         title=esc(title),
         doc_title=esc(doc_title),
         site_name=esc(SITE_NAME),
+        site_subtitle=esc(SITE_SUBTITLE),
+        logo_link=esc(LOGO_LINK),
         root=ctx.root,
         main_nav=_nav_list(MAIN_NAV, ctx),
         status_nav=_nav_list(STATUS_NAV, ctx),

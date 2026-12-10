@@ -9,7 +9,7 @@ from __future__ import annotations
 from urllib.parse import quote, urlsplit
 
 from ..sitedata import Site
-from .base import PageContext, esc, external_link, human_date, page
+from .base import PageContext, esc, external_link, human_date, markers, page
 
 PAGE_PATH = "accounts.html"
 PARENT_TOPIC = "pq-general"
@@ -30,11 +30,15 @@ TOPIC_TITLES: dict[str, str] = {
 KIND_LABELS = {"person": "person", "org": "organisation"}
 
 
+# A `medium` handle is labelled, with the term's popover (pq-roadmap-site-v2#D21); `high` needs no label.
+CONFIDENCE_LABEL = {"medium": "(medium confidence{{account-confidence|}})"}
+
+
 def render(site: Site) -> dict[str, str]:
     ctx = PageContext(PAGE_PATH)
     handles = {account.get("handle") for account in site.accounts}
     body = [_intro(len(handles))]
-    body += [_topic_section(topic, site) for topic in _topics_in_order(site)]
+    body += [_topic_section(topic, site, ctx) for topic in _topics_in_order(site)]
     return {ctx.path: page("Accounts", "\n".join(body), site, ctx)}
 
 
@@ -56,11 +60,11 @@ def _intro(account_count: int) -> str:
     )
 
 
-def _topic_section(topic: str, site: Site) -> str:
+def _topic_section(topic: str, site: Site, ctx: PageContext) -> str:
     title = TOPIC_TITLES.get(topic, topic)
     accounts = sorted(site.accounts_for(topic), key=lambda account: account.get("name", "").casefold())
     if accounts:
-        listing = "<ul class=\"accounts\">\n" + "\n".join(_account_item(account, topic) for account in accounts) + "\n</ul>"
+        listing = "<ul class=\"accounts\">\n" + "\n".join(_account_item(account, topic, site, ctx) for account in accounts) + "\n</ul>"
     elif topic == PARENT_TOPIC:
         listing = "<p>The topic that groups all the others: every account below belongs to it.</p>"
     else:
@@ -68,11 +72,14 @@ def _topic_section(topic: str, site: Site) -> str:
     return f'<section id="topic-{esc(topic)}">\n<h2>{esc(title)}</h2>\n{listing}\n</section>'
 
 
-def _account_item(account: dict, topic: str) -> str:
+def _account_item(account: dict, topic: str, site: Site, ctx: PageContext) -> str:
     """One account under one topic: name, profile link, facts, why it matters for this topic, evidence."""
     handle = account.get("handle", "")
     name = esc(account.get("name") or handle)
     profile = external_link(f"https://x.com/{quote(handle, safe='')}", f"@{esc(handle)}")
+    label = CONFIDENCE_LABEL.get(account.get("confidence", ""))
+    if label:
+        profile += f' <span class="confidence">{markers(label, site, ctx)}</span>'
     facts = [f'<span class="kind-of">{esc(KIND_LABELS.get(account.get("kind"), account.get("kind", "")))}</span>']
     if account.get("role"):
         facts.append(esc(account["role"]))

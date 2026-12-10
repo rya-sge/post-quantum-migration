@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from ..sitedata import CATEGORY_TITLES, Site
+import calendar
+
+from ..sitedata import CATEGORY_TITLES, LEGEND, MarketRank, Site
 from .base import (
     PageContext, esc, external_link, legend_line, page, ref_list, status_badge, text, text_with_refs, time_tag,
 )
@@ -15,6 +17,11 @@ LAYER_LABELS = {
     "channel": "Channel",
     "coin-keys": "Coin keys (PQ signing)",
 }
+
+# Sort values (pq-roadmap-site-v2 §3.2): a layer level by its rank in the legend, live 1 ... n/a 6.
+LEVEL_SORT = {level: position for position, level in enumerate(LEGEND, start=1)}
+RANK_CHAINS = "chains"  # the one category ranked by market cap (#D5)
+CMC_ATTRIBUTION_URL = "https://coinmarketcap.com/"
 
 
 def render(site: Site) -> dict[str, str]:
@@ -32,7 +39,8 @@ def _category_page(category_id: str, site: Site) -> str:
         _intro(category.get("intro", ""), site, ctx),
         f'<p class="as-of">Data as of {time_tag(category.get("as_of", ""))}.</p>',
         legend_line(ctx),
-        _status_table(category, site, ctx),
+        _status_table(category_id, category, site, ctx),
+        _rank_attribution(category_id, site, ctx),
         _details(category, site, ctx),
         _item_list("Gaps", "gaps", category.get("gaps", []), site, ctx),
         _item_list("What holders and integrators should check", "takeaways", category.get("takeaways", []), site, ctx),
@@ -50,14 +58,38 @@ def _intro(intro: str | list[str], site: Site, ctx: PageContext) -> str:
     return f'<p class="lead">{text(lead, site, ctx)}</p>{listing}'
 
 
-def _status_table(category: dict, site: Site, ctx: PageContext) -> str:
+def _market_rank(category_id: str, site: Site) -> MarketRank | None:
+    """The ranks shown on this page: only the chains, only once a rank file is in place."""
+    return site.market_rank if category_id == RANK_CHAINS else None
+
+
+def _ordered_entries(entries: list[dict], market_rank: MarketRank | None) -> list[dict]:
+    """By market-cap rank, unranked last by name, when ranked; else by name (#D4)."""
+    def by_name(entry: dict) -> str:
+        return entry.get("name", entry.get("id", "")).casefold()
+    if market_rank is None:
+        return sorted(entries, key=by_name)
+    unranked = len(entries) + 10**9
+    return sorted(entries, key=lambda entry: (market_rank.by_entry.get(entry.get("id", ""), unranked), by_name(entry)))
+
+
+def _sortable_heading(label: str) -> str:
+    return f'<th scope="col" data-sortable>{label}</th>'
+
+
+def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext) -> str:
     layers = category.get("layers", [])
-    entries = category.get("entries", [])
+    market_rank = _market_rank(category_id, site)
+    entries = _ordered_entries(category.get("entries", []), market_rank)
     show_today = any(entry.get("today") for entry in entries)
-    headings = ["Name"] + [LAYER_LABELS.get(layer, layer.replace("-", " ").capitalize()) for layer in layers]
-    headings += ["PQ schemes"] + (["Signatures today"] if show_today else []) + ["Next milestone"]
-    head = "".join(f'<th scope="col">{esc(heading)}</th>' for heading in headings)
-    rows = "\n".join(_status_row(entry, layers, show_today, site, ctx) for entry in entries)
+    head = ""
+    if market_rank:
+        head += _sortable_heading(f"Market-cap rank, {esc(market_rank.source)}, {time_tag(market_rank.as_of)}")
+    head += _sortable_heading("Name")
+    head += "".join(_sortable_heading(esc(LAYER_LABELS.get(layer, layer.replace("-", " ").capitalize()))) for layer in layers)
+    head += '<th scope="col">PQ schemes</th>' + ('<th scope="col">Signatures today</th>' if show_today else "")
+    head += _sortable_heading("Next milestone")
+    rows = "\n".join(_status_row(entry, layers, show_today, market_rank, site, ctx) for entry in entries)
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
     return (
         f'<div class="table-scroll"><table class="status-table">\n<caption>{caption}</caption>\n'
@@ -65,28 +97,43 @@ def _status_table(category: dict, site: Site, ctx: PageContext) -> str:
     )
 
 
-def _status_row(entry: dict, layers: list[str], show_today: bool, site: Site, ctx: PageContext) -> str:
-    cells = [_name_cell(entry)]
+def _rank_attribution(category_id: str, site: Site, ctx: PageContext) -> str:
+    """CoinMarketCap's required attribution, under the ranked table only (#D5)."""
+    if _market_rank(category_id, site) is None:
+        return ""
+    return f'<p class="attribution">{external_link(CMC_ATTRIBUTION_URL, "Data provided by CoinMarketCap.com")}</p>'
+
+
+def _status_row(entry: dict, layers: list[str], show_today: bool, market_rank: MarketRank | None, site: Site, ctx: PageContext) -> str:
+    cells = []
+    if market_rank:
+        rank = market_rank.by_entry.get(entry.get("id", ""))
+        shown = str(rank) if rank is not None else '<span class="muted">unranked</span>'
+        cells.append(f'<td data-sort="{rank if rank is not None else ""}">{shown}</td>')
+    cells.append(_name_cell(entry))
     cells += [_layer_cell((entry.get("layers") or {}).get(layer), site, ctx) for layer in layers]
     cells.append(f"<td>{_algorithm_links(entry.get('schemes', []), 'none', site, ctx)}{_params(entry)}</td>")
     if show_today:
         # An empty `today` means the source does not say, not that the entry uses no signature.
         cells.append(f"<td>{_algorithm_links(entry.get('today', []), 'not stated', site, ctx)}</td>")
-    cells.append(f"<td>{_milestone(entry.get('milestone'), site, ctx)}</td>")
-    return "<tr>" + "".join(cells) + "</tr>"
+    milestone = entry.get("milestone")
+    cells.append(f'<td data-sort="{esc(_milestone_sort(milestone))}">{_milestone(milestone, site, ctx)}</td>')
+    return f'<tr id="row-{esc(entry.get("id", ""))}">' + "".join(cells) + "</tr>"
 
 
 def _name_cell(entry: dict) -> str:
-    name = external_link(entry.get("url", ""), esc(entry.get("name", entry.get("id", ""))))
+    name_text = entry.get("name", entry.get("id", ""))
+    name = external_link(entry.get("url", ""), esc(name_text))
     kind = f'<br><span class="kind-of">{esc(entry["kind"])}</span>' if entry.get("kind") else ""
     details = f' <a class="to-details" href="#e-{esc(entry.get("id", ""))}">details</a>'
-    return f'<th scope="row">{name}{kind}{details}</th>'
+    return f'<th scope="row" data-sort="{esc(name_text.casefold())}">{name}{kind}{details}</th>'
 
 
 def _layer_cell(cell: dict | None, site: Site, ctx: PageContext) -> str:
     if not cell:
-        return '<td><span class="muted">not recorded</span></td>'
-    return f'<td>{status_badge(cell.get("level", ""))}<br>{text_with_refs(cell, site, ctx)}</td>'
+        return '<td data-sort=""><span class="muted">not recorded</span></td>'
+    level_sort = LEVEL_SORT.get(cell.get("level", ""), "")
+    return f'<td data-sort="{level_sort}">{status_badge(cell.get("level", ""))}<br>{text_with_refs(cell, site, ctx)}</td>'
 
 
 def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: PageContext) -> str:
@@ -99,6 +146,21 @@ def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: Page
 
 def _params(entry: dict) -> str:
     return f'<br><span class="params">{esc(entry["params"])}</span>' if entry.get("params") else ""
+
+
+def _milestone_sort(milestone: dict | None) -> str:
+    """A milestone date padded to its last day: 2027 -> 2027-12-31, 2027-03 -> 2027-03-31; none is empty."""
+    when = str((milestone or {}).get("date") or "")
+    parts = when.split("-")
+    try:
+        if len(parts) == 1:
+            return f"{int(parts[0]):04d}-12-31"
+        if len(parts) == 2:
+            year, month = int(parts[0]), int(parts[1])
+            return f"{year:04d}-{month:02d}-{calendar.monthrange(year, month)[1]:02d}"
+    except ValueError:
+        return when
+    return when
 
 
 def _milestone(milestone: dict | None, site: Site, ctx: PageContext) -> str:

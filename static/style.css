@@ -1,4 +1,4 @@
-/* Post-quantum roadmap: one stylesheet, system fonts, light and dark from prefers-color-scheme only. */
+/* Post-quantum migration tracker: one stylesheet, system fonts, light and dark from prefers-color-scheme only. */
 
 :root {
   --bg: #ffffff;
@@ -9,8 +9,9 @@
   --panel: #f4f5f7;
   --live-bg: #d7f0dd;   --live-fg: #0f5223;
   --partial-bg: #fff1c2; --partial-fg: #5c4600;
-  --planned-bg: #ffe0c7; --planned-fg: #7a3400;
-  --none-bg: #fbd9d9;    --none-fg: #8a1414;
+  /* planned blue, none vermillion (Okabe-Ito hues): apart from live and partial under deuteranopia (D14). */
+  --planned-bg: #dcebf6; --planned-fg: #2b5fa8;
+  --none-bg: #fbe3d3;    --none-fg: #a33a00;
   --not-covered-bg: #e6e7ea; --not-covered-fg: #3c4048;
   --na-bg: #eef0f3;      --na-fg: #4a4f57;
 }
@@ -25,8 +26,8 @@
     --panel: #1f2228;
     --live-bg: #183d24;   --live-fg: #b5ecc3;
     --partial-bg: #3d3412; --partial-fg: #ffe28a;
-    --planned-bg: #44290f; --planned-fg: #ffc48f;
-    --none-bg: #4a1a1a;    --none-fg: #ffb3b3;
+    --planned-bg: #142d4a; --planned-fg: #a9cdf5;
+    --none-bg: #4a1f12;    --none-fg: #ffb08f;
     --not-covered-bg: #2c3037; --not-covered-fg: #c9ccd2;
     --na-bg: #262a30;      --na-fg: #b4b9c1;
   }
@@ -61,7 +62,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
   padding: 0.75rem 1rem;
   background: var(--panel);
 }
+.brand-line { display: flex; align-items: center; gap: 0.6rem; }
+.logo-link { flex: none; line-height: 0; }
+.logo { width: 32px; height: 32px; border-radius: 50%; }
 .brand { font-weight: 700; font-size: 1.15rem; color: var(--fg); text-decoration: none; }
+.subtitle { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .site-header nav ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 .status-nav { font-size: 0.9rem; }
 .site-header a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
@@ -77,6 +82,7 @@ h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0
   color: var(--muted);
   background: var(--panel);
 }
+.contact-note { font-weight: 600; color: var(--fg); }
 .footer-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 
 .notice { padding: 0.75rem 1rem; border-left: 4px solid var(--link); background: var(--panel); }
@@ -158,6 +164,23 @@ tbody th { font-weight: 600; min-width: 9rem; }
 }
 
 .timeline li { margin: 0.4rem 0; }
+.security-research li { margin: 0.5rem 0; }
+.lead { font-size: 1.05rem; }
+.intro-list li { margin: 0.3rem 0; }
+.family-description { max-width: 48rem; }
+.attribution { font-size: 0.9rem; font-weight: 600; }
+.confidence { font-size: 0.9rem; color: var(--muted); }
+
+/* Search: the script inserts the box; without it the whole list shows. */
+.search-box label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.search-box input { font: inherit; width: min(100%, 32rem); padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg); color: var(--fg); }
+.search-list { padding-left: 1.25rem; }
+.search-list li { margin: 0.5rem 0; }
+.search-snippet { font-size: 0.9rem; color: var(--muted); }
+
+/* Sortable headings: the script wraps their text in a button; the order is said by an arrow and a word. */
+.sort-button { font: inherit; font-weight: 600; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: underline dotted; }
+.sort-mark { font-weight: 400; font-size: 0.85rem; white-space: nowrap; }
 .entry { margin: 1rem 0; }
 .entry h3 { margin-bottom: 0.2rem; }
 dt { font-weight: 700; margin-top: 0.75rem; }
