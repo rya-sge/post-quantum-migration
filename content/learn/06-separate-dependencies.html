@@ -42,8 +42,9 @@ need firmware that supports the new algorithms. See the <a href="../custody.html
 
 <p>A rollup posts a {{zk-proof|zero-knowledge proof}}, or allows a fraud proof, to show its state is correct. Many proof verifiers on
 Ethereum check a {{snark}} that relies on pairings over the {{bn254}} curve. On 6 December 2026 the Ethereum
-Foundation warned that BN254 should be treated as insecure, even against classical attackers, and that rollups,
-bridges and applications using BN254 proofs should re-examine their defences [[BR-001]]. A {{stark}} relies on hash
+Foundation warned that "BN254 should now be treated as insecure, including against classical, non-quantum
+attackers", and that "rollups, bridges and applications using BN254 proofs, on any chain, should re-examine their
+defence in depth" [[BR-001]]. A {{stark}} relies on hash
 functions instead and is considered post-quantum. See the <a href="../rollup-proofs.html">rollup proofs page</a>.</p>
 
 <h2>Reading across categories</h2>

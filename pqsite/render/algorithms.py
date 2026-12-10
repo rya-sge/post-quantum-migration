@@ -128,7 +128,7 @@ def _sizes(algorithm: dict) -> str:
 
 def _users(algo_id: str, algorithm: dict, site: Site, ctx: PageContext) -> str:
     users = site.users_of(algo_id)
-    how = "sign with it today" if algorithm.get("classical") else "use it, test it or plan to use it"
+    how = "use it today" if algorithm.get("classical") else "use it, test it or plan to use it"
     heading = "<h2>Who uses it</h2>"
     if not users:
         return f'{heading}\n<p class="muted">No project on this site lists it.</p>'
