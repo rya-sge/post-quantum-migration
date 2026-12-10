@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lattice",
+    "name": "Lattice-based",
+    "group": "post-quantum",
+    "description": "These schemes rest on problems over structured lattices: module learning-with-errors and module short-integer-solution for ML-KEM and ML-DSA, and short vectors in NTRU lattices for FN-DSA. No efficient classical or quantum algorithm is known for these problems. NIST standardised ML-KEM (FIPS 203) and ML-DSA (FIPS 204) in August 2024; FN-DSA (FIPS 206) is pending. Keys, ciphertexts and signatures are about 0.7 to 5 KB, against 32 to 64 bytes for elliptic curves, while computation stays fast."
+  },
+  {
+    "id": "hash-based",
+    "name": "Hash-based signatures",
+    "group": "post-quantum",
+    "description": "These signatures rely only on the security of a hash function, the most conservative assumption among the post-quantum families; known quantum attacks on a hash function are generic searches (Grover and related algorithms), which longer outputs absorb. SLH-DSA (FIPS 205) is stateless; XMSS (RFC 8391) and LMS (RFC 8554), both approved in NIST SP 800-208, are stateful. The cost is size or state: SLH-DSA signatures are about 7.9 to 50 KB, and a stateful scheme fails if one one-time key is ever used twice."
+  },
+  {
+    "id": "code-based",
+    "name": "Code-based",
+    "group": "post-quantum",
+    "description": "These schemes rest on the difficulty of decoding a random linear error-correcting code; HQC uses quasi-cyclic codes. NIST selected HQC in March 2025 as a second key-encapsulation mechanism, a backup to ML-KEM built on different mathematics; its standard is pending. Its public keys and ciphertexts are larger than ML-KEM's, a few kilobytes at the lowest security level."
+  },
+  {
+    "id": "hash-based-proofs",
+    "name": "Hash-based proof systems",
+    "group": "post-quantum",
+    "description": "Proof systems such as STARKs commit to data with Merkle trees and check it with hash-based protocols (FRI and its successors), with no elliptic-curve or pairing assumption, so they are believed to resist quantum attacks. There is no standard. Their proofs are tens to hundreds of kilobytes, against a few hundred bytes for pairing-based SNARKs, so many systems wrap the final proof in a pairing-based SNARK for cheap on-chain checks, and that wrapper is quantum-vulnerable."
+  },
+  {
+    "id": "fhe",
+    "name": "Fully homomorphic encryption",
+    "group": "post-quantum",
+    "description": "Fully homomorphic encryption computes on encrypted data without decrypting it. The schemes in use (TFHE, BFV, BGV, CKKS) rest on learning-with-errors problems, the lattice problems behind ML-KEM, so they are believed to resist quantum attacks; there is no NIST standard. Computing on ciphertexts is far slower than on plaintext, and the systems around the encryption, such as threshold key holders, signatures and proofs, may still use classical cryptography."
+  },
+  {
+    "id": "classical-ecc",
+    "name": "Elliptic-curve signatures",
+    "group": "classical",
+    "description": "ECDSA, EdDSA and Schnorr signatures rest on the elliptic-curve discrete-logarithm problem, which has no efficient classical algorithm. Shor's algorithm solves it on a large enough quantum computer, deriving the private key from the public key. That exposes every key whose public key is known: shown on chain after a first spend, or carried in the address itself."
+  },
+  {
+    "id": "classical-pairing",
+    "name": "Pairing-based curves and signatures",
+    "group": "classical",
+    "description": "Pairing-friendly curves such as BN254 and BLS12-381 carry BLS signatures, which aggregate many signatures into one, and pairing-based proof systems and commitments (Groth16, PLONK with KZG). They rest on discrete logarithms in the curve groups, which Shor's algorithm solves. A quantum attacker could then forge BLS signatures and, by recovering the setup secret from the public parameters, forge proofs and commitment openings."
+  },
+  {
+    "id": "classical-rsa",
+    "name": "RSA",
+    "group": "classical",
+    "description": "RSA rests on the difficulty of factoring a large modulus. Shor's algorithm factors it on a large enough quantum computer, which yields the private key. That breaks RSA signatures, and also the confidentiality of data encrypted or key-exchanged with RSA and recorded today (harvest now, decrypt later)."
+  }
+]
