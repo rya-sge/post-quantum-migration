@@ -28,9 +28,9 @@
   },
   {
     "id": "CH-004",
-    "title": "Bittensor protocol changes: quantum wallets (runtime 488)",
+    "title": "Bittensor protocol changes: quantum-resistant wallets (runtime 488)",
     "publisher": "Taostats",
-    "date": "2026-11-05",
+    "date": "2026-12-01",
     "url": "https://taostats.io/docs/concepts/protocol-changes/quantum-wallets",
     "kind": "third-party",
     "accessed": "2026-12-09"
@@ -483,7 +483,7 @@
     "date": "2026-12-08",
     "url": "https://blog.ethereum.org/2026/12/08/pqai-2",
     "kind": "official",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-10"
   },
   {
     "id": "CH-055",
@@ -933,7 +933,7 @@
     "date": "2026-12-03",
     "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
     "kind": "official",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-10"
   },
   {
     "id": "CH-105",
@@ -1087,5 +1087,23 @@
     "url": "https://www.near.org/blog/near-quantum-safe-roadmap",
     "kind": "official",
     "accessed": "2026-12-10"
+  },
+  {
+    "id": "CH-122",
+    "title": "Post-Quantum Aztec Running Internally",
+    "publisher": "Aztec",
+    "date": "2026-12-07",
+    "url": "https://aztec.network/blog/post-quantum-aztec-running-internally",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-123",
+    "title": "Roadmap to Post-Quantum Cryptography on Hedera",
+    "publisher": "Hedera",
+    "date": "2026-12-10",
+    "url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+    "kind": "official",
+    "accessed": "2026-12-11"
   }
 ]
