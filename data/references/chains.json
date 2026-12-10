@@ -1105,5 +1105,23 @@
     "url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
     "kind": "official",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-124",
+    "title": "Plume documentation: overview",
+    "publisher": "Plume",
+    "date": "",
+    "url": "https://docs.plume.org/plume",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-125",
+    "title": "Plume documentation: finality",
+    "publisher": "Plume",
+    "date": "",
+    "url": "https://docs.plume.org/plume/developers/finality",
+    "kind": "official",
+    "accessed": "2026-12-11"
   }
 ]

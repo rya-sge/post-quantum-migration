@@ -2628,6 +2628,51 @@
         }
       ],
       "as_of": "2026-12-09"
+    },
+    {
+      "id": "plume",
+      "name": "Plume",
+      "url": "https://plume.org",
+      "kind": "L2 (optimistic rollup)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "No published post-quantum plan; accounts sign with {{ecdsa}} (secp256k1) as on Ethereum (searched 2026-12-11)",
+          "refs": []
+        },
+        "consensus": {
+          "level": "none",
+          "text": "No published post-quantum plan; batches settle to Ethereum through Arbitrum Nitro fraud proofs (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No milestone published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Plume is a public, EVM-compatible chain for real-world assets, built on Arbitrum Nitro and settling to Ethereum [[CH-124]]",
+          "refs": [
+            "CH-124"
+          ]
+        },
+        {
+          "text": "A sequencer orders transactions; any honest validator can challenge a wrong state with a fraud proof within 7 days, after which the state is final on Ethereum [[CH-125]]",
+          "refs": [
+            "CH-125"
+          ]
+        },
+        {
+          "text": "Searched on 11 Dec 2026: the 42 pages of Plume's documentation and the post titles of its blog mention no quantum or post-quantum work; as an Arbitrum Nitro chain it inherits Ethereum's and Arbitrum's timelines (see those rows)",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-11"
     }
   ],
   "gaps": [
