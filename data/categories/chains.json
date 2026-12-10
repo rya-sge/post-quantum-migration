@@ -2625,7 +2625,7 @@
       ]
     },
     {
-      "text": "Rollups, bridges and apps verifying {{bn254}} proofs must re-examine them: the Ethereum Foundation says BN254 should be treated as insecure, even against classical attackers [[CH-057]]",
+      "text": "Rollups, bridges and apps verifying {{bn254}} proofs should re-examine them: the Ethereum Foundation says BN254 should be treated as insecure, even against classical attackers [[CH-057]]",
       "refs": [
         "CH-057"
       ]
