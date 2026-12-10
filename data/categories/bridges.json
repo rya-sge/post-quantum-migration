@@ -209,7 +209,7 @@
   ],
   "gaps": [
     {"text": "{{bn254}}: the Ethereum Foundation says BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\"; bridges and rollups whose proofs are verified with BN254 \"should re-examine their defence in depth\" [[BR-001]].", "refs": ["BR-001"]},
-    {"text": "Five of the twelve bridges tracked (Wormhole, Axelar, Hyperlane, Across, deBridge) have no published post-quantum plan (searched 2026-12-09).", "refs": []},
+    {"text": "Five of the twelve bridges tracked (Wormhole, Axelar, Hyperlane, Across, deBridge) have no published post-quantum plan (searched 2026-12-09). Wormhole still relies on 13 of 19 {{guardian|Guardians}} signing with elliptic curves [[BR-015]], and assets bridged into a chain that becomes post-quantum still depend on them [[BR-016]].", "refs": ["BR-015", "BR-016"]},
     {"text": "LayerZero: no migration path is published for the classical {{dvn}} signatures that secure OFT tokens (e.g. Stargate) [[BR-003]].", "refs": ["BR-003"]},
     {"text": "Chainlink CCIP is not itemised in Chainlink's platform-wide plan, and no algorithms are named [[BR-006]].", "refs": ["BR-006"]},
     {"text": "Circle CCTP's migration is chain by chain and not dated [[BR-009]].", "refs": ["BR-009"]},

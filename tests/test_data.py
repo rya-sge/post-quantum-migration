@@ -211,6 +211,21 @@ def markers_well_formed() -> tuple[int, Violations]:
     return checked, bad
 
 
+def gaps_cite_a_reference() -> tuple[int, Violations]:
+    """Plan D8: every gap cites its evidence, with a [[REF]] marker in its text and the id in its refs list."""
+    gaps = [(f"{category_id}.json gaps[{i}]", gap) for category_id, category in category_files().items()
+            for i, gap in enumerate(category.get("gaps", []))]
+    gaps += [(f"gaps.json [{i}]", gap) for i, gap in enumerate(read_json("gaps.json"))]
+    bad = []
+    for where, gap in gaps:
+        markers = sitedata.REF_MARKER.findall(gap.get("text", ""))
+        if not markers:
+            bad.append(f"{where}: no [[REF]] marker in its text")
+        if not gap.get("refs"):
+            bad.append(f"{where}: empty refs list")
+    return len(gaps), bad
+
+
 # --- the tests ---------------------------------------------------------------------------------
 
 
@@ -255,6 +270,9 @@ class RealDataTest(unittest.TestCase):
 
     def test_markers_are_balanced_and_on_one_line(self):
         self.assertRuleHolds(markers_well_formed)
+
+    def test_every_gap_cites_a_reference(self):
+        self.assertRuleHolds(gaps_cite_a_reference)
 
 
 if __name__ == "__main__":

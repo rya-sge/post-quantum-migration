@@ -123,10 +123,10 @@
     }
   ],
   "gaps": [
-    {"text": "Four of the six oracle and messaging networks tracked (Chronicle, RedStone, Wormhole, Pyth) have no published post-quantum plan (searched 2026-12-09).", "refs": []},
+    {"text": "Four of the six oracle and messaging networks tracked (Chronicle, RedStone, Wormhole, Pyth) have no published post-quantum plan (searched 2026-12-09). All four still sign with elliptic curves: Chronicle with aggregated {{schnorr|Schnorr}} [[OR-016]], RedStone with {{ecdsa}} [[OR-010]], Wormhole's {{guardian|Guardians}} [[OR-011]] and Pyth's routers with ECDSA [[OR-012]].", "refs": ["OR-016", "OR-010", "OR-011", "OR-012"]},
     {"text": "Chainlink has not published which algorithms it will use or which products (data feeds, CCIP, DONs) migrate first [[OR-001]].", "refs": ["OR-001"]},
     {"text": "LayerZero's plan covers Zero and ATLAS; no migration path is published for the classical {{dvn}} signatures securing OFT and omnichain messages [[OR-005]].", "refs": ["OR-005"]},
-    {"text": "Every destination-chain verifier contract must accept the new signatures, so an oracle's migration also waits on each chain's gas costs and {{precompile|precompiles}}.", "refs": []},
+    {"text": "Every destination-chain verifier contract must accept the new signatures (Pyth Pro alone has verifier contracts on EVM chains, Solana, Aptos, Cardano and others [[OR-015]]), so an oracle's migration also waits on each chain's gas costs and {{precompile|precompiles}}; BNB Chain's post-quantum verification precompiles, for example, are still a draft [[CH-066]].", "refs": ["OR-015", "CH-066"]},
     {"text": "Aggregated {{schnorr|Schnorr}} (Chronicle's Scribe) has no drop-in post-quantum equivalent [[OR-008]].", "refs": ["OR-008"]},
     {"text": "Components that verify {{bn254}} proofs are exposed: the Ethereum Foundation says BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-013]].", "refs": ["OR-013"]}
   ],

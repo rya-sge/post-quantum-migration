@@ -134,11 +134,11 @@
     }
   ],
   "gaps": [
-    {"text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today; those chains do not accept them yet.", "refs": []},
+    {"text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: Ledger's ML-DSA is experimental in its SDK [[HW-001]] and Trezor Safe 7 uses post-quantum cryptography only for firmware and attestation [[HW-002]]. Those chains do not accept such signatures yet: Bitcoin's upgrade is a design under discussion [[HW-006]] and Ethereum targets before end-2027 [[BR-002]].", "refs": ["HW-001", "HW-002", "HW-006", "BR-002"]},
     {"text": "Chains that already offer post-quantum accounts cannot always use hardware wallets: Cosmos {{ml-dsa}} accounts cannot, as Ledger devices sign with secp256k1 only [[HW-005]].", "refs": ["HW-005"]},
     {"text": "Current {{secure-element|secure elements}} have no post-quantum accelerators; Ledger's first ones arrive with Ledger Atom in 2027 [[HW-001]].", "refs": ["HW-001"]},
     {"text": "Existing Tangem cards cannot gain post-quantum signing, as their firmware cannot be updated [[HW-004]].", "refs": ["HW-004"]},
-    {"text": "BitBox, Coldcard, Tangem and Keystone have no official post-quantum roadmap (searched 2026-12-09).", "refs": []}
+    {"text": "BitBox, Coldcard, Tangem and Keystone have no official post-quantum roadmap (searched 2026-12-09). BitBox02 Nova only took part in Blockstream's hash-based signing benchmark [[HW-003]], Coldcard will follow Bitcoin's own upgrade [[HW-006]], and Tangem's guide says protection depends on chains upgrading [[HW-004]].", "refs": ["HW-003", "HW-006", "HW-004"]}
   ],
   "takeaways": [
     {"text": "Keep the device's firmware and apps updated: post-quantum support arrives by firmware update, and only once each chain accepts post-quantum signatures [[HW-001]].", "refs": ["HW-001"]},
