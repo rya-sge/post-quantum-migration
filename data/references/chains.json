@@ -1,12 +1,12 @@
 [
   {
     "id": "CH-001",
-    "title": "ML-DSA-65 signing enabled on NEAR mainnet (on X)",
+    "title": "Quantum-safe signing is now live on NEAR mainnet (on X)",
     "publisher": "NEAR Protocol",
     "date": "2026-07-20",
-    "url": "https://x.com/NEARProtocol/status/2091951343606862032",
+    "url": "https://x.com/NEARProtocol/status/2079189515843821764",
     "kind": "x",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-10"
   },
   {
     "id": "CH-002",
@@ -1077,6 +1077,15 @@
     "date": "2026-12-04",
     "url": "https://x.com/Stacks/status/2128647489397920221",
     "kind": "x",
+    "accessed": "2026-12-10"
+  },
+  {
+    "id": "CH-121",
+    "title": "Quantum-Safe NEAR: The Roadmap to Post-Quantum Security",
+    "publisher": "NEAR",
+    "date": "2026-08-24",
+    "url": "https://www.near.org/blog/near-quantum-safe-roadmap",
+    "kind": "official",
     "accessed": "2026-12-10"
   }
 ]

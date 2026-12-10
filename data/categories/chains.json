@@ -44,22 +44,23 @@
       },
       "details": [
         {
-          "text": "NEAR enabled ML-DSA-65 signing on mainnet on 20 Jul 2026 (protocol 2.13, NEP #645): users rotate their access key to a post-quantum key in one transaction, and through Chain Signatures can control assets on other chains from a post-quantum-secured account [[CH-001]] [[CH-003]]",
+          "text": "NEAR enabled ML-DSA-65 signing on mainnet on 20 Jul 2026 (protocol 2.13, NEP #645): users rotate their access key to a post-quantum key in one transaction, and through Chain Signatures can control assets on other chains from a post-quantum-secured account [[CH-001]] [[CH-003]] [[CH-121]]",
           "refs": [
             "CH-001",
-            "CH-003"
+            "CH-003",
+            "CH-121"
           ]
         },
         {
-          "text": "Block production still uses classical curves; post-quantum consensus was planned for H2 2027 [[CH-001]]",
+          "text": "Block production still uses classical curves; NEAR's August 2026 roadmap expected post-quantum consensus by the end of 2027 [[CH-121]]",
           "refs": [
-            "CH-001"
+            "CH-121"
           ]
         },
         {
-          "text": "NEAR notes that post-quantum {{tss|threshold signing}} ({{mpc}}) is not yet mature, which affects its Chain Signatures network and any MPC-based custody [[CH-001]]",
+          "text": "NEAR notes that post-quantum {{tss|threshold signing}} ({{mpc}}) is not yet mature, which affects its Chain Signatures network and any MPC-based custody [[CH-121]]",
           "refs": [
-            "CH-001"
+            "CH-121"
           ]
         },
         {
@@ -2650,9 +2651,9 @@
       ]
     },
     {
-      "text": "Post-quantum {{tss|threshold signing}} ({{mpc}}) is not yet mature, which holds back threshold-signing networks such as NEAR Chain Signatures and ICP's threshold {{bls|BLS}} [[CH-001]] [[CH-106]]",
+      "text": "Post-quantum {{tss|threshold signing}} ({{mpc}}) is not yet mature, which holds back threshold-signing networks such as NEAR Chain Signatures and ICP's threshold {{bls|BLS}} [[CH-121]] [[CH-106]]",
       "refs": [
-        "CH-001",
+        "CH-121",
         "CH-106"
       ]
     }
@@ -2679,9 +2680,9 @@
       ]
     },
     {
-      "text": "Algorithms are fragmented ({{ml-dsa|ML-DSA-44}}/65, {{fn-dsa|Falcon-512}}/1024, {{slh-dsa}}, chain-specific hash-based schemes): check that your wallet, hardware device or key-management provider supports the scheme your chain picks; post-quantum {{tss|threshold signing}} is still immature [[CH-001]]",
+      "text": "Algorithms are fragmented ({{ml-dsa|ML-DSA-44}}/65, {{fn-dsa|Falcon-512}}/1024, {{slh-dsa}}, chain-specific hash-based schemes): check that your wallet, hardware device or key-management provider supports the scheme your chain picks; post-quantum {{tss|threshold signing}} is still immature [[CH-121]]",
       "refs": [
-        "CH-001"
+        "CH-121"
       ]
     },
     {
