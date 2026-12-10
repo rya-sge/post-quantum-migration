@@ -12,7 +12,8 @@
       "pq-other-chains": "Staged PQ upgrades (signing, encryption, proofs) complete by 2028"
     },
     "evidence": "https://aleo.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Algorand",
@@ -27,7 +28,8 @@
       "pq-other-chains": "Algorand PQ roadmap; Falcon state proofs and accounts"
     },
     "evidence": "https://algorand.co/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "AlgoFoundation",
@@ -42,7 +44,8 @@
       "pq-other-chains": "Wrote Algorand's post-quantum cryptography roadmap"
     },
     "evidence": "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "anssi_fr",
@@ -57,7 +60,8 @@
       "pq-standards": "French PQC position, FAQ and migration guidance"
     },
     "evidence": "https://cyber.gouv.fr/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "AnthropicAI",
@@ -72,7 +76,8 @@
       "pq-cryptography-research": "Published lattice cryptanalysis results that triggered the Dec 2026 PQ reassessment"
     },
     "evidence": "https://www.anthropic.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "anza_xyz",
@@ -87,7 +92,8 @@
       "pq-solana": "Solana's post-quantum path (Agave client, Quantumglow)"
     },
     "evidence": "https://www.anza.xyz/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "aptoslabs",
@@ -102,7 +108,8 @@
       "pq-other-chains": "AIP-137: post-quantum Aptos accounts via SLH-DSA"
     },
     "evidence": "https://aptoslabs.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "arc",
@@ -117,7 +124,8 @@
       "pq-other-chains": "Verifies SLH-DSA post-quantum signatures on mainnet"
     },
     "evidence": "https://www.arc.network/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "avalabs",
@@ -132,7 +140,8 @@
       "pq-other-chains": "Post-Quantum Working Group; opt-in PQ signing on Avalanche"
     },
     "evidence": "https://www.avalabs.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "avax",
@@ -147,7 +156,8 @@
       "pq-other-chains": "Opt-in PQ transaction signing on P/X-Chain, PQ precompiles on C-Chain"
     },
     "evidence": "https://www.avax.network/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "aztecnetwork",
@@ -162,7 +172,8 @@
       "pq-ethereum": "Accelerated post-quantum plan for Aztec (full PQ by end 2027)"
     },
     "evidence": "https://aztec.network/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "base",
@@ -177,7 +188,8 @@
       "pq-ethereum": "Post-quantum roadmap for Base (2027)"
     },
     "evidence": "https://www.base.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "BitBoxSwiss",
@@ -192,7 +204,8 @@
       "pq-wallets-custody": "BitBox02 took part in Blockstream's PQ signing benchmarks"
     },
     "evidence": "https://bitbox.swiss/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Blockstream",
@@ -207,7 +220,8 @@
       "pq-bitcoin": "Blockstream Research: SHRINCS draft BIP and PQ signature work"
     },
     "evidence": "https://blockstream.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "BlockstreamJade",
@@ -222,7 +236,8 @@
       "pq-wallets-custody": "Hash-based PQ signing benchmarked on Jade Plus"
     },
     "evidence": "https://blockstream.com/jade/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "BNBChain",
@@ -237,7 +252,8 @@
       "pq-other-chains": "BNB Chain's next steps in post-quantum security"
     },
     "evidence": "https://www.bnbchain.org/en",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Cardano",
@@ -252,7 +268,8 @@
       "pq-other-chains": "CPS-0030 post-quantum problem statement merged"
     },
     "evidence": "https://cardano.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Cardano_CF",
@@ -267,7 +284,8 @@
       "pq-other-chains": "Maintains the CIPs repository holding the PQ proposals (CPS-0030)"
     },
     "evidence": "https://cardanofoundation.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "chainlink",
@@ -282,7 +300,8 @@
       "pq-oracles-bridges": "Chainlink post-quantum security plan"
     },
     "evidence": "https://chain.link/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "circle",
@@ -297,7 +316,8 @@
       "pq-oracles-bridges": "Post-quantum programme for USDC and CCTP"
     },
     "evidence": "https://www.circle.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "cloudflare",
@@ -312,7 +332,8 @@
       "pq-cryptography-research": "Post-quantum roadmap: full PQ security target 2029"
     },
     "evidence": "https://www.cloudflare.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "cosmos",
@@ -327,7 +348,8 @@
       "pq-other-chains": "Cosmos SDK ML-DSA accounts and validator keys"
     },
     "evidence": "https://cosmos.network/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "ethereum",
@@ -342,7 +364,8 @@
       "pq-ethereum": "Quantum-resistance page of the Ethereum roadmap"
     },
     "evidence": "https://blog.ethereum.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "ethereumfndn",
@@ -357,7 +380,8 @@
       "pq-ethereum": "Runs pq.ethereum.org, Ethereum's post-quantum programme"
     },
     "evidence": "https://blog.ethereum.org/2026/12/08/pqai-2",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "FINMA_media",
@@ -372,7 +396,8 @@
       "pq-standards": "Swiss supervisory communication on quantum-safe cryptography in finance"
     },
     "evidence": "https://www.finma.ch/en/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "hedera",
@@ -387,7 +412,8 @@
       "pq-other-chains": "Post-quantum cryptography and blockchain"
     },
     "evidence": "https://hedera.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "hyperliquidx",
@@ -402,7 +428,8 @@
       "pq-other-chains": "PQ migration top priority; technical proposal Q1 2027"
     },
     "evidence": "https://hyperliquid.xyz/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "jump_",
@@ -417,7 +444,8 @@
       "pq-solana": "Firedancer team works on Solana quantum readiness with Anza"
     },
     "evidence": "https://jumpcrypto.com/firedancer/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "LayerZero_Core",
@@ -432,7 +460,8 @@
       "pq-oracles-bridges": "Zero and ATLAS end-to-end PQ by Feb 2027; ML-DSA guardians (media report)"
     },
     "evidence": "https://layerzero.network/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "leanEthereum",
@@ -447,7 +476,8 @@
       "pq-ethereum": "Lean consensus roadmap with hash-based PQ signatures (leanSig)"
     },
     "evidence": "https://leanroadmap.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Ledger",
@@ -462,7 +492,8 @@
       "pq-wallets-custody": "Ledger's post-quantum preparation (ML-KEM/ML-DSA SDK, hybrid secure channel 2027)"
     },
     "evidence": "https://www.ledger.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "monad",
@@ -477,7 +508,8 @@
       "pq-other-chains": "Monad post-quantum roadmap"
     },
     "evidence": "https://www.monad.xyz/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Mysten_Labs",
@@ -492,7 +524,8 @@
       "pq-other-chains": "Sui post-quantum code changes"
     },
     "evidence": "https://www.mystenlabs.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "nearprotocol",
@@ -507,7 +540,8 @@
       "pq-other-chains": "ML-DSA-65 keys live on NEAR mainnet"
     },
     "evidence": "https://www.near.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "NIST",
@@ -522,7 +556,8 @@
       "pq-standards": "Publishes the PQC standards FIPS 203/204/205 and runs the PQC project"
     },
     "evidence": "https://www.nist.gov/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Optimism",
@@ -537,7 +572,8 @@
       "pq-ethereum": "Post-quantum roadmap for the OP Stack / Superchain"
     },
     "evidence": "https://www.optimism.io/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Polkadot",
@@ -552,7 +588,8 @@
       "pq-other-chains": "Post-quantum roadmap for Polkadot and JAM"
     },
     "evidence": "https://polkadot.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "0xPolygon",
@@ -567,7 +604,8 @@
       "pq-ethereum": "Polygon post-quantum readiness plan"
     },
     "evidence": "https://polygon.technology/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "provablehq",
@@ -582,7 +620,8 @@
       "pq-other-chains": "Core developer of Aleo; PQ upgrade plan"
     },
     "evidence": "https://provable.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "PythNetwork",
@@ -597,7 +636,8 @@
       "pq-oracles-bridges": "Major oracle (ECDSA routers); no published PQ plan as of 2026-12-09"
     },
     "evidence": "https://www.pyth.network/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "qrledger",
@@ -612,7 +652,8 @@
       "pq-other-chains": "XMSS-based quantum-resistant chain since 2018"
     },
     "evidence": "https://www.theqrl.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Ripple",
@@ -627,7 +668,8 @@
       "pq-other-chains": "Multi-phase post-quantum roadmap for the XRP Ledger"
     },
     "evidence": "https://ripple.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "SolanaFndn",
@@ -642,7 +684,8 @@
       "pq-solana": "Solana post-quantum plan (assets by March 2027)"
     },
     "evidence": "https://github.com/solana-foundation",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Starknet",
@@ -657,7 +700,8 @@
       "pq-other-chains": "Proposed hash-based Starknet L1, mainnet target Q1 2027"
     },
     "evidence": "https://www.starknet.io/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "StarkWareLtd",
@@ -672,7 +716,8 @@
       "pq-other-chains": "Starknet's quantum-readiness roadmap (hash-based STARKs)"
     },
     "evidence": "https://starkware.co/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "StellarOrg",
@@ -687,7 +732,8 @@
       "pq-other-chains": "Stellar quantum preparedness plan"
     },
     "evidence": "https://stellar.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "SuiNetwork",
@@ -702,7 +748,8 @@
       "pq-other-chains": "Making Sui quantum ready"
     },
     "evidence": "https://www.sui.io/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "SuiFoundation",
@@ -717,7 +764,8 @@
       "pq-other-chains": "Publishes Sui's quantum-readiness plan"
     },
     "evidence": "https://www.sui.io/blog/making-sui-quantum-ready",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "tangem",
@@ -732,7 +780,8 @@
       "pq-wallets-custody": "Guide to post-quantum cryptography for wallet users"
     },
     "evidence": "https://tangem.com/en/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "tezos",
@@ -747,7 +796,8 @@
       "pq-other-chains": "Quantumnet test network with ML-DSA accounts and XMSS attestations"
     },
     "evidence": "https://tezos.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "trailofbits",
@@ -762,7 +812,8 @@
       "pq-cryptography-research": "Q&A on Anthropic's lattice cryptography results"
     },
     "evidence": "https://www.trailofbits.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "trezor",
@@ -777,7 +828,8 @@
       "pq-wallets-custody": "Trezor Safe 7: SLH-DSA firmware verification, quantum-ready"
     },
     "evidence": "https://trezor.io/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "ncsc",
@@ -792,7 +844,8 @@
       "pq-standards": "PQC migration timelines guidance for the UK"
     },
     "evidence": "https://www.ncsc.gov.uk/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "CISAgov",
@@ -807,7 +860,8 @@
       "pq-standards": "Joint ONCD/NSA/CISA statement on recent advances in cryptographic capabilities"
     },
     "evidence": "https://www.cisa.gov/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "nsagov",
@@ -822,7 +876,8 @@
       "pq-standards": "Advisory urging immediate transition to post-quantum cryptography"
     },
     "evidence": "https://www.nsa.gov/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Web3foundation",
@@ -837,7 +892,8 @@
       "pq-other-chains": "Polkadot PQ roadmap (Falcon accounts, ML-DSA for consensus)"
     },
     "evidence": "https://web3.foundation/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "wormhole",
@@ -852,7 +908,8 @@
       "pq-oracles-bridges": "Major bridge (elliptic-curve Guardian signatures); no published PQ plan as of 2026-12-09"
     },
     "evidence": "https://wormhole.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "XRPLF",
@@ -867,7 +924,8 @@
       "pq-other-chains": "XRP Ledger, subject of Ripple's post-quantum readiness roadmap"
     },
     "evidence": "https://xrpl.org/community",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "zcash",
@@ -882,7 +940,8 @@
       "pq-other-chains": "ZIP-2005 quantum recoverability"
     },
     "evidence": "https://z.cash/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "alinush",
@@ -899,7 +958,8 @@
       "pq-other-chains": "Author of AIP-137 (SLH-DSA accounts on Aptos)"
     },
     "evidence": "https://alinush.github.io/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "darosior",
@@ -914,7 +974,8 @@
       "pq-bitcoin": "Wrote 'Design for a bitcoin cryptography upgrade' on Delving Bitcoin"
     },
     "evidence": "https://github.com/darosior",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "asanso",
@@ -931,7 +992,8 @@
       "pq-ethereum": "Co-authored the EF BN254 security warning"
     },
     "evidence": "https://blog.intothesymmetry.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "bwesterb",
@@ -948,7 +1010,8 @@
       "pq-cryptography-research": "Author of Cloudflare's post-quantum roadmap"
     },
     "evidence": "https://github.com/bwesterb",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "ChrisPeikert",
@@ -967,7 +1030,8 @@
       "pq-other-chains": "Contributed to Algorand's Falcon PQ roadmap"
     },
     "evidence": "https://web.eecs.umich.edu/~cpeikert/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Khovr",
@@ -982,7 +1046,8 @@
       "pq-ethereum": "Leads a hash-based signature research item on the lean Ethereum roadmap"
     },
     "evidence": "https://leanroadmap.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "el33th4xor",
@@ -997,7 +1062,8 @@
       "pq-other-chains": "Announced Avalanche's accelerated post-quantum plan"
     },
     "evidence": "https://www.cs.cornell.edu/people/egs/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "Ethan_Heilman",
@@ -1012,7 +1078,8 @@
       "pq-bitcoin": "Co-author of BIP-360 (P2MR)"
     },
     "evidence": "https://www.ethanheilman.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "1HowardWu",
@@ -1029,7 +1096,8 @@
       "pq-other-chains": "Announced Aleo's post-quantum plan"
     },
     "evidence": "https://github.com/howardwu",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "cryptoquick",
@@ -1044,7 +1112,8 @@
       "pq-bitcoin": "Co-author of BIP-360 (P2MR)"
     },
     "evidence": "https://cryptoquick.com/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "secparam",
@@ -1059,7 +1128,8 @@
       "pq-cryptography-research": "Cryptographer; commented on module-lattice questions raised by the Anthropic results"
     },
     "evidence": "https://github.com/imichaelmiers",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "isabelfoxenduke",
@@ -1074,7 +1144,26 @@
       "pq-bitcoin": "Co-author of BIP-360 (P2MR)"
     },
     "evidence": "https://github.com/Isabelfoxenduke",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
+  },
+  {
+    "handle": "ja_akinyele",
+    "name": "J. Ayo Akinyele",
+    "kind": "person",
+    "role": "Author of the XRPL post-quantum readiness roadmap at Ripple",
+    "orgs": [
+      "ripple"
+    ],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "why": {
+      "pq-other-chains": "Author of Ripple's XRPL post-quantum readiness post; Dec 2026 update"
+    },
+    "evidence": "https://cs.jhu.edu/~akinyelj/",
+    "checked": "2026-12-10",
+    "confidence": "high"
   },
   {
     "handle": "lopp",
@@ -1089,7 +1178,8 @@
       "pq-bitcoin": "Lead author of BIP-361 (migration from quantum-vulnerable outputs)"
     },
     "evidence": "https://www.lopp.net/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "n1ckler",
@@ -1106,7 +1196,8 @@
       "pq-bitcoin": "Co-proposed SHRINCS, a PQ signature scheme for Bitcoin"
     },
     "evidence": "https://nickler.ninja/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "drakefjustin",
@@ -1123,7 +1214,24 @@
       "pq-ethereum": "Leads lean Ethereum; co-authored the EF BN254 security warning"
     },
     "evidence": "https://leanroadmap.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
+  },
+  {
+    "handle": "TheBlueMatt",
+    "name": "Matt Corallo",
+    "kind": "person",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-bitcoin"
+    ],
+    "why": {
+      "pq-bitcoin": "Bitcoin developer; PQ proposals timeline for Bitcoin"
+    },
+    "evidence": "https://bluematt.me/",
+    "checked": "2026-12-10",
+    "confidence": "medium"
   },
   {
     "handle": "tcoratger",
@@ -1140,7 +1248,8 @@
       "pq-ethereum": "Leads a post-quantum signature work item on the lean Ethereum roadmap"
     },
     "evidence": "https://github.com/tcoratger",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   },
   {
     "handle": "VitalikButerin",
@@ -1155,6 +1264,7 @@
       "pq-ethereum": "Public statements on AI and quantum threats to Ethereum cryptography"
     },
     "evidence": "https://leanroadmap.org/",
-    "checked": "2026-12-09"
+    "checked": "2026-12-09",
+    "confidence": "high"
   }
 ]
