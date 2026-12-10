@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>XMSS · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>XMSS</h1>
+<p class="kind-of">Post-quantum scheme: Hash-based signatures. <a href="../algorithms/index.html">All algorithms</a></p>
+<table class="facts"><tbody><tr><th scope="row">Also known as</th><td>eXtended Merkle Signature Scheme</td></tr><tr><th scope="row">Standard</th><td>RFC 8391; NIST SP 800-208</td></tr><tr><th scope="row">Status</th><td>standardised (RFC 2018, NIST 2020)</td></tr><tr><th scope="row">Used for</th><td>signature (stateful)</td></tr></tbody></table>
+<h2>In short</h2>
+<p>XMSS signs with WOTS+ one-time keys whose public keys are the leaves of a Merkle tree; the tree&#x27;s root is the public key <sup class="ref"><a href="#ref-AL-010" aria-label="Reference 1">[1]</a></sup>. Its security rests only on the hash function <sup class="ref"><a href="#ref-AL-010" aria-label="Reference 1">[1]</a></sup>. It is stateful: the signer must never use a one-time key twice, so the key&#x27;s state must be stored and protected against rollback or cloning <sup class="ref"><a href="#ref-AL-011" aria-label="Reference 2">[2]</a></sup>. QRL has used XMSS since 2018, and Ethereum&#x27;s validator plan uses an XMSS variant (leanXMSS) <sup class="ref"><a href="#ref-AL-012" aria-label="Reference 3">[3]</a></sup>.</p>
+<h2>Sizes</h2>
+<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">XMSS-SHA2_10_256</th><td>public key 64 B (68 B with its type code), signature 2,500 B, 2^10 signatures per key</td></tr><tr><th scope="row">XMSS-SHA2_20_256</th><td>public key 64 B (68 B with its type code), signature 2,820 B, 2^20 signatures per key</td></tr></tbody></table></div>
+<h2>Who uses it</h2>
+<p>3 entries on this site use it, test it or plan to use it, from the status data.</p>
+<h3><a href="../chains.html">Blockchains</a></h3>
+<ul><li><a href="../chains.html#e-qrl">QRL</a> <span class="params">XMSS (QRL 1.0); ML-DSA-87 (QRL 2.0)</span></li><li><a href="../chains.html#e-tezos">Tezos</a> <span class="params">ML-DSA-44 (tz5 accounts); XMSS with STARK aggregation (Quantumnet attestations)</span></li></ul>
+<h3><a href="../custody.html">Custody, MPC and HSM</a></h3>
+<ul><li><a href="../custody.html#e-utimaco">Utimaco</a> <span class="params">LMS/HSS, XMSS/XMSS-MT</span></li></ul>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-AL-010"><a href="https://www.rfc-editor.org/rfc/rfc8391" rel="noopener noreferrer">RFC 8391: XMSS: eXtended Merkle Signature Scheme</a>, IRTF (RFC Editor), 2018-05, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-010</span></li>
+<li id="ref-AL-011"><a href="https://csrc.nist.gov/pubs/sp/800/208/final" rel="noopener noreferrer">SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes</a>, NIST, 2020-10, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-011</span></li>
+<li id="ref-AL-012"><a href="https://pq.ethereum.org/" rel="noopener noreferrer">Ethereum post-quantum (EF Post-Quantum team)</a>, Ethereum Foundation, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-012</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

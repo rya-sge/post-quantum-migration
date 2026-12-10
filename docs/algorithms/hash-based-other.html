@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Other hash-based signatures · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>Other hash-based signatures</h1>
+<p class="kind-of">Post-quantum scheme: Hash-based signatures. <a href="../algorithms/index.html">All algorithms</a></p>
+<table class="facts"><tbody><tr><th scope="row">Also known as</th><td>Lamport, WOTS, Bonsai, leanSPHINCS, leanXMSS, Ax</td></tr><tr><th scope="row">Standard</th><td>various (no single standard)</td></tr><tr><th scope="row">Status</th><td>chain-specific designs and proposals</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table>
+<h2>In short</h2>
+<p>This group collects hash-based signatures that are not XMSS, LMS, SLH-DSA or SHRINCS: one-time schemes such as Lamport and Winternitz (WOTS+), and chain-specific variants such as Zcash&#x27;s Bonsai <sup class="ref"><a href="#ref-AL-040" aria-label="Reference 1">[1]</a></sup>, Ethereum&#x27;s leanSPHINCS and leanXMSS <sup class="ref"><a href="#ref-AL-041" aria-label="Reference 2">[2]</a></sup>, and Solana&#x27;s Ax, modelled on XMSS <sup class="ref"><a href="#ref-AL-042" aria-label="Reference 3">[3]</a></sup>. The one-time building blocks are surveyed in <sup class="ref"><a href="#ref-AL-014" aria-label="Reference 4">[4]</a></sup>. All rest only on the security of a hash function <sup class="ref"><a href="#ref-AL-010" aria-label="Reference 5">[5]</a></sup>. One-time schemes must never sign twice with the same key, so they are used for single spends, vaults or as building blocks of larger trees <sup class="ref"><a href="#ref-AL-010" aria-label="Reference 5">[5]</a></sup>. The parameters of each variant are on the chain&#x27;s own page.</p>
+<h2>Sizes</h2>
+<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">Lamport one-time</th><td>about 8 KB signature and 16 KB public key at 256-bit hashes (one use per key)</td></tr><tr><th scope="row">WOTS+ (n = 32, w = 16)</th><td>signature 2,144 B (67 chain values of 32 B), one use per key</td></tr><tr><th scope="row">others</th><td>depend on the design; see each chain&#x27;s page</td></tr></tbody></table></div>
+<h2>Who uses it</h2>
+<p>11 entries on this site use it, test it or plan to use it, from the status data.</p>
+<h3><a href="../chains.html">Blockchains</a></h3>
+<ul><li><a href="../chains.html#e-solana">Solana</a> <span class="params">Falcon-512, ML-DSA-44, SLH-DSA-SHA2-128s (recovery keys); Ax (hash-based, XMSS-like) for consensus votes; ML-KEM for validator links</span></li><li><a href="../chains.html#e-xrp-ledger">XRP Ledger</a> <span class="params">ML-DSA, SLH-DSA; one-time keys (contingency)</span></li><li><a href="../chains.html#e-zcash">Zcash</a> <span class="params">Bonsai (SPHINCS-based, hash-based); ZIP 2005 quantum recoverability</span></li><li><a href="../chains.html#e-ethereum">Ethereum</a> <span class="params">leanSPHINCS (accounts), leanXMSS (validators), aggregated with leanVM</span></li><li><a href="../chains.html#e-polkadot">Polkadot</a> <span class="params">Falcon (accounts), ML-DSA (consensus), hash-based and hybrid accounts (draft RFC)</span></li><li><a href="../chains.html#e-bitcoin-cash">Bitcoin Cash</a> <span class="params">Hash-based script vaults (Quantumroot); hybrid secp256k1 + SLH-DSA-SHA2-128s proposed (CHIP-2026-06)</span></li><li><a href="../chains.html#e-stacks">Stacks</a> <span class="params">Lamport one-time signature (vault test)</span></li><li><a href="../chains.html#e-arbitrum">Arbitrum</a> <span class="params">SPHINCS family (preferred; variant not named)</span></li></ul>
+<h3><a href="../hardware-wallets.html">Hardware wallets</a></h3>
+<ul><li><a href="../hardware-wallets.html#e-blockstream-jade">Blockstream Jade</a> <span class="params">Five hash-based schemes benchmarked, including a 324-byte early SHRINCS design.</span></li><li><a href="../hardware-wallets.html#e-bitbox">BitBox (Shift Crypto)</a></li></ul>
+<h3><a href="../rollup-proofs.html">Rollup proof systems</a></h3>
+<ul><li><a href="../rollup-proofs.html#e-arbitrum">Arbitrum (BoLD fraud proofs)</a> <span class="params">SPHINCS family (leading candidate, signatures). Today: blob data checked with the EIP-4844 KZG point-evaluation precompile.</span></li></ul>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-AL-040"><a href="https://www.tokenpost.com/news/technology/71463" rel="noopener noreferrer">Zcash holders back SPHINCS-based Bonsai signatures; NU8 testnet</a>, TokenPost, 2026-12-08, <span class="kind kind-media">media</span>, accessed 2026-12-09 <span class="ref-id">AL-040</span></li>
+<li id="ref-AL-041"><a href="https://blog.ethereum.org/2026/12/08/pqai-2" rel="noopener noreferrer">PQAI #2: cryptographic war mode</a>, Ethereum Foundation, 2026-12-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-041</span></li>
+<li id="ref-AL-042"><a href="https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era" rel="noopener noreferrer">Solana&#x27;s post-quantum path in the AI era</a>, Anza, 2026-12-03, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-042</span></li>
+<li id="ref-AL-014"><a href="https://eprint.iacr.org/2025/2203" rel="noopener noreferrer">Hash-Based Signature Schemes for Bitcoin (Kudinov, Nick), IACR ePrint 2025/2203</a>, Blockstream Research, 2025-12-05, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-014</span></li>
+<li id="ref-AL-010"><a href="https://www.rfc-editor.org/rfc/rfc8391" rel="noopener noreferrer">RFC 8391: XMSS: eXtended Merkle Signature Scheme</a>, IRTF (RFC Editor), 2018-05, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-010</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

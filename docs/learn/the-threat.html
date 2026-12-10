@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>The threat: what a quantum computer would break · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>The threat: what a quantum computer would break</h1>
+<p class="as-of">Lesson 1 of 7</p>
+
+
+<p>A <span class="term">quantum computer<button type="button" class="help" popovertarget="t-quantum-computer-1" aria-label="What is Quantum computer?">?</button><a class="help-link" href="../terms.html#quantum-computer" aria-label="What is Quantum computer?">?</a><span popover id="t-quantum-computer-1" class="help-pop"><strong>Quantum computer</strong>: A computer that uses quantum-mechanical effects to run some algorithms far faster than any classical computer can. <a href="../terms.html#quantum-computer">more</a></span></span> is not simply a faster computer. For most tasks it would bring no gain at all. For a few
+mathematical problems, though, it could find answers that no ordinary computer can reach in any useful time. Some of
+those problems happen to be the ones that protect today's public-key cryptography. This lesson sorts what would be
+broken from what would only be weakened, and says what the authorities currently tell organisations to do about it.</p>
+
+<h2>Broken: public-key cryptography based on factoring and discrete logarithms</h2>
+
+<p>In 1994 Peter Shor described a quantum algorithm that factors large numbers and computes discrete logarithms
+efficiently <sup class="ref"><a href="#ref-LE-001" aria-label="Reference 1">[1]</a></sup>. This is <span class="term">Shor&#x27;s algorithm<button type="button" class="help" popovertarget="t-shor-algorithm-2" aria-label="What is Shor&#x27;s algorithm?">?</button><a class="help-link" href="../terms.html#shor-algorithm" aria-label="What is Shor&#x27;s algorithm?">?</a><span popover id="t-shor-algorithm-2" class="help-pop"><strong>Shor&#x27;s algorithm</strong>: A quantum algorithm that factors integers and computes discrete logarithms efficiently, breaking RSA and elliptic-curve cryptography. <a href="../terms.html#shor-algorithm">more</a></span></span>. Those two problems are the foundation of almost every public-key
+scheme in use today:</p>
+
+<ul>
+<li>RSA, whose security rests on the difficulty of factoring;</li>
+<li>elliptic-curve signatures such as <span class="term">ECDSA<button type="button" class="help" popovertarget="t-ecdsa-3" aria-label="What is ECDSA?">?</button><a class="help-link" href="../terms.html#ecdsa" aria-label="What is ECDSA?">?</a><span popover id="t-ecdsa-3" class="help-pop"><strong>ECDSA</strong>: The Elliptic Curve Digital Signature Algorithm, used by Bitcoin and Ethereum accounts; broken by Shor&#x27;s algorithm. <a href="../terms.html#ecdsa">more</a></span></span> (Bitcoin, Ethereum accounts), <span class="term">EdDSA<button type="button" class="help" popovertarget="t-eddsa-4" aria-label="What is EdDSA?">?</button><a class="help-link" href="../terms.html#eddsa" aria-label="What is EdDSA?">?</a><span popover id="t-eddsa-4" class="help-pop"><strong>EdDSA</strong>: An elliptic-curve signature scheme on Edwards curves, such as Ed25519; broken by Shor&#x27;s algorithm. <a href="../terms.html#eddsa">more</a></span></span> (Solana, many other chains)
+and <span class="term">Schnorr<button type="button" class="help" popovertarget="t-schnorr-5" aria-label="What is Schnorr signature?">?</button><a class="help-link" href="../terms.html#schnorr" aria-label="What is Schnorr signature?">?</a><span popover id="t-schnorr-5" class="help-pop"><strong>Schnorr signature</strong>: An elliptic-curve signature scheme, used by Bitcoin Taproot (BIP-340); broken by Shor&#x27;s algorithm. <a href="../terms.html#schnorr">more</a></span></span> (Bitcoin Taproot), whose security rests on the elliptic-curve discrete logarithm;</li>
+<li>pairing-based schemes such as <span class="term">BLS<button type="button" class="help" popovertarget="t-bls-6" aria-label="What is BLS signature?">?</button><a class="help-link" href="../terms.html#bls" aria-label="What is BLS signature?">?</a><span popover id="t-bls-6" class="help-pop"><strong>BLS signature</strong>: A pairing-based signature scheme whose signatures can be aggregated, used by Ethereum validators; broken by Shor&#x27;s algorithm. <a href="../terms.html#bls">more</a></span></span> signatures (Ethereum validators) and the <span class="term">BN254<button type="button" class="help" popovertarget="t-bn254-7" aria-label="What is BN254?">?</button><a class="help-link" href="../terms.html#bn254" aria-label="What is BN254?">?</a><span popover id="t-bn254-7" class="help-pop"><strong>BN254</strong>: A pairing-friendly elliptic curve used by many zero-knowledge proof verifiers on Ethereum; broken by Shor&#x27;s algorithm. <a href="../terms.html#bn254">more</a></span></span> curve used by many
+zero-knowledge proof verifiers, which rest on the same kind of problem.</li>
+</ul>
+
+<p>With a large enough quantum computer, an attacker who knows a public key could compute the matching private key.
+Whoever holds the private key can sign anything: move coins, approve a bridge transfer, publish a false price. The
+machine able to do this is called a <span class="term">CRQC<button type="button" class="help" popovertarget="t-crqc-8" aria-label="What is CRQC?">?</button><a class="help-link" href="../terms.html#crqc" aria-label="What is CRQC?">?</a><span popover id="t-crqc-8" class="help-pop"><strong>CRQC</strong>: A cryptographically relevant quantum computer: one large and reliable enough to break today&#x27;s public-key cryptography. <a href="../terms.html#crqc">more</a></span></span>, a cryptographically relevant quantum computer. None is known to exist
+today.</p>
+
+<h2>Weakened only: hash functions and symmetric ciphers</h2>
+
+<p>The other famous quantum algorithm, <span class="term">Grover&#x27;s algorithm<button type="button" class="help" popovertarget="t-grover-algorithm-9" aria-label="What is Grover&#x27;s algorithm?">?</button><a class="help-link" href="../terms.html#grover-algorithm" aria-label="What is Grover&#x27;s algorithm?">?</a><span popover id="t-grover-algorithm-9" class="help-pop"><strong>Grover&#x27;s algorithm</strong>: A quantum search algorithm with a quadratic speed-up in theory; in practice hash functions and symmetric keys stay secure at their usual or somewhat larger sizes. <a href="../terms.html#grover-algorithm">more</a></span></span>, speeds up brute-force search <sup class="ref"><a href="#ref-LE-002" aria-label="Reference 2">[2]</a></sup>. The gain is
+quadratic, not exponential: searching a space of 2<sup>128</sup> keys would take on the order of 2<sup>64</sup> quantum
+steps, and those steps have to run one after another. Hash functions such as SHA-256 and Keccak and symmetric
+ciphers such as AES therefore stay usable; where a long safety margin is wanted, larger sizes restore it. This is why
+the new standards keep today's hash functions and build some post-quantum signatures from them alone
+(<a href="../algorithms/slh-dsa.html">SLH-DSA</a>).</p>
+
+<h2>The replacements already exist</h2>
+
+<p>In August 2024 <span class="term">NIST<button type="button" class="help" popovertarget="t-nist-10" aria-label="What is NIST?">?</button><a class="help-link" href="../terms.html#nist" aria-label="What is NIST?">?</a><span popover id="t-nist-10" class="help-pop"><strong>NIST</strong>: The US National Institute of Standards and Technology, which standardised the first post-quantum algorithms in 2024. <a href="../terms.html#nist">more</a></span></span> published its first post-quantum standards: <span class="term">ML-KEM<button type="button" class="help" popovertarget="t-ml-kem-11" aria-label="What is ML-KEM?">?</button><a class="help-link" href="../terms.html#ml-kem" aria-label="What is ML-KEM?">?</a><span popover id="t-ml-kem-11" class="help-pop"><strong>ML-KEM</strong>: The NIST standard key-encapsulation mechanism based on lattices (FIPS 203), formerly called Kyber. <a href="../terms.html#ml-kem">more</a></span></span> for key exchange <sup class="ref"><a href="#ref-GU-004" aria-label="Reference 3">[3]</a></sup>,
+<span class="term">ML-DSA<button type="button" class="help" popovertarget="t-ml-dsa-12" aria-label="What is ML-DSA?">?</button><a class="help-link" href="../terms.html#ml-dsa" aria-label="What is ML-DSA?">?</a><span popover id="t-ml-dsa-12" class="help-pop"><strong>ML-DSA</strong>: The NIST standard lattice-based digital signature (FIPS 204), formerly called Dilithium. <a href="../terms.html#ml-dsa">more</a></span></span> for signatures <sup class="ref"><a href="#ref-GU-005" aria-label="Reference 4">[4]</a></sup>, and <span class="term">SLH-DSA<button type="button" class="help" popovertarget="t-slh-dsa-13" aria-label="What is SLH-DSA?">?</button><a class="help-link" href="../terms.html#slh-dsa" aria-label="What is SLH-DSA?">?</a><span popover id="t-slh-dsa-13" class="help-pop"><strong>SLH-DSA</strong>: The NIST standard stateless hash-based digital signature (FIPS 205), based on SPHINCS+. <a href="../terms.html#slh-dsa">more</a></span></span>, a signature built only from hash functions <sup class="ref"><a href="#ref-GU-006" aria-label="Reference 5">[5]</a></sup>.
+They run on ordinary computers; nobody needs a quantum computer to use them. The work is to replace the old
+algorithms everywhere they are used, which for a blockchain means wallets, accounts, validators, bridges and
+oracles (see the <a href="../algorithms/index.html">algorithms</a> pages).</p>
+
+<h2>When? What the authorities say</h2>
+
+<p>This site gives no forecast of its own. What follows is what the agencies have published:</p>
+
+<ul>
+<li>NIST's transition report, final in October 2026, sets quantum-vulnerable signatures and key exchange
+(RSA, ECDSA, EdDSA, ECDH) as deprecated after 2030 and disallowed after 2035 <sup class="ref"><a href="#ref-GU-002" aria-label="Reference 6">[6]</a></sup>. On 3 December 2026 NIST
+said it remains confident in its post-quantum standards, asked organisations to accelerate migration aggressively,
+and announced a more aggressive timeline, not yet published at the time of this snapshot <sup class="ref"><a href="#ref-GU-001" aria-label="Reference 7">[7]</a></sup>.</li>
+<li>The US National Security Agency advised on 2 December 2026 an immediate acceleration of the transition, after
+frontier AI companies disclosed findings affecting some cryptography in use <sup class="ref"><a href="#ref-GU-011" aria-label="Reference 8">[8]</a></sup>.</li>
+<li>The UK National Cyber Security Centre sets three milestones: discovery and planning by 2028, the highest-priority
+migrations by 2031, and the whole migration by 2035 <sup class="ref"><a href="#ref-GU-012" aria-label="Reference 9">[9]</a></sup>.</li>
+</ul>
+
+<p>The estimates of how big a quantum computer must be keep shrinking: a March 2026 paper cut the number of physical qubits
+needed to break 256-bit elliptic-curve cryptography by nearly twenty times compared with earlier estimates, to under
+half a million <sup class="ref"><a href="#ref-TL-048" aria-label="Reference 10">[10]</a></sup>.
+Not every recent alarm is about quantum computing: in December 2026 two AI companies said their models had found
+weaknesses in some classical cryptography, while stating that the NIST post-quantum standards are not affected
+<sup class="ref"><a href="#ref-TL-034" aria-label="Reference 11">[11]</a></sup>. Either way, the advice converges: move to the new standards, and start with what is hardest to change.</p>
+
+<p>The <a href="../guidance.html">guidance page</a> follows these positions as they change, and the
+<a href="../timeline.html">timeline</a> lists each announcement.</p>
+
+<nav class="pager" aria-label="Lessons"><a href="../learn/index.html">All lessons</a> · <a href="../learn/what-is-exposed.html" rel="next">Next: What is exposed on chain</a></nav>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-LE-001"><a href="https://arxiv.org/abs/quant-ph/9508027" rel="noopener noreferrer">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (arXiv quant-ph/9508027; SIAM Journal on Computing 26(5), 1997)</a>, Peter W. Shor, 1995-08, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">LE-001</span></li>
+<li id="ref-LE-002"><a href="https://arxiv.org/abs/quant-ph/9605043" rel="noopener noreferrer">A fast quantum mechanical algorithm for database search (arXiv quant-ph/9605043)</a>, Lov K. Grover, 1996-05, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">LE-002</span></li>
+<li id="ref-GU-004"><a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener noreferrer">FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)</a>, NIST, 2024-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-004</span></li>
+<li id="ref-GU-005"><a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener noreferrer">FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)</a>, NIST, 2024-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-005</span></li>
+<li id="ref-GU-006"><a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener noreferrer">FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)</a>, NIST, 2024-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-006</span></li>
+<li id="ref-GU-002"><a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener noreferrer">NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)</a>, NIST, 2026-10-27, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-002</span></li>
+<li id="ref-GU-001"><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener noreferrer">NIST statement on the implications of recent research for cryptographic security</a>, NIST, 2026-12-03, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-001</span></li>
+<li id="ref-GU-011"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="noopener noreferrer">NSA advises immediate transition to post-quantum cryptography to protect nation</a>, NSA, 2026-12-02, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-011</span></li>
+<li id="ref-GU-012"><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener noreferrer">Timelines for migration to post-quantum cryptography</a>, UK NCSC, 2025-03, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-012</span></li>
+<li id="ref-TL-048"><a href="https://arxiv.org/abs/2603.28846" rel="noopener noreferrer">arXiv 2603.28846: physical-qubit estimate to break 256-bit elliptic-curve cryptography, cut about 20x</a>, arXiv (Google co-authors), 2026-03, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">TL-048</span></li>
+<li id="ref-TL-034"><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" rel="noopener noreferrer">Joint statement on recent advances in cryptography</a>, OpenAI and Anthropic, 2026-12-05, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">TL-034</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

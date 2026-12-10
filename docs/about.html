@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>About · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="index.html">Status</a></li><li><a href="learn/index.html">Learn</a></li><li><a href="algorithms/index.html">Algorithms</a></li><li><a href="terms.html">Terms</a></li><li><a href="gaps.html">Gaps</a></li><li><a href="references.html">References</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="about.html" aria-current="page">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="chains.html">Blockchains</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="custody.html">Custody, MPC and HSM</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li><li><a href="guidance.html">Guidance</a></li><li><a href="timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>About</h1>
+<p>This site tracks who is moving to post-quantum cryptography, with which algorithm, and by when,
+and what is still missing. It covers:</p>
+<ul><li><a href="chains.html">Blockchains</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="custody.html">Custody, MPC and HSM</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li></ul>
+<p>It also follows <a href="guidance.html">guidance from standards bodies and governments</a> and
+keeps a <a href="timeline.html">timeline</a> of announcements.</p>
+<h2 id="legend">Status legend</h2>
+<p>Each status is shown by a shape and a word as well as a colour.</p>
+<div class="table-scroll"><table class="legend-table">
+<thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><td><span class="status status-live" title="live on mainnet, or shipped"><span class="shape" aria-hidden="true">●</span> Live</span></td><td>live on mainnet, or shipped</td></tr><tr><td><span class="status status-partial" title="on a testnet or devnet, or partly live"><span class="shape" aria-hidden="true">◐</span> Partial</span></td><td>on a testnet or devnet, or partly live</td></tr><tr><td><span class="status status-planned" title="on a roadmap or in a proposal"><span class="shape" aria-hidden="true">◇</span> Planned</span></td><td>on a roadmap or in a proposal</td></tr><tr><td><span class="status status-none" title="no published plan found"><span class="shape" aria-hidden="true">✕</span> None</span></td><td>no published plan found</td></tr><tr><td><span class="status status-not-covered" title="outside the published plan"><span class="shape" aria-hidden="true">○</span> Not covered</span></td><td>outside the published plan</td></tr><tr><td><span class="status status-na" title="not applicable"><span class="shape" aria-hidden="true">–</span> n/a</span></td><td>not applicable</td></tr></tbody>
+</table></div>
+<h2>Sources</h2>
+<ul>
+<li>Every live, partial or planned status cites at least one source; the numbers in brackets link to the
+page's reference list.</li>
+<li>Primary sources come first: the project's own announcements, specifications, code and governance forums.</li>
+<li>Media reports are marked &ldquo;media&rdquo;; posts on X are marked &ldquo;on X&rdquo;.</li>
+<li>&ldquo;No published plan found&rdquo; means a search on the date given found nothing; it is not a claim that
+no work exists.</li>
+<li>The data is a snapshot as of <time datetime="2026-12-10">10 December 2026</time>; each entry shows its own &ldquo;as of&rdquo; date.</li>
+</ul>
+<h2>How it is built</h2>
+<p>The facts live in JSON data files. A short Python program using only the standard library checks every
+reference and turns the data into these static pages, which GitHub Pages serves. The pages use no JavaScript,
+no web fonts and nothing from another host; the &ldquo;?&rdquo; help next to a term is a native browser popover.
+See the <a href="privacy.html">privacy page</a>.</p>
+<h2>Disclaimer</h2>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice.
+Check the sources before relying on a status.</p>
+<h2>Author</h2>
+<ul><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="privacy.html">Privacy</a></li><li><a href="about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

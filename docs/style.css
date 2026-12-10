@@ -1,0 +1,160 @@
+/* Post-quantum roadmap: one stylesheet, system fonts, light and dark from prefers-color-scheme only. */
+
+:root {
+  --bg: #ffffff;
+  --fg: #1d1f23;
+  --muted: #5b616b;
+  --link: #0b57d0;
+  --border: #d6d9de;
+  --panel: #f4f5f7;
+  --live-bg: #d7f0dd;   --live-fg: #0f5223;
+  --partial-bg: #fff1c2; --partial-fg: #5c4600;
+  --planned-bg: #ffe0c7; --planned-fg: #7a3400;
+  --none-bg: #fbd9d9;    --none-fg: #8a1414;
+  --not-covered-bg: #e6e7ea; --not-covered-fg: #3c4048;
+  --na-bg: #eef0f3;      --na-fg: #4a4f57;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171b;
+    --fg: #e6e8eb;
+    --muted: #a2a8b2;
+    --link: #8ab4ff;
+    --border: #3a3f47;
+    --panel: #1f2228;
+    --live-bg: #183d24;   --live-fg: #b5ecc3;
+    --partial-bg: #3d3412; --partial-fg: #ffe28a;
+    --planned-bg: #44290f; --planned-fg: #ffc48f;
+    --none-bg: #4a1a1a;    --none-fg: #ffb3b3;
+    --not-covered-bg: #2c3037; --not-covered-fg: #c9ccd2;
+    --na-bg: #262a30;      --na-fg: #b4b9c1;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 100%;
+  line-height: 1.55;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+body { margin: 0; }
+
+a { color: var(--link); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; z-index: 10; }
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+}
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--fg); text-decoration: none; }
+.site-header nav ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.status-nav { font-size: 0.9rem; }
+.site-header a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
+
+main { max-width: 72rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.8rem; line-height: 1.2; }
+h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.2rem; }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: var(--panel);
+}
+.footer-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+
+.notice { padding: 0.75rem 1rem; border-left: 4px solid var(--link); background: var(--panel); }
+.muted, .as-of, .kind-of, .params, .when, .ref-id { color: var(--muted); }
+.as-of, .kind-of, .params, .ref-id { font-size: 0.9rem; }
+
+/* Tables scroll sideways on narrow screens instead of squeezing. */
+.table-scroll { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; }
+caption { text-align: left; padding: 0.5rem; font-weight: 600; }
+th, td { border-top: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
+thead th { background: var(--panel); position: sticky; top: 0; }
+tbody th { font-weight: 600; min-width: 9rem; }
+.to-details { font-size: 0.8rem; font-weight: 400; }
+
+/* Status: a shape and a word beside the colour, never colour alone. */
+.status {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.3rem;
+  border: 1px solid currentColor;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.status-live { background: var(--live-bg); color: var(--live-fg); }
+.status-partial { background: var(--partial-bg); color: var(--partial-fg); }
+.status-planned { background: var(--planned-bg); color: var(--planned-fg); }
+.status-none { background: var(--none-bg); color: var(--none-fg); }
+.status-not-covered { background: var(--not-covered-bg); color: var(--not-covered-fg); }
+.status-na { background: var(--na-bg); color: var(--na-fg); }
+.legend .status { margin-right: 0.25rem; }
+
+/* Reference markers and lists. */
+.ref { font-size: 0.75em; line-height: 0; }
+.ref a { text-decoration: none; padding: 0 0.1em; }
+.ref-missing { color: var(--none-fg); }
+.references ol { padding-left: 2rem; }
+.references li { margin: 0.3rem 0; }
+.references li:target { background: var(--partial-bg); }
+.kind { font-size: 0.8rem; border: 1px solid var(--border); border-radius: 0.25rem; padding: 0 0.3rem; }
+.kind-media, .kind-x { border-color: var(--planned-fg); color: var(--planned-fg); }
+
+/* "?" term help: a native popover; where popover is unsupported, a plain link to the Terms page. */
+.term { white-space: nowrap; }
+.help, .help-link {
+  margin-left: 0.15rem;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  width: 1.3rem;
+  height: 1.3rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--link);
+  color: var(--link);
+  background: transparent;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.help-link { display: none; text-align: center; text-decoration: none; }
+.help-pop {
+  white-space: normal;
+  max-width: min(24rem, 90vw);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
+}
+@supports not selector(:popover-open) {
+  .help, .help-pop { display: none; }
+  .help-link { display: inline-block; }
+}
+
+.timeline li { margin: 0.4rem 0; }
+.entry { margin: 1rem 0; }
+.entry h3 { margin-bottom: 0.2rem; }
+dt { font-weight: 700; margin-top: 0.75rem; }
+dd { margin-left: 1rem; }
+
+@media (max-width: 40rem) {
+  main { padding: 0.75rem; }
+  h1 { font-size: 1.5rem; }
+}

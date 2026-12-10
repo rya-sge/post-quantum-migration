@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Harvest now, decrypt later, or forge later? · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>Harvest now, decrypt later, or forge later?</h1>
+<p class="as-of">Lesson 3 of 7</p>
+
+
+<p>Most writing about the quantum threat starts with one scenario: someone records encrypted traffic today and
+decrypts it years from now, once a quantum computer exists. That scenario is real, but it is mostly about secrecy.
+Blockchains are public by design, so their main risk is a different one: forged signatures. Telling the two apart
+explains why the order of migration differs between, say, a messaging app and a blockchain.</p>
+
+<h2>Harvest now, decrypt later: a threat to secrets</h2>
+
+<p>When two computers set up an encrypted connection, they agree on a secret key using public-key cryptography, today
+mostly elliptic-curve key exchange. An attacker who records the whole exchange cannot read it now. With a quantum
+computer, they could later recover the key and read everything. This is <span class="term">harvest now, decrypt later<button type="button" class="help" popovertarget="t-hndl-1" aria-label="What is Harvest now, decrypt later?">?</button><a class="help-link" href="../terms.html#hndl" aria-label="What is Harvest now, decrypt later?">?</a><span popover id="t-hndl-1" class="help-pop"><strong>Harvest now, decrypt later</strong>: Recording encrypted traffic today to decrypt it once a quantum computer exists; a threat to confidentiality, not to signatures. <a href="../terms.html#hndl">more</a></span></span>. Anything that must stay secret for
+ten or twenty years is already at risk, because the recording can happen today.</p>
+
+<p>That is why key exchange moved first. Standards bodies tell organisations to protect long-lived secrets early
+<sup class="ref"><a href="#ref-GU-013" aria-label="Reference 1">[1]</a></sup>, and much of the web already uses a <span class="term">KEM<button type="button" class="help" popovertarget="t-kem-2" aria-label="What is KEM?">?</button><a class="help-link" href="../terms.html#kem" aria-label="What is KEM?">?</a><span popover id="t-kem-2" class="help-pop"><strong>KEM</strong>: A key-encapsulation mechanism: a public-key method for two parties to agree on a shared secret key. <a href="../terms.html#kem">more</a></span></span>, ML-KEM, alongside the classical exchange: Cloudflare reported
+that about 73% of human traffic reaching it was post-quantum encrypted by December 2026 <sup class="ref"><a href="#ref-TL-008" aria-label="Reference 2">[2]</a></sup>.</p>
+
+<h2>Forgery: a threat to authority</h2>
+
+<p>A <span class="term">digital signature<button type="button" class="help" popovertarget="t-digital-signature-3" aria-label="What is Digital signature?">?</button><a class="help-link" href="../terms.html#digital-signature" aria-label="What is Digital signature?">?</a><span popover id="t-digital-signature-3" class="help-pop"><strong>Digital signature</strong>: A value made with a private key that anyone can check with the matching public key, proving who approved a message. <a href="../terms.html#digital-signature">more</a></span></span> does not hide anything. It proves who approved a message: this transaction, this block, this
+price. A quantum attacker who derives a private key from its public key can sign as the owner. Unlike decryption,
+forgery cannot be prepared by recording traffic today and acting decades later on old messages: a forged signature is
+only useful while the key still controls something, such as coins, a validator seat, a bridge or an admin role.
+Proof-of-stake chains also guard against old validator keys being used to rewrite history: a node that syncs from
+scratch without a recent trusted checkpoint could be shown a fake history signed with keys that no longer hold any
+stake (a long-range attack), so Ethereum's specifications let a syncing node start from a trusted weak-subjectivity checkpoint
+<sup class="ref"><a href="#ref-LE-012" aria-label="Reference 3">[3]</a></sup>.</p>
+
+<p>For a blockchain this is the central risk:</p>
+
+<ul>
+<li>the ledger is public, so there is little secret to decrypt;</li>
+<li>keys control value directly, and many stay in use for years;</li>
+<li>public keys are often already visible (see the <a href="what-is-exposed.html">previous lesson</a>), so the
+attacker's input is already collected.</li>
+</ul>
+
+<p>In that sense blockchains face their own version of "harvest now": the exposed public keys are harvested today, and
+the theft happens on the day a <span class="term">CRQC<button type="button" class="help" popovertarget="t-crqc-4" aria-label="What is CRQC?">?</button><a class="help-link" href="../terms.html#crqc" aria-label="What is CRQC?">?</a><span popover id="t-crqc-4" class="help-pop"><strong>CRQC</strong>: A cryptographically relevant quantum computer: one large and reliable enough to break today&#x27;s public-key cryptography. <a href="../terms.html#crqc">more</a></span></span> arrives. The defence is to move value under post-quantum signatures before
+then.</p>
+
+<h2>Where secrecy still matters around a chain</h2>
+
+<p>Some parts of the ecosystem do carry secrets and so face the decrypt-later risk as well:</p>
+
+<ul>
+<li>the encrypted channel between a hardware wallet and its companion app or server (the "channel" layer on the
+<a href="../hardware-wallets.html">hardware wallets page</a>);</li>
+<li>communication between the parties of a custody setup, and backups of key shares;</li>
+<li>privacy chains and applications that put encrypted data on chain, where the ciphertext is stored forever.</li>
+</ul>
+
+<h2>Why the deadlines are what they are</h2>
+
+<p>The UK NCSC puts discovery and planning first, by 2028, and the highest-priority migrations by 2031 <sup class="ref"><a href="#ref-GU-012" aria-label="Reference 4">[4]</a></sup>.
+For a blockchain, "highest priority" usually means signatures that control large amounts for a long time: exchange and
+custody wallets, bridge and oracle signers, and validator keys. The difference between the two threats is also why
+this site rates signatures and key exchange separately wherever both apply, and why the
+<a href="../chains.html">blockchains page</a> is about signatures above all.</p>
+
+<nav class="pager" aria-label="Lessons"><a href="../learn/what-is-exposed.html" rel="prev">Previous: What is exposed on chain</a> · <a href="../learn/index.html">All lessons</a> · <a href="../learn/accounts-and-consensus.html" rel="next">Next: Accounts and consensus: two migrations, not one</a></nav>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-GU-013"><a href="https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography" rel="noopener noreferrer">Next steps in preparing for post-quantum cryptography (white paper, v2)</a>, UK NCSC, 2024-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-013</span></li>
+<li id="ref-TL-008"><a href="https://blog.cloudflare.com/pq-is-still-safe/" rel="noopener noreferrer">Post-quantum cryptography is still safe</a>, Cloudflare, 2026-12-01, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">TL-008</span></li>
+<li id="ref-LE-012"><a href="https://github.com/ethereum/consensus-specs/blob/dev/specs/phase0/weak-subjectivity.md" rel="noopener noreferrer">Ethereum consensus specifications, phase 0: weak subjectivity guide</a>, Ethereum consensus-specs, <span class="kind kind-code">code</span>, accessed 2026-12-10 <span class="ref-id">LE-012</span></li>
+<li id="ref-GU-012"><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener noreferrer">Timelines for migration to post-quantum cryptography</a>, UK NCSC, 2025-03, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-012</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

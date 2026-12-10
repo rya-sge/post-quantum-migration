@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>How to read this site · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>How to read this site</h1>
+<p class="as-of">Lesson 7 of 7</p>
+
+
+<p>Every status on this site is a short summary of a source you can open. This last lesson explains the status words,
+the dates, the kinds of source and the wording used when nothing was found, so you can judge each claim yourself.</p>
+
+<h2>The six statuses</h2>
+
+<p>Each status is shown with a shape and a word as well as a colour, so it reads the same without colour:</p>
+
+<ul>
+<li><strong>● Live</strong>: running on mainnet, or shipped in a product people use.</li>
+<li><strong>◐ Partial</strong>: on a testnet or devnet, or live for only part of the system.</li>
+<li><strong>◇ Planned</strong>: on a published roadmap, or in a formal proposal.</li>
+<li><strong>✕ None</strong>: no published plan was found.</li>
+<li><strong>○ Not covered</strong>: the project has a plan, but this part is outside it.</li>
+<li><strong>– n/a</strong>: the question does not apply, for example consensus for a chain that has none of its
+own.</li>
+</ul>
+
+<p>The <a href="../about.html#legend">legend on the about page</a> shows the badges as they appear in the tables.
+On the <a href="../chains.html">blockchains page</a>, each chain has two statuses, one for accounts and one for
+consensus (see <a href="accounts-and-consensus.html">lesson 4</a>); hardware wallets have three.</p>
+
+<h2>Dates</h2>
+
+<ul>
+<li>Each entry has an "as of" date: the day its status was last checked. The footer gives the snapshot date, the most
+recent of them.</li>
+<li>A milestone date is the project's own target, as published. It is not a promise, and this site does not predict
+whether it will be met.</li>
+<li>Each source in a reference list shows the date it was published, when it has one, and the date it was read.</li>
+</ul>
+
+<h2>Sources</h2>
+
+<p>Every Live, Partial or Planned status cites at least one source. The numbers in brackets jump to the page's
+reference list, which marks the kind of each source:</p>
+
+<ul>
+<li><strong>official</strong>: the project, the standards body or the authority itself, such as NIST's own statement
+<sup class="ref"><a href="#ref-GU-001" aria-label="Reference 1">[1]</a></sup>. These come first.</li>
+<li><strong>media</strong>: a news report, used when no primary source was found, such as a report of a chief executive's
+remarks <sup class="ref"><a href="#ref-TL-028" aria-label="Reference 2">[2]</a></sup>. Treat it as second-hand.</li>
+<li><strong>on X</strong>: a post on X by the project or a named person, read through X's public embed service, such as
+the announcement by Bitcoin Core developers <sup class="ref"><a href="#ref-TL-018" aria-label="Reference 3">[3]</a></sup>.</li>
+<li><strong>paper</strong>, <strong>code</strong> and <strong>third party</strong>: research papers, source code, and
+analyses by others.</li>
+</ul>
+
+<p>The <a href="../references.html">references page</a> lists every source of the site, grouped by section.</p>
+
+<h2>"No published plan found (searched …)"</h2>
+
+<p>A None status always ends with the date of the search, for example "no published plan found (searched
+2026-12-09)". It means that a search of the project's own channels on that date found nothing. It does not mean that
+no work is under way: teams often work in private before announcing. If you know of a published plan, the date tells
+you whether it came after the search.</p>
+
+<h2>Gaps and terms</h2>
+
+<ul>
+<li>The <a href="../gaps.html">gaps page</a> gathers what each category still lacks, each gap citing its evidence.</li>
+<li>The "?" next to a term opens a one-sentence definition; the <a href="../terms.html">terms page</a> has them all,
+for example <span class="term">NIST<button type="button" class="help" popovertarget="t-nist-1" aria-label="What is NIST?">?</button><a class="help-link" href="../terms.html#nist" aria-label="What is NIST?">?</a><span popover id="t-nist-1" class="help-pop"><strong>NIST</strong>: The US National Institute of Standards and Technology, which standardised the first post-quantum algorithms in 2024. <a href="../terms.html#nist">more</a></span></span> and <span class="term">FIPS<button type="button" class="help" popovertarget="t-fips-2" aria-label="What is FIPS?">?</button><a class="help-link" href="../terms.html#fips" aria-label="What is FIPS?">?</a><span popover id="t-fips-2" class="help-pop"><strong>FIPS</strong>: Federal Information Processing Standards: US government standards published by NIST, such as FIPS 203, 204 and 205. <a href="../terms.html#fips">more</a></span></span>.</li>
+</ul>
+
+<h2>What this site is not</h2>
+
+<p>It is a snapshot of public information, prepared with Claude and checked against the sources. It is not investment
+advice and not a security audit of any project. Before relying on a status, open its source.</p>
+
+<nav class="pager" aria-label="Lessons"><a href="../learn/separate-dependencies.html" rel="prev">Previous: Bridges, oracles, wallets, custody and provers: separate dependencies</a> · <a href="../learn/index.html">All lessons</a></nav>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-GU-001"><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener noreferrer">NIST statement on the implications of recent research for cryptographic security</a>, NIST, 2026-12-03, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-001</span></li>
+<li id="ref-TL-028"><a href="https://www.theblock.co/news/ecosystems/2026-12-04-ripple-ceo-says-firm-moving-faster-to-make-xrp-quantum-safe-as-crypto-scrambles-to-upgrade-security-450165" rel="noopener noreferrer">Ripple CEO says firm moving faster to make XRP quantum safe as crypto scrambles to upgrade security</a>, The Block, 2026-12-04, <span class="kind kind-media">media</span>, accessed 2026-12-09 <span class="ref-id">TL-028</span></li>
+<li id="ref-TL-018"><a href="https://x.com/TheBlueMatt/status/2128598941738709310" rel="noopener noreferrer">Bitcoin Core developers make post-quantum signatures their top priority (on X)</a>, @TheBlueMatt (Bitcoin Core developer), 2026-12-03, <span class="kind kind-x">on X</span>, accessed 2026-12-09 <span class="ref-id">TL-018</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

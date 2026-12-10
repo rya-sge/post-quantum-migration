@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Schnorr (secp256k1) · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>Schnorr (secp256k1)</h1>
+<p class="kind-of">Classical scheme being replaced: Elliptic-curve signatures. <a href="../algorithms/index.html">All algorithms</a></p>
+<table class="facts"><tbody><tr><th scope="row">Standard</th><td>BIP-340 (one variant); others such as Chronicle&#x27;s Scribe</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table>
+<h2>In short</h2>
+<p>Schnorr signatures over secp256k1 come in several variants. BIP-340 is the one that signs Bitcoin&#x27;s Taproot spends and allows key and signature aggregation <sup class="ref"><a href="#ref-AL-026" aria-label="Reference 1">[1]</a></sup>. Chronicle&#x27;s Scribe oracle uses its own Schnorr variant, with a Keccak-256 challenge, verified on Ethereum through a trick with the ecrecover precompile <sup class="ref"><a href="#ref-AL-043" aria-label="Reference 2">[2]</a></sup>. Their security rests on the elliptic-curve discrete logarithm problem on secp256k1, with a nominal 128-bit classical security <sup class="ref"><a href="#ref-AL-026" aria-label="Reference 1">[1]</a></sup>. Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 3">[3]</a></sup>. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent.</p>
+<h2>Sizes</h2>
+<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">public key</th><td>32 B (x-only)</td></tr><tr><th scope="row">signature</th><td>64 B</td></tr></tbody></table></div>
+<h2>Who uses it</h2>
+<p>3 entries on this site use it today, from the status data.</p>
+<h3><a href="../chains.html">Blockchains</a></h3>
+<ul><li><a href="../chains.html#e-bitcoin">Bitcoin</a> <span class="params">SHRINCS (hash-based), optional P-521 leaf; SLH-DSA / SHRINCS suggested for custody preparation</span></li></ul>
+<h3><a href="../oracles.html">Oracles and cross-chain messaging</a></h3>
+<ul><li><a href="../oracles.html#e-chronicle">Chronicle</a> <span class="params">Scribe&#x27;s own Schnorr variant over secp256k1 (Keccak-256 challenge, Ethereum-address commitment; not BIP-340). Signatures are checked on-chain only if challenged in ScribeOptimistic.</span></li></ul>
+<h3><a href="../hardware-wallets.html">Hardware wallets</a></h3>
+<ul><li><a href="../hardware-wallets.html#e-trezor">Trezor</a> <span class="params">SLH-DSA-128 (firmware signatures), ML-DSA-44 (attestation certificate). Coin keys: ECDSA, Schnorr, EdDSA.</span></li></ul>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-AL-026"><a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki" rel="noopener noreferrer">BIP-340: Schnorr Signatures for secp256k1</a>, Bitcoin BIPs repository, 2020-01-19, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-026</span></li>
+<li id="ref-AL-043"><a href="https://github.com/chronicleprotocol/scribe/blob/main/docs/Schnorr.md" rel="noopener noreferrer">Scribe: Schnorr signature scheme specification (docs/Schnorr.md)</a>, Chronicle Protocol, <span class="kind kind-code">code</span>, accessed 2026-12-09 <span class="ref-id">AL-043</span></li>
+<li id="ref-AL-021"><a href="https://arxiv.org/abs/quant-ph/9508027" rel="noopener noreferrer">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (Shor)</a>, arXiv, 1995, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-021</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

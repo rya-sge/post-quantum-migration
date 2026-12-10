@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Bridges, oracles, wallets, custody and provers: separate dependencies · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>Bridges, oracles, wallets, custody and provers: separate dependencies</h1>
+<p class="as-of">Lesson 6 of 7</p>
+
+
+<p>A chain that has finished its own migration is not automatically safe to use. Tokens reach it over bridges, prices
+reach it through oracles, users reach it through wallets, institutions reach it through custody systems, and rollups
+settle on it through proofs. Each of these relies on its own keys and its own cryptography, upgraded by its own team on
+its own schedule. This site tracks them as separate categories for that reason.</p>
+
+<h2>Bridges</h2>
+
+<p>A <span class="term">bridge<button type="button" class="help" popovertarget="t-bridge-1" aria-label="What is Bridge?">?</button><a class="help-link" href="../terms.html#bridge" aria-label="What is Bridge?">?</a><span popover id="t-bridge-1" class="help-pop"><strong>Bridge</strong>: A system that moves tokens or messages between blockchains, relying on signatures or proofs to attest what happened. <a href="../terms.html#bridge">more</a></span></span> moves tokens or messages between chains. Something must attest, on the destination chain, that an event
+happened on the source chain. In many bridges that attestation is a set of signatures from a committee: a
+<span class="term">guardian<button type="button" class="help" popovertarget="t-guardian-2" aria-label="What is Guardian?">?</button><a class="help-link" href="../terms.html#guardian" aria-label="What is Guardian?">?</a><span popover id="t-guardian-2" class="help-pop"><strong>Guardian</strong>: In Wormhole, one of the nodes whose signatures attest to cross-chain messages. <a href="../terms.html#guardian">more</a></span></span> set, a <span class="term">DVN<button type="button" class="help" popovertarget="t-dvn-3" aria-label="What is DVN?">?</button><a class="help-link" href="../terms.html#dvn" aria-label="What is DVN?">?</a><span popover id="t-dvn-3" class="help-pop"><strong>DVN</strong>: A decentralized verifier network: in LayerZero, an independent verifier that attests to cross-chain messages. <a href="../terms.html#dvn">more</a></span></span>, or a multisig of operators, usually signing with ECDSA or EdDSA. If those keys can be
+forged, the bridge can be told to release tokens that were never locked. A chain whose own accounts are post-quantum
+can still hold bridged tokens that depend on a classical committee <sup class="ref"><a href="#ref-BR-016" aria-label="Reference 1">[1]</a></sup>. The same applies to issuers that move
+their own tokens across chains: Circle's cross-chain transfer attestations, for instance, are signed with ECDSA today
+<sup class="ref"><a href="#ref-ST-004" aria-label="Reference 2">[2]</a></sup>. See the <a href="../bridges.html">bridges page</a>.</p>
+
+<h2>Oracles</h2>
+
+<p>An <span class="term">oracle<button type="button" class="help" popovertarget="t-oracle-4" aria-label="What is Oracle?">?</button><a class="help-link" href="../terms.html#oracle" aria-label="What is Oracle?">?</a><span popover id="t-oracle-4" class="help-pop"><strong>Oracle</strong>: A service that brings off-chain data, such as prices, onto a blockchain, usually signed by its operators. <a href="../terms.html#oracle">more</a></span></span> brings outside data on chain, most often prices. Node operators sign their reports, and contracts accept
+a report when enough valid signatures are present. A forged report can trigger liquidations or mint assets at a false
+price. Oracle networks therefore need post-quantum signatures for their reports, and the contracts that read them must
+be able to verify those signatures <sup class="ref"><a href="#ref-OR-001" aria-label="Reference 3">[3]</a></sup>. See the <a href="../oracles.html">oracles page</a>.</p>
+
+<h2>Wallets</h2>
+
+<p>A post-quantum account is useless if no wallet can sign for it. Software wallets must add the new schemes; hardware
+wallets must run them inside a <span class="term">secure element<button type="button" class="help" popovertarget="t-secure-element-5" aria-label="What is Secure element?">?</button><a class="help-link" href="../terms.html#secure-element" aria-label="What is Secure element?">?</a><span popover id="t-secure-element-5" class="help-pop"><strong>Secure element</strong>: A tamper-resistant chip that stores keys and signs inside the device, as in most hardware wallets. <a href="../terms.html#secure-element">more</a></span></span> or a microcontroller that was not designed for keys and signatures
+this large. Hardware wallets also have their own firmware signatures and their own encrypted channel to protect. Some
+vendors now ship devices described as quantum-ready <sup class="ref"><a href="#ref-HW-002" aria-label="Reference 4">[4]</a></sup>. See the
+<a href="../hardware-wallets.html">hardware wallets</a> and <a href="../software-wallets.html">software wallets</a>
+pages.</p>
+
+<h2>Custody</h2>
+
+<p>Institutional custody often splits keys between several parties with <span class="term">MPC<button type="button" class="help" popovertarget="t-mpc-6" aria-label="What is MPC?">?</button><a class="help-link" href="../terms.html#mpc" aria-label="What is MPC?">?</a><span popover id="t-mpc-6" class="help-pop"><strong>MPC</strong>: Multi-party computation: several parties compute together on secrets without any of them seeing the others&#x27; inputs. <a href="../terms.html#mpc">more</a></span></span> or a <span class="term">TSS<button type="button" class="help" popovertarget="t-tss-7" aria-label="What is TSS?">?</button><a class="help-link" href="../terms.html#tss" aria-label="What is TSS?">?</a><span popover id="t-tss-7" class="help-pop"><strong>TSS</strong>: A threshold signature scheme: a signing key split among parties, a set number of whom must cooperate to sign. <a href="../terms.html#tss">more</a></span></span>, so that no single machine
+holds a whole key. Those protocols were designed for ECDSA and EdDSA; post-quantum threshold signing is a new research
+and engineering field, and early results are simulations <sup class="ref"><a href="#ref-CU-003" aria-label="Reference 5">[5]</a></sup>. Custody also relies on <span class="term">HSM<button type="button" class="help" popovertarget="t-hsm-8" aria-label="What is HSM?">?</button><a class="help-link" href="../terms.html#hsm" aria-label="What is HSM?">?</a><span popover id="t-hsm-8" class="help-pop"><strong>HSM</strong>: A hardware security module: a tamper-resistant device that stores keys and performs cryptographic operations. <a href="../terms.html#hsm">more</a></span></span> devices, which
+need firmware that supports the new algorithms. See the <a href="../custody.html">custody page</a>.</p>
+
+<h2>Rollup provers</h2>
+
+<p>A rollup posts a <span class="term">zero-knowledge proof<button type="button" class="help" popovertarget="t-zk-proof-9" aria-label="What is Zero-knowledge proof?">?</button><a class="help-link" href="../terms.html#zk-proof" aria-label="What is Zero-knowledge proof?">?</a><span popover id="t-zk-proof-9" class="help-pop"><strong>Zero-knowledge proof</strong>: A proof that a statement is true which reveals nothing beyond that fact. <a href="../terms.html#zk-proof">more</a></span></span>, or allows a fraud proof, to show its state is correct. Many proof verifiers on
+Ethereum check a <span class="term">SNARK<button type="button" class="help" popovertarget="t-snark-10" aria-label="What is SNARK?">?</button><a class="help-link" href="../terms.html#snark" aria-label="What is SNARK?">?</a><span popover id="t-snark-10" class="help-pop"><strong>SNARK</strong>: A succinct non-interactive argument of knowledge: a short proof, quick to verify, often relying on elliptic-curve pairings. <a href="../terms.html#snark">more</a></span></span> that relies on pairings over the <span class="term">BN254<button type="button" class="help" popovertarget="t-bn254-11" aria-label="What is BN254?">?</button><a class="help-link" href="../terms.html#bn254" aria-label="What is BN254?">?</a><span popover id="t-bn254-11" class="help-pop"><strong>BN254</strong>: A pairing-friendly elliptic curve used by many zero-knowledge proof verifiers on Ethereum; broken by Shor&#x27;s algorithm. <a href="../terms.html#bn254">more</a></span></span> curve. On 6 December 2026 the Ethereum
+Foundation warned that "BN254 should now be treated as insecure, including against classical, non-quantum
+attackers", and that "rollups, bridges and applications using BN254 proofs, on any chain, should re-examine their
+defence in depth" <sup class="ref"><a href="#ref-BR-001" aria-label="Reference 6">[6]</a></sup>. A <span class="term">STARK<button type="button" class="help" popovertarget="t-stark-12" aria-label="What is STARK?">?</button><a class="help-link" href="../terms.html#stark" aria-label="What is STARK?">?</a><span popover id="t-stark-12" class="help-pop"><strong>STARK</strong>: A scalable transparent argument of knowledge: a proof system relying on hash functions only, considered post-quantum. <a href="../terms.html#stark">more</a></span></span> relies on hash
+functions instead and is considered post-quantum. See the <a href="../rollup-proofs.html">rollup proofs page</a>.</p>
+
+<h2>Reading across categories</h2>
+
+<p>For any asset you hold, follow its path: the chain it lives on, the bridge that brought it, the oracle that prices
+it, the wallet or custodian that holds the key, and the rollup proof it settles with. The weakest link sets the risk.
+The <a href="../gaps.html">gaps page</a> collects the links that have no published plan yet.</p>
+
+<nav class="pager" aria-label="Lessons"><a href="../learn/hybrid-and-agility.html" rel="prev">Previous: Hybrid signatures and crypto-agility</a> · <a href="../learn/index.html">All lessons</a> · <a href="../learn/reading-this-site.html" rel="next">Next: How to read this site</a></nav>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-BR-016"><a href="https://crypto.news/can-a-quantum-safe-blockchain-still-depend-on-a-vulnerable-bridge/" rel="noopener noreferrer">Can a quantum-safe blockchain still depend on a vulnerable bridge?</a>, crypto.news, 2026-12, <span class="kind kind-media">media</span>, accessed 2026-12-09 <span class="ref-id">BR-016</span></li>
+<li id="ref-ST-004"><a href="https://developers.circle.com/cctp/references/attestation-verification" rel="noopener noreferrer">CCTP attestation verification</a>, Circle Developer Docs, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">ST-004</span></li>
+<li id="ref-OR-001"><a href="https://blog.chain.link/post-quantum-security/" rel="noopener noreferrer">Chainlink&#x27;s Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats</a>, Chainlink, 2026-12-07, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">OR-001</span></li>
+<li id="ref-HW-002"><a href="https://trezor.io/guides/trezor-devices/trezor-safe-7/the-first-quantum-ready-hardware-wallet" rel="noopener noreferrer">Trezor Safe 7: the first quantum-ready hardware wallet</a>, Trezor, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">HW-002</span></li>
+<li id="ref-CU-003"><a href="https://s21.q4cdn.com/773293151/files/doc_news/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian-2026.pdf" rel="noopener noreferrer">BitGo and Silence Laboratories Complete First Post-Quantum MPC Transaction Simulation by a Regulated Custodian</a>, BitGo, 2026-05-26, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">CU-003</span></li>
+<li id="ref-BR-001"><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" rel="noopener noreferrer">BN254 security warning</a>, Ethereum Foundation, 2026-12-06, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">BR-001</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>What is exposed on chain · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>What is exposed on chain</h1>
+<p class="as-of">Lesson 2 of 7</p>
+
+
+<p>Shor's algorithm needs a public key to work on. A blockchain publishes a great deal, but not always the public
+key itself: often it shows only a hash of the key, and a hash gives a quantum attacker nothing to start from. Whether
+your key is exposed therefore depends on how the chain builds its addresses and on how you have used yours. This is
+called <span class="term">public-key exposure<button type="button" class="help" popovertarget="t-public-key-exposure-1" aria-label="What is Public-key exposure?">?</button><a class="help-link" href="../terms.html#public-key-exposure" aria-label="What is Public-key exposure?">?</a><span popover id="t-public-key-exposure-1" class="help-pop"><strong>Public-key exposure</strong>: A public key visible to everyone, for example on chain, which a quantum attacker could use to derive the private key. <a href="../terms.html#public-key-exposure">more</a></span></span>.</p>
+
+<h2>Bitcoin: it depends on the output type</h2>
+
+<p>Bitcoin uses the <span class="term">UTXO<button type="button" class="help" popovertarget="t-utxo-2" aria-label="What is UTXO?">?</button><a class="help-link" href="../terms.html#utxo" aria-label="What is UTXO?">?</a><span popover id="t-utxo-2" class="help-pop"><strong>UTXO</strong>: An unspent transaction output: the coin model of Bitcoin and similar chains, where each output is locked by a script. <a href="../terms.html#utxo">more</a></span></span> model: coins sit in outputs, each locked by a small script. The script type decides what
+the world can see <sup class="ref"><a href="#ref-LE-003" aria-label="Reference 1">[1]</a></sup>:</p>
+
+<ul>
+<li><strong>Pay to public key (P2PK)</strong>, used by the earliest coins, writes the public key itself into the
+output. Those keys are exposed from the moment the coins were created.</li>
+<li><strong>Pay to public key hash (P2PKH)</strong> and its SegWit successor lock coins to a hash of the key. The key
+appears only when the coins are spent. An address used once and emptied reveals nothing that still guards funds; an
+address that receives again after a spend has its key on display.</li>
+<li><strong><span class="term">Taproot<button type="button" class="help" popovertarget="t-taproot-3" aria-label="What is Taproot?">?</button><a class="help-link" href="../terms.html#taproot" aria-label="What is Taproot?">?</a><span popover id="t-taproot-3" class="help-pop"><strong>Taproot</strong>: A Bitcoin upgrade (2021) adding Schnorr signatures and script trees to outputs. <a href="../terms.html#taproot">more</a></span></span> (P2TR)</strong> outputs carry a public key directly, a design choice that makes them compact and
+private against today's observers <sup class="ref"><a href="#ref-LE-004" aria-label="Reference 2">[2]</a></sup>. Against a quantum attacker, every Taproot output is exposed from the
+start.</li>
+</ul>
+
+<p>Bitcoin developers are discussing new output types that keep keys hidden and allow post-quantum signatures, such
+as BIP-360 <sup class="ref"><a href="#ref-CH-073" aria-label="Reference 3">[3]</a></sup>. The <a href="../chains.html">blockchains page</a> follows where they stand.</p>
+
+<h2>Account chains: the first transaction reveals the key</h2>
+
+<p>On Ethereum, an <span class="term">EOA<button type="button" class="help" popovertarget="t-eoa-4" aria-label="What is EOA?">?</button><a class="help-link" href="../terms.html#eoa" aria-label="What is EOA?">?</a><span popover id="t-eoa-4" class="help-pop"><strong>EOA</strong>: An externally owned account: an Ethereum account controlled directly by one private key. <a href="../terms.html#eoa">more</a></span></span> address is derived from a hash of the account's public key <sup class="ref"><a href="#ref-LE-005" aria-label="Reference 4">[4]</a></sup>. Before the account
+sends anything, only the hash is known. But an ECDSA signature lets anyone recover the public key that made it, so the
+first outgoing transaction reveals the key for good. Accounts are meant to be reused, so nearly every active account
+has an exposed key. Ethereum and some others work this way; many account chains expose the key from the start, or
+keep it in the chain's state: see <a href="../chains.html#e-solana">Solana</a>,
+<a href="../chains.html#e-stellar">Stellar</a>, <a href="../chains.html#e-algorand">Algorand</a>,
+<a href="../chains.html#e-polkadot">Polkadot</a>, <a href="../chains.html#e-near">NEAR</a> (implicit accounts) and
+<a href="../chains.html#e-ton">TON</a>.</p>
+
+<p>Some chains skip the hash entirely. A Solana address is the account's Ed25519 public key, written in base 58
+<sup class="ref"><a href="#ref-LE-006" aria-label="Reference 5">[5]</a></sup>: every Solana account is exposed from its creation, used or not.</p>
+
+<h2>The window during a transaction</h2>
+
+<p>Even a key that has never been shown is revealed when you broadcast a transaction that spends from it. Between that
+moment and the block that includes it, a fast enough attacker could compute the key and send a competing transaction.
+Hiding keys therefore protects coins at rest; it does not make spending safe once quantum computers are fast. Only a
+post-quantum signature does that.</p>
+
+<h2>What this means for a holder</h2>
+
+<ul>
+<li>Exposed keys are the first at risk: old P2PK coins, reused Bitcoin addresses, Taproot outputs, any account that
+has sent a transaction on an account chain, every Solana account.</li>
+<li>Coins behind an unexposed hash are safer for now, but still need to move to a post-quantum scheme before they are
+spent in a world with quantum computers.</li>
+<li>Chains can prepare a last resort. One Ethereum proposal describes an emergency <span class="term">hard fork<button type="button" class="help" popovertarget="t-hard-fork-5" aria-label="What is Hard fork?">?</button><a class="help-link" href="../terms.html#hard-fork" aria-label="What is Hard fork?">?</a><span popover id="t-hard-fork-5" class="help-pop"><strong>Hard fork</strong>: A protocol upgrade that every node must adopt, as older nodes reject the new rules. <a href="../terms.html#hard-fork">more</a></span></span> that would freeze
+ordinary transactions and let users prove, with a quantum-safe proof, that they know the seed their key came from,
+before moving their funds to a new kind of account <sup class="ref"><a href="#ref-LE-007" aria-label="Reference 6">[6]</a></sup>.</li>
+</ul>
+
+<p>The next lesson explains why this signature threat matters more to blockchains than the better-known risk to
+encrypted data.</p>
+
+<nav class="pager" aria-label="Lessons"><a href="../learn/the-threat.html" rel="prev">Previous: The threat: what a quantum computer would break</a> · <a href="../learn/index.html">All lessons</a> · <a href="../learn/harvest-or-forge.html" rel="next">Next: Harvest now, decrypt later, or forge later?</a></nav>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-LE-003"><a href="https://developer.bitcoin.org/devguide/transactions.html" rel="noopener noreferrer">Bitcoin developer guide: transactions (P2PK and P2PKH scripts)</a>, Bitcoin.org, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-003</span></li>
+<li id="ref-LE-004"><a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki" rel="noopener noreferrer">BIP-341: Taproot, SegWit version 1 spending rules</a>, Bitcoin Improvement Proposals, 2020-01-19, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-004</span></li>
+<li id="ref-CH-073"><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" rel="noopener noreferrer">BIP-360: Pay-to-Merkle-Root</a>, Bitcoin BIPs repository, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">CH-073</span></li>
+<li id="ref-LE-005"><a href="https://ethereum.org/en/developers/docs/accounts/" rel="noopener noreferrer">Ethereum accounts (developer documentation)</a>, ethereum.org, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-005</span></li>
+<li id="ref-LE-006"><a href="https://solana.com/docs/core/accounts" rel="noopener noreferrer">Solana accounts (core concepts)</a>, Solana Foundation, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-006</span></li>
+<li id="ref-LE-007"><a href="https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901" rel="noopener noreferrer">How to hard-fork to save most users&#x27; funds in a quantum emergency</a>, Vitalik Buterin, Ethereum Research forum, 2024-03-09, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">LE-007</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

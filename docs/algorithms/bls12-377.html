@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>BLS12-377 · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>BLS12-377</h1>
+<p class="kind-of">Classical scheme being replaced: Pairing-based curves and signatures. <a href="../algorithms/index.html">All algorithms</a></p>
+<table class="facts"><tbody><tr><th scope="row">Standard</th><td>Zexe paper (curve definition)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>pairing curve for SNARKs</td></tr></tbody></table>
+<h2>In short</h2>
+<p>BLS12-377 is a pairing-friendly curve designed in the Zexe paper so that a second curve can be built on top of it for recursive SNARK proofs <sup class="ref"><a href="#ref-AL-036" aria-label="Reference 1">[1]</a></sup>. Aleo builds its account keys on an Edwards curve defined over BLS12-377&#x27;s scalar field <sup class="ref"><a href="#ref-AL-036" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-047" aria-label="Reference 2">[2]</a></sup>. Its security rests on discrete-logarithm problems in its groups and pairing target group <sup class="ref"><a href="#ref-AL-036" aria-label="Reference 1">[1]</a></sup>. Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 3">[3]</a></sup>.</p>
+<h2>Sizes</h2>
+<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">G1 point</th><td>48 B compressed</td></tr><tr><th scope="row">G2 point</th><td>96 B compressed</td></tr></tbody></table></div>
+<h2>Who uses it</h2>
+<p>1 entry on this site use it today, from the status data.</p>
+<h3><a href="../chains.html">Blockchains</a></h3>
+<ul><li><a href="../chains.html#e-aleo">Aleo</a> <span class="params">Hash-based zero-knowledge proofs; post-quantum signing and encryption schemes not named</span></li></ul>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-AL-036"><a href="https://eprint.iacr.org/2018/962" rel="noopener noreferrer">Zexe: Enabling Decentralized Private Computation, IACR ePrint 2018/962</a>, Bowe, Chiesa, Green, Miers, Mishra, Wu, 2018, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-036</span></li>
+<li id="ref-AL-047"><a href="https://developer.aleo.org/concepts/accounts" rel="noopener noreferrer">Aleo documentation: accounts</a>, Aleo, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-047</span></li>
+<li id="ref-AL-021"><a href="https://arxiv.org/abs/quant-ph/9508027" rel="noopener noreferrer">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (Shor)</a>, arXiv, 1995, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-021</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

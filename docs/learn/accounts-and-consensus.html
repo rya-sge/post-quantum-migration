@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Accounts and consensus: two migrations, not one · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>Accounts and consensus: two migrations, not one</h1>
+<p class="as-of">Lesson 4 of 7</p>
+
+
+<p>A blockchain uses signatures in two different places. Users sign transactions with the keys of their accounts.
+Validators sign blocks and votes with their own keys to run <span class="term">consensus<button type="button" class="help" popovertarget="t-consensus-1" aria-label="What is Consensus?">?</button><a class="help-link" href="../terms.html#consensus" aria-label="What is Consensus?">?</a><span popover id="t-consensus-1" class="help-pop"><strong>Consensus</strong>: The protocol by which a network&#x27;s nodes agree on the order and content of blocks. <a href="../terms.html#consensus">more</a></span></span>. Both kinds of key fall to the same quantum
+attack, but they are replaced in very different ways, by different people, on different schedules. That is why the
+<a href="../chains.html">blockchains page</a> rates every chain twice: an accounts column and a consensus column.</p>
+
+<h2>Two kinds of key</h2>
+
+<p>On Ethereum, an ordinary account signs with <span class="term">ECDSA<button type="button" class="help" popovertarget="t-ecdsa-2" aria-label="What is ECDSA?">?</button><a class="help-link" href="../terms.html#ecdsa" aria-label="What is ECDSA?">?</a><span popover id="t-ecdsa-2" class="help-pop"><strong>ECDSA</strong>: The Elliptic Curve Digital Signature Algorithm, used by Bitcoin and Ethereum accounts; broken by Shor&#x27;s algorithm. <a href="../terms.html#ecdsa">more</a></span></span> on the secp256k1 curve. Each <span class="term">validator<button type="button" class="help" popovertarget="t-validator-3" aria-label="What is Validator?">?</button><a class="help-link" href="../terms.html#validator" aria-label="What is Validator?">?</a><span popover id="t-validator-3" class="help-pop"><strong>Validator</strong>: A node that proposes and attests to blocks in a proof-of-stake chain, signing with its own key. <a href="../terms.html#validator">more</a></span></span> signs its blocks
+and attestations with a <span class="term">BLS<button type="button" class="help" popovertarget="t-bls-4" aria-label="What is BLS signature?">?</button><a class="help-link" href="../terms.html#bls" aria-label="What is BLS signature?">?</a><span popover id="t-bls-4" class="help-pop"><strong>BLS signature</strong>: A pairing-based signature scheme whose signatures can be aggregated, used by Ethereum validators; broken by Shor&#x27;s algorithm. <a href="../terms.html#bls">more</a></span></span> signature on the BLS12-381 curve <sup class="ref"><a href="#ref-LE-008" aria-label="Reference 1">[1]</a></sup>. BLS has a special property: thousands of
+signatures on the same message can be combined into one short signature, which is how Ethereum checks votes from
+hundreds of thousands of validators in every epoch without drowning in data. Other chains use other pairs, often
+<span class="term">EdDSA<button type="button" class="help" popovertarget="t-eddsa-5" aria-label="What is EdDSA?">?</button><a class="help-link" href="../terms.html#eddsa" aria-label="What is EdDSA?">?</a><span popover id="t-eddsa-5" class="help-pop"><strong>EdDSA</strong>: An elliptic-curve signature scheme on Edwards curves, such as Ed25519; broken by Shor&#x27;s algorithm. <a href="../terms.html#eddsa">more</a></span></span> for both, but the split is the same.</p>
+
+<h2>Migrating accounts</h2>
+
+<p>Account keys belong to millions of users. Replacing them means:</p>
+
+<ul>
+<li>the protocol must accept a post-quantum signature, through a new account or output type, a <span class="term">precompile<button type="button" class="help" popovertarget="t-precompile-6" aria-label="What is Precompile?">?</button><a class="help-link" href="../terms.html#precompile" aria-label="What is Precompile?">?</a><span popover id="t-precompile-6" class="help-pop"><strong>Precompile</strong>: A function built into a blockchain&#x27;s virtual machine at a fixed address, cheaper than the same code in a contract. <a href="../terms.html#precompile">more</a></span></span> that
+verifies it cheaply, or account code that checks it;</li>
+<li>wallets, hardware wallets and custody systems must be able to create and use the new keys;</li>
+<li>every holder must act, moving funds to a new address or attaching a new key to the account. Coins whose owners
+never act, including lost coins, stay behind on the old scheme.</li>
+</ul>
+
+<p>Because it depends on users, account migration is usually opt-in at first, then encouraged, and on some chains
+eventually enforced by switching the old scheme off.</p>
+
+<h2>Migrating consensus</h2>
+
+<p>Validator keys belong to a much smaller group of operators who already upgrade their software for every
+<span class="term">hard fork<button type="button" class="help" popovertarget="t-hard-fork-7" aria-label="What is Hard fork?">?</button><a class="help-link" href="../terms.html#hard-fork" aria-label="What is Hard fork?">?</a><span popover id="t-hard-fork-7" class="help-pop"><strong>Hard fork</strong>: A protocol upgrade that every node must adopt, as older nodes reject the new rules. <a href="../terms.html#hard-fork">more</a></span></span>. Coordination is easier, but the engineering is harder:</p>
+
+<ul>
+<li>post-quantum signatures are much larger than BLS or EdDSA signatures, and there is no drop-in replacement for BLS
+aggregation;</li>
+<li>Ethereum researchers therefore work on hash-based signatures whose many copies are compressed with a proof, and on
+freezing their parameters (leanSPHINCS and leanXMSS), while the Ethereum Foundation favours bringing a post-quantum
+execution layer first, with Hegotá in the first quarter of 2027 <sup class="ref"><a href="#ref-TL-040" aria-label="Reference 2">[2]</a></sup>;</li>
+<li>a transition step is a hybrid: validators keep their classical key and add a post-quantum one. NEAR, for example,
+plans hybrid consensus with an extra ML-DSA validator key in the first quarter of 2027 <sup class="ref"><a href="#ref-TL-043" aria-label="Reference 3">[3]</a></sup>.</li>
+</ul>
+
+<h2>Why the two columns move apart</h2>
+
+<p>A chain can let users open post-quantum accounts while its validators still sign with BLS, or the reverse. Each half
+leaves a different risk:</p>
+
+<ul>
+<li><strong>Accounts migrated, consensus not</strong>: users' coins are protected, but a quantum attacker who takes
+over enough validator keys could still disrupt or rewrite the chain.</li>
+<li><strong>Consensus migrated, accounts not</strong>: the chain itself keeps running safely, but any exposed account
+can be emptied by whoever derives its key.</li>
+</ul>
+
+<p>When you read a chain's row, read both columns: a "Live" status in one of them is only half the story. The
+<a href="../gaps.html">gaps page</a> lists the chains where one half lags behind the other.</p>
+
+<nav class="pager" aria-label="Lessons"><a href="../learn/harvest-or-forge.html" rel="prev">Previous: Harvest now, decrypt later, or forge later?</a> · <a href="../learn/index.html">All lessons</a> · <a href="../learn/hybrid-and-agility.html" rel="next">Next: Hybrid signatures and crypto-agility</a></nav>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-LE-008"><a href="https://github.com/ethereum/consensus-specs/blob/dev/specs/phase0/beacon-chain.md" rel="noopener noreferrer">Ethereum consensus specifications, phase 0: the beacon chain (BLS signatures)</a>, Ethereum consensus-specs, <span class="kind kind-code">code</span>, accessed 2026-12-09 <span class="ref-id">LE-008</span></li>
+<li id="ref-TL-040"><a href="https://blog.ethereum.org/2026/12/08/pqai-2" rel="noopener noreferrer">PQAI #2: cryptographic war mode</a>, Ethereum Foundation, 2026-12-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">TL-040</span></li>
+<li id="ref-TL-043"><a href="https://panews.io/articles/01a2568d-9c75-72ee-ba26-06ccf2048219" rel="noopener noreferrer">NEAR hybrid consensus with ML-DSA validator keys in Q1 2027</a>, PANews, 2026-12-09, <span class="kind kind-media">media</span>, accessed 2026-12-09 <span class="ref-id">TL-043</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

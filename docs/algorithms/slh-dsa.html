@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>SLH-DSA · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>SLH-DSA</h1>
+<p class="kind-of">Post-quantum scheme: Hash-based signatures. <a href="../algorithms/index.html">All algorithms</a></p>
+<table class="facts"><tbody><tr><th scope="row">Also known as</th><td>SPHINCS+</td></tr><tr><th scope="row">Standard</th><td>FIPS 205</td></tr><tr><th scope="row">Status</th><td>final standard (Aug 2024)</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table>
+<h2>In short</h2>
+<p>SLH-DSA is a stateless hash-based signature: a hypertree of Merkle trees of one-time and few-time keys, so the signer keeps no counter <sup class="ref"><a href="#ref-AL-003" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-004" aria-label="Reference 2">[2]</a></sup>. Its security rests only on properties of the hash function (SHA-2 or SHAKE), the most conservative assumption among the standards <sup class="ref"><a href="#ref-AL-003" aria-label="Reference 1">[1]</a></sup>. A quantum computer only speeds up generic hash search (Grover), which the parameter sets already account for <sup class="ref"><a href="#ref-AL-005" aria-label="Reference 3">[3]</a></sup>. The price is size: keys are tiny but signatures run from about 7.8 KB to 50 KB; the &quot;s&quot; sets are small and slow to sign, the &quot;f&quot; sets fast and larger <sup class="ref"><a href="#ref-AL-003" aria-label="Reference 1">[1]</a></sup>.</p>
+<h2>Sizes</h2>
+<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">128s / 128f</th><td>public key 32 B, signature 7,856 B (s) or 17,088 B (f)</td></tr><tr><th scope="row">192s / 192f</th><td>public key 48 B, signature 16,224 B (s) or 35,664 B (f)</td></tr><tr><th scope="row">256s / 256f</th><td>public key 64 B, signature 29,792 B (s) or 49,856 B (f)</td></tr></tbody></table></div>
+<h2>Who uses it</h2>
+<p>14 entries on this site use it, test it or plan to use it, from the status data.</p>
+<h3><a href="../chains.html">Blockchains</a></h3>
+<ul><li><a href="../chains.html#e-arc">Arc (Circle)</a> <span class="params">SLH-DSA-SHA2-128s (on-chain verification); transaction signature scheme not yet selected; hybrid with ECDSA planned</span></li><li><a href="../chains.html#e-solana">Solana</a> <span class="params">Falcon-512, ML-DSA-44, SLH-DSA-SHA2-128s (recovery keys); Ax (hash-based, XMSS-like) for consensus votes; ML-KEM for validator links</span></li><li><a href="../chains.html#e-sui">Sui</a> <span class="params">ML-DSA-65 (accounts), SLH-DSA-SHA2-128s (vaults), ML-DSA-44 (validator network keys, open PRs)</span></li><li><a href="../chains.html#e-aptos">Aptos</a> <span class="params">SLH-DSA-SHA2-128s</span></li><li><a href="../chains.html#e-xrp-ledger">XRP Ledger</a> <span class="params">ML-DSA, SLH-DSA; one-time keys (contingency)</span></li><li><a href="../chains.html#e-bitcoin-cash">Bitcoin Cash</a> <span class="params">Hash-based script vaults (Quantumroot); hybrid secp256k1 + SLH-DSA-SHA2-128s proposed (CHIP-2026-06)</span></li><li><a href="../chains.html#e-bnb-chain">BNB Chain (BSC)</a> <span class="params">ML-DSA-44, SLH-DSA-SHA2-128s (precompiles); pqSTARK vote aggregation (tested)</span></li><li><a href="../chains.html#e-cardano">Cardano</a> <span class="params">ML-DSA and SLH-DSA (Plutus builtins, CIP-0206); ML-DSA-44 (KES leaf, proposed); Falcon (studied)</span></li><li><a href="../chains.html#e-polygon-pos">Polygon PoS</a> <span class="params">ML-DSA-65, SLH-DSA-SHA2-128s</span></li></ul>
+<h3><a href="../bridges.html">Cross-chain bridges</a></h3>
+<ul><li><a href="../bridges.html#e-arbitrum">Arbitrum canonical bridge</a> <span class="params">Offchain Labs prefers SPHINCS (hash-based).</span></li></ul>
+<h3><a href="../hardware-wallets.html">Hardware wallets</a></h3>
+<ul><li><a href="../hardware-wallets.html#e-trezor">Trezor</a> <span class="params">SLH-DSA-128 (firmware signatures), ML-DSA-44 (attestation certificate). Coin keys: ECDSA, Schnorr, EdDSA.</span></li></ul>
+<h3><a href="../stablecoins.html">Stablecoin issuers</a></h3>
+<ul><li><a href="../stablecoins.html#e-circle">Circle (USDC, EURC, CCTP)</a> <span class="params">SLH-DSA-SHA2-128s (on-chain verification on Arc mainnet); no scheme named yet for USDC or CCTP. Today: CCTP attestations in ECDSA signature format, Arc transactions in ECDSA (curve not named by Circle).</span></li></ul>
+<h3><a href="../custody.html">Custody, MPC and HSM</a></h3>
+<ul><li><a href="../custody.html#e-entrust-nshield">Entrust nShield</a> <span class="params">ML-DSA-44/65/87, ML-KEM-512/768/1024, SLH-DSA (12 parameter sets)</span></li><li><a href="../custody.html#e-google-cloud-kms">Google Cloud KMS</a> <span class="params">ML-DSA-44/65/87, SLH-DSA-SHA2-128s, ML-KEM-768/1024, X-Wing</span></li></ul>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-AL-003"><a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener noreferrer">FIPS 205: Stateless Hash-Based Digital Signature Standard</a>, NIST, 2024-08-13, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-003</span></li>
+<li id="ref-AL-004"><a href="https://eprint.iacr.org/2019/1086" rel="noopener noreferrer">The SPHINCS+ Signature Framework, IACR ePrint 2019/1086</a>, Bernstein et al., 2019-09-23, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-004</span></li>
+<li id="ref-AL-005"><a href="https://arxiv.org/abs/quant-ph/9605043" rel="noopener noreferrer">A fast quantum mechanical algorithm for database search (Grover)</a>, arXiv, 1996, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-005</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>

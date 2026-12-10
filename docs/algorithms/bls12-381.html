@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>BLS signatures (BLS12-381) · Post-quantum roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../index.html">Post-quantum roadmap</a>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>BLS signatures (BLS12-381)</h1>
+<p class="kind-of">Classical scheme being replaced: Pairing-based curves and signatures. <a href="../algorithms/index.html">All algorithms</a></p>
+<table class="facts"><tbody><tr><th scope="row">Standard</th><td>IETF CFRG drafts (BLS signatures, pairing-friendly curves)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature (aggregatable)</td></tr></tbody></table>
+<h2>In short</h2>
+<p>BLS signatures over the pairing-friendly BLS12-381 curve can be aggregated: thousands of validator signatures fold into one <sup class="ref"><a href="#ref-AL-027" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-028" aria-label="Reference 2">[2]</a></sup>. That is why Ethereum <sup class="ref"><a href="#ref-AL-012" aria-label="Reference 3">[3]</a></sup> and Tezos use them for consensus votes; Avalanche uses aggregated BLS signatures for its cross-chain Warp messages <sup class="ref"><a href="#ref-AL-044" aria-label="Reference 4">[4]</a></sup>. Their security rests on discrete-logarithm problems in the curve&#x27;s groups and in the pairing&#x27;s target group, nominally 128-bit (estimates after the 2016 number-field-sieve advances are a little lower) <sup class="ref"><a href="#ref-AL-028" aria-label="Reference 2">[2]</a></sup> <sup class="ref"><a href="#ref-AL-045" aria-label="Reference 5">[5]</a></sup>. Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 6">[6]</a></sup>, and post-quantum signatures do not aggregate this easily, which makes consensus the harder migration.</p>
+<h2>Sizes</h2>
+<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">public key</th><td>48 B (in G1) or 96 B (in G2)</td></tr><tr><th scope="row">signature</th><td>96 B (in G2) or 48 B (in G1); one aggregate signature for many signers</td></tr></tbody></table></div>
+<h2>Who uses it</h2>
+<p>5 entries on this site use it today, from the status data.</p>
+<h3><a href="../chains.html">Blockchains</a></h3>
+<ul><li><a href="../chains.html#e-tezos">Tezos</a> <span class="params">ML-DSA-44 (tz5 accounts); XMSS with STARK aggregation (Quantumnet attestations)</span></li><li><a href="../chains.html#e-ethereum">Ethereum</a> <span class="params">leanSPHINCS (accounts), leanXMSS (validators), aggregated with leanVM</span></li><li><a href="../chains.html#e-avalanche">Avalanche</a> <span class="params">Not named</span></li></ul>
+<h3><a href="../rollup-proofs.html">Rollup proof systems</a></h3>
+<ul><li><a href="../rollup-proofs.html#e-arbitrum">Arbitrum (BoLD fraud proofs)</a> <span class="params">SPHINCS family (leading candidate, signatures). Today: blob data checked with the EIP-4844 KZG point-evaluation precompile.</span></li><li><a href="../rollup-proofs.html#e-op-stack">OP Stack (fault proofs / Kona)</a> <span class="params">Today: fault-proof steps checked on Ethereum by a hash-based VM; blob data read through the KZG point-evaluation precompile.</span></li></ul>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-AL-027"><a href="https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/" rel="noopener noreferrer">BLS Signatures (draft-irtf-cfrg-bls-signature)</a>, IRTF CFRG, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-027</span></li>
+<li id="ref-AL-028"><a href="https://datatracker.ietf.org/doc/draft-irtf-cfrg-pairing-friendly-curves/" rel="noopener noreferrer">Pairing-Friendly Curves (draft-irtf-cfrg-pairing-friendly-curves)</a>, IRTF CFRG, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-028</span></li>
+<li id="ref-AL-012"><a href="https://pq.ethereum.org/" rel="noopener noreferrer">Ethereum post-quantum (EF Post-Quantum team)</a>, Ethereum Foundation, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-012</span></li>
+<li id="ref-AL-044"><a href="https://build.avax.network/docs/cross-chain/avalanche-warp-messaging/overview" rel="noopener noreferrer">Avalanche Warp Messaging overview</a>, Avalanche (Ava Labs), <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-044</span></li>
+<li id="ref-AL-045"><a href="https://eprint.iacr.org/2017/334" rel="noopener noreferrer">Updating key size estimations for pairings (Barbulescu, Duquesne), IACR ePrint 2017/334; J. Cryptology 2018</a>, Barbulescu, Duquesne, 2017, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-045</span></li>
+<li id="ref-AL-021"><a href="https://arxiv.org/abs/quant-ph/9508027" rel="noopener noreferrer">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (Shor)</a>, arXiv, 1995, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-021</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+</footer>
+</body>
+</html>
