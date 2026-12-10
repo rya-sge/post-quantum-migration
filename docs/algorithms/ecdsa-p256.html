@@ -20,7 +20,7 @@
 <main id="main">
 <h1>ECDSA (P-256)</h1>
 <p class="kind-of">Classical scheme being replaced: Elliptic-curve signatures. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Also known as</th><td>secp256r1</td></tr><tr><th scope="row">Standard</th><td>FIPS 186-5; SP 800-186</td></tr><tr><th scope="row">Status</th><td>classical; NIST deprecates it after 2030 and disallows it after 2035</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Also known as</th><td>secp256r1</td></tr><tr><th scope="row">Standard</th><td>FIPS 186-5; SP 800-186</td></tr><tr><th scope="row">Status</th><td>classical; NIST deprecates it after 2030 and disallows it after 2035</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>ECDSA over NIST&#x27;s P-256 curve is the elliptic-curve signature standardised by NIST <sup class="ref"><a href="#ref-AL-020" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-023" aria-label="Reference 2">[2]</a></sup>. Its security rests on the elliptic-curve discrete logarithm problem. Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 3">[3]</a></sup>. NIST plans to deprecate quantum-vulnerable signatures such as this one after 2030 and disallow them after 2035 <sup class="ref"><a href="#ref-AL-024" aria-label="Reference 4">[4]</a></sup>.</p>
 <h2>Sizes</h2>

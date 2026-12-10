@@ -20,7 +20,7 @@
 <main id="main">
 <h1>BLS12-377</h1>
 <p class="kind-of">Classical scheme being replaced: Pairing-based curves and signatures. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Standard</th><td>Zexe paper (curve definition)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>pairing curve for SNARKs</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Standard</th><td>Zexe paper (curve definition)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>pairing curve for SNARKs</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>BLS12-377 is a pairing-friendly curve designed in the Zexe paper so that a second curve can be built on top of it for recursive SNARK proofs <sup class="ref"><a href="#ref-AL-036" aria-label="Reference 1">[1]</a></sup>. Aleo builds its account keys on an Edwards curve defined over BLS12-377&#x27;s scalar field <sup class="ref"><a href="#ref-AL-036" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-047" aria-label="Reference 2">[2]</a></sup>. Its security rests on discrete-logarithm problems in its groups and pairing target group <sup class="ref"><a href="#ref-AL-036" aria-label="Reference 1">[1]</a></sup>. Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 3">[3]</a></sup>.</p>
 <h2>Sizes</h2>

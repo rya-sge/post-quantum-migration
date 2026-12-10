@@ -20,7 +20,7 @@
 <main id="main">
 <h1>ECDSA (STARK curve)</h1>
 <p class="kind-of">Classical scheme being replaced: Elliptic-curve signatures. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Standard</th><td>Starknet documentation (curve definition)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Standard</th><td>Starknet documentation (curve definition)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>Starknet&#x27;s default account contracts sign with ECDSA over the STARK curve, an elliptic curve defined over Starknet&#x27;s 252-bit prime field <sup class="ref"><a href="#ref-AL-037" aria-label="Reference 1">[1]</a></sup>. Its security rests on the elliptic-curve discrete logarithm problem on that curve. Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 2">[2]</a></sup>. Starknet&#x27;s proofs are hash-based, but accounts signing with this curve still have to migrate; account abstraction lets them change scheme.</p>
 <h2>Sizes</h2>

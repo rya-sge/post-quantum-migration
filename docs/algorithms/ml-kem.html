@@ -20,7 +20,7 @@
 <main id="main">
 <h1>ML-KEM</h1>
 <p class="kind-of">Post-quantum scheme: Lattice-based. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Also known as</th><td>CRYSTALS-Kyber</td></tr><tr><th scope="row">Standard</th><td>FIPS 203</td></tr><tr><th scope="row">Status</th><td>final standard (Aug 2024)</td></tr><tr><th scope="row">Used for</th><td>key encapsulation (KEM)</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Also known as</th><td>CRYSTALS-Kyber</td></tr><tr><th scope="row">Standard</th><td>FIPS 203</td></tr><tr><th scope="row">Status</th><td>final standard (Aug 2024)</td></tr><tr><th scope="row">Used for</th><td>key encapsulation (KEM)</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>ML-KEM lets two parties agree on a shared secret key over an open network; it replaces elliptic-curve Diffie-Hellman, not signatures <sup class="ref"><a href="#ref-AL-001" aria-label="Reference 1">[1]</a></sup>. Its security rests on the module learning-with-errors (MLWE) problem over structured lattices, for which no efficient classical or quantum algorithm is known <sup class="ref"><a href="#ref-AL-001" aria-label="Reference 1">[1]</a></sup>. Its hybrid form X25519MLKEM768 is defined for TLS 1.3 <sup class="ref"><a href="#ref-AL-038" aria-label="Reference 2">[2]</a></sup> and already widely deployed <sup class="ref"><a href="#ref-AL-039" aria-label="Reference 3">[3]</a></sup>. On blockchains it protects links between nodes and the infrastructure around wallets and custody, not transactions.</p>
 <h2>Sizes</h2>

@@ -20,7 +20,7 @@
 <main id="main">
 <h1>RSA</h1>
 <p class="kind-of">Classical scheme being replaced: RSA. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Standard</th><td>RFC 8017; FIPS 186-5</td></tr><tr><th scope="row">Status</th><td>classical; NIST deprecates it after 2030 and disallows it after 2035</td></tr><tr><th scope="row">Used for</th><td>signature and encryption</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Standard</th><td>RFC 8017; FIPS 186-5</td></tr><tr><th scope="row">Status</th><td>classical; NIST deprecates it after 2030 and disallows it after 2035</td></tr><tr><th scope="row">Used for</th><td>signature and encryption</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>RSA signs and encrypts with a public modulus that is the product of two secret primes <sup class="ref"><a href="#ref-AL-033" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-020" aria-label="Reference 2">[2]</a></sup>. Its security rests on the difficulty of factoring that modulus. Shor&#x27;s algorithm factors it in polynomial time on a large enough quantum computer <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 3">[3]</a></sup>. Blockchains rarely use it, but it is everywhere around them (TLS certificates, HSMs, cloud key services); NIST plans to deprecate it after 2030 and disallow it after 2035 <sup class="ref"><a href="#ref-AL-024" aria-label="Reference 4">[4]</a></sup>.</p>
 <h2>Sizes</h2>

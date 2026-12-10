@@ -20,7 +20,7 @@
 <main id="main">
 <h1>ECDSA (secp256k1)</h1>
 <p class="kind-of">Classical scheme being replaced: Elliptic-curve signatures. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Standard</th><td>SEC 2 (curve); FIPS 186-5 (ECDSA)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Standard</th><td>SEC 2 (curve); FIPS 186-5 (ECDSA)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>ECDSA over the secp256k1 curve signs transactions on Bitcoin, Ethereum and most EVM chains <sup class="ref"><a href="#ref-AL-019" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-020" aria-label="Reference 2">[2]</a></sup>. Its security rests on the elliptic-curve discrete logarithm problem, with a nominal 128-bit classical security. Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 3">[3]</a></sup>; a 2026 estimate puts that at about 1,200-1,450 logical qubits (under half a million physical qubits) for 256-bit curves <sup class="ref"><a href="#ref-AL-022" aria-label="Reference 4">[4]</a></sup>. Any coin whose public key is visible on-chain is therefore exposed once such a machine exists.</p>
 <h2>Sizes</h2>

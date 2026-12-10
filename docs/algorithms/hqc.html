@@ -20,7 +20,7 @@
 <main id="main">
 <h1>HQC</h1>
 <p class="kind-of">Post-quantum scheme: Code-based. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Also known as</th><td>Hamming Quasi-Cyclic</td></tr><tr><th scope="row">Standard</th><td>FIPS under development (number not confirmed)</td></tr><tr><th scope="row">Status</th><td>selected by NIST in March 2025 as a backup KEM; standard pending</td></tr><tr><th scope="row">Used for</th><td>key encapsulation (KEM)</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Also known as</th><td>Hamming Quasi-Cyclic</td></tr><tr><th scope="row">Standard</th><td>FIPS under development (number not confirmed)</td></tr><tr><th scope="row">Status</th><td>selected by NIST in March 2025 as a backup KEM; standard pending</td></tr><tr><th scope="row">Used for</th><td>key encapsulation (KEM)</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>HQC is a key-encapsulation mechanism that NIST selected as a backup to ML-KEM <sup class="ref"><a href="#ref-AL-008" aria-label="Reference 1">[1]</a></sup>. Its security rests on decoding random quasi-cyclic codes, a different mathematical family from lattices, so a break of ML-KEM would not carry over <sup class="ref"><a href="#ref-AL-008" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-009" aria-label="Reference 2">[2]</a></sup>. Its keys and ciphertexts are larger than ML-KEM&#x27;s <sup class="ref"><a href="#ref-AL-009" aria-label="Reference 2">[2]</a></sup>. No blockchain uses it yet.</p>
 <h2>Sizes</h2>

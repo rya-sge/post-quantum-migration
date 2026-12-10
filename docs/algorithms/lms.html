@@ -20,7 +20,7 @@
 <main id="main">
 <h1>LMS</h1>
 <p class="kind-of">Post-quantum scheme: Hash-based signatures. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Also known as</th><td>Leighton-Micali Signatures</td></tr><tr><th scope="row">Standard</th><td>RFC 8554; NIST SP 800-208</td></tr><tr><th scope="row">Status</th><td>standardised (RFC 2019, NIST 2020)</td></tr><tr><th scope="row">Used for</th><td>signature (stateful)</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Also known as</th><td>Leighton-Micali Signatures</td></tr><tr><th scope="row">Standard</th><td>RFC 8554; NIST SP 800-208</td></tr><tr><th scope="row">Status</th><td>standardised (RFC 2019, NIST 2020)</td></tr><tr><th scope="row">Used for</th><td>signature (stateful)</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>LMS is a stateful hash-based signature, a Merkle tree of Leighton-Micali one-time keys, standardised alongside XMSS <sup class="ref"><a href="#ref-AL-013" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-011" aria-label="Reference 2">[2]</a></sup>. Its security rests only on the hash function: RFC 8554 defines SHA-256 parameter sets <sup class="ref"><a href="#ref-AL-013" aria-label="Reference 1">[1]</a></sup>, and SP 800-208 adds SHAKE256 and 192-bit sets <sup class="ref"><a href="#ref-AL-011" aria-label="Reference 2">[2]</a></sup>. Like XMSS it needs careful state management, so NIST recommends it mainly for uses such as firmware signing, where the signer is a controlled device <sup class="ref"><a href="#ref-AL-011" aria-label="Reference 2">[2]</a></sup>. On this site it appears in hardware security modules and secure firmware.</p>
 <h2>Sizes</h2>

@@ -20,7 +20,7 @@
 <main id="main">
 <h1>SLH-DSA</h1>
 <p class="kind-of">Post-quantum scheme: Hash-based signatures. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Also known as</th><td>SPHINCS+</td></tr><tr><th scope="row">Standard</th><td>FIPS 205</td></tr><tr><th scope="row">Status</th><td>final standard (Aug 2024)</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Also known as</th><td>SPHINCS+</td></tr><tr><th scope="row">Standard</th><td>FIPS 205</td></tr><tr><th scope="row">Status</th><td>final standard (Aug 2024)</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>SLH-DSA is a stateless hash-based signature: a hypertree of Merkle trees of one-time and few-time keys, so the signer keeps no counter <sup class="ref"><a href="#ref-AL-003" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-004" aria-label="Reference 2">[2]</a></sup>. Its security rests only on properties of the hash function (SHA-2 or SHAKE), the most conservative assumption among the standards <sup class="ref"><a href="#ref-AL-003" aria-label="Reference 1">[1]</a></sup>. A quantum computer only speeds up generic hash search (Grover), which the parameter sets already account for <sup class="ref"><a href="#ref-AL-005" aria-label="Reference 3">[3]</a></sup>. The price is size: keys are tiny but signatures run from about 7.8 KB to 50 KB; the &quot;s&quot; sets are small and slow to sign, the &quot;f&quot; sets fast and larger <sup class="ref"><a href="#ref-AL-003" aria-label="Reference 1">[1]</a></sup>.</p>
 <h2>Sizes</h2>

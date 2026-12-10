@@ -20,7 +20,7 @@
 <main id="main">
 <h1>Sr25519</h1>
 <p class="kind-of">Classical scheme being replaced: Elliptic-curve signatures. <a href="../algorithms/index.html">All algorithms</a></p>
-<table class="facts"><tbody><tr><th scope="row">Also known as</th><td>Schnorr over Ristretto25519</td></tr><tr><th scope="row">Standard</th><td>no formal standard (schnorrkel library)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature and VRF</td></tr></tbody></table>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Also known as</th><td>Schnorr over Ristretto25519</td></tr><tr><th scope="row">Standard</th><td>no formal standard (schnorrkel library)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature and VRF</td></tr></tbody></table></div>
 <h2>In short</h2>
 <p>Sr25519 is a Schnorr signature over the Ristretto encoding of Curve25519, implemented in the schnorrkel library; it is the default account key of Polkadot and other Substrate chains <sup class="ref"><a href="#ref-AL-034" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-035" aria-label="Reference 2">[2]</a></sup>. Its security rests on the elliptic-curve discrete logarithm problem on Curve25519 <sup class="ref"><a href="#ref-AL-035" aria-label="Reference 2">[2]</a></sup>. Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 3">[3]</a></sup>. Substrate addresses encode the public key, so every account is exposed from its creation.</p>
 <h2>Sizes</h2>
