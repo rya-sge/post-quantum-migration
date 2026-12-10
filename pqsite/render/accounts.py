@@ -49,7 +49,7 @@ def _intro(account_count: int) -> str:
     return (
         f"<p>{account_count} accounts on X that publish on post-quantum topics, grouped by topic. Each handle "
         "was confirmed on the organisation's own website (or the person's own site), with the date it was checked. "
-        "An account can appear under several topics.</p>\n"
+        "Each account says why it is worth following for that topic. An account can appear under several topics.</p>\n"
         "<p>The handles are plain links: this page embeds nothing from X and loads nothing from another site. "
         "Following a link leaves this site, and X's own privacy terms then apply.</p>\n"
         f'<p class="sections">Topics: {topics}</p>'
@@ -60,7 +60,7 @@ def _topic_section(topic: str, site: Site) -> str:
     title = TOPIC_TITLES.get(topic, topic)
     accounts = sorted(site.accounts_for(topic), key=lambda account: account.get("name", "").casefold())
     if accounts:
-        listing = "<ul class=\"accounts\">\n" + "\n".join(_account_item(account) for account in accounts) + "\n</ul>"
+        listing = "<ul class=\"accounts\">\n" + "\n".join(_account_item(account, topic) for account in accounts) + "\n</ul>"
     elif topic == PARENT_TOPIC:
         listing = "<p>The topic that groups all the others: every account below belongs to it.</p>"
     else:
@@ -68,7 +68,8 @@ def _topic_section(topic: str, site: Site) -> str:
     return f'<section id="topic-{esc(topic)}">\n<h2>{esc(title)}</h2>\n{listing}\n</section>'
 
 
-def _account_item(account: dict) -> str:
+def _account_item(account: dict, topic: str) -> str:
+    """One account under one topic: name, profile link, facts, why it matters for this topic, evidence."""
     handle = account.get("handle", "")
     name = esc(account.get("name") or handle)
     profile = external_link(f"https://x.com/{quote(handle, safe='')}", f"@{esc(handle)}")
@@ -81,7 +82,9 @@ def _account_item(account: dict) -> str:
     evidence_site = urlsplit(evidence_url).hostname or evidence_url
     checked = f", checked {human_date(account['checked'])}" if account.get("checked") else ""
     evidence = f'<span class="evidence">handle confirmed on {external_link(evidence_url, esc(evidence_site))}{checked}</span>'
-    return f"<li><strong>{name}</strong> {profile} · {' · '.join(facts)}<br>{evidence}</li>"
+    why = (account.get("why") or {}).get(topic, "")
+    why_line = f'<br><span class="why">Why follow: {esc(why)}</span>' if why else ""
+    return f"<li><strong>{name}</strong> {profile} · {' · '.join(facts)}{why_line}<br>{evidence}</li>"
 
 
 def _org_name(org_id: str) -> str:

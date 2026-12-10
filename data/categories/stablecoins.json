@@ -218,8 +218,10 @@
   ],
   "gaps": [
     {
-      "text": "Of the seven issuers listed, only Circle has published a post-quantum plan for its token; none of the others has said how the keys that mint, administer, freeze or redeem their token will migrate.",
-      "refs": []
+      "text": "Of the seven issuers listed, only Circle has published a post-quantum plan for its token [[ST-001]]; none of the others has said how the keys that mint, administer, freeze or redeem their token will migrate.",
+      "refs": [
+        "ST-001"
+      ]
     },
     {
       "text": "CCTP attestations are {{ecdsa}}-format signatures today and no post-quantum replacement scheme or date has been named [[ST-004]] [[ST-001]].",
@@ -229,8 +231,12 @@
       ]
     },
     {
-      "text": "Tokens issued on Ethereum, TRON and other chains depend on each chain's own migration; no issuer says what it will do on chains that have no post-quantum plan.",
-      "refs": []
+      "text": "Tokens issued on Ethereum [[CH-054]], TRON [[CH-040]] and other chains depend on each chain's own migration; Circle notes that each network needs its own path to post-quantum signatures [[ST-001]], and no issuer says what it will do on chains that have no post-quantum plan.",
+      "refs": [
+        "CH-054",
+        "CH-040",
+        "ST-001"
+      ]
     }
   ],
   "takeaways": [
