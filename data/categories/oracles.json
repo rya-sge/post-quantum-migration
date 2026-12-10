@@ -1,7 +1,7 @@
 {
   "id": "oracles",
   "title": "Oracles and cross-chain messaging",
-  "intro": "{{oracle|Oracles}} and cross-chain messaging protocols are signer networks: prices and messages are accepted because a quorum of operators signed them. Today those signatures are elliptic-curve ({{ecdsa}}, {{eddsa|Ed25519}}, {{schnorr|Schnorr}}) or pairing-based ({{bls|BLS}}), all in the scope of the NSA advisory of 2 December 2026 [[OR-014]]. An attacker able to forge a quorum could push false prices (liquidations, mispriced collateral) or mint bridged tokens, a risk independent of whether the host chain itself is post-quantum safe. Even when an oracle migrates, the verifying contract on each destination chain must accept the new signatures, so timelines depend on each chain's gas costs and {{precompile|precompiles}}. Several {{bridge|bridges}} and apps also verify {{bn254}}-based proofs, which the Ethereum Foundation now says should be treated as insecure even against classical attackers [[OR-013]].",
+  "intro": "{{oracle|Oracles}} and cross-chain messaging protocols are signer networks: prices and messages are accepted because a quorum of operators signed them. Today those signatures are elliptic-curve ({{ecdsa}}, {{eddsa|Ed25519}}, {{schnorr|Schnorr}}) or pairing-based ({{bls|BLS}}), all in the scope of the NSA advisory of 2 December 2026 [[OR-014]]. An attacker able to forge a quorum could push false prices (liquidations, mispriced collateral) or mint bridged tokens, a risk independent of whether the host chain itself is post-quantum safe. Even when an oracle migrates, the verifying contract on each destination chain must accept the new signatures, so timelines depend on each chain's gas costs and {{precompile|precompiles}}. Several {{bridge|bridges}} and apps also verify {{bn254}}-based proofs, which, the Ethereum Foundation now says, \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-013]].",
   "as_of": "2026-12-09",
   "layers": ["status"],
   "entries": [
@@ -50,16 +50,16 @@
       "id": "chronicle",
       "name": "Chronicle",
       "url": "https://chroniclelabs.org",
-      "kind": "Scribe: aggregated Schnorr signatures, optimistic verification",
+      "kind": "Scribe: aggregated Schnorr signatures; optimistic verification in ScribeOptimistic",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
       },
       "schemes": [],
       "today": ["schnorr-secp256k1"],
-      "params": "Aggregated Schnorr (elliptic curve), checked on-chain only if challenged.",
+      "params": "Scribe's own Schnorr variant over secp256k1 (Keccak-256 challenge, Ethereum-address commitment; not BIP-340). Signatures are checked on-chain only if challenged in ScribeOptimistic.",
       "milestone": {"text": "None published", "refs": []},
       "details": [
-        {"text": "{{oracle}} network originating in MakerDAO/Sky; its Scribe contracts use aggregated {{schnorr|Schnorr}} signatures with optimistic verification (signatures are only checked on-chain if challenged), an elliptic-curve scheme in scope of the NSA advisory [[OR-008]].", "refs": ["OR-008"]},
+        {"text": "{{oracle}} network originating in MakerDAO/Sky; its Scribe contracts use aggregated {{schnorr|Schnorr}} signatures in a custom variant over secp256k1, not BIP-340 [[OR-016]]; the ScribeOptimistic version verifies them on-chain only if a poke is challenged [[OR-017]]. An elliptic-curve scheme in scope of the NSA advisory [[OR-008]].", "refs": ["OR-008"]},
         {"text": "No post-quantum statement or roadmap found as of 9 Dec 2026. A third-party review (Dec 2026) also found no post-quantum scheme in Chronicle's primary documentation [[OR-009]].", "refs": ["OR-009"]},
         {"text": "Aggregated Schnorr has no drop-in post-quantum equivalent: a post-quantum version needs either many individual post-quantum signatures (large, costly on-chain) or a proof-based aggregation.", "refs": []}
       ],
@@ -112,10 +112,10 @@
       },
       "schemes": [],
       "today": ["ecdsa-secp256k1", "eddsa-ed25519"],
-      "params": "Routers: ECDSA, the same scheme as Wormhole guardians, 3-of-5 quorum (since 26 Aug 2026). Publishers: Ed25519.",
+      "params": "Pyth Core (since 26 Aug 2026): five routers sign the price Merkle root with ECDSA (secp256k1), 3-of-5 quorum. Pyth Pro: routers sign EVM updates with ECDSA (secp256k1) and Solana, Aptos and Cardano updates with Ed25519. Publishers: Ed25519.",
       "milestone": {"text": "None published", "refs": []},
       "details": [
-        {"text": "Since the Pyth Core upgrade (26 Aug 2026), prices are signed by five independent routers using the same {{ecdsa}} scheme as Wormhole guardians, with a 3-of-5 quorum (previously 13 of 19 Wormhole guardians). Publishers can authenticate with {{eddsa|Ed25519}} [[OR-012]].", "refs": ["OR-012"]},
+        {"text": "Since the Pyth Core upgrade (26 Aug 2026), prices are signed by five independent routers using the same {{ecdsa}} scheme as Wormhole guardians, with a 3-of-5 quorum (previously 13 of 19 Wormhole guardians). Publishers can authenticate with {{eddsa|Ed25519}} [[OR-012]]. Pyth Pro updates are signed by trusted router keys whose envelope depends on the chain: ECDSA over secp256k1 for EVM, Ed25519 for Solana, Aptos and Cardano [[OR-015]].", "refs": ["OR-012"]},
         {"text": "No post-quantum statement found as of 9 Dec 2026.", "refs": []},
         {"text": "A small, centralised signer set could in principle switch scheme quickly, but each destination-chain verifier contract would need an upgrade.", "refs": []}
       ],
@@ -128,7 +128,7 @@
     {"text": "LayerZero's plan covers Zero and ATLAS; no migration path is published for the classical {{dvn}} signatures securing OFT and omnichain messages [[OR-005]].", "refs": ["OR-005"]},
     {"text": "Every destination-chain verifier contract must accept the new signatures, so an oracle's migration also waits on each chain's gas costs and {{precompile|precompiles}}.", "refs": []},
     {"text": "Aggregated {{schnorr|Schnorr}} (Chronicle's Scribe) has no drop-in post-quantum equivalent [[OR-008]].", "refs": ["OR-008"]},
-    {"text": "Components that verify {{bn254}} proofs are exposed: the Ethereum Foundation says BN254 should be treated as insecure even against classical attackers [[OR-013]].", "refs": ["OR-013"]}
+    {"text": "Components that verify {{bn254}} proofs are exposed: the Ethereum Foundation says BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-013]].", "refs": ["OR-013"]}
   ],
   "takeaways": [
     {"text": "Treat oracle and bridge signer sets as post-quantum dependencies of their own, separate from the chains: a price feed or a bridged token (such as an OFT token) can stay exposed after its host chain migrates.", "refs": []},
