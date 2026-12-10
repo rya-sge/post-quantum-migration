@@ -1,0 +1,19 @@
+{
+ "source": "CoinMarketCap",
+ "endpoint": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/listings/latest",
+ "keyless": false,
+ "fetched_at": "2026-12-10T12:00:00Z",
+ "api_timestamp": "2026-12-10T12:00:00.000Z",
+ "credit_count": 1,
+ "coins": [
+  {"rank": 1, "id": 1, "name": "Bitcoin", "symbol": "BTC", "slug": "bitcoin", "platform": null},
+  {"rank": 2, "id": 1027, "name": "Ethereum", "symbol": "ETH", "slug": "ethereum", "platform": null},
+  {"rank": 3, "id": 825, "name": "Tether USDt", "symbol": "USDT", "slug": "tether", "platform": "ethereum"},
+  {"rank": 4, "id": 52, "name": "XRP", "symbol": "XRP", "slug": "xrp", "platform": null},
+  {"rank": 5, "id": 1839, "name": "BNB", "symbol": "BNB", "slug": "bnb", "platform": null},
+  {"rank": 6, "id": 5426, "name": "Solana", "symbol": "SOL", "slug": "solana", "platform": null},
+  {"rank": 7, "id": 3408, "name": "USDC", "symbol": "USDC", "slug": "usd-coin", "platform": "ethereum"},
+  {"rank": 8, "id": 2010, "name": "Cardano", "symbol": "ADA", "slug": "cardano", "platform": null},
+  {"rank": 51, "id": 4558, "name": "Flow", "symbol": "FLOW", "slug": "flow", "platform": null}
+ ]
+}
