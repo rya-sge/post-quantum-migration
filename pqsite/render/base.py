@@ -1,8 +1,8 @@
 """The shared layout and the inline pieces every page uses: escaping, reference markers, "?" help, badges.
 
 Every page goes through `page()`, which fills `templates/base.html` (header, nav, footer, CSP).
-Text from the data goes through `text()`: escaped first, then its `[[REF]]` and `{{term}}` markers
-are turned into markup (plan pq-roadmap-site §3.6, pq-roadmap-site#D6, #D7, #D17).
+Text from the data goes through `text()`: escaped first, then its `[[std:id]]`, `[[REF]]` and `{{term}}`
+markers are turned into markup (plan pq-roadmap-site §3.6, pq-roadmap-site#D6, #D7, #D17; pq-roadmap-site-v2#D7).
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ..sitedata import CATEGORY_TITLES, LEGEND, REF_MARKER, TERM_MARKER, Site
+from ..sitedata import CATEGORY_TITLES, LEGEND, REF_MARKER, STD_MARKER, TERM_MARKER, Site
 
 SITE_NAME = "Post-quantum roadmap"
 TEMPLATE_PATH = Path(__file__).resolve().parents[2] / "templates" / "base.html"
@@ -85,11 +85,14 @@ def is_web_url(url: object) -> bool:
     return isinstance(url, str) and urlsplit(url).scheme in ("http", "https")
 
 
+NEW_TAB_MARK = '<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>'
+
+
 def external_link(url: str, label_html: str) -> str:
-    """A plain link to another host, sending no referrer; a non-web URL is shown as text, never linked."""
+    """A link to another host, in a new tab, sending no referrer (pq-roadmap-site-v2#D6); a non-web URL stays text."""
     if not is_web_url(url):
         return label_html
-    return f'<a href="{esc(url)}" rel="noopener noreferrer">{label_html}</a>'
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{label_html}{NEW_TAB_MARK}</a>'
 
 
 def human_date(iso: str) -> str:
@@ -114,9 +117,21 @@ def text(s: str, site: Site, ctx: PageContext) -> str:
 
 
 def markers(safe_html: str, site: Site, ctx: PageContext) -> str:
-    """Render the `[[REF]]` and `{{term}}` / `{{term|label}}` markers inside HTML that is already safe."""
-    with_refs = REF_MARKER.sub(lambda match: ref_marker(match.group(1), site, ctx), safe_html)
+    """Render the `[[std:id]]`, `[[REF]]` and `{{term}}` / `{{term|label}}` markers inside HTML that is already safe."""
+    with_refs = REF_MARKER.sub(lambda match: ref_marker(match.group(1), site, ctx), standard_links(safe_html, site))
     return TERM_MARKER.sub(lambda match: term_help(match.group(1), match.group(2), site, ctx), with_refs)
+
+
+def standard_links(safe_html: str, site: Site) -> str:
+    """Each `[[std:id]]` as a new-tab link to the standard's official page; it is never a reference (#D7)."""
+    return STD_MARKER.sub(lambda match: standard_link(match.group(1), site), safe_html)
+
+
+def standard_link(std_id: str, site: Site) -> str:
+    standard = site.standards.get(std_id)
+    if standard is None:
+        return f'<span class="ref-missing">[{esc(std_id)}?]</span>'
+    return external_link(standard.get("url", ""), esc(standard.get("name", std_id)))
 
 
 def text_with_refs(item: dict, site: Site, ctx: PageContext) -> str:
@@ -148,7 +163,7 @@ def term_help(term_id: str, label: str | None, site: Site, ctx: PageContext) -> 
         f'<span class="term">{shown}'
         f'<button type="button" class="help" popovertarget="{popover_id}" aria-label="What is {name}?">?</button>'
         f'<a class="help-link" href="{more_href}" aria-label="What is {name}?">?</a>'
-        f'<span popover id="{popover_id}" class="help-pop"><strong>{name}</strong>: {esc(term.get("short", ""))} '
+        f'<span popover id="{popover_id}" class="help-pop"><strong>{name}</strong>: {standard_links(esc(term.get("short", "")), site)} '
         f'<a href="{more_href}">more</a></span></span>'
     )
 

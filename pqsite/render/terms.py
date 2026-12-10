@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from ..sitedata import Site
-from .base import PageContext, esc, page, ref_list, text_with_refs
+from .base import PageContext, esc, page, ref_list, text, text_with_refs
 
 TITLE = "Terms"
 
@@ -22,7 +22,7 @@ def render(site: Site) -> dict[str, str]:
 
 
 def _definition(term_id: str, term: dict, site: Site, ctx: PageContext) -> str:
-    short = f'<p class="term-short">{esc(term.get("short", ""))}</p>'
+    short = f'<p class="term-short">{text(term.get("short", ""), site, ctx)}</p>'
     long = f'<p>{text_with_refs({"text": term["long"], "refs": term.get("refs", [])}, site, ctx)}</p>' if term.get("long") else ""
     return f'<dt id="{esc(term_id)}">{esc(term.get("term", term_id))}</dt>\n<dd>{short}{long}{_related(term, site)}</dd>'
 

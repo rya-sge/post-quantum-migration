@@ -48,6 +48,12 @@ a { color: var(--link); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
 .skip-link { position: absolute; left: -999px; }
+/* Read by screen readers, not shown: "(opens in a new tab)" after the visible arrow. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.new-tab { font-size: 0.8em; margin-left: 0.1em; text-decoration: none; display: inline-block; }
 .skip-link:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; z-index: 10; }
 
 .site-header {

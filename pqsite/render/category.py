@@ -1,4 +1,4 @@
-"""The eight category pages, one renderer generic over each category's `layers` (plan §3.6, §3.7)."""
+"""The category pages, one renderer generic over each category's `layers` (plan §3.6, §3.7)."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def _category_page(category_id: str, site: Site) -> str:
         body = '<p class="notice">The data for this category is coming.</p>'
         return page(title, body, site, ctx)
     sections = [
-        f"<p>{text(category.get('intro', ''), site, ctx)}</p>",
+        _intro(category.get("intro", ""), site, ctx),
         f'<p class="as-of">Data as of {time_tag(category.get("as_of", ""))}.</p>',
         legend_line(ctx),
         _status_table(category, site, ctx),
@@ -39,6 +39,15 @@ def _category_page(category_id: str, site: Site) -> str:
         ref_list(site, ctx),
     ]
     return page(title, "\n".join(section for section in sections if section), site, ctx)
+
+
+def _intro(intro: str | list[str], site: Site, ctx: PageContext) -> str:
+    """One paragraph, or a lead paragraph and a list of the rest (pq-roadmap-site-v2 §3.2, D14)."""
+    if isinstance(intro, str):
+        return f"<p>{text(intro, site, ctx)}</p>"
+    lead, rest = (intro[0], intro[1:]) if intro else ("", [])
+    listing = "<ul class=\"intro-list\">" + "".join(f"<li>{text(item, site, ctx)}</li>" for item in rest) + "</ul>" if rest else ""
+    return f'<p class="lead">{text(lead, site, ctx)}</p>{listing}'
 
 
 def _status_table(category: dict, site: Site, ctx: PageContext) -> str:

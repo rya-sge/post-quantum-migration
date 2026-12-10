@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Iterator
 from urllib.parse import urlsplit
 
-# The eight category pages, in display order, with the title used when a category file is missing.
+# The category pages, in display order, with the title used when a category file is missing.
 CATEGORY_TITLES: dict[str, str] = {
     "chains": "Blockchains",
     "oracles": "Oracles",
@@ -21,6 +21,7 @@ CATEGORY_TITLES: dict[str, str] = {
     "hardware-wallets": "Hardware wallets",
     "stablecoins": "Stablecoin issuers",
     "software-wallets": "Software wallets",
+    "smart-wallets": "Smart-contract wallets",  # pq-roadmap-site-v2#D12
     "custody": "Custody, MPC and HSM",
     "rollup-proofs": "Rollup proof systems",
 }
@@ -33,6 +34,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "hardware-wallets": "HW",
     "stablecoins": "ST",
     "software-wallets": "SW",
+    "smart-wallets": "SA",
     "custody": "CU",
     "rollup-proofs": "RP",
     "guidance": "GU",
@@ -75,9 +77,21 @@ LEGEND: dict[str, Level] = {
 # A cell at one of these levels must cite at least one reference.
 LEVELS_NEEDING_REFS = frozenset({"live", "partial", "planned"})
 
-REF_MARKER = re.compile(r"\[\[([^\[\]|]+)\]\]")
+# A standard marker `[[std:<id>]]` links a standard and is never a reference (pq-roadmap-site-v2#D7).
+STD_MARKER = re.compile(r"\[\[std:([a-z0-9-]+)\]\]")
+REF_MARKER = re.compile(r"\[\[(?!std:)([^\[\]|]+)\]\]")
+STANDARD_ID = re.compile(
+    r"^(fips-\d+(-\d+)?|sp-800-\d+[a-z0-9]*|ir-\d+|rfc-\d+|draft-[a-z0-9-]+|eip-\d+|erc-\d+|bip-\d+"
+    r"|simd-\d{4}|cip-\d+|cps-\d{4}|tip-\d+|nep-\d+|cap-\d{4})$"
+)
+FAMILY_GROUPS = ("post-quantum", "classical")
+SECURITY_KINDS = ("paper", "blog", "news", "advisory", "standard")
+ISO_DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+FULL_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TERM_MARKER = re.compile(r"\{\{([a-z0-9-]+)(?:\|([^{}]*))?\}\}")
 SEARCHED_SUFFIX = re.compile(r"\(searched \d{4}-\d{2}-\d{2}\)\s*$")
+# Typed market figures are refused: the rank is derived, never typed; no price, market cap or volume (D5).
+MARKET_FIELD = re.compile(r"(^|_)(price|market|volume|rank)", re.IGNORECASE)
 LESSON_FILE = re.compile(r"^(\d+)-([a-z0-9-]+)\.html$")
 LESSON_TITLE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
 HTML_TAG = re.compile(r"<[^>]+>")
@@ -101,6 +115,18 @@ def warning(where: str, message: str) -> Problem:
     return Problem("warning", where, message)
 
 
+@dataclass(frozen=True)
+class MarketRank:
+    """Market-cap ranks of the chains, derived from the rank file `tools/cmc_rank.py` writes (pq-roadmap-site-v2#D5).
+
+    Only the rank reaches the pages: no price, market cap or volume is ever read.
+    """
+
+    source: str
+    as_of: str
+    by_entry: dict[str, int]  # chain entry id -> its market-cap rank
+
+
 @dataclass
 class Site:
     categories: dict[str, dict]
@@ -114,6 +140,9 @@ class Site:
     lessons: list[dict]  # {"slug", "title", "order", "html"}, sorted by order
     snapshot: str  # the newest `as_of` of the category data, "" when there is none
     ref_files: dict[str, str] = field(default_factory=dict)  # reference id -> its reference file name
+    standards: dict[str, dict] = field(default_factory=dict)  # standard id -> {id, name, url, body}
+    families: list[dict] = field(default_factory=list)  # {id, name, group, description}, in display order
+    market_rank: MarketRank | None = None  # None when no rank file is in place: the site builds unranked
     load_problems: list[Problem] = field(default_factory=list, repr=False)
 
     def validate(self) -> list[Problem]:
@@ -122,6 +151,8 @@ class Site:
         problems += _check_categories(self)
         problems += _check_citations(self)
         problems += _check_algorithms(self)
+        problems += _check_standards(self)
+        problems += _check_families(self)
         problems += _check_terms(self)
         problems += _check_accounts(self)
         return problems
@@ -138,6 +169,10 @@ class Site:
 
     def accounts_for(self, topic: str) -> list[dict]:
         return [account for account in self.accounts if topic in account.get("topics", [])]
+
+    def market_cap_rank(self, entry: dict) -> int | None:
+        """A chain entry's market-cap rank, or None when unranked (no rank file, no `cmc_id`, or not in the file)."""
+        return self.market_rank.by_entry.get(entry.get("id", "")) if self.market_rank else None
 
 
 # --- loading ---------------------------------------------------------------------------------
@@ -167,11 +202,16 @@ class _JsonReader:
         return value
 
 
-def load(data_dir: Path, content_dir: Path) -> Site:
+DEFAULT_RANK_FILE = Path.home() / ".cache" / "pq-roadmap" / "market-rank.json"
+
+
+def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Site:
+    """Load the site; `rank_file` defaults to `~/.cache/pq-roadmap/market-rank.json`, outside the repository (#D5)."""
     reader = _JsonReader(Path(data_dir))
     categories = _load_categories(reader)
     refs, ref_files = _load_references(reader)
     lessons, lesson_problems = _load_lessons(Path(content_dir) / "learn")
+    market_rank, rank_problems = _load_market_rank(categories.get("chains"), Path(rank_file or DEFAULT_RANK_FILE))
     site = Site(
         categories=categories,
         refs=refs,
@@ -184,9 +224,37 @@ def load(data_dir: Path, content_dir: Path) -> Site:
         lessons=lessons,
         snapshot=_newest_as_of(categories),
         ref_files=ref_files,
+        standards=_by_id(reader.read("standards.json", list, missing_is=None) or [], "standards.json", reader.problems),
+        families=reader.read("families.json", list) or [],
+        market_rank=market_rank,
     )
-    site.load_problems = reader.problems + lesson_problems
+    site.load_problems = reader.problems + lesson_problems + rank_problems
     return site
+
+
+def _load_market_rank(chains: dict | None, rank_file: Path) -> tuple[MarketRank | None, list[Problem]]:
+    """Ranks for the chains that carry a `cmc_id`; a chain with one that the file lacks stops the build (#D5)."""
+    with_cmc_id = [entry for entry in (chains or {}).get("entries", []) if entry.get("cmc_id") is not None]
+    where = str(rank_file)
+    if not rank_file.is_file():
+        missing = [error(f"categories/chains.json#{entry.get('id', '?')}", f"has cmc_id but the rank file {where} is missing")
+                   for entry in with_cmc_id]
+        return None, missing
+    try:
+        content = json.loads(rank_file.read_text(encoding="utf-8"))
+        source, as_of, ranks = content["source"], content["as_of"], content["ranks"]
+        ranks = {str(cmc_id): int(rank) for cmc_id, rank in ranks.items()}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        return None, [error(where, f"not a rank file {{source, as_of, ranks}}: {exc}")]
+    problems, by_entry = [], {}
+    for entry in with_cmc_id:
+        rank = ranks.get(str(entry["cmc_id"]))
+        if rank is None:
+            problems.append(error(f"categories/chains.json#{entry.get('id', '?')}", f"cmc_id {entry['cmc_id']} has no rank in {where}"))
+        else:
+            by_entry[entry.get("id", "")] = rank
+    # A file that ranks none of the chains leaves the site unranked: no Rank column, no attribution line.
+    return (MarketRank(str(source), str(as_of), by_entry) if by_entry else None), problems
 
 
 def _load_categories(reader: _JsonReader) -> dict[str, dict]:
@@ -293,6 +361,8 @@ def _check_categories(site: Site) -> list[Problem]:
         layers = category.get("layers") or []
         if not layers:
             problems.append(error(where, "category without layers"))
+        if not _is_intro(category.get("intro", "")):
+            problems.append(error(where, "intro is neither a string nor a non-empty list of strings"))
         seen_ids: set[str] = set()
         for entry in category.get("entries", []):
             entry_where = f"{where}#{entry.get('id', '?')}"
@@ -311,6 +381,10 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
         problems.append(error(where, "entry without as_of"))
     if entry.get("url") and not _is_web_url(entry["url"]):
         problems.append(error(where, f"url is not an http(s) URL: {entry['url']!r}"))
+    problems += [error(where, f"market field {key!r}: only the rank is shown, derived from the rank file (D5)")
+                 for key in entry if MARKET_FIELD.search(key)]
+    if "cmc_id" in entry and (not isinstance(entry["cmc_id"], int) or isinstance(entry["cmc_id"], bool)):
+        problems.append(error(where, f"cmc_id must be CoinMarketCap's numeric id: {entry['cmc_id']!r}"))
     for layer, cell in (entry.get("layers") or {}).items():
         if layer not in layers:
             problems.append(warning(where, f"layer {layer!r} is not one of the category's layers; not shown"))
@@ -320,6 +394,13 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
             problems.append(warning(where, f"no cell for layer {layer!r}"))
     problems += _check_algorithm_ids(entry, where, site)
     return problems
+
+
+def _is_intro(intro: object) -> bool:
+    """A category intro: one string, or a list of strings (a lead paragraph, then a list; pq-roadmap-site-v2 §3.2)."""
+    if isinstance(intro, str):
+        return True
+    return isinstance(intro, list) and bool(intro) and all(isinstance(item, str) for item in intro)
 
 
 def _check_cell(cell: dict, where: str) -> list[Problem]:
@@ -388,9 +469,12 @@ def _check_citations(site: Site) -> list[Problem]:
         for kind, found in _walk(value):
             ref_ids = [found] if kind == "ref" else REF_MARKER.findall(found)
             term_ids = [] if kind == "ref" else [match[0] for match in TERM_MARKER.findall(found)]
+            standard_ids = [] if kind == "ref" else STD_MARKER.findall(found)
             cited.update(ref_ids)
             problems += [error(where, f"unknown reference id {ref_id!r}") for ref_id in ref_ids if ref_id not in site.refs]
             problems += [error(where, f"unknown term id {term_id!r}") for term_id in term_ids if term_id not in site.terms]
+            problems += [error(where, f"unknown standard id {std_id!r} (not in standards.json)")
+                         for std_id in standard_ids if std_id not in site.standards]
     for ref_id in site.refs:
         if ref_id not in cited:
             problems.append(warning(f"references/{site.ref_files[ref_id]}.json#{ref_id}", "reference never cited"))
@@ -404,6 +488,65 @@ def _check_algorithms(site: Site) -> list[Problem]:
             problems.append(error(f"algorithms.json#{algo_id}", "id not in the closed list of plan §3.6"))
         if not algorithm.get("name"):
             problems.append(error(f"algorithms.json#{algo_id}", "algorithm without a name"))
+        problems += _check_security(algo_id, algorithm, site)
+    return problems
+
+
+def _check_security(algo_id: str, algorithm: dict, site: Site) -> list[Problem]:
+    """The shape of an algorithm's "Security research" entries (pq-roadmap-site-v2 §3.2, D9)."""
+    where = f"algorithms.json#{algo_id}"
+    entries = algorithm.get("security", [])
+    if not isinstance(entries, list):
+        return [error(where, "security is not a list")]
+    problems = []
+    searched = algorithm.get("security_searched")
+    if searched is not None and not (isinstance(searched, str) and FULL_ISO_DATE.match(searched)):
+        problems.append(error(where, f"security_searched is not a YYYY-MM-DD date: {searched!r}"))
+    for index, item in enumerate(entries):
+        item_where = f"{where} security[{index}]"
+        if not isinstance(item, dict):
+            problems.append(error(item_where, "not an object {date, kind, finding, refs}"))
+            continue
+        if not (isinstance(item.get("date"), str) and ISO_DATE.match(item["date"])):
+            problems.append(error(item_where, f"date is not an ISO date (full or partial): {item.get('date')!r}"))
+        if item.get("kind") not in SECURITY_KINDS:
+            problems.append(error(item_where, f"kind {item.get('kind')!r} is not one of {', '.join(SECURITY_KINDS)}"))
+        if not item.get("finding"):
+            problems.append(error(item_where, "no finding"))
+        refs = item.get("refs") or []
+        if not refs:
+            problems.append(error(item_where, "cites no reference"))
+        problems += [error(item_where, f"reference {ref_id!r} is not in references/algorithms.json")
+                     for ref_id in refs if ref_id in site.refs and site.ref_files[ref_id] != "algorithms"]
+    return problems
+
+
+def _check_standards(site: Site) -> list[Problem]:
+    problems = []
+    for std_id, standard in site.standards.items():
+        where = f"standards.json#{std_id}"
+        if not STANDARD_ID.match(std_id):
+            problems.append(error(where, "id does not follow the standard id patterns (fips-<n>, rfc-<n>, eip-<n>, ...)"))
+        if not standard.get("name") or not standard.get("body"):
+            problems.append(error(where, "standard without its name or its body"))
+        if not _is_web_url(standard.get("url")):
+            problems.append(error(where, f"url is not an http(s) URL: {standard.get('url')!r}"))
+    return problems
+
+
+def _check_families(site: Site) -> list[Problem]:
+    problems, seen = [], set()
+    for index, family in enumerate(site.families):
+        family_id = family.get("id") if isinstance(family, dict) else None
+        where = f"families.json#{family_id or index}"
+        if not family_id or family_id in seen:
+            problems.append(error(where, "family without an id, or a repeated id"))
+            continue
+        seen.add(family_id)
+        if not family.get("name"):
+            problems.append(error(where, "family without a name"))
+        if family.get("group") not in FAMILY_GROUPS:
+            problems.append(error(where, f"group {family.get('group')!r} is not one of {', '.join(FAMILY_GROUPS)}"))
     return problems
 
 
