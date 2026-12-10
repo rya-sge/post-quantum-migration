@@ -1024,5 +1024,59 @@
     "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
     "kind": "code",
     "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-115",
+    "title": "NEAR brings forward its post-quantum roadmap: hybrid consensus in Q1 2027 (on X)",
+    "publisher": "NEAR Protocol",
+    "date": "2026-12-08",
+    "url": "https://x.com/NEARProtocol/status/2130342907420770608",
+    "kind": "x",
+    "accessed": "2026-12-10"
+  },
+  {
+    "id": "CH-116",
+    "title": "Subtensor release v488 (runtime 487/488): quantum-resistant wallets and key rotation",
+    "publisher": "Subtensor repository (Bittensor)",
+    "date": "2026-11-05",
+    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
+    "kind": "code",
+    "accessed": "2026-12-10"
+  },
+  {
+    "id": "CH-117",
+    "title": "Post-quantum signatures for Aptos accounts live on devnet and headed for governance (on X)",
+    "publisher": "Aptos",
+    "date": "2026-12-08",
+    "url": "https://x.com/Aptos/status/2130437309921398977",
+    "kind": "x",
+    "accessed": "2026-12-10"
+  },
+  {
+    "id": "CH-118",
+    "title": "CHIP-2026-06: Post-Quantum and Hybrid Signatures (v0.2, draft)",
+    "publisher": "CHIP owners (mainnet_pat, bitcoincashautist)",
+    "date": "2026-12-04",
+    "url": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs",
+    "kind": "official",
+    "accessed": "2026-12-10"
+  },
+  {
+    "id": "CH-119",
+    "title": "The Post-Quantum Clock and Midnight's Path",
+    "publisher": "Midnight",
+    "date": "2026-12-04",
+    "url": "https://midnight.network/blog/the-post-quantum-clock-and-midnights-path",
+    "kind": "official",
+    "accessed": "2026-12-10"
+  },
+  {
+    "id": "CH-120",
+    "title": "Stacks targets its next post-quantum upgrades for April 2027 (on X)",
+    "publisher": "Stacks",
+    "date": "2026-12-04",
+    "url": "https://x.com/Stacks/status/2128647489397920221",
+    "kind": "x",
+    "accessed": "2026-12-10"
   }
 ]

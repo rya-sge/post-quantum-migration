@@ -22,8 +22,9 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "{{hybrid-signature|Hybrid}} {{consensus|consensus}} Q1 2027: an extra ML-DSA {{validator|validator}} key, nearcore 2.16; full post-quantum consensus end-2027 [[CH-002]]",
+          "text": "{{hybrid-signature|Hybrid}} {{consensus|consensus}} Q1 2027: an extra ML-DSA {{validator|validator}} key, nearcore 2.16; full post-quantum consensus end-2027 [[CH-115]] [[CH-002]]",
           "refs": [
+            "CH-115",
             "CH-002"
           ]
         }
@@ -34,9 +35,10 @@
       "today": [],
       "params": "ML-DSA-65",
       "milestone": {
-        "text": "Hybrid consensus Q1 2027 [[CH-002]]",
+        "text": "Hybrid consensus Q1 2027 [[CH-115]]",
         "date": "2027-03",
         "refs": [
+          "CH-115",
           "CH-002"
         ]
       },
@@ -61,8 +63,9 @@
           ]
         },
         {
-          "text": "Update 9 Dec: hybrid consensus in Q1 2027 (nearcore 2.16): validators register an extra ML-DSA key, with post-quantum checkpoints roughly every 1,000 blocks, adjustable by one protocol constant if an efficient curve attack appears; full post-quantum consensus still end-2027 (media report of an official X post) [[CH-002]]",
+          "text": "Update 8 Dec: NEAR's X post brings its roadmap forward (it had committed to be fully quantum-resistant by end-2027) [[CH-115]]; the full post, as reported by PANews: hybrid consensus in Q1 2027 (nearcore 2.16), validators register an extra ML-DSA key, with post-quantum checkpoints roughly every 1,000 blocks [[CH-002]]",
           "refs": [
+            "CH-115",
             "CH-002"
           ]
         },
@@ -71,7 +74,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-10"
     },
     {
       "id": "bittensor",
@@ -80,8 +83,9 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "Post-quantum wallets live on mainnet, opt-in (Nov 2026) [[CH-004]]",
+          "text": "Post-quantum wallets live on mainnet, opt-in (Nov 2026) [[CH-116]] [[CH-004]]",
           "refs": [
+            "CH-116",
             "CH-004"
           ]
         },
@@ -107,8 +111,9 @@
       },
       "details": [
         {
-          "text": "Runtime 488 (5 Nov 2026) added opt-in wallets signed with {{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} or Falcon-1024, plus \"hashed\" accounts that rotate keys after each transaction and quantum-safe multisig and proxy addresses [[CH-004]]",
+          "text": "Runtime 488 (5 Nov 2026) added opt-in wallets signed with {{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} or Falcon-1024, plus \"hashed\" accounts whose signing keys rotate while the account ID stays, behind an on-chain switch that defaults to off [[CH-116]] [[CH-004]]",
           "refs": [
+            "CH-116",
             "CH-004"
           ]
         },
@@ -134,7 +139,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-10"
     },
     {
       "id": "algorand",
@@ -509,11 +514,9 @@
           ]
         },
         "consensus": {
-          "level": "planned",
-          "text": "Consensus upgrade targeted Q1 2027 (media) [[CH-024]]",
-          "refs": [
-            "CH-024"
-          ]
+          "level": "none",
+          "text": "No published consensus plan found in Aptos sources; a Q1 2027 target is reported by media only (searched 2026-12-10)",
+          "refs": []
         }
       },
       "schemes": [
@@ -522,9 +525,10 @@
       "today": [],
       "params": "SLH-DSA-SHA2-128s",
       "milestone": {
-        "text": "Governance vote Dec 2026 [[CH-024]]",
+        "text": "Governance vote Dec 2026 [[CH-117]] [[CH-024]]",
         "date": "2026-12",
         "refs": [
+          "CH-117",
           "CH-024"
         ]
       },
@@ -554,8 +558,9 @@
           ]
         },
         {
-          "text": "Update 8 Dec: Aptos Labs plans to put AIP-137 to a one-week governance vote, effective immediately if approved (possibly before end-2026), and targets a consensus upgrade in Q1 2027 (media). An Aptos USDC Vault able to switch to post-quantum keys launched on 4 Dec [[CH-024]]",
+          "text": "Update 8 Dec: Aptos says post-quantum account signatures are live on devnet and headed for governance [[CH-117]]; media report a one-week vote, effective immediately if approved, and a consensus upgrade targeted for Q1 2027, for which no Aptos source was found. An Aptos USDC Vault able to switch to post-quantum keys launched on 4 Dec (media) [[CH-024]]",
           "refs": [
+            "CH-117",
             "CH-024"
           ]
         },
@@ -564,7 +569,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-10"
     },
     {
       "id": "xrp-ledger",
@@ -1410,8 +1415,9 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Script-level post-quantum vaults (Quantumroot) usable since the May 2026 upgrade; CHIP-2026-06 (native post-quantum and hybrid signatures) in draft [[CH-065]]",
+          "text": "Script-level post-quantum vaults (Quantumroot) usable since the May 2026 upgrade [[CH-065]]; CHIP-2026-06 (draft) would add hybrid secp256k1 + {{slh-dsa|SLH-DSA}} signatures, proposed activation May 2028 [[CH-118]]",
           "refs": [
+            "CH-118",
             "CH-065"
           ]
         },
@@ -1428,12 +1434,13 @@
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "Hash-based script vaults (Quantumroot); SPHINCS+ hybrids proposed (CHIP-2026-06)",
+      "params": "Hash-based script vaults (Quantumroot); hybrid secp256k1 + SLH-DSA-SHA2-128s proposed (CHIP-2026-06)",
       "milestone": {
-        "text": "No accepted CHIP [[CH-065]]",
+        "text": "Proposed activation May 2028 (draft CHIP) [[CH-118]]",
         "refs": [
-          "CH-065"
-        ]
+          "CH-118"
+        ],
+        "date": "2028-05"
       },
       "details": [
         {
@@ -1443,8 +1450,9 @@
           ]
         },
         {
-          "text": "CHIP-2026-06 (draft, Jun 2026) would add native post-quantum and hybrid (classical AND post-quantum) signature checks while keeping P2PKH address formats; the forum discussion has been quiet since June and no accepted CHIP was found [[CH-065]]",
+          "text": "CHIP-2026-06 (v0.2, draft, updated Dec 2026) would let the signature opcodes dispatch on a key-type byte and add SLH-DSA-SHA2-128s, paired with secp256k1 in a hybrid (AND) key at launch, spendable from ordinary P2PKH outputs; lattice schemes deferred. Proposed lock-in 15 Nov 2027, activation by hard fork 15 May 2028. Earlier media reports of a Nov 2026 lock-in do not match this text [[CH-118]] [[CH-065]]",
           "refs": [
+            "CH-118",
             "CH-065"
           ]
         },
@@ -1453,7 +1461,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-10"
     },
     {
       "id": "bnb-chain",
@@ -1703,16 +1711,16 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Depends on Cardano's migration; the 2027 roadmap prioritises {{crypto-agility|crypto-agility}} (media) [[CH-081]]",
+          "text": "Post-quantum authorisation for unshielded spending is an open problem statement (MPS-0051); no scheme or date yet [[CH-119]]",
           "refs": [
-            "CH-081"
+            "CH-119"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Same as accounts: depends on Cardano (media) [[CH-081]]",
+          "text": "Proposals for post-quantum consensus keys are open for review; no scheme or date yet [[CH-119]]",
           "refs": [
-            "CH-081"
+            "CH-119"
           ]
         }
       },
@@ -1734,13 +1742,19 @@
           ]
         },
         {
+          "text": "Midnight's own post (4 Dec 2026): the shielded ledger's ownership already rests on hashes; post-quantum note encryption (MPS-0050, accepted Nov 2026) is the top priority, followed by signatures (MPS-0051), consensus keys and migration; the protocol supports versioned signatures and proof systems [[CH-119]]",
+          "refs": [
+            "CH-119"
+          ]
+        },
+        {
           "text": "Privacy data makes {{hndl|harvest-now-decrypt-later}} relevant. No Midnight-specific scheme or date published [[CH-084]]",
           "refs": [
             "CH-084"
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-10"
     },
     {
       "id": "optimism",
@@ -1870,8 +1884,9 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Lamport-signature vault test on mainnet (contract level) (media) [[CH-088]]",
+          "text": "Next post-quantum upgrades targeted for April 2027, after a Lamport-signature vault test on mainnet (contract level) [[CH-120]] [[CH-088]]",
           "refs": [
+            "CH-120",
             "CH-088"
           ]
         },
@@ -1887,10 +1902,10 @@
       "today": [],
       "params": "Lamport one-time signature (vault test)",
       "milestone": {
-        "text": "Vision to 2030 [[CH-089]]",
-        "date": "2030",
+        "text": "Next post-quantum upgrades April 2027 [[CH-120]]",
+        "date": "2027-04",
         "refs": [
-          "CH-089"
+          "CH-120"
         ]
       },
       "details": [
@@ -1901,8 +1916,9 @@
           ]
         },
         {
-          "text": "Stacks Labs tested a mainnet sBTC vault withdrawal authorised by a Lamport one-time signature (Nov 2026): a proof of concept, not a network upgrade (reported by media; no primary source found) [[CH-088]]",
+          "text": "Stacks Labs tested a mainnet sBTC transfer authorised by a Lamport one-time signature checked in a Clarity contract (Nov 2026): a proof of concept, not a network upgrade [[CH-120]] [[CH-088]]",
           "refs": [
+            "CH-120",
             "CH-088"
           ]
         },
@@ -1913,7 +1929,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-10"
     },
     {
       "id": "zama",
@@ -2018,15 +2034,17 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Offchain Labs post-quantum working group; prefers SPHINCS; a roadmap aligned with Ethereum to come (media) [[CH-092]]",
+          "text": "Offchain Labs post-quantum working group; leading candidate a {{slh-dsa|SPHINCS}}-family hash-based scheme; a roadmap aligned with Ethereum to come [[RP-025]]",
           "refs": [
+            "RP-025",
             "CH-092"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Fraud proofs mostly hash-based; sequencer plan pending (media) [[CH-092]]",
+          "text": "Fraud proofs mostly hash-based; pieces inherited from Ethereum (validator signatures, blob commitments) follow Ethereum's hash-based replacements [[RP-025]]",
           "refs": [
+            "RP-025",
             "CH-092"
           ]
         }
@@ -2039,9 +2057,9 @@
       ],
       "params": "SPHINCS family (preferred; variant not named)",
       "milestone": {
-        "text": "Arbitrum DAO decision [[CH-092]]",
+        "text": "Arbitrum DAO decision [[RP-025]]",
         "refs": [
-          "CH-092"
+          "RP-025"
         ]
       },
       "details": [
@@ -2058,13 +2076,14 @@
           ]
         },
         {
-          "text": "Update 5 Dec: Offchain Labs formed a post-quantum working group with the EF and Ethereum core developers, favours hash-based SPHINCS signatures and signature compression, and will publish a migration proposal aligned with Ethereum; the Arbitrum DAO decides (media) [[CH-092]]",
+          "text": "Update 5 Dec: Offchain Labs' post-quantum working group works with the EF and Ethereum core developers, favours hash-based SPHINCS signatures and compressing a batch's signatures into one proof, and will publish a migration roadmap aligned with Ethereum; the Arbitrum DAO decides [[RP-025]] [[CH-092]]",
           "refs": [
+            "RP-025",
             "CH-092"
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-10"
     },
     {
       "id": "aleo",
