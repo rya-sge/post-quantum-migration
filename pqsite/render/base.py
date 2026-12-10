@@ -221,8 +221,11 @@ def _footer(site: Site, ctx: PageContext) -> str:
 
 def page(title: str, body: str, site: Site, ctx: PageContext) -> str:
     """A whole HTML page: the layout, nav, footer and CSP meta around `body` (already HTML)."""
+    # The home page's title is the site name: do not repeat it in the tab title.
+    doc_title = title if title == SITE_NAME else f"{title} · {SITE_NAME}"
     return _template().substitute(
         title=esc(title),
+        doc_title=esc(doc_title),
         site_name=esc(SITE_NAME),
         root=ctx.root,
         main_nav=_nav_list(MAIN_NAV, ctx),

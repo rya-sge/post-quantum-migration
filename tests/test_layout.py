@@ -8,6 +8,7 @@ temporary directory and check every `<table>` on every page.
 
 import contextlib
 import io
+import re
 import tempfile
 import unittest
 from html.parser import HTMLParser
@@ -99,6 +100,19 @@ class BuiltSiteTablesTest(unittest.TestCase):
         self.assertTrue(algo_pages)
         self.assertTrue(all('class="facts"' in p.read_text(encoding="utf-8")
                             for p in algo_pages))
+
+    def test_tab_titles_do_not_repeat_the_site_name(self):
+        repeated = []
+        for page in sorted(self.out.rglob("*.html")):
+            m = re.search(r"<title>(.*?)</title>", page.read_text(encoding="utf-8"))
+            if m and m.group(1).count("Post-quantum roadmap") > 1:
+                repeated.append(f"{page.relative_to(self.out)}: {m.group(1)}")
+        self.assertEqual(repeated, [])
+
+    def test_facts_table_has_no_minimum_width(self):
+        # The global table min-width (40rem) cuts the facts values off on a phone.
+        css = (self.out / "style.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"table\.facts\s*\{[^}]*min-width:\s*0")
 
 
 if __name__ == "__main__":
