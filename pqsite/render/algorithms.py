@@ -105,7 +105,11 @@ def _facts(algorithm: dict) -> str:
         for key, label in FACT_LABELS
         if algorithm.get(key)
     )
-    return f'<table class="facts"><tbody>{rows}</tbody></table>' if rows else ""
+    if not rows:
+        return ""
+    # Every table needs the scroll wrapper: the stylesheet gives tables a
+    # min-width, so a bare table widens the whole page on a phone.
+    return f'<div class="table-scroll"><table class="facts"><tbody>{rows}</tbody></table></div>'
 
 
 def _summary(algorithm: dict, site: Site, ctx: PageContext) -> str:

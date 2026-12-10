@@ -1,0 +1,105 @@
+"""Layout tests: every table on the built site scrolls inside its own box.
+
+The stylesheet gives every table `min-width: 40rem`. A table that is not inside
+a `.table-scroll` wrapper therefore widens the whole page, and on a phone
+(390 px) the page scrolls sideways. These tests build the real site into a
+temporary directory and check every `<table>` on every page.
+"""
+
+import contextlib
+import io
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+import build
+
+
+class _TableWrapperFinder(HTMLParser):
+    """Record each <table> that has no enclosing <div class="table-scroll">.
+
+    Only <div> elements are tracked, so unclosed <p> or <li> tags elsewhere in
+    the page cannot upset the count.
+    """
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self._divs = []  # one bool per open <div>: is it a .table-scroll?
+        self.bare_tables = []  # (line, class attribute) of unwrapped tables
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "div":
+            classes = (dict(attrs).get("class") or "").split()
+            self._divs.append("table-scroll" in classes)
+        elif tag == "table" and not any(self._divs):
+            line, _ = self.getpos()
+            self.bare_tables.append((line, dict(attrs).get("class") or ""))
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self._divs:
+            self._divs.pop()
+
+
+def bare_tables(html_text):
+    """Return (line, class) for each table not inside a .table-scroll div."""
+    finder = _TableWrapperFinder()
+    finder.feed(html_text)
+    finder.close()
+    return finder.bare_tables
+
+
+class TableWrapperHelperTest(unittest.TestCase):
+    """The helper itself: a wrapped table passes, a bare one is reported."""
+
+    def test_wrapped_table_passes(self):
+        page = '<main><div class="table-scroll"><table class="x"></table></div></main>'
+        self.assertEqual(bare_tables(page), [])
+
+    def test_bare_table_is_reported(self):
+        page = '<main><div class="note"><table class="facts"></table></div></main>'
+        self.assertEqual(bare_tables(page), [(1, "facts")])
+
+    def test_table_after_a_closed_wrapper_is_reported(self):
+        page = ('<div class="table-scroll"><table class="a"></table></div>\n'
+                '<table class="b"></table>')
+        self.assertEqual(bare_tables(page), [(2, "b")])
+
+
+class BuiltSiteTablesTest(unittest.TestCase):
+    """Every table on every built page sits inside a .table-scroll wrapper."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls._tmp.name) / "site"
+        with contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            build.main(["--out", str(cls.out)])
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def test_every_table_is_wrapped(self):
+        pages = sorted(self.out.rglob("*.html"))
+        self.assertTrue(pages, "the build produced no pages")
+        problems = []
+        for page in pages:
+            for line, cls in bare_tables(page.read_text(encoding="utf-8")):
+                rel = page.relative_to(self.out)
+                problems.append(f"{rel}:{line} <table class=\"{cls}\">")
+        self.assertEqual(problems, [], "tables without a .table-scroll wrapper:\n"
+                         + "\n".join(problems[:20]))
+
+    def test_algorithm_pages_have_tables(self):
+        # Guards the test above against passing because the pages lost their tables.
+        algo_pages = [p for p in (self.out / "algorithms").glob("*.html")
+                      if p.name != "index.html"]
+        self.assertTrue(algo_pages)
+        self.assertTrue(all('class="facts"' in p.read_text(encoding="utf-8")
+                            for p in algo_pages))
+
+
+if __name__ == "__main__":
+    unittest.main()
