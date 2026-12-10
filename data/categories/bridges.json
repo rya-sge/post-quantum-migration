@@ -11,7 +11,7 @@
       "url": "https://layerzero.network",
       "kind": "Configurable verifier networks (DVNs); Zero guardians",
       "layers": {
-        "status": {"level": "partial", "text": "Zero guardians sign with {{ml-dsa}}; {{hard-fork|hard forks}} scheduled; the {{dvn}} path is not detailed [[BR-003]] [[BR-004]].", "refs": ["BR-003", "BR-004"]}
+        "status": {"level": "planned", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report that Zero guardians already sign with {{ml-dsa}} and that {{hard-fork|hard forks}} lead to end-to-end quantum resistance by 5 Feb 2027 (see details); no LayerZero primary source for it found (searched 2026-12-10). The {{dvn}} path is not detailed.", "refs": ["OR-018"]}
       },
       "schemes": ["ml-dsa"],
       "today": [],
@@ -47,7 +47,7 @@
       "url": "https://www.circle.com/cross-chain-transfer-protocol",
       "kind": "Issuer attestation (Circle attestation service)",
       "layers": {
-        "status": {"level": "planned", "text": "Circle's post-quantum program covers USDC and CCTP; contracts to accept classical and post-quantum signatures in parallel [[BR-009]].", "refs": ["BR-009"]}
+        "status": {"level": "planned", "text": "Circle's post-quantum program covers USDC and CCTP; contracts to accept classical and post-quantum signatures in parallel [[ST-001]] [[BR-009]].", "refs": ["ST-001", "BR-009"]}
       },
       "schemes": [],
       "today": [],
@@ -97,7 +97,7 @@
       "url": "https://arbitrum.io",
       "kind": "Canonical rollup bridge: fraud proofs (mostly hash-based) on Ethereum",
       "layers": {
-        "status": {"level": "planned", "text": "Offchain Labs post-quantum working group; follows Ethereum [[BR-013]].", "refs": ["BR-013"]}
+        "status": {"level": "planned", "text": "Offchain Labs post-quantum working group; follows Ethereum [[RP-025]] [[BR-013]].", "refs": ["RP-025", "BR-013"]}
       },
       "schemes": ["slh-dsa"],
       "today": [],

@@ -31,7 +31,7 @@
       "url": "https://layerzero.network",
       "kind": "Configurable verifier networks (DVNs) for messaging; Zero guardians",
       "layers": {
-        "status": {"level": "partial", "text": "Zero guardians already sign with {{ml-dsa}}; {{hard-fork|hard forks}} scheduled towards end-to-end quantum resistance for Zero and ATLAS [[OR-005]] [[OR-006]].", "refs": ["OR-005", "OR-006"]}
+        "status": {"level": "planned", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report that Zero guardians already sign with {{ml-dsa}} and that {{hard-fork|hard forks}} lead to end-to-end quantum resistance for Zero and ATLAS by 5 Feb 2027 (see details); no LayerZero primary source for it found (searched 2026-12-10).", "refs": ["OR-018"]}
       },
       "schemes": ["ml-dsa"],
       "today": [],
