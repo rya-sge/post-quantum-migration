@@ -15,7 +15,7 @@
       "layers": {
         "status": {
           "level": "partial",
-          "text": "{{stark}} proofs rely on hash functions, not elliptic curves, and are verified by STARK verifier contracts on Ethereum without a {{snark}} wrapper [[RP-003]] [[RP-002]]; the move from Pedersen to BLAKE2 hashing for state commitments is still under way, with a 2027 target [[RP-003]].",
+          "text": "{{stark}} proofs rely on hash functions, not elliptic curves, and are verified by STARK verifier contracts on Ethereum without a {{snark}} wrapper [[RP-003]] [[RP-002]]. Its state commitments, however, still use the Pedersen hash over the STARK curve, which inherits elliptic-curve assumptions: its collision resistance rests on the elliptic-curve discrete logarithm, so a quantum computer could find collisions and forge state openings such as token balance proofs; StarkWare targets 2027 for replacing it with BLAKE2 [[RP-003]].",
           "refs": [
             "RP-003",
             "RP-002"
