@@ -90,7 +90,7 @@ h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0
 .as-of, .kind-of, .params, .ref-id { font-size: 0.9rem; }
 
 /* Tables scroll sideways on narrow screens instead of squeezing. */
-.table-scroll { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); }
+.table-scroll { position: relative; overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); }
 table { border-collapse: collapse; width: 100%; min-width: 40rem; }
 /* A two-column facts table fits a phone: no minimum width, long values wrap. */
 table.facts { min-width: 0; }
