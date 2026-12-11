@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import calendar
 
-from ..sitedata import CATEGORY_TITLES, LEGEND, MarketRank, Site
+from ..sitedata import CATEGORY_TITLES, LEGEND, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
 from .base import (
-    PageContext, esc, external_link, legend_line, page, ref_list, status_badge, text, text_with_refs, time_tag,
+    PageContext, esc, external_link, legend_line, page, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
 )
 
 LAYER_LABELS = {
@@ -16,7 +16,13 @@ LAYER_LABELS = {
     "integrity": "Device integrity",
     "channel": "Channel",
     "coin-keys": "Coin keys (PQ signing)",
+    "infrastructure": "Infrastructure",  # pq-roadmap-site-v3#D41, #D50
+    "chain-support": "Chain support",
 }
+
+# The key technology is shown at the start of this layer's cell (#D41).
+KEY_TECH_LAYER = "infrastructure"
+VENDOR_LINK_LABELS = {"hsm_vendors": "HSM named", "mpc_vendors": "MPC vendor named", "enclaves": "enclave named"}
 
 # Sort values (pq-roadmap-site-v2 §3.2): a layer level by its rank in the legend, live 1 ... n/a 6.
 LEVEL_SORT = {level: position for position, level in enumerate(LEGEND, start=1)}
@@ -39,9 +45,11 @@ def _category_page(category_id: str, site: Site) -> str:
         _intro(category.get("intro", ""), site, ctx),
         f'<p class="as-of">Data as of {time_tag(category.get("as_of", ""))}.</p>',
         legend_line(ctx, provider=bool(category.get("provider"))),
+        _legend_note(category, site, ctx),
         _status_table(category_id, category, site, ctx),
         _rank_attribution(category_id, site, ctx),
         _see_also(category.get("see_also"), site, ctx),
+        _uses_legend(category),
         _details(category, site, ctx),
         _item_list("Gaps", "gaps", category.get("gaps", []), site, ctx),
         _item_list("What holders and integrators should check", "takeaways", category.get("takeaways", []), site, ctx),
@@ -111,9 +119,15 @@ def _status_row(entry: dict, layers: list[str], show_today: bool, market_rank: M
         rank = market_rank.by_entry.get(entry.get("id", ""))
         shown = str(rank) if rank is not None else '<span class="muted">unranked</span>'
         cells.append(f'<td data-sort="{rank if rank is not None else ""}">{shown}</td>')
-    cells.append(_name_cell(entry))
-    cells += [_layer_cell((entry.get("layers") or {}).get(layer), site, ctx) for layer in layers]
-    cells.append(f"<td>{_algorithm_links(entry.get('schemes', []), 'none', site, ctx)}{_params(entry)}</td>")
+    cells.append(_name_cell(entry, site, ctx))
+    cells += [
+        _layer_cell((entry.get("layers") or {}).get(layer), site, ctx, _key_tech(entry, site, ctx) if layer == KEY_TECH_LAYER else "")
+        for layer in layers
+    ]
+    if "uses" in entry:
+        cells.append(f"<td>{_uses(entry['uses'], site, ctx)}</td>")
+    else:
+        cells.append(f"<td>{_algorithm_links(entry.get('schemes', []), 'none', site, ctx)}{_params(entry)}</td>")
     if show_today:
         # An empty `today` means the source does not say, not that the entry uses no signature.
         cells.append(f"<td>{_algorithm_links(entry.get('today', []), 'not stated', site, ctx)}</td>")
@@ -122,19 +136,53 @@ def _status_row(entry: dict, layers: list[str], show_today: bool, market_rank: M
     return f'<tr id="row-{esc(entry.get("id", ""))}">' + "".join(cells) + "</tr>"
 
 
-def _name_cell(entry: dict) -> str:
+def _name_cell(entry: dict, site: Site, ctx: PageContext) -> str:
     name_text = entry.get("name", entry.get("id", ""))
     name = external_link(entry.get("url", ""), esc(name_text))
     kind = f'<br><span class="kind-of">{esc(entry["kind"])}</span>' if entry.get("kind") else ""
     details = f' <a class="to-details" href="#e-{esc(entry.get("id", ""))}">details</a>'
-    return f'<th scope="row" data-sort="{esc(name_text.casefold())}">{name}{kind}{details}</th>'
+    return f'<th scope="row" data-sort="{esc(name_text.casefold())}">{name}{kind}{details}{_row_see_also(entry, site, ctx)}</th>'
 
 
-def _layer_cell(cell: dict | None, site: Site, ctx: PageContext) -> str:
+def _row_link(category_id: str, row_id: str, site: Site, ctx: PageContext) -> str:
+    """A link to a row of another (or this) category page, with that row's name."""
+    rows = {row.get("id"): row for row in (site.categories.get(category_id) or {}).get("entries", [])}
+    label = esc(rows.get(row_id, {}).get("name", row_id))
+    href = f'#row-{esc(row_id)}' if ctx.path == f"{category_id}.html" else f'{ctx.link(f"{category_id}.html")}#row-{esc(row_id)}'
+    return f'<a href="{href}">{label}</a>'
+
+
+def _row_see_also(entry: dict, site: Site, ctx: PageContext) -> str:
+    """The same organisation's row on another page (#D45: Coinbase's exchange and custody rows link each other)."""
+    links = [
+        f'{_row_link(item["category"], item["id"], site, ctx)} ({esc(CATEGORY_TITLES.get(item["category"], item["category"]))})'
+        for item in entry.get("see_also", []) if isinstance(item, dict) and item.get("category") and item.get("id")
+    ]
+    return f'<br><span class="see-also">See also: {", ".join(links)}</span>' if links else ""
+
+
+def _legend_note(category: dict, site: Site, ctx: PageContext) -> str:
+    """What the category's columns and levels mean, when the generic legend is not enough (#D41)."""
+    note = category.get("legend_note")
+    return f'<p class="legend-note">{text(note, site, ctx)}</p>' if note else ""
+
+
+def _key_tech(entry: dict, site: Site, ctx: PageContext) -> str:
+    """The key-technology label, then the vendor rows the entry's own source names (#D41)."""
+    if not entry.get("key_tech"):
+        return ""
+    named = "".join(
+        f"; {VENDOR_LINK_LABELS[key]}: " + ", ".join(_row_link(target, row_id, site, ctx) for row_id in entry[key])
+        for key, target in VENDOR_LINK_CATEGORIES.items() if entry.get(key)
+    )
+    return f'<span class="key-tech">Key technology: {esc(entry["key_tech"])}{named}</span><br>'
+
+
+def _layer_cell(cell: dict | None, site: Site, ctx: PageContext, prefix: str = "") -> str:
     if not cell:
-        return '<td data-sort=""><span class="muted">not recorded</span></td>'
+        return f'<td data-sort="">{prefix}<span class="muted">not recorded</span></td>'
     level_sort = LEVEL_SORT.get(cell.get("level", ""), "")
-    return f'<td data-sort="{level_sort}">{status_badge(cell.get("level", ""))}<br>{text_with_refs(cell, site, ctx)}</td>'
+    return f'<td data-sort="{level_sort}">{prefix}{status_badge(cell.get("level", ""))}<br>{text_with_refs(cell, site, ctx)}</td>'
 
 
 def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: PageContext) -> str:
@@ -143,6 +191,32 @@ def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: Page
         for algo_id in algo_ids
     ]
     return ", ".join(links) if links else f'<span class="muted">{esc(when_empty)}</span>'
+
+
+def _uses(uses: list[dict], site: Site, ctx: PageContext) -> str:
+    """One short line per use: "ML-DSA-65: transaction signing, partial", then its references (#D53)."""
+    if not uses:
+        return '<span class="muted">none published</span>'
+    lines = []
+    for use in uses:
+        scheme = use.get("scheme", "")
+        if scheme == USE_SCHEME_NOT_NAMED:
+            name = esc(use.get("params") or "Algorithm not named")
+        else:
+            label = use.get("params") or site.algorithms.get(scheme, {}).get("name", scheme)
+            name = f'<a href="{ctx.link(f"algorithms/{esc(scheme)}.html")}">{esc(label)}</a>'
+        refs = "".join(ref_marker(ref_id, site, ctx) for ref_id in use.get("refs", []))
+        lines.append(f'<li>{name}: {esc(use.get("purpose", ""))}, {esc(use.get("status", ""))}{refs}</li>')
+    return f'<ul class="uses">{"".join(lines)}</ul>'
+
+
+def _uses_legend(category: dict) -> str:
+    """The purposes a use may name, under a table whose rows carry `uses` (#D53)."""
+    if not any("uses" in entry for entry in category.get("entries", [])):
+        return ""
+    purposes = "; ".join(esc(purpose) for purpose in USE_PURPOSES)
+    return (f'<p class="legend-note">PQ schemes column: each line is an algorithm (or its parameter set), what the source '
+            f'says it is used for, and its status (live, partial or planned). Purposes: {purposes}; or other, with a word.</p>')
 
 
 def _params(entry: dict) -> str:

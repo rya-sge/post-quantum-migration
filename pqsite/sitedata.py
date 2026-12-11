@@ -23,7 +23,10 @@ CATEGORY_TITLES: dict[str, str] = {
     "stablecoins": "Stablecoin issuers",
     "software-wallets": "Software wallets",
     "smart-wallets": "Smart-contract wallets",  # pq-roadmap-site-v2#D12
-    "custody": "Custody, MPC and HSM",
+    "custody": "Custody providers",  # pq-roadmap-site-v3#D47: today's custody page split in three
+    "mpc-wallets": "MPC & wallet infrastructure",
+    "hsm-kms": "HSMs & cloud KMS",
+    "exchanges": "Centralised exchanges",  # pq-roadmap-site-v3#D43
     "rollup-proofs": "Rollup proof systems",
     # pq-roadmap-site-v3#D31; not "privacy", whose page privacy.html is the site's privacy statement
     "privacy-protocols": "Privacy protocols",
@@ -40,6 +43,9 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "software-wallets": "SW",
     "smart-wallets": "SA",
     "custody": "CU",
+    "mpc-wallets": "MW",  # pq-roadmap-site-v3#D47; rows that moved keep citing their CU- references
+    "hsm-kms": "HK",
+    "exchanges": "EX",  # pq-roadmap-site-v3#D43
     "rollup-proofs": "RP",
     "privacy": "PR",  # pq-roadmap-site-v3#D31
     "enclaves": "SE",
@@ -89,6 +95,22 @@ LEGEND: dict[str, Level] = {
     "not-covered": Level("Not covered", "○", "outside the published plan"),
     "na": Level("n/a", "–", "not applicable"),
 }
+
+# The key technology of a two-column row (pq-roadmap-site-v3#D41), only as the provider's own source states it.
+KEY_TECH_VALUES = ("HSM", "MPC", "both", "not disclosed")
+# Vendor-link fields (#D41): an id list linking to rows of one category, only where the row's own source names them.
+VENDOR_LINK_CATEGORIES = {"hsm_vendors": "hsm-kms", "mpc_vendors": "mpc-wallets", "enclaves": "enclaves"}
+
+# Structured `uses` of a provider row (pq-roadmap-site-v3#D53): what a post-quantum algorithm is used for, from a
+# fixed vocabulary, each item with its own references. `other: <word>` is the one open value.
+USE_PURPOSES = (
+    "transaction signing", "key exchange / transport", "data or backup encryption", "key wrapping or storage",
+    "firmware or code signing", "attestation", "key generation in an HSM", "purpose not stated",
+)
+USE_OTHER = re.compile(r"^other: \S.*$")
+USE_STATUSES = ("live", "partial", "planned")
+# The scheme of a use whose source names no algorithm (Taurus's quantum-safe backups, for example).
+USE_SCHEME_NOT_NAMED = "not named"
 
 # A cell at one of these levels must cite at least one reference.
 LEVELS_NEEDING_REFS = frozenset({"live", "partial", "planned"})
@@ -491,6 +513,67 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
         if layer not in (entry.get("layers") or {}):
             problems.append(warning(where, f"no cell for layer {layer!r}"))
     problems += _check_algorithm_ids(entry, where, site)
+    if "key_tech" in entry and entry["key_tech"] not in KEY_TECH_VALUES:
+        problems.append(error(where, f"key_tech {entry['key_tech']!r} is not one of {', '.join(KEY_TECH_VALUES)}"))
+    problems += _check_vendor_links(entry, where, site)
+    problems += _check_uses(entry, where, site)
+    for item in entry.get("see_also", []):
+        # The same organisation's row on another page (#D45); a link that leads nowhere is an error.
+        target = site.categories.get(item.get("category", "")) if isinstance(item, dict) else None
+        if target is None or item.get("id") not in {row.get("id") for row in target.get("entries", [])}:
+            problems.append(error(where, f"see_also {item!r} is not a row of a loaded category"))
+    return problems
+
+
+def _check_uses(entry: dict, where: str, site: Site) -> list[Problem]:
+    """Each `uses` item: a known scheme (or "not named"), a purpose of the vocabulary, a status, its own refs (#D53)."""
+    uses = entry.get("uses")
+    if uses is None:
+        return []
+    if not isinstance(uses, list):
+        return [error(where, "uses is not a list")]
+    problems = []
+    for index, item in enumerate(uses):
+        item_where = f"{where} uses[{index}]"
+        if not isinstance(item, dict):
+            problems.append(error(item_where, "not an object {scheme, params, purpose, status, refs}"))
+            continue
+        scheme = item.get("scheme")
+        if scheme != USE_SCHEME_NOT_NAMED and scheme not in site.algorithms:
+            problems.append(error(item_where, f"scheme {scheme!r} is neither an algorithm id nor {USE_SCHEME_NOT_NAMED!r}"))
+        purpose = item.get("purpose")
+        if purpose not in USE_PURPOSES and not (isinstance(purpose, str) and USE_OTHER.match(purpose)):
+            problems.append(error(item_where, f"purpose {purpose!r} is not in the vocabulary (or 'other: <word>')"))
+        if item.get("status") not in USE_STATUSES:
+            problems.append(error(item_where, f"status {item.get('status')!r} is not one of {', '.join(USE_STATUSES)}"))
+        if not isinstance(item.get("params", ""), str):
+            problems.append(error(item_where, "params is not a string"))
+        refs = item.get("refs")
+        if not refs or not isinstance(refs, list):
+            problems.append(error(item_where, "a use must cite at least one reference"))
+        else:
+            problems += [error(item_where, f"unknown reference id {ref_id!r}") for ref_id in refs if ref_id not in site.refs]
+    return problems
+
+
+def _check_vendor_links(entry: dict, where: str, site: Site) -> list[Problem]:
+    """`hsm_vendors`, `mpc_vendors` and `enclaves` name rows of their own category (#D41)."""
+    problems = []
+    for key, target in VENDOR_LINK_CATEGORIES.items():
+        ids = entry.get(key)
+        if ids is None:
+            continue
+        if not isinstance(ids, list) or not all(isinstance(item, str) for item in ids):
+            problems.append(error(where, f"{key} is not a list of row ids"))
+            continue
+        category = site.categories.get(target)
+        if category is None:
+            # The target page may not be built yet (enclaves, seat6): say so once per field, never silently.
+            if ids:
+                problems.append(warning(where, f"{key} names {', '.join(ids)} but categories/{target}.json is not loaded"))
+            continue
+        row_ids = {row.get("id") for row in category.get("entries", [])}
+        problems += [error(where, f"{key} id {item!r} is not a row of categories/{target}.json") for item in ids if item not in row_ids]
     return problems
 
 

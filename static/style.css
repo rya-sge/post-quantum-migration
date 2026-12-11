@@ -87,7 +87,9 @@ h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0
 
 .notice { padding: 0.75rem 1rem; border-left: 4px solid var(--link); background: var(--panel); }
 .muted, .as-of, .kind-of, .params, .when, .ref-id { color: var(--muted); }
-.as-of, .kind-of, .params, .ref-id { font-size: 0.9rem; }
+.as-of, .kind-of, .params, .ref-id, .key-tech, .see-also { font-size: 0.9rem; }
+.key-tech { font-weight: 600; }
+.uses { margin: 0; padding-left: 1rem; font-size: 0.9rem; }
 
 /* Tables scroll sideways on narrow screens instead of squeezing. */
 .table-scroll { position: relative; overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); }

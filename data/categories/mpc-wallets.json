@@ -1,0 +1,385 @@
+{
+  "id": "mpc-wallets",
+  "title": "MPC & wallet infrastructure",
+  "provider": true,
+  "intro": "This page lists vendors of {{mpc}} and {{tss}} signing and wallet infrastructure; each row's kind is the vendor's own description. Taurus says MPC needs a new threshold protocol for each post-quantum signature family, recent (2025–2026) for {{ml-dsa}} [[CU-009]]; DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme [[CU-040]]. The custody providers page sets out the dependency and NIST's call for threshold schemes.",
+  "legend_note": "Two columns. Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, or not disclosed) taken from the provider's own source; there, live means a post-quantum algorithm is in production somewhere in the product, which may be key exchange or backups rather than signing. Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, partial means a proof of concept, pilot or testnet only, and live means in production with customer assets.",
+  "as_of": "2026-12-11",
+  "layers": [
+    "infrastructure",
+    "chain-support"
+  ],
+  "entries": [
+    {
+      "id": "fireblocks",
+      "name": "Fireblocks",
+      "url": "https://www.fireblocks.com",
+      "kind": "MPC custody and wallet infrastructure platform",
+      "layers": {
+        "infrastructure": {
+          "level": "partial",
+          "text": "3 Dec 2026: building post-quantum signing (ML-DSA and hash-based schemes) and researching threshold post-quantum signatures [[CU-002]]; 9 Dec 2026: platform and wallet signing to move to post-quantum cryptography in phases through the end of 2027, first in {{hsm|HSMs}}, a trusted dealer or on-chain multisig, then post-quantum {{mpc}} [[CU-038]].",
+          "refs": [
+            "CU-002",
+            "CU-038"
+          ]
+        },
+        "chain-support": {
+          "level": "partial",
+          "text": "1 Oct 2026: rotated one funded NEAR mainnet account from {{eddsa|Ed25519}} to {{ml-dsa|ML-DSA-65}}, the key held in a software {{hsm}}, not in {{mpc}}; a demonstration, not customer custody [[CU-001]].",
+          "refs": [
+            "CU-001"
+          ]
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [
+        "ml-dsa",
+        "hash-based-other"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Q1 2027: API keys and other harvest-now-decrypt-later exposed components first; all internal systems, communications and client software by end-2027 [[CU-038]]",
+        "date": "2027",
+        "refs": [
+          "CU-038"
+        ]
+      },
+      "details": [
+        {
+          "text": "Fireblocks says the same on-chain sequence can support MPC-held keys once a suitable threshold ML-DSA implementation is available [[CU-001]].",
+          "refs": [
+            "CU-001"
+          ]
+        },
+        {
+          "text": "It says threshold post-quantum signing must still be assessed for robustness, recovery, proactive share refresh and independently reviewed implementations [[CU-002]].",
+          "refs": [
+            "CU-002"
+          ]
+        },
+        {
+          "text": "Wallet signing in two stages: first hardware or software {{hsm|HSMs}}, a customer-side trusted dealer or on-chain smart-contract multisig, depending on the chain; then post-quantum {{mpc}} once its new protocols complete academic and cryptographic review [[CU-038]].",
+          "refs": [
+            "CU-038"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65",
+          "purpose": "transaction signing",
+          "status": "partial",
+          "refs": [
+            "CU-001"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-002"
+          ]
+        },
+        {
+          "scheme": "hash-based-other",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-002"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silence-laboratories",
+      "name": "Silence Laboratories",
+      "url": "https://silencelaboratories.com",
+      "kind": "MPC wallet technology vendor (Post Quantum MPC)",
+      "layers": {
+        "infrastructure": {
+          "level": "partial",
+          "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-030]].",
+          "refs": [
+            "CU-030"
+          ]
+        },
+        "chain-support": {
+          "level": "partial",
+          "text": "A post-quantum transaction on testnet demonstrated with BitGo at an invite-only event [[CU-029]].",
+          "refs": [
+            "CU-029"
+          ]
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "No production date published (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "With BitGo, completed what both call the first post-quantum MPC transaction simulation by a regulated custodian (26 May 2026) [[CU-003]].",
+          "refs": [
+            "CU-003"
+          ]
+        },
+        {
+          "text": "Key-share operations run inside Google Cloud Confidential Space or similar trusted execution environments [[CU-030]].",
+          "refs": [
+            "CU-030"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "transaction signing",
+          "status": "partial",
+          "refs": [
+            "CU-030",
+            "CU-029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safeheron",
+      "name": "Safeheron",
+      "url": "https://safeheron.com",
+      "kind": "MPC wallet and self-custody infrastructure provider",
+      "layers": {
+        "infrastructure": {
+          "level": "partial",
+          "text": "24 Aug 2026: pilot of an {{mpc}} protocol supporting {{ml-dsa|ML-DSA-65}}, with the Responsible Fintech Institute [[CU-032]].",
+          "refs": [
+            "CU-032"
+          ]
+        },
+        "chain-support": {
+          "level": "partial",
+          "text": "The pilot's banks test wallet generation and on-chain transfers on the quantum-resistant NEAR testnet, with regulators as observers [[CU-032]].",
+          "refs": [
+            "CU-032"
+          ]
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Pilot launched 24 Aug 2026; the infrastructure is to be open-sourced \"eventually\", no date [[CU-032]]",
+        "date": "2026-08-24",
+        "refs": [
+          "CU-032"
+        ]
+      },
+      "details": [],
+      "as_of": "2026-12-11",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65",
+          "purpose": "transaction signing",
+          "status": "partial",
+          "refs": [
+            "CU-032"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dfns",
+      "name": "DFNS",
+      "url": "https://dfns.co",
+      "kind": "wallet-as-a-service and key infrastructure (MPC, HSM or offline keys)",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "Keys can be stored in {{mpc}}, {{hsm|HSMs}} or offline [[CU-039]]. Roadmap: hybrid post-quantum key exchange on all DFNS systems by 31 Mar 2027; from Q2 2027, a signing architecture that runs any post-quantum scheme inside secure hardware and enclaves; in the second half of 2027, a production library for post-quantum MPC and threshold signatures [[CU-040]].",
+          "refs": [
+            "CU-039",
+            "CU-040"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain support published by DFNS (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "key_tech": "both",
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Hybrid post-quantum key exchange on all DFNS systems [[CU-040]]",
+        "date": "2027-03",
+        "refs": [
+          "CU-040"
+        ]
+      },
+      "details": [
+        {
+          "text": "Keys can be stored in {{mpc}}, {{hsm|HSMs}} or offline [[CU-039]].",
+          "refs": [
+            "CU-039"
+          ]
+        },
+        {
+          "text": "DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme, and that post-quantum keys will sign inside {{hsm|HSMs}} and enclaves until threshold protocols mature [[CU-040]].",
+          "refs": [
+            "CU-040"
+          ]
+        },
+        {
+          "text": "Its HSM integrations include Securosys, whose latest CyberVault generation offers {{ml-dsa}}, ML-{{kem}} and {{slh-dsa}}, according to DFNS [[CU-041]].",
+          "refs": [
+            "CU-041"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11",
+      "hsm_vendors": [
+        "securosys"
+      ],
+      "uses": [
+        {
+          "scheme": "not named",
+          "params": "",
+          "purpose": "key exchange / transport",
+          "status": "planned",
+          "refs": [
+            "CU-040"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-040"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blockdaemon",
+      "name": "Blockdaemon",
+      "url": "https://www.blockdaemon.com",
+      "kind": "institutional node, staking and MPC wallet infrastructure (Builder Vault)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Its Builder Vault TSM documentation lists only classical signing operations [[CU-031]]; no post-quantum threshold protocol published by Blockdaemon (searched 2026-12-11)",
+          "refs": [
+            "CU-031"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain support published by Blockdaemon (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256",
+        "eddsa-ed25519",
+        "schnorr-secp256k1",
+        "bls12-381",
+        "rsa"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The Builder Vault TSM documentation lists only classical signing operations: {{ecdsa}} on several curves, {{eddsa}}, {{schnorr|Schnorr}}, {{bls|BLS}} and RSA [[CU-031]].",
+          "refs": [
+            "CU-031"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11",
+      "uses": []
+    },
+    {
+      "id": "kaleido",
+      "name": "Kaleido",
+      "url": "https://www.kaleido.io",
+      "kind": "enterprise blockchain and digital-asset platform with key management",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan published by Kaleido (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain support published by Kaleido (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "key_tech": "not disclosed",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-11",
+      "uses": []
+    }
+  ],
+  "gaps": [
+    {
+      "text": "None of the 5 vendors here that sign with {{mpc}} (key technology MPC or both) reports a post-quantum threshold protocol in production with customer assets: Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, DFNS targets a threshold library in the second half of 2027, Fireblocks describes research and a phased plan, and Blockdaemon has published none [[CU-030]] [[CU-032]] [[CU-040]] [[CU-038]] [[CU-031]].",
+      "refs": [
+        "CU-030",
+        "CU-032",
+        "CU-040",
+        "CU-038",
+        "CU-031"
+      ]
+    },
+    {
+      "text": "No vendor here has post-quantum chain support in production with customer assets; the 3 partial entries (Fireblocks, Silence Laboratories and Safeheron) are a single mainnet demonstration account (Fireblocks), a testnet transaction shown with BitGo at an invite-only event (Silence Laboratories) and a testnet pilot (Safeheron) [[CU-001]] [[CU-029]] [[CU-032]]; Blockdaemon, DFNS and Kaleido have published no post-quantum chain support (searched 2026-12-11).",
+      "refs": [
+        "CU-001",
+        "CU-029",
+        "CU-032"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "If your custodian signs with {{mpc}}, ask which threshold protocol it will use for the post-quantum signature your chains adopt, and how keys are held until that protocol is in production (several plan an interim stage in HSMs, enclaves or with a trusted dealer) [[CU-038]] [[CU-006]] [[CU-040]]; if it signs in {{hsm|HSMs}}, ask which HSM and whether its firmware offers that signature [[CU-009]].",
+      "refs": [
+        "CU-038",
+        "CU-006",
+        "CU-040",
+        "CU-009"
+      ]
+    }
+  ]
+}

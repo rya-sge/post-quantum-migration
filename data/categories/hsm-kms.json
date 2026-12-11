@@ -1,0 +1,759 @@
+{
+  "id": "hsm-kms",
+  "title": "HSMs & cloud KMS",
+  "provider": true,
+  "intro": "This page lists hardware security modules ({{hsm|HSMs}}) and cloud key-management services. Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware version [[CU-009]]. Whether a given HSM or service offers the exact signature a chain uses, and whether that support is validated, is listed row by row.",
+  "legend_note": "Two columns. Infrastructure: the post-quantum algorithms the {{hsm}} or key-management service offers, preceded by a key-technology label taken from the vendor's own source; live means available in a shipped product, validated or not. Chain support is n/a: these vendors sell key-protection products and neither custody assets nor run wallet signing.",
+  "as_of": "2026-12-11",
+  "layers": [
+    "infrastructure",
+    "chain-support"
+  ],
+  "entries": [
+    {
+      "id": "thales-luna",
+      "name": "Thales Luna HSM",
+      "url": "https://cpl.thalesgroup.com/encryption/hardware-security-modules",
+      "kind": "HSM",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "{{ml-kem}} and {{ml-dsa}} integrated in Luna firmware since v7.9 (Jul 2025) [[CU-011]]; [[std:fips-140-3]] Level 3 certificate #5450 (Luna T7, 29 Jul 2026) lists ML-DSA, ML-{{kem}} and LMS [[CU-013]] [[CU-012]].",
+          "refs": [
+            "CU-011",
+            "CU-013",
+            "CU-012"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-kem",
+        "ml-dsa",
+        "lms"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "[[std:fips-140-3]] certificate #5450, 29 Jul 2026 [[CU-013]]",
+        "date": "2026-07-29",
+        "refs": [
+          "CU-013"
+        ]
+      },
+      "details": [
+        {
+          "text": "No {{slh-dsa}} or {{xmss}} on the certificate [[CU-013]].",
+          "refs": [
+            "CU-013"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11",
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-011"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-011"
+          ]
+        },
+        {
+          "scheme": "lms",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-013"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "utimaco",
+      "name": "Utimaco",
+      "url": "https://utimaco.com",
+      "kind": "HSM",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "Quantum Protect firmware for the u.trust GP {{hsm}} Se-Series supports {{ml-kem}}, {{ml-dsa}}, LMS/HSS and {{xmss}}/XMSS-MT; {{slh-dsa}} is in progress [[CU-014]]. LMS, ML-{{kem}} and ML-DSA passed {{nist}} algorithm testing on 14 Oct 2025 [[CU-015]].",
+          "refs": [
+            "CU-014",
+            "CU-015"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-kem",
+        "ml-dsa",
+        "lms",
+        "xmss",
+        "slh-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "SLH-DSA in progress (no date) [[CU-014]]",
+        "refs": [
+          "CU-014"
+        ]
+      },
+      "details": [],
+      "as_of": "2026-12-09",
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-014"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-014"
+          ]
+        },
+        {
+          "scheme": "lms",
+          "params": "LMS/HSS",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-014"
+          ]
+        },
+        {
+          "scheme": "xmss",
+          "params": "XMSS/XMSS-MT",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-014"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-014"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entrust-nshield",
+      "name": "Entrust nShield",
+      "url": "https://www.entrust.com/products/hsm",
+      "kind": "HSM",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "{{ml-dsa}}, {{ml-kem}} and {{slh-dsa}} available from firmware v13.8 with the PostQuantum feature enabled [[CU-016]].",
+          "refs": [
+            "CU-016"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-dsa",
+        "ml-kem",
+        "slh-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Firmware v13.8 or later [[CU-016]]",
+        "refs": [
+          "CU-016"
+        ]
+      },
+      "details": [],
+      "as_of": "2026-12-09",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-016"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-016"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-016"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "securosys",
+      "name": "Securosys",
+      "url": "https://www.securosys.com",
+      "kind": "HSM (Primus HSM, CloudHSM); Swiss maker with a blockchain HSM line",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "Primus {{hsm|HSMs}} offer {{ml-kem}}, {{ml-dsa}} and {{slh-dsa}}, plus the stateful hash-based HSS-LMS and {{xmss}}; Securosys says its certified firmware from v3.x supports post-quantum cryptography under Common Criteria or FIPS [[CU-025]]. ML-DSA-44, -65 and -87 keys can be used through OpenSSL's PKCS#11 provider [[CU-027]].",
+          "refs": [
+            "CU-025",
+            "CU-027"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-kem",
+        "ml-dsa",
+        "slh-dsa",
+        "lms",
+        "xmss"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Primus HSM CyberVault series launched 19 Mar 2025 with support for the NIST-selected post-quantum algorithms [[CU-026]]",
+        "date": "2025-03-19",
+        "refs": [
+          "CU-026"
+        ]
+      },
+      "details": [
+        {
+          "text": "No certificate listing post-quantum algorithms for a Securosys module was checked here; the certification claim is Securosys's own [[CU-025]].",
+          "refs": [
+            "CU-025"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11",
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-025"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44, -65, -87",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-025",
+            "CU-027"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-025"
+          ]
+        },
+        {
+          "scheme": "lms",
+          "params": "HSS-LMS",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-025"
+          ]
+        },
+        {
+          "scheme": "xmss",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fortanix",
+      "name": "Fortanix DSM",
+      "url": "https://www.fortanix.com",
+      "kind": "key management and HSM service (Data Security Manager)",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "28 Mar 2025: Fortanix DSM 4.37 added the standard {{ml-dsa}} and {{ml-kem}} key types, replacing the earlier beta ones, and an {{xmss}} key type (SaaS first) [[CU-033]]. Its algorithm list also covers {{slh-dsa}} and LMS [[CU-034]].",
+          "refs": [
+            "CU-033",
+            "CU-034"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-dsa",
+        "ml-kem",
+        "xmss",
+        "slh-dsa",
+        "lms"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "DSM 4.37, 28 Mar 2025 [[CU-033]]",
+        "date": "2025-03-28",
+        "refs": [
+          "CU-033"
+        ]
+      },
+      "details": [],
+      "as_of": "2026-12-11",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-033"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-033"
+          ]
+        },
+        {
+          "scheme": "xmss",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-033"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-034"
+          ]
+        },
+        {
+          "scheme": "lms",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-034"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "futurex",
+      "name": "Futurex",
+      "url": "https://www.futurex.com",
+      "kind": "HSM maker",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "11 Jun 2025: Futurex said its HSMs implement {{ml-dsa}} and {{ml-kem}}, with {{slh-dsa}} \"on the horizon\", and that its post-quantum-capable HSMs are PCI HSM validated; post-quantum functions can be enabled by an upgrade [[CU-035]].",
+          "refs": [
+            "CU-035"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-dsa",
+        "ml-kem",
+        "slh-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Announced 11 Jun 2025; SLH-DSA not dated [[CU-035]]",
+        "date": "2025-06-11",
+        "refs": [
+          "CU-035"
+        ]
+      },
+      "details": [],
+      "as_of": "2026-12-11",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-035"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-035"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-035"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crypto4a",
+      "name": "Crypto4A",
+      "url": "https://crypto4a.com",
+      "kind": "HSM maker (QxHSM, built on its QASM module)",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "Crypto4A sells its QxHSM as a quantum-safe {{hsm}} built on its QASM module [[CU-037]]; NIST certificate #5497 ([[std:fips-140-3]] Level 3, active) for the QASM Cryptographic Module lists {{ml-dsa}}, {{ml-kem}}, {{slh-dsa}} and LMS [[CU-036]].",
+          "refs": [
+            "CU-037",
+            "CU-036"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-dsa",
+        "ml-kem",
+        "slh-dsa",
+        "lms"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Certificate #5497 active, sunset date 18 Aug 2031 [[CU-036]]",
+        "refs": [
+          "CU-036"
+        ]
+      },
+      "details": [],
+      "as_of": "2026-12-11",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-036"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-036"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-036"
+          ]
+        },
+        {
+          "scheme": "lms",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-036"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "AWS CloudHSM / KMS",
+      "url": "https://aws.amazon.com/kms/",
+      "kind": "cloud KMS and cloud HSM",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, held in [[std:fips-140-3]] Level 3 validated {{hsm|HSMs}} [[CU-017]]; {{ml-kem}} keys and CloudHSM ML-DSA support are documented [[CU-018]] [[CU-019]].",
+          "refs": [
+            "CU-017",
+            "CU-018",
+            "CU-019"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "ML-DSA generally available, 13 Jun 2025 [[CU-017]]",
+        "date": "2025-06-13",
+        "refs": [
+          "CU-017"
+        ]
+      },
+      "details": [
+        {
+          "text": "No {{slh-dsa}} key type is documented [[CU-018]].",
+          "refs": [
+            "CU-018"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA (AWS KMS)",
+          "purpose": "other: signing",
+          "status": "live",
+          "refs": [
+            "CU-017"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "ML-KEM (AWS KMS)",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-018"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA (CloudHSM)",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-019"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google-cloud-kms",
+      "name": "Google Cloud KMS",
+      "url": "https://cloud.google.com/security/products/security-key-management",
+      "kind": "cloud KMS",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "Quantum-safe signatures ({{ml-dsa}}, {{slh-dsa}}) and {{kem|key encapsulation}} ({{ml-kem}}) generally available since 29 Jul 2026 [[CU-020]], at the software protection level [[CU-021]].",
+          "refs": [
+            "CU-020",
+            "CU-021"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "not disclosed",
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Generally available, 29 Jul 2026 [[CU-020]]",
+        "date": "2026-07-29",
+        "refs": [
+          "CU-020"
+        ]
+      },
+      "details": [],
+      "as_of": "2026-12-09",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "other: signing",
+          "status": "live",
+          "refs": [
+            "CU-020"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "other: signing",
+          "status": "live",
+          "refs": [
+            "CU-020"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "other: key encapsulation",
+          "status": "live",
+          "refs": [
+            "CU-020"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "azure-key-vault",
+      "name": "Azure Key Vault / Managed HSM",
+      "url": "https://azure.microsoft.com/products/key-vault",
+      "kind": "cloud KMS and managed HSM",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "Microsoft's company-wide roadmap includes key and secret management [[CU-023]] and targets post-quantum cryptography by 2029 [[CU-024]]; nothing specific to Key Vault is published, and its documentation lists RSA, EC and AES keys only [[CU-022]].",
+          "refs": [
+            "CU-023",
+            "CU-024",
+            "CU-022"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "Microsoft-wide post-quantum target: 2029 [[CU-024]]",
+        "date": "2029",
+        "refs": [
+          "CU-024"
+        ]
+      },
+      "details": [],
+      "as_of": "2026-12-09",
+      "uses": []
+    }
+  ],
+  "gaps": [
+    {
+      "text": "No {{hsm}} or cloud KMS listed here offers {{fn-dsa}} (Falcon), which several chains use or plan; {{slh-dsa}} is offered by Entrust, Securosys, Fortanix, Crypto4A and Google Cloud KMS (software level) [[CU-016]] [[CU-025]] [[CU-034]] [[CU-036]] [[CU-021]].",
+      "refs": [
+        "CU-016",
+        "CU-025",
+        "CU-034",
+        "CU-036",
+        "CU-021"
+      ]
+    },
+    {
+      "text": "Among the {{hsm|HSMs}} listed, only Thales (certificate #5450) and Crypto4A (#5497) have a [[std:fips-140-3]] certificate that lists post-quantum algorithms; the others' post-quantum support rests on their own statements [[CU-013]] [[CU-036]].",
+      "refs": [
+        "CU-013",
+        "CU-036"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "If you rely on an {{hsm}} or a cloud KMS, check that the exact parameter set a chain uses is supported, and whether it is validated or only available [[CU-013]] [[CU-021]].",
+      "refs": [
+        "CU-013",
+        "CU-021"
+      ]
+    }
+  ]
+}

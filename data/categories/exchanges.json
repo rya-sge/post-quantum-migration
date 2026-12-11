@@ -1,0 +1,600 @@
+{
+  "id": "exchanges",
+  "title": "Centralised exchanges",
+  "provider": true,
+  "intro": "This page lists centralised exchanges and what each has published on post-quantum cryptography for its own systems (Infrastructure) and on post-quantum chains (Chain support). The rows are the largest exchanges by a public selection, plus Coinbase and the exchanges that have published post-quantum work of their own; no market figure is shown. Coinbase's custody business has its own row on the custody providers page.",
+  "legend_note": "Two columns. Infrastructure: the post-quantum cryptography the exchange's own systems use or plan (TLS, key management, wallets, {{hsm}} or {{mpc}}), preceded by a key-technology label only where the exchange's own source states one. Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, partial means a pilot or announced testing, and live means in production.",
+  "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45) and Kraken (its own post-quantum statement). The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
+  "as_of": "2026-12-11",
+  "layers": [
+    "infrastructure",
+    "chain-support"
+  ],
+  "entries": [
+    {
+      "id": "binance",
+      "name": "Binance",
+      "url": "https://www.binance.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "Reviewing the cryptography of the systems it controls (authentication, internal and external communications, software signing, wallet infrastructure) and adopting NIST-approved post-quantum standards across its transport and operational layers [[EX-001]]; 10 Dec 2026: \"Our migration to NIST's post-quantum standards is already underway across our systems, and we expect to finish by early January 2027\" [[EX-002]].",
+          "refs": [
+            "EX-001",
+            "EX-002"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "Migration to NIST's post-quantum standards across its systems, expected by early January 2027 [[EX-002]]",
+        "date": "2027-01",
+        "refs": [
+          "EX-002"
+        ]
+      },
+      "details": [
+        {
+          "text": "5 Dec 2026: cold-wallet funds move in batches to new addresses \"whose public keys have never appeared on-chain\"; a Post-Quantum Support Program of at least US$10 million for other projects; \"Timelines for each workstream are still being assessed\" [[EX-003]].",
+          "refs": [
+            "EX-003"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "okx",
+      "name": "OKX",
+      "url": "https://www.okx.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "OKX says it treats post-quantum readiness \"as an enterprise security priority\" and \"is preparing additional safeguards\"; it names no algorithm or date for its own systems [[EX-004]]. Its founder wrote that OKX Exchange and OKX Wallet are ready to support blockchains' migration to post-quantum cryptography [[EX-007]].",
+          "refs": [
+            "EX-004",
+            "EX-007"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "key_tech": "both",
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "Wallets use multi-signature or {{mpc}} depending on the chain [[EX-005]]; its EEA custody policy names hardware security modules ({{hsm|HSMs}}) [[EX-006]].",
+          "refs": [
+            "EX-005",
+            "EX-006"
+          ]
+        },
+        {
+          "text": "\"If a blockchain introduces a new address type or migration process, OKX will provide clear, timely guidance\" [[EX-004]].",
+          "refs": [
+            "EX-004"
+          ]
+        },
+        {
+          "text": "OKX signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-022]].",
+          "refs": [
+            "EX-022"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "bybit",
+      "name": "Bybit",
+      "url": "https://www.bybit.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "partial",
+          "text": "10 Dec 2026: Bybit reports \"ML-DSA interoperability testing within its internal service framework\", \"deployment across critical communication links beginning in Q1\", and \"targets completion of its platform-side PQC migration by the end of Q3 2027\" [[EX-009]].",
+          "refs": [
+            "EX-009"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "partial",
+          "refs": [
+            "EX-009"
+          ]
+        }
+      ],
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Platform-side post-quantum migration completed by the end of Q3 2027 [[EX-009]]",
+        "date": "2027-09",
+        "refs": [
+          "EX-009"
+        ]
+      },
+      "details": [
+        {
+          "text": "It names cold-wallet protection a core priority; its wallet measures reduce unnecessary public-key exposure, which it says is not full post-quantum protection [[EX-009]].",
+          "refs": [
+            "EX-009"
+          ]
+        },
+        {
+          "text": "Bybit says user funds are held offline in cold wallets, with multi-signature, a trusted execution environment and threshold signature schemes [[EX-008]].",
+          "refs": [
+            "EX-008"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "bitfinex",
+      "name": "Bitfinex",
+      "url": "https://www.bitfinex.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan for its own systems published by Bitfinex (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "robinhood",
+      "name": "Robinhood",
+      "url": "https://robinhood.com",
+      "kind": "broker and crypto trading platform",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Its Q3 2026 quarterly report lists quantum computing among the developments that could make the cryptography of many cryptocurrencies insecure [[EX-010]]; no post-quantum plan for its own systems published (searched 2026-12-11)",
+          "refs": [
+            "EX-010"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "Robinhood says it secures crypto \"using an architecture combining multi-party computation and hardware security\" [[EX-011]].",
+          "refs": [
+            "EX-011"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "bitget",
+      "name": "Bitget",
+      "url": "https://www.bitget.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "5 Dec 2026: Bitget formalised a Quantum-Resilient Research Lab, is \"reviewing where Bitget's systems rely on existing cryptographic standards\" and \"assessing how our wallet and custody architecture could adapt to quantum-resistant methods\"; no algorithm or date named [[EX-012]].",
+          "refs": [
+            "EX-012"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "key_tech": "MPC",
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "January 2024: Bitget \"upgraded all users' wallet addresses to MPC addresses\" [[EX-013]].",
+          "refs": [
+            "EX-013"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "gate",
+      "name": "Gate",
+      "url": "https://www.gate.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan for its own systems published by Gate (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "key_tech": "both",
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "\"Core keys are stored in hardware security modules (HSMs)\"; hot wallets use multisig and {{mpc}} [[EX-014]].",
+          "refs": [
+            "EX-014"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "url": "https://www.gemini.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan for its own systems published by Gemini (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "key_tech": "both",
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "Gemini Custody keeps private keys in {{hsm|HSMs}} never connected to the internet [[EX-015]]; in October 2026 Gemini described its shift to {{mpc}}, in which the complete private key is never assembled [[EX-016]].",
+          "refs": [
+            "EX-015",
+            "EX-016"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "mexc",
+      "name": "MEXC",
+      "url": "https://www.mexc.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan for its own systems published by MEXC (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "live",
+          "text": "Lists the coins of two post-quantum chains, by its own announcements: Quantum Resistant Ledger (QRL), deposits opened, trading from 30 Jun 2023 and withdrawals from 1 Jul 2023 [[EX-017]]; Abelian (ABEL), deposits opened, withdrawals from 2 Dec 2023 [[EX-018]].",
+          "refs": [
+            "EX-017",
+            "EX-018"
+          ]
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "htx",
+      "name": "HTX",
+      "url": "https://www.htx.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan for its own systems published by HTX (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "bitstamp",
+      "name": "Bitstamp",
+      "url": "https://www.bitstamp.net",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan for its own systems published by Bitstamp (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "deribit",
+      "name": "Deribit",
+      "url": "https://www.deribit.com",
+      "kind": "derivatives exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan for its own systems published by Deribit (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "kucoin",
+      "name": "KuCoin",
+      "url": "https://www.kucoin.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "partial",
+          "text": "9 Dec 2025: a post-quantum gateway proof of concept on a test site, whose connections use the hybrid key exchange X25519MLKEM768 (X25519 with {{ml-kem|ML-KEM-768}}); post-quantum signatures are \"being improved in browsers\"; it is adapting its key management system and exploring post-quantum algorithms to generate and store wallet keys [[EX-019]].",
+          "refs": [
+            "EX-019"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768 (hybrid)",
+          "purpose": "key exchange / transport",
+          "status": "partial",
+          "refs": [
+            "EX-019"
+          ]
+        }
+      ],
+      "schemes": [
+        "ml-kem"
+      ],
+      "today": [],
+      "details": [
+        {
+          "text": "KuCoin says it secures keys with a certified {{hsm|hardware security module}}, and that transactions need several independent signatures [[EX-020]].",
+          "refs": [
+            "EX-020"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "crypto-com",
+      "name": "Crypto.com",
+      "url": "https://crypto.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Crypto.com signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-022]]; no roadmap of its own published (searched 2026-12-11)",
+          "refs": [
+            "EX-022"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "key_tech": "MPC",
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "Its Singapore custody framework uses {{mpc}} to secure private keys, with both tiers running in trusted execution environments [[EX-021]].",
+          "refs": [
+            "EX-021"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "poloniex",
+      "name": "Poloniex",
+      "url": "https://www.poloniex.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan for its own systems published by Poloniex (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "coinbase",
+      "name": "Coinbase",
+      "url": "https://www.coinbase.com",
+      "kind": "centralised exchange (the custody business has its own row)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Coinbase set up an advisory board of researchers on quantum computing [[EX-024]] and signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-022]]; no post-quantum measure for the exchange's own systems found (searched 2026-12-11)",
+          "refs": [
+            "EX-024",
+            "EX-022"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "see_also": [
+        {
+          "category": "custody",
+          "id": "coinbase-custody"
+        }
+      ],
+      "details": [],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "kraken",
+      "name": "Kraken",
+      "url": "https://www.kraken.com",
+      "kind": "centralised exchange",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "3 Dec 2026: \"We're preparing our own systems and working with the blockchain industry on the transition to post-quantum cryptography\"; no algorithm or date named [[EX-023]].",
+          "refs": [
+            "EX-023"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "Payward, Kraken's parent, signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-022]].",
+          "refs": [
+            "EX-022"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    }
+  ],
+  "gaps": [
+    {
+      "check": "infrastructure gap",
+      "text": "6 of the 17 exchanges here have published post-quantum work on their own systems, and none reports it in production: Binance, OKX, Bitget and Kraken describe plans, Bybit reports {{ml-dsa}} interoperability testing, and KuCoin runs a proof of concept on a test site [[EX-002]] [[EX-004]] [[EX-012]] [[EX-023]] [[EX-009]] [[EX-019]].",
+      "refs": [
+        "EX-002",
+        "EX-004",
+        "EX-012",
+        "EX-023",
+        "EX-009",
+        "EX-019"
+      ]
+    },
+    {
+      "check": "chain-support gap",
+      "text": "1 of the 17 exchanges here lists the coins of a post-quantum chain by its own announcements (MEXC: QRL and Abelian), and none says it supports a post-quantum address type on another chain (searched 2026-12-11) [[EX-017]] [[EX-018]].",
+      "refs": [
+        "EX-017",
+        "EX-018"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "Binance names the systems its review covers: authentication, internal and external communications, software signing and wallet infrastructure [[EX-001]]; ask your exchange which of these its post-quantum plan covers, and by when.",
+      "refs": [
+        "EX-001"
+      ]
+    }
+  ]
+}
