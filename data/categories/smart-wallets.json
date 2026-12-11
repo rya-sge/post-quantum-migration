@@ -1,6 +1,7 @@
 {
   "id": "smart-wallets",
   "title": "Smart-contract wallets",
+  "provider": true,
   "intro": [
     "A smart-contract wallet is an account whose rules live in a contract, so its post-quantum path differs from an ordinary wallet's.",
     "The contract decides which signatures it accepts: through a module, a signer contract ([[std:erc-1271]]) or an [[std:erc-4337]] account, it can verify a post-quantum signature on-chain before the chain itself adds one [[SA-001]] [[SA-003]].",

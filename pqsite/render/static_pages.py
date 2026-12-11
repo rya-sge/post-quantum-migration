@@ -84,6 +84,15 @@ its reference.</p>
 <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
 <tbody>{legend_rows}</tbody>
 </table></div>
+<p id="levels-note">The line between two levels is not always sharp. A pilot with real funds, a testnet that is
+&ldquo;partly live&rdquo;, or an announcement with a date can each sit near a boundary. A level is assigned from what
+the cited sources say; the assignment can be debated, and it may change as projects publish more. The text in each
+cell and its sources carry the detail: check them before relying on a level, and send a correction if you read them
+differently.</p>
+<p id="providers-note">For providers (wallets, custodians, MPC, HSM, enclave and exchange providers), both the level
+and the category a provider is placed in are assigned from its published material. A provider may describe its own
+products differently: a &ldquo;production&rdquo; feature in its words may be partial here, or it may see itself in
+another category. Providers are welcome to send corrections with a source; see <a href="#contact">Corrections</a>.</p>
 <h2>Sources</h2>
 <ul>
 <li>Every live, partial or planned status cites at least one source; the numbers in brackets link to the

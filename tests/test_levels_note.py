@@ -1,0 +1,57 @@
+"""The note that levels can be hard to tell apart, and for providers that levels and placement may differ from
+their own view (the person, 2026-12-11): About carries both notes under the legend, every category page links to
+the general note, and every provider category (`"provider": true`) shows the provider note."""
+
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+
+from pqsite import sitedata
+from pqsite.render import PAGES
+from tests.test_sitedata import minimal_data_files, write_minimal_site
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def render(data_files):
+    with tempfile.TemporaryDirectory() as tmp:
+        site = sitedata.load(*write_minimal_site(Path(tmp), data_files))
+    pages = {}
+    for group in PAGES.values():
+        pages.update(group(site))
+    return pages
+
+
+class LevelsNoteTest(unittest.TestCase):
+    def test_about_has_both_notes_right_after_the_legend(self):
+        about = render(copy.deepcopy(minimal_data_files()))["about.html"]
+        legend, general, providers = about.index('id="legend"'), about.index('id="levels-note"'), about.index('id="providers-note"')
+        self.assertLess(legend, general)
+        self.assertLess(general, providers)
+        self.assertLess(providers, about.index("<h2>Sources</h2>"))
+        self.assertIn('href="#contact"', about[providers:about.index("<h2>Sources</h2>")])
+
+    def test_every_category_page_links_the_general_note(self):
+        site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=ROOT / "no-rank-file.json")
+        pages = PAGES["category"](site)
+        self.assertTrue(pages)
+        for path in pages:
+            with self.subTest(path=path):
+                self.assertIn("about.html#levels-note", pages[path])
+
+    def test_the_provider_note_follows_the_flag(self):
+        files = copy.deepcopy(minimal_data_files())
+        self.assertNotIn('class="provider-note"', render(files)["chains.html"])
+        files["categories/chains.json"]["provider"] = True
+        self.assertIn('class="provider-note"', render(files)["chains.html"])
+
+    def test_wallet_and_custody_categories_are_flagged_as_providers(self):
+        site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=ROOT / "no-rank-file.json")
+        for category_id in ("software-wallets", "hardware-wallets", "smart-wallets", "custody"):
+            with self.subTest(category=category_id):
+                self.assertIs(site.categories[category_id].get("provider"), True)
+
+
+if __name__ == "__main__":
+    unittest.main()

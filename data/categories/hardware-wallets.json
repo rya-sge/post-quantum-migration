@@ -1,6 +1,7 @@
 {
   "id": "hardware-wallets",
   "title": "Hardware wallets",
+  "provider": true,
   "intro": [
     "\"Post-quantum support\" in a hardware wallet mixes up three different things, and post-quantum signing of coins is only useful once each chain accepts it.",
     "Device integrity (secure boot, firmware signing, attestation): proves the device runs genuine firmware; long-lived devices need post-quantum roots of trust before Q-Day.",

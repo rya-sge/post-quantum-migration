@@ -236,9 +236,21 @@ def status_badge(level: str) -> str:
     )
 
 
-def legend_line(ctx: PageContext) -> str:
+def legend_line(ctx: PageContext, provider: bool = False) -> str:
+    """The legend, a link to the note that levels can be hard to tell apart and, on a provider category
+    (`"provider": true` in its JSON), the note that levels and placement may differ from the provider's own view."""
     badges = " ".join(status_badge(level) for level in LEGEND)
-    return f'<p class="legend">Legend: {badges} <a href="{ctx.link("about.html#legend")}">what they mean</a></p>'
+    line = (
+        f'<p class="legend">Legend: {badges} <a href="{ctx.link("about.html#legend")}">what they mean</a>. '
+        f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p>'
+    )
+    if provider:
+        line += (
+            '\n<p class="provider-note">Levels and placement are assigned from each provider\'s published material; '
+            "providers may classify themselves differently. Corrections with a source are welcome "
+            f'(<a href="{ctx.link("about.html#providers-note")}">About, providers</a>).</p>'
+        )
+    return line
 
 
 def coming_soon(what: str) -> str:

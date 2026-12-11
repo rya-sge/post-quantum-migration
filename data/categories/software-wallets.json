@@ -1,6 +1,7 @@
 {
   "id": "software-wallets",
   "title": "Software wallets",
+  "provider": true,
   "intro": "A chain can accept post-quantum signatures and still leave its users exposed until their wallet can create, back up and sign with the new keys. Wallets also decide how users move funds from exposed keys, and whether an address can be kept through the upgrade. Each wallet therefore has its own post-quantum timeline, separate from the chains it supports [[SW-006]].",
   "as_of": "2026-12-09",
   "layers": [

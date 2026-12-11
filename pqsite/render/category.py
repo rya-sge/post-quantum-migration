@@ -38,7 +38,7 @@ def _category_page(category_id: str, site: Site) -> str:
     sections = [
         _intro(category.get("intro", ""), site, ctx),
         f'<p class="as-of">Data as of {time_tag(category.get("as_of", ""))}.</p>',
-        legend_line(ctx),
+        legend_line(ctx, provider=bool(category.get("provider"))),
         _status_table(category_id, category, site, ctx),
         _rank_attribution(category_id, site, ctx),
         _details(category, site, ctx),

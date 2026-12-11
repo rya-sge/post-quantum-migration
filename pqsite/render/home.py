@@ -19,7 +19,8 @@ def render(site: Site) -> dict[str, str]:
         _intro(site, ctx),
         "<h2>Where each category stands</h2>",
         "<p>Each entry is counted once, at the most advanced status of its layers "
-        "(for blockchains, the better of accounts and consensus). The category page gives every layer.</p>",
+        "(for blockchains, the better of accounts and consensus). The category page gives every layer. "
+        f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p>',
         _overview_table(site, ctx),
         _more_links(ctx),
         _latest_news(site, ctx),

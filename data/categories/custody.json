@@ -1,6 +1,7 @@
 {
   "id": "custody",
   "title": "Custody, MPC and HSM",
+  "provider": true,
   "intro": "Institutions rarely hold keys in a wallet app: they use {{mpc}} platforms, hardware security modules ({{hsm|HSMs}}) or cloud key-management services. A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. MPC custody also needs new threshold protocols for each post-quantum signature family, which are still research [[CU-009]] [[CU-002]]. In January 2026 {{nist}} published its First Call for Multi-Party Threshold Schemes (IR 8214C) [[CU-043]]; its scope covers threshold signing for NIST-standardised signatures, ML-DSA, SLH-DSA and LMS/XMSS among them (FN-DSA only once standardised), complete submissions were due on 19 Oct 2026, and NIST promises no standard, only an initial report around 2027 [[CU-044]].",
   "as_of": "2026-12-11",
   "layers": [
