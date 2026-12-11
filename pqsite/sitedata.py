@@ -559,7 +559,8 @@ def _check_families(site: Site) -> list[Problem]:
             problems.append(error(where, f"group {family.get('group')!r} is not one of {', '.join(FAMILY_GROUPS)}"))
         if not family.get("description"):
             problems.append(error(where, "family without a description (D8)"))
-    for algo_id, algorithm in site.algorithms.items():
+    # Without families.json (already reported missing) every family would be unknown: say it once, not per algorithm.
+    for algo_id, algorithm in site.algorithms.items() if seen else ():
         if algorithm.get("family") not in seen:
             problems.append(error(f"algorithms.json#{algo_id}", f"family {algorithm.get('family')!r} is not an id of families.json"))
     return problems
