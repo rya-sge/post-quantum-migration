@@ -20,7 +20,7 @@ DATA_DIR = REPO_ROOT / "data"
 CONTENT_DIR = REPO_ROOT / "content"
 
 EXPECTED_ENTRY_COUNTS = {
-    "chains": 42,
+    "chains": 46,
     "oracles": 6,
     "bridges": 12,
     "hardware-wallets": 7,

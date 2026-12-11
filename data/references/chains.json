@@ -1123,5 +1123,68 @@
     "url": "https://docs.plume.org/plume/developers/finality",
     "kind": "official",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-126",
+    "title": "Quantus whitepaper v0.4.1",
+    "publisher": "Quantus",
+    "date": "2026-09-09",
+    "url": "https://www.quantus.com/whitepaper/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-127",
+    "title": "Quantus Weekly: Mainnet Is Live",
+    "publisher": "Quantus",
+    "date": "2026-09-16",
+    "url": "https://www.quantus.com/blog/weekly-update-09-16-2026/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-128",
+    "title": "abec node: genesis block (chaincfg/genesis.go)",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://github.com/pqabelian/abec/blob/HEAD/chaincfg/genesis.go",
+    "kind": "code",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-129",
+    "title": "PQRingCTX: post-quantum ring confidential transaction library",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://github.com/pqabelian/pqringctx",
+    "kind": "code",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-130",
+    "title": "Mochimo Cryptocurrency Engine (main-net), src/wots.h",
+    "publisher": "Mochimo (Adequate Systems)",
+    "date": "",
+    "url": "https://github.com/mochimodev/mochimo",
+    "kind": "code",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-131",
+    "title": "New Feature in Cellframe Wallet",
+    "publisher": "Cellframe",
+    "date": "2025-09-18",
+    "url": "https://cellframe.net/blog/new-feature-in-cellframe-wallet/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-132",
+    "title": "100 External Validators in the Backbone Mainnet",
+    "publisher": "Cellframe",
+    "date": "2025-05-15",
+    "url": "https://cellframe.net/blog/100-external-validators-in-the-backbone-mainnet/",
+    "kind": "official",
+    "accessed": "2026-12-11"
   }
 ]

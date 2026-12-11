@@ -2673,6 +2673,195 @@
         }
       ],
       "as_of": "2026-12-11"
+    },
+    {
+      "id": "quantus",
+      "name": "Quantus",
+      "url": "https://www.quantus.com",
+      "kind": "L1 (proof-of-work, post-quantum by design)",
+      "layers": {
+        "accounts": {
+          "level": "live",
+          "text": "{{ml-dsa|ML-DSA-65}} by default, ML-DSA-87 also supported, since mainnet genesis (9 Sep 2026) [[CH-126]] [[CH-127]]",
+          "refs": [
+            "CH-126",
+            "CH-127"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: proof-of-work",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
+      "today": [
+        "ml-dsa"
+      ],
+      "params": "ML-DSA-65 (default), ML-DSA-87; ML-KEM-768 for peer links",
+      "milestone": {
+        "text": "No milestone published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A chain built for post-quantum security: transactions are signed only with ML-DSA; the whitepaper (v0.4.1) makes ML-DSA-65 (NIST level 3) the wallet default and also supports ML-DSA-87 [[CH-126]]",
+          "refs": [
+            "CH-126"
+          ]
+        },
+        {
+          "text": "Mainnet went live with genesis on 9 Sep 2026; proof-of-work with a 12-second block target [[CH-127]]",
+          "refs": [
+            "CH-127"
+          ]
+        },
+        {
+          "text": "Peer-to-peer links use {{ml-kem|ML-KEM-768}} in a Noise pattern, with peer identity signed by ML-DSA-87 [[CH-126]]",
+          "refs": [
+            "CH-126"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "abelian",
+      "name": "Abelian",
+      "url": "https://pqabelian.io",
+      "kind": "L1 (proof-of-work, post-quantum by design)",
+      "layers": {
+        "accounts": {
+          "level": "live",
+          "text": "Lattice-based ring confidential transactions (PQRingCTX, a module-lattice scheme, not ML-DSA) since genesis (17 Apr 2022) [[CH-129]] [[CH-128]]",
+          "refs": [
+            "CH-129",
+            "CH-128"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: proof-of-work",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "params": "PQRingCTX (custom module-lattice linkable ring signature; Kyber as KEM); no NIST parameter set",
+      "milestone": {
+        "text": "No milestone published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A privacy chain built for post-quantum security: spends are authorised by a lattice-based linkable ring signature from the PQRingCTX library, with Kyber for key encapsulation; it is a custom scheme, not a NIST standard [[CH-129]]",
+          "refs": [
+            "CH-129"
+          ]
+        },
+        {
+          "text": "The node's genesis block is dated 17 Apr 2022 [[CH-128]]",
+          "refs": [
+            "CH-128"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "mochimo",
+      "name": "Mochimo",
+      "url": "https://mochimo.org",
+      "kind": "L1 (proof-of-work, post-quantum by design)",
+      "layers": {
+        "accounts": {
+          "level": "live",
+          "text": "Hash-based one-time signatures (WOTS+, derived from the {{xmss}} reference code) on mainnet [[CH-130]]",
+          "refs": [
+            "CH-130"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: proof-of-work",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "hash-based-other"
+      ],
+      "today": [
+        "hash-based-other"
+      ],
+      "params": "WOTS+ (n = 32, w = 16, 67 chains, SHA-256; 2,144-byte signatures)",
+      "milestone": {
+        "text": "No milestone published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A chain built for post-quantum security: its main-net engine signs with WOTS+, the one-time {{hash-based-signature|hash-based}} scheme inside XMSS (RFC 8391), so each key signs once [[CH-130]]",
+          "refs": [
+            "CH-130"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "cellframe",
+      "name": "Cellframe",
+      "url": "https://cellframe.net",
+      "kind": "L1 (post-quantum by design)",
+      "layers": {
+        "accounts": {
+          "level": "live",
+          "text": "Wallets sign with {{fn-dsa|Falcon}}, CRYSTALS-Dilithium ({{ml-dsa}}) or SPHINCS+ ({{slh-dsa}}); non-NIST schemes are being retired (Sep 2025) [[CH-131]]",
+          "refs": [
+            "CH-131"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Backbone mainnet runs with external validators [[CH-132]]; the validators' signature scheme is not published (searched 2026-12-11)",
+          "refs": [
+            "CH-132"
+          ]
+        }
+      },
+      "schemes": [
+        "fn-dsa",
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "fn-dsa",
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "params": "Falcon, CRYSTALS-Dilithium, SPHINCS+ (parameter sets not published)",
+      "milestone": {
+        "text": "No milestone published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A chain built for post-quantum security: Cellframe recommends Falcon, CRYSTALS-Dilithium and SPHINCS+ and asks users of older, non-NIST schemes (BLISS, Picnic, Tesla) to create a new wallet and move their funds [[CH-131]]",
+          "refs": [
+            "CH-131"
+          ]
+        },
+        {
+          "text": "The Backbone mainnet reached 100 external validators in May 2025 [[CH-132]]",
+          "refs": [
+            "CH-132"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
     }
   ],
   "gaps": [
