@@ -71,7 +71,9 @@ for each one is still needed.
    id of that file's prefix (`CH` chains, `OR` oracles, `BR` bridges, `HW`
    hardware wallets, `ST` stablecoins, `SW` software wallets, `SA`
    smart-contract wallets, `CU` custody, `RP` rollup proofs, `GU` guidance,
-   `TL` timeline, `AL` algorithms, `LE` learn, `TE` terms).
+   `TL` timeline, `AL` algorithms, `LE` learn, `TE` terms, `PR` privacy
+   protocols, `QC` quantum computers; the Quantum computers page reads
+   `data/quantum.json`).
 3. Cite it inside the text as `[[CH-012]]`, and list it in the cell's `refs`.
    `{{ml-dsa}}` adds the "?" help of a term from `data/terms.json`.
 4. Set the entry's `as_of` to the date you checked it (see below).
