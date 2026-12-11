@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from ..sitedata import CATEGORY_TITLES, Site
 from .base import PageContext, esc, html_plain_text, page, plain_text
+from .timeline import event_anchor
 
 PAGE_PATH = "search.html"
 SNIPPET_LENGTH = 160
@@ -115,7 +116,7 @@ def _timeline_items(site: Site) -> list[SearchItem]:
     events = sorted(site.timeline, key=lambda event: str(event.get("date", "")), reverse=True)
     return [
         SearchItem(f"{event.get('who', '')}, {event.get('date', '')}", "Timeline",
-                   _snippet(plain_text(event.get("what", ""), site)), f"timeline.html#m-{str(event.get('date', ''))[:7]}")
+                   _snippet(plain_text(event.get("what", ""), site)), f"timeline.html#{event_anchor(str(event.get('date', '')))}")
         for event in events
     ]
 

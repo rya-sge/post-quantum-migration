@@ -143,7 +143,9 @@ class SearchListTest(RealSiteCase):
         expected |= {("terms.html", term_id) for term_id in self.site.terms}
         expected |= {(f"learn/{lesson['slug']}.html", "") for lesson in self.site.lessons}
         expected |= {("guidance.html", f"g-{item['id']}") for item in self.site.guidance}
-        expected |= {("timeline.html", f"m-{str(event.get('date', ''))[:7]}") for event in self.site.timeline}
+        # D36 timeline periods: events before 2025 are grouped by year (y-YYYY), later ones by month (m-YYYY-MM).
+        dates = [str(event.get("date", "")) for event in self.site.timeline]
+        expected |= {("timeline.html", f"y-{d[:4]}" if d < "2025" else f"m-{d[:7]}") for d in dates}
         expected |= {("gaps.html", f"g-{category_id}") for category_id, category in self.site.categories.items() if category.get("gaps")}
         if self.site.gaps:
             expected.add(("gaps.html", "cross-category"))
