@@ -87,7 +87,7 @@
       "today": [],
       "milestone": {"text": "No official roadmap found (searched 2026-12-09)", "refs": []},
       "details": [
-        {"text": "Benchmark: BitBox02 Nova could produce {{hash-based-signature|hash-based post-quantum signatures}} in Blockstream Research's tests (Q3 2026) [[HW-003]].", "refs": ["HW-003"]}
+        {"text": "Benchmark: BitBox02 Nova could produce {{hash-based-signature|hash-based post-quantum signatures}} in Blockstream Research's tests (Q3 2026): five hash-based schemes, including a 324-byte signature from an earlier SHRINCS design [[HW-003]].", "refs": ["HW-003"]}
       ],
       "as_of": "2026-12-09"
     },

@@ -324,10 +324,12 @@
         }
       },
       "schemes": [
+        "ml-dsa",
+        "slh-dsa",
         "ml-kem"
       ],
       "today": [],
-      "params": "X25519 + ML-KEM hybrid (live). Today: chains validate ECDSA and EdDSA signatures.",
+      "params": "ML-DSA, SLH-DSA and ML-KEM, and hybrid modes, defined in its key-management policy; long-term backups rely on quantum-safe cryptography (algorithm not named).",
       "milestone": {
         "text": "Expects blockchains to migrate by or before 2029 (an expectation for chains, not a Taurus delivery date) [[CU-009]]",
         "date": "2029",

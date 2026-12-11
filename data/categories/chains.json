@@ -381,7 +381,7 @@
       "today": [
         "eddsa-ed25519"
       ],
-      "params": "Falcon-512, ML-DSA-44, SLH-DSA-SHA2-128s (recovery keys); Ax (hash-based, XMSS-like) for consensus votes; ML-KEM for validator links",
+      "params": "Falcon-512, ML-DSA-44 and SLH-DSA-128s in Solana's scheme comparison (recovery keys under several post-quantum schemes); Ax (hash-based, XMSS-like) for votes and Falcon-512 for transactions, blocks and gossip in Anza's prototype; ML-KEM for validator links",
       "milestone": {
         "text": "Phase 1 (assets) 31 Mar 2027; phase 2 (consensus) end 2027 [[CH-016]]",
         "date": "2027-03-31",
@@ -444,6 +444,12 @@
           "text": "Address model: the address is the Ed25519 public key, so keys are exposed from creation [[CH-019]]",
           "refs": [
             "CH-019"
+          ]
+        },
+        {
+          "text": "Solana's announcement plans recovery keys pre-registered under several post-quantum signature schemes, and compares Falcon-512 ({{fn-dsa}}), ML-DSA-44 ({{ml-dsa}}) and SLH-DSA-128s ({{slh-dsa}}) [[CH-016]]",
+          "refs": [
+            "CH-016"
           ]
         }
       ],
@@ -614,12 +620,10 @@
         }
       },
       "schemes": [
-        "ml-dsa",
-        "slh-dsa",
-        "hash-based-other"
+        "ml-dsa"
       ],
       "today": [],
-      "params": "ML-DSA, SLH-DSA; one-time keys (contingency)",
+      "params": "ML-DSA (tested on AlphaNet); one-time-key contingency (scheme not named)",
       "milestone": {
         "text": "2027 priority; detailed plan by end-2026 [[CH-028]]",
         "date": "2027",
