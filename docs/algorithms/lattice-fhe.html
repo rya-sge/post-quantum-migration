@@ -3,26 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>Lattice-based FHE · Post-quantum roadmap</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Blockchains, wallets, custody and infrastructure: what each project has published">
+<title>Lattice-based FHE · Post-quantum migration tracker</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../favicon-192.png">
 <link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="../index.html">Post-quantum roadmap</a>
-<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+<div class="brand-line">
+<a class="logo-link" href="https://rya-sge.github.io/access-denied/" target="_blank" rel="noopener noreferrer"><img class="logo" src="../logo-64.png" alt="" width="32" height="32"><span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden">The author's blog, access-denied (opens in a new tab)</span></a>
+<div class="brand-text">
+<a class="brand" href="../index.html">Post-quantum migration tracker</a>
+<p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
+</div>
+</div>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>Lattice-based FHE</h1>
 <p class="kind-of">Post-quantum scheme: Fully homomorphic encryption. <a href="../algorithms/index.html">All algorithms</a></p>
 <div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Also known as</th><td>TFHE</td></tr><tr><th scope="row">Standard</th><td>no NIST standard</td></tr><tr><th scope="row">Status</th><td>in production (Zama)</td></tr><tr><th scope="row">Used for</th><td>encryption (fully homomorphic)</td></tr></tbody></table></div>
+<h2 id="security-research">Security research</h2>
+<ul class="security-research"><li><time datetime="2024-08">2024-08</time> <span class="kind">paper</span> In CKKS, noise flooding sized from average-case rather than worst-case noise estimates does not stop key recovery: against OpenFHE the authors recover the secret key from one shared decryption output.<sup class="ref"><a href="#ref-AL-072" aria-label="Reference 1">[1]</a></sup></li><li><time datetime="2024">2024</time> <span class="kind">paper</span> Checri and co-authors show that the exact schemes BFV, BGV and TFHE are not IND-CPA-D secure in their basic form, with key-recovery attacks built on decryption failures, and that threshold variants need extra noise after partial decryption.<sup class="ref"><a href="#ref-AL-071" aria-label="Reference 2">[2]</a></sup></li><li><time datetime="2021">2021</time> <span class="kind">paper</span> Li and Micciancio recover CKKS secret keys from decryptions of computed results in several open-source libraries, and show that the usual IND-CPA notion does not capture security for approximate homomorphic encryption, leading to the stronger notion IND-CPA-D.<sup class="ref"><a href="#ref-AL-070" aria-label="Reference 3">[3]</a></sup></li></ul>
 <h2>In short</h2>
-<p>Fully homomorphic encryption lets a node compute on encrypted data without decrypting it; TFHE is a fast scheme for it based on the torus <sup class="ref"><a href="#ref-AL-017" aria-label="Reference 1">[1]</a></sup>. Its security rests on the learning-with-errors problem over lattices, so data it encrypts today is not known to be exposed to quantum attack <sup class="ref"><a href="#ref-AL-017" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-AL-018" aria-label="Reference 2">[2]</a></sup>. On this site it appears through Zama, whose confidential smart contracts use it; the signatures of the host chain remain a separate question.</p>
+<p>Fully homomorphic encryption lets a node compute on encrypted data without decrypting it; TFHE is a fast scheme for it based on the torus <sup class="ref"><a href="#ref-AL-017" aria-label="Reference 4">[4]</a></sup>. Its security rests on the learning-with-errors problem over lattices, so data it encrypts today is not known to be exposed to quantum attack <sup class="ref"><a href="#ref-AL-017" aria-label="Reference 4">[4]</a></sup> <sup class="ref"><a href="#ref-AL-018" aria-label="Reference 5">[5]</a></sup>. On this site it appears through Zama, whose confidential smart contracts use it; the signatures of the host chain remain a separate question.</p>
 <h2>Sizes</h2>
 <div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">note</th><td>keys and ciphertexts far larger than classical ones; they depend on the parameter set</td></tr></tbody></table></div>
 <h2>Who uses it</h2>
@@ -32,15 +45,19 @@
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
-<li id="ref-AL-017"><a href="https://eprint.iacr.org/2018/421" rel="noopener noreferrer">TFHE: Fast Fully Homomorphic Encryption over the Torus, IACR ePrint 2018/421</a>, Chillotti, Gama, Georgieva, Izabachène, 2018, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-017</span></li>
-<li id="ref-AL-018"><a href="https://docs.zama.org/tfhe-rs" rel="noopener noreferrer">TFHE-rs documentation</a>, Zama, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-018</span></li>
+<li id="ref-AL-072"><a href="https://www.usenix.org/conference/usenixsecurity24/presentation/guo" target="_blank" rel="noopener noreferrer">Key Recovery Attacks on Approximate Homomorphic Encryption with Non-Worst-Case Noise Flooding Countermeasures (Guo, Nabokov, Suvanto, Johansson), USENIX Security 2024<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, USENIX, 2024-08, <span class="kind kind-paper">paper</span>, accessed 2026-12-11 <span class="ref-id">AL-072</span></li>
+<li id="ref-AL-071"><a href="https://zenodo.org/records/14524538" target="_blank" rel="noopener noreferrer">On the practical CPAD security of &quot;exact&quot; and threshold FHE schemes and libraries (Checri, Sirdey, Boudguiga, Bultel), CRYPTO 2024<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, CEA List (Zenodo), 2024, <span class="kind kind-paper">paper</span>, accessed 2026-12-11 <span class="ref-id">AL-071</span></li>
+<li id="ref-AL-070"><a href="https://par.nsf.gov/servlets/purl/10340712" target="_blank" rel="noopener noreferrer">On the Security of Homomorphic Encryption on Approximate Numbers (Li, Micciancio), EUROCRYPT 2021<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, NSF Public Access Repository, 2021, <span class="kind kind-paper">paper</span>, accessed 2026-12-11 <span class="ref-id">AL-070</span></li>
+<li id="ref-AL-017"><a href="https://eprint.iacr.org/2018/421" target="_blank" rel="noopener noreferrer">TFHE: Fast Fully Homomorphic Encryption over the Torus, IACR ePrint 2018/421<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Chillotti, Gama, Georgieva, Izabachène, 2018, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-017</span></li>
+<li id="ref-AL-018"><a href="https://docs.zama.org/tfhe-rs" target="_blank" rel="noopener noreferrer">TFHE-rs documentation<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Zama, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-018</span></li>
 </ol>
 </section>
 </main>
 <footer class="site-footer">
-<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Snapshot: <time datetime="2026-12-11">11 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
-<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+<p class="contact-note">Something missing or wrong? Tell me on X: <a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">@ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
 </footer>
 </body>
 </html>

@@ -3,28 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>SHRINCS · Post-quantum roadmap</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Blockchains, wallets, custody and infrastructure: what each project has published">
+<title>SHRINCS · Post-quantum migration tracker</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../favicon-192.png">
 <link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="../index.html">Post-quantum roadmap</a>
-<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+<div class="brand-line">
+<a class="logo-link" href="https://rya-sge.github.io/access-denied/" target="_blank" rel="noopener noreferrer"><img class="logo" src="../logo-64.png" alt="" width="32" height="32"><span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden">The author's blog, access-denied (opens in a new tab)</span></a>
+<div class="brand-text">
+<a class="brand" href="../index.html">Post-quantum migration tracker</a>
+<p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
+</div>
+</div>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>SHRINCS</h1>
 <p class="kind-of">Post-quantum scheme: Hash-based signatures. <a href="../algorithms/index.html">All algorithms</a></p>
 <div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Standard</th><td>proposal (Delving Bitcoin design, 7 Dec 2026)</td></tr><tr><th scope="row">Status</th><td>proposed for Bitcoin; not standardised</td></tr><tr><th scope="row">Used for</th><td>signature (stateful, with stateless fallback)</td></tr></tbody></table></div>
+<h2 id="security-research">Security research</h2>
+<ul class="security-research"><li><time datetime="2026-08-26">26 August 2026</time> <span class="kind">blog post</span> The first SHRINCS draft warns that if a wallet reuses a state counter, anyone who saw both signatures can forge a new one, and lists a security proof among the work still missing.<sup class="ref"><a href="#ref-AL-075" aria-label="Reference 1">[1]</a></sup></li><li><time datetime="2025-12-05">5 December 2025</time> <span class="kind">paper</span> Kudinov and Nick show that capping the number of signatures per key, for example at 2^40, shrinks SPHINCS+-style signatures well below SLH-DSA&#x27;s, while security degrades as more signatures are made under one key, so the cap must hold.<sup class="ref"><a href="#ref-AL-014" aria-label="Reference 2">[2]</a></sup></li></ul>
 <h2>In short</h2>
-<p>SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin&#x27;s needs <sup class="ref"><a href="#ref-AL-014" aria-label="Reference 1">[1]</a></sup>. It has two paths: a compact stateful path, with signatures as small as 548 bytes for signers that can reliably manage state, and a stateless fallback derived from SLH-DSA, whose signing and verification match the FIPS 205 algorithms, with signatures up to 5,777 bytes <sup class="ref"><a href="#ref-AL-015" aria-label="Reference 2">[2]</a></sup>. A signer using the compact path must keep state and never reuse a one-time key <sup class="ref"><a href="#ref-AL-015" aria-label="Reference 2">[2]</a></sup>. The 7 Dec 2026 &quot;Design for a Bitcoin cryptography upgrade&quot; makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 <sup class="ref"><a href="#ref-AL-015" aria-label="Reference 2">[2]</a></sup>. It is not a NIST standard.</p>
+<p>SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin&#x27;s needs <sup class="ref"><a href="#ref-AL-014" aria-label="Reference 2">[2]</a></sup>. It has two paths: a compact stateful path, with signatures as small as 548 bytes for signers that can reliably manage state, and a stateless fallback that uses the <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">FIPS 205<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> algorithms with a parameter set outside <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">FIPS 205<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>; its signatures go up to 5,777 bytes, below the 7,856 bytes of the smallest <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">FIPS 205<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> parameter set <sup class="ref"><a href="#ref-AL-015" aria-label="Reference 3">[3]</a></sup>. A signer using the compact path must keep state and never reuse a one-time key <sup class="ref"><a href="#ref-AL-015" aria-label="Reference 3">[3]</a></sup>. The 7 Dec 2026 &quot;Design for a Bitcoin cryptography upgrade&quot; makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 <sup class="ref"><a href="#ref-AL-015" aria-label="Reference 3">[3]</a></sup>. It is not a NIST standard.</p>
 <h2>Sizes</h2>
-<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">stateful path</th><td>signatures as small as 548 B</td></tr><tr><th scope="row">stateless fallback</th><td>signatures up to 5,777 B (SLH-DSA-SHA2-128s: 7,856 B)</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">stateful path</th><td>signatures as small as 548 B</td></tr><tr><th scope="row">largest signature</th><td>up to 5,777 B (smallest [[std:fips-205]] set, SLH-DSA-SHA2-128s: 7,856 B)</td></tr></tbody></table></div>
 <h2>Who uses it</h2>
 <p>3 entries on this site use it, test it or plan to use it, from the status data.</p>
 <h3><a href="../chains.html">Blockchains</a></h3>
@@ -34,15 +47,17 @@
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
-<li id="ref-AL-014"><a href="https://eprint.iacr.org/2025/2203" rel="noopener noreferrer">Hash-Based Signature Schemes for Bitcoin (Kudinov, Nick), IACR ePrint 2025/2203</a>, Blockstream Research, 2025-12-05, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-014</span></li>
-<li id="ref-AL-015"><a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" rel="noopener noreferrer">Design for a Bitcoin cryptography upgrade</a>, Delving Bitcoin (Bitcoin developers), 2026-12-07, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-015</span></li>
+<li id="ref-AL-075"><a href="https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8" target="_blank" rel="noopener noreferrer">SHRINCS: an efficient hash-based signature scheme for Bitcoin (first draft), bitcoindev mailing list<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, SHRINCS Working Group (conduition), 2026-08-26, <span class="kind kind-third-party">third party</span>, accessed 2026-12-11 <span class="ref-id">AL-075</span></li>
+<li id="ref-AL-014"><a href="https://eprint.iacr.org/2025/2203" target="_blank" rel="noopener noreferrer">Hash-Based Signature Schemes for Bitcoin (Kudinov, Nick), IACR ePrint 2025/2203<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Blockstream Research, 2025-12-05, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-014</span></li>
+<li id="ref-AL-015"><a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" target="_blank" rel="noopener noreferrer">Design for a Bitcoin cryptography upgrade<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Delving Bitcoin (Bitcoin developers), 2026-12-07, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">AL-015</span></li>
 </ol>
 </section>
 </main>
 <footer class="site-footer">
-<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Snapshot: <time datetime="2026-12-11">11 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
-<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+<p class="contact-note">Something missing or wrong? Tell me on X: <a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">@ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
 </footer>
 </body>
 </html>

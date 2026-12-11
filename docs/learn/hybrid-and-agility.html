@@ -3,19 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>Hybrid signatures and crypto-agility · Post-quantum roadmap</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Blockchains, wallets, custody and infrastructure: what each project has published">
+<title>Hybrid signatures and crypto-agility · Post-quantum migration tracker</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../favicon-192.png">
 <link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="../index.html">Post-quantum roadmap</a>
-<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+<div class="brand-line">
+<a class="logo-link" href="https://rya-sge.github.io/access-denied/" target="_blank" rel="noopener noreferrer"><img class="logo" src="../logo-64.png" alt="" width="32" height="32"><span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden">The author's blog, access-denied (opens in a new tab)</span></a>
+<div class="brand-text">
+<a class="brand" href="../index.html">Post-quantum migration tracker</a>
+<p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
+</div>
+</div>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>Hybrid signatures and crypto-agility</h1>
@@ -63,7 +74,7 @@ November 2026 research: build crypto-agility into systems now <sup class="ref"><
 <li>When the protocol fixes one signature scheme for every account, changing it takes a <span class="term">hard fork<button type="button" class="help" popovertarget="t-hard-fork-5" aria-label="What is Hard fork?">?</button><a class="help-link" href="../terms.html#hard-fork" aria-label="What is Hard fork?">?</a><span popover id="t-hard-fork-5" class="help-pop"><strong>Hard fork</strong>: A protocol upgrade that every node must adopt, as older nodes reject the new rules. <a href="../terms.html#hard-fork">more</a></span></span> and a migration
 of every user.</li>
 <li>With <span class="term">account abstraction<button type="button" class="help" popovertarget="t-account-abstraction-6" aria-label="What is Account abstraction?">?</button><a class="help-link" href="../terms.html#account-abstraction" aria-label="What is Account abstraction?">?</a><span popover id="t-account-abstraction-6" class="help-pop"><strong>Account abstraction</strong>: Letting accounts define their own validation logic, so they can change signature scheme without a protocol change. <a href="../terms.html#account-abstraction">more</a></span></span>, an account's own code decides how to check its signatures, so a <span class="term">smart account<button type="button" class="help" popovertarget="t-smart-account-7" aria-label="What is Smart account?">?</button><a class="help-link" href="../terms.html#smart-account" aria-label="What is Smart account?">?</a><span popover id="t-smart-account-7" class="help-pop"><strong>Smart account</strong>: An account controlled by a smart contract, which can set its own rules for checking signatures. <a href="../terms.html#smart-account">more</a></span></span> can
-switch to a post-quantum scheme, or to a hybrid, on its own schedule. ERC-4337 brought this model to Ethereum without
+switch to a post-quantum scheme, or to a hybrid, on its own schedule. <a href="https://ercs.ethereum.org/ERCS/erc-4337" target="_blank" rel="noopener noreferrer">ERC-4337<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> brought this model to Ethereum without
 a protocol change <sup class="ref"><a href="#ref-LE-011" aria-label="Reference 7">[7]</a></sup>.</li>
 <li>Chains that add new schemes as <span class="term">precompile<button type="button" class="help" popovertarget="t-precompile-8" aria-label="What is Precompile?">?</button><a class="help-link" href="../terms.html#precompile" aria-label="What is Precompile?">?</a><span popover id="t-precompile-8" class="help-pop"><strong>Precompile</strong>: A function built into a blockchain&#x27;s virtual machine at a fixed address, cheaper than the same code in a contract. <a href="../terms.html#precompile">more</a></span></span> functions, or as new account types, can offer several schemes side
 by side and retire one later.</li>
@@ -80,20 +91,21 @@ a hybrid really mixes different assumptions.</p>
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
-<li id="ref-LE-009"><a href="https://datatracker.ietf.org/doc/draft-ietf-pquip-hybrid-signature-spectrums/" rel="noopener noreferrer">Hybrid signature spectrums (Internet-Draft, draft-ietf-pquip-hybrid-signature-spectrums)</a>, IETF PQUIP working group, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">LE-009</span></li>
-<li id="ref-GU-005"><a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener noreferrer">FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)</a>, NIST, 2024-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-005</span></li>
-<li id="ref-GU-006"><a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener noreferrer">FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)</a>, NIST, 2024-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-006</span></li>
-<li id="ref-TL-004"><a href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG statement 1: initial assessment</a>, Cryptography Incident Review Group (CIRG), 2026-11-30, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">TL-004</span></li>
-<li id="ref-LE-010"><a href="https://csrc.nist.gov/pubs/cswp/39/ipd" rel="noopener noreferrer">CSWP 39: Considerations for Achieving Cryptographic Agility (initial public draft)</a>, NIST, 2025-03, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-010</span></li>
-<li id="ref-GU-015"><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" rel="noopener noreferrer">NCSC statement on recent post-quantum cryptography research</a>, UK NCSC, 2026-12-01, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-015</span></li>
-<li id="ref-LE-011"><a href="https://eips.ethereum.org/EIPS/eip-4337" rel="noopener noreferrer">ERC-4337: Account Abstraction Using Alt Mempool</a>, Ethereum Improvement Proposals, 2021-09-29, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-011</span></li>
+<li id="ref-LE-009"><a href="https://datatracker.ietf.org/doc/draft-ietf-pquip-hybrid-signature-spectrums/" target="_blank" rel="noopener noreferrer">Hybrid signature spectrums (Internet-Draft, draft-ietf-pquip-hybrid-signature-spectrums)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, IETF PQUIP working group, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">LE-009</span></li>
+<li id="ref-GU-005"><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, NIST, 2024-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-005</span></li>
+<li id="ref-GU-006"><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, NIST, 2024-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-006</span></li>
+<li id="ref-TL-004"><a href="https://cirg.org/statements/1/" target="_blank" rel="noopener noreferrer">CIRG statement 1: initial assessment<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Cryptography Incident Review Group (CIRG), 2026-11-30, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">TL-004</span></li>
+<li id="ref-LE-010"><a href="https://csrc.nist.gov/pubs/cswp/39/ipd" target="_blank" rel="noopener noreferrer">CSWP 39: Considerations for Achieving Cryptographic Agility (initial public draft)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, NIST, 2025-03, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-010</span></li>
+<li id="ref-GU-015"><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" target="_blank" rel="noopener noreferrer">NCSC statement on recent post-quantum cryptography research<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, UK NCSC, 2026-12-01, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-015</span></li>
+<li id="ref-LE-011"><a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">ERC-4337: Account Abstraction Using Alt Mempool<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Ethereum Improvement Proposals, 2021-09-29, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-011</span></li>
 </ol>
 </section>
 </main>
 <footer class="site-footer">
-<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Snapshot: <time datetime="2026-12-11">11 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
-<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+<p class="contact-note">Something missing or wrong? Tell me on X: <a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">@ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
 </footer>
 </body>
 </html>

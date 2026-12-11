@@ -3,19 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>Privacy · Post-quantum roadmap</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Blockchains, wallets, custody and infrastructure: what each project has published">
+<title>Privacy · Post-quantum migration tracker</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="index.html">Post-quantum roadmap</a>
-<nav class="main-nav" aria-label="Sections"><ul><li><a href="index.html">Status</a></li><li><a href="learn/index.html">Learn</a></li><li><a href="algorithms/index.html">Algorithms</a></li><li><a href="terms.html">Terms</a></li><li><a href="gaps.html">Gaps</a></li><li><a href="references.html">References</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="about.html">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="chains.html">Blockchains</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="custody.html">Custody, MPC and HSM</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li><li><a href="guidance.html">Guidance</a></li><li><a href="timeline.html">Timeline</a></li></ul></nav>
+<div class="brand-line">
+<a class="logo-link" href="https://rya-sge.github.io/access-denied/" target="_blank" rel="noopener noreferrer"><img class="logo" src="logo-64.png" alt="" width="32" height="32"><span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden">The author's blog, access-denied (opens in a new tab)</span></a>
+<div class="brand-text">
+<a class="brand" href="index.html">Post-quantum migration tracker</a>
+<p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
+</div>
+</div>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="index.html">Status</a></li><li><a href="learn/index.html">Learn</a></li><li><a href="algorithms/index.html">Algorithms</a></li><li><a href="terms.html">Terms</a></li><li><a href="gaps.html">Gaps</a></li><li><a href="references.html">References</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="search.html">Search</a></li><li><a href="about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="chains.html">Blockchains</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="smart-wallets.html">Smart-contract wallets</a></li><li><a href="custody.html">Custody, MPC and HSM</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li><li><a href="guidance.html">Guidance</a></li><li><a href="timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>Privacy</h1>
@@ -25,26 +36,31 @@
 <li>No cookies.</li>
 <li>No browser storage of any kind.</li>
 <li>No analytics, no tracking pixels, no advertising.</li>
-<li>No request to any other host: fonts, styles and images all come from this site, and the pages run no script.
+<li>No request to any other host: fonts, styles, images and the one script all come from this site.
 A Content Security Policy in every page tells your browser to block anything else.</li>
 <li>No comment section and no form.</li>
 </ul>
+<h2>The one script</h2>
+<p>The pages run one small script, <code>site.js</code>, served by this site. It filters the list on the
+search page and sorts the status tables when you click a heading. It sends nothing and stores nothing: it makes
+no network request and uses no cookie or browser storage. Every page reads and works without it.</p>
 <h2>The host</h2>
 <p>The pages are served by GitHub Pages, run by GitHub, Inc. As the host, GitHub receives the data every web
 request carries, including your IP address, and logs visitors' IP addresses for security purposes.
-See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection" rel="noopener noreferrer">GitHub Pages: data collection</a> and
-<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">the GitHub General Privacy Statement</a>.</p>
+See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection" target="_blank" rel="noopener noreferrer">GitHub Pages: data collection<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> and
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">the GitHub General Privacy Statement<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
 <h2>Links to other sites</h2>
 <p>Links to sources and profiles are plain links: nothing is loaded from those sites until you follow one,
 and your browser is asked to send them no referrer. Once there, their own privacy policy applies.</p>
 <h2>Contact</h2>
 <p>Write to the author through their profiles:</p>
-<ul><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+<ul><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
 </main>
 <footer class="site-footer">
-<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Snapshot: <time datetime="2026-12-11">11 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
-<ul class="footer-links"><li><a href="privacy.html">Privacy</a></li><li><a href="about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+<p class="contact-note">Something missing or wrong? Tell me on X: <a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">@ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+<ul class="footer-links"><li><a href="privacy.html">Privacy</a></li><li><a href="about.html">About</a></li><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
 </footer>
 </body>
 </html>

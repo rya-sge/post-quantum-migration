@@ -3,19 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>What is exposed on chain · Post-quantum roadmap</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Blockchains, wallets, custody and infrastructure: what each project has published">
+<title>What is exposed on chain · Post-quantum migration tracker</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../favicon-192.png">
 <link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="../index.html">Post-quantum roadmap</a>
-<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+<div class="brand-line">
+<a class="logo-link" href="https://rya-sge.github.io/access-denied/" target="_blank" rel="noopener noreferrer"><img class="logo" src="../logo-64.png" alt="" width="32" height="32"><span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden">The author's blog, access-denied (opens in a new tab)</span></a>
+<div class="brand-text">
+<a class="brand" href="../index.html">Post-quantum migration tracker</a>
+<p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
+</div>
+</div>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>What is exposed on chain</h1>
@@ -44,7 +55,7 @@ start.</li>
 </ul>
 
 <p>Bitcoin developers are discussing new output types that keep keys hidden and allow post-quantum signatures, such
-as BIP-360 <sup class="ref"><a href="#ref-CH-073" aria-label="Reference 3">[3]</a></sup>. The <a href="../chains.html">blockchains page</a> follows where they stand.</p>
+as <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener noreferrer">BIP-360<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> <sup class="ref"><a href="#ref-CH-073" aria-label="Reference 3">[3]</a></sup>. The <a href="../chains.html">blockchains page</a> follows where they stand.</p>
 
 <h2>Account chains: the first transaction reveals the key</h2>
 
@@ -86,19 +97,20 @@ encrypted data.</p>
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
-<li id="ref-LE-003"><a href="https://developer.bitcoin.org/devguide/transactions.html" rel="noopener noreferrer">Bitcoin developer guide: transactions (P2PK and P2PKH scripts)</a>, Bitcoin.org, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-003</span></li>
-<li id="ref-LE-004"><a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki" rel="noopener noreferrer">BIP-341: Taproot, SegWit version 1 spending rules</a>, Bitcoin Improvement Proposals, 2020-01-19, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-004</span></li>
-<li id="ref-CH-073"><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" rel="noopener noreferrer">BIP-360: Pay-to-Merkle-Root</a>, Bitcoin BIPs repository, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">CH-073</span></li>
-<li id="ref-LE-005"><a href="https://ethereum.org/en/developers/docs/accounts/" rel="noopener noreferrer">Ethereum accounts (developer documentation)</a>, ethereum.org, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-005</span></li>
-<li id="ref-LE-006"><a href="https://solana.com/docs/core/accounts" rel="noopener noreferrer">Solana accounts (core concepts)</a>, Solana Foundation, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-006</span></li>
-<li id="ref-LE-007"><a href="https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901" rel="noopener noreferrer">How to hard-fork to save most users&#x27; funds in a quantum emergency</a>, Vitalik Buterin, Ethereum Research forum, 2024-03-09, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">LE-007</span></li>
+<li id="ref-LE-003"><a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener noreferrer">Bitcoin developer guide: transactions (P2PK and P2PKH scripts)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Bitcoin.org, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-003</span></li>
+<li id="ref-LE-004"><a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki" target="_blank" rel="noopener noreferrer">BIP-341: Taproot, SegWit version 1 spending rules<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Bitcoin Improvement Proposals, 2020-01-19, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-004</span></li>
+<li id="ref-CH-073"><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener noreferrer">BIP-360: Pay-to-Merkle-Root<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Bitcoin BIPs repository, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">CH-073</span></li>
+<li id="ref-LE-005"><a href="https://ethereum.org/en/developers/docs/accounts/" target="_blank" rel="noopener noreferrer">Ethereum accounts (developer documentation)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, ethereum.org, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-005</span></li>
+<li id="ref-LE-006"><a href="https://solana.com/docs/core/accounts" target="_blank" rel="noopener noreferrer">Solana accounts (core concepts)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Solana Foundation, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">LE-006</span></li>
+<li id="ref-LE-007"><a href="https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901" target="_blank" rel="noopener noreferrer">How to hard-fork to save most users&#x27; funds in a quantum emergency<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Vitalik Buterin, Ethereum Research forum, 2024-03-09, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">LE-007</span></li>
 </ol>
 </section>
 </main>
 <footer class="site-footer">
-<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Snapshot: <time datetime="2026-12-11">11 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
-<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+<p class="contact-note">Something missing or wrong? Tell me on X: <a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">@ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
 </footer>
 </body>
 </html>

@@ -3,19 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>Bridges, oracles, wallets, custody and provers: separate dependencies · Post-quantum roadmap</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Blockchains, wallets, custody and infrastructure: what each project has published">
+<title>Bridges, oracles, wallets, custody and provers: separate dependencies · Post-quantum migration tracker</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../favicon-192.png">
 <link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="../index.html">Post-quantum roadmap</a>
-<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../about.html">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+<div class="brand-line">
+<a class="logo-link" href="https://rya-sge.github.io/access-denied/" target="_blank" rel="noopener noreferrer"><img class="logo" src="../logo-64.png" alt="" width="32" height="32"><span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden">The author's blog, access-denied (opens in a new tab)</span></a>
+<div class="brand-text">
+<a class="brand" href="../index.html">Post-quantum migration tracker</a>
+<p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
+</div>
+</div>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../accounts.html">Accounts</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>Bridges, oracles, wallets, custody and provers: separate dependencies</h1>
@@ -79,19 +90,20 @@ The <a href="../gaps.html">gaps page</a> collects the links that have no publish
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
-<li id="ref-BR-016"><a href="https://crypto.news/can-a-quantum-safe-blockchain-still-depend-on-a-vulnerable-bridge/" rel="noopener noreferrer">Can a quantum-safe blockchain still depend on a vulnerable bridge?</a>, crypto.news, 2026-12, <span class="kind kind-media">media</span>, accessed 2026-12-09 <span class="ref-id">BR-016</span></li>
-<li id="ref-ST-004"><a href="https://developers.circle.com/cctp/references/attestation-verification" rel="noopener noreferrer">CCTP attestation verification</a>, Circle Developer Docs, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">ST-004</span></li>
-<li id="ref-OR-001"><a href="https://blog.chain.link/post-quantum-security/" rel="noopener noreferrer">Chainlink&#x27;s Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats</a>, Chainlink, 2026-12-07, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">OR-001</span></li>
-<li id="ref-HW-002"><a href="https://trezor.io/guides/trezor-devices/trezor-safe-7/the-first-quantum-ready-hardware-wallet" rel="noopener noreferrer">Trezor Safe 7: the first quantum-ready hardware wallet</a>, Trezor, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">HW-002</span></li>
-<li id="ref-CU-003"><a href="https://s21.q4cdn.com/773293151/files/doc_news/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian-2026.pdf" rel="noopener noreferrer">BitGo and Silence Laboratories Complete First Post-Quantum MPC Transaction Simulation by a Regulated Custodian</a>, BitGo, 2026-05-26, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">CU-003</span></li>
-<li id="ref-BR-001"><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" rel="noopener noreferrer">BN254 security warning</a>, Ethereum Foundation, 2026-12-06, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">BR-001</span></li>
+<li id="ref-BR-016"><a href="https://crypto.news/can-a-quantum-safe-blockchain-still-depend-on-a-vulnerable-bridge/" target="_blank" rel="noopener noreferrer">Can a quantum-safe blockchain still depend on a vulnerable bridge?<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, crypto.news, 2026-12, <span class="kind kind-media">media</span>, accessed 2026-12-09 <span class="ref-id">BR-016</span></li>
+<li id="ref-ST-004"><a href="https://developers.circle.com/cctp/references/attestation-verification" target="_blank" rel="noopener noreferrer">CCTP attestation verification<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Circle Developer Docs, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">ST-004</span></li>
+<li id="ref-OR-001"><a href="https://chain.link/blog/post-quantum-security" target="_blank" rel="noopener noreferrer">Chainlink&#x27;s Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Chainlink, 2026-12-07, <span class="kind kind-official">official</span>, accessed 2026-12-10 <span class="ref-id">OR-001</span></li>
+<li id="ref-HW-002"><a href="https://trezor.io/guides/trezor-devices/trezor-safe-7/the-first-quantum-ready-hardware-wallet" target="_blank" rel="noopener noreferrer">Trezor Safe 7: the first quantum-ready hardware wallet<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Trezor, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">HW-002</span></li>
+<li id="ref-CU-003"><a href="https://s21.q4cdn.com/773293151/files/doc_news/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian-2026.pdf" target="_blank" rel="noopener noreferrer">BitGo and Silence Laboratories Complete First Post-Quantum MPC Transaction Simulation by a Regulated Custodian<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, BitGo, 2026-05-26, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">CU-003</span></li>
+<li id="ref-BR-001"><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener noreferrer">BN254 security warning<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Ethereum Foundation, 2026-12-06, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">BR-001</span></li>
 </ol>
 </section>
 </main>
 <footer class="site-footer">
-<p>Snapshot: <time datetime="2026-12-10">10 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Snapshot: <time datetime="2026-12-11">11 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
-<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" rel="noopener noreferrer">X: @ADCDIII</a></li><li><a href="https://www.linkedin.com/in/ryan-sge" rel="noopener noreferrer">LinkedIn: ryan-sge</a></li></ul>
+<p class="contact-note">Something missing or wrong? Tell me on X: <a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">@ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
 </footer>
 </body>
 </html>
