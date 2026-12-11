@@ -1234,7 +1234,7 @@
   },
   {
     "id": "CH-138",
-    "title": "EIP-8530: Post-Quantum Consensus Signatures (Draft)",
+    "title": "EIP-8530: Post-Quantum Consensus Signatures (Draft, last changed 2026-12-03)",
     "publisher": "Ethereum (Traglia, Kalinin, Wedderburn, Potuz)",
     "date": "2026-12-03",
     "url": "https://eips.ethereum.org/EIPS/eip-8530",
@@ -1270,7 +1270,7 @@
   },
   {
     "id": "CH-142",
-    "title": "EIP-8483: Post-Quantum Material Registration (Draft)",
+    "title": "EIP-8483: Post-Quantum Material Registration (Draft, last changed 2026-12-10)",
     "publisher": "Ethereum (Potuz, Traglia, Hagopian)",
     "date": "2026-11-02",
     "url": "https://eips.ethereum.org/EIPS/eip-8483",
@@ -1279,16 +1279,16 @@
   },
   {
     "id": "CH-143",
-    "title": "EIP-8141: Frame Transaction (Draft)",
+    "title": "EIP-8141: Frame Transaction (Draft, as of 2026-12-11)",
     "publisher": "Ethereum (Buterin, lightclient, Lange et al.)",
-    "date": "",
+    "date": "2026-01-29",
     "url": "https://eips.ethereum.org/EIPS/eip-8141",
     "kind": "official",
     "accessed": "2026-12-11"
   },
   {
     "id": "CH-144",
-    "title": "EIP-8502: Dynamic individual consolidation incentive (Draft)",
+    "title": "EIP-8502: Dynamic individual consolidation incentive (Draft, last changed 2026-11-23)",
     "publisher": "Ethereum (Anders Elowsson)",
     "date": "2026-11-18",
     "url": "https://eips.ethereum.org/EIPS/eip-8502",
@@ -1302,6 +1302,15 @@
     "date": "2026-12-06",
     "url": "https://ethlabs.org/writings/pqai-accounts-today.html",
     "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-160",
+    "title": "Update EIP-8141: follow the leanSPHINCS of ethereum/lean-sphincs (commit 2a8d5a46)",
+    "publisher": "ethereum/EIPs (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/ethereum/EIPs/commit/2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+    "kind": "official",
     "accessed": "2026-12-11"
   }
 ]

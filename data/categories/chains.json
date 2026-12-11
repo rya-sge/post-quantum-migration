@@ -1236,9 +1236,10 @@
           ]
         },
         {
-          "text": "[[std:eip-8141]] frame transactions define built-in verifiers at 3,000 gas for secp256k1, 6,900 for P-256 and 13,200 for leanSPHINCS (7,740-byte signatures) [[CH-143]]; meanwhile an [[std:erc-4337]] account for leanSPHINCS, ready within a month or two before Hegotá, is being explored by the EF, Ethlabs and core developers [[CH-145]]",
+          "text": "[[std:eip-8141]] frame transactions define two built-in verifiers, as of 2026-12-11: secp256k1 at 3,000 gas and leanSPHINCS at 21,200 gas (a 36-byte public key and a 5,646-byte signature; the key is the Keccak-256 hash of the public key); the 11 Dec revision removed the P-256 verifier of the earlier draft [[CH-143]] [[CH-160]]; meanwhile an [[std:erc-4337]] account for leanSPHINCS, ready within a month or two before Hegotá, is being explored by the EF, Ethlabs and core developers [[CH-145]]",
           "refs": [
             "CH-143",
+            "CH-160",
             "CH-145"
           ]
         },
