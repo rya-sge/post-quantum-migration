@@ -421,5 +421,230 @@
     "url": "https://developer.aleo.org/concepts/accounts",
     "kind": "official",
     "accessed": "2026-12-09"
+  },
+  {
+    "id": "AL-048",
+    "title": "Quantum resource estimates for computing elliptic curve discrete logarithms (Roetteler, Naehrig, Svore, Lauter), arXiv 1706.06752",
+    "publisher": "Microsoft Research (arXiv)",
+    "date": "2017-06-21",
+    "url": "https://arxiv.org/abs/1706.06752",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-049",
+    "title": "ECDSA.Fail: Open Autoresearch for Optimizing Elliptic-Curve Point Addition in Shor's Algorithm (Long et al.), arXiv 2609.09582",
+    "publisher": "arXiv",
+    "date": "2026-09-09",
+    "url": "https://arxiv.org/abs/2609.09582",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-050",
+    "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Gidney, Ekerå), arXiv 1905.09749",
+    "publisher": "arXiv",
+    "date": "2019-05-23",
+    "url": "https://arxiv.org/abs/1905.09749",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-051",
+    "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits (Gidney), arXiv 2505.15917",
+    "publisher": "arXiv",
+    "date": "2025-05-21",
+    "url": "https://arxiv.org/abs/2505.15917",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-052",
+    "title": "ed25519-unsafe-libs: Double Public Key Signing Function Oracle Attack on Ed25519",
+    "publisher": "Mysten Labs",
+    "date": "2023-05-04",
+    "url": "https://github.com/MystenLabs/ed25519-unsafe-libs",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-053",
+    "title": "Grafting Trees: a Fault Attack against the SPHINCS framework (Castelnovi, Martinelli, Prest), PQCrypto 2018, author's copy",
+    "publisher": "Thales (T. Prest)",
+    "date": "2018",
+    "url": "https://tprest.github.io/pdf/pub/grafting-trees.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-054",
+    "title": "Breaking Category Five SPHINCS+ with SHA-256 (Perlner, Kelsey, Cooper), PQCrypto 2022",
+    "publisher": "NIST",
+    "date": "2022-09-28",
+    "url": "https://csrc.nist.gov/pubs/conference/2022/09/28/breaking-category-five-sphincs-with-sha256/final",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-055",
+    "title": "The Quantum Resistant Ledger, go-qrllib Library, Code Review: Final Comprehensive Report with Fix Review",
+    "publisher": "Trail of Bits",
+    "date": "2026-07",
+    "url": "https://github.com/trailofbits/publications/blob/42b4b8b58194568759c7e8416d18e86d82524472/reviews/2026-07-thequantumresistantledger-go-qrlliblibrarysecurityreview.pdf",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-056",
+    "title": "On Reed-Solomon Proximity Gaps Conjectures (Crites, Stewart), IACR ePrint 2025/2046",
+    "publisher": "Crites, Stewart (Web3 Foundation)",
+    "date": "2025-12-19",
+    "url": "https://eprint.iacr.org/2025/2046",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-057",
+    "title": "Counterexamples to Beyond-Johnson Proximity Gaps over Binary Fields (Dao, Kominers, Thaler, Zheng), IACR ePrint 2026/2424",
+    "publisher": "Dao, Kominers, Thaler, Zheng",
+    "date": "2026-11-02",
+    "url": "https://eprint.iacr.org/2026/2424",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-058",
+    "title": "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations (Bernstein et al.), TCHES 2025",
+    "publisher": "KyberSlash authors",
+    "date": "2025-01-15",
+    "url": "https://kyberslash.cr.yp.to/papers.html",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-059",
+    "title": "CVE-2024-37880: timing side channel in the Kyber reference implementation compiled by Clang (Clangover)",
+    "publisher": "NIST NVD",
+    "date": "2024-06-10",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37880",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-060",
+    "title": "clangover: proof of concept for the Clang-introduced branch in ML-KEM",
+    "publisher": "Antoon Purnal (PQShield)",
+    "date": "2024-06",
+    "url": "https://github.com/antoonpurnal/clangover",
+    "kind": "code",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-061",
+    "title": "The Hidden Risk of Side-Channel Attacks on Post Quantum Cryptography",
+    "publisher": "Ledger Donjon",
+    "date": "2026-04-29",
+    "url": "https://www.ledger.com/blog-risk-side-channel-attacks-post-quantum-cryptography",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-062",
+    "title": "Single-Trace Side-Channel Attacks on CRYSTALS-Dilithium: Myth or Reality? (Wang, Ngo, Gärtner, Dubrova), NIST Fifth PQC Standardization Conference",
+    "publisher": "KTH (NIST conference paper)",
+    "date": "2024-04",
+    "url": "https://csrc.nist.gov/csrc/media/Events/2024/fifth-pqc-standardization-conference/documents/papers/single-trace-side-channel-attacks.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-063",
+    "title": "FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks (Karabulut, Aysu), NIST presentation",
+    "publisher": "NC State (NIST CSRC)",
+    "date": "2022-11-29",
+    "url": "https://csrc.nist.gov/presentations/2022/falcon-down",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-064",
+    "title": "FIPS 206: FN-DSA (Falcon), status update (Perlner), Sixth PQC Standardization Conference",
+    "publisher": "NIST",
+    "date": "2025-09-25",
+    "url": "https://csrc.nist.gov/Presentations/2025/fips-206-fn-dsa-(falcon)",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-065",
+    "title": "When Masking Multiplication Isn't Enough: Exploiting Floating-Point Leakage in Falcon's Pre-Image Computation (Chen, Ching, Chen, Yang), TCHES 2026, authors' copy",
+    "publisher": "Academia Sinica",
+    "date": "2026",
+    "url": "https://troll.iis.sinica.edu.tw/by-publ/recent/TCHES2026_2_26.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-066",
+    "title": "Don't Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE (Guo, Hlauschek, Johansson, Lahr, Nilsson, Schröder), TCHES 2022",
+    "publisher": "Lund University (repository record)",
+    "date": "2022",
+    "url": "https://lup.lub.lu.se/record/c3a77d10-bdd6-4dac-a7a9-50a284b922e1",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-067",
+    "title": "Divide and Surrender: Exploiting Variable Division Instruction Timing in HQC Key Recovery Attacks (Schröder, Gast, Guo), USENIX Security 2024",
+    "publisher": "USENIX",
+    "date": "2024-08",
+    "url": "https://www.usenix.org/system/files/usenixsecurity24-schroder.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-068",
+    "title": "CVE-2025-48946: liboqs, theoretical design flaw in HQC",
+    "publisher": "NIST NVD",
+    "date": "2025-05-30",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48946",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-069",
+    "title": "HQC specifications, version 2025/08/22",
+    "publisher": "HQC team",
+    "date": "2025-08-22",
+    "url": "https://www.pqc-hqc.org/doc/hqc_specifications_2025_08_22.pdf",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-070",
+    "title": "On the Security of Homomorphic Encryption on Approximate Numbers (Li, Micciancio), EUROCRYPT 2021",
+    "publisher": "NSF Public Access Repository",
+    "date": "2021",
+    "url": "https://par.nsf.gov/servlets/purl/10340712",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-071",
+    "title": "On the practical CPAD security of \"exact\" and threshold FHE schemes and libraries (Checri, Sirdey, Boudguiga, Bultel), CRYPTO 2024",
+    "publisher": "CEA List (Zenodo)",
+    "date": "2024",
+    "url": "https://zenodo.org/records/14524538",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-072",
+    "title": "Key Recovery Attacks on Approximate Homomorphic Encryption with Non-Worst-Case Noise Flooding Countermeasures (Guo, Nabokov, Suvanto, Johansson), USENIX Security 2024",
+    "publisher": "USENIX",
+    "date": "2024-08",
+    "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/guo",
+    "kind": "paper",
+    "accessed": "2026-12-11"
   }
 ]

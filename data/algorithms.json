@@ -19,7 +19,34 @@
       "AL-038",
       "AL-039"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2024-06-10",
+        "kind": "advisory",
+        "finding": "Clang 15 to 18 can compile a constant-time function of the Kyber reference code into a secret-dependent branch, and timing decapsulation then recovers an ML-KEM-512 secret key in minutes; the flaw is in compiled implementations, not the scheme, and the reference code was fixed.",
+        "refs": [
+          "AL-059",
+          "AL-060"
+        ]
+      },
+      {
+        "date": "2025-01-15",
+        "kind": "paper",
+        "finding": "KyberSlash shows that several Kyber implementations, the reference code included, divided a secret value by the modulus with a variable-time instruction, which let attackers recover keys in minutes to hours on some processors; the affected libraries were patched.",
+        "refs": [
+          "AL-058"
+        ]
+      },
+      {
+        "date": "2026-04-29",
+        "kind": "blog",
+        "finding": "Ledger Donjon recovered secret-key coefficients of an unprotected open-source ML-KEM implementation on a Cortex-M4 microcontroller from about 40 electromagnetic traces, a physical side channel on an unmasked implementation, not a weakness of the scheme.",
+        "refs": [
+          "AL-061"
+        ]
+      }
+    ]
   },
   {
     "id": "ml-dsa",
@@ -38,7 +65,33 @@
     "refs": [
       "AL-002"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2024-08-13",
+        "kind": "standard",
+        "finding": "FIPS 204 lengthens the message representative from 384 to 512 bits because a collision attack on SHAKE256 with a 384-bit output meant the round-3 parameters aimed at security category 5 reached only category 4.",
+        "refs": [
+          "AL-002"
+        ]
+      },
+      {
+        "date": "2024-08-13",
+        "kind": "standard",
+        "finding": "The draft FIPS 204 pseudocode omitted a malformed-input check when unpacking the hint, which made the scheme as written not strongly unforgeable; the final standard restores the check.",
+        "refs": [
+          "AL-002"
+        ]
+      },
+      {
+        "date": "2024-04",
+        "kind": "paper",
+        "finding": "A profiled power-analysis attack on the secret-key unpacking of a Cortex-M4 Dilithium-2 implementation recovers the secret vector s1 from a single trace with 9% probability, and with close to 100% from several traces.",
+        "refs": [
+          "AL-062"
+        ]
+      }
+    ]
   },
   {
     "id": "slh-dsa",
@@ -59,7 +112,34 @@
       "AL-004",
       "AL-005"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2018",
+        "kind": "paper",
+        "finding": "A fault attack on the SPHINCS framework, SPHINCS+ included, forges a signature on any message from one faulted signature, whatever the hash function; FIPS 205 lists such fault attacks among those implementations must guard against.",
+        "refs": [
+          "AL-053",
+          "AL-003"
+        ]
+      },
+      {
+        "date": "2022-09-28",
+        "kind": "paper",
+        "finding": "A forgery attack on the SHA-256 instantiation of SPHINCS+ cuts the concrete classical security of several category-5 parameter sets by about 40 bits.",
+        "refs": [
+          "AL-054"
+        ]
+      },
+      {
+        "date": "2024-08-13",
+        "kind": "standard",
+        "finding": "FIPS 205 replaces SHA-256 with SHA-512 in several functions of the category 3 and 5 SHA2 parameter sets because of the weaknesses found with SHA-256 at category 5, and adds inputs to the message hash against multi-target long-message second-preimage attacks.",
+        "refs": [
+          "AL-003"
+        ]
+      }
+    ]
   },
   {
     "id": "fn-dsa",
@@ -78,7 +158,33 @@
       "AL-006",
       "AL-007"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2022-11-29",
+        "kind": "paper",
+        "finding": "FALCON Down, the first side-channel attack on Falcon, extracts the whole signing key from about 10,000 electromagnetic measurements of the floating-point operations of NIST's reference software on a Cortex-M4.",
+        "refs": [
+          "AL-063"
+        ]
+      },
+      {
+        "date": "2025-09-25",
+        "kind": "standard",
+        "finding": "NIST says Falcon's floating-point arithmetic in key generation and signing makes validation and side-channel protection hard, so the planned FIPS 206 allows only randomized signing.",
+        "refs": [
+          "AL-064"
+        ]
+      },
+      {
+        "date": "2026",
+        "kind": "paper",
+        "finding": "A power-analysis attack on Falcon's pre-image computation recovers the secret key from about 1,000 traces even when floating-point multiplication is masked, so masking must cover floating-point addition too.",
+        "refs": [
+          "AL-065"
+        ]
+      }
+    ]
   },
   {
     "id": "hqc",
@@ -99,14 +205,41 @@
       "AL-008",
       "AL-009"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2022",
+        "kind": "paper",
+        "finding": "Rejection sampling seeded with secret-dependent data leaks timing in HQC and BIKE decapsulation, allowing key recovery for HQC-128 with about 866,000 idealized timing-oracle queries.",
+        "refs": [
+          "AL-066"
+        ]
+      },
+      {
+        "date": "2024-08",
+        "kind": "paper",
+        "finding": "A compiler-emitted variable-time division on secret data in the round-4 optimized HQC implementation lets an attacker sharing the same processor core recover HQC-128 keys in under 2 minutes on AMD Zen2.",
+        "refs": [
+          "AL-067"
+        ]
+      },
+      {
+        "date": "2025-08-22",
+        "kind": "advisory",
+        "finding": "A design flaw made many malformed HQC ciphertexts share one implicit-rejection value, so liboqs disabled HQC by default; the HQC specification of 22 August 2025 changes the key-encapsulation transform to fix it.",
+        "refs": [
+          "AL-068",
+          "AL-069"
+        ]
+      }
+    ]
   },
   {
     "id": "xmss",
     "name": "XMSS",
     "aka": "eXtended Merkle Signature Scheme",
     "standard": "RFC 8391; NIST SP 800-208",
-    "status": "standardised (RFC 2018, NIST 2020)",
+    "status": "standardised (IRTF 2018, NIST 2020)",
     "family": "hash-based",
     "use": "signature (stateful)",
     "sizes": {
@@ -119,14 +252,32 @@
       "AL-011",
       "AL-012"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2020-10",
+        "kind": "standard",
+        "finding": "NIST SP 800-208 allows XMSS key generation and signing only in validated hardware modules that store the updated key state before releasing a signature, because two signatures from one one-time key make forgeries computationally feasible.",
+        "refs": [
+          "AL-011"
+        ]
+      },
+      {
+        "date": "2026-07",
+        "kind": "advisory",
+        "finding": "Trail of Bits found that QRL's go-qrllib accepted an unsupported XMSS hash-function value and left buffers at zero, so distinct keys produced signatures that verified under each other's public keys (severity High, fixed).",
+        "refs": [
+          "AL-055"
+        ]
+      }
+    ]
   },
   {
     "id": "lms",
     "name": "LMS",
     "aka": "Leighton-Micali Signatures",
     "standard": "RFC 8554; NIST SP 800-208",
-    "status": "standardised (RFC 2019, NIST 2020)",
+    "status": "standardised (IRTF 2019, NIST 2020)",
     "family": "hash-based",
     "use": "signature (stateful)",
     "sizes": {
@@ -137,7 +288,17 @@
       "AL-013",
       "AL-011"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2020-10",
+        "kind": "standard",
+        "finding": "NIST SP 800-208 allows LMS key generation and signing only in validated hardware modules that store the updated leaf index before releasing a signature, because two signatures from one one-time key make forgeries computationally feasible.",
+        "refs": [
+          "AL-011"
+        ]
+      }
+    ]
   },
   {
     "id": "shrincs",
@@ -156,7 +317,17 @@
       "AL-014",
       "AL-015"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2025-12-05",
+        "kind": "paper",
+        "finding": "Kudinov and Nick show that capping the number of signatures per key, for example at 2^40, shrinks SPHINCS+-style signatures well below SLH-DSA's, while security degrades as more signatures are made under one key, so the cap must hold.",
+        "refs": [
+          "AL-014"
+        ]
+      }
+    ]
   },
   {
     "id": "hash-based-other",
@@ -179,7 +350,17 @@
       "AL-014",
       "AL-010"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2020-10",
+        "kind": "standard",
+        "finding": "For the one-time signatures inside hash-based schemes, NIST states that signatures on two different messages from the same one-time key make forgeries computationally feasible, so a one-time key must never sign twice.",
+        "refs": [
+          "AL-011"
+        ]
+      }
+    ]
   },
   {
     "id": "hash-based-proofs",
@@ -197,7 +378,25 @@
       "AL-016",
       "AL-005"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2025-12-19",
+        "kind": "paper",
+        "finding": "Crites and Stewart disprove the conjectures that Reed-Solomon proximity gaps hold up to capacity, which FRI-, STIR- and WHIR-based proof systems used to set smaller parameters; the result shows the conjectured bounds are false but gives no concrete attack.",
+        "refs": [
+          "AL-056"
+        ]
+      },
+      {
+        "date": "2026-11-02",
+        "kind": "paper",
+        "finding": "Dao, Kominers, Thaler and Zheng show that proximity gaps beyond the Johnson bound fail on the binary-field domains used by some fast proof systems, while noting that the systems they discuss do not rely on those gaps as currently configured.",
+        "refs": [
+          "AL-057"
+        ]
+      }
+    ]
   },
   {
     "id": "lattice-fhe",
@@ -215,7 +414,33 @@
       "AL-017",
       "AL-018"
     ],
-    "classical": false
+    "classical": false,
+    "security": [
+      {
+        "date": "2021",
+        "kind": "paper",
+        "finding": "Li and Micciancio recover CKKS secret keys from decryptions of computed results in several open-source libraries, and show that the usual IND-CPA notion does not capture security for approximate homomorphic encryption, leading to the stronger notion IND-CPA-D.",
+        "refs": [
+          "AL-070"
+        ]
+      },
+      {
+        "date": "2024",
+        "kind": "paper",
+        "finding": "Checri and co-authors show that the exact schemes BFV, BGV and TFHE are not IND-CPA-D secure in their basic form, with key-recovery attacks built on decryption failures, and that threshold variants need extra noise after partial decryption.",
+        "refs": [
+          "AL-071"
+        ]
+      },
+      {
+        "date": "2024-08",
+        "kind": "paper",
+        "finding": "In CKKS, noise flooding sized from average-case rather than worst-case noise estimates does not stop key recovery: against OpenFHE the authors recover the secret key from one shared decryption output.",
+        "refs": [
+          "AL-072"
+        ]
+      }
+    ]
   },
   {
     "id": "ecdsa-secp256k1",
@@ -236,7 +461,25 @@
       "AL-021",
       "AL-022"
     ],
-    "classical": true
+    "classical": true,
+    "security": [
+      {
+        "date": "2026-03-30",
+        "kind": "paper",
+        "finding": "Google Quantum AI and co-authors estimate that Shor's algorithm can solve the 256-bit elliptic-curve discrete logarithm behind these keys with fewer than 1,200 logical qubits and 90 million Toffoli gates, in minutes on fewer than half a million physical superconducting qubits.",
+        "refs": [
+          "AL-022"
+        ]
+      },
+      {
+        "date": "2026-09-09",
+        "kind": "paper",
+        "finding": "An open benchmark of secp256k1 point-addition circuits, the costliest step of Shor's algorithm, reached 1,151 logical qubits and about 1.3 million Toffoli gates per addition, which its authors put more than 50% below Google's published thresholds under different accounting.",
+        "refs": [
+          "AL-049"
+        ]
+      }
+    ]
   },
   {
     "id": "ecdsa-p256",
@@ -257,7 +500,17 @@
       "AL-021",
       "AL-024"
     ],
-    "classical": true
+    "classical": true,
+    "security": [
+      {
+        "date": "2017-06-21",
+        "kind": "paper",
+        "finding": "Resource estimates for Shor's algorithm on the NIST prime curves bound the attack on P-256 at 2,330 logical qubits and about 1.3 × 10^11 Toffoli gates, and find elliptic curves an easier quantum target than RSA at comparable classical security.",
+        "refs": [
+          "AL-048"
+        ]
+      }
+    ]
   },
   {
     "id": "eddsa-ed25519",
@@ -277,7 +530,17 @@
       "AL-020",
       "AL-021"
     ],
-    "classical": true
+    "classical": true,
+    "security": [
+      {
+        "date": "2022-06",
+        "kind": "advisory",
+        "finding": "Dozens of Ed25519 libraries (45 listed) let the caller pass the public key separately from the private key when signing; if an attacker can get one message signed under two different public keys, the two signatures reveal the private key.",
+        "refs": [
+          "AL-052"
+        ]
+      }
+    ]
   },
   {
     "id": "schnorr-secp256k1",
@@ -297,7 +560,17 @@
       "AL-043",
       "AL-021"
     ],
-    "classical": true
+    "classical": true,
+    "security": [
+      {
+        "date": "2026-03-30",
+        "kind": "paper",
+        "finding": "Google Quantum AI and co-authors estimate that Shor's algorithm can solve the 256-bit elliptic-curve discrete logarithm of secp256k1, on which these Schnorr keys rest as ECDSA keys do, with fewer than 1,200 logical qubits and 90 million Toffoli gates.",
+        "refs": [
+          "AL-022"
+        ]
+      }
+    ]
   },
   {
     "id": "bls12-381",
@@ -320,7 +593,17 @@
       "AL-045",
       "AL-021"
     ],
-    "classical": true
+    "classical": true,
+    "security": [
+      {
+        "date": "2026-11-16",
+        "kind": "standard",
+        "finding": "The IRTF draft on pairing-friendly curves, citing later number-field-sieve estimates, puts BLS12-381 at approximately 126 bits, close to but less than 128 bits.",
+        "refs": [
+          "AL-028"
+        ]
+      }
+    ]
   },
   {
     "id": "bn254",
@@ -345,7 +628,35 @@
       "AL-032",
       "AL-021"
     ],
-    "classical": true
+    "classical": true,
+    "security": [
+      {
+        "date": "2016",
+        "kind": "paper",
+        "finding": "The extended tower number field sieve lowers the cost of discrete logarithms in the extension fields that pairings map into, so curves such as BN254 no longer reach the 128-bit security they were designed for.",
+        "refs": [
+          "AL-031",
+          "AL-028"
+        ]
+      },
+      {
+        "date": "2017",
+        "kind": "paper",
+        "finding": "Barbulescu and Duquesne estimate a BN curve over a 254-bit prime at about 100 bits and say a BN curve needs a prime of at least 461 bits for 128 bits; the IRTF draft on pairing-friendly curves applies the 100-bit figure to BN254, Ethereum's curve included.",
+        "refs": [
+          "AL-045",
+          "AL-028"
+        ]
+      },
+      {
+        "date": "2026-12-06",
+        "kind": "advisory",
+        "finding": "The Ethereum Foundation says BN254 should be treated as insecure even against classical attackers.",
+        "refs": [
+          "AL-032"
+        ]
+      }
+    ]
   },
   {
     "id": "rsa",
@@ -366,7 +677,25 @@
       "AL-021",
       "AL-024"
     ],
-    "classical": true
+    "classical": true,
+    "security": [
+      {
+        "date": "2019-05-23",
+        "kind": "paper",
+        "finding": "Gidney and Ekerå estimate that a quantum computer with 20 million noisy qubits (gate error rate 0.1%) could factor a 2048-bit RSA modulus in about 8 hours.",
+        "refs": [
+          "AL-050"
+        ]
+      },
+      {
+        "date": "2025-05-21",
+        "kind": "paper",
+        "finding": "Under the same hardware assumptions, Gidney lowers the estimate to fewer than one million noisy qubits running for less than a week.",
+        "refs": [
+          "AL-051"
+        ]
+      }
+    ]
   },
   {
     "id": "sr25519",
@@ -386,7 +715,9 @@
       "AL-035",
       "AL-021"
     ],
-    "classical": true
+    "classical": true,
+    "security": [],
+    "security_searched": "2026-12-11"
   },
   {
     "id": "bls12-377",
@@ -406,7 +737,9 @@
       "AL-047",
       "AL-021"
     ],
-    "classical": true
+    "classical": true,
+    "security": [],
+    "security_searched": "2026-12-11"
   },
   {
     "id": "ecdsa-stark-curve",
@@ -425,6 +758,8 @@
       "AL-037",
       "AL-021"
     ],
-    "classical": true
+    "classical": true,
+    "security": [],
+    "security_searched": "2026-12-11"
   }
 ]
