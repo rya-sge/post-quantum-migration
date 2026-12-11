@@ -398,11 +398,11 @@
       {
         "set": "XMSS-SHA2_10_256",
         "category": 5,
-        "public_key": 68,
+        "public_key": "not printed",
         "signature": 2500,
         "per_key": 1024,
         "stateful": true,
-        "note": "Public key: a 32-bit algorithm identifier, then the root and the seed, n = 32 bytes each [[AL-010]]. Category of XMSS with SHA-256 [[AL-024]].",
+        "note": "Signature sizes from Table 3 of [[std:rfc-8391]] [[AL-010]]. The public key is given only as a format: a 32-bit algorithm identifier, then the root and the seed, n = 32 bytes each [[AL-010]]. Category of XMSS with SHA-256 [[AL-024]].",
         "refs": [
           "AL-010",
           "AL-024"
@@ -411,14 +411,15 @@
       {
         "set": "XMSS-SHA2_20_256",
         "category": 5,
-        "public_key": 68,
+        "public_key": "not printed",
         "signature": 2820,
         "per_key": 1048576,
         "stateful": true,
         "refs": [
           "AL-010",
           "AL-024"
-        ]
+        ],
+        "note": "Signature size from Table 3 of [[std:rfc-8391]]; public-key format as above [[AL-010]]."
       }
     ],
     "summary": "XMSS signs with WOTS+ one-time keys whose public keys are the leaves of a Merkle tree; the tree's root is the public key [[AL-010]]. Its security rests only on the hash function [[AL-010]]. It is stateful: the signer must never use a one-time key twice, so the key's state must be stored and protected against rollback or cloning [[AL-011]]. QRL has used XMSS since 2018, and Ethereum's validator plan uses an XMSS variant (leanXMSS) [[AL-012]].",
@@ -471,11 +472,11 @@
       {
         "set": "LMS_SHA256_M32_H10, LMOTS_SHA256_N32_W8",
         "category": 5,
-        "public_key": 56,
-        "signature": 1452,
+        "public_key": "not printed",
+        "signature": "not printed",
         "per_key": 1024,
         "stateful": true,
-        "note": "Public key 24 + m bytes and signature 12 + n(p + 1) + m·h bytes, with m = n = 32 and p = 34 [[AL-013]]. Category of LMS with SHA-256 [[AL-024]].",
+        "note": "[[std:rfc-8554]] gives the sizes only as formulas: public key 24 + m bytes, signature 12 + n(p + 1) + m·h bytes [[AL-013]]. Category of LMS with SHA-256 [[AL-024]].",
         "refs": [
           "AL-013",
           "AL-024"
@@ -484,14 +485,15 @@
       {
         "set": "LMS_SHA256_M32_H20, LMOTS_SHA256_N32_W8",
         "category": 5,
-        "public_key": 56,
-        "signature": 1772,
+        "public_key": "not printed",
+        "signature": "not printed",
         "per_key": 1048576,
         "stateful": true,
         "refs": [
           "AL-013",
           "AL-024"
-        ]
+        ],
+        "note": "Sizes by the same formulas as above [[AL-013]]."
       }
     ],
     "summary": "LMS is a stateful hash-based signature, a Merkle tree of Leighton-Micali one-time keys, standardised alongside XMSS [[AL-013]] [[AL-011]]. Its security rests only on the hash function: [[std:rfc-8554]] defines SHA-256 parameter sets [[AL-013]], and [[std:sp-800-208]] adds SHAKE256 and 192-bit sets [[AL-011]]. Like XMSS it needs careful state management, so NIST recommends it mainly for uses such as firmware signing, where the signer is a controlled device [[AL-011]]. On this site it appears in hardware security modules and secure firmware.",
@@ -550,7 +552,7 @@
     },
     "signature_sizes": [
       {
-        "set": "SHRINCS, stateful path (smallest signature)",
+        "set": "SHRINCS (per BIP draft PR #2407, open, read 2026-12-11), stateful path (smallest signature)",
         "category": 1,
         "public_key": 48,
         "signature": 548,
@@ -561,7 +563,7 @@
         ]
       },
       {
-        "set": "SHRINCS, stateful path (largest signature)",
+        "set": "SHRINCS (per BIP draft PR #2407, open, read 2026-12-11), stateful path (largest signature)",
         "category": 1,
         "public_key": 48,
         "signature": 4619,
@@ -571,7 +573,7 @@
         ]
       },
       {
-        "set": "SHRINCS, stateless path",
+        "set": "SHRINCS (per BIP draft PR #2407, open, read 2026-12-11), stateless path",
         "category": 1,
         "public_key": 48,
         "signature": 5777,
@@ -1108,7 +1110,8 @@
         "refs": [
           "AL-033",
           "AL-083"
-        ]
+        ],
+        "note": "As for RSA-2048: the signature is k octets, the length of the modulus [[AL-033]]."
       }
     ],
     "summary": "RSA signs and encrypts with a public modulus that is the product of two secret primes [[AL-033]] [[AL-020]]. Its security rests on the RSA problem, which factoring the modulus solves; no faster route than factoring is known for properly generated and padded keys. RSA-2048 gives 112-bit classical security and RSA-3072 128-bit [[AL-083]]. Shor's algorithm factors it in polynomial time on a large enough quantum computer [[AL-021]]. Blockchains rarely use it, but it is everywhere around them (TLS certificates, HSMs, cloud key services); NIST plans to deprecate it after 2030 and disallow it after 2035 [[AL-024]].",

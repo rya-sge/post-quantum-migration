@@ -816,6 +816,10 @@ def _check_size_row(row: object, where: str, site: Site) -> list[Problem]:
                                              else isinstance(category, str) and CLASSICAL_LEVEL.match(category)):
         problems.append(error(where, f"category {category!r} is neither 1, 2, 3, 5 nor a level such as '128 bits'"))
     for key in ("public_key", "signature"):
+        if row.get(key) == "not printed":  # the standard gives only a formula; the note cites it (D27)
+            if not (isinstance(row.get("note"), str) and "[[" in row["note"]):
+                problems.append(error(where, f"{key} is 'not printed' but no note cites the formula"))
+            continue
         if not _is_positive_int(row.get(key)):
             problems.append(error(where, f"{key} is not an integer number of bytes > 0: {row.get(key)!r}"))
     if "per_key" in row and not _is_positive_int(row["per_key"]):

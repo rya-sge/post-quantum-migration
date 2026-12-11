@@ -126,7 +126,12 @@ def level_text(row: dict) -> str:
     return esc(category)
 
 
+NOT_PRINTED = "not printed"  # a size the standard gives only as a formula (D27: we print no computed number)
+
+
 def _bytes(value: object) -> str:
+    if value == NOT_PRINTED:
+        return '<span class="muted">not printed in the standard (formula in the note)</span>'
     return f"{value:,}" if isinstance(value, int) else ""
 
 
