@@ -387,7 +387,7 @@
       {
         "date": "2026-12",
         "kind": "blog",
-        "finding": "Zcash's proposed Bonsai signature is a SPHINCS variant outside FIPS 205, and its authors state that the construction has not had an independent cryptographic review.",
+        "finding": "Zcash's proposed Bonsai signature is a SPHINCS variant outside [[std:fips-205]], and its authors state that the construction has not had an independent cryptographic review.",
         "refs": [
           "AL-076"
         ]
