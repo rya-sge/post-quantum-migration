@@ -268,8 +268,8 @@
       "kind": "Encrypted computation with fully homomorphic encryption (CRISP: secret-ballot voting)",
       "layers": {
         "soundness": {
-          "level": "planned",
-          "text": "ETHBEAT says the proofs use Noir/Barretenberg (Honk) and OpenVM with a Halo2 verifier on a KZG setup over {{bn254}} [[PR-018]]. The Interfold says it \"will update its signature and proving stack as suitable upgrades become available\" in Ethereum and Noir/Barretenberg, with no date [[PR-017]].",
+          "level": "none",
+          "text": "ETHBEAT says the proofs use Noir/Barretenberg (Honk) and OpenVM with a Halo2 verifier on a KZG setup over {{bn254}} [[PR-018]]. No post-quantum plan for proofs or signatures found; the Interfold says only that it \"will update its signature and proving stack as suitable upgrades become available\", with no scheme or date [[PR-017]] (searched 2026-12-11)",
           "refs": [
             "PR-018",
             "PR-017"
