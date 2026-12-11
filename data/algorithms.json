@@ -297,6 +297,22 @@
         "refs": [
           "AL-011"
         ]
+      },
+      {
+        "date": "2025-06-30",
+        "kind": "advisory",
+        "finding": "Mbed TLS 3.3.0 to 3.6.3 ignored the return values of internal hash calls in LMS verification, so fault injection against a hardware hash accelerator could bypass verification; software hashing was not affected, and 3.6.4 fixes it.",
+        "refs": [
+          "AL-073"
+        ]
+      },
+      {
+        "date": "2026-10-06",
+        "kind": "advisory",
+        "finding": "In liboqs 0.11.0 to 0.16.0, LMS signing ignored the result of the application's lock callbacks, so a one-time key could be reused and a forgery was demonstrated; it needs non-default build flags and is fixed in 0.17.0.",
+        "refs": [
+          "AL-074"
+        ]
       }
     ]
   },
@@ -325,6 +341,14 @@
         "finding": "Kudinov and Nick show that capping the number of signatures per key, for example at 2^40, shrinks SPHINCS+-style signatures well below SLH-DSA's, while security degrades as more signatures are made under one key, so the cap must hold.",
         "refs": [
           "AL-014"
+        ]
+      },
+      {
+        "date": "2026-08-26",
+        "kind": "blog",
+        "finding": "The first SHRINCS draft warns that if a wallet reuses a state counter, anyone who saw both signatures can forge a new one, and lists a security proof among the work still missing.",
+        "refs": [
+          "AL-075"
         ]
       }
     ]
@@ -358,6 +382,22 @@
         "finding": "For the one-time signatures inside hash-based schemes, NIST states that signatures on two different messages from the same one-time key make forgeries computationally feasible, so a one-time key must never sign twice.",
         "refs": [
           "AL-011"
+        ]
+      },
+      {
+        "date": "2026-12",
+        "kind": "blog",
+        "finding": "Zcash's proposed Bonsai signature is a SPHINCS variant outside FIPS 205, and its authors state that the construction has not had an independent cryptographic review.",
+        "refs": [
+          "AL-076"
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "kind": "news",
+        "finding": "Versions 0.1.x of the solana-winternitz crate omit the Winternitz checksum, so one observed signature lets an attacker forge signatures on some other messages; later versions change the encoding.",
+        "refs": [
+          "AL-077"
         ]
       }
     ]
@@ -394,6 +434,14 @@
         "finding": "Dao, Kominers, Thaler and Zheng show that proximity gaps beyond the Johnson bound fail on the binary-field domains used by some fast proof systems, while noting that the systems they discuss do not rely on those gaps as currently configured.",
         "refs": [
           "AL-057"
+        ]
+      },
+      {
+        "date": "2026-04-09",
+        "kind": "paper",
+        "finding": "For a family of Reed-Solomon codes over prime fields, proximity gaps fail at radii O(1/log n) below capacity, a further counterexample to the up-to-capacity conjectures; no attack on a deployed system is given.",
+        "refs": [
+          "AL-078"
         ]
       }
     ]

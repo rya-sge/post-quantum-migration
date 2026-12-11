@@ -646,5 +646,59 @@
     "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/guo",
     "kind": "paper",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-073",
+    "title": "Mbed TLS security advisory 2025-06-3: unchecked return value in LMS verification allows signature bypass (CVE-2025-49600)",
+    "publisher": "Mbed TLS (Trusted Firmware)",
+    "date": "2025-06-30",
+    "url": "https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-3/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-074",
+    "title": "LM-OTS key reuse and signature forgery in LMS stateful signing due to fail-open lock handling (GHSA-xv6c-h66p-6mfq)",
+    "publisher": "Open Quantum Safe (liboqs)",
+    "date": "2026-10-06",
+    "url": "https://github.com/open-quantum-safe/liboqs/security/advisories/GHSA-xv6c-h66p-6mfq",
+    "kind": "code",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-075",
+    "title": "SHRINCS: an efficient hash-based signature scheme for Bitcoin (first draft), bitcoindev mailing list",
+    "publisher": "SHRINCS Working Group (conduition)",
+    "date": "2026-08-26",
+    "url": "https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-076",
+    "title": "Bonsai (technical proposal)",
+    "publisher": "Valar Group / Zakura",
+    "date": "2026-12",
+    "url": "https://bonsai.zakura.com/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-077",
+    "title": "winternitz-shield: Solana Foundation researcher releases tool for the missing checksum in solana-winternitz v0.1",
+    "publisher": "Solana Compass",
+    "date": "2026-12-01",
+    "url": "https://solanacompass.com/news/winternitz-shield-solana-foundation-researcher-releases-tool-for-the-missing-checksum-in-solana-winternitz-v01",
+    "kind": "media",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-078",
+    "title": "Proximity Gaps Conjecture Fails Near Capacity over Prime Fields (Kambiré), arXiv 2604.09724",
+    "publisher": "arXiv",
+    "date": "2026-04-09",
+    "url": "https://arxiv.org/abs/2604.09724",
+    "kind": "paper",
+    "accessed": "2026-12-11"
   }
 ]
