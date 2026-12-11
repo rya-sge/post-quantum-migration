@@ -20,9 +20,11 @@
       "kind": "multisig smart account (Safe{Wallet}, Safe Smart Account), EVM chains",
       "layers": {
         "status": {
-          "level": "none",
-          "text": "No post-quantum plan, module or signer published by Safe (searched 2026-12-11)",
-          "refs": []
+          "level": "planned",
+          "text": "23 Apr 2026: the Safe Ecosystem Foundation lists \"Quantum Secure Safes\" among its priorities: Safe Research has seeded a proof of concept for quantum-resistant Safe accounts, adapting Safe's signing layer without breaking backward compatibility [[SA-006]]. No scheme, module or date published (searched 2026-12-11).",
+          "refs": [
+            "SA-006"
+          ]
         }
       },
       "schemes": [],
@@ -42,6 +44,70 @@
           ]
         }
       ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "crossmint",
+      "name": "Crossmint Wallets",
+      "url": "https://www.crossmint.com",
+      "kind": "wallet-as-a-service; smart-contract wallets on EVM chains, Solana and Stellar",
+      "layers": {
+        "status": {
+          "level": "planned",
+          "text": "8 Dec 2026: post-quantum signers to roll out chain by chain, Stellar in December 2026, EVM chains and Solana in January 2027; the wallet address stays the same, as signers are separate from it [[SA-007]].",
+          "refs": [
+            "SA-007"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "params": "Post-quantum signer algorithm not chosen; the plan names ML-DSA and Falcon only as what each chain can verify.",
+      "milestone": {
+        "text": "Stellar December 2026, EVM chains and Solana January 2027; \"timelines are directional\" [[SA-007]]",
+        "date": "2026-12",
+        "refs": [
+          "SA-007"
+        ]
+      },
+      "details": [
+        {
+          "text": "First priority: a post-quantum \"safety switch\" that pauses transactions until the wallet is upgraded to a post-quantum signer [[SA-007]].",
+          "refs": [
+            "SA-007"
+          ]
+        },
+        {
+          "text": "On EVM chains Crossmint notes that smart accounts can verify post-quantum signatures \"at a high gas cost today\" [[SA-007]].",
+          "refs": [
+            "SA-007"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "ambire",
+      "name": "Ambire (Ambire Ice)",
+      "url": "https://www.ambire.com",
+      "kind": "smart-account wallet and Safe-compatible hardware signer",
+      "layers": {
+        "status": {
+          "level": "planned",
+          "text": "30 Oct 2026: Ambire Ice is \"prepared for a future integration of post-quantum signing through an additional Safe owner, as soon as chains support it\", without changing the account address [[SA-008]].",
+          "refs": [
+            "SA-008"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "params": "No post-quantum scheme named.",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [],
       "as_of": "2026-12-11"
     },
     {
@@ -119,16 +185,18 @@
   ],
   "gaps": [
     {
-      "text": "Safe has published no post-quantum plan, although it can already accept contract signatures [[SA-003]].",
+      "text": "Safe has published only a research priority, with no scheme or date, although it can already accept contract signatures [[SA-006]] [[SA-003]].",
       "refs": [
+        "SA-006",
         "SA-003"
       ]
     },
     {
-      "text": "The post-quantum smart accounts found are open-source, experimental and on testnets (Kohaku on Sepolia, OpenZeppelin's Starknet accounts) [[SA-004]] [[SA-005]]; no mainstream smart-wallet provider has published a post-quantum release or date (searched 2026-12-11).",
+      "text": "The post-quantum smart accounts found are open-source, experimental and on testnets (Kohaku on Sepolia, OpenZeppelin's Starknet accounts) [[SA-004]] [[SA-005]]; among wallet providers only Crossmint has published dates (searched 2026-12-11) [[SA-007]].",
       "refs": [
         "SA-004",
-        "SA-005"
+        "SA-005",
+        "SA-007"
       ]
     },
     {

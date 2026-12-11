@@ -3,5 +3,8 @@
   {"id": "SA-002", "title": "A post-quantum roadmap for OP Stack chains", "publisher": "Optimism", "date": "2026-01-14", "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain", "kind": "official", "accessed": "2026-12-10"},
   {"id": "SA-003", "title": "Safe smart account signatures", "publisher": "Safe documentation", "date": "", "url": "https://docs.safe.global/advanced/smart-account-signatures", "kind": "official", "accessed": "2026-12-11"},
   {"id": "SA-004", "title": "Post-Quantum Account (packages/pq-account, README)", "publisher": "Ethereum Foundation, Kohaku (GitHub)", "date": "", "url": "https://github.com/ethereum/kohaku/tree/master/packages/pq-account", "kind": "code", "accessed": "2026-12-11"},
-  {"id": "SA-005", "title": "PQ verifiers for Starknet accounts (cairo-pq-verifiers)", "publisher": "OpenZeppelin (GitHub)", "date": "2026-11-13", "url": "https://github.com/OpenZeppelin/cairo-pq-verifiers", "kind": "code", "accessed": "2026-12-11"}
+  {"id": "SA-005", "title": "PQ verifiers for Starknet accounts (cairo-pq-verifiers)", "publisher": "OpenZeppelin (GitHub)", "date": "2026-11-13", "url": "https://github.com/OpenZeppelin/cairo-pq-verifiers", "kind": "code", "accessed": "2026-12-11"},
+  {"id": "SA-006", "title": "Q1 2026 Quarterly Report", "publisher": "Safe Ecosystem Foundation", "date": "2026-04-23", "url": "https://safefoundation.org/reports/q1-2026", "kind": "official", "accessed": "2026-12-11"},
+  {"id": "SA-007", "title": "Crossmint post-quantum readiness plan and recommendations", "publisher": "Crossmint", "date": "2026-12-08", "url": "https://www.crossmint.com/announcement/post-quantum-readiness-plan", "kind": "official", "accessed": "2026-12-11"},
+  {"id": "SA-008", "title": "Introducing Ambire Ice: the Hardware Wallet Built for Safe", "publisher": "Ambire", "date": "2026-10-30", "url": "https://blog.ambire.com/ambire-ice-hardware-wallet/", "kind": "official", "accessed": "2026-12-11"}
 ]
