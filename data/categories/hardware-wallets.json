@@ -1,7 +1,15 @@
 {
   "id": "hardware-wallets",
   "title": "Hardware wallets",
-  "intro": "\"Post-quantum support\" in a hardware wallet mixes up three different things. Device integrity (secure boot, firmware signing, attestation) protects that the device runs genuine firmware; long-lived devices need post-quantum roots of trust before Q-Day. The channel (the key exchange between the device and its app or server) protects the confidentiality of communication, against {{hndl|harvest-now-decrypt-later}}. Coin keys (signing transactions) protect the funds themselves, and are only useful once each chain accepts post-quantum signatures. Key constraints: post-quantum signatures are 1–8 KB (against 64 B), keys are larger, and current {{secure-element|secure elements}} have no post-quantum accelerators, so signing is slow (seconds to tens of seconds for hash-based schemes). No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: those chains do not accept them yet. Chain-side limits are already visible: the Cosmos documentation states that Ledger devices sign with secp256k1 only, so Cosmos {{ml-dsa}} accounts cannot use a hardware wallet [[HW-005]]; Bittensor's post-quantum wallets are software-only for now.",
+  "intro": [
+    "\"Post-quantum support\" in a hardware wallet mixes up three different things, and post-quantum signing of coins is only useful once each chain accepts it.",
+    "Device integrity (secure boot, firmware signing, attestation): proves the device runs genuine firmware; long-lived devices need post-quantum roots of trust before Q-Day.",
+    "The channel (the key exchange between the device and its app or server): protects the confidentiality of communication, against {{hndl|harvest-now-decrypt-later}}.",
+    "Coin keys (signing transactions): protect the funds themselves.",
+    "Constraints: post-quantum signatures are 1–8 KB (against 64 B), keys are larger, and current {{secure-element|secure elements}} have no post-quantum accelerators, so signing is slow (seconds to tens of seconds for hash-based schemes).",
+    "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: those chains do not accept them yet.",
+    "Chain-side limits are already visible: the Cosmos documentation states that Ledger devices sign with secp256k1 only, so Cosmos {{ml-dsa}} accounts cannot use a hardware wallet [[HW-005]]; Bittensor's post-quantum wallets are software-only for now."
+  ],
   "as_of": "2026-12-11",
   "layers": ["integrity", "channel", "coin-keys"],
   "entries": [

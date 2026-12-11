@@ -2,7 +2,7 @@
   "id": "custody",
   "title": "Custody, MPC and HSM",
   "intro": "Institutions rarely hold keys in a wallet app: they use {{mpc}} platforms, hardware security modules ({{hsm|HSMs}}) or cloud key-management services. A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. MPC custody also needs new threshold protocols for each post-quantum signature family, which are still research [[CU-009]] [[CU-002]].",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "layers": [
     "status"
   ],
@@ -219,7 +219,7 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "Ledger group plan, not specific to Ledger Enterprise: the Secure Channel between Ledger products and Ledger {{hsm|HSMs}} will migrate to quantum-resistant algorithms on both Ledger OS and Ledger HSMs; {{ml-kem}} and {{ml-dsa}} are experimental Ledger SDK APIs [[CU-010]].",
+          "text": "Ledger group plan, not specific to Ledger Enterprise: in 2027 a {{hybrid-signature|hybrid}} Secure Channel \"with post-quantum algorithms built in\" between Ledger products and Ledger {{hsm|HSMs}}; the signed-update process and Genuine Check will migrate to quantum-resistant algorithms on Ledger OS and Ledger HSMs, with no algorithm named; {{ml-kem}} and {{ml-dsa}} are experimental Ledger SDK APIs [[CU-010]].",
           "refs": [
             "CU-010"
           ]
@@ -238,7 +238,7 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-11"
     },
     {
       "id": "thales-luna",
