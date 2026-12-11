@@ -1231,5 +1231,77 @@
     "url": "https://x.com/solana/status/2130665286491672655",
     "kind": "x",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-138",
+    "title": "EIP-8530: Post-Quantum Consensus Signatures (Draft)",
+    "publisher": "Ethereum (Traglia, Kalinin, Wedderburn, Potuz)",
+    "date": "2026-12-03",
+    "url": "https://eips.ethereum.org/EIPS/eip-8530",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-139",
+    "title": "PQAI #0: Preparing Ethereum for a post-quantum, post-AI world",
+    "publisher": "Ethereum Foundation (Kev Wedderburn)",
+    "date": "2026-11-23",
+    "url": "https://blog.ethereum.org/en/2026/11/23/pqai-0",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-140",
+    "title": "BIP SHRINCS: a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407)",
+    "publisher": "conduition (SHRINCS Working Group)",
+    "date": "2026-12-10",
+    "url": "https://github.com/bitcoin/bips/pull/2407",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-141",
+    "title": "Ethereum post-quantum: updates (dated tracker)",
+    "publisher": "Ethereum Foundation",
+    "date": "2026-12-10",
+    "url": "https://pq.ethereum.org/updates/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-142",
+    "title": "EIP-8483: Post-Quantum Material Registration (Draft)",
+    "publisher": "Ethereum (Potuz, Traglia, Hagopian)",
+    "date": "2026-11-02",
+    "url": "https://eips.ethereum.org/EIPS/eip-8483",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-143",
+    "title": "EIP-8141: Frame Transaction (Draft)",
+    "publisher": "Ethereum (Buterin, lightclient, Lange et al.)",
+    "date": "",
+    "url": "https://eips.ethereum.org/EIPS/eip-8141",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-144",
+    "title": "EIP-8502: Dynamic individual consolidation incentive (Draft)",
+    "publisher": "Ethereum (Anders Elowsson)",
+    "date": "2026-11-18",
+    "url": "https://eips.ethereum.org/EIPS/eip-8502",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-145",
+    "title": "Ethereum Accounts Can Be PQAI Today (Mislav Javor)",
+    "publisher": "Ethlabs",
+    "date": "2026-12-06",
+    "url": "https://ethlabs.org/writings/pqai-accounts-today.html",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
   }
 ]

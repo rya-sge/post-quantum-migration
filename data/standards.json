@@ -256,5 +256,29 @@
     "name": "EIP-7951",
     "url": "https://eips.ethereum.org/EIPS/eip-7951",
     "body": "Ethereum"
+  },
+  {
+    "id": "eip-8530",
+    "name": "EIP-8530",
+    "url": "https://eips.ethereum.org/EIPS/eip-8530",
+    "body": "Ethereum"
+  },
+  {
+    "id": "eip-8483",
+    "name": "EIP-8483",
+    "url": "https://eips.ethereum.org/EIPS/eip-8483",
+    "body": "Ethereum"
+  },
+  {
+    "id": "eip-8298",
+    "name": "EIP-8298",
+    "url": "https://eips.ethereum.org/EIPS/eip-8298",
+    "body": "Ethereum"
+  },
+  {
+    "id": "eip-8502",
+    "name": "EIP-8502",
+    "url": "https://eips.ethereum.org/EIPS/eip-8502",
+    "body": "Ethereum"
   }
 ]

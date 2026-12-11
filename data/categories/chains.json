@@ -1158,10 +1158,12 @@
         },
         "consensus": {
           "level": "partial",
-          "text": "pq-devnets ({{xmss}} + leanVM); a consensus-layer path for Q1 2027 being explored [[CH-055]] [[CH-054]]",
+          "text": "pq-devnets ({{xmss}} + leanVM); a consensus-layer path for Q1 2027 being explored [[CH-055]] [[CH-054]]; [[std:eip-8530]] (Draft, 3 Dec) specifies the switch from BLS to leanXMSS, with STARK proofs in place of aggregate signatures [[CH-138]]; validator key registration ([[std:eip-8483]]) scheduled for Hegotá on 10 Dec [[CH-141]]",
           "refs": [
             "CH-055",
-            "CH-054"
+            "CH-054",
+            "CH-138",
+            "CH-141"
           ]
         }
       },
@@ -1208,6 +1210,45 @@
           "text": "Update 6-8 Dec: EF \"cryptographic war mode\": PQAI is every EF team's top priority; the EF favours Hegotá on mainnet in Q1 2027 (in-protocol post-quantum security on the execution layer); a consensus-layer proposal to come at All Core Devs; leanSPHINCS and leanXMSS parameters being frozen; \"Bunker mode\" and [[std:erc-4337]] post-quantum smart accounts available meanwhile (read 10 Dec 2026) [[CH-054]]",
           "refs": [
             "CH-054"
+          ]
+        },
+        {
+          "text": "[[std:eip-8530]] (Draft, 3 Dec 2026): validators and builders register XMSS keys before the fork through [[std:eip-8483]]; at the fork, those that registered switch to them and the others are exited; sync committees are removed; reusing a leaf for two messages lets anyone forge signatures at that leaf, so running a key on several machines is more dangerous than with BLS [[CH-138]]",
+          "refs": [
+            "CH-138"
+          ]
+        },
+        {
+          "text": "[[std:eip-8483]] (Draft): the execution address in a validator's withdrawal credentials commits post-quantum material for the validator, a leanXMSS public key with a proof of possession, so the key is bound before BLS can no longer be trusted; All Core Devs Consensus call #193 (10 Dec) scheduled it for Hegotá [[CH-142]] [[CH-141]]",
+          "refs": [
+            "CH-142",
+            "CH-141"
+          ]
+        },
+        {
+          "text": "Account migration: [[std:eip-8298]] (SETCODEFROM) would let an account adopt wallet code so that its ECDSA key can no longer originate transactions; the first post-quantum execution-layer call (8 Dec) picked SETSELFDELEGATE over SETCODEFROM as the candidate path [[CH-141]]",
+          "refs": [
+            "CH-141"
+          ]
+        },
+        {
+          "text": "[[std:eip-8141]] frame transactions define built-in verifiers at 3,000 gas for secp256k1, 6,900 for P-256 and 13,200 for leanSPHINCS (7,740-byte signatures) [[CH-143]]; meanwhile an [[std:erc-4337]] account for leanSPHINCS, ready within a month or two before Hegotá, is being explored by the EF, Ethlabs and core developers [[CH-145]]",
+          "refs": [
+            "CH-143",
+            "CH-145"
+          ]
+        },
+        {
+          "text": "pq-devnet-2 launched at the post-quantum consensus call of 8 Dec [[CH-141]]. [[std:eip-8502]] (Draft) proposes a per-validator balance deduction while the validator count stays above a scheduled target, to cut the votes the network carries; it notes post-quantum signatures will raise that cost [[CH-144]]",
+          "refs": [
+            "CH-141",
+            "CH-144"
+          ]
+        },
+        {
+          "text": "PQAI #0 (23 Nov 2026): December 2028 put forward as a target by Justin Drake at Devcon, 2029 still the EF's internal deadline, a timeline review planned for January; a first pq-cl devnet being iterated on [[CH-139]]",
+          "refs": [
+            "CH-139"
           ]
         },
         {
@@ -1587,10 +1628,11 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Design published 7 Dec (P2MR-like output, SHRINCS + optional P-521); BIP drafts with code in preparation, no date published [[CH-071]] [[CH-072]]",
+          "text": "Design published 7 Dec (P2MR-like output, SHRINCS + optional P-521) [[CH-071]] [[CH-072]]; BIP SHRINCS submitted 10 Dec (pull request open) [[CH-140]]; no activation date published",
           "refs": [
             "CH-071",
-            "CH-072"
+            "CH-072",
+            "CH-140"
           ]
         },
         "consensus": {

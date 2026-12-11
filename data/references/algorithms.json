@@ -795,5 +795,41 @@
     "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
     "kind": "official",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-084",
+    "title": "SHRINCS security analysis, first version (bitcoindev mailing list, Mikhail Kudinov)",
+    "publisher": "SHRINCS Working Group (Mikhail Kudinov)",
+    "date": "2026-11-24",
+    "url": "https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8/m/s2wg3GUUAwAJ",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-085",
+    "title": "BIP SHRINCS: a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407)",
+    "publisher": "conduition (SHRINCS Working Group)",
+    "date": "2026-12-10",
+    "url": "https://github.com/bitcoin/bips/pull/2407",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-086",
+    "title": "The Exact Bit Security of Hash-Based Signatures (Kudinov, Wagner, Wambsgans), IACR ePrint 2026/2626",
+    "publisher": "Kudinov, Wagner, Wambsgans",
+    "date": "2026-11",
+    "url": "https://eprint.iacr.org/2026/2626",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-087",
+    "title": "Mikhail Kudinov on the exact bit security of hash-based schemes (on X)",
+    "publisher": "Mikhail Kudinov",
+    "date": "2026-11-04",
+    "url": "https://x.com/kudinov_mikhail/status/2117983109639806984",
+    "kind": "x",
+    "accessed": "2026-12-11"
   }
 ]

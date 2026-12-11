@@ -138,6 +138,23 @@
         "refs": [
           "AL-003"
         ]
+      },
+      {
+        "date": "2026-11-24",
+        "kind": "paper",
+        "finding": "Draft papers by the SHRINCS authors (not yet sufficiently peer reviewed) give a new classical bound for interleaved target subset resilience and a quadratic quantum bound for multi-target undetectability, results they state apply to SPHINCS+ and SLH-DSA. They also note that the reductions of the tight SPHINCS+ theorem build the whole virtual hypertree, more than 2^72 hash evaluations at the h = 63 parameter sets of [[std:fips-205]]; charging that work alone would set a bound of about 2^-52, even against classical adversaries. They fix the accounting with a collection oracle and restate the SPHINCS+ bound under it.",
+        "refs": [
+          "AL-084"
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "kind": "paper",
+        "finding": "Kudinov, Wagner and Wambsgans study exact definitions of bit security; according to Kudinov, depending on how the adversary's work is counted, hash-based schemes get slightly but noticeably different security levels (the post does not name specific schemes).",
+        "refs": [
+          "AL-086",
+          "AL-087"
+        ]
       }
     ]
   },
@@ -269,6 +286,15 @@
         "refs": [
           "AL-055"
         ]
+      },
+      {
+        "date": "2026-11-04",
+        "kind": "paper",
+        "finding": "Kudinov, Wagner and Wambsgans study exact definitions of bit security; according to Kudinov, depending on how the adversary's work is counted, hash-based schemes get slightly but noticeably different security levels (the post does not name specific schemes).",
+        "refs": [
+          "AL-086",
+          "AL-087"
+        ]
       }
     ]
   },
@@ -313,6 +339,15 @@
         "refs": [
           "AL-074"
         ]
+      },
+      {
+        "date": "2026-11-04",
+        "kind": "paper",
+        "finding": "Kudinov, Wagner and Wambsgans study exact definitions of bit security; according to Kudinov, depending on how the adversary's work is counted, hash-based schemes get slightly but noticeably different security levels (the post does not name specific schemes).",
+        "refs": [
+          "AL-086",
+          "AL-087"
+        ]
       }
     ]
   },
@@ -320,7 +355,7 @@
     "id": "shrincs",
     "name": "SHRINCS",
     "aka": "",
-    "standard": "proposal (Delving Bitcoin design, 7 Dec 2026)",
+    "standard": "proposal (Delving Bitcoin design, 7 Dec 2026; BIP submitted 10 Dec 2026, pull request open)",
     "status": "proposed for Bitcoin; not standardised",
     "family": "hash-based",
     "use": "signature (stateful, with stateless fallback)",
@@ -331,7 +366,8 @@
     "summary": "SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-014]]. It has two paths: a compact stateful path, with signatures as small as 548 bytes for signers that can reliably manage state, and a stateless fallback that uses the [[std:fips-205]] algorithms with a parameter set outside [[std:fips-205]]; its signatures go up to 5,777 bytes, below the 7,856 bytes of the smallest [[std:fips-205]] parameter set [[AL-015]]. A signer using the compact path must keep state and never reuse a one-time key [[AL-015]]. The 7 Dec 2026 \"Design for a Bitcoin cryptography upgrade\" makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 [[AL-015]]. It is not a NIST standard.",
     "refs": [
       "AL-014",
-      "AL-015"
+      "AL-015",
+      "AL-085"
     ],
     "classical": false,
     "security": [
@@ -349,6 +385,23 @@
         "finding": "The first SHRINCS draft warns that if a wallet reuses a state counter, anyone who saw both signatures can forge a new one, and lists a security proof among the work still missing.",
         "refs": [
           "AL-075"
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "kind": "paper",
+        "finding": "The first version of the SHRINCS security analysis (drafts its authors say are not yet sufficiently peer reviewed) gives an EU-CMA proof reducing SHRINCS to the properties of its tweakable hash functions, message-digest functions and PRFs. For the proposed parameters, the classical bounds give 121.4 to 122.7 bits (counting queries, as defined in the paper); the quantum bounds reach 1, the largest value a forger's success probability can take, at 2^58.0 to 2^59.2 hash queries. The figures rest on three conjectures. A Lean 4 formalisation is in progress.",
+        "refs": [
+          "AL-084"
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "kind": "paper",
+        "finding": "Kudinov, Wagner and Wambsgans study exact definitions of bit security; according to Kudinov, depending on how the adversary's work is counted, hash-based schemes get slightly but noticeably different security levels (the post does not name specific schemes).",
+        "refs": [
+          "AL-086",
+          "AL-087"
         ]
       }
     ]
