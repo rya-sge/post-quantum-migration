@@ -38,6 +38,7 @@
       "params": "Today: DVN signatures (classical) for messaging. Zero proving: lattice-based Akita commitments and a hash-based Jolt Pro prototype (LayerZero blog, read 2026-12-10). Guardian signature scheme: ML-DSA according to media only.",
       "milestone": {"text": "No date in a LayerZero primary source (searched 2026-12-11); media report 5 Feb 2027 (see details)", "refs": []},
       "details": [
+        {"text": "The hash-based tag reflects LayerZero's post on hash-based proving for the Jolt Pro prover; the commitment scheme it uses is not named in what this site has read (the page is held: cited live, read 2026-12-10, not re-read) [[OR-018]].", "refs": ["OR-018"]},
         {"text": "Media report (5 Dec 2026): LayerZero accelerated its plan, with Zero and ATLAS end-to-end quantum-resistant by 5 Feb 2027 [[OR-005]].", "refs": ["OR-005"]},
         {"text": "The same media report says Zero's state-transition execution, its {{guardian|Guardians}} (signing with ML-DSA) and the Jolt Pro prover are already post-quantum, with user custody and {{consensus|consensus}} next; LayerZero's own blog post covers only the prover [[OR-005]] [[OR-018]].", "refs": ["OR-005", "OR-018"]},
         {"text": "Media report scheduled hard forks: HF01 18 Dec 2026, HF02 8 Jan 2027, HF03 22 Jan 2027, HF04 5 Feb 2027 [[OR-006]].", "refs": ["OR-006"]},

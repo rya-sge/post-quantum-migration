@@ -38,7 +38,7 @@
       },
       "details": [
         {
-          "text": "A Safe already accepts contract signatures ([[std:erc-1271]]): an owner can be a contract that checks the signature by its own rules [[SA-003]]. That is the hook a post-quantum signer could use, but Safe has published none.",
+          "text": "A Safe already accepts contract signatures ([[std:erc-1271]]): an owner can be a contract that checks the signature by its own rules [[SA-003]]. That is the hook a post-quantum signer could use, but Safe has not yet published a post-quantum signer or module.",
           "refs": [
             "SA-003"
           ]
