@@ -38,7 +38,8 @@ def _intro(site: Site, ctx: PageContext) -> str:
         "the date of the search that found nothing. It gathers published sources and adds no hypotheses of its own; "
         f'see <a href="{ctx.link("about.html")}#what-this-site-is">About</a>. It is a snapshot prepared with Claude, '
         "not investment advice and not a security audit of any project.</p>\n"
-        f'<p class="as-of">{snapshot} New to the topic? Start with <a href="{ctx.link("learn/index.html")}">Learn</a>.</p>'
+        f'<p class="as-of">{snapshot} New to the topic? Start with <a href="{ctx.link("learn/index.html")}">Learn</a>. '
+        f'Other sites track the same migration: <a href="{ctx.link("about.html#other-trackers")}">other trackers</a>.</p>'
     )
 
 

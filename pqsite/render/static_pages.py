@@ -14,6 +14,22 @@ OTHER_PROJECTS = (
         "and large liquidations.",
     ),
 )
+# Other sites that track the migration (the person, 2026-12-11; pq-roadmap-site-v3#D57). Not references:
+# no status cites them (D27). The line is each site's own title or description.
+OTHER_TRACKERS = (
+    (
+        "https://defillama.com/quantum-readiness",
+        "DefiLlama, Quantum Readiness by Chain",
+        "per chain: the signing curve, key exposure, key rotation, a post-quantum stage, the scheme and whether "
+        "it is usable today.",
+    ),
+    (
+        "https://www.certik.com/post-quantum/migration",
+        "CertiK, Blockchain PQC Migration",
+        "compares post-quantum work across blockchains, from signatures and networking to privacy and "
+        "existing-key migration.",
+    ),
+)
 GITHUB_PRIVACY_STATEMENT = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
 GITHUB_PAGES_DATA_COLLECTION = (
     "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection"
@@ -103,6 +119,10 @@ page's reference list.</li>
 no work exists.</li>
 <li>{snapshot}each entry shows its own &ldquo;as of&rdquo; date.</li>
 </ul>
+<h2 id="other-trackers">Other trackers</h2>
+<p>Other sites follow the same migration with their own methods; comparing them is a good check.
+They are not used as sources here.</p>
+<ul>{"".join(f"<li>{external_link(url, esc(label))}: {esc(note)}</li>" for url, label, note in OTHER_TRACKERS)}</ul>
 <h2>How it is built</h2>
 <p>The facts live in JSON data files. A short Python program using only the standard library checks every
 reference and turns the data into these static pages, which GitHub Pages serves. The pages use no web fonts and

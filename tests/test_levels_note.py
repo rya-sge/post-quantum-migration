@@ -55,3 +55,22 @@ class LevelsNoteTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OtherTrackersTest(unittest.TestCase):
+    """About lists other trackers, not as sources (pq-roadmap-site-v3#D57)."""
+
+    def test_about_has_other_trackers_with_external_links(self):
+        from pqsite.render.base import external_link
+        from pqsite.render.static_pages import OTHER_TRACKERS
+        site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=ROOT / "no-rank-file.json")
+        about = PAGES["static"](site)["about.html"]
+        self.assertIn('<h2 id="other-trackers">Other trackers</h2>', about)
+        self.assertIn("They are not used as sources here.", about)
+        urls = [url for url, _, _ in OTHER_TRACKERS]
+        self.assertIn("https://defillama.com/quantum-readiness", urls)
+        self.assertIn("https://www.certik.com/post-quantum/migration", urls)
+        for url, label, _ in OTHER_TRACKERS:
+            self.assertIn(external_link(url, label), about)
+        home = PAGES["home"](site)["index.html"]
+        self.assertIn('about.html#other-trackers', home)
