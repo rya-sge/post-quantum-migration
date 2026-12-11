@@ -250,5 +250,11 @@
     "name": "CAP-87",
     "url": "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md",
     "body": "Stellar"
+  },
+  {
+    "id": "eip-7951",
+    "name": "EIP-7951",
+    "url": "https://eips.ethereum.org/EIPS/eip-7951",
+    "body": "Ethereum"
   }
 ]

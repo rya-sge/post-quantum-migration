@@ -28,12 +28,18 @@
   },
   {
     "id": "AL-004",
-    "title": "The SPHINCS+ Signature Framework, IACR ePrint 2019/1086",
+    "title": "The SPHINCS+ Signature Framework (Bernstein, Hülsing, Kölbl et al.), ACM CCS 2019, IACR ePrint 2019/1086",
     "publisher": "Bernstein et al.",
     "date": "2019-09-23",
     "url": "https://eprint.iacr.org/2019/1086",
     "kind": "paper",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-09",
+    "also": [
+      {
+        "url": "https://doi.org/10.1145/3319535.3363229",
+        "label": "DOI"
+      }
+    ]
   },
   {
     "id": "AL-005",
@@ -145,12 +151,18 @@
   },
   {
     "id": "AL-017",
-    "title": "TFHE: Fast Fully Homomorphic Encryption over the Torus, IACR ePrint 2018/421",
+    "title": "TFHE: Fast Fully Homomorphic Encryption over the Torus (Chillotti, Gama, Georgieva, Izabachène), Journal of Cryptology 33(1), 2020, IACR ePrint 2018/421",
     "publisher": "Chillotti, Gama, Georgieva, Izabachène",
     "date": "2018",
     "url": "https://eprint.iacr.org/2018/421",
     "kind": "paper",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-09",
+    "also": [
+      {
+        "url": "https://doi.org/10.1007/s00145-019-09319-x",
+        "label": "DOI"
+      }
+    ]
   },
   {
     "id": "AL-018",
@@ -235,10 +247,10 @@
   },
   {
     "id": "AL-027",
-    "title": "BLS Signatures (draft-irtf-cfrg-bls-signature)",
+    "title": "BLS Signatures (draft-irtf-cfrg-bls-signature-07)",
     "publisher": "IRTF CFRG",
-    "date": "",
-    "url": "https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/",
+    "date": "2026-07-06",
+    "url": "https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature-07/",
     "kind": "official",
     "accessed": "2026-12-09"
   },
@@ -271,12 +283,22 @@
   },
   {
     "id": "AL-031",
-    "title": "Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case (Kim, Barbulescu), IACR ePrint 2015/1027",
+    "title": "Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case (Kim, Barbulescu), CRYPTO 2016, IACR ePrint 2015/1027",
     "publisher": "Kim, Barbulescu",
     "date": "2016",
     "url": "https://eprint.iacr.org/2015/1027",
     "kind": "paper",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-09",
+    "also": [
+      {
+        "url": "https://doi.org/10.1007/978-3-662-53018-4_20",
+        "label": "DOI"
+      },
+      {
+        "url": "https://hal.science/hal-01281966v1",
+        "label": "HAL"
+      }
+    ]
   },
   {
     "id": "AL-032",
@@ -316,12 +338,18 @@
   },
   {
     "id": "AL-036",
-    "title": "Zexe: Enabling Decentralized Private Computation, IACR ePrint 2018/962",
+    "title": "Zexe: Enabling Decentralized Private Computation (Bowe, Chiesa, Green et al.), IEEE S&P 2020, IACR ePrint 2018/962",
     "publisher": "Bowe, Chiesa, Green, Miers, Mishra, Wu",
     "date": "2018",
     "url": "https://eprint.iacr.org/2018/962",
     "kind": "paper",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-09",
+    "also": [
+      {
+        "url": "https://doi.org/10.1109/SP40000.2020.00050",
+        "label": "DOI"
+      }
+    ]
   },
   {
     "id": "AL-037",
@@ -397,12 +425,22 @@
   },
   {
     "id": "AL-045",
-    "title": "Updating key size estimations for pairings (Barbulescu, Duquesne), IACR ePrint 2017/334; J. Cryptology 2018",
+    "title": "Updating key size estimations for pairings (Barbulescu, Duquesne), Journal of Cryptology 32(4), 2019, IACR ePrint 2017/334",
     "publisher": "Barbulescu, Duquesne",
     "date": "2017",
     "url": "https://eprint.iacr.org/2017/334",
     "kind": "paper",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-09",
+    "also": [
+      {
+        "url": "https://doi.org/10.1007/s00145-018-9280-5",
+        "label": "DOI"
+      },
+      {
+        "url": "https://hal.science/hal-01534101v2",
+        "label": "HAL"
+      }
+    ]
   },
   {
     "id": "AL-046",
@@ -496,12 +534,18 @@
   },
   {
     "id": "AL-056",
-    "title": "On Reed-Solomon Proximity Gaps Conjectures (Crites, Stewart), IACR ePrint 2025/2046",
+    "title": "On Reed-Solomon Proximity Gaps Conjectures (Crites, Stewart), CRYPTO 2026, IACR ePrint 2025/2046",
     "publisher": "Crites, Stewart (Web3 Foundation)",
     "date": "2025-12-19",
     "url": "https://eprint.iacr.org/2025/2046",
     "kind": "paper",
-    "accessed": "2026-12-11"
+    "accessed": "2026-12-11",
+    "also": [
+      {
+        "url": "https://doi.org/10.1007/978-3-032-35398-6_5",
+        "label": "DOI"
+      }
+    ]
   },
   {
     "id": "AL-057",
@@ -699,6 +743,57 @@
     "date": "2026-04-09",
     "url": "https://arxiv.org/abs/2604.09724",
     "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-079",
+    "title": "A survey of elliptic curves for proof systems (Aranha, El Housni, Guillevic), Designs, Codes and Cryptography 91, 2023, author accepted manuscript",
+    "publisher": "Aarhus University (Pure)",
+    "date": "2023",
+    "url": "https://pure.au.dk/ws/files/421721754/A_survey_of_elliptic_curves_for_proof_systems.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-11",
+    "also": [
+      {
+        "url": "https://doi.org/10.1007/s10623-022-01135-y",
+        "label": "DOI"
+      }
+    ]
+  },
+  {
+    "id": "AL-080",
+    "title": "A quantum adversary shrinks Tornado Cash anonymity set by 7x",
+    "publisher": "ethresear.ch",
+    "date": "2026-12-03",
+    "url": "https://ethresear.ch/t/a-quantum-adversary-shrinks-tornado-cash-anonymity-set-by-7x/26329",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-081",
+    "title": "SafeCurves: the rho method (Bernstein, Lange)",
+    "publisher": "Bernstein, Lange",
+    "date": "",
+    "url": "https://safecurves.cr.yp.to/rho.html",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-082",
+    "title": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (Cain et al.), arXiv 2603.28627",
+    "publisher": "arXiv",
+    "date": "2026-03-30",
+    "url": "https://arxiv.org/abs/2603.28627",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-083",
+    "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management (Table 2, comparable security strengths)",
+    "publisher": "NIST",
+    "date": "2020-05",
+    "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+    "kind": "official",
     "accessed": "2026-12-11"
   }
 ]

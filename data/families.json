@@ -33,7 +33,7 @@
     "id": "classical-ecc",
     "name": "Elliptic-curve signatures",
     "group": "classical",
-    "description": "ECDSA, EdDSA and Schnorr signatures rest on the elliptic-curve discrete-logarithm problem, which has no efficient classical algorithm. Shor's algorithm solves it on a large enough quantum computer, deriving the private key from the public key. That exposes every key whose public key is known: shown on chain after a first spend, or carried in the address itself."
+    "description": "ECDSA, EdDSA and Schnorr signatures rest on the elliptic-curve discrete-logarithm problem, which has no efficient classical algorithm. Schnorr signatures have a security proof from this problem in the random-oracle model; the best known proofs for ECDSA rest on stronger assumptions. Shor's algorithm solves the problem on a large enough quantum computer, deriving the private key from the public key. That exposes every key whose public key is known: shown on chain after a first spend, or carried in the address itself."
   },
   {
     "id": "classical-pairing",

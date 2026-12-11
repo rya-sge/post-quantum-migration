@@ -502,7 +502,7 @@
       "public key": "33 B compressed (65 B uncompressed)",
       "signature": "64 B (r, s); up to 72 B in DER (usually 70-72)"
     },
-    "summary": "ECDSA over the secp256k1 curve signs transactions on Bitcoin, Ethereum and most EVM chains [[AL-019]] [[AL-020]]. Its security rests on the elliptic-curve discrete logarithm problem, with a nominal 128-bit classical security. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]; a 2026 estimate puts that at about 1,200-1,450 logical qubits (under half a million physical qubits) for 256-bit curves [[AL-022]]. Any coin whose public key is visible on-chain is therefore exposed once such a machine exists.",
+    "summary": "ECDSA over the secp256k1 curve signs transactions on Bitcoin, Ethereum and most EVM chains [[AL-019]] [[AL-020]]. Its security rests on the elliptic-curve discrete logarithm problem, designed for 128-bit classical security (the best generic attack takes about 2^128 elliptic-curve additions; 2^127.8 in SafeCurves' count) [[AL-081]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]; a 2026 estimate puts that at about 1,200-1,450 logical qubits (under half a million physical qubits) for 256-bit curves [[AL-022]]. Any coin whose public key is visible on-chain is therefore exposed once such a machine exists.",
     "refs": [
       "AL-019",
       "AL-020",
@@ -514,7 +514,7 @@
       {
         "date": "2026-03-30",
         "kind": "paper",
-        "finding": "Google Quantum AI and co-authors estimate that Shor's algorithm can solve the 256-bit elliptic-curve discrete logarithm behind these keys with fewer than 1,200 logical qubits and 90 million Toffoli gates, in minutes on fewer than half a million physical superconducting qubits.",
+        "finding": "Google Quantum AI and co-authors estimate that Shor's algorithm can solve the 256-bit elliptic-curve discrete logarithm behind these keys with at most 1,200 logical qubits and 90 million Toffoli gates, or at most 1,450 logical qubits and 70 million Toffoli gates. On fewer than half a million physical superconducting qubits, assuming a 10-microsecond control reaction time, one run takes about 23 minutes with the 1,200-qubit circuit or 18 minutes with the 1,450-qubit one, or about 12 or 9 minutes from a precomputed (\"primed\") state.",
         "refs": [
           "AL-022"
         ]
@@ -522,7 +522,7 @@
       {
         "date": "2026-09-09",
         "kind": "paper",
-        "finding": "An open benchmark of secp256k1 point-addition circuits, the costliest step of Shor's algorithm, reached 1,151 logical qubits and about 1.3 million Toffoli gates per addition, which its authors put more than 50% below Google's published thresholds under different accounting.",
+        "finding": "An open benchmark of secp256k1 point-addition circuits, the costliest step of Shor's algorithm, reached 1,151 logical qubits and about 1.3 million Toffoli gates per addition, with one input supplied classically. Its authors put the product of qubits and gates more than 50% below Google's published point-addition thresholds, while noting that different interfaces and accounting conventions rule out a strict comparison.",
         "refs": [
           "AL-049"
         ]
@@ -541,7 +541,7 @@
       "public key": "33 B compressed (65 B uncompressed)",
       "signature": "64 B (r, s)"
     },
-    "summary": "ECDSA over NIST's P-256 curve is the elliptic-curve signature standardised by NIST [[AL-020]] [[AL-023]]. Its security rests on the elliptic-curve discrete logarithm problem. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. NIST plans to deprecate quantum-vulnerable signatures such as this one after 2030 and disallow them after 2035 [[AL-024]].",
+    "summary": "ECDSA over NIST's P-256 curve is the elliptic-curve signature standardised by NIST [[AL-020]] [[AL-023]]. Its security rests on the elliptic-curve discrete logarithm problem. On Ethereum, passkey smart wallets verify it through the P256VERIFY precompile of [[std:eip-7951]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. NIST plans to deprecate quantum-vulnerable signatures such as this one after 2030 and disallow them after 2035 [[AL-024]].",
     "refs": [
       "AL-020",
       "AL-023",
@@ -556,6 +556,22 @@
         "finding": "Resource estimates for Shor's algorithm on the NIST prime curves bound the attack on P-256 at 2,330 logical qubits and about 1.3 × 10^11 Toffoli gates, and find elliptic curves an easier quantum target than RSA at comparable classical security.",
         "refs": [
           "AL-048"
+        ]
+      },
+      {
+        "date": "2026-03-30",
+        "kind": "paper",
+        "finding": "Google Quantum AI and co-authors, after estimating the cost for secp256k1, expect the cost on many curves with a 256-bit modulus and 256-bit group order to be of the same order of magnitude; P-256 has these sizes, though the paper does not name it.",
+        "refs": [
+          "AL-022"
+        ]
+      },
+      {
+        "date": "2026-03-30",
+        "kind": "paper",
+        "finding": "A neutral-atom architecture study finds that Shor's algorithm could run at cryptographically relevant scale with as few as 10,000 reconfigurable atomic qubits, and that a discrete logarithm on P-256 could take just a few days on 26,000 physical qubits, under plausible assumptions.",
+        "refs": [
+          "AL-082"
         ]
       }
     ]
@@ -572,7 +588,7 @@
       "public key": "32 B",
       "signature": "64 B"
     },
-    "summary": "Ed25519 is the EdDSA signature over the Edwards form of Curve25519, used on this site by Solana, Stellar, Algorand, Cardano, TON, Sui, Hedera and Cosmos validators, among others listed below [[AL-025]]. It is deterministic and easy to implement safely; its security rests on the elliptic-curve discrete logarithm problem [[AL-025]] [[AL-020]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. On chains where the address is the Ed25519 public key itself, every account is exposed from its creation.",
+    "summary": "Ed25519 is the EdDSA signature over the Edwards form of Curve25519, used on this site by Solana, Stellar, Algorand, Cardano, TON, Sui, Hedera and Cosmos validators, among others listed below [[AL-025]]. It is deterministic and easy to implement safely; its security rests on the elliptic-curve discrete logarithm problem, at around the 128-bit level (the best generic attack takes about 2^126 elliptic-curve additions in SafeCurves' count) [[AL-025]] [[AL-020]] [[AL-081]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. On chains where the address is the Ed25519 public key itself, every account is exposed from its creation.",
     "refs": [
       "AL-025",
       "AL-020",
@@ -602,7 +618,7 @@
       "public key": "32 B (x-only)",
       "signature": "64 B"
     },
-    "summary": "Schnorr signatures over secp256k1 come in several variants. [[std:bip-340]] is the one that signs Bitcoin's Taproot spends; it is compatible with multi-signature protocols such as MuSig2 that aggregate keys [[AL-026]]. Chronicle's Scribe oracle uses its own Schnorr variant, with a Keccak-256 challenge, verified on Ethereum through a trick with the ecrecover precompile [[AL-043]]. Their security rests on the elliptic-curve discrete logarithm problem on secp256k1, with a nominal 128-bit classical security [[AL-026]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent.",
+    "summary": "Schnorr signatures over secp256k1 come in several variants. [[std:bip-340]] is the one that signs Bitcoin's Taproot spends; it is compatible with multi-signature protocols such as MuSig2 that aggregate keys [[AL-026]]. Chronicle's Scribe oracle uses its own Schnorr variant, with a Keccak-256 challenge, verified on Ethereum through a trick with the ecrecover precompile [[AL-043]]. Their security rests on the elliptic-curve discrete logarithm problem on secp256k1, designed for 128-bit classical security (the best generic attack takes about 2^128 elliptic-curve additions; 2^127.8 in SafeCurves' count) [[AL-026]] [[AL-081]]. Unlike ECDSA, whose best known security proofs rest on stronger assumptions, [[std:bip-340]] Schnorr signatures are proven strongly unforgeable from this problem in the random-oracle model [[AL-026]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent.",
     "refs": [
       "AL-026",
       "AL-043",
@@ -632,7 +648,7 @@
       "public key": "48 B (in G1) or 96 B (in G2)",
       "signature": "96 B (in G2) or 48 B (in G1); one aggregate signature for many signers"
     },
-    "summary": "BLS signatures over the pairing-friendly BLS12-381 curve can be aggregated: thousands of validator signatures fold into one [[AL-027]] [[AL-028]]. That is why Ethereum [[AL-012]] and Tezos use them for consensus votes; Avalanche uses aggregated BLS signatures for its cross-chain Warp messages [[AL-044]]. Their security rests on discrete-logarithm problems in the curve's groups and in the pairing's target group, nominally 128-bit (estimates after the 2016 number-field-sieve advances are a little lower) [[AL-028]] [[AL-045]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]], and post-quantum signatures do not aggregate this easily, which makes consensus the harder migration.",
+    "summary": "BLS signatures over the pairing-friendly BLS12-381 curve can be aggregated: thousands of validator signatures fold into one [[AL-027]] [[AL-028]]. That is why Ethereum [[AL-012]] and Tezos use them for consensus votes; Avalanche uses aggregated BLS signatures for its cross-chain Warp messages [[AL-044]]. Their security rests on discrete-logarithm problems in the curve's groups and in the pairing's target group, designed for 128 bits and now estimated at about 126 bits [[AL-028]] [[AL-079]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]], and post-quantum signatures do not aggregate this easily, which makes consensus the harder migration.",
     "refs": [
       "AL-027",
       "AL-028",
@@ -666,7 +682,7 @@
       "G2 point": "128 B",
       "Groth16 proof": "256 B (two G1 points and one G2 point)"
     },
-    "summary": "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-029]] [[AL-030]]. It was designed for about 128-bit security, but advances in the number field sieve (the extended tower variant) lowered its classical security estimate to about 100 bits (100 to 103 bits depending on the cost model; 110 bits in an older estimate) [[AL-031]] [[AL-045]] [[AL-046]]. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers [[AL-032]]. For a SNARK curve the risk is forged proofs: Shor's algorithm on a large enough quantum computer would recover the secret behind the proof system's public setup, letting an attacker produce proofs that verify for false statements [[AL-021]] [[AL-046]].",
+    "summary": "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-029]] [[AL-030]]. It was designed for about 128-bit security, but advances in the number field sieve (the extended tower variant) lowered its classical security estimate to about 100 bits (100 to 103 bits depending on the cost model; 110 bits in an older estimate) [[AL-031]] [[AL-045]] [[AL-046]]. A 2023 survey puts the discrete logarithm in the target field at about 2^103 for Ethereum's own curve parameter [[AL-079]]. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers, without publishing the reason or a cost estimate [[AL-032]]. For a SNARK curve the risk is forged proofs: Shor's algorithm on a large enough quantum computer would recover the secret behind the proof system's public setup, letting an attacker produce proofs that verify for false statements [[AL-021]] [[AL-046]]. Groth16 proofs themselves reveal nothing, but in Tornado Cash a quantum attacker able to compute discrete logarithms on its commitment curve (Baby Jubjub, built over BN254's scalar field) could link past deposits to withdrawals; a 2026 analysis estimates that a simple version of this attack shrinks the anonymity set about sevenfold [[AL-080]].",
     "refs": [
       "AL-029",
       "AL-030",
@@ -690,10 +706,18 @@
       {
         "date": "2017",
         "kind": "paper",
-        "finding": "Barbulescu and Duquesne estimate a BN curve over a 254-bit prime at about 100 bits and say a BN curve needs a prime of at least 461 bits for 128 bits; the IRTF draft on pairing-friendly curves applies the 100-bit figure to BN254, Ethereum's curve included.",
+        "finding": "Barbulescu and Duquesne estimate a 254-bit BN curve (a sibling of Ethereum's, with a different parameter) at about 100 bits and say a BN curve needs a prime of at least 461 bits for 128 bits; the IRTF draft on pairing-friendly curves applies the 100-bit figure to BN254, Ethereum's curve included.",
         "refs": [
           "AL-045",
           "AL-028"
+        ]
+      },
+      {
+        "date": "2023",
+        "kind": "paper",
+        "finding": "A survey of elliptic curves for proof systems, using Guillevic and Singh's estimation software, puts the discrete logarithm in the target field of Ethereum's own BN254 curve at about 2^103.",
+        "refs": [
+          "AL-079"
         ]
       },
       {
@@ -718,7 +742,7 @@
       "RSA-2048": "public key 256 B (modulus), signature 256 B",
       "RSA-3072": "public key 384 B, signature 384 B"
     },
-    "summary": "RSA signs and encrypts with a public modulus that is the product of two secret primes [[AL-033]] [[AL-020]]. Its security rests on the difficulty of factoring that modulus. Shor's algorithm factors it in polynomial time on a large enough quantum computer [[AL-021]]. Blockchains rarely use it, but it is everywhere around them (TLS certificates, HSMs, cloud key services); NIST plans to deprecate it after 2030 and disallow it after 2035 [[AL-024]].",
+    "summary": "RSA signs and encrypts with a public modulus that is the product of two secret primes [[AL-033]] [[AL-020]]. Its security rests on the RSA problem, which factoring the modulus solves; no faster route than factoring is known for properly generated and padded keys. RSA-2048 gives 112-bit classical security and RSA-3072 128-bit [[AL-083]]. Shor's algorithm factors it in polynomial time on a large enough quantum computer [[AL-021]]. Blockchains rarely use it, but it is everywhere around them (TLS certificates, HSMs, cloud key services); NIST plans to deprecate it after 2030 and disallow it after 2035 [[AL-024]].",
     "refs": [
       "AL-033",
       "AL-020",
@@ -757,7 +781,7 @@
       "public key": "32 B",
       "signature": "64 B"
     },
-    "summary": "Sr25519 is a Schnorr signature over the Ristretto encoding of Curve25519, implemented in the schnorrkel library; it is the default account key of Polkadot and other Substrate chains [[AL-034]] [[AL-035]]. Its security rests on the elliptic-curve discrete logarithm problem on Curve25519 [[AL-035]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Substrate addresses encode the public key, so every account is exposed from its creation.",
+    "summary": "Sr25519 is a Schnorr signature over the Ristretto encoding of Curve25519, implemented in the schnorrkel library; it is the default account key of Polkadot and other Substrate chains [[AL-034]] [[AL-035]]. Its security rests on the discrete logarithm in the Ristretto255 group, the prime-order group built from Curve25519 [[AL-035]], at around the 128-bit level (the best generic attack takes about 2^126 elliptic-curve additions in SafeCurves' count) [[AL-081]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Substrate addresses encode the public key, so every account is exposed from its creation.",
     "refs": [
       "AL-034",
       "AL-035",
@@ -779,15 +803,23 @@
       "G1 point": "48 B compressed",
       "G2 point": "96 B compressed"
     },
-    "summary": "BLS12-377 is a pairing-friendly curve designed in the Zexe paper so that a second curve can be built on top of it for recursive SNARK proofs [[AL-036]]. Aleo builds its account keys on an Edwards curve defined over BLS12-377's scalar field [[AL-036]] [[AL-047]]. Its security rests on discrete-logarithm problems in its groups and pairing target group [[AL-036]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]].",
+    "summary": "BLS12-377 is a pairing-friendly curve designed in the Zexe paper so that a second curve can be built on top of it for recursive SNARK proofs [[AL-036]]. Aleo builds its account keys on an Edwards curve defined over BLS12-377's scalar field [[AL-036]] [[AL-047]]. Its security rests on discrete-logarithm problems in its groups and pairing target group [[AL-036]], estimated at about 126 bits, like BLS12-381 [[AL-079]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]].",
     "refs": [
       "AL-036",
       "AL-047",
       "AL-021"
     ],
     "classical": true,
-    "security": [],
-    "security_searched": "2026-12-11"
+    "security": [
+      {
+        "date": "2023",
+        "kind": "paper",
+        "finding": "A survey of elliptic curves for proof systems, reporting El Housni and Guillevic (2020), puts the discrete logarithm in BLS12-377's target field at about 2^126, below the 128 bits it was designed for.",
+        "refs": [
+          "AL-079"
+        ]
+      }
+    ]
   },
   {
     "id": "ecdsa-stark-curve",
