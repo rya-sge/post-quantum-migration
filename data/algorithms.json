@@ -70,7 +70,7 @@
       {
         "date": "2024-08-13",
         "kind": "standard",
-        "finding": "[[std:fips-204]] lengthens the message representative from 384 to 512 bits because a collision attack on SHAKE256 with a 384-bit output meant the round-3 parameters aimed at security category 5 reached only category 4.",
+        "finding": "The message representative was lengthened from 384 to 512 bits in Dilithium version 3.1, as [[std:fips-204]] Appendix D.1 records, because a collision attack on SHAKE256 with a 384-bit output meant the parameters aimed at security category 5 reached only category 4.",
         "refs": [
           "AL-002"
         ]
@@ -106,7 +106,7 @@
       "192s / 192f": "public key 48 B, signature 16,224 B (s) or 35,664 B (f)",
       "256s / 256f": "public key 64 B, signature 29,792 B (s) or 49,856 B (f)"
     },
-    "summary": "SLH-DSA is a stateless hash-based signature: a hypertree of Merkle trees of one-time and few-time keys, so the signer keeps no counter [[AL-003]] [[AL-004]]. Its security rests only on properties of the hash function (SHA-2 or SHAKE), the most conservative assumption among the standards [[AL-003]]. A quantum computer only speeds up generic hash search (Grover), which the parameter sets already account for [[AL-005]]. The price is size: keys are tiny but signatures run from about 7.8 KB to 50 KB; the \"s\" sets are small and slow to sign, the \"f\" sets fast and larger [[AL-003]].",
+    "summary": "SLH-DSA is a stateless hash-based signature: a hypertree of Merkle trees of one-time and few-time keys, so the signer keeps no counter [[AL-003]] [[AL-004]]. Its security rests only on properties of the hash function (SHA-2 or SHAKE), the most conservative assumption among the standards [[AL-003]]. A quantum computer only speeds up generic hash search (Grover), which the parameter sets already account for [[AL-005]]. The price is size: keys are tiny but signatures run from about 7.9 KB to 50 KB; the \"s\" sets are small and slow to sign, the \"f\" sets fast and larger [[AL-003]].",
     "refs": [
       "AL-003",
       "AL-004",
@@ -161,9 +161,9 @@
     "classical": false,
     "security": [
       {
-        "date": "2022-11-29",
+        "date": "2021",
         "kind": "paper",
-        "finding": "FALCON Down, the first side-channel attack on Falcon, extracts the whole signing key from about 10,000 electromagnetic measurements of the floating-point operations of NIST's reference software on a Cortex-M4.",
+        "finding": "FALCON Down (DAC 2021), an electromagnetic side-channel attack on Falcon, extracts the whole signing key from about 10,000 measurements of the floating-point operations of NIST's reference software on a Cortex-M4.",
         "refs": [
           "AL-063"
         ]
@@ -326,9 +326,9 @@
     "use": "signature (stateful, with stateless fallback)",
     "sizes": {
       "stateful path": "signatures as small as 548 B",
-      "stateless fallback": "signatures up to 5,777 B (SLH-DSA-SHA2-128s: 7,856 B)"
+      "largest signature": "up to 5,777 B (smallest [[std:fips-205]] set, SLH-DSA-SHA2-128s: 7,856 B)"
     },
-    "summary": "SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-014]]. It has two paths: a compact stateful path, with signatures as small as 548 bytes for signers that can reliably manage state, and a stateless fallback derived from SLH-DSA, whose signing and verification match the [[std:fips-205]] algorithms, with signatures up to 5,777 bytes [[AL-015]]. A signer using the compact path must keep state and never reuse a one-time key [[AL-015]]. The 7 Dec 2026 \"Design for a Bitcoin cryptography upgrade\" makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 [[AL-015]]. It is not a NIST standard.",
+    "summary": "SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-014]]. It has two paths: a compact stateful path, with signatures as small as 548 bytes for signers that can reliably manage state, and a stateless fallback that uses the [[std:fips-205]] algorithms with a parameter set outside [[std:fips-205]]; its signatures go up to 5,777 bytes, below the 7,856 bytes of the smallest [[std:fips-205]] parameter set [[AL-015]]. A signer using the compact path must keep state and never reuse a one-time key [[AL-015]]. The 7 Dec 2026 \"Design for a Bitcoin cryptography upgrade\" makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 [[AL-015]]. It is not a NIST standard.",
     "refs": [
       "AL-014",
       "AL-015"
@@ -602,7 +602,7 @@
       "public key": "32 B (x-only)",
       "signature": "64 B"
     },
-    "summary": "Schnorr signatures over secp256k1 come in several variants. [[std:bip-340]] is the one that signs Bitcoin's Taproot spends and allows key and signature aggregation [[AL-026]]. Chronicle's Scribe oracle uses its own Schnorr variant, with a Keccak-256 challenge, verified on Ethereum through a trick with the ecrecover precompile [[AL-043]]. Their security rests on the elliptic-curve discrete logarithm problem on secp256k1, with a nominal 128-bit classical security [[AL-026]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent.",
+    "summary": "Schnorr signatures over secp256k1 come in several variants. [[std:bip-340]] is the one that signs Bitcoin's Taproot spends; it is compatible with multi-signature protocols such as MuSig2 that aggregate keys [[AL-026]]. Chronicle's Scribe oracle uses its own Schnorr variant, with a Keccak-256 challenge, verified on Ethereum through a trick with the ecrecover precompile [[AL-043]]. Their security rests on the elliptic-curve discrete logarithm problem on secp256k1, with a nominal 128-bit classical security [[AL-026]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent.",
     "refs": [
       "AL-026",
       "AL-043",
@@ -645,7 +645,7 @@
     "security": [
       {
         "date": "2026-11-16",
-        "kind": "standard",
+        "kind": "paper",
         "finding": "The IRTF draft on pairing-friendly curves, citing later number-field-sieve estimates, puts BLS12-381 at approximately 126 bits, close to but less than 128 bits.",
         "refs": [
           "AL-028"
@@ -666,7 +666,7 @@
       "G2 point": "128 B",
       "Groth16 proof": "256 B (two G1 points and one G2 point)"
     },
-    "summary": "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-029]] [[AL-030]]. It was designed for about 128-bit security, but advances in the number field sieve (the extended tower variant) lowered its classical security estimate to roughly 100 bits; published estimates range from about 96 to 110 bits [[AL-031]] [[AL-045]] [[AL-046]]. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers [[AL-032]]. For a SNARK curve the risk is forged proofs: Shor's algorithm on a large enough quantum computer would recover the secret behind the proof system's public setup, letting an attacker produce proofs that verify for false statements [[AL-021]] [[AL-046]].",
+    "summary": "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-029]] [[AL-030]]. It was designed for about 128-bit security, but advances in the number field sieve (the extended tower variant) lowered its classical security estimate to about 100 bits (100 to 103 bits depending on the cost model; 110 bits in an older estimate) [[AL-031]] [[AL-045]] [[AL-046]]. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers [[AL-032]]. For a SNARK curve the risk is forged proofs: Shor's algorithm on a large enough quantum computer would recover the secret behind the proof system's public setup, letting an attacker produce proofs that verify for false statements [[AL-021]] [[AL-046]].",
     "refs": [
       "AL-029",
       "AL-030",

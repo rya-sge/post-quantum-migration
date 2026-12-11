@@ -3,7 +3,7 @@
     "id": "lattice",
     "name": "Lattice-based",
     "group": "post-quantum",
-    "description": "These schemes rest on problems over structured lattices: module learning-with-errors and module short-integer-solution for ML-KEM and ML-DSA, and short vectors in NTRU lattices for FN-DSA. No efficient classical or quantum algorithm is known for these problems. NIST standardised ML-KEM ([[std:fips-203]]) and ML-DSA ([[std:fips-204]]) in August 2024; FN-DSA ([[std:fips-206]]) is pending. Keys, ciphertexts and signatures are about 0.7 to 5 KB, against 32 to 64 bytes for elliptic curves, while computation stays fast."
+    "description": "These schemes rest on problems over structured lattices: ML-KEM on module learning-with-errors (MLWE), ML-DSA on MLWE and a variant of module short-integer-solution (MSIS), and FN-DSA on short vectors in NTRU lattices. No efficient classical or quantum algorithm is known for these problems. NIST standardised ML-KEM ([[std:fips-203]]) and ML-DSA ([[std:fips-204]]) in August 2024; FN-DSA ([[std:fips-206]]) is pending. Keys, ciphertexts and signatures are about 0.7 to 5 KB, against 32 to 64 bytes for elliptic curves, while computation stays fast."
   },
   {
     "id": "hash-based",
@@ -27,7 +27,7 @@
     "id": "fhe",
     "name": "Fully homomorphic encryption",
     "group": "post-quantum",
-    "description": "Fully homomorphic encryption computes on encrypted data without decrypting it. The schemes in use (TFHE, BFV, BGV, CKKS) rest on learning-with-errors problems, the lattice problems behind ML-KEM, so they are believed to resist quantum attacks; there is no NIST standard. Computing on ciphertexts is far slower than on plaintext, and the systems around the encryption, such as threshold key holders, signatures and proofs, may still use classical cryptography."
+    "description": "Fully homomorphic encryption computes on encrypted data without decrypting it. The schemes in use (TFHE, BFV, BGV, CKKS) rest on learning-with-errors problems (LWE and its ring variants), the same family as ML-KEM's, so they are believed to resist quantum attacks; there is no NIST standard. Computing on ciphertexts is far slower than on plaintext, and the systems around the encryption, such as threshold key holders, signatures and proofs, may still use classical cryptography."
   },
   {
     "id": "classical-ecc",
