@@ -23,10 +23,10 @@ EXPECTED_ENTRY_COUNTS = {
     "chains": 47,
     "oracles": 6,
     "bridges": 12,
-    "hardware-wallets": 7,
+    "hardware-wallets": 8,
     "stablecoins": 7,
     "software-wallets": 11,
-    "custody": 21,
+    "custody": 23,
     "rollup-proofs": 11,
     "smart-wallets": 5,
 }

@@ -1,7 +1,7 @@
 {
   "id": "custody",
   "title": "Custody, MPC and HSM",
-  "intro": "Institutions rarely hold keys in a wallet app: they use {{mpc}} platforms, hardware security modules ({{hsm|HSMs}}) or cloud key-management services. A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. MPC custody also needs new threshold protocols for each post-quantum signature family, which are still research [[CU-009]] [[CU-002]].",
+  "intro": "Institutions rarely hold keys in a wallet app: they use {{mpc}} platforms, hardware security modules ({{hsm|HSMs}}) or cloud key-management services. A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. MPC custody also needs new threshold protocols for each post-quantum signature family, which are still research [[CU-009]] [[CU-002]]. In January 2026 {{nist}} published its First Call for Multi-Party Threshold Schemes (IR 8214C) [[CU-043]]; its scope covers threshold signing for NIST-standardised signatures, ML-DSA, SLH-DSA and LMS/XMSS among them (FN-DSA only once standardised), complete submissions were due on 19 Oct 2026, and NIST promises no standard, only an initial report around 2027 [[CU-044]].",
   "as_of": "2026-12-11",
   "layers": [
     "status"
@@ -317,7 +317,7 @@
       "layers": {
         "status": {
           "level": "partial",
-          "text": "Hybrid X25519 + {{ml-kem}} key agreement in production on SSH, TLS 1.3 and VPN connections; the API, key derivation and signing modules can accommodate post-quantum signatures once blockchains support them [[CU-009]].",
+          "text": "Long-term backups, including digital asset keys, \"rely only on quantum-safe cryptography\"; {{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and hybrid modes are defined in its key-management policy; the API, key derivation and signing modules can accommodate post-quantum signatures once blockchains support them [[CU-009]].",
           "refs": [
             "CU-009"
           ]
@@ -710,15 +710,82 @@
       },
       "details": [],
       "as_of": "2026-12-09"
+    },
+    {
+      "id": "dfns",
+      "name": "DFNS",
+      "url": "https://dfns.co",
+      "kind": "wallet-as-a-service and key infrastructure (MPC, HSM or offline keys)",
+      "layers": {
+        "status": {
+          "level": "planned",
+          "text": "Roadmap: hybrid post-quantum key exchange on all DFNS systems by 31 Mar 2027; from Q2 2027, a signing architecture that runs any post-quantum scheme inside secure hardware and enclaves; in the second half of 2027, a production library for post-quantum {{mpc}} and threshold signatures. With Télécom Paris it is developing a threshold {{ml-dsa}} protocol in which message-independent steps are prepared in advance, so signing takes one online round [[CU-040]].",
+          "refs": [
+            "CU-040"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Hybrid post-quantum key exchange on all DFNS systems [[CU-040]]",
+        "date": "2027-03",
+        "refs": [
+          "CU-040"
+        ]
+      },
+      "details": [
+        {
+          "text": "Keys can be stored in {{mpc}}, {{hsm|HSMs}} or offline [[CU-039]].",
+          "refs": [
+            "CU-039"
+          ]
+        },
+        {
+          "text": "DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme, and that post-quantum keys will sign inside {{hsm|HSMs}} and enclaves until threshold protocols mature [[CU-040]].",
+          "refs": [
+            "CU-040"
+          ]
+        },
+        {
+          "text": "Its HSM integrations include Securosys, whose latest CyberVault generation offers {{ml-dsa}}, ML-{{kem}} and {{slh-dsa}}, according to DFNS [[CU-041]].",
+          "refs": [
+            "CU-041"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "crypto-finance",
+      "name": "Crypto Finance",
+      "url": "https://www.crypto-finance.com",
+      "kind": "custodian and broker (Deutsche Börse Group, Switzerland)",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "A 7 Jul 2026 article sets out a post-quantum roadmap of six governance priorities (monitor, identify critical systems, assess exposure, prepare crypto-agile migration paths, review suppliers, maintain governance); it names no algorithm, product change or date [[CU-042]] (searched 2026-12-11)",
+          "refs": [
+            "CU-042"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-11"
     }
   ],
   "gaps": [
     {
-      "text": "No custodian offers production threshold ({{mpc}}) post-quantum signing: BitGo has run a simulation, Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, and Fireblocks and Coinbase describe research [[CU-003]] [[CU-030]] [[CU-032]] [[CU-038]] [[CU-006]].",
+      "text": "No custodian offers production threshold ({{mpc}}) post-quantum signing: BitGo has run a simulation, Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, DFNS plans a production library for the second half of 2027, and Fireblocks and Coinbase describe research [[CU-003]] [[CU-030]] [[CU-032]] [[CU-040]] [[CU-038]] [[CU-006]].",
       "refs": [
         "CU-003",
         "CU-030",
         "CU-032",
+        "CU-040",
         "CU-038",
         "CU-006"
       ]
@@ -741,8 +808,9 @@
       ]
     },
     {
-      "text": "Copper, Blockdaemon and Kaleido have published nothing (searched 2026-12-11), and Ledger's plan is not specific to Ledger Enterprise [[CU-010]].",
+      "text": "Copper, Blockdaemon and Kaleido have published nothing, Crypto Finance has published governance priorities only (searched 2026-12-11), and Ledger's plan is not specific to Ledger Enterprise [[CU-042]] [[CU-010]].",
       "refs": [
+        "CU-042",
         "CU-010"
       ]
     }

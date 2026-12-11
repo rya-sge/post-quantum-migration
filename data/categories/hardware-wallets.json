@@ -141,10 +141,30 @@
         {"text": "No official post-quantum announcement found. Claims of SPHINCS+ support appear only on a marketing site, excluded as unreliable.", "refs": []}
       ],
       "as_of": "2026-12-09"
+    },
+    {
+      "id": "pq1",
+      "name": "PQ1 (Freedom Factory)",
+      "url": "https://freedomfactory.io",
+      "kind": "hardware wallet for Ethereum and EVM chains, post-quantum only",
+      "layers": {
+        "integrity": {"level": "planned", "text": "Open firmware with reproducible builds; the bootloader verifies firmware signatures against on-die root keys at every power-up. The whitepaper says there is \"one signature primitive in the wallet and one in the firmware-update path; no ECDSA, no hybrid fallback, no 'just in case' classical signer\", without naming the firmware one. Shipping in Q4 2026 [[HW-008]].", "refs": ["HW-008"]},
+        "channel": {"level": "none", "text": "No post-quantum channel described; the launch page calls the device air-gapped [[HW-007]] (searched 2026-12-11)", "refs": ["HW-007"]},
+        "coin-keys": {"level": "planned", "text": "Is to sign every transaction with SPHINCS+, the scheme from which NIST derived {{slh-dsa}} ([[std:fips-205]]), in a compressed parameter set the whitepaper calls C10 (about 4-KB signatures; the smallest FIPS 205 signature is 7,856 B). Signing goes through an [[std:erc-4337]] v0.6 smart account whose validateUserOp calls an on-chain SPHINCS+-C10 verifier; no {{ecdsa}} fallback. Pre-orders open, shipping in Q4 2026 [[HW-008]] [[HW-007]].", "refs": ["HW-008", "HW-007"]}
+      },
+      "schemes": ["hash-based-other"],
+      "today": [],
+      "params": "SPHINCS+ C10: about 4-KB signatures, SHA-256, 128-bit post-quantum security, according to the whitepaper; not a FIPS 205 parameter set size (smallest approved signature 7,856 B).",
+      "milestone": {"text": "Shipping, Q4 2026 [[HW-007]]", "date": "2026-12", "refs": ["HW-007"]},
+      "details": [
+        {"text": "The seed entropy is XOR-split across two secure elements, an Infineon OPTIGA Trust M V3 and an NXP SE050, which store the seed halves and check the PIN; the SPHINCS+ computation itself runs in the TrustZone secure side of an STM32U585 microcontroller [[HW-008]].", "refs": ["HW-008"]},
+        {"text": "Ethereum validators do not verify SPHINCS+ signatures natively, so PQ1 accounts are [[std:erc-4337]] smart accounts; the same recovery words give the same wallet address on every EVM chain with the v0.6 EntryPoint, according to the whitepaper [[HW-008]].", "refs": ["HW-008"]}
+      ],
+      "as_of": "2026-12-11"
     }
   ],
   "gaps": [
-    {"text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: Ledger's ML-DSA is experimental in its SDK [[HW-001]] and Trezor Safe 7 uses post-quantum cryptography only for firmware and attestation [[HW-002]]. Those chains do not accept such signatures yet: Bitcoin's upgrade is a design under discussion [[HW-006]], and the Ethereum Foundation's PQAI #2 (8 Dec 2026) favours the Hegotá upgrade, in Q1 2027 [[BR-002]].", "refs": ["HW-001", "HW-002", "HW-006", "BR-002"]},
+    {"text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: Ledger's ML-DSA is experimental in its SDK [[HW-001]] and Trezor Safe 7 uses post-quantum cryptography only for firmware and attestation [[HW-002]]. PQ1 (Freedom Factory), announced to ship in Q4 2026, is designed to sign [[std:erc-4337]] user operations with SPHINCS+ in a compressed parameter set, verified by the smart account's own contract [[HW-008]]. Neither chain accepts post-quantum signatures natively yet: Bitcoin's upgrade is a design under discussion [[HW-006]], and the Ethereum Foundation's PQAI #2 (8 Dec 2026) favours the Hegotá upgrade, in Q1 2027 [[BR-002]].", "refs": ["HW-001", "HW-002", "HW-008", "HW-006", "BR-002"]},
     {"text": "Chains that already offer post-quantum accounts cannot always use hardware wallets: Cosmos {{ml-dsa}} accounts cannot, as Ledger devices sign with secp256k1 only [[HW-005]].", "refs": ["HW-005"]},
     {"text": "Current {{secure-element|secure elements}} have no post-quantum accelerators; Ledger's first ones arrive with Ledger Atom in 2027 [[HW-001]].", "refs": ["HW-001"]},
         {"text": "BitBox, Coldcard, Tangem and Keystone have no official post-quantum roadmap (searched 2026-12-11). BitBox02 Nova only took part in Blockstream's hash-based signing benchmark [[HW-003]], Coldcard has published nothing while Bitcoin's own design is under discussion [[HW-006]], and Tangem's guide says protection depends on chains upgrading [[HW-004]].", "refs": ["HW-003", "HW-006", "HW-004"]}

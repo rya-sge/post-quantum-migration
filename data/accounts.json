@@ -1282,5 +1282,53 @@
     "evidence": "https://tempo.com/blog/tempo-is-going-post-quantum/",
     "checked": "2026-12-11",
     "confidence": "high"
+  },
+  {
+    "handle": "dfnsHQ",
+    "name": "DFNS",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-wallets-custody"
+    ],
+    "why": {
+      "pq-wallets-custody": "Threshold ML-DSA research (DFNS Labs); MPC and HSM key management"
+    },
+    "evidence": "https://dfns.co/",
+    "checked": "2026-12-11",
+    "confidence": "high"
+  },
+  {
+    "handle": "CryptoFinanceAG",
+    "name": "Crypto Finance",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-wallets-custody"
+    ],
+    "why": {
+      "pq-wallets-custody": "Swiss custodian (Deutsche Börse Group); post-quantum readiness article"
+    },
+    "evidence": "https://www.crypto-finance.com/",
+    "checked": "2026-12-11",
+    "confidence": "high"
+  },
+  {
+    "handle": "FreedomFactory",
+    "name": "Freedom Factory",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-wallets-custody"
+    ],
+    "why": {
+      "pq-wallets-custody": "PQ1 hardware wallet: SPHINCS+ signing through an ERC-4337 smart account"
+    },
+    "evidence": "https://freedomfactory.io/",
+    "checked": "2026-12-11",
+    "confidence": "high"
   }
 ]

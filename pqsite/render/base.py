@@ -21,12 +21,12 @@ SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
 SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
 LOGO_LINK = "https://rya-sge.github.io/access-denied/"  # the header logo's target (#D20)
 CONTACT_URL = "https://x.com/ADCDIII"  # the contact note (#D15)
-SOURCE_URL = "https://github.com/rya-sge/post-quantum-migration"  # the site's source, linked in the footer (person's request, 2026-12-11)
 TEMPLATE_PATH = Path(__file__).resolve().parents[2] / "templates" / "base.html"
 
 AUTHOR_LINKS = (
     ("https://x.com/ADCDIII", "X: @ADCDIII"),
     ("https://www.linkedin.com/in/ryan-sge", "LinkedIn: ryan-sge"),
+    ("https://github.com/rya-sge", "GitHub"),  # the profile, not the repository (person's request, 2026-12-11)
 )
 
 # Header nav (plan §3.7): output path -> label.
@@ -265,7 +265,6 @@ def _nav_list(links: tuple[tuple[str, str], ...], ctx: PageContext) -> str:
 def _footer(site: Site, ctx: PageContext) -> str:
     snapshot = f"Snapshot: {time_tag(site.snapshot)}." if site.snapshot else "Snapshot: no data yet."
     links = [f'<li><a href="{ctx.link("privacy.html")}">Privacy</a></li>', f'<li><a href="{ctx.link("about.html")}">About</a></li>']
-    links.append(f"<li>{external_link(SOURCE_URL, 'Source on GitHub')}</li>")
     links += [f"<li>{external_link(url, esc(label))}</li>" for url, label in AUTHOR_LINKS]
     return (
         f"<p>{snapshot} Each entry shows its own &ldquo;as of&rdquo; date.</p>\n"

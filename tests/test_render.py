@@ -163,12 +163,15 @@ class FooterTest(RenderCase):
         self.assertIn('<a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">', footer)
         self.assertIn('<a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">', footer)
 
-    def test_footer_links_the_source_repository_on_every_page(self):
+    def test_footer_links_the_github_profile_not_the_repository_on_every_page(self):
+        pages = self.render_pages()
         for path in ("index.html", "chains.html", "learn/the-threat.html"):
             with self.subTest(path=path):
                 footer = self.footer(path)
-                self.assertIn('<a href="https://github.com/rya-sge/post-quantum-migration" target="_blank" rel="noopener noreferrer">', footer)
-                self.assertIn("Source on GitHub", footer)
+                self.assertIn('<a href="https://github.com/rya-sge" target="_blank" rel="noopener noreferrer">', footer)
+        for path, html in pages.items():
+            with self.subTest(path=path):
+                self.assertNotIn("github.com/rya-sge/post-quantum-migration", html)
 
 
 if __name__ == "__main__":
