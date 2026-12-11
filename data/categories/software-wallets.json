@@ -28,35 +28,7 @@
         "slh-dsa"
       ],
       "today": [],
-      "uses": [
-        {
-          "scheme": "ml-dsa",
-          "params": "ML-DSA-44 (proof of concept, local devnet)",
-          "purpose": "transaction signing",
-          "status": "partial",
-          "refs": [
-            "SW-001"
-          ]
-        },
-        {
-          "scheme": "hash-based-other",
-          "params": "leanSPHINCS (proof of concept, local devnet)",
-          "purpose": "transaction signing",
-          "status": "partial",
-          "refs": [
-            "SW-001"
-          ]
-        },
-        {
-          "scheme": "slh-dsa",
-          "params": "SLH-DSA-SHA2-128s (proof of concept, local devnet)",
-          "purpose": "transaction signing",
-          "status": "partial",
-          "refs": [
-            "SW-001"
-          ]
-        }
-      ],
+      "uses": [],
       "milestone": {
         "text": "No published milestone found (searched 2026-12-09)",
         "refs": []

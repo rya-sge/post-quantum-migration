@@ -113,7 +113,7 @@ cited source.</li>
 <li><strong>Partial</strong>: a testnet or devnet, a pilot or proof of concept, a single or limited mainnet use, only part of
 the layer, or availability to selected customers only.</li>
 <li><strong>Planned</strong>: a commitment published by the project, its core contributors or its governance that names at
-least one concrete element: a scheme, a component, a date or milestone, or a formal proposal submitted to the project&rsquo;s own improvement
+least one concrete element: a scheme, a specific component named more narrowly than the product as a whole (for example checkpoint signatures or firmware updates), a date or milestone, or a formal proposal submitted to the project&rsquo;s own improvement
 process (an EIP, BIP, SIMD, CIP or similar), even while it is a draft.</li>
 <li><strong>None (searched date)</strong>: nothing of the above found on the date given. This covers statements of intent
 that name no scheme, component or date, general awareness posts, and proposals made outside the project&rsquo;s own

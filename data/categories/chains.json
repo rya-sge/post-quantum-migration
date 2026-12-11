@@ -2306,8 +2306,8 @@
           ]
         },
         "consensus": {
-          "level": "planned",
-          "text": "Post-Quantum Working Group: Avalanche could upgrade its cryptography without redesigning consensus (validator keys BLS12-381 today) [[CH-096]] [[CH-097]]. No consensus scheme or date named.",
+          "level": "none",
+          "text": "Post-Quantum Working Group: Avalanche could upgrade its cryptography without redesigning consensus (validator keys BLS12-381 today) [[CH-096]] [[CH-097]]; a possibility, with no consensus scheme or date named (searched 2026-12-11)",
           "refs": [
             "CH-096",
             "CH-097"

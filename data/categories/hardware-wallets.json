@@ -78,8 +78,8 @@
       "schemes": ["shrincs", "hash-based-other"],
       "today": [],
       "uses": [
-        {"scheme": "shrincs", "params": "324-byte early SHRINCS design, benchmark only", "purpose": "transaction signing", "status": "partial", "refs": ["HW-003"]},
-        {"scheme": "hash-based-other", "params": "Four other hash-based schemes (not named), benchmark only", "purpose": "transaction signing", "status": "partial", "refs": ["HW-003"]}
+        {"scheme": "shrincs", "params": "324-byte early SHRINCS design, benchmark only", "purpose": "other: benchmark", "status": "partial", "refs": ["HW-003"]},
+        {"scheme": "hash-based-other", "params": "Four other hash-based schemes (not named), benchmark only", "purpose": "other: benchmark", "status": "partial", "refs": ["HW-003"]}
       ],
       "milestone": {"text": "Research (Q3 2026)", "refs": ["HW-003"]},
       "details": [
@@ -95,15 +95,12 @@
       "layers": {
         "integrity": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
-        "coin-keys": {"level": "partial", "text": "Took part in Blockstream's post-quantum signing benchmarks (BitBox02 Nova) [[HW-003]].", "refs": ["HW-003"]}
+        "coin-keys": {"level": "none", "text": "No post-quantum plan published by BitBox; BitBox02 Nova was one of the devices in Blockstream Research's benchmark of hash-based signing (Q3 2026), work outside the project that BitBox has not taken up [[HW-003]] (searched 2026-12-11)", "refs": ["HW-003"]}
       },
       "schemes": ["shrincs", "hash-based-other"],
       "today": [],
-      "uses": [
-        {"scheme": "shrincs", "params": "324-byte early SHRINCS design, benchmark only", "purpose": "transaction signing", "status": "partial", "refs": ["HW-003"]},
-        {"scheme": "hash-based-other", "params": "Four other hash-based schemes (not named), benchmark only", "purpose": "transaction signing", "status": "partial", "refs": ["HW-003"]}
-      ],
-      "milestone": {"text": "No official roadmap found (searched 2026-12-09)", "refs": []},
+      "uses": [],
+      "milestone": {"text": "No official roadmap found (searched 2026-12-11)", "refs": []},
       "details": [
         {"text": "Benchmark: BitBox02 Nova could produce {{hash-based-signature|hash-based post-quantum signatures}} in Blockstream Research's tests (Q3 2026): five hash-based schemes, including a 324-byte signature from an earlier SHRINCS design [[HW-003]].", "refs": ["HW-003"]}
       ],

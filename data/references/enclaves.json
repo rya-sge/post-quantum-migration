@@ -11,5 +11,6 @@
   {"id": "SE-010", "title": "PSA Certified Crypto API 1.3 PQC Extension (Beta), Introduction", "publisher": "Arm", "date": "", "url": "https://arm-software.github.io/psa-api/crypto/1.3/ext-pqc/overview/intro.html", "kind": "official", "accessed": "2026-12-11"},
   {"id": "SE-011", "title": "Cryptographic attestation (AWS Nitro Enclaves User Guide)", "publisher": "AWS", "date": "", "url": "https://docs.aws.amazon.com/enclaves/latest/user/set-up-attestation.html", "kind": "official", "accessed": "2026-12-11"},
   {"id": "SE-012", "title": "Quantum-secure cryptography in Apple operating systems (Apple Platform Security)", "publisher": "Apple", "date": "2026-01-28", "url": "https://support.apple.com/guide/security/secc7c82e533/web", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "SE-013", "title": "Azure Attestation overview", "publisher": "Microsoft", "date": "", "url": "https://learn.microsoft.com/en-us/azure/attestation/overview", "kind": "official", "accessed": "2026-12-11"}
+  {"id": "SE-013", "title": "Azure Attestation overview", "publisher": "Microsoft", "date": "", "url": "https://learn.microsoft.com/en-us/azure/attestation/overview", "kind": "official", "accessed": "2026-12-11"},
+  {"id": "SE-014", "title": "X-CUBE-PQC: STM32 post-quantum cryptographic firmware library (product page)", "publisher": "STMicroelectronics", "date": "", "url": "https://www.st.com/en/embedded-software/x-cube-pqc.html", "kind": "official", "accessed": "2026-12-11"}
 ]

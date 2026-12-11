@@ -8,7 +8,7 @@
     "Infrastructure: the post-quantum algorithms the vendor's own source states for the product (firmware updates, attestation, cryptographic libraries).",
     "Chain support is n/a in every row: no vendor source here shows support for a post-quantum chain."
   ],
-  "legend_note": "Infrastructure: what the vendor's own source states for the product. Levels follow the site-wide criteria (About, How levels are assigned); for a chip or a crypto library, live also covers an implementation with a published validation certificate (for example a NIST CAVP listing). Chain support is n/a for every row.",
+  "legend_note": "Infrastructure: what the vendor's own source states for the product. Levels follow the site-wide criteria (About, How levels are assigned); a validation certificate (for example a NIST CAVP listing) shows an algorithm is implemented correctly, not that a product is available. Chain support is n/a for every row.",
   "as_of": "2026-12-11",
   "layers": [
     "infrastructure",
@@ -134,9 +134,10 @@
       "layers": {
         "infrastructure": {
           "level": "live",
-          "text": "STMicroelectronics' STM32 PQC cryptographic library for Cortex-M33 (V1.0.0) holds NIST CAVP validation A7125 (8 Jul 2025) for {{ml-dsa}} key generation, signing and verification and {{ml-kem}} key generation and encapsulation/decapsulation [[SE-004]].",
+          "text": "STMicroelectronics' STM32 PQC cryptographic library for Cortex-M33 (V1.0.0) holds NIST CAVP validation A7125 (8 Jul 2025) for {{ml-dsa}} key generation, signing and verification and {{ml-kem}} key generation and encapsulation/decapsulation [[SE-004]]. ST's product page offers the X-CUBE-PQC package for download, with {{ml-kem}}, {{ml-dsa}} and LMS/XMSS verification for STM32H563 microcontrollers; ST marks it NRND (not recommended for new designs) and points to X-CUBE-CRYPTOLIB as its replacement [[SE-014]].",
           "refs": [
-            "SE-004"
+            "SE-004",
+            "SE-014"
           ]
         },
         "chain-support": {
@@ -157,7 +158,8 @@
           "purpose": "purpose not stated",
           "status": "live",
           "refs": [
-            "SE-004"
+            "SE-004",
+            "SE-014"
           ]
         },
         {
@@ -166,7 +168,8 @@
           "purpose": "purpose not stated",
           "status": "live",
           "refs": [
-            "SE-004"
+            "SE-004",
+            "SE-014"
           ]
         }
       ],
@@ -422,8 +425,8 @@
       "kind": "TEE (CPU)",
       "layers": {
         "infrastructure": {
-          "level": "planned",
-          "text": "Intel continues to invest in TDX enhancements \"including trusted I/O with Intel TDX Connect, post-quantum cryptography and enhanced attestation\"; no algorithm or date named [[SE-008]].",
+          "level": "none",
+          "text": "Intel continues to invest in TDX enhancements \"including trusted I/O with Intel TDX Connect, post-quantum cryptography and enhanced attestation\" [[SE-008]]: an intention naming no algorithm, component or date (searched 2026-12-11)",
           "refs": [
             "SE-008"
           ]
@@ -614,8 +617,8 @@
       "kind": "Secure enclave (SoC)",
       "layers": {
         "infrastructure": {
-          "level": "live",
-          "text": "Apple's platform guide (28 Jan 2026): CryptoKit offers {{ml-kem}} (ML-KEM-768, ML-KEM-1024) and {{ml-dsa}} (ML-DSA-65, ML-DSA-87) from iOS 26, iPadOS 26, macOS 26, tvOS 26 and watchOS 26; the guide does not say these run in the Secure Enclave [[SE-012]].",
+          "level": "none",
+          "text": "Apple's platform guide (28 Jan 2026) lists {{ml-kem}} (ML-KEM-768, ML-KEM-1024) and {{ml-dsa}} (ML-DSA-65, ML-DSA-87) in the CryptoKit framework from iOS 26, iPadOS 26, macOS 26, tvOS 26 and watchOS 26; it does not say these run in the Secure Enclave [[SE-012]]. Nothing published on post-quantum algorithms inside the Secure Enclave itself (searched 2026-12-11)",
           "refs": [
             "SE-012"
           ]
@@ -631,26 +634,7 @@
         "ml-dsa"
       ],
       "today": [],
-      "uses": [
-        {
-          "scheme": "ml-kem",
-          "params": "ML-KEM-768, ML-KEM-1024",
-          "purpose": "other: encryption",
-          "status": "live",
-          "refs": [
-            "SE-012"
-          ]
-        },
-        {
-          "scheme": "ml-dsa",
-          "params": "ML-DSA-65, ML-DSA-87",
-          "purpose": "other: authentication",
-          "status": "live",
-          "refs": [
-            "SE-012"
-          ]
-        }
-      ],
+      "uses": [],
       "params": "CryptoKit: ML-KEM-768, ML-KEM-1024, ML-DSA-65, ML-DSA-87.",
       "details": [
         {
@@ -658,10 +642,6 @@
           "refs": [
             "SE-012"
           ]
-        },
-        {
-          "text": "Nothing published on post-quantum algorithms inside the Secure Enclave itself (searched 2026-12-11).",
-          "refs": []
         }
       ],
       "as_of": "2026-12-11"

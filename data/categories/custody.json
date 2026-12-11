@@ -220,7 +220,7 @@
       "layers": {
         "infrastructure": {
           "level": "partial",
-          "text": "Taurus-PROTECT is \"built on quantum-ready {{hsm|HSMs}}\". Long-term backups, including databases and digital asset keys, \"rely only on quantum-safe cryptography\" (the algorithm is not named); {{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and hybrid modes are defined in its key management and cryptography policy; Taurus says its HSM-based signing supports every post-quantum signature family [[CU-009]].",
+          "text": "Taurus-PROTECT is \"built on quantum-ready {{hsm|HSMs}}\". Long-term backups, including databases and digital asset keys, \"rely only on quantum-safe cryptography\" (the algorithm is not named); {{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and hybrid modes are defined in its key management and cryptography policy; Taurus says its HSM-based signing supports every post-quantum signature family [[CU-009]]. Partial: the backups' algorithm is not named, and quantum-safe backups need not use a post-quantum algorithm.",
           "refs": [
             "CU-009"
           ]
@@ -259,7 +259,7 @@
       "uses": [
         {
           "scheme": "not named",
-          "params": "",
+          "params": "Algorithm not named; quantum-safe backups need not use a post-quantum algorithm",
           "purpose": "data or backup encryption",
           "status": "live",
           "refs": [
