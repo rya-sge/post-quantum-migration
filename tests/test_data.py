@@ -26,8 +26,9 @@ EXPECTED_ENTRY_COUNTS = {
     "hardware-wallets": 7,
     "stablecoins": 7,
     "software-wallets": 11,
-    "custody": 13,
+    "custody": 17,
     "rollup-proofs": 11,
+    "smart-wallets": 3,
 }
 # The starter term ids fixed by plan §3.6.
 STARTER_TERM_IDS = (
