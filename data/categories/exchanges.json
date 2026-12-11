@@ -4,7 +4,7 @@
   "provider": true,
   "intro": "This page lists centralised exchanges and what each has published on post-quantum cryptography for its own systems (Infrastructure) and on post-quantum chains (Chain support). The rows are the largest exchanges by a public selection, plus Coinbase and the exchanges that have published post-quantum work of their own; no market figure is shown. Coinbase's custody business has its own row on the custody providers page.",
   "legend_note": "Two columns. Infrastructure: the post-quantum cryptography the exchange's own systems use or plan (TLS, key management, wallets, {{hsm}} or {{mpc}}), preceded by a key-technology label only where the exchange's own source states one. Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, partial means a pilot or announced testing, and live means in production.",
-  "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45) and Kraken (its own post-quantum statement). The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
+  "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements); Bithumb left out: no statement on its own site, X or blog could be retrieved, only media. The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
   "as_of": "2026-12-11",
   "layers": [
     "infrastructure",
@@ -438,7 +438,7 @@
       "today": [],
       "details": [
         {
-          "text": "KuCoin says it secures keys with a certified {{hsm|hardware security module}}, and that transactions need several independent signatures [[EX-020]].",
+          "text": "KuCoin says it secures keys with a {{hsm|hardware security module}} certified to [[std:fips-140-2]] Level 3, and that transactions need several independent signatures [[EX-020]].",
           "refs": [
             "EX-020"
           ]
@@ -565,12 +565,44 @@
         }
       ],
       "as_of": "2026-12-11"
+    },
+    {
+      "id": "upbit",
+      "name": "Upbit",
+      "url": "https://upbit.com",
+      "kind": "centralised exchange (Dunamu, South Korea)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "10 Dec 2026: Upbit moved the bitcoin it holds to new cold-wallet addresses, which it calls a pre-emptive security measure for changes in the cryptographic environment; it names no post-quantum algorithm or plan [[EX-025]] (searched 2026-12-11)",
+          "refs": [
+            "EX-025"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "Upbit says it keeps more than 99% of users' crypto assets, by economic value, in cold wallets, and warns of scams that ask users to move funds for a \"quantum upgrade\" [[EX-025]].",
+          "refs": [
+            "EX-025"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
     }
   ],
   "gaps": [
     {
       "check": "infrastructure gap",
-      "text": "3 of the 17 exchanges here have published post-quantum work on their own systems that names a scheme, component or date, and none reports it in production: Binance describes a migration it expects to finish by early January 2027, Bybit reports {{ml-dsa}} interoperability testing, and KuCoin runs a proof of concept on a test site [[EX-002]] [[EX-009]] [[EX-019]]. OKX, Bitget and Kraken state an intention without a scheme or date [[EX-004]] [[EX-012]] [[EX-023]].",
+      "text": "3 of the 18 exchanges here have published post-quantum work on their own systems that names a scheme, component or date, and none reports it in production: Binance describes a migration it expects to finish by early January 2027, Bybit reports {{ml-dsa}} interoperability testing, and KuCoin runs a proof of concept on a test site [[EX-002]] [[EX-009]] [[EX-019]]. OKX, Bitget and Kraken state an intention without a scheme or date [[EX-004]] [[EX-012]] [[EX-023]].",
       "refs": [
         "EX-002",
         "EX-004",
@@ -582,7 +614,7 @@
     },
     {
       "check": "chain-support gap",
-      "text": "1 of the 17 exchanges here lists the coins of a post-quantum chain by its own announcements (MEXC: QRL and Abelian), and none says it supports a post-quantum address type on another chain (searched 2026-12-11) [[EX-017]] [[EX-018]].",
+      "text": "1 of the 18 exchanges here lists the coins of a post-quantum chain by its own announcements (MEXC: QRL and Abelian), and none says it supports a post-quantum address type on another chain (searched 2026-12-11) [[EX-017]] [[EX-018]].",
       "refs": [
         "EX-017",
         "EX-018"

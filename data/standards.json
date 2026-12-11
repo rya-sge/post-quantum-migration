@@ -1,5 +1,11 @@
 [
   {
+    "id": "fips-140-2",
+    "name": "FIPS 140-2",
+    "url": "https://csrc.nist.gov/pubs/fips/140-2/upd2/final",
+    "body": "NIST"
+  },
+  {
     "id": "fips-140-3",
     "name": "FIPS 140-3",
     "url": "https://csrc.nist.gov/pubs/fips/140-3/final",

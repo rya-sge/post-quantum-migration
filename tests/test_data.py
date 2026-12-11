@@ -29,7 +29,7 @@ EXPECTED_ENTRY_COUNTS = {
     "custody": 7,  # pq-roadmap-site-v3#D47: split in three
     "mpc-wallets": 6,
     "hsm-kms": 10,
-    "exchanges": 17,
+    "exchanges": 18,
     "rollup-proofs": 11,
     "smart-wallets": 5,
     "privacy-protocols": 7,
