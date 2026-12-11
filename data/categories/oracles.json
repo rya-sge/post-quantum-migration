@@ -134,7 +134,7 @@
     {"text": "Components that verify {{bn254}} proofs are exposed: the Ethereum Foundation says BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-013]].", "refs": ["OR-013"]}
   ],
   "takeaways": [
-    {"text": "Treat oracle and bridge signer sets as post-quantum dependencies of their own, separate from the chains: a price feed or a bridged token (such as an OFT token) can stay exposed after its host chain migrates.", "refs": []},
+    {"text": "Check oracle and bridge signer sets separately from the chains: an asset bridged into a chain that becomes post-quantum still depends on the bridge's classical signers [[BR-016]].", "refs": ["BR-016"]},
     {"text": "Ask each provider which signature scheme every destination-chain verifier will accept, and when; {{hybrid-signature|hybrid}} (classical + post-quantum) is the common transition model [[OR-001]].", "refs": ["OR-001"]},
     {"text": "Check whether any integrated bridge or zero-knowledge component verifies {{bn254}} proofs [[OR-013]].", "refs": ["OR-013"]}
   ]

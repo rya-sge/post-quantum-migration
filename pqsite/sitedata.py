@@ -225,7 +225,7 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
         algorithms=_by_id(reader.read("algorithms.json", list) or [], "algorithms.json", reader.problems),
         timeline=reader.read("timeline.json", list) or [],
         guidance=reader.read("guidance.json", list) or [],
-        gaps=reader.read("gaps.json", list) or [],
+        gaps=_fill_counts(reader.read("gaps.json", list) or [], categories),
         lessons=lessons,
         snapshot=_newest_as_of(categories),
         ref_files=ref_files,
@@ -235,6 +235,36 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
     )
     site.load_problems = reader.problems + lesson_problems + rank_problems
     return site
+
+
+# Counts written into a gap's text at build time, so they follow the data (v3 D39): `{chains}` is the number of
+# chain rows, `{accounts_before_consensus}` the chains whose accounts layer is live or partial while consensus is
+# planned, none, not covered or n/a.
+ACCOUNTS_AHEAD = frozenset({"live", "partial"})
+CONSENSUS_BEHIND = frozenset({"planned", "none", "not-covered", "na"})
+
+
+def gap_counts(categories: dict) -> dict[str, int]:
+    chains = (categories.get("chains") or {}).get("entries", [])
+    ahead = [
+        entry for entry in chains
+        if (entry.get("layers") or {}).get("accounts", {}).get("level") in ACCOUNTS_AHEAD
+        and (entry.get("layers") or {}).get("consensus", {}).get("level") in CONSENSUS_BEHIND
+    ]
+    return {"chains": len(chains), "accounts_before_consensus": len(ahead)}
+
+
+def _fill_counts(gaps: list, categories: dict) -> list:
+    counts = gap_counts(categories)
+    filled = []
+    for gap in gaps:
+        if isinstance(gap, dict) and gap.get("counts"):
+            text = gap.get("text", "")
+            for name, value in counts.items():
+                text = text.replace("{" + name + "}", str(value))
+            gap = {**gap, "text": text}
+        filled.append(gap)
+    return filled
 
 
 def _load_market_rank(chains: dict | None, rank_file: Path) -> tuple[MarketRank | None, list[Problem]]:

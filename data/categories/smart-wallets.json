@@ -215,7 +215,7 @@
       ]
     },
     {
-      "text": "A post-quantum smart account protects the account's own signature check; the chain's consensus, the bundler's signature and every bridge it uses still have their own timelines.",
+      "text": "Besides the account's own signature check, check the post-quantum timelines of the chain's consensus, the bundler and every bridge the account uses.",
       "refs": []
     }
   ]

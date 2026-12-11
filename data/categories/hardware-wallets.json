@@ -172,7 +172,7 @@
   "takeaways": [
     {"text": "Keep the device's firmware and apps updated: post-quantum support arrives by firmware update, and only once each chain accepts post-quantum signatures [[HW-001]].", "refs": ["HW-001"]},
     {"text": "Hash-based signing (SHRINCS, {{slh-dsa}}) works on current devices but is slow: expect seconds to minutes per signature [[HW-003]].", "refs": ["HW-003"]},
-    {"text": "Where a chain's post-quantum path uses seed-derived keys (Solana's registry, same-address rotation on Aptos and Sui), check that the device and the wallet software derive the keys compatibly.", "refs": []},
+    {"text": "Where a chain's post-quantum path derives the new keys from the existing seed phrase, as Solana's PQ Key Registry does [[CH-016]], check that the device and the wallet software derive the keys compatibly.", "refs": ["CH-016"]},
     {"text": "Watch Ledger Atom (2027) [[HW-001]], and Trezor and Coldcard firmware once Bitcoin's design becomes BIPs [[HW-006]].", "refs": ["HW-001", "HW-006"]}
   ]
 }
