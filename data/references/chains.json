@@ -1186,5 +1186,50 @@
     "url": "https://cellframe.net/blog/100-external-validators-in-the-backbone-mainnet/",
     "kind": "official",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-133",
+    "title": "Tempo is going post-quantum in Q1 2027",
+    "publisher": "Tempo",
+    "date": "2026-12-03",
+    "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-134",
+    "title": "How SLH-DSA works: the post-quantum signature coming to Tempo (Dankrad Feist)",
+    "publisher": "Tempo",
+    "date": "2026-12-07",
+    "url": "https://tempo.com/blog/how-slh-dsa-works/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-135",
+    "title": "Tempo: how SLH-DSA works (on X)",
+    "publisher": "Tempo",
+    "date": "2026-12-09",
+    "url": "https://x.com/tempo/status/2130737826220413313",
+    "kind": "x",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-136",
+    "title": "Announcing Solana's Post-Quantum Working Group",
+    "publisher": "Solana Foundation",
+    "date": "2026-12-09",
+    "url": "https://solana.com/news/announcing-solanas-post-quantum-working-group",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-137",
+    "title": "Announcing Solana's Post-Quantum Working Group (on X)",
+    "publisher": "Solana",
+    "date": "2026-12-09",
+    "url": "https://x.com/solana/status/2130665286491672655",
+    "kind": "x",
+    "accessed": "2026-12-11"
   }
 ]

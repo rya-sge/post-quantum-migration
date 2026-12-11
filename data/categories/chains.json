@@ -398,6 +398,13 @@
           ]
         },
         {
+          "text": "Post-Quantum Working Group (9 Dec 2026): formed by the Solana Foundation to coordinate the migration with developers, cryptographers, wallet teams, infrastructure providers and institutions; 60 initial members, among them Anza, Firedancer, Phantom, Ledger, Trezor, Coinbase, Fireblocks, Circle, Tether and Chainlink. It will help teams see what must change, test implementations and coordinate with the core developers; the targets are unchanged (asset security on mainnet by 31 Mar 2027, consensus by end 2027) [[CH-136]] [[CH-137]]",
+          "refs": [
+            "CH-136",
+            "CH-137"
+          ]
+        },
+        {
           "text": "Anza's technical update (3 Dec): a private prototype cluster where every signature is post-quantum (votes with Ax, hash-based and {{xmss}}-like; transactions, blocks and gossip with Falcon-512; validator links with ML-{{kem}}) reached consensus and sustained about 18,400 transfers/s on 8 validators (simple workload, not a mainnet projection) [[CH-017]]",
           "refs": [
             "CH-017"
@@ -2670,6 +2677,69 @@
         {
           "text": "Searched on 11 Dec 2026: the 42 pages of Plume's documentation and the post titles of its blog mention no quantum or post-quantum work; as an Arbitrum Nitro chain it inherits Ethereum's and Arbitrum's timelines (see those rows)",
           "refs": []
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo",
+      "url": "https://tempo.com",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "{{slh-dsa}} as the first post-quantum signature type by January 2027; Configurable Accounts (live 8 Dec) let users add the new key without a contract or a new address [[CH-133]] [[CH-134]]",
+          "refs": [
+            "CH-133",
+            "CH-134"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "Post-quantum signatures for Commonware consensus by the end of Q1 2027 [[CH-133]]",
+          "refs": [
+            "CH-133"
+          ]
+        }
+      },
+      "schemes": [
+        "slh-dsa"
+      ],
+      "today": [],
+      "params": "SLH-DSA first (parameter set not named); more schemes later",
+      "milestone": {
+        "text": "Whole chain post-quantum by the end of Q1 2027 [[CH-133]]",
+        "date": "2027-03",
+        "refs": [
+          "CH-133"
+        ]
+      },
+      "details": [
+        {
+          "text": "Roadmap (3 Dec 2026): three surfaces depend on elliptic-curve cryptography: user accounts (transaction signatures), Tempo Zones (encryption of deposits) and consensus (validator signatures, distributed key generation and identity, through Commonware) [[CH-133]]",
+          "refs": [
+            "CH-133"
+          ]
+        },
+        {
+          "text": "Accounts move in two phases: Configurable Accounts, live on 8 Dec, let users remove and add signing keys while keeping their address; then SLH-DSA support by January, with users encouraged to add an SLH-DSA key as a signer [[CH-133]]",
+          "refs": [
+            "CH-133"
+          ]
+        },
+        {
+          "text": "Tempo chose SLH-DSA first for the community's confidence in hash-based signatures, and plans to support further schemes later [[CH-133]] [[CH-134]] [[CH-135]]",
+          "refs": [
+            "CH-133",
+            "CH-134",
+            "CH-135"
+          ]
+        },
+        {
+          "text": "Zones: virtual deposit addresses in January will encrypt Zone deposits with post-quantum-secure symmetric encryption; transactions inside a Zone do not depend on elliptic curves, according to Tempo [[CH-133]]",
+          "refs": [
+            "CH-133"
+          ]
         }
       ],
       "as_of": "2026-12-11"

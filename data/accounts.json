@@ -1266,5 +1266,21 @@
     "evidence": "https://leanroadmap.org/",
     "checked": "2026-12-09",
     "confidence": "high"
+  },
+  {
+    "handle": "tempo",
+    "name": "Tempo",
+    "kind": "org",
+    "role": "",
+    "orgs": [],
+    "topics": [
+      "pq-other-chains"
+    ],
+    "why": {
+      "pq-other-chains": "Post-quantum chain by end Q1 2027; SLH-DSA accounts first"
+    },
+    "evidence": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+    "checked": "2026-12-11",
+    "confidence": "high"
   }
 ]
