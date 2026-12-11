@@ -3,17 +3,17 @@
     "id": "nist",
     "authority": "NIST",
     "country": "US",
-    "latest": {"text": "Statement on recent research (3 Dec 2026): {{nist}} remains confident in its post-quantum standards, asks organisations to aggressively accelerate migration, and announces a revised, more aggressive deprecation timeline, not yet published as of 9 Dec 2026 [[GU-001]]. Before it, IR 8547 was finalised on 27 Oct 2026 [[GU-002]]. {{fips|FIPS 206}} ({{fn-dsa}}) and the HQC draft are still pending.", "date": "2026-12-03", "refs": ["GU-001", "GU-002"]},
+    "latest": {"text": "Statement on recent research (3 Dec 2026): {{nist}} remains confident in its post-quantum standards, asks organisations to aggressively accelerate migration, and announces a revised, more aggressive deprecation timeline, not yet published as of 9 Dec 2026 [[GU-001]]. Before it, [[std:ir-8547]] was finalised on 27 Oct 2026 [[GU-002]]. [[std:fips-206]] ({{fn-dsa}}) and the HQC draft are still pending.", "date": "2026-12-03", "refs": ["GU-001", "GU-002"]},
     "algorithms": "{{ml-kem}}, {{ml-dsa}}, {{slh-dsa}} (FN-DSA and HQC pending)",
     "hybrid": "Allowed",
     "deadlines": "Classical public-key cryptography deprecated after 2030, disallowed after 2035",
     "links": [
       {"text": "Post-Quantum Cryptography project (hub) [[GU-003]]", "refs": ["GU-003"]},
-      {"text": "Final standards (Aug 2024): FIPS 203 ML-{{kem}} [[GU-004]], FIPS 204 ML-DSA [[GU-005]], FIPS 205 SLH-DSA [[GU-006]]", "refs": ["GU-004", "GU-005", "GU-006"]},
-      {"text": "SP 800-227, recommendations for key-encapsulation mechanisms (Sep 2025) [[GU-007]]", "refs": ["GU-007"]},
-      {"text": "SP 800-208, {{stateful-signature|stateful}} {{hash-based-signature|hash-based signatures}} LMS and {{xmss}}, relevant for firmware signing and hash-based blockchain designs [[GU-008]]", "refs": ["GU-008"]},
-      {"text": "IR 8547, transition to post-quantum cryptography standards (final, 27 Oct 2026): the migration timeline (2030 / 2035) [[GU-002]]", "refs": ["GU-002"]},
-      {"text": "NIST will revise the SP 800-52r2 TLS guidelines to add post-quantum algorithms (19 Nov 2026) [[GU-009]]", "refs": ["GU-009"]},
+      {"text": "Final standards (Aug 2024): [[std:fips-203]] ML-{{kem}} [[GU-004]], [[std:fips-204]] ML-DSA [[GU-005]], [[std:fips-205]] SLH-DSA [[GU-006]]", "refs": ["GU-004", "GU-005", "GU-006"]},
+      {"text": "[[std:sp-800-227]], recommendations for key-encapsulation mechanisms (Sep 2025) [[GU-007]]", "refs": ["GU-007"]},
+      {"text": "[[std:sp-800-208]], {{stateful-signature|stateful}} {{hash-based-signature|hash-based signatures}} LMS and {{xmss}}, relevant for firmware signing and hash-based blockchain designs [[GU-008]]", "refs": ["GU-008"]},
+      {"text": "[[std:ir-8547]], transition to post-quantum cryptography standards (final, 27 Oct 2026): the migration timeline (2030 / 2035) [[GU-002]]", "refs": ["GU-002"]},
+      {"text": "NIST will revise the [[std:sp-800-52r2]] TLS guidelines to add post-quantum algorithms (19 Nov 2026) [[GU-009]]", "refs": ["GU-009"]},
       {"text": "Additional signatures, round 3 (9 candidates) [[GU-010]]", "refs": ["GU-010"]},
       {"text": "Related, US: NSA advisory press release (2 Dec 2026) [[GU-011]]", "refs": ["GU-011"]}
     ]
