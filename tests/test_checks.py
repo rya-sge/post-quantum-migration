@@ -135,7 +135,7 @@ class OutputChecksTest(unittest.TestCase):
 
     def test_weakened_csp_without_script_none(self) -> None:
         weakened = """<meta http-equiv="Content-Security-Policy" content="default-src 'self'">"""
-        self.assert_flagged("<p>x</p>", "without script-src 'none'", head=f"{weakened}\n{REFERRER_META}")
+        self.assert_flagged("<p>x</p>", "without script-src 'self'", head=f"{weakened}\n{REFERRER_META}")
 
     def test_weakened_csp_without_default_self(self) -> None:
         weakened = """<meta http-equiv="Content-Security-Policy" content="default-src *; script-src 'none'">"""
@@ -144,7 +144,7 @@ class OutputChecksTest(unittest.TestCase):
     def test_csp_weakened_by_an_added_source(self) -> None:
         cases = (
             ("default-src 'self' https://evil.example", "without default-src 'self'"),
-            ("script-src 'none' 'unsafe-inline'", "without script-src 'none'"),
+            ("script-src 'self' 'unsafe-inline'", "without script-src 'self'"),
         )
         for weakened_part, expected in cases:
             directive = weakened_part.split()[0]
