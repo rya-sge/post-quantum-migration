@@ -79,6 +79,19 @@ for each one is still needed.
    `{{ml-dsa}}` adds the "?" help of a term from `data/terms.json`.
 4. Set the entry's `as_of` to the date you checked it (see below).
 
+### Rollup stage (rollup proofs only)
+
+The live/partial/planned/none levels stay the only post-quantum scale. The
+rollup-proofs page adds a "Rollup stage (ETHBEAT)" column: each row carries
+`"rollup_stage": {"stage": 0|1|2, "label": "...", "project": "...",
+"as_of": "YYYY-MM-DD", "refs": ["RP-…"]}`, with the label and project name as
+https://ethbeat.org/layer2s/summary shows them (Stage 0 "Full training
+wheels", 1 "Limited training wheels", 2 "No training wheels"), or
+`{"not_listed": "YYYY-MM-DD"}` when ETHBEAT does not list it. The category's
+`stage_note` (`text`, `refs`) is shown under the table and must contain
+"Decentralisation stage, not post-quantum readiness." A category without
+`stage_note` gets no column; `build.py --check` enforces the rest.
+
 ### Standards are links
 
 Write a standard as a marker, never as plain text: `[[std:fips-204]]`

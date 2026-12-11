@@ -6,6 +6,13 @@
   "layers": [
     "status"
   ],
+  "stage_note": {
+    "text": "Rollup stage (ETHBEAT) column: Decentralisation stage, not post-quantum readiness. It shows the stage ETHBEAT's Layer 2 summary page gives each rollup on 11 Dec 2026, with the project name ETHBEAT lists; ETHBEAT adds: \"Please mind, stages do not reflect project security.\" [[RP-031]] Why it matters here: the stage says who can upgrade the rollup and whether users can exit first. In ETHBEAT's Stages Framework, Stage 0 is a project \"fully controlled by few entities\" and Stage 2 one \"fully controlled by code\"; at Stage 1, \"upgrades initiated by entities outside of the Security Council are allowed if they provide at least a 7 days exit window\"; at Stage 2, users \"should be provided with at least 30 days to exit the system in case of unwanted upgrades\" [[RP-032]].",
+    "refs": [
+      "RP-031",
+      "RP-032"
+    ]
+  },
   "entries": [
     {
       "id": "starknet",
@@ -43,7 +50,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "stage": 1,
+        "label": "Limited training wheels",
+        "project": "Starknet",
+        "as_of": "2026-12-11",
+        "refs": [
+          "RP-031"
+        ]
+      }
     },
     {
       "id": "zksync",
@@ -84,7 +100,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "stage": 0,
+        "label": "Full training wheels",
+        "project": "ZKsync Era",
+        "as_of": "2026-12-11",
+        "refs": [
+          "RP-031"
+        ]
+      }
     },
     {
       "id": "polygon-zkevm",
@@ -122,7 +147,10 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "not_listed": "2026-12-11"
+      }
     },
     {
       "id": "scroll",
@@ -148,7 +176,16 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "stage": 0,
+        "label": "Full training wheels",
+        "project": "Scroll",
+        "as_of": "2026-12-11",
+        "refs": [
+          "RP-031"
+        ]
+      }
     },
     {
       "id": "linea",
@@ -186,7 +223,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "stage": 0,
+        "label": "Full training wheels",
+        "project": "Linea",
+        "as_of": "2026-12-11",
+        "refs": [
+          "RP-031"
+        ]
+      }
     },
     {
       "id": "taiko",
@@ -212,7 +258,16 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "stage": 0,
+        "label": "Full training wheels",
+        "project": "Taiko Alethia",
+        "as_of": "2026-12-11",
+        "refs": [
+          "RP-031"
+        ]
+      }
     },
     {
       "id": "sp1",
@@ -244,7 +299,10 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "not_listed": "2026-12-11"
+      }
     },
     {
       "id": "risc-zero",
@@ -271,7 +329,10 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "not_listed": "2026-12-11"
+      }
     },
     {
       "id": "aztec",
@@ -308,7 +369,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "stage": 2,
+        "label": "No training wheels",
+        "project": "Aztec Network v6",
+        "as_of": "2026-12-11",
+        "refs": [
+          "RP-031"
+        ]
+      }
     },
     {
       "id": "arbitrum",
@@ -345,7 +415,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "stage": 1,
+        "label": "Limited training wheels",
+        "project": "Arbitrum One",
+        "as_of": "2026-12-11",
+        "refs": [
+          "RP-031"
+        ]
+      }
     },
     {
       "id": "op-stack",
@@ -389,7 +468,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "rollup_stage": {
+        "stage": 1,
+        "label": "Limited training wheels",
+        "project": "OP Mainnet",
+        "as_of": "2026-12-11",
+        "refs": [
+          "RP-031"
+        ]
+      }
     }
   ],
   "gaps": [

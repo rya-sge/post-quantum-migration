@@ -61,6 +61,10 @@ REFERENCE_KINDS = ("official", "media", "x", "paper", "code", "third-party")
 # Labels of a reference's optional alternative links, `also` (v2.1, the person's request 2026-12-11): the main
 # url stays the best reference for the reader; these are other legitimate copies.
 ALSO_LABELS = ("DOI", "HAL", "arXiv", "Author's copy", "Publisher")
+# A rollup's stage in ETHBEAT's (L2BEAT's) Stages Framework and ETHBEAT's wording for it (pq-roadmap-site-v3,
+# "Levels + rollup stage column"): a decentralisation stage, never a post-quantum level.
+ROLLUP_STAGE_LABELS = {0: "Full training wheels", 1: "Limited training wheels", 2: "No training wheels"}
+STAGE_NOTE_PLAIN = "Decentralisation stage, not post-quantum readiness."
 
 # The closed list of algorithm ids (plan §3.6, extended by D20); adding one is a plan change.
 ALGORITHM_IDS = (
@@ -474,6 +478,39 @@ def _check_categories(site: Site) -> list[Problem]:
             seen_ids.add(entry.get("id"))
             problems += _check_entry(entry, layers, entry_where, site)
         problems += _check_see_also(category.get("see_also"), where, site)
+        problems += _check_rollup_stages(category, where)
+    return problems
+
+
+def _check_rollup_stages(category: dict, where: str) -> list[Problem]:
+    """`rollup_stage` on every row and a `stage_note` saying it is no PQ level, or neither (see README)."""
+    entries = category.get("entries", [])
+    note = category.get("stage_note")
+    if note is None and not any("rollup_stage" in entry for entry in entries):
+        return []
+    problems = []
+    if not (isinstance(note, dict) and isinstance(note.get("text"), str) and STAGE_NOTE_PLAIN in note["text"] and note.get("refs")):
+        problems.append(error(where, f"stage_note needs a text containing {STAGE_NOTE_PLAIN!r} and refs"))
+    for entry in entries:
+        entry_where = f"{where}#{entry.get('id', '?')}"
+        stage = entry.get("rollup_stage")
+        if not isinstance(stage, dict):
+            problems.append(error(entry_where, "rollup_stage missing: give a stage or {\"not_listed\": date}"))
+        elif "not_listed" in stage:
+            if set(stage) != {"not_listed"} or not (isinstance(stage["not_listed"], str) and FULL_ISO_DATE.match(stage["not_listed"])):
+                problems.append(error(entry_where, "rollup_stage {\"not_listed\": YYYY-MM-DD} takes nothing else"))
+        else:
+            number = stage.get("stage")
+            if number not in ROLLUP_STAGE_LABELS or isinstance(number, bool):
+                problems.append(error(entry_where, f"rollup_stage stage {number!r} is not 0, 1 or 2"))
+            elif stage.get("label") != ROLLUP_STAGE_LABELS[number]:
+                problems.append(error(entry_where, f"rollup_stage label for Stage {number} is {ROLLUP_STAGE_LABELS[number]!r}"))
+            if not (isinstance(stage.get("project"), str) and stage["project"]):
+                problems.append(error(entry_where, "rollup_stage without the project name the source lists"))
+            if not (isinstance(stage.get("as_of"), str) and FULL_ISO_DATE.match(stage["as_of"])):
+                problems.append(error(entry_where, "rollup_stage as_of is not YYYY-MM-DD"))
+            if not stage.get("refs"):
+                problems.append(error(entry_where, "rollup_stage must cite a reference"))
     return problems
 
 

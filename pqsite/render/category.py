@@ -26,6 +26,7 @@ VENDOR_LINK_LABELS = {"hsm_vendors": "HSM named", "mpc_vendors": "MPC vendor nam
 
 # Sort values (pq-roadmap-site-v2 §3.2): a layer level by its rank in the legend, live 1 ... n/a 6.
 LEVEL_SORT = {level: position for position, level in enumerate(LEGEND, start=1)}
+STAGE_HEADING = "Rollup stage (ETHBEAT)"  # only on a category with a `stage_note`
 RANK_CHAINS = "chains"  # the one category ranked by market cap (#D5)
 CMC_ATTRIBUTION_URL = "https://coinmarketcap.com/"
 
@@ -47,6 +48,7 @@ def _category_page(category_id: str, site: Site) -> str:
         legend_line(ctx, provider=bool(category.get("provider"))),
         _legend_note(category, site, ctx),
         _status_table(category_id, category, site, ctx),
+        _stage_note(category, site, ctx),
         _rank_attribution(category_id, site, ctx),
         _see_also(category.get("see_also"), site, ctx),
         _uses_legend(category),
@@ -91,6 +93,7 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     market_rank = _market_rank(category_id, site)
     entries = _ordered_entries(category.get("entries", []), market_rank)
     show_today = any(entry.get("today") for entry in entries)
+    show_stage = "stage_note" in category
     head = ""
     if market_rank:
         head += _sortable_heading(f"Market-cap rank, {esc(market_rank.source)}, {time_tag(market_rank.as_of)}")
@@ -98,7 +101,9 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     head += "".join(_sortable_heading(esc(LAYER_LABELS.get(layer, layer.replace("-", " ").capitalize()))) for layer in layers)
     head += '<th scope="col">PQ schemes</th>' + ('<th scope="col">Signatures today</th>' if show_today else "")
     head += _sortable_heading("Next milestone")
-    rows = "\n".join(_status_row(entry, layers, show_today, market_rank, site, ctx) for entry in entries)
+    if show_stage:
+        head += _sortable_heading(STAGE_HEADING)
+    rows = "\n".join(_status_row(entry, layers, show_today, market_rank, site, ctx, show_stage) for entry in entries)
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
     return (
         f'<div class="table-scroll"><table class="status-table">\n<caption>{caption}</caption>\n'
@@ -113,7 +118,10 @@ def _rank_attribution(category_id: str, site: Site, ctx: PageContext) -> str:
     return f'<p class="attribution">{external_link(CMC_ATTRIBUTION_URL, "Data provided by CoinMarketCap.com")}</p>'
 
 
-def _status_row(entry: dict, layers: list[str], show_today: bool, market_rank: MarketRank | None, site: Site, ctx: PageContext) -> str:
+def _status_row(
+    entry: dict, layers: list[str], show_today: bool, market_rank: MarketRank | None, site: Site, ctx: PageContext,
+    show_stage: bool = False,
+) -> str:
     cells = []
     if market_rank:
         rank = market_rank.by_entry.get(entry.get("id", ""))
@@ -133,6 +141,8 @@ def _status_row(entry: dict, layers: list[str], show_today: bool, market_rank: M
         cells.append(f"<td>{_algorithm_links(entry.get('today', []), 'not stated', site, ctx)}</td>")
     milestone = entry.get("milestone")
     cells.append(f'<td data-sort="{esc(_milestone_sort(milestone))}">{_milestone(milestone, site, ctx)}</td>')
+    if show_stage:
+        cells.append(_stage_cell(entry.get("rollup_stage") or {}, site, ctx))
     return f'<tr id="row-{esc(entry.get("id", ""))}">' + "".join(cells) + "</tr>"
 
 
@@ -159,6 +169,21 @@ def _row_see_also(entry: dict, site: Site, ctx: PageContext) -> str:
         for item in entry.get("see_also", []) if isinstance(item, dict) and item.get("category") and item.get("id")
     ]
     return f'<br><span class="see-also">See also: {", ".join(links)}</span>' if links else ""
+
+
+def _stage_cell(stage: dict, site: Site, ctx: PageContext) -> str:
+    """A rollup's ETHBEAT stage, or "not listed (checked date)" (see README, "Rollup stage")."""
+    if "stage" not in stage:
+        return f'<td data-sort=""><span class="muted">not listed (checked {time_tag(stage.get("not_listed", ""))})</span></td>'
+    refs = "".join(ref_marker(ref_id, site, ctx) for ref_id in stage.get("refs", []))
+    listed = f'<br><span class="kind-of">as {esc(stage.get("project", ""))}, {time_tag(stage.get("as_of", ""))}</span>'
+    return f'<td data-sort="{esc(str(stage["stage"]))}">Stage {esc(str(stage["stage"]))}: {esc(stage.get("label", ""))}{refs}{listed}</td>'
+
+
+def _stage_note(category: dict, site: Site, ctx: PageContext) -> str:
+    """Under a table with a stage column: a decentralisation stage, not a PQ level, and the source's caveat."""
+    note = category.get("stage_note")
+    return f'<p class="legend-note stage-note">{text_with_refs(note, site, ctx)}</p>' if note else ""
 
 
 def _legend_note(category: dict, site: Site, ctx: PageContext) -> str:
