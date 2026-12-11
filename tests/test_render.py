@@ -167,7 +167,7 @@ class FooterTest(RenderCase):
         for path in ("index.html", "chains.html", "learn/the-threat.html"):
             with self.subTest(path=path):
                 footer = self.footer(path)
-                self.assertIn('<a href="https://github.com/rya-sge/post-quantum-roadmap" target="_blank" rel="noopener noreferrer">', footer)
+                self.assertIn('<a href="https://github.com/rya-sge/post-quantum-migration" target="_blank" rel="noopener noreferrer">', footer)
                 self.assertIn("Source on GitHub", footer)
 
 

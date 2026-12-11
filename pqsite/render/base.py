@@ -21,7 +21,7 @@ SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
 SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
 LOGO_LINK = "https://rya-sge.github.io/access-denied/"  # the header logo's target (#D20)
 CONTACT_URL = "https://x.com/ADCDIII"  # the contact note (#D15)
-SOURCE_URL = "https://github.com/rya-sge/post-quantum-roadmap"  # the site's source, linked in the footer (person's request, 2026-12-11)
+SOURCE_URL = "https://github.com/rya-sge/post-quantum-migration"  # the site's source, linked in the footer (person's request, 2026-12-11)
 TEMPLATE_PATH = Path(__file__).resolve().parents[2] / "templates" / "base.html"
 
 AUTHOR_LINKS = (
@@ -214,7 +214,17 @@ def _ref_item(ref_id: str, ref: dict) -> str:
         parts.append(f'<span class="kind kind-{esc(kind)}">{esc(REFERENCE_KIND_LABELS.get(kind, kind))}</span>')
     if ref.get("accessed"):
         parts.append(f"accessed {esc(ref['accessed'])}")
-    return f'<li id="ref-{esc(ref_id)}">{", ".join(parts)} <span class="ref-id">{esc(ref_id)}</span></li>'
+    also = also_links(ref)
+    return f'<li id="ref-{esc(ref_id)}">{", ".join(parts)}{also} <span class="ref-id">{esc(ref_id)}</span></li>'
+
+
+def also_links(ref: dict) -> str:
+    """A reference's other copies, after its main link: ". Also: DOI ↗ · HAL ↗" (empty when it has none)."""
+    items = [item for item in ref.get("also") or [] if isinstance(item, dict) and item.get("url")]
+    if not items:
+        return ""
+    links = " · ".join(external_link(item["url"], esc(item.get("label", ""))) for item in items)
+    return f'. <span class="also">Also: {links}</span>'
 
 
 def status_badge(level: str) -> str:

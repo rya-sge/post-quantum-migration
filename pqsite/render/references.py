@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 
 from ..sitedata import CATEGORY_TITLES, REFERENCE_PREFIXES, Site
-from .base import REFERENCE_KIND_LABELS, PageContext, esc, external_link, page
+from .base import REFERENCE_KIND_LABELS, PageContext, also_links, esc, external_link, page
 
 PAGE_PATH = "references.html"
 
@@ -111,6 +111,7 @@ def _reference_item(ref_id: str, ref: dict, cited_on: list[tuple[str, str]], ctx
         parts.append(f'<span class="kind kind-{esc(kind)}">{esc(REFERENCE_KIND_LABELS.get(kind, kind))}</span>')
     if ref.get("accessed"):
         parts.append(f"accessed {esc(ref['accessed'])}")
+    also = also_links(ref)
     if cited_on:
         links = ", ".join(
             f'<a href="{esc(ctx.link(path))}#ref-{esc(ref_id)}">{title}</a>' for path, title in cited_on
@@ -118,4 +119,4 @@ def _reference_item(ref_id: str, ref: dict, cited_on: list[tuple[str, str]], ctx
         cited = f'<br><span class="cited-on">Cited on: {links}</span>'
     else:
         cited = '<br><span class="cited-on muted">Not cited on any page yet.</span>'
-    return f'<li id="ref-{esc(ref_id)}"><span class="ref-id">{esc(ref_id)}</span> {", ".join(parts)}{cited}</li>'
+    return f'<li id="ref-{esc(ref_id)}"><span class="ref-id">{esc(ref_id)}</span> {", ".join(parts)}{also}{cited}</li>'

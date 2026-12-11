@@ -45,6 +45,9 @@ REFERENCE_PREFIXES: dict[str, str] = {
 }
 
 REFERENCE_KINDS = ("official", "media", "x", "paper", "code", "third-party")
+# Labels of a reference's optional alternative links, `also` (v2.1, the person's request 2026-12-11): the main
+# url stays the best reference for the reader; these are other legitimate copies.
+ALSO_LABELS = ("DOI", "HAL", "arXiv", "Author's copy", "Publisher")
 
 # The closed list of algorithm ids (plan §3.6, extended by D20); adding one is a plan change.
 ALGORITHM_IDS = (
@@ -349,10 +352,33 @@ def _check_reference_entries(site: Site) -> list[Problem]:
             problems.append(warning(where, f"kind {ref.get('kind')!r} is not one of {', '.join(REFERENCE_KINDS)}"))
         if not ref_id.startswith(REFERENCE_PREFIXES[file_name] + "-"):
             problems.append(warning(where, f"id does not carry this file's prefix {REFERENCE_PREFIXES[file_name]}-"))
+        problems += _check_also(ref, where)
         url = ref.get("url")
         if url in first_file_of_url and first_file_of_url[url] != file_name:
             problems.append(warning(where, f"same URL as an entry of references/{first_file_of_url[url]}.json"))
         first_file_of_url.setdefault(url, file_name)
+    return problems
+
+
+def _check_also(ref: dict, where: str) -> list[Problem]:
+    """A reference's optional `also` list: https links with a known label, none repeating the main url."""
+    also = ref.get("also")
+    if also is None:
+        return []
+    if not isinstance(also, list):
+        return [error(where, "also is not a list")]
+    problems = []
+    for item in also:
+        if not isinstance(item, dict):
+            problems.append(error(where, "an also item is not an object"))
+            continue
+        url = item.get("url")
+        if not (isinstance(url, str) and urlsplit(url).scheme == "https" and urlsplit(url).netloc):
+            problems.append(error(where, f"also URL is not an https URL: {url!r}"))
+        elif url == ref.get("url"):
+            problems.append(error(where, f"also URL repeats the main url: {url!r}"))
+        if item.get("label") not in ALSO_LABELS:
+            problems.append(error(where, f"also label {item.get('label')!r} is not one of {', '.join(ALSO_LABELS)}"))
     return problems
 
 
