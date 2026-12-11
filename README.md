@@ -20,6 +20,7 @@ only, no other dependency) into `docs/`, which GitHub Pages serves.
 | Cross-category gaps | `data/gaps.json` |
 | Algorithms, with their security research | `data/algorithms.json` |
 | Algorithm families | `data/families.json` |
+| What the classical schemes rest on (`algorithms/assumptions.html`) | `data/assumptions.json` |
 | Standards that become links | `data/standards.json` |
 | Terms (the "?" help) | `data/terms.json` |
 | Lessons | `content/learn/<nn>-<slug>.html` |
@@ -96,6 +97,19 @@ Each entry of `data/algorithms.json` has a `security` list of
 or `standard`. `finding` is one sober sentence on what the work shows, and
 `refs` holds at least one `AL-…` reference. When nothing is found, leave the
 list empty and set `security_searched` to the date of the search.
+
+An entry may also carry `signature_sizes`, a list of
+`{set, category, public_key, signature, per_key?, stateful?, note?, refs}`:
+sizes are integers in bytes, copied from the cited standard; `category` is a
+NIST category (1, 2, 3 or 5) or a level as its source states it, such as
+`"128 bits"`, or `null` with `level_searched` set to the date of the search.
+These rows fill the "Signature sizes compared" table of `algorithms/index.html`
+and the "Sizes" section of the algorithm's page.
+
+`data/assumptions.json` holds the rows of the assumptions page, one per
+classical algorithm: each of `rests_on`, `designed`, `classical`, `pitfall`,
+`quantum` and `exposes` is `{text, refs}` or, when nothing is published,
+`{none_searched: "YYYY-MM-DD"}`.
 
 ### Reference rules
 

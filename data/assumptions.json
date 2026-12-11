@@ -1,0 +1,383 @@
+{
+  "as_of": "2026-12-11",
+  "intro": [
+    "A public-key scheme is secure only as long as a mathematical problem stays hard to solve. [[std:bip-340]] proves its Schnorr signatures secure \"assuming the hardness of the elliptic curve discrete logarithm problem\" [[AL-026]], and [[std:rfc-8017]] proves RSA-PSS signatures secure \"assuming that computing e-th roots modulo n is infeasible\" [[AL-033]]. This page calls that problem the scheme's assumption: the proof holds only while the problem is hard.",
+    "A security level, or security strength, is in NIST's words \"a number associated with the amount of work (i.e., the number of operations) that is required to break a cryptographic algorithm or system\", given in bits: an algorithm that provides X bits of security takes about as much work to attack as trying all the keys of a symmetric cipher with an X-bit key [[AL-083]]. Each figure below is the one its source publishes, with that source; where none is published, the cell says so, with the date of the search."
+  ],
+  "note": [
+    "Two different things lower these figures. Better classical algorithms erode the level of a given curve: in 2016 the extended tower number field sieve cut the cost of discrete logarithms in the fields that pairings map into, so BN curves, \"which had been believed to provide 128-bit security\", fell to about 100 bits, and BLS12-381 is now estimated at about 126 bits [[AL-031]] [[AL-028]]. The attack affects pairing-friendly curves such as BN and BLS curves, and the CFRG draft answers it with larger parameters, such as a BN curve with a 462-bit characteristic for the 128-bit level [[AL-028]].",
+    "A quantum computer is a different case. {{shor-algorithm|Shor's algorithm}} solves factoring and discrete logarithms in polynomial time on a quantum computer [[AL-021]], the problems every scheme on this page rests on. A larger curve raises its cost only a little: Babbush et al. call the increase with the modulus and group order \"modest (merely polylogarithmic)\" [[AL-022]]. NIST deprecates ECDSA, EdDSA and RSA after 2030 and disallows them after 2035, at every security strength it lists [[AL-024]].",
+    "In December 2026, statements without technical detail added doubt. OpenAI and Anthropic said unreleased models \"found weaknesses in some of the cryptography that protects the internet\", without naming an algorithm [[TL-034]]. The Ethereum Foundation said BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" [[AL-032]]. Filippo Valsorda read the NSA's advisory as saying that \"256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought\"; that is his reading of the advisory [[TL-015]]. None of these statements publishes a new estimate: the table gives the published ones."
+  ],
+  "rows": [
+    {
+      "algorithm": "bn254",
+      "rests_on": {
+        "text": "Discrete logarithms in the curve groups G1 and G2 and in the pairing's target group, a subgroup of a finite field; the only known attacks target these problems directly [[AL-028]]. Proof systems add their own assumptions: Groth16 is proved secure in the generic bilinear group model [[AL-094]], and KZG commitments rest on the t-strong Diffie-Hellman assumption [[AL-095]].",
+        "refs": [
+          "AL-028",
+          "AL-094",
+          "AL-095"
+        ]
+      },
+      "designed": {
+        "text": "128 bits: BN curves \"had been believed to provide 128-bit security\" [[AL-028]].",
+        "refs": [
+          "AL-028"
+        ]
+      },
+      "classical": {
+        "text": "About 100 bits after the extended tower number field sieve (Kim and Barbulescu, 2016; Barbulescu and Duquesne, 2017) [[AL-031]] [[AL-045]] [[AL-028]]; 2^103 for the discrete logarithm in the target field with Ethereum's own curve parameter (survey, 2023, Table 6) [[AL-079]]. On 6 Dec 2026 the Ethereum Foundation said BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\", without publishing a cost estimate [[AL-032]].",
+        "refs": [
+          "AL-031",
+          "AL-045",
+          "AL-028",
+          "AL-079",
+          "AL-032"
+        ]
+      },
+      "pitfall": {
+        "text": "A point received from another party must pass the subgroup check before it enters the pairing: the implementation \"MUST establish that it belongs to the corresponding subgroup\" [[AL-028]].",
+        "refs": [
+          "AL-028"
+        ]
+      },
+      "quantum": {
+        "text": "No dedicated estimate. Babbush et al. (2026) expect the cost on alt_bn128 (BN254) to be \"only moderately higher\" than their secp256k1 figures [[AL-022]].",
+        "refs": [
+          "AL-022"
+        ]
+      },
+      "exposes": {
+        "text": "An on-setup attack: the secrets behind a fixed public setup are derived once with a {{crqc|quantum computer}}, then reused to forge proofs on classical computers. For Tornado Cash, attackers could drain a pool \"without anybody noticing until the pool's balance falls to zero\" [[AL-022]]. A separate analysis finds that a quantum adversary shrinks Tornado Cash's anonymity set by about 7x [[AL-080]].",
+        "refs": [
+          "AL-022",
+          "AL-080"
+        ]
+      }
+    },
+    {
+      "algorithm": "rsa",
+      "label": "RSA-2048",
+      "rests_on": {
+        "text": "Computing e-th roots modulo the public modulus n: [[std:rfc-8017]] proves RSA-PSS secure if that is infeasible, with the hash functions viewed as \"black boxes or random oracles\" [[AL-033]].",
+        "refs": [
+          "AL-033"
+        ]
+      },
+      "designed": {
+        "text": "112 bits for a 2048-bit modulus; 128 bits takes a 3072-bit modulus [[AL-083]].",
+        "refs": [
+          "AL-083"
+        ]
+      },
+      "classical": {
+        "text": "112 bits in NIST's table of comparable strengths (May 2020) [[AL-083]]. Factoring records reported in 2020: RSA-240, a 795-bit number, and RSA-250 [[AL-093]].",
+        "refs": [
+          "AL-083",
+          "AL-093"
+        ]
+      },
+      "pitfall": {
+        "text": "PKCS #1 v1.5 padding oracles: Bleichenbacher's 1998 attack came back in 2018 as ROBOT, which allows \"performing RSA decryption and signing operations with the private key of a TLS server\" [[AL-092]].",
+        "refs": [
+          "AL-092"
+        ]
+      },
+      "quantum": {
+        "text": "Gidney (May 2025): a 2048-bit RSA integer could be factored \"in less than a week\" by a quantum computer with \"less than a million noisy qubits\" [[AL-051]]. Cain et al. (Mar 2026), neutral atoms: about 97 days with about 102,000 qubits [[AL-082]].",
+        "refs": [
+          "AL-051",
+          "AL-082"
+        ]
+      },
+      "exposes": {
+        "text": "Forged signatures. Where RSA establishes keys, recorded traffic is open to the \"harvest now, decrypt later\" threat that NIST names for quantum-vulnerable key establishment [[AL-024]].",
+        "refs": [
+          "AL-024"
+        ]
+      }
+    },
+    {
+      "algorithm": "ecdsa-secp256k1",
+      "rests_on": {
+        "text": "The elliptic-curve discrete logarithm problem on secp256k1: solving it derives the private key from the public key [[AL-022]]. [[std:bip-340]] notes that the best known security proofs for ECDSA \"rely on stronger assumptions\" than those for Schnorr signatures [[AL-026]].",
+        "refs": [
+          "AL-022",
+          "AL-026"
+        ]
+      },
+      "designed": {
+        "text": "128 bits [[AL-019]].",
+        "refs": [
+          "AL-019"
+        ]
+      },
+      "classical": {
+        "text": "The generic rho attack takes about 2^127.8 additions on average (SafeCurves) [[AL-081]].",
+        "refs": [
+          "AL-081"
+        ]
+      },
+      "pitfall": {
+        "text": "Biased or repeated nonces: ECDSA's security \"relies crucially on the proper generation of a per-signature nonce value\"; lattice attacks on public signatures recovered \"hundreds of Bitcoin private keys and dozens of Ethereum, Ripple, SSH, and HTTPS private keys\" [[AL-091]].",
+        "refs": [
+          "AL-091"
+        ]
+      },
+      "quantum": {
+        "text": "Babbush et al. (v2, 15 Apr 2026): at most 1,200 logical qubits and 90 million Toffoli gates, or at most 1,450 logical qubits and 70 million; fewer than half a million physical superconducting qubits; 18 or 23 minutes per run, about 9 or 12 minutes from a precomputed (\"primed\") state [[AL-022]].",
+        "refs": [
+          "AL-022"
+        ]
+      },
+      "exposes": {
+        "text": "Every public key already on chain, to an at-rest attack: Bitcoin P2PK outputs (over 1.7 million BTC), reused addresses, and every Ethereum {{eoa|account}} that has sent a transaction. A fast quantum computer could also take a key while its spending transaction waits (an on-spend attack) [[AL-022]].",
+        "refs": [
+          "AL-022"
+        ]
+      }
+    },
+    {
+      "algorithm": "ecdsa-p256",
+      "rests_on": {
+        "text": "The elliptic-curve discrete logarithm problem on P-256 (secp256r1) [[AL-019]] [[AL-082]]; the same remark on ECDSA's proofs as for secp256k1 applies [[AL-026]].",
+        "refs": [
+          "AL-019",
+          "AL-082",
+          "AL-026"
+        ]
+      },
+      "designed": {
+        "text": "128 bits [[AL-019]].",
+        "refs": [
+          "AL-019"
+        ]
+      },
+      "classical": {
+        "text": "The generic rho attack takes about 2^127.8 additions on average (SafeCurves) [[AL-081]].",
+        "refs": [
+          "AL-081"
+        ]
+      },
+      "pitfall": {
+        "text": "Biased or repeated nonces, which the same lattice attacks exploited in HTTPS and SSH keys [[AL-091]].",
+        "refs": [
+          "AL-091"
+        ]
+      },
+      "quantum": {
+        "text": "Cain et al. (Mar 2026), neutral atoms: the runtime \"could be just a few days for a system with 26,000 physical qubits\" [[AL-082]]. Babbush et al. expect curves with a 256-bit modulus and a 256-bit group order to cost \"the same order of magnitude\" as secp256k1 [[AL-022]].",
+        "refs": [
+          "AL-082",
+          "AL-022"
+        ]
+      },
+      "exposes": {
+        "text": "Shor's algorithm derives the private key from the public key [[AL-021]]. On Ethereum, P-256 keys of Apple Secure Enclave, Android Keystore and FIDO2/WebAuthn authenticators are verified through the [[std:eip-7951]] precompile [[AL-090]].",
+        "refs": [
+          "AL-021",
+          "AL-090"
+        ]
+      }
+    },
+    {
+      "algorithm": "eddsa-ed25519",
+      "rests_on": {
+        "text": "The discrete logarithm problem on the Edwards form of Curve25519, whose difficulty \"is the same as for Curve25519\" [[AL-025]].",
+        "refs": [
+          "AL-025"
+        ]
+      },
+      "designed": {
+        "text": "\"Around the 128-bit security level\" [[AL-025]].",
+        "refs": [
+          "AL-025"
+        ]
+      },
+      "classical": {
+        "text": "The generic rho attack on Curve25519 takes about 2^125.8 additions on average (SafeCurves) [[AL-081]].",
+        "refs": [
+          "AL-081"
+        ]
+      },
+      "pitfall": {
+        "text": "Libraries that take the public key as a separate signing input: one message signed under two public keys reveals the private key; 45 libraries were listed [[AL-052]].",
+        "refs": [
+          "AL-052"
+        ]
+      },
+      "quantum": {
+        "none_searched": "2026-12-11"
+      },
+      "exposes": {
+        "text": "Where the public key is the account address, as on Solana, every account's key is public [[AL-022]].",
+        "refs": [
+          "AL-022"
+        ]
+      }
+    },
+    {
+      "algorithm": "schnorr-secp256k1",
+      "rests_on": {
+        "text": "Strongly unforgeable \"in the random oracle model assuming the hardness of the elliptic curve discrete logarithm problem (ECDLP)\" [[AL-026]].",
+        "refs": [
+          "AL-026"
+        ]
+      },
+      "designed": {
+        "text": "128 bits: [[std:bip-340]] speaks of \"the target security level of 128 bits\" [[AL-026]].",
+        "refs": [
+          "AL-026"
+        ]
+      },
+      "classical": {
+        "text": "The generic rho attack on secp256k1 takes about 2^127.8 additions on average (SafeCurves) [[AL-081]].",
+        "refs": [
+          "AL-081"
+        ]
+      },
+      "pitfall": {
+        "text": "Nonce reuse: the random input to each signature must be \"not even partially predictable for the attacker\", and reusing a key with another signing scheme can \"leak the secret key through nonce reuse\" [[AL-026]].",
+        "refs": [
+          "AL-026"
+        ]
+      },
+      "quantum": {
+        "text": "Babbush et al.'s estimate is for discrete logarithms on secp256k1, the curve of [[std:bip-340]]: at most 1,200 logical qubits and 90 million Toffoli gates, or at most 1,450 and 70 million [[AL-022]].",
+        "refs": [
+          "AL-022"
+        ]
+      },
+      "exposes": {
+        "text": "{{taproot|Taproot}} (P2TR) outputs store the tweaked public key in the locking script, so it is public before any spend [[AL-022]].",
+        "refs": [
+          "AL-022"
+        ]
+      }
+    },
+    {
+      "algorithm": "sr25519",
+      "rests_on": {
+        "text": "Schnorr signatures over the Ristretto group, the prime-order group built from Curve25519 [[AL-034]] [[AL-035]].",
+        "refs": [
+          "AL-034",
+          "AL-035"
+        ]
+      },
+      "designed": {
+        "none_searched": "2026-12-11"
+      },
+      "classical": {
+        "text": "No estimate for the Ristretto group itself (searched 2026-12-11). SafeCurves gives about 2^125.8 additions for the rho attack on Curve25519, from which the group is built [[AL-081]] [[AL-035]].",
+        "refs": [
+          "AL-081",
+          "AL-035"
+        ]
+      },
+      "pitfall": {
+        "none_searched": "2026-12-11"
+      },
+      "quantum": {
+        "none_searched": "2026-12-11"
+      },
+      "exposes": {
+        "none_searched": "2026-12-11"
+      }
+    },
+    {
+      "algorithm": "bls12-381",
+      "rests_on": {
+        "text": "Discrete logarithms in G1, G2 and the pairing's target group [[AL-028]]. BLS signatures are proved secure in Boneh, Lynn and Shacham's 2001 paper, with hash-to-point required to be \"either a random oracle encoding or a nonuniform encoding\" [[AL-027]].",
+        "refs": [
+          "AL-028",
+          "AL-027"
+        ]
+      },
+      "designed": {
+        "text": "128 bits, the \"nominal 128-bit target\" [[AL-028]].",
+        "refs": [
+          "AL-028"
+        ]
+      },
+      "classical": {
+        "text": "About 126 bits, \"slightly below the nominal 128-bit target\", from estimates of 2019 and 2021 [[AL-028]]; the BLS signature draft states 126 bits as its target [[AL-027]].",
+        "refs": [
+          "AL-028",
+          "AL-027"
+        ]
+      },
+      "pitfall": {
+        "text": "Rogue-key attacks on aggregate signatures, which the draft counters in one of three ways: distinct messages, message augmentation or proof of possession [[AL-027]]. A point received from another party must pass the subgroup check [[AL-028]].",
+        "refs": [
+          "AL-027",
+          "AL-028"
+        ]
+      },
+      "quantum": {
+        "text": "No dedicated estimate. Babbush et al.: 381-bit coordinates mean \"a 50% increase in the size of some quantum registers\" and \"a somewhat larger CRQC\", still expected to be \"accessible to the first CRQCs\" [[AL-022]].",
+        "refs": [
+          "AL-022"
+        ]
+      },
+      "exposes": {
+        "text": "Ethereum {{validator|validators}}' BLS signatures in consensus, and the KZG commitments of Ethereum's Data Availability Sampling, which are open to an on-setup attack [[AL-022]].",
+        "refs": [
+          "AL-022"
+        ]
+      }
+    },
+    {
+      "algorithm": "bls12-377",
+      "rests_on": {
+        "text": "A pairing-friendly curve defined in the Zexe paper [[AL-036]]; for pairing-friendly curves, discrete logarithms in G1, G2 and the target group [[AL-028]].",
+        "refs": [
+          "AL-036",
+          "AL-028"
+        ]
+      },
+      "designed": {
+        "none_searched": "2026-12-11"
+      },
+      "classical": {
+        "text": "2^126 for the discrete logarithm in the target field (El Housni and Guillevic, 2020, reported in a 2023 survey, Table 5) [[AL-079]].",
+        "refs": [
+          "AL-079"
+        ]
+      },
+      "pitfall": {
+        "none_searched": "2026-12-11"
+      },
+      "quantum": {
+        "none_searched": "2026-12-11"
+      },
+      "exposes": {
+        "none_searched": "2026-12-11"
+      }
+    },
+    {
+      "algorithm": "ecdsa-stark-curve",
+      "rests_on": {
+        "text": "The elliptic-curve discrete logarithm problem on the STARK curve, defined over Starknet's 252-bit prime field [[AL-037]].",
+        "refs": [
+          "AL-037"
+        ]
+      },
+      "designed": {
+        "none_searched": "2026-12-11"
+      },
+      "classical": {
+        "none_searched": "2026-12-11"
+      },
+      "pitfall": {
+        "none_searched": "2026-12-11"
+      },
+      "quantum": {
+        "none_searched": "2026-12-11"
+      },
+      "exposes": {
+        "none_searched": "2026-12-11"
+      }
+    }
+  ]
+}

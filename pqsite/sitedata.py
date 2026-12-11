@@ -114,6 +114,11 @@ MARKET_FIELD = re.compile(r"(^|_)(price|market|volume|rank)", re.IGNORECASE)
 LESSON_FILE = re.compile(r"^(\d+)-([a-z0-9-]+)\.html$")
 LESSON_TITLE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
 HTML_TAG = re.compile(r"<[^>]+>")
+# The assumptions page (pq-roadmap-site-v3#D29, §4): one row per classical algorithm, each cell cited or a dated "none".
+ASSUMPTION_CELLS = ("rests_on", "designed", "classical", "pitfall", "quantum", "exposes")
+# Signature sizes (pq-roadmap-site-v3#D37, §4): a NIST category, or a classical level as its source states it.
+SIGNATURE_CATEGORIES = (1, 2, 3, 5)
+CLASSICAL_LEVEL = re.compile(r"^(about )?\d+ bits$")
 
 
 @dataclass
@@ -164,6 +169,7 @@ class Site:
     families: list[dict] = field(default_factory=list)  # {id, name, group, description}, in display order
     market_rank: MarketRank | None = None  # None when no rank file is in place: the site builds unranked
     quantum: dict = field(default_factory=dict)  # data/quantum.json (pq-roadmap-site-v3#D34); {} when missing
+    assumptions: dict = field(default_factory=dict)  # {as_of, intro, note, rows}, pq-roadmap-site-v3#D29
     load_problems: list[Problem] = field(default_factory=list, repr=False)
 
     def validate(self) -> list[Problem]:
@@ -177,6 +183,8 @@ class Site:
         problems += _check_families(self)
         problems += _check_terms(self)
         problems += _check_quantum(self)
+        problems += _check_assumptions(self)
+        problems += _check_signature_sizes(self)
         return problems
 
     def users_of(self, algo_id: str) -> list[tuple[str, dict]]:
@@ -246,6 +254,7 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
         families=reader.read("families.json", list) or [],
         market_rank=market_rank,
         quantum=reader.read("quantum.json", dict, missing_is=None) or {},
+        assumptions=reader.read("assumptions.json", dict) or {},
     )
     site.load_problems = reader.problems + lesson_problems + rank_problems
     return site
@@ -537,6 +546,8 @@ def _cited_places(site: Site) -> Iterator[tuple[str, object]]:
         yield "quantum.json", site.quantum
     for lesson in site.lessons:
         yield f"content/learn/{lesson['order']:02d}-{lesson['slug']}.html", lesson["html"]
+    if site.assumptions:
+        yield "assumptions.json", site.assumptions
 
 
 def _walk(value: object) -> Iterator[tuple[str, object]]:
@@ -719,4 +730,102 @@ def _check_quantum(site: Site) -> list[Problem]:
     for index, item in enumerate(quantum.get("deadlines", [])):
         if not (isinstance(item, dict) and item.get("refs")):
             problems.append(error(f"quantum.json deadlines[{index}]", "cites no reference"))
+    return problems
+
+
+# --- v3: assumptions page and signature sizes (pq-roadmap-site-v3#D29, #D37, §4) ----------------
+
+
+def _check_assumptions(site: Site) -> list[Problem]:
+    """data/assumptions.json: each row names a classical algorithm once; no cell is empty (cited, or a dated none)."""
+    data = site.assumptions
+    if not data:
+        return []
+    problems = []
+    for key in ("intro", "note"):
+        if not (isinstance(data.get(key), list) and data[key] and all(isinstance(item, str) and item for item in data[key])):
+            problems.append(error(f"assumptions.json#{key}", "must be a non-empty list of paragraphs"))
+    rows = data.get("rows")
+    if not isinstance(rows, list) or not rows:
+        return problems + [error("assumptions.json", "rows is not a non-empty list")]
+    seen: set[str] = set()
+    for index, row in enumerate(rows):
+        algo_id = row.get("algorithm") if isinstance(row, dict) else None
+        where = f"assumptions.json#{algo_id or index}"
+        if not isinstance(row, dict):
+            problems.append(error(where, "row is not an object"))
+            continue
+        if algo_id not in site.algorithms:
+            problems.append(error(where, f"algorithm {algo_id!r} is not an id of algorithms.json"))
+        elif not site.algorithms[algo_id].get("classical"):
+            problems.append(error(where, f"algorithm {algo_id!r} is not a classical scheme"))
+        if algo_id in seen:
+            problems.append(error(where, "algorithm listed twice"))
+        seen.add(algo_id)
+        for cell_key in ASSUMPTION_CELLS:
+            problems += _check_assumption_cell(row.get(cell_key), f"{where} {cell_key}")
+    return problems
+
+
+def _check_assumption_cell(cell: object, where: str) -> list[Problem]:
+    if not isinstance(cell, dict):
+        return [error(where, "missing cell: {text, refs} or {none_searched: YYYY-MM-DD}")]
+    if "none_searched" in cell:
+        if set(cell) != {"none_searched"} or not (isinstance(cell["none_searched"], str) and FULL_ISO_DATE.match(cell["none_searched"])):
+            return [error(where, "a none cell is exactly {none_searched: YYYY-MM-DD}")]
+        return []
+    if not (isinstance(cell.get("text"), str) and cell["text"].strip()):
+        return [error(where, "empty cell: no text")]
+    if not (isinstance(cell.get("refs"), list) and cell["refs"]):
+        return [error(where, "a figure cell must cite at least one reference")]
+    return []
+
+
+def _check_signature_sizes(site: Site) -> list[Problem]:
+    """An algorithm's optional `signature_sizes`: integer byte sizes > 0, a category or classical level, cited."""
+    problems = []
+    for algo_id, algorithm in site.algorithms.items():
+        rows = algorithm.get("signature_sizes")
+        if rows is None:
+            continue
+        where = f"algorithms.json#{algo_id} signature_sizes"
+        if not isinstance(rows, list) or not rows:
+            problems.append(error(where, "is not a non-empty list"))
+            continue
+        for index, row in enumerate(rows):
+            problems += _check_size_row(row, f"{where}[{index}]", site)
+    return problems
+
+
+def _is_positive_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _check_size_row(row: object, where: str, site: Site) -> list[Problem]:
+    if not isinstance(row, dict):
+        return [error(where, "not an object {set, category, public_key, signature, per_key?, refs}")]
+    problems = []
+    if not (isinstance(row.get("set"), str) and row["set"].strip()):
+        problems.append(error(where, "no parameter set name"))
+    category = row.get("category")
+    if category is None:
+        searched = row.get("level_searched")
+        if not (isinstance(searched, str) and FULL_ISO_DATE.match(searched)):
+            problems.append(error(where, "category is null without a level_searched YYYY-MM-DD date"))
+    elif isinstance(category, bool) or not (category in SIGNATURE_CATEGORIES if isinstance(category, int)
+                                             else isinstance(category, str) and CLASSICAL_LEVEL.match(category)):
+        problems.append(error(where, f"category {category!r} is neither 1, 2, 3, 5 nor a level such as '128 bits'"))
+    for key in ("public_key", "signature"):
+        if not _is_positive_int(row.get(key)):
+            problems.append(error(where, f"{key} is not an integer number of bytes > 0: {row.get(key)!r}"))
+    if "per_key" in row and not _is_positive_int(row["per_key"]):
+        problems.append(error(where, f"per_key is not an integer > 0: {row['per_key']!r}"))
+    if "stateful" in row and not isinstance(row["stateful"], bool):
+        problems.append(error(where, "stateful is not true or false"))
+    refs = row.get("refs")
+    if not (isinstance(refs, list) and refs):
+        problems.append(error(where, "cites no reference"))
+    else:
+        problems += [error(where, f"reference {ref_id!r} is not in references/algorithms.json")
+                     for ref_id in refs if ref_id in site.refs and site.ref_files[ref_id] != "algorithms"]
     return problems

@@ -95,6 +95,10 @@ table { border-collapse: collapse; width: 100%; min-width: 40rem; }
 /* A two-column facts table fits a phone: no minimum width, long values wrap. */
 table.facts { min-width: 0; }
 table.facts td { overflow-wrap: anywhere; }
+/* v3: the assumptions table has seven text columns; the sizes table aligns its numbers (pq-roadmap-site-v3#D29, #D37). */
+table.assumptions { min-width: 72rem; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.size-note { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
 caption { text-align: left; padding: 0.5rem; font-weight: 600; }
 th, td { border-top: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
 thead th { background: var(--panel); position: sticky; top: 0; }

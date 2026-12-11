@@ -95,8 +95,9 @@ class BuiltSiteTablesTest(unittest.TestCase):
 
     def test_algorithm_pages_have_tables(self):
         # Guards the test above against passing because the pages lost their tables.
+        # The index and the assumptions page (pq-roadmap-site-v3#D29) live in algorithms/ but are not algorithm pages.
         algo_pages = [p for p in (self.out / "algorithms").glob("*.html")
-                      if p.name != "index.html"]
+                      if p.name not in ("index.html", "assumptions.html")]
         self.assertTrue(algo_pages)
         self.assertTrue(all('class="facts"' in p.read_text(encoding="utf-8")
                             for p in algo_pages))

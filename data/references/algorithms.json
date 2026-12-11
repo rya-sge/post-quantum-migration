@@ -858,5 +858,59 @@
     "url": "https://cryptoservices.github.io/blog/2019-09-18-new-falcon-impl/",
     "kind": "third-party",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-090",
+    "title": "EIP-7951: Precompile for secp256r1 Curve Support",
+    "publisher": "Ethereum Improvement Proposals",
+    "date": "2025-05-27",
+    "url": "https://eips.ethereum.org/EIPS/eip-7951",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-091",
+    "title": "Biased Nonce Sense: Lattice Attacks against Weak ECDSA Signatures in Cryptocurrencies (Breitner, Heninger), Financial Cryptography 2019",
+    "publisher": "Breitner, Heninger",
+    "date": "2019",
+    "url": "https://par.nsf.gov/servlets/purl/10174436",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-092",
+    "title": "ROBOT: Return Of Bleichenbacher's Oracle Threat (Böck, Somorovsky, Young), USENIX Security 2018",
+    "publisher": "Böck, Somorovsky, Young",
+    "date": "2018",
+    "url": "https://robotattack.org/",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-093",
+    "title": "Comparing the difficulty of factorization and discrete logarithm: a 240-digit experiment (Boudot, Gaudry, Guillevic, Heninger, Thomé, Zimmermann), arXiv 2006.06197",
+    "publisher": "Boudot et al.",
+    "date": "2020-06-11",
+    "url": "https://arxiv.org/abs/2006.06197",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-094",
+    "title": "On the Size of Pairing-based Non-interactive Arguments (Groth), EUROCRYPT 2016",
+    "publisher": "Jens Groth",
+    "date": "2016",
+    "url": "https://doi.org/10.1007/978-3-662-49896-5_11",
+    "kind": "paper",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-095",
+    "title": "Constant-Size Commitments to Polynomials and Their Applications (Kate, Zaverucha, Goldberg), ASIACRYPT 2010",
+    "publisher": "Kate, Zaverucha, Goldberg",
+    "date": "2010",
+    "url": "https://doi.org/10.1007/978-3-642-17373-8_11",
+    "kind": "paper",
+    "accessed": "2026-12-11"
   }
 ]

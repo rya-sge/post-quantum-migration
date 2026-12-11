@@ -7,6 +7,7 @@ their order and descriptions come from `data/families.json` (pq-roadmap-site-v2#
 from __future__ import annotations
 
 from ..sitedata import CATEGORY_TITLES, Site
+from . import assumptions
 from .base import PageContext, esc, human_date, page, ref_list, text, text_with_refs
 
 SECURITY_KIND_LABELS = {"paper": "paper", "blog": "blog post", "news": "news", "advisory": "advisory", "standard": "standard"}
@@ -19,7 +20,7 @@ FACT_LABELS = (
 
 
 def render(site: Site) -> dict[str, str]:
-    pages = {"algorithms/index.html": _index_page(site)}
+    pages = {"algorithms/index.html": _index_page(site), assumptions.PATH: assumptions.render(site)}
     for algo_id, algorithm in site.algorithms.items():
         pages[f"algorithms/{algo_id}.html"] = _algorithm_page(algo_id, algorithm, site)
     return pages
@@ -36,14 +37,121 @@ def _index_page(site: Site) -> str:
         "<p>The post-quantum schemes the projects on this site use or plan to use, grouped by the mathematics "
         "their security rests on, then the classical schemes they replace. Each page gives the standard, the sizes, "
         "what a quantum computer does to the scheme, and which projects use it, taken from the status data.</p>",
+        _assumptions_link(site, ctx, "What each classical scheme rests on, with its published security levels"),
+        _sizes_compared(site, ctx),
         "<h2>Post-quantum</h2>",
         _family_groups(post_quantum, site, ctx),
         '<h2 id="classical">Classical schemes being replaced</h2>',
         "<p>These rest on factoring or on discrete logarithms, which Shor's algorithm solves on a large enough "
         "quantum computer.</p>",
+        _assumptions_link(site, ctx, "Their assumptions and security levels compared"),
         _family_groups(classical, site, ctx),
+        ref_list(site, ctx),
     ]
-    return page("Algorithms", "\n".join(sections), site, ctx)
+    return page("Algorithms", "\n".join(section for section in sections if section), site, ctx)
+
+
+def _assumptions_link(site: Site, ctx: PageContext, label: str, algo_id: str = "") -> str:
+    """A link to the assumptions page (pq-roadmap-site-v3#D29), to the algorithm's row when it has one."""
+    rows = {row.get("algorithm") for row in (site.assumptions or {}).get("rows", []) if isinstance(row, dict)}
+    if not rows or (algo_id and algo_id not in rows):
+        return ""
+    fragment = f"#{assumptions.anchor(algo_id)}" if algo_id else ""
+    return f'<p class="see-also"><a href="{ctx.link(assumptions.PATH)}{esc(fragment)}">{esc(label)}</a></p>'
+
+
+# --- signature sizes (pq-roadmap-site-v3#D37) -------------------------------------------------
+
+ECDSA_SIGNATURE_BYTES = 64  # the baseline of the ratio column: ECDSA's 64-byte signature (US17)
+SIZES_INTRO = (
+    "Public-key and signature sizes in bytes, each as the cited standard or specification gives it. The ratio compares "
+    f"each signature with ECDSA's {ECDSA_SIGNATURE_BYTES}-byte signature [[AL-027]]. For post-quantum schemes the level is "
+    "NIST's security category: 1 is as hard to break as a key search on AES-128, 2 as a collision search on SHA-256, "
+    "3 as a key search on AES-192 and 5 as a key search on AES-256 [[AL-024]]. In a stateful scheme a private key is a "
+    "large set of one-time keys, and none of them may ever sign twice [[AL-011]]: the last column gives how many "
+    "signatures one key allows."
+)
+
+
+def _sizes_compared(site: Site, ctx: PageContext) -> str:
+    """The "Signature sizes compared" table: classical schemes first, then post-quantum, in data order."""
+    ordered = sorted(site.algorithms.items(), key=lambda item: not item[1].get("classical"))
+    rows = [(algo_id, algorithm, row) for algo_id, algorithm in ordered
+            for row in algorithm.get("signature_sizes") or [] if isinstance(row, dict)]
+    if not rows:
+        return ""
+    head = "".join(f'<th scope="col">{label}</th>' for label in (
+        "Scheme", "Parameter set", "Security level", "Public key (bytes)", "Signature (bytes)",
+        f"Signature vs ECDSA ({ECDSA_SIGNATURE_BYTES} B)", "Quantum-safe", "Stateful (signatures per key)"))
+    body = "".join(_size_row(algo_id, algorithm, row, site, ctx) for algo_id, algorithm, row in rows)
+    return (
+        '<h2 id="signature-sizes">Signature sizes compared</h2>\n'
+        f"<p>{text(SIZES_INTRO, site, ctx)}</p>"
+        + '\n<div class="table-scroll"><table class="sizes-compared">'
+        f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+    )
+
+
+def _size_row(algo_id: str, algorithm: dict, row: dict, site: Site, ctx: PageContext) -> str:
+    name = f'<a href="{ctx.link(f"algorithms/{esc(algo_id)}.html")}">{esc(algorithm.get("name", algo_id))}</a>'
+    cells = [
+        f'<th scope="row">{name}</th>',
+        f"<td>{_set_cell(row, site, ctx)}</td>",
+        f"<td>{level_text(row)}</td>",
+        f'<td class="num">{_bytes(row.get("public_key"))}</td>',
+        f'<td class="num">{_bytes(row.get("signature"))}</td>',
+        f'<td class="num">{signature_ratio(row.get("signature"))}</td>',
+        f'<td>{"No" if algorithm.get("classical") else "Yes"}</td>',
+        f"<td>{stateful_text(row)}</td>",
+    ]
+    return f"<tr>{''.join(cells)}</tr>"
+
+
+def _set_cell(row: dict, site: Site, ctx: PageContext) -> str:
+    """The set's name with its references; a note, when the row has one, below it."""
+    refs = row.get("refs", [])
+    if not row.get("note"):
+        return esc(row.get("set", "")) + text_with_refs({"text": "", "refs": refs}, site, ctx)
+    note = text_with_refs({"text": row["note"], "refs": refs}, site, ctx)
+    return f'{esc(row.get("set", ""))}<br><span class="size-note">{note}</span>'
+
+
+def level_text(row: dict) -> str:
+    category = row.get("category")
+    if category is None:
+        searched = str(row.get("level_searched", ""))
+        return f'<span class="muted">none published (searched <time datetime="{esc(searched)}">{human_date(searched)}</time>)</span>'
+    if isinstance(category, int):
+        return f"Category {category}"
+    return esc(category)
+
+
+def _bytes(value: object) -> str:
+    return f"{value:,}" if isinstance(value, int) else ""
+
+
+def signature_ratio(signature: object) -> str:
+    """Signature size over ECDSA's 64 bytes: two decimals below 1, one above, a whole number without decimals."""
+    if not isinstance(signature, int) or isinstance(signature, bool):
+        return ""
+    ratio = signature / ECDSA_SIGNATURE_BYTES
+    shown = f"{ratio:.2f}" if ratio < 1 else f"{ratio:,.1f}"
+    if "." in shown:
+        shown = shown.rstrip("0").rstrip(".")
+    return f"×{shown}"
+
+
+def _power_of_two(value: int) -> str:
+    exponent = value.bit_length() - 1
+    return f"2<sup>{exponent}</sup>" if value == 1 << exponent else f"{value:,}"
+
+
+def stateful_text(row: dict) -> str:
+    per_key = row.get("per_key")
+    stateful = row.get("stateful", per_key is not None)
+    if stateful:
+        return f"Yes, {_power_of_two(per_key)} per key" if isinstance(per_key, int) else "Yes"
+    return f"No; at most {_power_of_two(per_key)} per key" if isinstance(per_key, int) else "No"
 
 
 def _family_groups(algorithms: dict[str, dict], site: Site, ctx: PageContext) -> str:
@@ -90,9 +198,11 @@ def _algorithm_page(algo_id: str, algorithm: dict, site: Site) -> str:
         f'<p class="kind-of">{esc(group.capitalize())}{": " + esc(family) if family else ""}. '
         f'<a href="{ctx.link("algorithms/index.html")}">All algorithms</a></p>',
         _facts(algorithm, site, ctx),
+        _assumptions_link(site, ctx, "What it rests on, compared with the other classical schemes", algo_id)
+        if algorithm.get("classical") else "",
         _security_research(algorithm, site, ctx),
         _summary(algorithm, site, ctx),
-        _sizes(algorithm),
+        _sizes(algorithm, site, ctx),
         _users(algo_id, algorithm, site, ctx),
         ref_list(site, ctx),
     ]
@@ -136,16 +246,36 @@ def _summary(algorithm: dict, site: Site, ctx: PageContext) -> str:
     return f"<h2>In short</h2>\n<p>{text_with_refs({'text': algorithm['summary'], 'refs': algorithm.get('refs', [])}, site, ctx)}</p>"
 
 
-def _sizes(algorithm: dict) -> str:
+def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:
+    """The structured `signature_sizes` (the same rows as the index table, D37), then the free-text notes."""
     sizes = algorithm.get("sizes") or {}
-    if not sizes:
+    structured = [row for row in algorithm.get("signature_sizes") or [] if isinstance(row, dict)]
+    if not sizes and not structured:
         return ""
-    rows = "".join(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td></tr>' for label, value in sizes.items())
-    return (
-        '<h2>Sizes</h2>\n<div class="table-scroll"><table class="sizes">'
-        '<thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead>'
-        f"<tbody>{rows}</tbody></table></div>"
-    )
+    parts = ['<h2 id="sizes">Sizes</h2>']
+    if structured:
+        head = "".join(f'<th scope="col">{label}</th>' for label in (
+            "Parameter set", "Security level", "Public key (bytes)", "Signature (bytes)",
+            f"Signature vs ECDSA ({ECDSA_SIGNATURE_BYTES} B)", "Stateful (signatures per key)"))
+        body = "".join(
+            f'<tr><th scope="row">{_set_cell(row, site, ctx)}</th><td>{level_text(row)}</td>'
+            f'<td class="num">{_bytes(row.get("public_key"))}</td><td class="num">{_bytes(row.get("signature"))}</td>'
+            f'<td class="num">{signature_ratio(row.get("signature"))}</td><td>{stateful_text(row)}</td></tr>'
+            for row in structured
+        )
+        link = f'<a href="{ctx.link("algorithms/index.html")}#signature-sizes">all schemes compared</a>'
+        parts.append(f'<div class="table-scroll"><table class="sizes-compared"><thead><tr>{head}</tr></thead>'
+                     f"<tbody>{body}</tbody></table></div>\n<p>See also {link}.</p>")
+    if sizes:
+        rows = "".join(f'<tr><th scope="row">{text(label, site, ctx)}</th><td>{text(value, site, ctx)}</td></tr>'
+                       for label, value in sizes.items())
+        parts.append(
+            ('<h3>Notes on sizes</h3>\n' if structured else "")
+            + '<div class="table-scroll"><table class="sizes">'
+            '<thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead>'
+            f"<tbody>{rows}</tbody></table></div>"
+        )
+    return "\n".join(parts)
 
 
 def _users(algo_id: str, algorithm: dict, site: Site, ctx: PageContext) -> str:
