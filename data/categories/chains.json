@@ -2849,7 +2849,7 @@
       },
       "details": [
         {
-          "text": "A chain built for post-quantum security: Cellframe recommends Falcon, CRYSTALS-Dilithium and SPHINCS+ and asks users of older, non-NIST schemes (BLISS, Picnic, Tesla) to create a new wallet and move their funds [[CH-131]]",
+          "text": "A chain built for post-quantum security: Cellframe recommends Falcon, CRYSTALS-Dilithium and SPHINCS+, and asks users of older, non-NIST schemes (BLISS, Picnic, Tesla) to create a new wallet and move their funds [[CH-131]]. The names are those of the pre-standard Dilithium and SPHINCS+; whether Cellframe follows [[std:fips-204]] and [[std:fips-205]] is not published",
           "refs": [
             "CH-131"
           ]
