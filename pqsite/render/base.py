@@ -33,6 +33,7 @@ AUTHOR_LINKS = (
 MAIN_NAV = (
     ("index.html", "Status"),
     ("learn/index.html", "Learn"),
+    ("quantum.html", "Quantum computers"),  # pq-roadmap-site-v3#D34
     ("algorithms/index.html", "Algorithms"),
     ("terms.html", "Terms"),
     ("gaps.html", "Gaps"),

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Callable
 
 from ..sitedata import Site
-from . import algorithms, category, gaps, guidance, home, learn, references, search, static_pages, terms, timeline
+from . import algorithms, category, gaps, guidance, home, learn, quantum, references, search, static_pages, terms, timeline
 
 PAGES: dict[str, Callable[[Site], dict[str, str]]] = {
     "home": home.render,
@@ -17,6 +17,7 @@ PAGES: dict[str, Callable[[Site], dict[str, str]]] = {
     "guidance": guidance.render,
     "timeline": timeline.render,
     "learn": learn.render,
+    "quantum": quantum.render,  # pq-roadmap-site-v3#D34
     "algorithms": algorithms.render,
     "terms": terms.render,
     "gaps": gaps.render,

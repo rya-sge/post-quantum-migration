@@ -45,6 +45,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "algorithms": "AL",
     "learn": "LE",
     "terms": "TE",
+    "quantum": "QC",  # pq-roadmap-site-v3#D34
 }
 
 REFERENCE_KINDS = ("official", "media", "x", "paper", "code", "third-party")
@@ -97,6 +98,9 @@ STANDARD_ID = re.compile(
     r"|simd-\d{4}|cip-\d+|cps-\d{4}|tip-\d+|nep-\d+|cap-\d{4})$"
 )
 FAMILY_GROUPS = ("post-quantum", "classical")
+# The kinds of source a row of `data/quantum.json` carries (pq-roadmap-site-v3 §4, D34).
+QUANTUM_KINDS = ("paper", "vendor", "vendor paper", "media", "official", "university", "target")
+QUANTUM_TARGETS = ("RSA-2048", "ECC-256")
 SECURITY_KINDS = ("paper", "blog", "news", "advisory", "standard")
 ISO_DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 FULL_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -156,6 +160,7 @@ class Site:
     standards: dict[str, dict] = field(default_factory=dict)  # standard id -> {id, name, url, body}
     families: list[dict] = field(default_factory=list)  # {id, name, group, description}, in display order
     market_rank: MarketRank | None = None  # None when no rank file is in place: the site builds unranked
+    quantum: dict = field(default_factory=dict)  # data/quantum.json (pq-roadmap-site-v3#D34); {} when missing
     load_problems: list[Problem] = field(default_factory=list, repr=False)
 
     def validate(self) -> list[Problem]:
@@ -167,6 +172,7 @@ class Site:
         problems += _check_standards(self)
         problems += _check_families(self)
         problems += _check_terms(self)
+        problems += _check_quantum(self)
         return problems
 
     def users_of(self, algo_id: str) -> list[tuple[str, dict]]:
@@ -235,6 +241,7 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
         standards=_by_id(reader.read("standards.json", list, missing_is=None) or [], "standards.json", reader.problems),
         families=reader.read("families.json", list) or [],
         market_rank=market_rank,
+        quantum=reader.read("quantum.json", dict, missing_is=None) or {},
     )
     site.load_problems = reader.problems + lesson_problems + rank_problems
     return site
@@ -522,6 +529,8 @@ def _cited_places(site: Site) -> Iterator[tuple[str, object]]:
         yield f"algorithms.json#{algo_id}", algorithm
     for term_id, term in site.terms.items():
         yield f"terms.json#{term_id}", {key: value for key, value in term.items() if key != "related"}
+    if site.quantum:
+        yield "quantum.json", site.quantum
     for lesson in site.lessons:
         yield f"content/learn/{lesson['order']:02d}-{lesson['slug']}.html", lesson["html"]
 
@@ -648,3 +657,42 @@ def _check_terms(site: Site) -> list[Problem]:
     return problems
 
 
+def _check_quantum(site: Site) -> list[Problem]:
+    """`data/quantum.json` (pq-roadmap-site-v3 §4, D34): ISO dates, a known `kind`, every row cites a reference.
+
+    Whether each cited id resolves is checked with every other citation, in `_check_citations`.
+    """
+    quantum = site.quantum
+    if not quantum:
+        return []
+    problems = []
+    if not (isinstance(quantum.get("checked"), str) and FULL_ISO_DATE.match(quantum["checked"])):
+        problems.append(error("quantum.json", f"checked is not a YYYY-MM-DD date: {quantum.get('checked')!r}"))
+    for section in ("hardware", "targets", "estimates"):
+        rows = quantum.get(section, [])
+        if not isinstance(rows, list):
+            problems.append(error(f"quantum.json {section}", "not a list"))
+            continue
+        for index, row in enumerate(rows):
+            where = f"quantum.json {section}[{index}]"
+            if not isinstance(row, dict):
+                problems.append(error(where, "not an object"))
+                continue
+            if section != "targets" and not (isinstance(row.get("date"), str) and ISO_DATE.match(row["date"])):
+                problems.append(error(where, f"date is not an ISO date (full or partial): {row.get('date')!r}"))
+            if section != "estimates" and row.get("kind") not in QUANTUM_KINDS:
+                problems.append(error(where, f"kind {row.get('kind')!r} is not one of {', '.join(QUANTUM_KINDS)}"))
+            if section == "estimates" and row.get("target") not in QUANTUM_TARGETS:
+                problems.append(error(where, f"target {row.get('target')!r} is not one of {', '.join(QUANTUM_TARGETS)}"))
+            if not row.get("refs"):
+                problems.append(error(where, "cites no reference"))
+    survey = quantum.get("survey") or {}
+    if survey:
+        if not (isinstance(survey.get("published"), str) and ISO_DATE.match(survey["published"])):
+            problems.append(error("quantum.json survey", f"published is not an ISO date: {survey.get('published')!r}"))
+        if not survey.get("refs"):
+            problems.append(error("quantum.json survey", "cites no reference"))
+    for index, item in enumerate(quantum.get("deadlines", [])):
+        if not (isinstance(item, dict) and item.get("refs")):
+            problems.append(error(f"quantum.json deadlines[{index}]", "cites no reference"))
+    return problems

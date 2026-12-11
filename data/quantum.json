@@ -1,0 +1,542 @@
+{
+  "checked": "2026-12-11",
+  "hardware": [
+    {
+      "date": "2024-12-09",
+      "who": "Google Quantum AI",
+      "modality": "superconducting",
+      "kind": "paper",
+      "finding": "Willow (105 qubits) runs a distance-7 {{surface-code|surface code}} below the {{error-threshold|threshold}}: 0.143% logical error per cycle, the error cut by about 2.14 each time the code distance grows by two; mean two-qubit gate error 0.33%.",
+      "refs": [
+        "QC-002",
+        "QC-001"
+      ]
+    },
+    {
+      "date": "2025-02-19",
+      "who": "Microsoft",
+      "modality": "topological (claimed)",
+      "kind": "vendor",
+      "finding": "Majorana 1: Microsoft presents a chip of eight {{topological-qubit|topological qubits}}, with single-shot parity readout at about 1% error.",
+      "refs": [
+        "QC-019"
+      ]
+    },
+    {
+      "date": "2025-02",
+      "who": "PsiQuantum",
+      "modality": "photonic",
+      "kind": "paper",
+      "finding": "Omega chipset: 99.22% two-qubit fusion fidelity and 99.72% chip-to-chip fidelity, not counting photon loss.",
+      "refs": [
+        "QC-024"
+      ]
+    },
+    {
+      "date": "2025-02-27",
+      "who": "AWS",
+      "modality": "cat qubits",
+      "kind": "paper",
+      "finding": "Ocelot protects one logical qubit with {{cat-qubit|cat qubits}} and a repetition code: logical error per cycle 1.75% at distance 3 and 1.65% at distance 5.",
+      "refs": [
+        "QC-022",
+        "QC-021"
+      ]
+    },
+    {
+      "date": "2025-09",
+      "who": "Caltech",
+      "modality": "neutral atoms",
+      "kind": "paper",
+      "finding": "More than 6,100 atoms trapped with 12.6 s coherence; no error correction in this work.",
+      "refs": [
+        "QC-015"
+      ]
+    },
+    {
+      "date": "2025-10-21",
+      "who": "IonQ",
+      "modality": "trapped ions",
+      "kind": "paper",
+      "finding": "A two-qubit gate with an estimated 99.99% fidelity on a prototype.",
+      "refs": [
+        "QC-011",
+        "QC-012"
+      ]
+    },
+    {
+      "date": "2025-11-05",
+      "who": "Quantinuum",
+      "modality": "trapped ions",
+      "kind": "vendor",
+      "finding": "Helios: 98 qubits, 99.921% two-qubit fidelity across all pairs, 48 error-corrected {{logical-qubit|logical qubits}} at a 2:1 encoding.",
+      "refs": [
+        "QC-008"
+      ]
+    },
+    {
+      "date": "2025-11-12",
+      "who": "Harvard, MIT, QuEra",
+      "modality": "neutral atoms",
+      "kind": "university",
+      "finding": "A 448-atom fault-tolerant architecture that detects and removes errors below a key performance threshold (Nature).",
+      "refs": [
+        "QC-014"
+      ]
+    },
+    {
+      "date": "2025-12-22",
+      "who": "USTC",
+      "modality": "superconducting",
+      "kind": "media",
+      "finding": "Zuchongzhi 3.2 runs a distance-7 surface code below threshold, the error cut by a factor of 1.40, as reported by the press; the primary paper is not cited here.",
+      "refs": [
+        "QC-027"
+      ]
+    },
+    {
+      "date": "2026-03-24",
+      "who": "Google Quantum AI",
+      "modality": "neutral atoms",
+      "kind": "vendor",
+      "finding": "Google adds a neutral-atom hardware programme alongside its superconducting work.",
+      "refs": [
+        "QC-004"
+      ]
+    },
+    {
+      "date": "2026-05-21",
+      "who": "Pasqal",
+      "modality": "neutral atoms",
+      "kind": "vendor",
+      "finding": "Two error-detected (not error-corrected) logical qubits beat physical ones on a differential-equation task; gate fidelity 99.4%.",
+      "refs": [
+        "QC-025"
+      ]
+    },
+    {
+      "date": "2026-06-02",
+      "who": "Atom Computing",
+      "modality": "neutral atoms",
+      "kind": "paper",
+      "finding": "A toric-code memory runs up to 90 cycles with atoms reloaded during operation; the larger code is better over the first 8 rounds only.",
+      "refs": [
+        "QC-016",
+        "QC-017"
+      ]
+    },
+    {
+      "date": "2026-06-04",
+      "who": "Microsoft",
+      "modality": "topological (claimed)",
+      "kind": "paper",
+      "finding": "Majorana 2 preprint, not peer reviewed: a parity lifetime of about 20 s in one measurement basis (Z); no gate reported.",
+      "refs": [
+        "QC-020",
+        "QC-018"
+      ]
+    },
+    {
+      "date": "2026-09-08",
+      "who": "IonQ",
+      "modality": "trapped ions",
+      "kind": "vendor",
+      "finding": "First ions trapped in 256-qubit Superion prototypes; break-even error correction with {{qldpc-code|qLDPC codes}} reported without published figures.",
+      "refs": [
+        "QC-013"
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "who": "DARPA",
+      "modality": "several",
+      "kind": "official",
+      "finding": "Atom Computing, Diraq, IBM and IonQ join Microsoft and PsiQuantum in the final stage of the Quantum Benchmarking Initiative, which asks whether a utility-scale quantum computer can be built by 2033.",
+      "refs": [
+        "QC-026"
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "who": "Google Quantum AI",
+      "modality": "superconducting",
+      "kind": "paper",
+      "finding": "{{magic-state|Magic-state}} cultivation on Willow yields T states at 99.99% logical fidelity, about 40 times fewer errors (Science).",
+      "refs": [
+        "QC-003"
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "who": "Quantinuum",
+      "modality": "trapped ions",
+      "kind": "vendor paper",
+      "finding": "{{color-code|Color codes}} of distance 3, 5 and 7 below threshold on Helios: logical error as low as 5 × 10⁻⁶ per round, the error cut about 12 times at each step in code distance.",
+      "refs": [
+        "QC-010",
+        "QC-009"
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "who": "IBM",
+      "modality": "superconducting",
+      "kind": "vendor",
+      "finding": "Nighthawk r2 (120 qubits) and the Loon chip with the ingredients of a qLDPC error-correcting processor; no logical error rate published.",
+      "refs": [
+        "QC-005",
+        "QC-006"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "who": "IonQ",
+      "year": "2027",
+      "kind": "target",
+      "target": "Full fault tolerance in a lab setting; a manufacturable, commercial system in 2028.",
+      "refs": [
+        "QC-013"
+      ]
+    },
+    {
+      "who": "IBM",
+      "year": "2029",
+      "kind": "target",
+      "target": "Starling: 100 million quantum operations on 200 logical qubits.",
+      "refs": [
+        "QC-007",
+        "QC-006"
+      ]
+    },
+    {
+      "who": "Quantinuum",
+      "year": "2029",
+      "kind": "target",
+      "target": "Apollo: a universal, fully fault-tolerant quantum computer (Sol before it, in 2027).",
+      "refs": [
+        "QC-009"
+      ]
+    },
+    {
+      "who": "Microsoft",
+      "year": "2029",
+      "kind": "target",
+      "target": "A scalable, practical quantum computer (\"cut our timeline in half\").",
+      "refs": [
+        "QC-018"
+      ]
+    },
+    {
+      "who": "Google Quantum AI",
+      "year": "by 2030",
+      "kind": "target",
+      "target": "Commercially relevant superconducting quantum computers \"by the end of this decade\".",
+      "refs": [
+        "QC-004"
+      ]
+    },
+    {
+      "who": "Alice & Bob",
+      "year": "2030",
+      "kind": "target",
+      "target": "100 high-fidelity logical qubits.",
+      "refs": [
+        "QC-023"
+      ]
+    },
+    {
+      "who": "IBM",
+      "year": "no year given",
+      "kind": "target",
+      "target": "Blue Jay: 1 billion quantum operations over 2,000 logical qubits.",
+      "refs": [
+        "QC-007"
+      ]
+    }
+  ],
+  "estimates": [
+    {
+      "target": "RSA-2048",
+      "date": "2012-08",
+      "paper": "Fowler, Mariantoni, Martinis, Cleland (as tabulated by Gidney and Ekerå 2019)",
+      "logical_qubits": null,
+      "toffoli": "340 billion",
+      "physical_qubits": "1 billion",
+      "runtime": "1.1 days",
+      "error_model": "0.1% gate error, 1 µs cycle, planar surface code",
+      "refs": [
+        "QC-028",
+        "AL-050"
+      ]
+    },
+    {
+      "target": "RSA-2048",
+      "date": "2019-05-23",
+      "paper": "Gidney, Ekerå",
+      "logical_qubits": "about 6,190",
+      "toffoli": "2.7 billion",
+      "physical_qubits": "20 million",
+      "runtime": "8 hours",
+      "error_model": "0.1% gate error, 1 µs cycle, 10 µs reaction time, planar",
+      "refs": [
+        "AL-050"
+      ]
+    },
+    {
+      "target": "RSA-2048",
+      "date": "2025-05-21",
+      "paper": "Gidney",
+      "logical_qubits": "1,399 active (1,537 with idle ones)",
+      "toffoli": "6.5 billion",
+      "physical_qubits": "897,864",
+      "runtime": "less than a week (4.96 days)",
+      "error_model": "0.1% uniform gate error, 1 µs surface-code cycle, 10 µs reaction time, square grid with nearest-neighbour connections",
+      "refs": [
+        "AL-051"
+      ]
+    },
+    {
+      "target": "RSA-2048",
+      "date": "2026-02-12",
+      "paper": "Webster et al. (Iceberg Quantum, Pinnacle)",
+      "logical_qubits": null,
+      "toffoli": null,
+      "physical_qubits": "fewer than 100,000",
+      "runtime": null,
+      "error_model": "0.1%, 1 µs, 10 µs; qLDPC codes with long-range connections",
+      "refs": [
+        "QC-032"
+      ]
+    },
+    {
+      "target": "RSA-2048",
+      "date": "2026-03-30",
+      "paper": "Cain et al. (Oratomic, Caltech)",
+      "logical_qubits": null,
+      "toffoli": null,
+      "physical_qubits": "about 102,000 atoms",
+      "runtime": "about 97 days",
+      "error_model": "neutral atoms, about 0.1% error, 1 ms cycle",
+      "refs": [
+        "AL-082"
+      ]
+    },
+    {
+      "target": "RSA-2048",
+      "date": "2026-09-18",
+      "paper": "Webster, Peham, Cohen (Pinnacle, fixed connectivity)",
+      "logical_qubits": null,
+      "toffoli": null,
+      "physical_qubits": "about 120,000",
+      "runtime": "about 1 month",
+      "error_model": "0.1%, 1 µs, 10 µs; fixed degree-8 connectivity",
+      "refs": [
+        "QC-035"
+      ]
+    },
+    {
+      "target": "RSA-2048",
+      "date": "2026-10-27",
+      "paper": "Pappalardo, Goudarzi, Hertz et al. (Alice & Bob)",
+      "logical_qubits": null,
+      "toffoli": null,
+      "physical_qubits": "22,593 cat qubits",
+      "runtime": "3.14 days",
+      "error_model": "cat qubits, phase-flip error 5 × 10⁻⁴, no bit flips, 1 µs cycle, 10 µs reaction time",
+      "refs": [
+        "QC-036"
+      ]
+    },
+    {
+      "target": "RSA-2048",
+      "date": "2026-11-06",
+      "paper": "Sharma, Lau",
+      "logical_qubits": "1,450",
+      "toffoli": "2.99 billion",
+      "physical_qubits": "fewer than 1 million",
+      "runtime": "2.7 days",
+      "error_model": "Gidney's 2025 surface-code model",
+      "refs": [
+        "QC-037"
+      ]
+    },
+    {
+      "target": "RSA-2048",
+      "date": "2026-11-23",
+      "paper": "Li et al.",
+      "logical_qubits": null,
+      "toffoli": "below one billion",
+      "physical_qubits": null,
+      "runtime": null,
+      "error_model": "not stated in the abstract",
+      "refs": [
+        "QC-038"
+      ]
+    },
+    {
+      "target": "ECC-256",
+      "date": "2017-06-21",
+      "paper": "Roetteler, Naehrig, Svore, Lauter (P-256)",
+      "logical_qubits": "2,330",
+      "toffoli": "1.26 × 10¹¹",
+      "physical_qubits": null,
+      "runtime": null,
+      "error_model": "logical only (no physical model)",
+      "refs": [
+        "AL-048"
+      ]
+    },
+    {
+      "target": "ECC-256",
+      "date": "2021-08-27",
+      "paper": "Webber, Elfving, Weidt, Hensinger",
+      "logical_qubits": null,
+      "toffoli": null,
+      "physical_qubits": "13 million (1 day); 317 million (1 hour)",
+      "runtime": "1 day or 1 hour",
+      "error_model": "surface code, 0.1%, 1 µs cycle, 10 µs reaction time",
+      "refs": [
+        "QC-029"
+      ]
+    },
+    {
+      "target": "ECC-256",
+      "date": "2023-02-13",
+      "paper": "Gouzien, Ruiz, Le Régent, Guillaud, Sangouard",
+      "logical_qubits": null,
+      "toffoli": null,
+      "physical_qubits": "126,133 cat qubits",
+      "runtime": "9 hours",
+      "error_model": "cat qubits, single- to two-photon loss ratio 10⁻⁵, 500 ns cycle",
+      "refs": [
+        "QC-030"
+      ]
+    },
+    {
+      "target": "ECC-256",
+      "date": "2023-06-14",
+      "paper": "Litinski",
+      "logical_qubits": null,
+      "toffoli": "50 million",
+      "physical_qubits": "about 6.9 million (6,000 modules of 1,152)",
+      "runtime": "10 minutes per key",
+      "error_model": "active-volume architecture with non-local connections, surface code, 10 µs cycle",
+      "refs": [
+        "QC-031"
+      ]
+    },
+    {
+      "target": "ECC-256",
+      "date": "2026-03-30",
+      "paper": "Cain et al. (Oratomic, Caltech; P-256)",
+      "logical_qubits": null,
+      "toffoli": null,
+      "physical_qubits": "26,000 atoms",
+      "runtime": "a few days",
+      "error_model": "neutral atoms, about 0.1% error, 1 ms cycle",
+      "refs": [
+        "AL-082"
+      ]
+    },
+    {
+      "target": "ECC-256",
+      "date": "2026-03-30",
+      "paper": "Babbush, Zalcman, Gidney et al. (secp256k1)",
+      "logical_qubits": "≤ 1,200 (or ≤ 1,450)",
+      "toffoli": "≤ 90 million (or ≤ 70 million)",
+      "physical_qubits": "fewer than 500,000",
+      "runtime": "minutes (about 9 minutes per key from a primed state)",
+      "error_model": "0.1% error, planar superconducting; circuits withheld, attested by a zero-knowledge proof",
+      "refs": [
+        "AL-022"
+      ]
+    },
+    {
+      "target": "ECC-256",
+      "date": "2026-07-15",
+      "paper": "Luo et al. (256-bit prime curve)",
+      "logical_qubits": "835",
+      "toffoli": null,
+      "physical_qubits": null,
+      "runtime": null,
+      "error_model": "logical only (no physical model)",
+      "refs": [
+        "QC-033"
+      ]
+    },
+    {
+      "target": "ECC-256",
+      "date": "2026-09-04",
+      "paper": "Häner et al. (secp256k1)",
+      "logical_qubits": "about 1,450",
+      "toffoli": "about 40 million",
+      "physical_qubits": "19,397 trapped ions",
+      "runtime": "about 25.7 days",
+      "error_model": "trapped ions with loss correction",
+      "refs": [
+        "QC-034"
+      ]
+    },
+    {
+      "target": "ECC-256",
+      "date": "2026-09-09",
+      "paper": "Long, Li et al. (ECDSA.Fail)",
+      "logical_qubits": "1,151 per point addition",
+      "toffoli": "about 1.3 million per point addition",
+      "physical_qubits": null,
+      "runtime": null,
+      "error_model": "one point addition only, not a full attack",
+      "refs": [
+        "AL-049"
+      ]
+    }
+  ],
+  "survey": {
+    "name": "Quantum Threat Timeline Report 2025",
+    "authors": "Michele Mosca and Marco Piani (evolutionQ), for the Global Risk Institute",
+    "published": "2026-03-09",
+    "experts": 26,
+    "question": "How likely is a quantum computer able to factor a 2048-bit number in less than 24 hours within 5, 10, 15, 20 and 30 years?",
+    "findings": [
+      {
+        "text": "Within 10 years: an average likelihood between 28% and 49%, depending on how the answer bins are read.",
+        "refs": [
+          "QC-039"
+        ]
+      },
+      {
+        "text": "Within 15 years: between 51% and 70%.",
+        "refs": [
+          "QC-039"
+        ]
+      },
+      {
+        "text": "The previous report (December 2024, 32 experts) gave 19% to 34% within 10 years.",
+        "refs": [
+          "QC-040"
+        ]
+      }
+    ],
+    "framing": "These are averages of expert opinions, not measurements.",
+    "refs": [
+      "QC-039"
+    ]
+  },
+  "deadlines": [
+    {
+      "who": "NIST (United States)",
+      "text": "Quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035.",
+      "refs": [
+        "GU-002"
+      ]
+    },
+    {
+      "who": "EU Member States (NIS Cooperation Group)",
+      "text": "The coordinated roadmap recommends national roadmaps and first steps by the end of 2026, high-risk use cases migrated by the end of 2030, and medium-risk ones by the end of 2035.",
+      "refs": [
+        "QC-041"
+      ]
+    }
+  ]
+}
