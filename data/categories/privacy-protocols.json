@@ -201,7 +201,7 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "The on-chain program verifies Groth16 proofs for transactions with two inputs and two outputs [[PR-013]]. No post-quantum plan found (searched 2026-12-11)",
+          "text": "The on-chain program verifies {{groth16|Groth16}} proofs over BN254 (Solana's alt_bn128 syscalls) for transactions with two inputs and two outputs [[PR-013]]. No post-quantum plan found (searched 2026-12-11)",
           "refs": [
             "PR-013"
           ]
@@ -216,7 +216,9 @@
         }
       },
       "schemes": [],
-      "today": [],
+      "today": [
+        "bn254"
+      ],
       "params": "Groth16; Poseidon (Light Protocol hasher); AES-256-GCM outputs",
       "milestone": {
         "text": "No published milestone found (searched 2026-12-11)",

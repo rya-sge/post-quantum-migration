@@ -20,7 +20,7 @@
       "url": "https://www.ledger.com",
       "layers": {
         "integrity": {"level": "planned", "text": "The signed-update process and Genuine Check will migrate to quantum-resistant algorithms, on Ledger OS and Ledger {{hsm|HSMs}}; no algorithm or date named [[HW-001]].", "refs": ["HW-001"]},
-        "channel": {"level": "planned", "text": "2027: a {{hybrid-signature|hybrid}} Secure Channel \"with post-quantum algorithms built in\"; no algorithm named [[HW-001]].", "refs": ["HW-001"]},
+        "channel": {"level": "planned", "text": "2027: a hybrid Secure Channel \"with post-quantum algorithms built in\" (the encrypted communication between Ledger products and Ledger HSMs); no algorithm named [[HW-001]].", "refs": ["HW-001"]},
         "coin-keys": {"level": "planned", "text": "{{ml-kem}} and {{ml-dsa}} experimental APIs in the Ledger SDK (June 2026); a hardened SDK version and post-quantum accelerators in Ledger Atom in 2027 [[HW-001]].", "refs": ["HW-001"]}
       },
       "schemes": ["ml-kem", "ml-dsa"],

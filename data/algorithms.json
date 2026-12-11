@@ -476,7 +476,7 @@
         "signature": "not printed",
         "per_key": 1024,
         "stateful": true,
-        "note": "[[std:rfc-8554]] gives the sizes only as formulas: public key 24 + m bytes, signature 12 + n(p + 1) + m·h bytes [[AL-013]]. Category of LMS with SHA-256 [[AL-024]].",
+        "note": "[[std:rfc-8554]] gives the LMS sizes only as formulas: public key 24 + m bytes, signature 12 + n(p + 1) + m·h bytes; for LMOTS_SHA256_N32_W8 its Table 1 gives p = 34 [[AL-013]]. That is 56 B and 1,452 B here, 1,772 B for H20. W8 is shown as an example, not a recommendation: it gives the smallest LMS signature at the highest signing cost. Category of LMS with SHA-256 [[AL-024]].",
         "refs": [
           "AL-013",
           "AL-024"
@@ -964,12 +964,12 @@
   },
   {
     "id": "bls12-381",
-    "name": "BLS signatures (BLS12-381)",
+    "name": "BLS12-381 (BLS signatures; KZG commitments)",
     "aka": "",
     "standard": "IETF CFRG drafts (BLS signatures, pairing-friendly curves)",
     "status": "classical; quantum-vulnerable",
     "family": "classical-pairing",
-    "use": "signature (aggregatable)",
+    "use": "aggregatable signatures; polynomial commitments (KZG)",
     "sizes": {
       "public key": "48 B (in G1) or 96 B (in G2)",
       "signature": "96 B (in G2) or 48 B (in G1); one aggregate signature for many signers"
@@ -996,14 +996,15 @@
         ]
       }
     ],
-    "summary": "BLS signatures over the pairing-friendly BLS12-381 curve can be aggregated: thousands of validator signatures fold into one [[AL-027]] [[AL-028]]. That is why Ethereum [[AL-012]] and Tezos use them for consensus votes; Avalanche uses aggregated BLS signatures for its cross-chain Warp messages [[AL-044]]. Their security rests on discrete-logarithm problems in the curve's groups and in the pairing's target group, designed for 128 bits and now estimated at about 126 bits [[AL-028]] [[AL-079]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]], and post-quantum signatures do not aggregate this easily, which makes consensus the harder migration.",
+    "summary": "BLS signatures over the pairing-friendly BLS12-381 curve can be aggregated: thousands of validator signatures fold into one [[AL-027]] [[AL-028]]. That is why Ethereum [[AL-012]] and Tezos use them for consensus votes; Avalanche uses aggregated BLS signatures for its cross-chain Warp messages [[AL-044]]. Their security rests on discrete-logarithm problems in the curve's groups and in the pairing's target group, designed for 128 bits and now estimated at about 126 bits [[AL-028]] [[AL-079]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]], and post-quantum signatures do not aggregate this easily, which makes consensus the harder migration. The same curve also carries KZG polynomial commitments, such as the blob commitments of [[std:eip-4844]] that optimistic rollups check through Ethereum's point-evaluation precompile; they are evaluation-binding under the t-strong Diffie-Hellman assumption and need a trusted setup [[AL-095]].",
     "refs": [
       "AL-027",
       "AL-028",
       "AL-012",
       "AL-044",
       "AL-045",
-      "AL-021"
+      "AL-021",
+      "AL-095"
     ],
     "classical": true,
     "security": [

@@ -91,9 +91,9 @@ def _hardware(rows: list[dict], site: Site, ctx: PageContext) -> str:
         for row in ordered
     ]
     intro = text(
-        "Published results, newest first. A {{physical-qubit|physical-qubit}} count says little on its own; what an attack consumes is "
-        "{{logical-qubit|logical qubits}} kept below the {{error-threshold|error threshold}} by "
-        "{{quantum-error-correction|quantum error correction}} [[AL-022]].",
+        "Published results, newest first. A {{physical-qubit|physical-qubit}} count says little on its own: an attack consumes "
+        "{{logical-qubit|logical qubits}}, which {{quantum-error-correction|quantum error correction}} can build only when "
+        "the physical error rate is below the code's {{error-threshold|error threshold}} [[AL-022]].",
         site, ctx,
     )
     return (
