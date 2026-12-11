@@ -15,6 +15,6 @@
   {"id": "SW-014", "title": "\"Bunker Mode\" Migration (electrum #11349)", "publisher": "Electrum (GitHub)", "date": "2026-12-06", "url": "https://github.com/spesmilo/electrum/issues/11349", "kind": "code", "accessed": "2026-12-09"},
   {"id": "SW-015", "title": "sparrow #2083 (maintainer comment)", "publisher": "Sparrow Wallet (GitHub)", "date": "2026-09-25", "url": "https://github.com/sparrowwallet/sparrow/issues/2083", "kind": "code", "accessed": "2026-12-09"},
   {"id": "SW-016", "title": "sparrow #2148 (maintainer comment)", "publisher": "Sparrow Wallet (GitHub)", "date": "2026-12-07", "url": "https://github.com/sparrowwallet/sparrow/pull/2148", "kind": "code", "accessed": "2026-12-09"},
-  {"id": "SW-017", "title": "Post-quantum signatures as Bitcoin developers' top priority (on X)", "publisher": "Matt Corallo", "date": "2026-12-03", "url": "https://x.com/TheBlueMatt/status/2128598941738709310", "kind": "x", "accessed": "2026-12-09"},
+  {"id": "SW-017", "title": "Post-quantum signatures as Bitcoin developers' top priority (on X)", "publisher": "Matt Corallo (@TheBlueMatt)", "date": "2026-12-03", "url": "https://x.com/TheBlueMatt/status/2128598941738709310", "kind": "x", "accessed": "2026-12-09"},
   {"id": "SW-018", "title": "PoC: PQSB-segwit locks in the wallet (bitcoin #37113)", "publisher": "Bitcoin Core (GitHub)", "date": "2026-12-05", "url": "https://github.com/bitcoin/bitcoin/pull/37113", "kind": "code", "accessed": "2026-12-09"}
 ]

@@ -2,7 +2,7 @@
   {
     "id": "CH-001",
     "title": "Quantum-safe signing is now live on NEAR mainnet (on X)",
-    "publisher": "NEAR Protocol",
+    "publisher": "NEAR Protocol (@NEARProtocol)",
     "date": "2026-07-20",
     "url": "https://x.com/NEARProtocol/status/2079189515843821764",
     "kind": "x",
@@ -38,7 +38,7 @@
   {
     "id": "CH-005",
     "title": "Opentensor on Anthropic's lattice results and Bittensor's PQ wallets (on X)",
-    "publisher": "Opentensor Foundation",
+    "publisher": "Opentensor Foundation (@opentensor)",
     "date": "2026-12",
     "url": "https://x.com/opentensor/status/2127817185670070572",
     "kind": "x",
@@ -155,7 +155,7 @@
   {
     "id": "CH-018",
     "title": "Solana post-quantum announcement (on X)",
-    "publisher": "Solana",
+    "publisher": "Solana (@solana)",
     "date": "2026-12-03",
     "url": "https://x.com/solana/status/2128392754850054634",
     "kind": "x",
@@ -236,7 +236,7 @@
   {
     "id": "CH-027",
     "title": "Ayo Akinyele on fast-tracking a one-time-key contingency for XRPL (on X)",
-    "publisher": "Ayo Akinyele (Ripple)",
+    "publisher": "Ayo Akinyele (@ja_akinyele), Ripple",
     "date": "2026-12-03",
     "url": "https://x.com/ja_akinyele/status/2128372090474525085",
     "kind": "x",
@@ -344,7 +344,7 @@
   {
     "id": "CH-039",
     "title": "Eli Ben-Sasson proposes a hash-based Starknet L1 (on X)",
-    "publisher": "Eli Ben-Sasson (StarkWare)",
+    "publisher": "Eli Ben-Sasson (@EliBenSasson), StarkWare",
     "date": "2026-12-03",
     "url": "https://x.com/EliBenSasson/status/2128529650976473282",
     "kind": "x",
@@ -524,7 +524,7 @@
   {
     "id": "CH-059",
     "title": "Base post-quantum roadmap announcement (on X)",
-    "publisher": "Base",
+    "publisher": "Base (@base)",
     "date": "2026-12-04",
     "url": "https://x.com/base/status/2128930491281662306",
     "kind": "x",
@@ -614,7 +614,7 @@
   {
     "id": "CH-069",
     "title": "BNB Chain post-quantum roadmap (on X)",
-    "publisher": "BNB Chain",
+    "publisher": "BNB Chain (@BNBCHAIN)",
     "date": "2026-12-03",
     "url": "https://x.com/BNBCHAIN/status/2128519917926511102",
     "kind": "x",
@@ -641,7 +641,7 @@
   {
     "id": "CH-072",
     "title": "Bitcoin Core developers make post-quantum signatures their top priority (on X)",
-    "publisher": "Matt Corallo",
+    "publisher": "Matt Corallo (@TheBlueMatt)",
     "date": "2026-12-03",
     "url": "https://x.com/TheBlueMatt/status/2128598941738709310",
     "kind": "x",
@@ -839,7 +839,7 @@
   {
     "id": "CH-094",
     "title": "Howard Wu: Accelerating Aleo's post-quantum upgrade (on X)",
-    "publisher": "Howard Wu (Aleo)",
+    "publisher": "Howard Wu (@1HowardWu), Aleo",
     "date": "2026-12-04",
     "url": "https://x.com/1HowardWu/status/2128663321192915325",
     "kind": "x",
@@ -857,7 +857,7 @@
   {
     "id": "CH-096",
     "title": "Emin Gün Sirer: On cryptography, frontier threats, and Avalanche (on X)",
-    "publisher": "Emin Gün Sirer (Ava Labs)",
+    "publisher": "Emin Gün Sirer (@el33th4xor), Ava Labs",
     "date": "2026-12-03",
     "url": "https://x.com/el33th4xor/status/2128527396370280708",
     "kind": "x",
@@ -902,7 +902,7 @@
   {
     "id": "CH-101",
     "title": "Hyperliquid: post-quantum migration is the highest priority (on X)",
-    "publisher": "Hyperliquid",
+    "publisher": "Hyperliquid (@HyperliquidX)",
     "date": "2026-12-04",
     "url": "https://x.com/HyperliquidX/status/2128757622732197970",
     "kind": "x",
@@ -938,7 +938,7 @@
   {
     "id": "CH-105",
     "title": "Polygon post-quantum readiness (on X)",
-    "publisher": "Polygon",
+    "publisher": "Polygon (@0xpolygon)",
     "date": "2026-12-03",
     "url": "https://x.com/0xpolygon/status/2128574481497034859",
     "kind": "x",
@@ -1028,7 +1028,7 @@
   {
     "id": "CH-115",
     "title": "NEAR brings forward its post-quantum roadmap: hybrid consensus in Q1 2027 (on X)",
-    "publisher": "NEAR Protocol",
+    "publisher": "NEAR Protocol (@NEARProtocol)",
     "date": "2026-12-08",
     "url": "https://x.com/NEARProtocol/status/2130342907420770608",
     "kind": "x",
@@ -1046,7 +1046,7 @@
   {
     "id": "CH-117",
     "title": "Post-quantum signatures for Aptos accounts live on devnet and headed for governance (on X)",
-    "publisher": "Aptos",
+    "publisher": "Aptos (@Aptos)",
     "date": "2026-12-08",
     "url": "https://x.com/Aptos/status/2130437309921398977",
     "kind": "x",
@@ -1073,7 +1073,7 @@
   {
     "id": "CH-120",
     "title": "Stacks targets its next post-quantum upgrades for April 2027 (on X)",
-    "publisher": "Stacks",
+    "publisher": "Stacks (@Stacks)",
     "date": "2026-12-04",
     "url": "https://x.com/Stacks/status/2128647489397920221",
     "kind": "x",
@@ -1208,7 +1208,7 @@
   {
     "id": "CH-135",
     "title": "Tempo: how SLH-DSA works (on X)",
-    "publisher": "Tempo",
+    "publisher": "Tempo (@tempo)",
     "date": "2026-12-09",
     "url": "https://x.com/tempo/status/2130737826220413313",
     "kind": "x",
@@ -1226,7 +1226,7 @@
   {
     "id": "CH-137",
     "title": "Announcing Solana's Post-Quantum Working Group (on X)",
-    "publisher": "Solana",
+    "publisher": "Solana (@solana)",
     "date": "2026-12-09",
     "url": "https://x.com/solana/status/2130665286491672655",
     "kind": "x",
