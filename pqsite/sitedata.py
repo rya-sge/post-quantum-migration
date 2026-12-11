@@ -147,7 +147,6 @@ class Site:
     timeline: list[dict]
     guidance: list[dict]
     gaps: list[dict]
-    accounts: list[dict]
     lessons: list[dict]  # {"slug", "title", "order", "html"}, sorted by order
     snapshot: str  # the newest `as_of` of the category data, "" when there is none
     ref_files: dict[str, str] = field(default_factory=dict)  # reference id -> its reference file name
@@ -165,7 +164,6 @@ class Site:
         problems += _check_standards(self)
         problems += _check_families(self)
         problems += _check_terms(self)
-        problems += _check_accounts(self)
         return problems
 
     def users_of(self, algo_id: str) -> list[tuple[str, dict]]:
@@ -177,9 +175,6 @@ class Site:
             for entry in category.get("entries", [])
             if algo_id in entry.get(key, [])
         ]
-
-    def accounts_for(self, topic: str) -> list[dict]:
-        return [account for account in self.accounts if topic in account.get("topics", [])]
 
     def market_cap_rank(self, entry: dict) -> int | None:
         """A chain entry's market-cap rank, or None when unranked (no rank file, no `cmc_id`, or not in the file)."""
@@ -231,7 +226,6 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
         timeline=reader.read("timeline.json", list) or [],
         guidance=reader.read("guidance.json", list) or [],
         gaps=reader.read("gaps.json", list) or [],
-        accounts=reader.read("accounts.json", list) or [],
         lessons=lessons,
         snapshot=_newest_as_of(categories),
         ref_files=ref_files,
@@ -604,12 +598,3 @@ def _check_terms(site: Site) -> list[Problem]:
     return problems
 
 
-def _check_accounts(site: Site) -> list[Problem]:
-    problems = []
-    for account in site.accounts:
-        where = f"accounts.json#{account.get('handle', '?')}"
-        if not account.get("handle") or account.get("kind") not in ("person", "org"):
-            problems.append(error(where, "account without a handle, or kind not person/org"))
-        if not _is_web_url(account.get("evidence")):
-            problems.append(error(where, "account without an http(s) evidence URL"))
-    return problems

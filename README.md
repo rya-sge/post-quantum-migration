@@ -22,7 +22,6 @@ only, no other dependency) into `docs/`, which GitHub Pages serves.
 | Algorithm families | `data/families.json` |
 | Standards that become links | `data/standards.json` |
 | Terms (the "?" help) | `data/terms.json` |
-| X accounts | `data/accounts.json` (generated, see below) |
 | Lessons | `content/learn/<nn>-<slug>.html` |
 
 The categories are `chains`, `oracles`, `bridges`, `hardware-wallets`,
@@ -53,8 +52,10 @@ Each tracked project is watched in three layers:
    python3 -I $X watch-feeds --write
    ```
 
-2. **X accounts**, read on demand with the `x-twitter` skill.
-   `data/accounts.json` says whom to follow for each topic.
+2. **X accounts**, read on demand with the `x-twitter` skill. Whom to
+   follow for each topic is kept in that skill's account graph, not on the
+   site: an account appears on the site only as the author of a cited
+   reference.
 3. **GitHub releases.** This watch type does not exist yet. Until it does,
    check a project's repository by hand when its row cites one.
 
@@ -116,16 +117,6 @@ re-check an entry, set its `as_of` to that day, even if nothing changed, and
 set the category's `as_of` to the newest date in the file. The snapshot date
 in the footer is the newest category `as_of`. References keep the date
 published (`date`) and the date you read them (`accessed`).
-
-### Regenerating the account list
-
-`data/accounts.json` is an export of the curated X-account graph kept in the
-`x-twitter` skill. Do not edit it by hand. Regenerate it with:
-
-```bash
-X=~/.claude/skills/x-twitter/scripts/xaccounts.py
-python3 -I $X export data/accounts.json
-```
 
 ### Refreshing the market-cap ranks
 

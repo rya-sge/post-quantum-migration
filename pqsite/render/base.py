@@ -37,7 +37,6 @@ MAIN_NAV = (
     ("terms.html", "Terms"),
     ("gaps.html", "Gaps"),
     ("references.html", "References"),
-    ("accounts.html", "Accounts"),
     ("search.html", "Search"),
     ("about.html", "About"),
 )

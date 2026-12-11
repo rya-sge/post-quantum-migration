@@ -42,8 +42,6 @@ STARTER_TERM_IDS = (
 CITED_LEVELS = ("live", "partial", "planned")
 PRIMARY_KINDS = ("official", "code", "x")  # media and third-party pages are leads, not status sources
 ALGORITHM_REQUIRED_FIELDS = ("standard", "sizes", "summary", "refs")
-X_HOSTS = ("x.com", "twitter.com", "mobile.twitter.com", "mobile.x.com")
-HANDLE = re.compile(r"^[A-Za-z0-9_]{1,15}$")
 ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MARKER_SPAN = re.compile(r"\[\[.*?\]\]|\{\{.*?\}\}", re.S)
 
@@ -187,21 +185,6 @@ def algorithms_complete() -> tuple[int, Violations]:
     return len(sitedata.ALGORITHM_IDS), bad
 
 
-def accounts_well_formed() -> tuple[int, Violations]:
-    accounts = read_json("accounts.json")
-    bad = []
-    for account in accounts:
-        handle = account.get("handle", "")
-        if not HANDLE.match(str(handle)):
-            bad.append(f"{handle!r}: handle")
-        evidence = urlsplit(str(account.get("evidence", "")))
-        if evidence.scheme != "https" or (evidence.hostname or "") in X_HOSTS:
-            bad.append(f"{handle}: evidence {account.get('evidence')!r}")
-        if not is_iso_date(account.get("checked")):
-            bad.append(f"{handle}: checked {account.get('checked')!r}")
-    return len(accounts), bad
-
-
 def markers_well_formed() -> tuple[int, Violations]:
     checked, bad = 0, []
     for where, s in text_sources():
@@ -266,8 +249,6 @@ class RealDataTest(unittest.TestCase):
     def test_algorithms_have_standard_sizes_summary_refs(self):
         self.assertRuleHolds(algorithms_complete)
 
-    def test_accounts_are_well_formed(self):
-        self.assertRuleHolds(accounts_well_formed)
 
     def test_markers_are_balanced_and_on_one_line(self):
         self.assertRuleHolds(markers_well_formed)

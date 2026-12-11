@@ -34,9 +34,8 @@ PLAIN_KEYS = frozenset({
     "id", "name", "aka", "kind", "params", "url", "title", "refs", "schemes", "today", "related", "family", "use",
     "date", "as_of", "checked", "security_searched", "categories", "layers", "level", "group",
 })
-# Files outside D7's scope: references (titles are excepted), the standards list itself, and the accounts export,
-# whose texts the Accounts page escapes without rendering markers.
-NOT_TEXT_FILES = ("references/", "standards.json", "accounts.json")
+# Files outside D7's scope: references (titles are excepted) and the standards list itself.
+NOT_TEXT_FILES = ("references/", "standards.json")
 
 Violations = list[str]
 

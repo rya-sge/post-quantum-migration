@@ -51,7 +51,7 @@ class EveryPageTest(RenderCase):
             "index.html", "chains.html", "oracles.html", "bridges.html", "hardware-wallets.html", "stablecoins.html",
             "software-wallets.html", "custody.html", "rollup-proofs.html", "guidance.html", "timeline.html",
             "learn/index.html", "learn/the-threat.html", "algorithms/index.html", "algorithms/ml-dsa.html",
-            "terms.html", "gaps.html", "references.html", "accounts.html", "privacy.html", "about.html",
+            "terms.html", "gaps.html", "references.html", "privacy.html", "about.html",
         }
         self.assertLessEqual(expected, written)
 
@@ -173,6 +173,18 @@ class FooterTest(RenderCase):
             with self.subTest(path=path):
                 self.assertNotIn("github.com/rya-sge/post-quantum-migration", html)
 
+
+
+class NoAccountsPageTest(RenderCase):
+    """The Accounts page is gone (the person, 2026-12-11): accounts stay in the x-twitter skill's graph, and the
+    site shows an account only as the author of a cited reference."""
+
+    def test_no_page_is_or_links_the_accounts_page(self):
+        pages = self.render_pages()
+        self.assertNotIn("accounts.html", pages)
+        for path, html in pages.items():
+            with self.subTest(path=path):
+                self.assertNotIn('accounts.html"', html)
 
 if __name__ == "__main__":
     unittest.main()

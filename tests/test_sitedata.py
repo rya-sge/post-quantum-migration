@@ -72,8 +72,6 @@ def minimal_data_files() -> dict[str, object]:
                            "latest": {"text": "Statement", "date": "2026-12-03", "refs": ["TL-001"]},
                            "algorithms": "ML-DSA", "hybrid": "Allowed", "deadlines": "2035", "links": []}],
         "gaps.json": [],
-        "accounts.json": [{"handle": "example", "name": "Example", "kind": "org", "role": "project", "orgs": [],
-                           "topics": ["pq-ethereum"], "evidence": "https://example.org/", "checked": "2026-12-09"}],
     }
 
 
@@ -134,7 +132,6 @@ class LoadTest(SiteDataCase):
         self.assertEqual(set(site.algorithms), {"ml-dsa", "ecdsa-secp256k1"})
         self.assertEqual(len(site.timeline), 1)
         self.assertEqual(len(site.guidance), 1)
-        self.assertEqual(len(site.accounts), 1)
         self.assertEqual(site.snapshot, "2026-12-09")
 
     def test_minimal_data_has_no_error(self):
