@@ -1,8 +1,8 @@
-# Post-quantum roadmap tracker
+# Post-quantum migration tracker
 
 A static website that follows the post-quantum migration of blockchains, oracles,
-cross-chain bridges, hardware and software wallets, stablecoin issuers, custody
-providers and rollup proof systems. Every status cites its source.
+cross-chain bridges, hardware, software and smart-contract wallets, stablecoin issuers,
+custody providers and rollup proof systems. Every status cites its source.
 
 The site is built from JSON data files by `build.py` (Python 3 standard library
 only, no other dependency) into `docs/`, which GitHub Pages serves.
@@ -18,14 +18,48 @@ only, no other dependency) into `docs/`, which GitHub Pages serves.
 | Guidance and regulation | `data/guidance.json` |
 | News timeline | `data/timeline.json` |
 | Cross-category gaps | `data/gaps.json` |
-| Algorithms | `data/algorithms.json` |
+| Algorithms, with their security research | `data/algorithms.json` |
+| Algorithm families | `data/families.json` |
+| Standards that become links | `data/standards.json` |
 | Terms (the "?" help) | `data/terms.json` |
 | X accounts | `data/accounts.json` (generated, see below) |
 | Lessons | `content/learn/<nn>-<slug>.html` |
 
 The categories are `chains`, `oracles`, `bridges`, `hardware-wallets`,
-`stablecoins`, `software-wallets`, `custody` and `rollup-proofs`. Pages never
-read the JSON themselves: `pqsite/sitedata.py` loads and validates it.
+`stablecoins`, `software-wallets`, `smart-wallets`, `custody` and
+`rollup-proofs`. Pages never read the JSON themselves: `pqsite/sitedata.py`
+loads and validates it.
+
+### Finding what changed
+
+Each tracked project is watched in three layers:
+
+1. **Blogs and RSS feeds.** The `pqc-migration` skill's manifest
+   (`~/.claude/skills/resources/pqc-migration/manifest.yaml`) holds 32
+   project feeds, generated from the X-account graph, next to its standards
+   and regulator pages (NIST, CISA, NCSC, IETF and others). Check them with the
+   `resource-watch` skill:
+
+   ```bash
+   W=~/.claude/skills/resource-watch/scripts/watch_all.py
+   python3 -I $W check --out <scratch folder> --only pqc
+   ```
+
+   It writes `REPORT.md` in that folder with the new items. To regenerate
+   the feed list from the account graph:
+
+   ```bash
+   X=~/.claude/skills/x-twitter/scripts/xaccounts.py
+   python3 -I $X watch-feeds --write
+   ```
+
+2. **X accounts**, read on demand with the `x-twitter` skill.
+   `data/accounts.json` says whom to follow for each topic.
+3. **GitHub releases.** This watch type does not exist yet. Until it does,
+   check a project's repository by hand when its row cites one.
+
+Most projects have no watch page of their own yet, so a periodic search
+for each one is still needed.
 
 ### Changing a status
 
@@ -34,12 +68,31 @@ read the JSON themselves: `pqsite/sitedata.py` loads and validates it.
    and `refs`, and `milestone`, `schemes`, `today` or `details` as needed.
 2. Add each new source to `data/references/<category>.json` with the next free
    id of that file's prefix (`CH` chains, `OR` oracles, `BR` bridges, `HW`
-   hardware wallets, `ST` stablecoins, `SW` software wallets, `CU` custody,
-   `RP` rollup proofs, `GU` guidance, `TL` timeline, `AL` algorithms, `LE`
-   learn, `TE` terms).
+   hardware wallets, `ST` stablecoins, `SW` software wallets, `SA`
+   smart-contract wallets, `CU` custody, `RP` rollup proofs, `GU` guidance,
+   `TL` timeline, `AL` algorithms, `LE` learn, `TE` terms).
 3. Cite it inside the text as `[[CH-012]]`, and list it in the cell's `refs`.
    `{{ml-dsa}}` adds the "?" help of a term from `data/terms.json`.
 4. Set the entry's `as_of` to the date you checked it (see below).
+
+### Standards are links
+
+Write a standard as a marker, never as plain text: `[[std:fips-204]]`
+renders as a link to the standard's own page, with the standard's name as
+its text. The id must be a row of `data/standards.json`
+(`{id, name, url, body}`); add a row for a new standard, with the issuing
+body's page as its `url`. This covers FIPS, NIST SP and IR, RFCs, IETF
+drafts, EIPs, ERCs, BIPs, SIMDs, CIPs, CPSs, TIPs, NEPs and CAPs. A standard
+marker is not a reference: a `live`, `partial` or `planned` cell still needs
+a `[[CH-…]]`-style reference.
+
+### Security research on an algorithm
+
+Each entry of `data/algorithms.json` has a `security` list of
+`{date, kind, finding, refs}`. `kind` is `paper`, `blog`, `news`, `advisory`
+or `standard`. `finding` is one sober sentence on what the work shows, and
+`refs` holds at least one `AL-…` reference. When nothing is found, leave the
+list empty and set `security_searched` to the date of the search.
 
 ### Reference rules
 
@@ -70,25 +123,57 @@ published (`date`) and the date you read them (`accessed`).
 `x-twitter` skill. Do not edit it by hand. Regenerate it with:
 
 ```bash
-python3 -I ~/.claude/skills/x-twitter/scripts/xaccounts.py export data/accounts.json
+X=~/.claude/skills/x-twitter/scripts/xaccounts.py
+python3 -I $X export data/accounts.json
 ```
+
+### Refreshing the market-cap ranks
+
+The chains table can show each chain's CoinMarketCap rank. Only the rank is
+used, never a price, market cap or volume. The rank file lives outside the
+repository, at `~/.cache/pq-roadmap/market-rank.json`, and is never
+committed. Without it the site builds unranked, sorted by name. To refresh
+it:
+
+1. Fetch the listings, one API call. The key is read from the
+   `crypto-market-data` skill's `keys.init`, never from this repository:
+
+   ```bash
+   C=~/.claude/skills/crypto-market-data/scripts/cmc.py
+   python3 -I $C listings --limit 200 --out <listings file>
+   ```
+
+   Keep the listings file outside the repository, for example as
+   `~/.cache/pq-roadmap/listings-YYYY-MM-DD.json`.
+2. Write the rank file from it:
+
+   ```bash
+   python3 -I tools/cmc_rank.py <listings file>
+   ```
+
+   It reads each chain's `cmc_id`, writes the rank file, and prints the
+   top-50 coins that have no chain row yet.
+3. Rebuild the site (next section). `build.py` stops with an error when a
+   chain has a `cmc_id` and the rank file is missing or has no rank for it.
 
 ### Build and check
 
 ```bash
 python3 -I build.py --check
+python3 -I -m unittest discover -s tests -t .
 ```
 
-This validates the data and exits non-zero on any error. Warnings (such as
-the same URL listed in two reference files) are printed but do not stop the
-build. Then build the site:
+The first validates the data and exits non-zero on any error. Warnings
+(such as the same URL listed in two reference files) are printed but do not
+stop the build. The second runs the test suite. Then build the site:
 
 ```bash
 python3 -I build.py
 ```
 
 This empties and rewrites `docs/`, then checks the result: internal links,
-the CSP meta tag, and no request to another host. To preview it locally:
+the CSP meta tag, and no request to another host. To build elsewhere for a
+look, pass `--out <folder>`. To preview it locally:
 
 ```bash
 python3 -m http.server --bind 127.0.0.1 --directory docs
@@ -96,12 +181,15 @@ python3 -m http.server --bind 127.0.0.1 --directory docs
 
 ### Publishing
 
-GitHub Pages serves the `main` branch, folder `/docs`. Commit the rebuilt
-`docs/` together with the data change that produced it.
+GitHub Pages serves the `main` branch, folder `/docs`, as committed; it
+builds nothing and calls no API. Rebuild `docs/` only as the last commit
+before a push that has been approved, so the published pages match the data
+at that commit and carry the current ranks.
 
 ## Privacy
 
-The site sets no cookie, uses no browser storage, has no comment section and
+The site sets no cookie, uses no browser storage, runs one local script
+(`site.js`, for search and table sorting) that sends nothing, has no comment section and
 makes no request to any third-party host. It is served by GitHub Pages, which
 logs visitor IP addresses for security (see GitHub's privacy statement).
 
