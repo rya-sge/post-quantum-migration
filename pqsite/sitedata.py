@@ -54,6 +54,12 @@ ALGORITHM_IDS = (
     "bls12-381", "bn254", "rsa",
     "sr25519", "bls12-377", "ecdsa-stark-curve",  # pq-roadmap-site#D20
 )
+# Each of these algorithm pages carries at least one "Security research" entry (pq-roadmap-site-v2 §3.2, D9);
+# every other algorithm has entries or the date it was searched (`security_searched`).
+SECURITY_RESEARCH_REQUIRED = (
+    "ml-kem", "ml-dsa", "slh-dsa", "fn-dsa", "hqc", "xmss", "lms", "shrincs",
+    "hash-based-other", "hash-based-proofs", "lattice-fhe", "bn254", "bls12-381",
+)
 
 
 @dataclass(frozen=True)
@@ -500,6 +506,10 @@ def _check_security(algo_id: str, algorithm: dict, site: Site) -> list[Problem]:
         return [error(where, "security is not a list")]
     problems = []
     searched = algorithm.get("security_searched")
+    if not entries and algo_id in SECURITY_RESEARCH_REQUIRED:
+        problems.append(error(where, "no security research entry; this algorithm needs at least one (D9)"))
+    elif not entries and not searched:
+        problems.append(error(where, "no security research entry and no security_searched date (D9)"))
     if searched is not None and not (isinstance(searched, str) and FULL_ISO_DATE.match(searched)):
         problems.append(error(where, f"security_searched is not a YYYY-MM-DD date: {searched!r}"))
     for index, item in enumerate(entries):
@@ -547,6 +557,11 @@ def _check_families(site: Site) -> list[Problem]:
             problems.append(error(where, "family without a name"))
         if family.get("group") not in FAMILY_GROUPS:
             problems.append(error(where, f"group {family.get('group')!r} is not one of {', '.join(FAMILY_GROUPS)}"))
+        if not family.get("description"):
+            problems.append(error(where, "family without a description (D8)"))
+    for algo_id, algorithm in site.algorithms.items():
+        if algorithm.get("family") not in seen:
+            problems.append(error(f"algorithms.json#{algo_id}", f"family {algorithm.get('family')!r} is not an id of families.json"))
     return problems
 
 
