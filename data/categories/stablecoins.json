@@ -137,7 +137,7 @@
       },
       "details": [
         {
-          "text": "Mint and redeem orders are signed as EIP-712 orders (EIP-1271 for smart-contract wallets), per Ethena's docs [[ST-009]].",
+          "text": "Mint and redeem orders are signed as [[std:eip-712]] orders ([[std:erc-1271]] for smart-contract wallets), per Ethena's docs [[ST-009]].",
           "refs": [
             "ST-009"
           ]

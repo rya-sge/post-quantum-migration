@@ -29,7 +29,7 @@
       },
       "details": [
         {
-          "text": "The proof of concept adds post-quantum accounts on EIP-8141 frame transactions against a local devnet, each account using {{ml-dsa|ML-DSA-44}} or leanSPHINCS as examples, \"not a recommendation\" of an algorithm [[SW-001]] [[SW-002]] [[SW-003]].",
+          "text": "The proof of concept adds post-quantum accounts on [[std:eip-8141]] frame transactions against a local devnet, each account using {{ml-dsa|ML-DSA-44}} or leanSPHINCS as examples, \"not a recommendation\" of an algorithm [[SW-001]] [[SW-002]] [[SW-003]].",
           "refs": [
             "SW-001",
             "SW-002",
@@ -37,7 +37,7 @@
           ]
         },
         {
-          "text": "Its upgrade path keeps the address: an EIP-7702 upgrade to a \"PQ DeleGator\", the post-quantum key derived from the Secret Recovery Phrase [[SW-001]] [[SW-003]].",
+          "text": "Its upgrade path keeps the address: an [[std:eip-7702]] upgrade to a \"PQ DeleGator\", the post-quantum key derived from the Secret Recovery Phrase [[SW-001]] [[SW-003]].",
           "refs": [
             "SW-001",
             "SW-003"
@@ -381,7 +381,7 @@
       ]
     },
     {
-      "text": "Upgrade paths that keep the address (rekeying, EIP-7702 delegation) avoid moving funds; prefer the wallet's own documented path over third-party tools [[SW-009]] [[SW-001]].",
+      "text": "Upgrade paths that keep the address (rekeying, [[std:eip-7702]] delegation) avoid moving funds; prefer the wallet's own documented path over third-party tools [[SW-009]] [[SW-001]].",
       "refs": [
         "SW-009",
         "SW-001"

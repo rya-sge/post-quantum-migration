@@ -330,7 +330,7 @@
       "today": [
         "bls12-381"
       ],
-      "params": "SPHINCS family (leading candidate, signatures). Today: blob data checked with the EIP-4844 KZG point-evaluation precompile.",
+      "params": "SPHINCS family (leading candidate, signatures). Today: blob data checked with the [[std:eip-4844]] KZG point-evaluation precompile.",
       "milestone": {
         "text": "Proposed roadmap aligned with Ethereum's to be published (no date) [[RP-025]]",
         "refs": [
@@ -339,7 +339,7 @@
       },
       "details": [
         {
-          "text": "The one-step prover reads blob data through the EIP-4844 KZG point-evaluation {{precompile|precompile}} [[RP-026]].",
+          "text": "The one-step prover reads blob data through the [[std:eip-4844]] KZG point-evaluation {{precompile|precompile}} [[RP-026]].",
           "refs": [
             "RP-026"
           ]
