@@ -91,7 +91,7 @@
       "url": "https://polygon.technology",
       "kind": "Canonical bridge: Heimdall validator checkpoints on Ethereum",
       "layers": {
-        "status": {"level": "planned", "text": "Checkpoint signatures to migrate with Ethereum; rate limits during the transition [[BR-012]].", "refs": ["BR-012"]}
+        "status": {"level": "planned", "text": "The checkpoints Ethereum verifies will move to post-quantum schemes following NIST standards, in step with Ethereum; rate limits and other safeguards on the bridge meanwhile. A roadmap with dates is promised for early 2027; no scheme or date yet [[BR-012]].", "refs": ["BR-012"]}
       },
       "schemes": [],
       "today": [],
@@ -107,7 +107,7 @@
       "url": "https://arbitrum.io",
       "kind": "Canonical rollup bridge: fraud proofs (mostly hash-based) on Ethereum",
       "layers": {
-        "status": {"level": "planned", "text": "Offchain Labs post-quantum working group; follows Ethereum [[RP-025]] [[BR-013]].", "refs": ["RP-025", "BR-013"]}
+        "status": {"level": "planned", "text": "Offchain Labs post-quantum working group; the bridge follows Ethereum's migration [[RP-025]] [[BR-013]]. Committed: a roadmap aligned with Ethereum; not yet a bridge-specific scheme or date.", "refs": ["RP-025", "BR-013"]}
       },
       "schemes": ["slh-dsa"],
       "today": [],

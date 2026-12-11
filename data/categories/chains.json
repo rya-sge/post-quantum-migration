@@ -612,8 +612,8 @@
           ]
         },
         "consensus": {
-          "level": "planned",
-          "text": "Validators and consensus under review [[CH-027]]",
+          "level": "none",
+          "text": "Validators, consensus and the P2P layer are being assessed [[CH-027]]. No scheme or date named (searched 2026-12-11)",
           "refs": [
             "CH-027"
           ]
@@ -1332,8 +1332,8 @@
           ]
         },
         "consensus": {
-          "level": "planned",
-          "text": "Post-quantum consensus in development [[CH-061]]",
+          "level": "none",
+          "text": "Monad says post-quantum consensus is in development [[CH-061]]. No scheme or date named (searched 2026-12-11)",
           "refs": [
             "CH-061"
           ]
@@ -1793,8 +1793,8 @@
       "kind": "Cardano partner chain",
       "layers": {
         "accounts": {
-          "level": "planned",
-          "text": "Post-quantum authorisation for unshielded spending is an open problem statement (MPS-0051); no scheme or date yet [[CH-119]]",
+          "level": "none",
+          "text": "Post-quantum authorisation for unshielded spending is an open problem statement (MPS-0051), not yet a proposal [[CH-119]]. No scheme or date (searched 2026-12-11)",
           "refs": [
             "CH-119"
           ]
@@ -2258,7 +2258,7 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "Post-Quantum Working Group: a path without redesigning consensus (validator keys BLS12-381 today) [[CH-096]] [[CH-097]]",
+          "text": "Post-Quantum Working Group: Avalanche could upgrade its cryptography without redesigning consensus (validator keys BLS12-381 today) [[CH-096]] [[CH-097]]. No consensus scheme or date named.",
           "refs": [
             "CH-096",
             "CH-097"
@@ -2373,16 +2373,16 @@
       "url": "https://hyperliquid.xyz",
       "layers": {
         "accounts": {
-          "level": "planned",
-          "text": "Announced 4 Dec: post-quantum migration top priority; users and validators sign with secp256k1 {{ecdsa}} today [[CH-101]] [[CH-102]]",
+          "level": "none",
+          "text": "Announced 4 Dec: post-quantum migration is a top priority; users and validators sign with secp256k1 {{ecdsa}} today [[CH-101]] [[CH-102]]. No scheme, component or date named (searched 2026-12-11)",
           "refs": [
             "CH-101",
             "CH-102"
           ]
         },
         "consensus": {
-          "level": "planned",
-          "text": "HyperBFT has no {{bls|BLS}} or aggregation, so validator signatures are easier to migrate [[CH-101]]",
+          "level": "none",
+          "text": "Hyperliquid notes that HyperBFT has no {{bls|BLS}} or aggregation, so validator signatures are easier to migrate [[CH-101]]. No consensus plan with a scheme or date found (searched 2026-12-11)",
           "refs": [
             "CH-101"
           ]

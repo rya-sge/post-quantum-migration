@@ -95,7 +95,7 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "30 Oct 2026: Ambire Ice is \"prepared for a future integration of post-quantum signing through an additional Safe owner, as soon as chains support it\", without changing the account address [[SA-008]].",
+          "text": "30 Oct 2026: Ambire Ice is \"prepared for a future integration of post-quantum signing through an additional Safe owner, as soon as chains support it\", without changing the account address [[SA-008]]. Committed: the mechanism (an additional Safe owner); not a scheme or a date.",
           "refs": [
             "SA-008"
           ]

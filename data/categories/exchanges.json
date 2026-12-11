@@ -58,8 +58,8 @@
       "kind": "centralised exchange",
       "layers": {
         "infrastructure": {
-          "level": "planned",
-          "text": "OKX says it treats post-quantum readiness \"as an enterprise security priority\" and \"is preparing additional safeguards\"; it names no algorithm or date for its own systems [[EX-004]]. Its founder wrote that OKX Exchange and OKX Wallet are ready to support blockchains' migration to post-quantum cryptography [[EX-007]].",
+          "level": "none",
+          "text": "OKX says it treats post-quantum readiness \"as an enterprise security priority\" and \"is preparing additional safeguards\"; it names no algorithm, component or date for its own systems [[EX-004]]. Its founder wrote that OKX Exchange and OKX Wallet are ready to support blockchains' migration to post-quantum cryptography [[EX-007]]. No commitment with a scheme, component or date found (searched 2026-12-11)",
           "refs": [
             "EX-004",
             "EX-007"
@@ -217,8 +217,8 @@
       "kind": "centralised exchange",
       "layers": {
         "infrastructure": {
-          "level": "planned",
-          "text": "5 Dec 2026: Bitget formalised a Quantum-Resilient Research Lab, is \"reviewing where Bitget's systems rely on existing cryptographic standards\" and \"assessing how our wallet and custody architecture could adapt to quantum-resistant methods\"; no algorithm or date named [[EX-012]].",
+          "level": "none",
+          "text": "5 Dec 2026: Bitget formalised a Quantum-Resilient Research Lab, is \"reviewing where Bitget's systems rely on existing cryptographic standards\" and \"assessing how our wallet and custody architecture could adapt to quantum-resistant methods\" [[EX-012]]. No algorithm or date named (searched 2026-12-11)",
           "refs": [
             "EX-012"
           ]
@@ -541,8 +541,8 @@
       "kind": "centralised exchange",
       "layers": {
         "infrastructure": {
-          "level": "planned",
-          "text": "3 Dec 2026: \"We're preparing our own systems and working with the blockchain industry on the transition to post-quantum cryptography\"; no algorithm or date named [[EX-023]].",
+          "level": "none",
+          "text": "3 Dec 2026: \"We're preparing our own systems and working with the blockchain industry on the transition to post-quantum cryptography\" [[EX-023]]. No algorithm, component or date named (searched 2026-12-11)",
           "refs": [
             "EX-023"
           ]
@@ -570,7 +570,7 @@
   "gaps": [
     {
       "check": "infrastructure gap",
-      "text": "6 of the 17 exchanges here have published post-quantum work on their own systems, and none reports it in production: Binance, OKX, Bitget and Kraken describe plans, Bybit reports {{ml-dsa}} interoperability testing, and KuCoin runs a proof of concept on a test site [[EX-002]] [[EX-004]] [[EX-012]] [[EX-023]] [[EX-009]] [[EX-019]].",
+      "text": "3 of the 17 exchanges here have published post-quantum work on their own systems that names a scheme, component or date, and none reports it in production: Binance describes a migration it expects to finish by early January 2027, Bybit reports {{ml-dsa}} interoperability testing, and KuCoin runs a proof of concept on a test site [[EX-002]] [[EX-009]] [[EX-019]]. OKX, Bitget and Kraken state an intention without a scheme or date [[EX-004]] [[EX-012]] [[EX-023]].",
       "refs": [
         "EX-002",
         "EX-004",
