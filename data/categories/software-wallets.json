@@ -361,6 +361,50 @@
         }
       ],
       "as_of": "2026-12-09"
+    },
+    {
+      "id": "zengo",
+      "name": "Zengo",
+      "url": "https://zengo.com",
+      "kind": "mobile wallet with no seed phrase: two-party MPC between the phone and Zengo's server",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published: Zengo's posts and pages (site search and its WordPress API, 237 posts), its help center, its research page and the names and descriptions of the ZenGo-X GitHub repositories have no mention of \"quantum\" or \"post-quantum\" (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Instead of a seed phrase, one secret share is created on the phone and a second on Zengo's servers; each transaction is signed by the two shares together [[SW-019]].",
+          "refs": [
+            "SW-019"
+          ]
+        },
+        {
+          "text": "Zengo's March 2024 post presents Gotham City, its MPC cryptographic library, as a two-party {{ecdsa|ECDSA}} client/server application, with Ethereum client integration added to Bitcoin [[SW-020]]; its README lists secp256k1 as the only supported curve [[SW-021]]. Zengo publishes no production scheme for the Ed25519 chains it supports, such as Solana; its 2022 Solana threshold-signing library was a proof of concept [[SW-022]].",
+          "refs": [
+            "SW-020",
+            "SW-021",
+            "SW-022"
+          ]
+        },
+        {
+          "text": "Zengo also sells Zengo Business, a company treasury wallet on the same MPC key shares; no MPC SDK or wallet infrastructure product found (searched 2026-12-11) [[SW-023]].",
+          "refs": [
+            "SW-023"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
     }
   ],
   "gaps": [
