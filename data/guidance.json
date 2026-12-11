@@ -78,5 +78,38 @@
       {"text": "Motion 26.3628 Juillard, national roadmap for the transition to post-quantum cryptography: the Federal Council recommended acceptance (except point i) [[GU-026]]", "refs": ["GU-026"]},
       {"text": "Council of States adopted the motion on 16 Sep 2026 [[GU-027]]", "refs": ["GU-027"]}
     ]
+  },
+  {
+    "id": "hkma",
+    "authority": "HKMA (banks)",
+    "country": "HK",
+    "latest": {"text": "Circular to all Authorized Institutions (2 Nov 2026) releasing the PQC Toolkit built with HKUST: banks \"are expected to establish clear milestones for their preparations and keep these under regular senior management review\"; the next Quantum Preparedness Index survey is \"scheduled to be conducted in Q2 2028\", where the HKMA expects a score of 5 to 6, as progress towards 10 out of 10 by 2030 [[GU-032]]. The first index (27 Jul 2026) stood at 2.3 out of 10 [[GU-029]].", "date": "2026-11-02", "refs": ["GU-032", "GU-029"]},
+    "algorithms": "None named in the circulars; the whitepaper's glossary lists {{ml-kem}}, {{ml-dsa}} and {{slh-dsa}}, and the non-binding PACT Reference Manual describes [[std:fips-203]], [[std:fips-204]] and [[std:fips-205]]",
+    "hybrid": "Mentioned as an option in the whitepaper (\"organisations may choose to use hybrid encryption\")",
+    "deadlines": "No migration deadline. Readiness target: \"full sectoral readiness\" (index score 10 out of 10) by 2030; next index survey Q2 2028",
+    "links": [
+      {"text": "Circular B1/15C \"Results of Quantum Preparedness Index Survey\" (27 Jul 2026): index 2.3 out of 10; banks \"should begin to assess their exposure to quantum-related risks, establish a cryptographic inventory across systems and critical operations, and formulate a roadmap for transition\"; \"full sectoral readiness will be achieved by 2030\", a readiness target rather than a migration deadline [[GU-029]]", "refs": ["GU-029"]},
+      {"text": "Whitepaper on Quantum Preparedness of Hong Kong's Banking Sector (27 Jul 2026, attached to the circular): the index's four dimensions (awareness, planning, pilots, practical preparedness) and strategic recommendations, among them \"prohibit hard-coded cryptography\" and \"Build HNDL into threat models\" [[GU-030]]", "refs": ["GU-030"]},
+      {"text": "Press release on the whitepaper and the first index (27 Jul 2026) [[GU-031]]", "refs": ["GU-031"]},
+      {"text": "Circular B1/15C \"Post-Quantum Cryptography (PQC) Toolkit\" (2 Nov 2026): priorities are a transition roadmap with supplier dependencies, clear accountability, a cryptographic inventory and {{crypto-agility|cryptographic agility}} [[GU-032]]", "refs": ["GU-032"]},
+      {"text": "PQC Toolkit by HKUST and the HKMA (PACT Practitioner Guide, Reference Manual covering 23 workstreams, data model, reference architectures, dependency questionnaire, planning tool). Non-binding: the guide and manual state that they do not \"create or amend regulatory requirements or supervisory expectations\" [[GU-034]]", "refs": ["GU-034"]},
+      {"text": "Press release on the PQC Toolkit, HKMA and HKUST (2 Nov 2026) [[GU-033]]", "refs": ["GU-033"]},
+      {"text": "\"Fintech 2030\" (3 Nov 2025): the HKMA \"will drive industry readiness for post-quantum cryptography (PQC) and building quantum-safe infrastructure\" [[GU-035]]", "refs": ["GU-035"]}
+    ]
+  },
+  {
+    "id": "hk-government",
+    "authority": "DPO (government)",
+    "country": "HK",
+    "latest": {"text": "At the 2026 China Cybersecurity Week Hong Kong Sub-forum (17 Sep 2026), the Acting Commissioner for Digital Policy said that the DPO \"has established a dedicated governance framework and will drive the phased, secure and orderly transition to the post-quantum era for government departments and public organisations\" [[GU-037]]. No DPO document on post-quantum cryptography published (searched 2026-12-11).", "date": "2026-09-17", "refs": ["GU-037"]},
+    "algorithms": "Not stated",
+    "hybrid": "Not stated",
+    "deadlines": "None set (searched 2026-12-11)",
+    "links": [
+      {"text": "DPO statement at the 2026 China Cybersecurity Week Hong Kong Sub-forum (17 Sep 2026): a governance framework for the post-quantum transition of government departments and public organisations; no framework document published [[GU-037]]", "refs": ["GU-037"]},
+      {"text": "2026 Policy Address, paragraph 51(ii) (16 Sep 2026): \"cryptography will need to be upgraded\"; cites the HKMA Quantum Preparedness Index [[GU-038]]", "refs": ["GU-038"]},
+      {"text": "HKCERT (run by the Hong Kong Productivity Council), advice only: \"Hong Kong has yet to establish a specific schedule for PQC migration\"; as its own suggestion, not an official date, it proposes inventories in 2027, migration roadmaps between 2028 and 2030, and migration of higher-priority systems after 2030; it lists {{ml-kem}}, {{ml-dsa}} and {{slh-dsa}} and calls a hybrid approach a way to \"maintain compatibility\" (19 Aug 2026) [[GU-036]]", "refs": ["GU-036"]},
+      {"text": "No post-quantum guidance found from the SFC, the Insurance Authority or GovCERT.HK (searched 2026-12-11).", "refs": []}
+    ]
   }
 ]
