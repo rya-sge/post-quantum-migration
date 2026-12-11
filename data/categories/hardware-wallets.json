@@ -25,10 +25,16 @@
       },
       "schemes": ["ml-kem", "ml-dsa"],
       "today": [],
-      "params": "ML-KEM and ML-DSA in the SDK (experimental; mid-range parameter sets recommended as the default, not named). Secure Channel, signed updates and Genuine Check: algorithms not named.",
+      "uses": [
+        {"scheme": "ml-kem", "params": "ML-KEM, experimental SDK API", "purpose": "purpose not stated", "status": "partial", "refs": ["HW-001"]},
+        {"scheme": "ml-dsa", "params": "ML-DSA, experimental SDK API", "purpose": "purpose not stated", "status": "partial", "refs": ["HW-001"]},
+        {"scheme": "not named", "params": "Hybrid Secure Channel: algorithm not named", "purpose": "key exchange / transport", "status": "planned", "refs": ["HW-001"]},
+        {"scheme": "not named", "params": "Signed updates: algorithm not named", "purpose": "firmware or code signing", "status": "planned", "refs": ["HW-001"]},
+        {"scheme": "not named", "params": "Genuine Check: algorithm not named", "purpose": "attestation", "status": "planned", "refs": ["HW-001"]}
+      ],
       "milestone": {"text": "2027: secure-element post-quantum accelerators in Ledger Atom, a hybrid Secure Channel and a hardened SDK [[HW-001]]", "date": "2027", "refs": ["HW-001"]},
       "details": [
-        {"text": "Official post (3 Dec 2026): ML-KEM and ML-DSA were added to the Ledger SDK as experimental tools in June 2026; Ledger OS can receive new algorithms through signed updates [[HW-001]].", "refs": ["HW-001"]},
+        {"text": "Official post (3 Dec 2026): ML-KEM and ML-DSA were added to the Ledger SDK as experimental tools in June 2026, with the mid-range security settings recommended as the default (not named); Ledger OS can receive new algorithms through signed updates [[HW-001]].", "refs": ["HW-001"]},
         {"text": "Current {{secure-element|secure elements}} have no post-quantum accelerator, so support starts in software. 2027: first secure-element post-quantum hardware accelerators in Ledger Atom, and a hybrid Secure Channel \"with post-quantum algorithms built in\" between Ledger products and Ledger's {{hsm|HSMs}}; the signed-update process and Genuine Check will migrate to quantum-resistant algorithms, with no date given. The post names no algorithm for any of these [[HW-001]].", "refs": ["HW-001"]},
         {"text": "The first SDK version has no side-channel countermeasures, which is why its ML-KEM and ML-DSA are experimental; in April 2026 Ledger's Donjon team recovered key material from an open-source ML-KEM implementation through electromagnetic emissions in under a minute [[HW-001]].", "refs": ["HW-001"]},
         {"text": "Ledger says users need not move funds or buy a new device now, and should keep Ledger OS and apps updated [[HW-001]].", "refs": ["HW-001"]},
@@ -47,7 +53,10 @@
       },
       "schemes": ["slh-dsa", "ml-dsa"],
       "today": ["ecdsa-secp256k1", "schnorr-secp256k1", "eddsa-ed25519"],
-      "params": "SLH-DSA-128 (firmware signatures), ML-DSA-44 (attestation certificate). Coin keys: ECDSA, Schnorr, EdDSA.",
+      "uses": [
+        {"scheme": "slh-dsa", "params": "SLH-DSA-128", "purpose": "firmware or code signing", "status": "live", "refs": ["HW-002"]},
+        {"scheme": "ml-dsa", "params": "ML-DSA-44", "purpose": "attestation", "status": "live", "refs": ["HW-002"]}
+      ],
       "milestone": {"text": "Partial (Safe 7)", "refs": ["HW-002"]},
       "details": [
         {"text": "Trezor Safe 7: boot, firmware updates and device authentication already use post-quantum cryptography: SLH-DSA-128 for firmware signatures, ML-DSA-44 for the attestation certificate [[HW-002]].", "refs": ["HW-002"]},
@@ -67,7 +76,10 @@
       },
       "schemes": ["shrincs", "hash-based-other"],
       "today": [],
-      "params": "Five hash-based schemes benchmarked, including a 324-byte early SHRINCS design.",
+      "uses": [
+        {"scheme": "shrincs", "params": "324-byte early SHRINCS design, benchmark only", "purpose": "transaction signing", "status": "partial", "refs": ["HW-003"]},
+        {"scheme": "hash-based-other", "params": "Four other hash-based schemes (not named), benchmark only", "purpose": "transaction signing", "status": "partial", "refs": ["HW-003"]}
+      ],
       "milestone": {"text": "Research (Q3 2026)", "refs": ["HW-003"]},
       "details": [
         {"text": "Blockstream Research (Q3 2026) benchmarked five hash-based schemes on Jade Plus, Trezor Safe 3/5/7, two Ledger devices and BitBox02 Nova: every device could produce {{hash-based-signature|hash-based post-quantum signatures}}; a 324-byte early SHRINCS design took about 22–42 s to sign, Jade Plus being the fastest [[HW-003]].", "refs": ["HW-003"]},
@@ -86,6 +98,10 @@
       },
       "schemes": ["shrincs", "hash-based-other"],
       "today": [],
+      "uses": [
+        {"scheme": "shrincs", "params": "324-byte early SHRINCS design, benchmark only", "purpose": "transaction signing", "status": "partial", "refs": ["HW-003"]},
+        {"scheme": "hash-based-other", "params": "Four other hash-based schemes (not named), benchmark only", "purpose": "transaction signing", "status": "partial", "refs": ["HW-003"]}
+      ],
       "milestone": {"text": "No official roadmap found (searched 2026-12-09)", "refs": []},
       "details": [
         {"text": "Benchmark: BitBox02 Nova could produce {{hash-based-signature|hash-based post-quantum signatures}} in Blockstream Research's tests (Q3 2026): five hash-based schemes, including a 324-byte signature from an earlier SHRINCS design [[HW-003]].", "refs": ["HW-003"]}
@@ -155,12 +171,16 @@
       },
       "schemes": ["hash-based-other"],
       "today": [],
-      "params": "SPHINCS+ C10: about 4-KB signatures, SHA-256, 128-bit post-quantum security, according to the whitepaper; not a FIPS 205 parameter set size (smallest approved signature 7,856 B).",
+      "uses": [
+        {"scheme": "hash-based-other", "params": "SPHINCS+ C10 (not a FIPS 205 parameter set)", "purpose": "transaction signing", "status": "planned", "refs": ["HW-008", "HW-007"]},
+        {"scheme": "not named", "params": "Firmware-update signature: algorithm not named", "purpose": "firmware or code signing", "status": "planned", "refs": ["HW-008"]}
+      ],
       "enclaves": ["infineon-optiga-trust-m", "nxp-se050", "stm32"],
       "milestone": {"text": "Shipping, Q4 2026 [[HW-007]]", "date": "2026-12", "refs": ["HW-007"]},
       "details": [
         {"text": "The seed entropy is XOR-split across two secure elements, an Infineon OPTIGA Trust M V3 and an NXP SE050, which store the seed halves and check the PIN; the SPHINCS+ computation itself runs in the TrustZone secure side of an STM32U585 microcontroller [[HW-008]].", "refs": ["HW-008"]},
-        {"text": "Ethereum validators do not verify SPHINCS+ signatures natively, so PQ1 accounts are [[std:erc-4337]] smart accounts; the same recovery words give the same wallet address on every EVM chain with the v0.6 EntryPoint, according to the whitepaper [[HW-008]].", "refs": ["HW-008"]}
+        {"text": "Ethereum validators do not verify SPHINCS+ signatures natively, so PQ1 accounts are [[std:erc-4337]] smart accounts; the same recovery words give the same wallet address on every EVM chain with the v0.6 EntryPoint, according to the whitepaper [[HW-008]].", "refs": ["HW-008"]},
+        {"text": "SPHINCS+ C10: about 4-KB signatures, SHA-256, 128-bit post-quantum security, according to the whitepaper; not a parameter set size of [[std:fips-205]], whose smallest approved signature is 7,856 B [[HW-008]].", "refs": ["HW-008"]}
       ],
       "as_of": "2026-12-11"
     }

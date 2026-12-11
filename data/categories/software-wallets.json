@@ -22,15 +22,48 @@
           ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "ml-dsa",
+        "hash-based-other",
+        "slh-dsa"
+      ],
       "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44 (proof of concept, local devnet)",
+          "purpose": "transaction signing",
+          "status": "partial",
+          "refs": [
+            "SW-001"
+          ]
+        },
+        {
+          "scheme": "hash-based-other",
+          "params": "leanSPHINCS (proof of concept, local devnet)",
+          "purpose": "transaction signing",
+          "status": "partial",
+          "refs": [
+            "SW-001"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "SLH-DSA-SHA2-128s (proof of concept, local devnet)",
+          "purpose": "transaction signing",
+          "status": "partial",
+          "refs": [
+            "SW-001"
+          ]
+        }
+      ],
       "milestone": {
         "text": "No published milestone found (searched 2026-12-09)",
         "refs": []
       },
       "details": [
         {
-          "text": "The proof of concept adds post-quantum accounts on [[std:eip-8141]] frame transactions against a local devnet, each account using {{ml-dsa|ML-DSA-44}} or leanSPHINCS as examples, \"not a recommendation\" of an algorithm [[SW-001]] [[SW-002]] [[SW-003]].",
+          "text": "The proof of concept adds post-quantum accounts on [[std:eip-8141]] frame transactions against a local devnet, each account using {{ml-dsa|ML-DSA-44}}, leanSPHINCS or {{slh-dsa|SLH-DSA-SHA2-128s}} as examples, \"not a recommendation\" of an algorithm [[SW-001]] [[SW-002]] [[SW-003]].",
           "refs": [
             "SW-001",
             "SW-002",
@@ -198,7 +231,18 @@
         "fn-dsa"
       ],
       "today": [],
-      "params": "FALCON-1024",
+      "uses": [
+        {
+          "scheme": "fn-dsa",
+          "params": "FALCON-1024",
+          "purpose": "transaction signing",
+          "status": "live",
+          "refs": [
+            "SW-008",
+            "SW-009"
+          ]
+        }
+      ],
       "milestone": {
         "text": "Live (help article updated 4 Dec 2026) [[SW-009]]",
         "date": "2026-12",

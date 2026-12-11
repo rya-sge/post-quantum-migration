@@ -63,7 +63,17 @@
       },
       "schemes": [],
       "today": [],
-      "params": "Post-quantum signer algorithm not chosen; the plan names ML-DSA and Falcon only as what each chain can verify.",
+      "uses": [
+        {
+          "scheme": "not named",
+          "params": "Post-quantum signers: algorithm not chosen",
+          "purpose": "transaction signing",
+          "status": "planned",
+          "refs": [
+            "SA-007"
+          ]
+        }
+      ],
       "milestone": {
         "text": "Stellar December 2026, EVM chains and Solana January 2027; \"timelines are directional\" [[SA-007]]",
         "date": "2026-12",
@@ -80,6 +90,12 @@
         },
         {
           "text": "On EVM chains Crossmint notes that smart accounts can verify post-quantum signatures \"at a high gas cost today\" [[SA-007]].",
+          "refs": [
+            "SA-007"
+          ]
+        },
+        {
+          "text": "The plan names {{ml-dsa}} and {{fn-dsa|Falcon}} only as what each chain can verify today (Stellar smart contracts verify ML-DSA; Solana has Falcon and ML-DSA implementations for on-chain programs), not as the algorithm of Crossmint's signers [[SA-007]].",
           "refs": [
             "SA-007"
           ]
@@ -133,7 +149,26 @@
         "ecdsa-secp256k1",
         "ecdsa-p256"
       ],
-      "params": "Hybrid: ECDSA (secp256k1 or P-256) plus ML-DSA, MLDSAETH, Falcon or ETHFALCON. ML-DSA public keys (20 kB expanded) are stored in a separate contract. Verification gas, with ECDSA-k1: ML-DSA 8.39M, MLDSAETH 5.12M, Falcon 4.06M, ETHFALCON 1.69M.",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA or MLDSAETH, with ECDSA (hybrid)",
+          "purpose": "transaction signing",
+          "status": "partial",
+          "refs": [
+            "SA-004"
+          ]
+        },
+        {
+          "scheme": "fn-dsa",
+          "params": "Falcon or ETHFALCON, with ECDSA (hybrid)",
+          "purpose": "transaction signing",
+          "status": "partial",
+          "refs": [
+            "SA-004"
+          ]
+        }
+      ],
       "milestone": {
         "text": "Testnets only (Sepolia, Arbitrum Sepolia); no mainnet date published (searched 2026-12-11)",
         "refs": []
@@ -141,6 +176,12 @@
       "details": [
         {
           "text": "The repository says the contracts were deployed on testnets \"because of the high gas amount\" [[SA-004]].",
+          "refs": [
+            "SA-004"
+          ]
+        },
+        {
+          "text": "ML-DSA public keys (20 kB expanded) are stored in a separate contract. Verification gas, with {{ecdsa}} on secp256k1: ML-DSA 8.39M, MLDSAETH 5.12M, Falcon 4.06M, ETHFALCON 1.69M [[SA-004]].",
           "refs": [
             "SA-004"
           ]
@@ -168,7 +209,17 @@
       "today": [
         "ecdsa-stark-curve"
       ],
-      "params": "Falcon-512 (hint, direct, Poseidon, SHAKE-256 and SHAKE-256 direct variants). Inside __validate__: 13.6M to 61.9M L2 gas, all under Starknet's validation caps.",
+      "uses": [
+        {
+          "scheme": "fn-dsa",
+          "params": "Falcon-512 (five variants)",
+          "purpose": "transaction signing",
+          "status": "partial",
+          "refs": [
+            "SA-005"
+          ]
+        }
+      ],
       "milestone": {
         "text": "No published milestone found (searched 2026-12-11)",
         "refs": []
@@ -176,6 +227,12 @@
       "details": [
         {
           "text": "Starknet accounts are contracts, so \"a post-quantum account can ship today\" by changing the check inside __validate__, if verification fits the validation limits [[SA-005]].",
+          "refs": [
+            "SA-005"
+          ]
+        },
+        {
+          "text": "Falcon-512 in five variants (hint, direct, Poseidon, SHAKE-256 and SHAKE-256 direct); inside __validate__ they cost 13.6M to 61.9M L2 gas, all under Starknet's validation caps [[SA-005]].",
           "refs": [
             "SA-005"
           ]
