@@ -8,7 +8,7 @@
     "Infrastructure: the post-quantum algorithms the vendor's own source states for the product (firmware updates, attestation, cryptographic libraries).",
     "Chain support is n/a in every row: no vendor source here shows support for a post-quantum chain."
   ],
-  "legend_note": "Infrastructure: what the vendor's own source states for the product; live = in a shipped or validated product, partial = early-access or pilot, planned = announced or in a draft specification. Chain support is n/a for every row.",
+  "legend_note": "Infrastructure: what the vendor's own source states for the product. Levels follow the site-wide criteria (About, How levels are assigned); for a chip or a crypto library, live also covers an implementation with a published validation certificate (for example a NIST CAVP listing). Chain support is n/a for every row.",
   "as_of": "2026-12-11",
   "layers": [
     "infrastructure",

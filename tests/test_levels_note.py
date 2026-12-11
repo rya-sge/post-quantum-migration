@@ -74,3 +74,17 @@ class OtherTrackersTest(unittest.TestCase):
             self.assertIn(external_link(url, label), about)
         home = PAGES["home"](site)["index.html"]
         self.assertIn('about.html#other-trackers', home)
+
+
+class LevelCriteriaTest(unittest.TestCase):
+    """About explains how each level is assigned (pq-roadmap-site-v3#D56)."""
+
+    def test_about_has_the_criteria_section(self):
+        site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=ROOT / "no-rank-file.json")
+        about = PAGES["static"](site)["about.html"]
+        self.assertIn('<h3 id="criteria">How levels are assigned</h3>', about)
+        section = about.split('id="criteria"', 1)[1].split('id="providers-note"', 1)[0]
+        for word in ("Live", "Partial", "Planned", "None (searched date)", "Not covered", "n/a"):
+            self.assertIn(f"<strong>{word}</strong>", section)
+        self.assertIn("better of\naccounts and consensus", section)
+        self.assertLess(about.index('id="legend"'), about.index('id="criteria"'))

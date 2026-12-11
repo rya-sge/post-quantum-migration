@@ -105,6 +105,24 @@ its reference.</p>
 the cited sources say; the assignment can be debated, and it may change as projects publish more. The text in each
 cell and its sources carry the detail: check them before relying on a level, and send a correction if you read them
 differently.</p>
+<h3 id="criteria">How levels are assigned</h3>
+<p>A level is assigned per layer (a column of a category table), from the cell&rsquo;s cited sources.</p>
+<ul>
+<li><strong>Live</strong>: in production on mainnet, or generally available to customers, and usable now, according to a
+cited source.</li>
+<li><strong>Partial</strong>: a testnet or devnet, a pilot or proof of concept, a single or limited mainnet use, only part of
+the layer, or availability to selected customers only.</li>
+<li><strong>Planned</strong>: a commitment published by the project, its core contributors or its governance that names at
+least one concrete element: a scheme, a component, a date or milestone, or a formal proposal submitted to the project&rsquo;s own improvement
+process (an EIP, BIP, SIMD, CIP or similar), even while it is a draft.</li>
+<li><strong>None (searched date)</strong>: nothing of the above found on the date given. This covers statements of intent
+that name no scheme, component or date, general awareness posts, and proposals made outside the project&rsquo;s own
+process (a paper or a vendor design) that the project has not taken up. A search that finds nothing is not a claim that no work exists.</li>
+<li><strong>Not covered</strong> and <strong>n/a</strong>: as in the table above.</li>
+</ul>
+<p>A row&rsquo;s summary, as counted on the home page, is its most advanced layer; for blockchains, the better of
+accounts and consensus. Some categories add a note under their legend where a level needs a word more for that kind
+of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
 <p id="providers-note">For providers (wallets, custodians, MPC, HSM, enclave and exchange providers), both the level
 and the category a provider is placed in are assigned from its published material. A provider may describe its own
 products differently: a &ldquo;production&rdquo; feature in its words may be partial here, or it may see itself in
