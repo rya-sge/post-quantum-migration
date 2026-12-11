@@ -11,8 +11,6 @@ import copy
 import json
 import re
 import subprocess
-import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -21,8 +19,6 @@ from tests.test_sitedata import SiteDataCase, minimal_data_files, write_minimal_
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO_ROOT / "data"
-CMC_RANK_TOOL = REPO_ROOT / "tools" / "cmc_rank.py"
-LISTINGS_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "cmc-listings.json"
 
 RANK_FILE_KEYS = {"source", "as_of", "ranks"}
 # Files the ranking may only keep outside the repository (pq-roadmap-site-v2 §3.2, D5).
@@ -186,30 +182,8 @@ class RuleCase(unittest.TestCase):
 
 
 class RankFileTest(RuleCase):
-    """tools/cmc_rank.py, run on the fixture listings into a temporary folder (§3.2, D5)."""
-
-    def run_tool(self, tmp: Path) -> dict:
-        files = minimal_data_files()
-        alpha = files["categories/chains.json"]["entries"][0]
-        alpha["cmc_id"] = 1  # Bitcoin's id in the fixture listings
-        data_dir, _ = write_minimal_site(tmp / "site", files)
-        out = tmp / "market-rank.json"
-        subprocess.run([sys.executable, "-I", str(CMC_RANK_TOOL), str(LISTINGS_FIXTURE), "--out", str(out),
-                        "--data", str(data_dir)], check=True, capture_output=True, text=True)
-        return json.loads(out.read_text(encoding="utf-8"))
-
-    def test_rank_file_holds_only_source_date_and_ranks(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            rank_file = self.run_tool(Path(tmp))
-        self.assertRuleHolds(rank_file_shape(rank_file))
-        self.assertEqual(rank_file["ranks"], {"1": 1})
-        self.assertEqual(rank_file["as_of"], "2026-12-10")
-
-    def test_rank_file_carries_nothing_from_the_listings(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            text = json.dumps(self.run_tool(Path(tmp)))
-        for listing_value in ("Bitcoin", "BTC", "bitcoin", "pro-api", "credit_count", "platform", "fetched_at"):
-            self.assertNotIn(listing_value, text)
+    """The rank file's shape rule (§3.2, D5). The script that writes the file, and its tests, live in the
+    crypto-market-data skill (`scripts/cmc_rank.py --selftest`), at the person's request of 2026-12-11."""
 
     def test_shape_rule_catches_a_listing_copied_in(self):
         broken = {"source": "CoinMarketCap", "as_of": "2026-12-10", "ranks": {"1": 1}, "coins": [{"price": 1}]}

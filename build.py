@@ -5,7 +5,8 @@
     python3 -I build.py --check    validate only
 
 The market-cap ranks come from `~/.cache/pq-roadmap/market-rank.json` (`--rank-file` to change it), written by
-`tools/cmc_rank.py`; without it the site builds unranked. A chain with a `cmc_id` the file lacks is an error
+`python3 -I ~/.claude/skills/crypto-market-data/scripts/cmc_rank.py <listings> --chains data/categories/chains.json`;
+without it the site builds unranked. A chain with a `cmc_id` the file lacks is an error
 (pq-roadmap-site-v2 §3.2, #D5).
 
 Exits 1 on any error, from validation (nothing is written) or from the checks on the output (left for

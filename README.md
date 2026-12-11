@@ -148,7 +148,8 @@ it:
 2. Write the rank file from it:
 
    ```bash
-   python3 -I tools/cmc_rank.py <listings file>
+   R=~/.claude/skills/crypto-market-data/scripts/cmc_rank.py
+   python3 -I $R <listings file> --chains data/categories/chains.json
    ```
 
    It reads each chain's `cmc_id`, writes the rank file, and prints the

@@ -126,7 +126,9 @@ def warning(where: str, message: str) -> Problem:
 
 @dataclass(frozen=True)
 class MarketRank:
-    """Market-cap ranks of the chains, derived from the rank file `tools/cmc_rank.py` writes (pq-roadmap-site-v2#D5).
+    """Market-cap ranks of the chains, derived from the rank file written by
+    `python3 -I ~/.claude/skills/crypto-market-data/scripts/cmc_rank.py <listings> --chains data/categories/chains.json`
+    (pq-roadmap-site-v2#D5).
 
     Only the rank reaches the pages: no price, market cap or volume is ever read.
     """
