@@ -163,6 +163,13 @@ class FooterTest(RenderCase):
         self.assertIn('<a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">', footer)
         self.assertIn('<a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">', footer)
 
+    def test_footer_links_the_source_repository_on_every_page(self):
+        for path in ("index.html", "chains.html", "learn/the-threat.html"):
+            with self.subTest(path=path):
+                footer = self.footer(path)
+                self.assertIn('<a href="https://github.com/rya-sge/post-quantum-roadmap" target="_blank" rel="noopener noreferrer">', footer)
+                self.assertIn("Source on GitHub", footer)
+
 
 if __name__ == "__main__":
     unittest.main()
