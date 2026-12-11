@@ -514,7 +514,7 @@
       {
         "date": "2026-03-30",
         "kind": "paper",
-        "finding": "Google Quantum AI and co-authors estimate that Shor's algorithm can solve the 256-bit elliptic-curve discrete logarithm behind these keys with at most 1,200 logical qubits and 90 million Toffoli gates, or at most 1,450 logical qubits and 70 million Toffoli gates. On fewer than half a million physical superconducting qubits, assuming a 10-microsecond control reaction time, one run takes about 23 minutes with the 1,200-qubit circuit or 18 minutes with the 1,450-qubit one, or about 12 or 9 minutes from a precomputed (\"primed\") state.",
+        "finding": "Google Quantum AI and co-authors estimate (figures from version 2 of the paper, 15 Apr 2026) that Shor's algorithm can solve the 256-bit elliptic-curve discrete logarithm behind these keys with at most 1,200 logical qubits and 90 million Toffoli gates, or at most 1,450 logical qubits and 70 million Toffoli gates. On fewer than half a million physical superconducting qubits, assuming a 10-microsecond control reaction time, one run takes about 23 minutes with the 1,200-qubit circuit or 18 minutes with the 1,450-qubit one, or about 12 or 9 minutes from a precomputed (\"primed\") state.",
         "refs": [
           "AL-022"
         ]

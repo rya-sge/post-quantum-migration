@@ -5,6 +5,15 @@ from __future__ import annotations
 from ..sitedata import CATEGORY_TITLES, LEGEND, Site
 from .base import AUTHOR_LINKS, LOGO_LINK, PageContext, contact_note, esc, external_link, page, status_badge, time_tag
 
+# The author's other projects, on About only; the footer is unchanged.
+OTHER_PROJECTS = (
+    (
+        "https://t.me/CryptoAlertHack",
+        "CryptoAlertHack (Telegram)",
+        "a public channel whose bot follows crypto hacks and major black-swan events such as stablecoin depegs "
+        "and large liquidations.",
+    ),
+)
 GITHUB_PRIVACY_STATEMENT = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
 GITHUB_PAGES_DATA_COLLECTION = (
     "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection"
@@ -64,6 +73,11 @@ and what is still missing. It covers:</p>
 <ul>{categories}</ul>
 <p>It also follows <a href="{ctx.link("guidance.html")}">guidance from standards bodies and governments</a> and
 keeps a <a href="{ctx.link("timeline.html")}">timeline</a> of announcements.</p>
+<h2 id="what-this-site-is">What this site is</h2>
+<p>This site gathers and links what others have published: projects, standards bodies, governments and
+researchers. It does not put forward assumptions or hypotheses of its own. Summaries and gaps restate what the
+cited sources say, and takeaways turn them into practical checks; when sources disagree, the page shows each with
+its reference.</p>
 <h2 id="legend">Status legend</h2>
 <p>Each status is shown by a shape and a word as well as a colour.</p>
 <div class="table-scroll"><table class="legend-table">
@@ -93,5 +107,7 @@ See the <a href="{ctx.link("privacy.html")}">privacy page</a>.</p>
 Check the sources before relying on a status.</p>
 <h2>Author</h2>
 {_author_list()}
+<h3>Other projects</h3>
+<ul>{"".join(f"<li>{external_link(url, esc(label))}: {esc(note)}</li>" for url, label, note in OTHER_PROJECTS)}</ul>
 <p class="muted">The logo is the author's, from {external_link(LOGO_LINK, "the access-denied blog")}.</p>"""
     return page("About", body, site, ctx)
