@@ -240,6 +240,12 @@
     "body": "TRON"
   },
   {
+    "id": "nep-645",
+    "name": "NEP-645",
+    "url": "https://github.com/near/neps/pull/645",
+    "body": "NEAR"
+  },
+  {
     "id": "cap-0087",
     "name": "CAP-87",
     "url": "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md",
