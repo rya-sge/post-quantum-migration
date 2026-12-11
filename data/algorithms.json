@@ -3,7 +3,7 @@
     "id": "ml-kem",
     "name": "ML-KEM",
     "aka": "CRYSTALS-Kyber",
-    "standard": "FIPS 203",
+    "standard": "[[std:fips-203]]",
     "status": "final standard (Aug 2024)",
     "family": "lattice",
     "use": "key encapsulation (KEM)",
@@ -52,7 +52,7 @@
     "id": "ml-dsa",
     "name": "ML-DSA",
     "aka": "CRYSTALS-Dilithium",
-    "standard": "FIPS 204",
+    "standard": "[[std:fips-204]]",
     "status": "final standard (Aug 2024)",
     "family": "lattice",
     "use": "signature",
@@ -70,7 +70,7 @@
       {
         "date": "2024-08-13",
         "kind": "standard",
-        "finding": "FIPS 204 lengthens the message representative from 384 to 512 bits because a collision attack on SHAKE256 with a 384-bit output meant the round-3 parameters aimed at security category 5 reached only category 4.",
+        "finding": "[[std:fips-204]] lengthens the message representative from 384 to 512 bits because a collision attack on SHAKE256 with a 384-bit output meant the round-3 parameters aimed at security category 5 reached only category 4.",
         "refs": [
           "AL-002"
         ]
@@ -78,7 +78,7 @@
       {
         "date": "2024-08-13",
         "kind": "standard",
-        "finding": "The draft FIPS 204 pseudocode omitted a malformed-input check when unpacking the hint, which made the scheme as written not strongly unforgeable; the final standard restores the check.",
+        "finding": "The draft [[std:fips-204]] pseudocode omitted a malformed-input check when unpacking the hint, which made the scheme as written not strongly unforgeable; the final standard restores the check.",
         "refs": [
           "AL-002"
         ]
@@ -97,7 +97,7 @@
     "id": "slh-dsa",
     "name": "SLH-DSA",
     "aka": "SPHINCS+",
-    "standard": "FIPS 205",
+    "standard": "[[std:fips-205]]",
     "status": "final standard (Aug 2024)",
     "family": "hash-based",
     "use": "signature",
@@ -117,7 +117,7 @@
       {
         "date": "2018",
         "kind": "paper",
-        "finding": "A fault attack on the SPHINCS framework, SPHINCS+ included, forges a signature on any message from one faulted signature, whatever the hash function; FIPS 205 lists such fault attacks among those implementations must guard against.",
+        "finding": "A fault attack on the SPHINCS framework, SPHINCS+ included, forges a signature on any message from one faulted signature, whatever the hash function; [[std:fips-205]] lists such fault attacks among those implementations must guard against.",
         "refs": [
           "AL-053",
           "AL-003"
@@ -134,7 +134,7 @@
       {
         "date": "2024-08-13",
         "kind": "standard",
-        "finding": "FIPS 205 replaces SHA-256 with SHA-512 in several functions of the category 3 and 5 SHA2 parameter sets because of the weaknesses found with SHA-256 at category 5, and adds inputs to the message hash against multi-target long-message second-preimage attacks.",
+        "finding": "[[std:fips-205]] replaces SHA-256 with SHA-512 in several functions of the category 3 and 5 SHA2 parameter sets because of the weaknesses found with SHA-256 at category 5, and adds inputs to the message hash against multi-target long-message second-preimage attacks.",
         "refs": [
           "AL-003"
         ]
@@ -145,7 +145,7 @@
     "id": "fn-dsa",
     "name": "FN-DSA",
     "aka": "Falcon",
-    "standard": "FIPS 206 (not yet published as a final standard)",
+    "standard": "[[std:fips-206]] (not yet published as a final standard)",
     "status": "selected by NIST; standard pending",
     "family": "lattice",
     "use": "signature",
@@ -153,7 +153,7 @@
       "Falcon-512": "public key 897 B, signature 666 B",
       "Falcon-1024": "public key 1,793 B, signature 1,280 B"
     },
-    "summary": "FN-DSA is the NIST name for Falcon, a hash-and-sign signature over NTRU lattices [[AL-006]]. It has the smallest public key plus signature of the selected post-quantum signatures, which makes it attractive for blockchains [[AL-006]]. Its security rests on the short integer solution problem over NTRU lattices; signing needs Gaussian sampling with floating-point arithmetic, which is hard to implement in constant time [[AL-006]]. The FIPS 206 standard was still not public on 9 Dec 2026 [[AL-007]].",
+    "summary": "FN-DSA is the NIST name for Falcon, a hash-and-sign signature over NTRU lattices [[AL-006]]. It has the smallest public key plus signature of the selected post-quantum signatures, which makes it attractive for blockchains [[AL-006]]. Its security rests on the short integer solution problem over NTRU lattices; signing needs Gaussian sampling with floating-point arithmetic, which is hard to implement in constant time [[AL-006]]. The [[std:fips-206]] standard was still not public on 9 Dec 2026 [[AL-007]].",
     "refs": [
       "AL-006",
       "AL-007"
@@ -171,7 +171,7 @@
       {
         "date": "2025-09-25",
         "kind": "standard",
-        "finding": "NIST says Falcon's floating-point arithmetic in key generation and signing makes validation and side-channel protection hard, so the planned FIPS 206 allows only randomized signing.",
+        "finding": "NIST says Falcon's floating-point arithmetic in key generation and signing makes validation and side-channel protection hard, so the planned [[std:fips-206]] allows only randomized signing.",
         "refs": [
           "AL-064"
         ]
@@ -238,7 +238,7 @@
     "id": "xmss",
     "name": "XMSS",
     "aka": "eXtended Merkle Signature Scheme",
-    "standard": "RFC 8391; NIST SP 800-208",
+    "standard": "[[std:rfc-8391]]; NIST [[std:sp-800-208]]",
     "status": "standardised (IRTF 2018, NIST 2020)",
     "family": "hash-based",
     "use": "signature (stateful)",
@@ -257,7 +257,7 @@
       {
         "date": "2020-10",
         "kind": "standard",
-        "finding": "NIST SP 800-208 allows XMSS key generation and signing only in validated hardware modules that store the updated key state before releasing a signature, because two signatures from one one-time key make forgeries computationally feasible.",
+        "finding": "NIST [[std:sp-800-208]] allows XMSS key generation and signing only in validated hardware modules that store the updated key state before releasing a signature, because two signatures from one one-time key make forgeries computationally feasible.",
         "refs": [
           "AL-011"
         ]
@@ -276,14 +276,14 @@
     "id": "lms",
     "name": "LMS",
     "aka": "Leighton-Micali Signatures",
-    "standard": "RFC 8554; NIST SP 800-208",
+    "standard": "[[std:rfc-8554]]; NIST [[std:sp-800-208]]",
     "status": "standardised (IRTF 2019, NIST 2020)",
     "family": "hash-based",
     "use": "signature (stateful)",
     "sizes": {
       "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8": "public key 56 B, signature 1,452 B, 2^10 signatures per key"
     },
-    "summary": "LMS is a stateful hash-based signature, a Merkle tree of Leighton-Micali one-time keys, standardised alongside XMSS [[AL-013]] [[AL-011]]. Its security rests only on the hash function: RFC 8554 defines SHA-256 parameter sets [[AL-013]], and SP 800-208 adds SHAKE256 and 192-bit sets [[AL-011]]. Like XMSS it needs careful state management, so NIST recommends it mainly for uses such as firmware signing, where the signer is a controlled device [[AL-011]]. On this site it appears in hardware security modules and secure firmware.",
+    "summary": "LMS is a stateful hash-based signature, a Merkle tree of Leighton-Micali one-time keys, standardised alongside XMSS [[AL-013]] [[AL-011]]. Its security rests only on the hash function: [[std:rfc-8554]] defines SHA-256 parameter sets [[AL-013]], and [[std:sp-800-208]] adds SHAKE256 and 192-bit sets [[AL-011]]. Like XMSS it needs careful state management, so NIST recommends it mainly for uses such as firmware signing, where the signer is a controlled device [[AL-011]]. On this site it appears in hardware security modules and secure firmware.",
     "refs": [
       "AL-013",
       "AL-011"
@@ -293,7 +293,7 @@
       {
         "date": "2020-10",
         "kind": "standard",
-        "finding": "NIST SP 800-208 allows LMS key generation and signing only in validated hardware modules that store the updated leaf index before releasing a signature, because two signatures from one one-time key make forgeries computationally feasible.",
+        "finding": "NIST [[std:sp-800-208]] allows LMS key generation and signing only in validated hardware modules that store the updated leaf index before releasing a signature, because two signatures from one one-time key make forgeries computationally feasible.",
         "refs": [
           "AL-011"
         ]
@@ -312,7 +312,7 @@
       "stateful path": "signatures as small as 548 B",
       "stateless fallback": "signatures up to 5,777 B (SLH-DSA-SHA2-128s: 7,856 B)"
     },
-    "summary": "SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-014]]. It has two paths: a compact stateful path, with signatures as small as 548 bytes for signers that can reliably manage state, and a stateless fallback derived from SLH-DSA, whose signing and verification match the FIPS 205 algorithms, with signatures up to 5,777 bytes [[AL-015]]. A signer using the compact path must keep state and never reuse a one-time key [[AL-015]]. The 7 Dec 2026 \"Design for a Bitcoin cryptography upgrade\" makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 [[AL-015]]. It is not a NIST standard.",
+    "summary": "SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-014]]. It has two paths: a compact stateful path, with signatures as small as 548 bytes for signers that can reliably manage state, and a stateless fallback derived from SLH-DSA, whose signing and verification match the [[std:fips-205]] algorithms, with signatures up to 5,777 bytes [[AL-015]]. A signer using the compact path must keep state and never reuse a one-time key [[AL-015]]. The 7 Dec 2026 \"Design for a Bitcoin cryptography upgrade\" makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 [[AL-015]]. It is not a NIST standard.",
     "refs": [
       "AL-014",
       "AL-015"
@@ -446,7 +446,7 @@
     "id": "ecdsa-secp256k1",
     "name": "ECDSA (secp256k1)",
     "aka": "",
-    "standard": "SEC 2 (curve); FIPS 186-5 (ECDSA)",
+    "standard": "SEC 2 (curve); [[std:fips-186-5]] (ECDSA)",
     "status": "classical; quantum-vulnerable",
     "family": "classical-ecc",
     "use": "signature",
@@ -485,7 +485,7 @@
     "id": "ecdsa-p256",
     "name": "ECDSA (P-256)",
     "aka": "secp256r1",
-    "standard": "FIPS 186-5; SP 800-186",
+    "standard": "[[std:fips-186-5]]; [[std:sp-800-186]]",
     "status": "classical; NIST deprecates it after 2030 and disallows it after 2035",
     "family": "classical-ecc",
     "use": "signature",
@@ -516,7 +516,7 @@
     "id": "eddsa-ed25519",
     "name": "EdDSA (Ed25519)",
     "aka": "",
-    "standard": "RFC 8032; FIPS 186-5",
+    "standard": "[[std:rfc-8032]]; [[std:fips-186-5]]",
     "status": "classical; quantum-vulnerable",
     "family": "classical-ecc",
     "use": "signature",
@@ -546,7 +546,7 @@
     "id": "schnorr-secp256k1",
     "name": "Schnorr (secp256k1)",
     "aka": "",
-    "standard": "BIP-340 (one variant); others such as Chronicle's Scribe",
+    "standard": "[[std:bip-340]] (one variant); others such as Chronicle's Scribe",
     "status": "classical; quantum-vulnerable",
     "family": "classical-ecc",
     "use": "signature",
@@ -554,7 +554,7 @@
       "public key": "32 B (x-only)",
       "signature": "64 B"
     },
-    "summary": "Schnorr signatures over secp256k1 come in several variants. BIP-340 is the one that signs Bitcoin's Taproot spends and allows key and signature aggregation [[AL-026]]. Chronicle's Scribe oracle uses its own Schnorr variant, with a Keccak-256 challenge, verified on Ethereum through a trick with the ecrecover precompile [[AL-043]]. Their security rests on the elliptic-curve discrete logarithm problem on secp256k1, with a nominal 128-bit classical security [[AL-026]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent.",
+    "summary": "Schnorr signatures over secp256k1 come in several variants. [[std:bip-340]] is the one that signs Bitcoin's Taproot spends and allows key and signature aggregation [[AL-026]]. Chronicle's Scribe oracle uses its own Schnorr variant, with a Keccak-256 challenge, verified on Ethereum through a trick with the ecrecover precompile [[AL-043]]. Their security rests on the elliptic-curve discrete logarithm problem on secp256k1, with a nominal 128-bit classical security [[AL-026]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent.",
     "refs": [
       "AL-026",
       "AL-043",
@@ -609,12 +609,12 @@
     "id": "bn254",
     "name": "BN254",
     "aka": "alt_bn128",
-    "standard": "EIP-196, EIP-197 (Ethereum precompiles)",
+    "standard": "[[std:eip-196]], [[std:eip-197]] (Ethereum precompiles)",
     "status": "classical; the Ethereum Foundation says to treat it as insecure (6 Dec 2026)",
     "family": "classical-pairing",
     "use": "pairing curve for SNARK proofs",
     "sizes": {
-      "G1 point": "64 B (uncompressed encoding of EIP-196)",
+      "G1 point": "64 B (uncompressed encoding of [[std:eip-196]])",
       "G2 point": "128 B",
       "Groth16 proof": "256 B (two G1 points and one G2 point)"
     },
@@ -662,7 +662,7 @@
     "id": "rsa",
     "name": "RSA",
     "aka": "",
-    "standard": "RFC 8017; FIPS 186-5",
+    "standard": "[[std:rfc-8017]]; [[std:fips-186-5]]",
     "status": "classical; NIST deprecates it after 2030 and disallows it after 2035",
     "family": "classical-rsa",
     "use": "signature and encryption",

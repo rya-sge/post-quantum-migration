@@ -3,13 +3,13 @@
     "id": "lattice",
     "name": "Lattice-based",
     "group": "post-quantum",
-    "description": "These schemes rest on problems over structured lattices: module learning-with-errors and module short-integer-solution for ML-KEM and ML-DSA, and short vectors in NTRU lattices for FN-DSA. No efficient classical or quantum algorithm is known for these problems. NIST standardised ML-KEM (FIPS 203) and ML-DSA (FIPS 204) in August 2024; FN-DSA (FIPS 206) is pending. Keys, ciphertexts and signatures are about 0.7 to 5 KB, against 32 to 64 bytes for elliptic curves, while computation stays fast."
+    "description": "These schemes rest on problems over structured lattices: module learning-with-errors and module short-integer-solution for ML-KEM and ML-DSA, and short vectors in NTRU lattices for FN-DSA. No efficient classical or quantum algorithm is known for these problems. NIST standardised ML-KEM ([[std:fips-203]]) and ML-DSA ([[std:fips-204]]) in August 2024; FN-DSA ([[std:fips-206]]) is pending. Keys, ciphertexts and signatures are about 0.7 to 5 KB, against 32 to 64 bytes for elliptic curves, while computation stays fast."
   },
   {
     "id": "hash-based",
     "name": "Hash-based signatures",
     "group": "post-quantum",
-    "description": "These signatures rely only on the security of a hash function, the most conservative assumption among the post-quantum families; known quantum attacks on a hash function are generic searches (Grover and related algorithms), which longer outputs absorb. SLH-DSA (FIPS 205) is stateless; XMSS (RFC 8391) and LMS (RFC 8554), both approved in NIST SP 800-208, are stateful. The cost is size or state: SLH-DSA signatures are about 7.9 to 50 KB, and a stateful scheme fails if one one-time key is ever used twice."
+    "description": "These signatures rely only on the security of a hash function, the most conservative assumption among the post-quantum families; known quantum attacks on a hash function are generic searches (Grover and related algorithms), which longer outputs absorb. SLH-DSA ([[std:fips-205]]) is stateless; XMSS ([[std:rfc-8391]]) and LMS ([[std:rfc-8554]]), both approved in NIST [[std:sp-800-208]], are stateful. The cost is size or state: SLH-DSA signatures are about 7.9 to 50 KB, and a stateful scheme fails if one one-time key is ever used twice."
   },
   {
     "id": "code-based",
