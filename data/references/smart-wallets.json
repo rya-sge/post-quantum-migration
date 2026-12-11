@@ -7,5 +7,7 @@
   {"id": "SA-006", "title": "Q1 2026 Quarterly Report", "publisher": "Safe Ecosystem Foundation", "date": "2026-04-23", "url": "https://safefoundation.org/reports/q1-2026", "kind": "official", "accessed": "2026-12-11"},
   {"id": "SA-007", "title": "Crossmint post-quantum readiness plan and recommendations", "publisher": "Crossmint", "date": "2026-12-08", "url": "https://www.crossmint.com/announcement/post-quantum-readiness-plan", "kind": "official", "accessed": "2026-12-11"},
   {"id": "SA-008", "title": "Introducing Ambire Ice: the Hardware Wallet Built for Safe", "publisher": "Ambire", "date": "2026-10-30", "url": "https://blog.ambire.com/ambire-ice-hardware-wallet/", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "SA-009", "title": "Accounts (OpenZeppelin Contracts for Cairo 2.x)", "publisher": "OpenZeppelin documentation", "date": "", "url": "https://docs.openzeppelin.com/contracts-cairo/2.x/accounts", "kind": "official", "accessed": "2026-12-11"}
+  {"id": "SA-009", "title": "Accounts (OpenZeppelin Contracts for Cairo 2.x)", "publisher": "OpenZeppelin documentation", "date": "", "url": "https://docs.openzeppelin.com/contracts-cairo/2.x/accounts", "kind": "official", "accessed": "2026-12-11"},
+  {"id": "SA-010", "title": "Smart Wallet (README, coinbase/smart-wallet at a4e83fd)", "publisher": "Coinbase (GitHub)", "date": "2026-07-17", "url": "https://github.com/coinbase/smart-wallet/blob/a4e83fd36c47b64cb4e21e1fa6bb9b04181a66da/README.md", "kind": "code", "accessed": "2026-12-11"},
+  {"id": "SA-011", "title": "Post-quantum roadmap", "publisher": "Base", "date": "2026-12-04", "url": "https://www.base.org/blog/post-quantum-roadmap", "kind": "official", "accessed": "2026-12-11"}
 ]

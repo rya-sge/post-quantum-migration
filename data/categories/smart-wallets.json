@@ -251,6 +251,55 @@
         }
       ],
       "as_of": "2026-12-11"
+    },
+    {
+      "id": "coinbase-smart-wallet",
+      "name": "Coinbase Smart Wallet (Base Account)",
+      "url": "https://github.com/coinbase/smart-wallet",
+      "kind": "ERC-4337 smart contract wallet with passkey and Ethereum address owners, EVM chains",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published for the Coinbase Smart Wallet or Base Account; Base's post-quantum roadmap covers signature support and account migration on the chain and names no wallet (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-p256",
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Owners are Ethereum addresses or passkey (secp256r1, P-256) public keys; a passkey owner's signature is a WebAuthn assertion, and an Ethereum address owner signs with the {{ecdsa|ECDSA}} values r, s and v [[SA-010]].",
+          "refs": [
+            "SA-010"
+          ]
+        },
+        {
+          "text": "The wallet is upgradeable (UUPS): an owner change or an upgrade can be signed once and replayed on other chains [[SA-010]].",
+          "refs": [
+            "SA-010"
+          ]
+        },
+        {
+          "text": "Chain context: Base targets Q1 2027 for post-quantum signature support and account migration, and says it will work with wallet providers on testnet validation [[SA-011]].",
+          "refs": [
+            "SA-011"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "software-wallets",
+          "id": "coinbase-wallet"
+        }
+      ],
+      "as_of": "2026-12-11"
     }
   ],
   "gaps": [

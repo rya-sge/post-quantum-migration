@@ -31,7 +31,7 @@ EXPECTED_ENTRY_COUNTS = {
     "hsm-kms": 10,
     "exchanges": 18,
     "rollup-proofs": 11,
-    "smart-wallets": 5,
+    "smart-wallets": 6,
     "privacy-protocols": 7,
     "enclaves": 13,
 }
