@@ -30,5 +30,6 @@
   {"id": "RP-029", "title": "PreimageOracle.sol", "publisher": "Optimism (GitHub)", "date": "", "url": "https://github.com/ethereum-optimism/optimism/blob/develop/packages/contracts-bedrock/src/cannon/PreimageOracle.sol", "kind": "code", "accessed": "2026-12-09"},
   {"id": "RP-030", "title": "Post-quantum roadmap", "publisher": "Base", "date": "2026-12-04", "url": "https://www.base.org/blog/post-quantum-roadmap", "kind": "official", "accessed": "2026-12-09"},
   {"id": "RP-031", "title": "Layer 2s: summary (Stages column)", "publisher": "ETHBEAT (formerly L2BEAT)", "date": "", "url": "https://ethbeat.org/layer2s/summary", "kind": "third-party", "accessed": "2026-12-11"},
-  {"id": "RP-032", "title": "The Stages Framework", "publisher": "ETHBEAT (formerly L2BEAT)", "date": "2025-07-23", "url": "https://ethbeat.org/stages", "kind": "third-party", "accessed": "2026-12-11"}
+  {"id": "RP-032", "title": "The Stages Framework", "publisher": "ETHBEAT (formerly L2BEAT)", "date": "2025-07-23", "url": "https://ethbeat.org/stages", "kind": "third-party", "accessed": "2026-12-11"},
+  {"id": "RP-033", "title": "Deneb: polynomial commitments (the KZG specification linked from EIP-4844)", "publisher": "Ethereum consensus-specs", "date": "", "url": "https://github.com/ethereum/consensus-specs/blob/86fb82b221474cc89387fa6436806507b3849d88/specs/deneb/polynomial-commitments.md", "kind": "official", "accessed": "2026-12-11"}
 ]

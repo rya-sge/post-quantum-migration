@@ -14,5 +14,6 @@
   {"id": "BR-014", "title": "Eli Ben-Sasson on a hash-based, quantum-ready Starknet L1 (on X)", "publisher": "Eli Ben-Sasson (@EliBenSasson), StarkWare", "date": "2026-12-03", "url": "https://x.com/EliBenSasson/status/2128529650976473282", "kind": "x", "accessed": "2026-12-09"},
   {"id": "BR-015", "title": "Updates to Wormhole's supported networks", "publisher": "Wormhole", "date": "", "url": "https://wormhole.com/blog/updates-to-wormholes-supported-networks", "kind": "official", "accessed": "2026-12-09"},
   {"id": "BR-016", "title": "Can a quantum-safe blockchain still depend on a vulnerable bridge?", "publisher": "crypto.news", "date": "2026-12", "url": "https://crypto.news/can-a-quantum-safe-blockchain-still-depend-on-a-vulnerable-bridge/", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "BR-017", "title": "Axelar proposes ending integrations with 23 networks", "publisher": "TokenPost", "date": "2026-12", "url": "https://www.tokenpost.com/news/technology/69727", "kind": "media", "accessed": "2026-12-09"}
+  {"id": "BR-017", "title": "Axelar proposes ending integrations with 23 networks", "publisher": "TokenPost", "date": "2026-12", "url": "https://www.tokenpost.com/news/technology/69727", "kind": "media", "accessed": "2026-12-09"},
+  {"id": "BR-018", "title": "VAAs", "publisher": "Wormhole documentation", "date": "", "url": "https://wormhole.com/docs/protocol/infrastructure/vaas/", "kind": "official", "accessed": "2026-12-11"}
 ]

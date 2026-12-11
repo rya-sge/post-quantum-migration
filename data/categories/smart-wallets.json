@@ -43,6 +43,12 @@
           "refs": [
             "SA-003"
           ]
+        },
+        {
+          "text": "Safe's signature encoding accepts an {{ecdsa|ECDSA}} signature (r, s, v) from an owner account, an eth_sign signature, a contract signature ([[std:erc-1271]]) or a pre-validated signature [[SA-003]].",
+          "refs": [
+            "SA-003"
+          ]
         }
       ],
       "as_of": "2026-12-11"
@@ -235,6 +241,12 @@
           "text": "Falcon-512 in five variants (hint, direct, Poseidon, SHAKE-256 and SHAKE-256 direct); inside __validate__ they cost 13.6M to 61.9M L2 gas, all under Starknet's validation caps [[SA-005]].",
           "refs": [
             "SA-005"
+          ]
+        },
+        {
+          "text": "OpenZeppelin's Cairo account documentation says most Starknet account implementations validate transactions using the Stark curve, a STARK-friendly curve, and its AccountComponent implements that validation scheme [[SA-009]].",
+          "refs": [
+            "SA-009"
           ]
         }
       ],

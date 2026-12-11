@@ -1312,5 +1312,86 @@
     "url": "https://github.com/ethereum/EIPs/commit/2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
     "kind": "official",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-146",
+    "title": "Access keys",
+    "publisher": "NEAR documentation",
+    "date": "",
+    "url": "https://docs.near.org/protocol/access-keys",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-147",
+    "title": "Cryptography",
+    "publisher": "Starknet documentation",
+    "date": "",
+    "url": "https://docs.starknet.io/learn/protocol/cryptography",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-148",
+    "title": "Base Transactions",
+    "publisher": "Base documentation",
+    "date": "",
+    "url": "https://docs.base.org/specifications/base-transactions",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-149",
+    "title": "Cryptography on Polkadot",
+    "publisher": "Polkadot Wiki",
+    "date": "",
+    "url": "https://wiki.polkadot.network/learn/learn-cryptography/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-150",
+    "title": "BIP-341: Taproot: SegWit version 1 spending rules",
+    "publisher": "Bitcoin Improvement Proposals",
+    "date": "2020-01-19",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-151",
+    "title": "Differences between Arbitrum and Ethereum: overview",
+    "publisher": "Arbitrum documentation",
+    "date": "",
+    "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/comparison-overview",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-152",
+    "title": "Bor: introduction",
+    "publisher": "Polygon documentation",
+    "date": "",
+    "url": "https://docs.polygon.technology/pos/architecture/bor/introduction",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-153",
+    "title": "DefaultAccount.sol (era-contracts system contracts)",
+    "publisher": "Matter Labs (GitHub)",
+    "date": "",
+    "url": "https://github.com/matter-labs/era-contracts/blob/main/system-contracts/contracts/DefaultAccount.sol",
+    "kind": "code",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-154",
+    "title": "src/pubkey.h (Litecoin Core)",
+    "publisher": "Litecoin Project (GitHub)",
+    "date": "",
+    "url": "https://github.com/litecoin-project/litecoin/blob/master/src/pubkey.h",
+    "kind": "code",
+    "accessed": "2026-12-11"
   }
 ]

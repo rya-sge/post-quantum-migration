@@ -313,7 +313,7 @@
       },
       "details": [
         {
-          "text": "The Builder Vault TSM documentation lists only classical signing operations: {{ecdsa}} on several curves, {{eddsa}}, {{schnorr|Schnorr}}, {{bls|BLS}} and RSA [[CU-031]].",
+          "text": "The Builder Vault TSM documentation lists only classical signing operations: {{ecdsa}} on several curves (including secp256k1 and P-256), {{eddsa}}, {{schnorr|Schnorr}}, {{bls|BLS}} and RSA [[CU-031]].",
           "refs": [
             "CU-031"
           ]

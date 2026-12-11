@@ -400,7 +400,7 @@
       "today": [
         "bls12-381"
       ],
-      "params": "SPHINCS family (leading candidate, signatures). Today: blob data checked with the [[std:eip-4844]] KZG point-evaluation precompile.",
+      "params": "SPHINCS family (leading candidate, signatures). Today: blob data checked with the KZG point-evaluation precompile of blob transactions.",
       "milestone": {
         "text": "Proposed roadmap aligned with Ethereum's to be published (no date) [[RP-025]]",
         "refs": [
@@ -412,6 +412,12 @@
           "text": "The one-step prover reads blob data through the [[std:eip-4844]] KZG point-evaluation {{precompile|precompile}} [[RP-026]].",
           "refs": [
             "RP-026"
+          ]
+        },
+        {
+          "text": "The {{kzg-commitment|KZG}} proof checked by that precompile is specified in Ethereum's Deneb polynomial-commitments specification, linked from [[std:eip-4844]]: its field modulus is the scalar-field modulus of BLS12-381 and the proof is verified by a pairing check [[RP-033]].",
+          "refs": [
+            "RP-033"
           ]
         }
       ],
@@ -465,6 +471,12 @@
           "text": "Base targets H1 2027 to upgrade its core protocol, proving, networking and settlement layers [[RP-030]].",
           "refs": [
             "RP-030"
+          ]
+        },
+        {
+          "text": "The {{kzg-commitment|KZG}} proof checked by that precompile is specified in Ethereum's Deneb polynomial-commitments specification, linked from [[std:eip-4844]]: its field modulus is the scalar-field modulus of BLS12-381 and the proof is verified by a pairing check [[RP-033]].",
+          "refs": [
+            "RP-033"
           ]
         }
       ],

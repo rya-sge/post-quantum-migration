@@ -79,6 +79,12 @@
         {
           "text": "Address model: implicit accounts use the hex public key as account ID, and the access keys of named accounts are public on-chain, so {{public-key-exposure|keys are exposed}} from creation",
           "refs": []
+        },
+        {
+          "text": "NEAR's documentation lists {{eddsa|Ed25519}} and secp256k1 as its classical access-key schemes, neither quantum-resistant, next to ML-DSA-65: Ed25519 is the most used in wallets and tooling and derives implicit accounts; secp256k1 is used mainly for chain signatures and Ethereum-compatible flows [[CH-146]]",
+          "refs": [
+            "CH-146"
+          ]
         }
       ],
       "as_of": "2026-12-11"
@@ -873,6 +879,12 @@
           "refs": [
             "CH-039"
           ]
+        },
+        {
+          "text": "Starknet's documentation defines the STARK curve and the generator of the {{ecdsa|ECDSA}} implementation used with it in Cairo; it says the STARK curve is commonly used in smart contracts but is not distinguished by the Starknet protocol [[CH-147]]",
+          "refs": [
+            "CH-147"
+          ]
         }
       ],
       "as_of": "2026-12-09"
@@ -1315,6 +1327,12 @@
           "refs": [
             "CH-058"
           ]
+        },
+        {
+          "text": "Base's transaction specification says its new Base Transactions (activating with the Everest upgrade, date to be announced) work with existing EOAs and their secp256k1 keys; when the sender is recovered from the signature, it signs with a raw 65-byte {{ecdsa|ECDSA}} signature [[CH-148]]",
+          "refs": [
+            "CH-148"
+          ]
         }
       ],
       "as_of": "2026-12-11"
@@ -1361,6 +1379,12 @@
         },
         {
           "text": "The team has said post-quantum accounts would come \"in Q1\" (2027): a team claim, with no network upgrade scheduled yet [[CH-061]]",
+          "refs": [
+            "CH-061"
+          ]
+        },
+        {
+          "text": "Monad's roadmap says Shor's algorithm threatens Ethereum's and Monad's {{ecdsa|ECDSA}} accounts on secp256k1, as well as the BLS12-381 signatures both networks use for consensus [[CH-061]]",
           "refs": [
             "CH-061"
           ]
@@ -1486,6 +1510,12 @@
           "text": "Address model: Substrate SS58 addresses encode the public key, so every account is exposed from creation. No activation date [[CH-063]]",
           "refs": [
             "CH-063"
+          ]
+        },
+        {
+          "text": "The Polkadot Wiki says Polkadot uses Schnorrkel/Ristretto x25519 (sr25519) as its key derivation and signing algorithm; account keys can also be ed25519 or {{ecdsa|ECDSA}} on secp256k1 [[CH-149]]",
+          "refs": [
+            "CH-149"
           ]
         }
       ],
@@ -1622,6 +1652,12 @@
           "refs": [
             "CH-067"
           ]
+        },
+        {
+          "text": "BEP-736 states that a sufficiently capable quantum computer could break the {{ecdsa|ECDSA}} signatures used by BSC accounts [[CH-066]]",
+          "refs": [
+            "CH-066"
+          ]
         }
       ],
       "as_of": "2026-12-11"
@@ -1695,6 +1731,12 @@
         {
           "text": "Address model: never-spent hashed addresses (P2PKH, P2WPKH) reveal the key only when spent; early P2PK outputs, reused addresses and Taproot outputs are exposed now",
           "refs": []
+        },
+        {
+          "text": "[[std:bip-341]] defines a Taproot signature as a 64-byte {{schnorr|Schnorr}} signature as defined in [[std:bip-340]] [[CH-150]]",
+          "refs": [
+            "CH-150"
+          ]
         }
       ],
       "as_of": "2026-12-11"
@@ -2172,6 +2214,13 @@
             "RP-025",
             "CH-092"
           ]
+        },
+        {
+          "text": "Arbitrum's documentation says the Nitro stack implements a modified version of Ethereum's state transition function, whose 256-bit words were chosen for compatibility with Keccak-256 hashes and secp256k1 signatures [[CH-151]]; Offchain Labs says Arbitrum relies on elliptic-curve signatures to authorize transactions from user accounts [[RP-025]]",
+          "refs": [
+            "CH-151",
+            "RP-025"
+          ]
         }
       ],
       "as_of": "2026-12-10"
@@ -2363,6 +2412,12 @@
           "refs": [
             "CH-100"
           ]
+        },
+        {
+          "text": "Matter Labs' DefaultAccount system contract, whose bytecode is set by default for every address with no other bytecode deployed, validates the {{ecdsa|ECDSA}} signature of each transaction and recovers the signer with ecrecover [[CH-153]]",
+          "refs": [
+            "CH-153"
+          ]
         }
       ],
       "as_of": "2026-12-09"
@@ -2495,6 +2550,12 @@
           "refs": [
             "CH-104"
           ]
+        },
+        {
+          "text": "Polygon's PoS documentation says Bor block producers sign the hash of each block header using secp256k1 [[CH-152]]",
+          "refs": [
+            "CH-152"
+          ]
         }
       ],
       "as_of": "2026-12-11"
@@ -2527,6 +2588,12 @@
         {
           "text": "No published or funded post-quantum effort; {{ecdsa}} (secp256k1) as in Bitcoin, with the same exposure categories (P2PK-style outputs, reused addresses)",
           "refs": []
+        },
+        {
+          "text": "Litecoin Core's src/pubkey.h sizes public keys for secp256k1, verifies DER-encoded signatures and notes that CheckECDSASignature() calls its key validity check [[CH-154]]",
+          "refs": [
+            "CH-154"
+          ]
         }
       ],
       "as_of": "2026-12-09"

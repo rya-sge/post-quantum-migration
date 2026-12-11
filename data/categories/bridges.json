@@ -148,7 +148,8 @@
       "milestone": {"text": "None published", "refs": []},
       "details": [
         {"text": "Transfers and messages are authorised by 13 of 19 {{guardian|Guardians}}; destination contracts verify those signatures before minting wrapped tokens [[BR-015]]. Both the Guardian keys and every destination verifier would need upgrading.", "refs": ["BR-015"]},
-        {"text": "No post-quantum statement found as of 9 Dec 2026. Media notes that assets bridged into a chain that becomes post-quantum (e.g. Solana) still depend on Wormhole's classical Guardians [[BR-016]].", "refs": ["BR-016"]}
+        {"text": "No post-quantum statement found as of 9 Dec 2026. Media notes that assets bridged into a chain that becomes post-quantum (e.g. Solana) still depend on Wormhole's classical Guardians [[BR-016]].", "refs": ["BR-016"]},
+        {"text": "Wormhole's VAA documentation specifies each Guardian signature as a 65-byte {{ecdsa|ECDSA}} signature over the double keccak256 hash of the VAA body [[BR-018]].", "refs": ["BR-018"]}
       ],
       "as_of": "2026-12-09"
     },

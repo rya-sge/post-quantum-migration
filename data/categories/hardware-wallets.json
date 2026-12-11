@@ -61,7 +61,8 @@
       "details": [
         {"text": "Trezor Safe 7: boot, firmware updates and device authentication already use post-quantum cryptography: SLH-DSA-128 for firmware signatures, ML-DSA-44 for the attestation certificate [[HW-002]].", "refs": ["HW-002"]},
         {"text": "Coin keys still sign with {{ecdsa}}, {{schnorr|Schnorr}} and {{eddsa}}; post-quantum signing would come by firmware update once chains support it. No December statement found.", "refs": []},
-        {"text": "Benchmark: Trezor Safe 3, 5 and 7 could all produce {{hash-based-signature|hash-based post-quantum signatures}} in Blockstream Research's tests (Q3 2026) [[HW-003]].", "refs": ["HW-003"]}
+        {"text": "Benchmark: Trezor Safe 3, 5 and 7 could all produce {{hash-based-signature|hash-based post-quantum signatures}} in Blockstream Research's tests (Q3 2026) [[HW-003]].", "refs": ["HW-003"]},
+        {"text": "The crypto library in Trezor's firmware repository lists {{ecdsa|ECDSA}} signing and verifying on secp256k1 and nist256p1, [[std:bip-340]] {{schnorr|Schnorr}} signing and verifying, and {{eddsa|Ed25519}} signing and verifying [[HW-009]].", "refs": ["HW-009"]}
       ],
       "as_of": "2026-12-09"
     },
