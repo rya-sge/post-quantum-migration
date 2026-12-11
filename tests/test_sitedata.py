@@ -13,6 +13,8 @@ from pathlib import Path
 from pqsite import sitedata
 
 LESSON_HTML = "<h1>The threat</h1>\n<p>About {{ml-dsa}} [[LE-001]].</p>\n"
+# Every post-quantum algorithm needs one Security research entry (pq-roadmap-site-v2 §3.2, D9).
+SECURITY_ENTRY = {"date": "2024-08", "kind": "standard", "finding": "Published as a standard.", "refs": ["AL-001"]}
 
 
 def minimal_data_files() -> dict[str, object]:
@@ -55,13 +57,14 @@ def minimal_data_files() -> dict[str, object]:
             {"id": "CH-001", "title": "Alpha PQ", "url": "https://alpha.example/pq", **reference},
             {"id": "CH-002", "title": "Alpha testnet", "url": "https://alpha.example/testnet", **reference},
         ],
+        "references/algorithms.json": [{"id": "AL-001", "title": "FIPS 204", "url": "https://al.example/", **reference}],
         "references/learn.json": [{"id": "LE-001", "title": "A lesson source", "url": "https://learn.example/", **reference}],
         "references/timeline.json": [{"id": "TL-001", "title": "An advisory", "url": "https://tl.example/", **reference}],
         "algorithms.json": [
             {"id": "ml-dsa", "name": "ML-DSA", "classical": False, "family": "lattice", "use": "signature",
-             "sizes": {}, "summary": "", "refs": []},
+             "sizes": {}, "summary": "", "refs": [], "security": [SECURITY_ENTRY]},
             {"id": "ecdsa-secp256k1", "name": "ECDSA (secp256k1)", "classical": True, "family": "", "use": "signature",
-             "sizes": {}, "summary": "", "refs": []},
+             "sizes": {}, "summary": "", "refs": [], "security_searched": "2026-12-11"},
         ],
         "terms.json": [{"id": "ml-dsa", "term": "ML-DSA", "short": "A lattice signature.", "long": "", "related": [], "refs": []}],
         "timeline.json": [{"date": "2026-12-02", "who": "NSA", "what": "Advisory", "refs": ["TL-001"], "categories": ["chains"]}],
@@ -125,7 +128,7 @@ class LoadTest(SiteDataCase):
     def test_load_reads_every_file(self):
         site = self.load()
         self.assertEqual(list(site.categories), ["chains"])
-        self.assertEqual(set(site.refs), {"CH-001", "CH-002", "LE-001", "TL-001"})
+        self.assertEqual(set(site.refs), {"AL-001", "CH-001", "CH-002", "LE-001", "TL-001"})
         self.assertEqual(site.ref_files["LE-001"], "learn")
         self.assertIn("ml-dsa", site.terms)
         self.assertEqual(set(site.algorithms), {"ml-dsa", "ecdsa-secp256k1"})
@@ -230,7 +233,8 @@ class UnknownIdTest(SiteDataCase):
 
 class ClosedAlgorithmListTest(SiteDataCase):
     def test_every_closed_list_id_is_accepted(self):
-        self.files["algorithms.json"] = [{"id": i, "name": i, "classical": False} for i in sitedata.ALGORITHM_IDS]
+        self.files["algorithms.json"] = [{"id": i, "name": i, "classical": False, "security": [SECURITY_ENTRY]}
+                                         for i in sitedata.ALGORITHM_IDS]
         self.entry("alpha")["today"] = []
         self.assertNoErrors()
 
