@@ -1,0 +1,701 @@
+{
+  "id": "enclaves",
+  "title": "Secure enclaves & secure elements",
+  "provider": true,
+  "intro": [
+    "Trusted execution environments (TEEs) and {{secure-element|secure elements}} hold keys and run code inside protected hardware; rows on other pages link here when their own source names an enclave or chip. This page lists the post-quantum cryptography each vendor states for its enclave or chip.",
+    "Rows: first the enclaves and chips that other rows on this site name (Google Cloud Confidential Space for Silence Laboratories, the three chips in PQ1), then the major CPU, cloud and chip vendors.",
+    "Infrastructure: the post-quantum algorithms the vendor's own source states for the product (firmware updates, attestation, cryptographic libraries).",
+    "Chain support is n/a in every row: no vendor source here shows support for a post-quantum chain."
+  ],
+  "legend_note": "Infrastructure: what the vendor's own source states for the product; live = in a shipped or validated product, partial = early-access or pilot, planned = announced or in a draft specification. Chain support is n/a for every row.",
+  "as_of": "2026-12-11",
+  "layers": [
+    "infrastructure",
+    "chain-support"
+  ],
+  "entries": [
+    {
+      "id": "google-confidential-space",
+      "name": "Google Cloud Confidential Space",
+      "url": "https://cloud.google.com/confidential-computing",
+      "kind": "TEE (cloud)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Nothing published on post-quantum algorithms in Confidential Space or its attestation tokens (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [],
+      "params": "",
+      "details": [
+        {
+          "text": "Named on this site by Silence Laboratories: its quantum-safe MPC wallet runs key-share operations inside Google Cloud Confidential Space or similar trusted execution environments [[CU-030]].",
+          "refs": [
+            "CU-030"
+          ]
+        },
+        {
+          "text": "The attestation token reference lists RSASSA-PSS, RSASSA-PKCS1 v1_5 (both with SHA-256) and ECDSA P-256 as the algorithms for signed container images; it names no post-quantum algorithm [[SE-001]].",
+          "refs": [
+            "SE-001"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "infineon-optiga-trust-m",
+      "name": "Infineon OPTIGA Trust M V3",
+      "url": "https://www.infineon.com/OPTIGA-Trust-M",
+      "kind": "Secure element",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Infineon's post-quantum page lists no OPTIGA Trust M product; nothing published on post-quantum algorithms in OPTIGA Trust M V3 [[SE-002]] (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [],
+      "params": "",
+      "details": [
+        {
+          "text": "Named on this site by PQ1: one of its two {{secure-element|secure elements}}, which store half of the seed each and check the PIN; PQ1's post-quantum signing runs on its STM32U585 microcontroller, not in the secure elements [[HW-008]].",
+          "refs": [
+            "HW-008"
+          ]
+        },
+        {
+          "text": "Infineon's post-quantum products are listed in the Infineon row [[SE-002]].",
+          "refs": [
+            "SE-002"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "nxp-se050",
+      "name": "NXP EdgeLock SE050",
+      "url": "https://www.nxp.com/products/SE050",
+      "kind": "Secure element",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "NXP's post-quantum strategy names no SE050 support; nothing published on post-quantum algorithms in the SE050 [[SE-003]] (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [],
+      "params": "",
+      "details": [
+        {
+          "text": "Named on this site by PQ1: one of its two {{secure-element|secure elements}}, which store half of the seed each and check the PIN [[HW-008]].",
+          "refs": [
+            "HW-008"
+          ]
+        },
+        {
+          "text": "NXP's plans for next-generation secure elements are in the NXP row [[SE-003]].",
+          "refs": [
+            "SE-003"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "stm32",
+      "name": "STMicroelectronics STM32 (STM32U585)",
+      "url": "https://www.st.com/en/embedded-software/x-cube-pqc.html",
+      "kind": "Microcontroller with Arm TrustZone",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "STMicroelectronics' STM32 PQC cryptographic library for Cortex-M33 (V1.0.0) holds NIST CAVP validation A7125 (8 Jul 2025) for {{ml-dsa}} key generation, signing and verification and {{ml-kem}} key generation and encapsulation/decapsulation [[SE-004]].",
+          "refs": [
+            "SE-004"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "SE-004"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "SE-004"
+          ]
+        }
+      ],
+      "params": "Library STM32 PQC_CM33 V1.0.0; parameter sets not listed in the validation entry.",
+      "details": [
+        {
+          "text": "The CAVP entry describes the product as an STM32 PQC cryptographic library for the Cortex-M33 architecture, footprint-optimised [[SE-004]].",
+          "refs": [
+            "SE-004"
+          ]
+        },
+        {
+          "text": "Named on this site by PQ1: all its post-quantum signing (SPHINCS+) runs in the TrustZone secure world of an STM32U585 (Cortex-M33), with the on-die HASH peripheral accelerating SHA-256 [[HW-008]].",
+          "refs": [
+            "HW-008"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "infineon",
+      "name": "Infineon (OPTIGA TPM, TEGRION security controllers)",
+      "url": "https://www.infineon.com/technology/post-quantum-cryptography",
+      "kind": "TPMs and security controllers",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "OPTIGA TPM SLB 9672 and SLB 9673 use {{xmss}} for firmware updates; the TEGRION SLC27 security controller (Common Criteria EAL6+) includes a cryptographic library with {{ml-kem}} and {{ml-dsa}} [[SE-002]]. Next: OPTIGA TPM SLB 9678, \"designed to be fully PQC-ready\", in 2027 [[SE-002]].",
+          "refs": [
+            "SE-002"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "xmss",
+        "ml-kem",
+        "ml-dsa"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "xmss",
+          "params": "",
+          "purpose": "firmware or code signing",
+          "status": "live",
+          "refs": [
+            "SE-002"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "SE-002"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "SE-002"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "SE-005"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "SE-005"
+          ]
+        }
+      ],
+      "params": "XMSS (TPM firmware updates); ML-KEM and ML-DSA in the SLC27 library; parameter sets not named.",
+      "milestone": {
+        "text": "OPTIGA TPM SLB 9678, designed to be fully PQC-ready [[SE-002]]",
+        "date": "2027",
+        "refs": [
+          "SE-002"
+        ]
+      },
+      "details": [
+        {
+          "text": "In January 2025 Infineon received what it calls the first Common Criteria EAL6+ certificate for a security controller comprising a post-quantum algorithm ({{ml-kem}}) [[SE-002]].",
+          "refs": [
+            "SE-002"
+          ]
+        },
+        {
+          "text": "3 Jun 2026: the OPTIGA TPM SLB 9672, \"the industry's first TPM protected by a post-quantum secured firmware update mechanism\", integrated with NVIDIA Jetson Thor; Infineon's next-generation OPTIGA TPM is to embed algorithms including {{ml-kem}} and {{ml-dsa}} [[SE-005]].",
+          "refs": [
+            "SE-005"
+          ]
+        },
+        {
+          "text": "Infineon's page also lists PSOC Control C3 microcontrollers with firmware protection using LMS/{{xmss}} and a roadmap toward {{ml-dsa}} and {{ml-kem}} [[SE-002]].",
+          "refs": [
+            "SE-002"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "nxp",
+      "name": "NXP (i.MX 94 EdgeLock Secure Enclave, next-generation secure elements)",
+      "url": "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SECURING-TOMORROW-PQC-STRATEGY",
+      "kind": "Processors and secure elements",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "NXP will introduce post-quantum support into nearly all new products, starting with the i.MX 94 and i.MX 95; next-generation {{secure-element|secure elements}} will have dedicated post-quantum hardware; pre-provisioned public keys compatible with {{ml-dsa}} ([[std:fips-204]]), with the option of LMS ([[std:sp-800-208]]), for secure boot [[SE-003]].",
+          "refs": [
+            "SE-003"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "lms"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "firmware or code signing",
+          "status": "planned",
+          "refs": [
+            "SE-003"
+          ]
+        },
+        {
+          "scheme": "lms",
+          "params": "",
+          "purpose": "firmware or code signing",
+          "status": "planned",
+          "refs": [
+            "SE-003"
+          ]
+        }
+      ],
+      "params": "ML-DSA and LMS for secure boot; parameter sets not named.",
+      "details": [
+        {
+          "text": "12 Nov 2024: NXP calls the i.MX 94 its first applications processor with post-quantum public-key cryptography; its EdgeLock Secure Enclave (Advanced Profile) provides secure boot, secure debug and secure update based on post-quantum cryptography; sampling was expected to begin in Q1 2025 [[SE-006]].",
+          "refs": [
+            "SE-006"
+          ]
+        },
+        {
+          "text": "Existing updatable systems are to get post-quantum run-time services through software updates [[SE-003]].",
+          "refs": [
+            "SE-003"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "microchip",
+      "name": "Microchip (MEC175xB embedded controllers)",
+      "url": "https://ir.microchip.com/news-events/press-releases/detail/1312/microchip-brings-hardware-quantum-resistance-to-embedded-controllers",
+      "kind": "Embedded controller, root of trust",
+      "layers": {
+        "infrastructure": {
+          "level": "partial",
+          "text": "MEC175xB: {{ml-dsa}}, LMS verification and {{ml-kem}} in immutable hardware; secure boot and firmware update configurable for CNSA 1.0, CNSA 2.0 or hybrid signature verification; attestation uses ML-DSA for signing and key generation; available through Microchip's early adopter program (15 May 2025) [[SE-007]].",
+          "refs": [
+            "SE-007"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "lms",
+        "ml-kem"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "attestation",
+          "status": "partial",
+          "refs": [
+            "SE-007"
+          ]
+        },
+        {
+          "scheme": "lms",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "partial",
+          "refs": [
+            "SE-007"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "partial",
+          "refs": [
+            "SE-007"
+          ]
+        }
+      ],
+      "params": "ML-DSA, LMS verification, ML-KEM; parameter sets not named.",
+      "details": [
+        {
+          "text": "Press release, 15 May 2025: the algorithms are implemented in immutable hardware; the controller runs on an Arm Cortex-M4F [[SE-007]].",
+          "refs": [
+            "SE-007"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "intel",
+      "name": "Intel TDX and SGX",
+      "url": "https://intel.com/content/www/us/en/newsroom/opinion/confidential-computing-growing-momentum-sharpened-focus.html",
+      "kind": "TEE (CPU)",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "Intel continues to invest in TDX enhancements \"including trusted I/O with Intel TDX Connect, post-quantum cryptography and enhanced attestation\"; no algorithm or date named [[SE-008]].",
+          "refs": [
+            "SE-008"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [],
+      "params": "",
+      "details": [
+        {
+          "text": "Intel focuses its confidential-computing roadmap on TDX; Diamond Rapids will be the last Xeon platform with SGX, with support and security updates for SGX platforms into the early 2030s [[SE-008]].",
+          "refs": [
+            "SE-008"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "amd",
+      "name": "AMD SEV-SNP (EPYC)",
+      "url": "https://www.amd.com/en/developer/sev.html",
+      "kind": "TEE (CPU)",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "AMD's SEV page lists, for EPYC 9006, \"Integrated Caliptra Post Quantum computing (PQC) support (LMS only)\"; no date or use named [[SE-009]].",
+          "refs": [
+            "SE-009"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "lms"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "lms",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "SE-009"
+          ]
+        }
+      ],
+      "params": "LMS only; parameter sets not named.",
+      "details": [
+        {
+          "text": "The same page lists the feature under the root of trust of the EPYC 9006 generation, next to an enhanced AMD Secure Processor [[SE-009]].",
+          "refs": [
+            "SE-009"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "arm",
+      "name": "Arm TrustZone and CCA (PSA Certified Crypto API)",
+      "url": "https://arm-software.github.io/psa-api/crypto/1.3/ext-pqc/overview/intro.html",
+      "kind": "TEE architecture",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "A Beta extension of the PSA Certified Crypto API defines post-quantum algorithms for Arm-based platforms: LMS, HSS, {{xmss}}, XMSS^MT, {{ml-dsa}}, {{slh-dsa}} and {{ml-kem}}; once Final it is to be integrated into a future version of the API [[SE-010]].",
+          "refs": [
+            "SE-010"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "lms",
+        "xmss",
+        "ml-dsa",
+        "slh-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "lms",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "SE-010"
+          ]
+        },
+        {
+          "scheme": "xmss",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "SE-010"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "SE-010"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "SE-010"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "SE-010"
+          ]
+        }
+      ],
+      "params": "API specification (Beta); no parameter sets on the introduction page.",
+      "details": [
+        {
+          "text": "Nothing published on post-quantum algorithms in CCA realm attestation (searched 2026-12-11).",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "aws-nitro-enclaves",
+      "name": "AWS Nitro Enclaves",
+      "url": "https://aws.amazon.com/ec2/nitro/nitro-enclaves/",
+      "kind": "TEE (cloud)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Nothing published on post-quantum algorithms in Nitro Enclaves or their attestation documents (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [],
+      "params": "",
+      "details": [
+        {
+          "text": "The attestation guide describes enclave measurements (PCRs, SHA-384) used in AWS KMS key policies; it names no post-quantum algorithm [[SE-011]].",
+          "refs": [
+            "SE-011"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "apple-secure-enclave",
+      "name": "Apple Secure Enclave",
+      "url": "https://support.apple.com/guide/security/secc7c82e533/web",
+      "kind": "Secure enclave (SoC)",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "Apple's platform guide (28 Jan 2026): CryptoKit offers {{ml-kem}} (ML-KEM-768, ML-KEM-1024) and {{ml-dsa}} (ML-DSA-65, ML-DSA-87) from iOS 26, iPadOS 26, macOS 26, tvOS 26 and watchOS 26; the guide does not say these run in the Secure Enclave [[SE-012]].",
+          "refs": [
+            "SE-012"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-kem",
+        "ml-dsa"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "ML-KEM-768, ML-KEM-1024",
+          "purpose": "other: encryption",
+          "status": "live",
+          "refs": [
+            "SE-012"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65, ML-DSA-87",
+          "purpose": "other: authentication",
+          "status": "live",
+          "refs": [
+            "SE-012"
+          ]
+        }
+      ],
+      "params": "CryptoKit: ML-KEM-768, ML-KEM-1024, ML-DSA-65, ML-DSA-87.",
+      "details": [
+        {
+          "text": "Apple deployed iMessage PQ3 in iOS 17.4, iPadOS 17.4, macOS 14.4 and watchOS 10.4 [[SE-012]].",
+          "refs": [
+            "SE-012"
+          ]
+        },
+        {
+          "text": "Nothing published on post-quantum algorithms inside the Secure Enclave itself (searched 2026-12-11).",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "azure-confidential-computing",
+      "name": "Azure confidential computing",
+      "url": "https://learn.microsoft.com/en-us/azure/attestation/overview",
+      "kind": "TEE (cloud)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Nothing published on post-quantum algorithms in Azure confidential VMs or Azure Attestation (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [],
+      "params": "",
+      "details": [
+        {
+          "text": "Azure confidential VMs run on AMD SEV-SNP; Azure Attestation validates their SNP reports [[SE-013]].",
+          "refs": [
+            "SE-013"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    }
+  ]
+}

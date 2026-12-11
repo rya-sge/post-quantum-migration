@@ -156,6 +156,7 @@
       "schemes": ["hash-based-other"],
       "today": [],
       "params": "SPHINCS+ C10: about 4-KB signatures, SHA-256, 128-bit post-quantum security, according to the whitepaper; not a FIPS 205 parameter set size (smallest approved signature 7,856 B).",
+      "enclaves": ["infineon-optiga-trust-m", "nxp-se050", "stm32"],
       "milestone": {"text": "Shipping, Q4 2026 [[HW-007]]", "date": "2026-12", "refs": ["HW-007"]},
       "details": [
         {"text": "The seed entropy is XOR-split across two secure elements, an Infineon OPTIGA Trust M V3 and an NXP SE050, which store the seed halves and check the PIN; the SPHINCS+ computation itself runs in the TrustZone secure side of an STM32U585 microcontroller [[HW-008]].", "refs": ["HW-008"]},

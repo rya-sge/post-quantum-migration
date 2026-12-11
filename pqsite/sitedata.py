@@ -27,6 +27,7 @@ CATEGORY_TITLES: dict[str, str] = {
     "rollup-proofs": "Rollup proof systems",
     # pq-roadmap-site-v3#D31; not "privacy", whose page privacy.html is the site's privacy statement
     "privacy-protocols": "Privacy protocols",
+    "enclaves": "Secure enclaves & secure elements",  # pq-roadmap-site-v3#D48
 }
 
 # Reference file name -> the id prefix its entries carry.
@@ -41,6 +42,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "custody": "CU",
     "rollup-proofs": "RP",
     "privacy": "PR",  # pq-roadmap-site-v3#D31
+    "enclaves": "SE",
     "guidance": "GU",
     "timeline": "TL",
     "algorithms": "AL",
