@@ -29,6 +29,7 @@ EXPECTED_ENTRY_COUNTS = {
     "custody": 23,
     "rollup-proofs": 11,
     "smart-wallets": 5,
+    "privacy-protocols": 7,
 }
 # The starter term ids fixed by plan §3.6.
 STARTER_TERM_IDS = (

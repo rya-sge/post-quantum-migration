@@ -24,6 +24,8 @@ CATEGORY_TITLES: dict[str, str] = {
     "smart-wallets": "Smart-contract wallets",  # pq-roadmap-site-v2#D12
     "custody": "Custody, MPC and HSM",
     "rollup-proofs": "Rollup proof systems",
+    # pq-roadmap-site-v3#D31; not "privacy", whose page privacy.html is the site's privacy statement
+    "privacy-protocols": "Privacy protocols",
 }
 
 # Reference file name -> the id prefix its entries carry.
@@ -37,6 +39,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "smart-wallets": "SA",
     "custody": "CU",
     "rollup-proofs": "RP",
+    "privacy": "PR",  # pq-roadmap-site-v3#D31
     "guidance": "GU",
     "timeline": "TL",
     "algorithms": "AL",
@@ -428,6 +431,23 @@ def _check_categories(site: Site) -> list[Problem]:
                 problems.append(error(entry_where, "entry id repeated in this category"))
             seen_ids.add(entry.get("id"))
             problems += _check_entry(entry, layers, entry_where, site)
+        problems += _check_see_also(category.get("see_also"), where, site)
+    return problems
+
+
+def _check_see_also(see_also: object, where: str, site: Site) -> list[Problem]:
+    """A category's optional `see_also` {text, links: [{category, entry}]}: each link names a row of another category
+    (pq-roadmap-site-v3#D31: the privacy chains stay in chains.json and are linked, not repeated)."""
+    if see_also is None:
+        return []
+    if not isinstance(see_also, dict) or not isinstance(see_also.get("links"), list) or not see_also["links"]:
+        return [error(where, "see_also is not an object with a non-empty links list")]
+    problems = []
+    for link in see_also["links"]:
+        target = site.categories.get(link.get("category")) if isinstance(link, dict) else None
+        entry_ids = {entry.get("id") for entry in (target or {}).get("entries", [])}
+        if target is None or link.get("entry") not in entry_ids:
+            problems.append(error(where, f"see_also link {link!r} does not name a row of a category"))
     return problems
 
 

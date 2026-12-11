@@ -22,6 +22,14 @@
     "classical": false,
     "security": [
       {
+        "date": "2024-02-01",
+        "kind": "blog",
+        "finding": "Kudelski Security reported that its crystals-go library (Go Kyber and Dilithium) was affected by KyberSlash: a secret value was divided by a constant in variable time. It replaced the divisions with multiply-and-shift sequences using precomputed constants, issued a security advisory and archived the library, which should not be used in production.",
+        "refs": [
+          "AL-101"
+        ]
+      },
+      {
         "date": "2024-06-10",
         "kind": "advisory",
         "finding": "Clang 15 to 18 can compile a constant-time function of the Kyber reference code into a secret-dependent branch, and timing decapsulation then recovers an ML-KEM-512 secret key in minutes; the flaw is in compiled implementations, not the scheme, and the reference code was fixed.",
@@ -89,6 +97,14 @@
         "finding": "A profiled power-analysis attack on the secret-key unpacking of a Cortex-M4 Dilithium-2 implementation recovers the secret vector s1 from a single trace with 9% probability, and with close to 100% from several traces.",
         "refs": [
           "AL-062"
+        ]
+      },
+      {
+        "date": "2025-11-14",
+        "kind": "blog",
+        "finding": "Trail of Bits released pure Go ML-DSA and SLH-DSA libraries written to avoid timing side channels: constant-time selection instead of data-dependent branches, and no division, which was the root cause of KyberSlash in early Kyber implementations; a fixed divisor is handled with Barrett reduction.",
+        "refs": [
+          "AL-100"
         ]
       }
     ]
@@ -177,6 +193,14 @@
     ],
     "classical": false,
     "security": [
+      {
+        "date": "2019-09-18",
+        "kind": "blog",
+        "finding": "Thomas Pornin (NCC Group) published new MIT-licensed Falcon implementations in which key pair generation and signature generation were modified for constant-time behaviour, with a new Gaussian sampler designed by Prest, Ricosset and Rossi; two bugs found later in that sampler were fixed.",
+        "refs": [
+          "AL-102"
+        ]
+      },
       {
         "date": "2021",
         "kind": "paper",

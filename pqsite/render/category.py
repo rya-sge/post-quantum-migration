@@ -41,6 +41,7 @@ def _category_page(category_id: str, site: Site) -> str:
         legend_line(ctx, provider=bool(category.get("provider"))),
         _status_table(category_id, category, site, ctx),
         _rank_attribution(category_id, site, ctx),
+        _see_also(category.get("see_also"), site, ctx),
         _details(category, site, ctx),
         _item_list("Gaps", "gaps", category.get("gaps", []), site, ctx),
         _item_list("What holders and integrators should check", "takeaways", category.get("takeaways", []), site, ctx),
@@ -168,6 +169,19 @@ def _milestone(milestone: dict | None, site: Site, ctx: PageContext) -> str:
         return '<span class="muted">none published</span>'
     when = f' <span class="when">({esc(milestone["date"])})</span>' if milestone.get("date") else ""
     return text_with_refs(milestone, site, ctx) + when
+
+
+def _see_also(see_also: dict | None, site: Site, ctx: PageContext) -> str:
+    """Rows of another category linked from this page, not repeated in it (pq-roadmap-site-v3#D31)."""
+    if not see_also:
+        return ""
+    links = []
+    for link in see_also.get("links", []):
+        category_id, entry_id = link.get("category", ""), link.get("entry", "")
+        entry = next((e for e in site.categories.get(category_id, {}).get("entries", []) if e.get("id") == entry_id), {})
+        href = ctx.link(f"{category_id}.html") + f"#row-{entry_id}"
+        links.append(f'<li><a href="{esc(href)}">{esc(entry.get("name", entry_id))}</a></li>')
+    return f'<h2 id="see-also">On other pages</h2>\n<p>{text(see_also.get("text", ""), site, ctx)}</p>\n<ul>{"".join(links)}</ul>'
 
 
 def _details(category: dict, site: Site, ctx: PageContext) -> str:

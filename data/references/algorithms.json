@@ -831,5 +831,32 @@
     "url": "https://x.com/kudinov_mikhail/status/2117983109639806984",
     "kind": "x",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-100",
+    "title": "How we avoided side-channels in our new post-quantum Go cryptography libraries",
+    "publisher": "Trail of Bits (Scott Arciszewski)",
+    "date": "2025-11-14",
+    "url": "https://blog.trailofbits.com/2025/11/14/how-we-avoided-side-channels-in-our-new-post-quantum-go-cryptography-libraries/",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-101",
+    "title": "The KyberSlash vulnerability and the crystals-go library: a retrospective story",
+    "publisher": "Kudelski Security",
+    "date": "2024-02-01",
+    "url": "https://kudelskisecurity.com/research/the-kyberslash-vulnerability-and-the-crystals-go-library-a-retrospective-story",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-102",
+    "title": "Fast and secure implementations of the Falcon post-quantum signature algorithm",
+    "publisher": "NCC Group (Thomas Pornin)",
+    "date": "2019-09-18",
+    "url": "https://cryptoservices.github.io/blog/2019-09-18-new-falcon-impl/",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
   }
 ]
