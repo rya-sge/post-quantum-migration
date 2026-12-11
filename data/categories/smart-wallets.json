@@ -1,0 +1,154 @@
+{
+  "id": "smart-wallets",
+  "title": "Smart-contract wallets",
+  "intro": [
+    "A smart-contract wallet is an account whose rules live in a contract, so its post-quantum path differs from an ordinary wallet's.",
+    "The contract decides which signatures it accepts: through a module, a signer contract ([[std:erc-1271]]) or an [[std:erc-4337]] account, it can verify a post-quantum signature on-chain before the chain itself adds one [[SA-001]] [[SA-003]].",
+    "Ordinary accounts can move to such contracts without changing address: OP Stack chains plan to have accounts delegate, through [[std:eip-7702]], to smart accounts that verify post-quantum signatures instead of {{ecdsa}} [[SA-002]].",
+    "The cost is gas: without a {{precompile}}, verifying one post-quantum signature in the EVM takes millions of gas (1.7M to 8.4M in the Kohaku account's measurements) [[SA-004]].",
+    "The chain still matters: a bundler or relayer that submits the transaction signs it classically, and the chain's {{consensus|consensus}} stays classical until the chain itself migrates."
+  ],
+  "as_of": "2026-12-11",
+  "layers": [
+    "status"
+  ],
+  "entries": [
+    {
+      "id": "safe",
+      "name": "Safe",
+      "url": "https://safe.global",
+      "kind": "multisig smart account (Safe{Wallet}, Safe Smart Account), EVM chains",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan, module or signer published by Safe (searched 2026-12-11)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "Owner signatures today: ECDSA (r, s, v), eth_sign, pre-approved hashes, and contract signatures (ERC-1271) checked by a verifier contract.",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A Safe already accepts contract signatures ([[std:erc-1271]]): an owner can be a contract that checks the signature by its own rules [[SA-003]]. That is the hook a post-quantum signer could use, but Safe has published none.",
+          "refs": [
+            "SA-003"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "kohaku-pq-account",
+      "name": "Kohaku post-quantum account (Ethereum Foundation)",
+      "url": "https://github.com/ethereum/kohaku",
+      "kind": "open-source ERC-4337 account in the Foundation's Kohaku wallet toolkit (with ZKNOX verifiers)",
+      "layers": {
+        "status": {
+          "level": "partial",
+          "text": "An [[std:erc-4337]] account that checks two signatures, one classical ({{ecdsa}} on secp256k1 or P-256) and one post-quantum ({{ml-dsa}}, {{fn-dsa|Falcon}} or their Ethereum-friendly variants); verifier contracts deployed on Ethereum Sepolia and Arbitrum Sepolia [[SA-004]].",
+          "refs": [
+            "SA-004"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "fn-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
+      "params": "Hybrid: ECDSA (secp256k1 or P-256) plus ML-DSA, MLDSAETH, Falcon or ETHFALCON. ML-DSA public keys (20 kB expanded) are stored in a separate contract. Verification gas, with ECDSA-k1: ML-DSA 8.39M, MLDSAETH 5.12M, Falcon 4.06M, ETHFALCON 1.69M.",
+      "milestone": {
+        "text": "Testnets only (Sepolia, Arbitrum Sepolia); no mainnet date published (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The repository says the contracts were deployed on testnets \"because of the high gas amount\" [[SA-004]].",
+          "refs": [
+            "SA-004"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "openzeppelin-starknet-pq",
+      "name": "OpenZeppelin post-quantum accounts (Starknet)",
+      "url": "https://github.com/OpenZeppelin/cairo-pq-verifiers",
+      "kind": "experimental Starknet account contracts with post-quantum verifiers",
+      "layers": {
+        "status": {
+          "level": "partial",
+          "text": "Deployable Starknet account contracts that verify {{fn-dsa|Falcon-512}} signatures in five variants, with a walkthrough for deploying to Sepolia; marked \"experimental and unaudited\" [[SA-005]].",
+          "refs": [
+            "SA-005"
+          ]
+        }
+      },
+      "schemes": [
+        "fn-dsa"
+      ],
+      "today": [
+        "ecdsa-stark-curve"
+      ],
+      "params": "Falcon-512 (hint, direct, Poseidon, SHAKE-256 and SHAKE-256 direct variants). Inside __validate__: 13.6M to 61.9M L2 gas, all under Starknet's validation caps.",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Starknet accounts are contracts, so \"a post-quantum account can ship today\" by changing the check inside __validate__, if verification fits the validation limits [[SA-005]].",
+          "refs": [
+            "SA-005"
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "Safe has published no post-quantum plan, although it can already accept contract signatures [[SA-003]].",
+      "refs": [
+        "SA-003"
+      ]
+    },
+    {
+      "text": "The post-quantum smart accounts found are open-source, experimental and on testnets (Kohaku on Sepolia, OpenZeppelin's Starknet accounts) [[SA-004]] [[SA-005]]; no mainstream smart-wallet provider has published a post-quantum release or date (searched 2026-12-11).",
+      "refs": [
+        "SA-004",
+        "SA-005"
+      ]
+    },
+    {
+      "text": "On EVM chains, post-quantum verification costs millions of gas per signature until the chain adds a {{precompile}} [[SA-004]].",
+      "refs": [
+        "SA-004"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "If you hold funds in a smart account, ask its provider whether it will support a post-quantum signer (module, [[std:erc-1271]] signer or new account version) and whether the address can stay the same [[SA-003]] [[SA-002]].",
+      "refs": [
+        "SA-003",
+        "SA-002"
+      ]
+    },
+    {
+      "text": "A post-quantum smart account protects the account's own signature check; the chain's consensus, the bundler's signature and every bridge it uses still have their own timelines.",
+      "refs": []
+    }
+  ]
+}

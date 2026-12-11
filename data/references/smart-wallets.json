@@ -1,1 +1,7 @@
-[]
+[
+  {"id": "SA-001", "title": "Post-quantum cryptography on Ethereum (roadmap: quantum resistance)", "publisher": "ethereum.org", "date": "", "url": "https://ethereum.org/roadmap/security/quantum-resistance/", "kind": "official", "accessed": "2026-12-10"},
+  {"id": "SA-002", "title": "A post-quantum roadmap for OP Stack chains", "publisher": "Optimism", "date": "2026-01-14", "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain", "kind": "official", "accessed": "2026-12-10"},
+  {"id": "SA-003", "title": "Safe smart account signatures", "publisher": "Safe documentation", "date": "", "url": "https://docs.safe.global/advanced/smart-account-signatures", "kind": "official", "accessed": "2026-12-11"},
+  {"id": "SA-004", "title": "Post-Quantum Account (packages/pq-account, README)", "publisher": "Ethereum Foundation, Kohaku (GitHub)", "date": "", "url": "https://github.com/ethereum/kohaku/tree/master/packages/pq-account", "kind": "code", "accessed": "2026-12-11"},
+  {"id": "SA-005", "title": "PQ verifiers for Starknet accounts (cairo-pq-verifiers)", "publisher": "OpenZeppelin (GitHub)", "date": "2026-11-13", "url": "https://github.com/OpenZeppelin/cairo-pq-verifiers", "kind": "code", "accessed": "2026-12-11"}
+]
