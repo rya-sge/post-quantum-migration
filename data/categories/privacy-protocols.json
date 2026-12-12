@@ -252,9 +252,9 @@
         },
         "privacy": {
           "level": "partial",
-          "text": "With a post-quantum root, on by default as a sign-in step in tacit.wei, a note's memo, keys, nullifier and owner \"cannot then be worked out without also breaking {{ml-kem|ML-KEM-768}} or knowing the root\"; a sender without a root keeps the classical memo form [[PR-015]].",
+          "text": "Tacit's documentation says that with a post-quantum root, on by default as a sign-in step in tacit.wei, a note's memo, keys, nullifier and owner \"cannot then be worked out without also breaking {{ml-kem|ML-KEM-768}} or knowing the root\", for payees whose address names an ML-KEM-768 key [[PR-044]]. The limits Tacit itself states are in the details.",
           "refs": [
-            "PR-015"
+            "PR-044"
           ]
         }
       },
@@ -269,7 +269,32 @@
         "text": "No published milestone found (searched 2026-12-12)",
         "refs": []
       },
-      "details": [],
+      "details": [
+        {
+          "text": "Tacit's documentation: a sender with no root has no ML-KEM key, so its change keeps the 65-byte classical memo form, and there the memo lengths tell the payment from the change [[PR-045]].",
+          "refs": [
+            "PR-045"
+          ]
+        },
+        {
+          "text": "Tacit's wallet code: when the page cannot seal to a payee's post-quantum key, nothing is sent; the user can choose to send it with an ordinary (classical) memo instead, \"just not sealed against a future quantum computer\" [[PR-046]].",
+          "refs": [
+            "PR-046"
+          ]
+        },
+        {
+          "text": "Tacit's code: the root kept on the device is sealed under the Tacit key, so any page that key opens has the root without asking the passkey again [[PR-047]].",
+          "refs": [
+            "PR-047"
+          ]
+        },
+        {
+          "text": "Tacit's documentation: the root protects privacy against a future adversary but \"does not make the proof system post-quantum: Groth16 over BN254 is pairing-based\", and the Tornado Cash pools are not post-quantum either [[PR-048]].",
+          "refs": [
+            "PR-048"
+          ]
+        }
+      ],
       "as_of": "2026-12-12"
     },
     {
