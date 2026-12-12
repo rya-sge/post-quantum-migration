@@ -389,6 +389,48 @@
       "details": [],
       "as_of": "2026-12-11",
       "uses": []
+    },
+    {
+      "id": "bitpanda-enterprise",
+      "name": "Bitpanda Enterprise Custody",
+      "url": "https://www.bitpanda.com/en/enterprise/products/custody",
+      "kind": "institutional custody (Bitpanda Enterprise, formerly Bitpanda Technology Solutions)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan published for Bitpanda Enterprise Custody (searched 2026-12-12)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain support published by Bitpanda Enterprise Custody (searched 2026-12-12)",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-12)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Wallet seeds and custody keys are generated and used only inside [[std:fips-140-2]] Level 3 {{hsm|HSMs}} and never leave the HSM boundary; quorum approvals, address allowlists and spending limits are checked before any hardware signature, with an automated co-signer (TCSS) [[CU-046]].",
+          "refs": [
+            "CU-046"
+          ]
+        },
+        {
+          "text": "Offered custodial (multi-tenant or dedicated) or non-custodial on premises, online or air-gapped, for Bitcoin, Ethereum, Solana, BNB Smart Chain and EVM layer-2 networks [[CU-046]]. Bitpanda Enterprise is the former Bitpanda Technology Solutions [[CU-047]].",
+          "refs": [
+            "CU-046",
+            "CU-047"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12",
+      "uses": []
     }
   ],
   "gaps": [
@@ -406,7 +448,7 @@
       ]
     },
     {
-      "text": "The 6 other custody providers here (Anchorage Digital, Coinbase Custody / Prime, Copper, Crypto Finance, Ledger Enterprise and Taurus) have published no post-quantum chain support (each row gives its search date), and Ledger's plan is not specific to Ledger Enterprise [[CU-010]].",
+      "text": "The 7 other custody providers here (Anchorage Digital, Bitpanda Enterprise Custody, Coinbase Custody / Prime, Copper, Crypto Finance, Ledger Enterprise and Taurus) have published no post-quantum chain support (each row gives its search date), and Ledger's plan is not specific to Ledger Enterprise [[CU-010]].",
       "refs": [
         "CU-010"
       ]

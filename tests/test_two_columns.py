@@ -80,7 +80,7 @@ class TwoColumnTest(unittest.TestCase):
     def test_every_moved_row_kept_its_references(self):
         ids = [e["id"] for c in ("custody", "mpc-wallets", "hsm-kms") for e in self.cats[c]["entries"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(ids), 23)
+        self.assertEqual(len(ids), 24)
 
     def _mpc_rows(self, category_id):
         return [e for e in self.cats[category_id]["entries"] if e["key_tech"] in ("MPC", "both")]

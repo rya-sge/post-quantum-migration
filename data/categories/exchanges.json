@@ -2,7 +2,7 @@
   "id": "exchanges",
   "title": "Centralised exchanges",
   "provider": true,
-  "intro": "This page lists centralised exchanges and what each has published on post-quantum cryptography for its own systems (Infrastructure) and on post-quantum chains (Chain support). The rows are the largest exchanges by a public selection, plus Coinbase and the exchanges that have published post-quantum work of their own; no market figure is shown. Coinbase's custody business has its own row on the custody providers page.",
+  "intro": "This page lists centralised exchanges and what each has published on post-quantum cryptography for its own systems (Infrastructure) and on post-quantum chains (Chain support). The rows are the largest exchanges by a public selection, plus Coinbase, Bitpanda and the exchanges that have published post-quantum work of their own; no market figure is shown. Coinbase's custody business has its own row on the custody providers page.",
   "legend_note": [
     "Two columns.",
     [
@@ -10,7 +10,7 @@
       "Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, partial means a pilot or announced testing, and live means in production."
     ]
   ],
-  "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements); Bithumb left out: no statement on its own site, X or blog could be retrieved, only media. The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
+  "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements) and Bitpanda (added at the person's request, 2026-12-12); Bithumb left out: no statement on its own site, X or blog could be retrieved, only media. The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
   "as_of": "2026-12-11",
   "layers": [
     "infrastructure",
@@ -603,12 +603,50 @@
         }
       ],
       "as_of": "2026-12-11"
+    },
+    {
+      "id": "bitpanda",
+      "name": "Bitpanda",
+      "url": "https://www.bitpanda.com",
+      "kind": "centralised exchange and broker (Vienna; authorised under MiCA in Austria, Germany and Malta)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "No post-quantum plan for its own systems published by Bitpanda; a July 2026 educational blog post on quantum risk names no Bitpanda migration step [[EX-027]] (searched 2026-12-12)",
+          "refs": [
+            "EX-027"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain support published by Bitpanda (searched 2026-12-12)",
+          "refs": []
+        }
+      },
+      "uses": [],
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "Bitpanda says it keeps over 95% of user assets in geographically distributed, multi-signature cold storage, holds ISO 27001 and SOC 2 Type 2 certifications, and has its reserves verified by Proof of Reserves audits conducted by KPMG [[EX-026]].",
+          "refs": [
+            "EX-026"
+          ]
+        },
+        {
+          "text": "Bitpanda GmbH is authorised by the Austrian FMA and Bitpanda Asset Management GmbH by the German BaFin, each as a crypto-asset service provider under MiCA; Bitpanda also names a MiCA authorisation in Malta [[EX-026]]. Its institutional custody has its own row on the custody providers page.",
+          "refs": [
+            "EX-026"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12"
     }
   ],
   "gaps": [
     {
       "check": "infrastructure gap",
-      "text": "3 of the 18 exchanges here have published post-quantum work on their own systems that names a scheme, component or date, and none reports it in production: Binance describes a migration it expects to finish by early January 2027, Bybit reports {{ml-dsa}} interoperability testing, and KuCoin runs a proof of concept on a test site [[EX-002]] [[EX-009]] [[EX-019]]. OKX, Bitget and Kraken state an intention without a scheme or date [[EX-004]] [[EX-012]] [[EX-023]].",
+      "text": "3 of the 19 exchanges here have published post-quantum work on their own systems that names a scheme, component or date, and none reports it in production: Binance describes a migration it expects to finish by early January 2027, Bybit reports {{ml-dsa}} interoperability testing, and KuCoin runs a proof of concept on a test site [[EX-002]] [[EX-009]] [[EX-019]]. OKX, Bitget and Kraken state an intention without a scheme or date [[EX-004]] [[EX-012]] [[EX-023]].",
       "refs": [
         "EX-002",
         "EX-004",
@@ -620,7 +658,7 @@
     },
     {
       "check": "chain-support gap",
-      "text": "1 of the 18 exchanges here lists the coins of a post-quantum chain by its own announcements (MEXC: QRL and Abelian), and none says it supports a post-quantum address type on another chain (searched 2026-12-11) [[EX-017]] [[EX-018]].",
+      "text": "1 of the 19 exchanges here lists the coins of a post-quantum chain by its own announcements (MEXC: QRL and Abelian), and none says it supports a post-quantum address type on another chain (searched 2026-12-11) [[EX-017]] [[EX-018]].",
       "refs": [
         "EX-017",
         "EX-018"
