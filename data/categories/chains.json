@@ -277,7 +277,9 @@
         "xmss",
         "ml-dsa"
       ],
-      "today": [],
+      "today": [
+        "xmss"
+      ],
       "params": "XMSS (QRL 1.0); ML-DSA-87 (QRL 2.0)",
       "milestone": {
         "text": "QRL 2.0 mainnet after the external audits (no date) [[CH-010]]",
@@ -607,7 +609,11 @@
       "schemes": [
         "slh-dsa"
       ],
-      "today": [],
+      "today": [
+        "eddsa-ed25519",
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
       "params": "SLH-DSA-SHA2-128s",
       "milestone": {
         "text": "Governance vote Dec 2026 [[CH-117]] [[CH-024]]",
@@ -654,6 +660,12 @@
         {
           "text": "Address model: the address is a hash of the public key, so a key is exposed at its first signed transaction",
           "refs": []
+        },
+        {
+          "text": "Today: Aptos transactions default to {{eddsa|Ed25519}} (PureEdDSA, [[std:rfc-8032]]); accounts can also use Secp256k1 {{ecdsa}}, and SingleKey or K-of-N MultiKey accounts can use Ed25519, Secp256k1, WebAuthn Secp256r1, Keyless or FederatedKeyless keys [[CH-200]]",
+          "refs": [
+            "CH-200"
+          ]
         }
       ],
       "as_of": "2026-12-12"
@@ -685,7 +697,10 @@
       "schemes": [
         "ml-dsa"
       ],
-      "today": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519"
+      ],
       "params": "ML-DSA (tested on AlphaNet); one-time-key contingency (scheme not named)",
       "milestone": {
         "text": "2027 priority; detailed plan by end-2026 [[CH-028]]",
@@ -734,6 +749,12 @@
         {
           "text": "Address model: the address is a hash of the public key, so a key is exposed at its first signed transaction",
           "refs": []
+        },
+        {
+          "text": "Today: XRP Ledger key pairs use {{ecdsa}} on secp256k1 (the default, the same scheme Bitcoin uses) or {{eddsa}} on Ed25519 [[CH-201]]",
+          "refs": [
+            "CH-201"
+          ]
         }
       ],
       "as_of": "2026-12-09"
@@ -1200,7 +1221,9 @@
       "schemes": [
         "hash-based-other"
       ],
-      "today": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
       "params": "Bonsai (hash-based, ZIP 274); ZIP 2005 quantum recoverability",
       "milestone": {
         "text": "NU8 activated on Testnet (height 4,726,000); Mainnet activation targeted for the week after 11 Dec 2026, height not yet set [[CH-164]] [[CH-165]]",
@@ -1241,6 +1264,13 @@
           "refs": [
             "CH-163",
             "CH-164"
+          ]
+        },
+        {
+          "text": "Today: zcashd's key code signs with {{ecdsa}} on secp256k1 [[CH-202]]; shielded Sapling and Orchard spends are authorised by RedJubjub and RedPallas spend authorization signatures [[CH-203]]",
+          "refs": [
+            "CH-202",
+            "CH-203"
           ]
         }
       ],
@@ -2002,7 +2032,9 @@
         }
       },
       "schemes": [],
-      "today": [],
+      "today": [
+        "schnorr-secp256k1"
+      ],
       "params": "Not named",
       "milestone": {
         "text": "Cardano plan to an on-chain vote (media) [[CH-081]]",
@@ -2028,6 +2060,12 @@
           "text": "Privacy data makes {{hndl|harvest-now-decrypt-later}} relevant. No Midnight-specific scheme or date published [[CH-084]]",
           "refs": [
             "CH-084"
+          ]
+        },
+        {
+          "text": "Today: unshielded outputs are spent with a [[std:bip-340]] Schnorr signature over secp256k1, as stated in MPS-0051 (proposed 16 Oct 2026) [[CH-204]]",
+          "refs": [
+            "CH-204"
           ]
         }
       ],
@@ -2120,7 +2158,10 @@
         }
       },
       "schemes": [],
-      "today": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
       "params": "To be selected",
       "milestone": {
         "text": "Full post-quantum security by end 2027 (was 2030) [[CH-086]]",
@@ -2165,6 +2206,12 @@
           "refs": [
             "CH-086"
           ]
+        },
+        {
+          "text": "Today: every Aztec account is a smart contract; Aztec's default account uses Schnorr signatures, and its ECDSA account uses {{ecdsa}} on secp256k1 or secp256r1 [[CH-205]]",
+          "refs": [
+            "CH-205"
+          ]
         }
       ],
       "as_of": "2026-12-12"
@@ -2195,7 +2242,9 @@
       "schemes": [
         "hash-based-other"
       ],
-      "today": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
       "params": "Lamport one-time signature (vault test)",
       "milestone": {
         "text": "Next post-quantum upgrades April 2027 [[CH-120]]",
@@ -2222,6 +2271,12 @@
           "text": "As a Bitcoin layer, Stacks ultimately depends on Bitcoin's own migration [[CH-089]]",
           "refs": [
             "CH-089"
+          ]
+        },
+        {
+          "text": "Today: a single-signature Stacks spending condition carries a recoverable secp256k1 {{ecdsa}} signature [[CH-206]]",
+          "refs": [
+            "CH-206"
           ]
         }
       ],
@@ -2803,7 +2858,9 @@
         }
       },
       "schemes": [],
-      "today": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
       "milestone": {
         "text": "No milestone published",
         "refs": []
@@ -2812,6 +2869,12 @@
         {
           "text": "No published post-quantum plan; heavy address reuse increases key exposure",
           "refs": []
+        },
+        {
+          "text": "Today: Dogecoin Core signs with {{ecdsa}} on secp256k1, DER-serialised [[CH-207]]",
+          "refs": [
+            "CH-207"
+          ]
         }
       ],
       "as_of": "2026-12-09"
@@ -2840,7 +2903,13 @@
         }
       },
       "schemes": [],
-      "today": [],
+      "today": [
+        "eddsa-ed25519",
+        "ecdsa-p256",
+        "ecdsa-secp256k1",
+        "rsa",
+        "bls12-381"
+      ],
       "milestone": {
         "text": "No milestone published",
         "refs": []
@@ -2869,6 +2938,13 @@
           "text": "Core difficulty: no node holds a full key; subnets sign with threshold BLS (48-byte, aggregatable). Lattice signatures are about 2.4 KB, do not aggregate and are hard to split across nodes, and NIST has no threshold post-quantum standard yet. A community team reports a threshold MAYO prototype deployed on an ICP subnet (forum post, not independently verified) [[CH-106]]",
           "refs": [
             "CH-106"
+          ]
+        },
+        {
+          "text": "Today: the IC accepts user signatures in {{eddsa|Ed25519}} and {{ecdsa}} on P-256 (secp256r1) or secp256k1; through WebAuthn, also RSA PKCS#1 v1.5 [[CH-208]]. IC certificates sign the root hash of the state tree with a BLS signature on BLS12-381, verified with the subnet's public key [[CH-209]]",
+          "refs": [
+            "CH-208",
+            "CH-209"
           ]
         }
       ],
@@ -3006,7 +3082,10 @@
       "schemes": [
         "slh-dsa"
       ],
-      "today": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
       "params": "SLH-DSA first (parameter set not named); more schemes later",
       "milestone": {
         "text": "Whole chain post-quantum by the end of Q1 2027 [[CH-133]]",
@@ -3040,6 +3119,12 @@
           "text": "Zones: virtual deposit addresses in January will encrypt Zone deposits with post-quantum-secure symmetric encryption; transactions inside a Zone do not depend on elliptic curves, according to Tempo [[CH-133]]",
           "refs": [
             "CH-133"
+          ]
+        },
+        {
+          "text": "Today: Tempo Transactions accept secp256k1 signatures (65 bytes, backward compatible), P256 signatures and WebAuthn signatures with a P256 key (passkey signing) [[CH-210]]",
+          "refs": [
+            "CH-210"
           ]
         }
       ],

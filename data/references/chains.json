@@ -1564,5 +1564,104 @@
     "url": "https://docs.sui.io/develop/accessing-data/graphql/query-with-graphql",
     "kind": "official",
     "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-200",
+    "title": "Accounts (authentication keys and supported schemes)",
+    "publisher": "Aptos Foundation (aptos.dev)",
+    "date": "",
+    "url": "https://aptos.dev/network/blockchain/accounts",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-201",
+    "title": "Cryptographic Keys (signing algorithms)",
+    "publisher": "XRP Ledger Foundation (xrpl.org)",
+    "date": "",
+    "url": "https://xrpl.org/docs/concepts/accounts/cryptographic-keys",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-202",
+    "title": "zcashd src/key.cpp: CKey::Sign (commit 558f686)",
+    "publisher": "Electric Coin Company (zcash/zcash, GitHub)",
+    "date": "2026-07-19",
+    "url": "https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/key.cpp#L204-L214",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-203",
+    "title": "ZIP 312: FROST for Spend Authorization Multisignatures",
+    "publisher": "Zcash (zips.z.cash)",
+    "date": "",
+    "url": "https://zips.z.cash/zip-0312",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-204",
+    "title": "MPS-0051: Post-Quantum Spending Authorization for Unshielded Outputs (commit 443d8ba)",
+    "publisher": "Midnight (midnightntwrk/midnight-improvement-proposals, GitHub)",
+    "date": "2026-10-16",
+    "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/443d8bae9510bd5d22c29a68895167b943feb530/mps/mps-0051-post-quantum-spending-authorization.md",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-205",
+    "title": "Understanding Accounts in Aztec (account contracts)",
+    "publisher": "Aztec (docs.aztec.network)",
+    "date": "",
+    "url": "https://docs.aztec.network/developers/docs/foundational-topics/accounts",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-206",
+    "title": "SIP-005: Blocks and Transactions, transaction authorization (commit 14584fd)",
+    "publisher": "Stacks (stacksgov/sips, GitHub)",
+    "date": "",
+    "url": "https://github.com/stacksgov/sips/blob/14584fd0f3510d2fba4337f5e8802bd7f9230d97/sips/sip-005/sip-005-blocks-and-transactions.md",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-207",
+    "title": "Dogecoin Core src/key.cpp: CKey::Sign (commit 138f7a8)",
+    "publisher": "Dogecoin Core (dogecoin/dogecoin, GitHub)",
+    "date": "2026-11-30",
+    "url": "https://github.com/dogecoin/dogecoin/blob/138f7a8517d3a9553ee99e0909ada2a620fc77d4/src/key.cpp#L169-L179",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-208",
+    "title": "IC interface specification: Signatures",
+    "publisher": "DFINITY (docs.internetcomputer.org)",
+    "date": "",
+    "url": "https://docs.internetcomputer.org/references/ic-interface-spec",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-209",
+    "title": "IC interface specification: Certification, BLS signature verification (dfinity/portal at fe646b2, repository archived)",
+    "publisher": "DFINITY (dfinity/portal, GitHub)",
+    "date": "2026-05-12",
+    "url": "https://github.com/dfinity/portal/blob/fe646b2990d25d0f00714d50d9df283dac5d2e91/docs/references/ic-interface-spec.md#certification",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-210",
+    "title": "Tempo Transaction specification: signature types",
+    "publisher": "Tempo (tempo.com/developers)",
+    "date": "",
+    "url": "https://tempo.com/developers/docs/protocol/transactions/spec-tempo-transaction",
+    "kind": "official",
+    "accessed": "2026-12-12"
   }
 ]
