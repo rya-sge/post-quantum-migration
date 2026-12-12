@@ -22,6 +22,7 @@ CATEGORY_TITLES: dict[str, str] = {
     "permissioned-ledgers": "Permissioned ledgers",
     "oracles": "Oracles",
     "bridges": "Cross-chain bridges",
+    "staking": "Staking & restaking",  # N7 (review §7): protocols beside bridges and oracles, before the wallets
     "hardware-wallets": "Hardware wallets",
     "stablecoins": "Stablecoin issuers",
     "software-wallets": "Software wallets",
@@ -53,6 +54,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "rollup-proofs": "RP",
     "privacy": "PR",  # pq-roadmap-site-v3#D31
     "enclaves": "SE",
+    "staking": "SK",  # N7
     "guidance": "GU",
     "timeline": "TL",
     "algorithms": "AL",

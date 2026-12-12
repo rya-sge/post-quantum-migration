@@ -1,0 +1,263 @@
+{
+  "id": "staking",
+  "title": "Staking & restaking",
+  "provider": true,
+  "intro": [
+    "Staking and restaking protocols put stake on a base chain to work and add their own keys and contracts on top of it. A post-quantum migration touches both: the protocol's own signatures, and the keys that control the staked {{validator|validators}} or coins.",
+    "What a base chain changes itself, such as Ethereum's validator keys and withdrawal credentials or Bitcoin's scripts, is on that chain's row of the Blockchains page, linked below, and is not repeated here."
+  ],
+  "legend_note": [
+    "Two columns.",
+    [
+      "Protocol keys & contracts: the signatures the protocol itself defines or checks, such as its contracts, its operators' or finality providers' keys, and its own chain.",
+      "Staked validators & coins: the keys that control the validators or coins staked on the base chain (Ethereum validator keys and withdrawal credentials, Bitcoin staking scripts), as far as the protocol describes their migration; the base chain's own changes are on its Blockchains row."
+    ]
+  ],
+  "as_of": "2026-12-12",
+  "layers": [
+    "protocol",
+    "staked"
+  ],
+  "see_also": {
+    "text": "The base chains' own validator-key, withdrawal-credential and script changes are on their rows:",
+    "links": [
+      {
+        "category": "chains",
+        "entry": "ethereum"
+      },
+      {
+        "category": "chains",
+        "entry": "bitcoin"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "lido",
+      "name": "Lido",
+      "url": "https://lido.fi",
+      "channels": {
+        "blog": "https://blog.lido.fi"
+      },
+      "kind": "Liquid staking (Ethereum), curated node operators",
+      "layers": {
+        "protocol": {
+          "level": "planned",
+          "text": "Lido contributors are preparing all required onchain protocol updates to support post-quantum validators; adapting quickly to new post-quantum standards is one of the main goals of the proposed DAO direction for 2027. No scheme or date named for Lido's own contracts [[SK-001]].",
+          "refs": [
+            "SK-001"
+          ]
+        },
+        "staked": {
+          "level": "planned",
+          "text": "Lido contributors are preparing to transition Lido validators to post-quantum signatures as soon as possible, and give node operators support and guidance; Lido's validators are being consolidated, curated ones fully by Q1 2027, which offsets much of the overhead of larger post-quantum signatures [[SK-001]]. Validator signing keys are {{bls|BLS12-381}} keys today [[SK-002]].",
+          "refs": [
+            "SK-001",
+            "SK-002"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "bls12-381"
+      ],
+      "params": "No scheme of its own named; Lido contributors say Ethereum's choice of hash-based signatures for the consensus layer was the right one.",
+      "milestone": {
+        "text": "Consolidation of curated validators fully completed in Q1 2027, which offsets much of the overhead of larger post-quantum signatures; no date for post-quantum keys [[SK-001]]",
+        "date": "2027-03",
+        "refs": [
+          "SK-001"
+        ]
+      },
+      "details": [
+        {
+          "text": "5 Dec 2026: Lido contributors fully support Ethereum's goal of being secure against quantum and AI-driven attacks before the end of 2027, and say hash-based signatures were the right choice for Ethereum's consensus layer [[SK-001]].",
+          "refs": [
+            "SK-001"
+          ]
+        },
+        {
+          "text": "Lido contributors take part in Ethereum's post-quantum specification work, including the post-quantum key registry and fixes to the deposit process [[SK-001]].",
+          "refs": [
+            "SK-001"
+          ]
+        },
+        {
+          "text": "Distributed validator technology (DVT) with post-quantum signatures is still an open research problem; Lido contributors are researching it with the Ethereum Foundation's post-quantum team and DVT providers [[SK-001]].",
+          "refs": [
+            "SK-001"
+          ]
+        },
+        {
+          "text": "Lido's node operators registry stores each validator signing key as a {{bls|BLS12-381}} public key of 48 bytes, with a 96-byte signature for the deposit [[SK-002]].",
+          "refs": [
+            "SK-002"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12"
+    },
+    {
+      "id": "eigenlayer",
+      "name": "EigenLayer",
+      "url": "https://www.eigencloud.xyz",
+      "channels": {
+        "blog": "https://blog.eigencloud.xyz"
+      },
+      "kind": "Restaking (Ethereum): operators secure services (AVSs)",
+      "layers": {
+        "protocol": {
+          "level": "none",
+          "text": "EigenLayer's middleware checks operators' aggregate {{bls|BLS}} signatures on the {{bn254}} curve for the services (AVSs) that use it [[SK-003]]. No EigenLayer post-quantum plan found (searched 2026-12-12)",
+          "refs": [
+            "SK-003"
+          ]
+        },
+        "staked": {
+          "level": "none",
+          "text": "Native restaking: a beacon-chain validator's withdrawal credentials point to an EigenPod contract [[SK-004]]. No EigenLayer plan for post-quantum validator keys or EigenPods found (searched 2026-12-12)",
+          "refs": [
+            "SK-004"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "bn254"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-12)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "BLSSignatureChecker, in EigenLayer's middleware, is \"the contract for checking the validity of aggregate operator signatures\": it adds up the aggregate public keys of the signing quorums, subtracts the keys of operators that did not sign, then runs one {{pairing}} check on {{bn254}} of the aggregate signature against that aggregate key [[SK-003]].",
+          "refs": [
+            "SK-003"
+          ]
+        },
+        {
+          "text": "Native restaking: a pod owner points a validator's withdrawal credentials to an EigenPod, which then verifies withdrawal-credential proofs against a beacon state root [[SK-004]].",
+          "refs": [
+            "SK-004"
+          ]
+        },
+        {
+          "text": "Eigen Labs published ECDSA.fail (10 Sep 2026), a community benchmark of quantum circuits for secp256k1 point addition; the post says updating blockchains, wallets, custody and smart contracts will take years of coordinated engineering. It describes no EigenLayer migration [[SK-005]].",
+          "refs": [
+            "SK-005"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12"
+    },
+    {
+      "id": "babylon",
+      "name": "Babylon",
+      "url": "https://babylonlabs.io",
+      "kind": "Self-custodial Bitcoin staking; Babylon Genesis chain",
+      "layers": {
+        "protocol": {
+          "level": "none",
+          "text": "Finality providers vote with extractable one-time signatures (EOTS), a {{schnorr}} variant on secp256k1 [[SK-007]] [[SK-012]] [[SK-011]]; Babylon Genesis validators sign each epoch's last block with {{bls|BLS12-381}} signatures, aggregated into checkpoints [[SK-008]] [[SK-009]]. No Babylon post-quantum plan found (searched 2026-12-12)",
+          "refs": [
+            "SK-007",
+            "SK-012",
+            "SK-011",
+            "SK-008",
+            "SK-009"
+          ]
+        },
+        "staked": {
+          "level": "none",
+          "text": "Staked bitcoin sits in Taproot outputs spent only through scripts: a timelock path with the staker's {{schnorr}} signature, or unbonding and slashing paths that also need a quorum of covenant-committee signatures and, for slashing, the finality provider's [[SK-006]]. No Babylon plan for post-quantum staking scripts found (searched 2026-12-12)",
+          "refs": [
+            "SK-006"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "schnorr-secp256k1",
+        "bls12-381"
+      ],
+      "milestone": {
+        "text": "No post-quantum milestone found (searched 2026-12-12); a forum proposal (17 Nov 2026) suggests sunsetting Bitcoin staking by the end of 2026 [[SK-010]]",
+        "refs": [
+          "SK-010"
+        ]
+      },
+      "details": [
+        {
+          "text": "The staking transaction builds on {{taproot|Taproot}} and its {{schnorr}} signatures: the staking output disables the key path with a \"nothing up my sleeve\" (NUMS) point of [[std:bip-341]] as internal key and is spent through a timelock, an unbonding or a slashing script [[SK-006]].",
+          "refs": [
+            "SK-006"
+          ]
+        },
+        {
+          "text": "A finality provider's EOTS signature is only the s part of a {{schnorr}} signature; the r part is a public randomness value that the finality provider commits to in advance. Two EOTS signatures on different messages with the same public randomness let anyone extract the signer's private key, which enables slashing [[SK-007]] [[SK-012]] [[SK-011]].",
+          "refs": [
+            "SK-007",
+            "SK-012",
+            "SK-011"
+          ]
+        },
+        {
+          "text": "Babylon Genesis validators register a {{bls}} public key and sign the block ID of the last block of each epoch; valid signatures are aggregated into that epoch's checkpoint [[SK-008]], with BLS12-381 keys from the blst library [[SK-009]].",
+          "refs": [
+            "SK-008",
+            "SK-009"
+          ]
+        },
+        {
+          "text": "17 Nov 2026: a text proposal on the Babylon Foundation forum suggests sunsetting Bitcoin staking by the end of 2026 to focus on Trustless Bitcoin Vaults: rewards set to zero, staking finality and new registrations disabled, existing stakers still able to unstake [[SK-010]].",
+          "refs": [
+            "SK-010"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "None of the 3 staking and restaking protocols here uses post-quantum keys yet. Lido describes protocol and validator preparation without a date for post-quantum keys [[SK-001]]; no EigenLayer or Babylon plan was found (searched 2026-12-12).",
+      "refs": [
+        "SK-001"
+      ]
+    },
+    {
+      "text": "EigenLayer's middleware checks operators' aggregate {{bls|BLS}} signatures on {{bn254}} [[SK-003]], a curve the Ethereum Foundation says \"should now be treated as insecure, including against classical, non-quantum attackers\" [[BR-001]]. No EigenLayer statement on BN254 was found (searched 2026-12-12).",
+      "refs": [
+        "SK-003",
+        "BR-001"
+      ]
+    },
+    {
+      "text": "Distributed validator technology with post-quantum signatures is still an open research problem, according to Lido contributors [[SK-001]].",
+      "refs": [
+        "SK-001"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "Ask a staking protocol two separate questions: when its own contracts and operator keys move to post-quantum signatures, and how its validators will follow the base chain's own validator-key migration; Lido's post covers both [[SK-001]].",
+      "refs": [
+        "SK-001"
+      ]
+    },
+    {
+      "text": "If you restake, check which signature each service you secure verifies: EigenLayer's middleware checker uses aggregate {{bls|BLS}} signatures on {{bn254}} [[SK-003]].",
+      "refs": [
+        "SK-003"
+      ]
+    },
+    {
+      "text": "Bitcoin staked through Babylon stays locked in Taproot scripts that check {{schnorr}} signatures until it is unstaked [[SK-006]].",
+      "refs": [
+        "SK-006"
+      ]
+    }
+  ]
+}

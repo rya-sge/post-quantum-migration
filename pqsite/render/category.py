@@ -19,6 +19,8 @@ LAYER_LABELS = {
     "coin-keys": "Coin keys (PQ signing)",
     "infrastructure": "Infrastructure",  # pq-roadmap-site-v3#D41, #D50
     "chain-support": "Chain support",
+    "protocol": "Protocol keys & contracts",  # staking (N7)
+    "staked": "Staked validators & coins",
 }
 
 # The key technology is shown at the start of this layer's cell (#D41).
