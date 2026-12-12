@@ -46,7 +46,7 @@
     "title": "ML-DSA: key generation, signing with rejection sampling, verification",
     "width": 380,
     "height": 1397,
-    "caption": "The three algorithms of [[std:fips-204]] at a high level, with the rejection loop that is ML-DSA's most visible difference from ECDSA-style signing [[AL-002]].",
+    "caption": "The three algorithms of [[std:fips-204]] at a high level, with the rejection loop in which signing discards and retries any attempt that would leak information about the private key [[AL-002]].",
     "description": [
       "Key generation expands a 32-byte seed into a matrix A and two short secret vectors s1 and s2. It computes t = A·s1 + s2 and publishes the matrix seed and the high bits t1 of t as the public key [[AL-002]].",
       "Signing hashes the formatted message M′ (M with a domain prefix and context) with a hash tr of the public key into μ. It then repeats a loop: draw a fresh mask y, commit to the high bits of A·y, derive a challenge c, and compute the response z = y + c·s1 with a hint.",
@@ -65,7 +65,7 @@
     "title": "ML-KEM: key generation, encapsulation, decapsulation",
     "width": 332,
     "height": 505,
-    "caption": "One message each way leaves both sides with the same 32-byte secret; a ciphertext that does not re-encrypt correctly gets a pseudorandom key instead (implicit rejection) [[AL-001]].",
+    "caption": "One message each way leaves both sides with the same 32-byte secret; if re-encrypting the decrypted message does not reproduce the ciphertext, the recipient outputs a pseudorandom key instead (implicit rejection) [[AL-001]].",
     "description": [
       "Alice generates an encapsulation key ek, which she sends, and a decapsulation key dk, which she keeps. Bob checks ek, picks a random m, and derives the shared secret K and the encryption randomness r from m and a hash of ek. He encrypts m into the ciphertext c, keeps K and sends c [[AL-001]].",
       "Alice checks dk and c, decrypts c to m′, derives K′ and r′ again, and re-encrypts m′. If the result differs from c, she returns a pseudorandom key J(z ‖ c) instead (implicit rejection).",
@@ -154,7 +154,7 @@
       "Before the fork, a validator's withdrawal address sends the registration contract of [[std:eip-8483]] its BLS public key, 72 bytes of post-quantum material (a 36-byte leanXMSS public key and 36 bytes intended for VRF data), a proof of possession (a leanXMSS signature) and a fee [[CH-142]].",
       "The contract verifies the proof, reverts if it is invalid, and queues the request with its sender. Once [[std:eip-8483]] is active, the queued requests are passed to the consensus layer at the end of each block.",
       "The consensus layer checks that the sender is the validator's withdrawal address (only 0x02 credentials can register), records the key, and lets a later request replace it. Requests for 0x00 and 0x01 validators are ignored and the fee is not refunded, so the owner must switch to 0x02 first [[CH-142]].",
-      "At the [[std:eip-8530]] fork, registered validators switch to their leanXMSS key and VRF root. Validators that did not register are exited, bypassing the exit queue, and become withdrawable only after a long delay; validators with 0x00 credentials, which have no withdrawal address, have their funds locked [[CH-138]].",
+      "At the [[std:eip-8530]] fork, registered validators switch to their leanXMSS key and VRF root. Validators that did not register are exited, bypassing the exit queue, and become withdrawable only after a long delay unless they were already due to become withdrawable sooner; validators with 0x00 credentials, which have no withdrawal address, have their funds locked [[CH-138]].",
       "All Core Devs Consensus call #193 (10 December 2026) scheduled [[std:eip-8483]] for Hegotá [[CH-141]]."
     ],
     "placements": [
@@ -229,7 +229,7 @@
     "title": "Custody dependencies: custodian, HSM or MPC, post-quantum support, chain",
     "width": 364,
     "height": 577,
-    "caption": "A custodian's readiness depends on its signing back end, where HSM support ships and MPC support is still research, and on the chain. The two back ends are not exclusive: Coinbase's planned PQ-CoreKMS combines secure enclaves, secret sharing and threshold cryptography [[CU-006]], and DFNS integrates Securosys HSMs [[CU-041]].",
+    "caption": "A custodian's readiness depends on its signing back end, where HSM support ships and MPC support is still research, and on the chain. The two back ends are not exclusive: Coinbase's planned PQ-CoreKMS is to combine secure enclaves, secret sharing and threshold cryptography [[CU-006]], and DFNS integrates Securosys HSMs [[CU-041]].",
     "description": [
       "A custodian signs for its clients' accounts through a signing back end of one of two kinds; the figure draws them as alternatives, but a provider may use both.",
       "In the first, an HSM or a cloud key-management service holds and uses the key. HSM firmware already ships ML-DSA, and on some models SLH-DSA, LMS and XMSS [[CU-011]] [[CU-014]] [[CU-016]] [[CU-025]]. Cloud KMS services do too, some at a software protection level rather than in an HSM [[CU-017]] [[CU-020]] [[CU-021]].",
