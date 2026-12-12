@@ -1,0 +1,5 @@
+@startuml harvest-vs-forgery-portrait
+' Portrait variant of harvest-vs-forgery.puml for narrow screens: same content, one column.
+!$PORTRAIT = %true()
+!include harvest-vs-forgery.puml
+@enduml

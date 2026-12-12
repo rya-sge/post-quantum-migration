@@ -1,0 +1,24 @@
+@startuml bitcoin-pq-output-proposals
+' Bitcoin's main post-quantum proposals. Restated from "Design for a Bitcoin cryptography upgrade"
+' (Delving Bitcoin, 7 Dec 2026, edited 8 Dec; CH-071), BIP-360 (CH-073), BIP-361 (CH-074)
+' and BIP SHRINCS pull request #2407 (CH-140).
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 34
+
+rectangle "**New output type** (design of\n7 Dec 2026): commits to the root\nof a Merkle tree of scripts, like\nBIP-360's P2MR, which has no\nkey-path spend" as out <<pq>>
+
+rectangle "**PQC leaf**\nSHRINCS (hash-\nbased), or\nSHRINCS + P-521,\nor SHRINCS\n+ P-521\n+ secp256k1" as pqc <<pq>>
+rectangle "**ECC leaf**\nP-521, or\nP-521\n+ secp256k1;\nmay be disabled\nby a later soft\nfork if P-521-only\nfunds are at\nimminent risk;\na Tripwire\nenshrines that" as ecc <<risk>>
+
+out -down-> pqc
+out -down-> ecc
+
+rectangle "Wallets must keep a SHRINCS\npath, so that coins stay\nspendable if ECC leaves\nare disabled" as rule <<neutral>>
+pqc -[hidden]down-> rule
+ecc -[hidden]down-> rule
+
+rectangle "**BIP-361** (draft): a separate\nproposal by other authors; the\n7 Dec design takes no stance\non freezing. After a PQ output\ntype exists:\nPhase A, 160,000 blocks (about\n3 years) after BIP-361\nactivation: no coins may be\nsent to quantum-vulnerable\noutputs.\nPhase B, 2 years later: ECDSA\nand Schnorr spends are\nencumbered with a quantum-\nsafe rescue protocol" as b361 <<neutral>>
+rule -[hidden]down-> b361
+@enduml

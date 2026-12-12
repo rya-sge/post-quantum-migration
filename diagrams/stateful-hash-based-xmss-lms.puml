@@ -1,0 +1,26 @@
+@startuml stateful-hash-based-xmss-lms
+' Stateful hash-based signatures (XMSS, LMS), restated from RFC 8391 section 4.1,
+' RFC 8554 sections 2, 5, 5.4, 5.4.1 and 6, and NIST SP 800-208 section 1 (read in the PDF, 2026-12-12).
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 8
+skinparam ranksep 40
+
+rectangle "**Root = public key**" as root <<pq>>
+rectangle "node" as n01 <<neutral>>
+rectangle "node\n(in auth\npath)" as n23 <<ext>>
+rectangle "Key 0\nused; its\nleaf node\nis in the\nauth path" as k0 <<risk>>
+rectangle "Key 1\nsigns now\nq = 1" as k1 <<pq>>
+rectangle "Key 2\nunused" as k2 <<neutral>>
+rectangle "Key 3\nunused" as k3 <<neutral>>
+
+root -down- n01
+root -down- n23
+n01 -down- k0
+n01 -down- k1
+n23 -down- k2
+n23 -down- k3
+
+rectangle "Each leaf holds one **one-time** key:\nonce used to sign one message, it\nmust not sign another (RFC 8554 §2).\nUsing a one-time key twice makes\nforging a signature on a new\nmessage feasible (RFC 8391 §1.1,\nRFC 8554 §1.1).\n\n**State**: the private key keeps the\nindex of the next unused key and is\nupdated with every signature; LMS\nincrements its index q before the\nsignature is released (RFC 8554\n§5.4.1).\n\n**Signature** = leaf index (idx in\nXMSS, q in LMS) + one-time\nsignature + authentication path\n(the sibling nodes on the way up);\nXMSS adds a randomizer r, LMS\ntype codes. The verifier\nrecomputes the root and compares\nit to the public key.\n\nXMSS (RFC 8391) and LMS (RFC 8554)\nwork this way. NIST SP 800-208\nspecifies profiles of both and of\ntheir multi-tree variants XMSS^MT\nand HSS, approves some of their\nparameter sets, and requires key\nand signature generation in\nhardware cryptographic modules\nthat do not allow secret keying\nmaterial to be exported, even in\nencrypted form (§1)." as txt <<neutral>>
+k1 -[hidden]down-> txt
+@enduml

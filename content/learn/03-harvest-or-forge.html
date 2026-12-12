@@ -7,6 +7,8 @@ Blockchains are public by design, so their main risk is a different one: forged 
 <p>Telling the two apart
 explains why the order of migration differs between, say, a messaging app and a blockchain.</p>
 
+[[fig:harvest-vs-forgery]]
+
 <h2>Harvest now, decrypt later: a threat to secrets</h2>
 
 <p>When two computers set up an encrypted connection, they agree on a secret key using public-key cryptography, today
@@ -19,6 +21,8 @@ ten or twenty years is already at risk, because the recording can happen today.<
 <p>That is why key exchange moved first. Standards bodies tell organisations to protect long-lived secrets early
 [[GU-013]], and much of the web already uses a {{kem}}, ML-KEM, alongside the classical exchange: Cloudflare reported
 that about 73% of human traffic reaching it was post-quantum encrypted by December 2026 [[TL-008]].</p>
+
+<p>How TLS 1.3 combines the two exchanges is drawn on the ML-KEM page: <a href="../algorithms/ml-kem.html#fig-hybrid-key-exchange-x25519-mlkem768">hybrid key exchange, X25519 + ML-KEM-768</a>.</p>
 
 <h2>Forgery: a threat to authority</h2>
 

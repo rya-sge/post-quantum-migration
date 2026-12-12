@@ -1,0 +1,25 @@
+@startuml slh-dsa-structure
+' SLH-DSA signing structure, restated from NIST FIPS 205
+' (sections 5-9, Algorithm 19 slh_sign_internal, Algorithm 20, Figure 17, Table 2).
+!include _style.iuml
+top to bottom direction
+
+rectangle "Message M and randomizer\nR = PRF_msg(SK.prf, opt_rand, M)" as msg <<ext>>
+rectangle "digest = H_msg(R, PK.seed, PK.root, M)\nsplit into md, idx_tree, idx_leaf" as dig <<neutral>>
+rectangle "**FORS** (few-time signature):\nthe FORS key at idx_tree, idx_leaf\nsigns md (k trees of 2^a leaves);\ntheir roots give the FORS public key" as fors <<pq>>
+
+package "Hypertree: d layers of XMSS trees" as ht {
+  rectangle "**Layer 0**: XMSS tree idx_tree;\nthe WOTS+ key at leaf idx_leaf\nsigns the FORS public key" as l0 <<pq>>
+  rectangle "**Layers 1 to d−2**: the root of\neach tree below is signed by\na WOTS+ key one layer up" as lmid <<pq>>
+  rectangle "**Layer d−1**: a single XMSS tree;\nits root is the public key PK.root" as ltop <<pq>>
+}
+
+rectangle "Signature = R ‖ SIG_FORS ‖ SIG_HT\nSIG_HT: per layer, a WOTS+ signature\nand an authentication path\n(SLH-DSA-SHA2-128s: 7,856 bytes)" as sig <<neutral>>
+
+msg -down-> dig
+dig -down-> fors : md
+fors -down-> l0 : FORS public key
+l0 -down-> lmid : tree root
+lmid -down-> ltop : tree root
+ltop -[hidden]down-> sig
+@enduml

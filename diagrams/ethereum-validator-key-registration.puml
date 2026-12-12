@@ -1,0 +1,50 @@
+@startuml ethereum-validator-key-registration
+' Ethereum validator post-quantum key registration and the switch at the fork.
+' Restated from EIP-8483 (Draft; site ref CH-142) and EIP-8530 (Draft; CH-138), "Key Migration".
+' One column, so that it stays readable on a 360 px phone without a variant.
+' Inside an activity label a semicolon ends the step, so the labels use commas.
+!include _style.iuml
+skinparam ActivityFontSize 14
+
+partition "Before the fork: registration (EIP-8483)" {
+  :**Validator's withdrawal address**
+  sends the registration contract
+  its BLS public key, 72 bytes of
+  PQ material (a leanXMSS public
+  key, 36 B, and 36 B intended
+  for VRF data), a proof of
+  possession (a leanXMSS
+  signature) and a fee;
+  :**Registration contract**
+  verifies the proof (reverts
+  if invalid) and queues the
+  request with its sender;
+  :once EIP-8483 is active, at the
+  end of each block, the queued
+  requests go to the consensus layer;
+  :**Consensus layer** checks the
+  sender is the validator's
+  withdrawal address (0x02
+  credentials only) and records
+  the key. A later request
+  replaces it. 0x00 and 0x01
+  requests are ignored and the
+  fee is not refunded: switch
+  to 0x02 first;
+}
+partition "At the fork (EIP-8530)" {
+  if (registered?) then (yes)
+    :switches to its
+    leanXMSS key
+    and VRF root;<<#D8F1E9>>
+  else (no)
+    :exited, bypassing
+    the exit queue,
+    withdrawable after
+    a long delay.
+    0x00 credentials: no
+    withdrawal address,
+    funds locked;<<#FBE3D3>>
+  endif
+}
+@enduml

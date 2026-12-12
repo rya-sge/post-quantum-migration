@@ -207,3 +207,13 @@ dd { margin-left: 1rem; }
   main { padding: 0.75rem; }
   h1 { font-size: 1.5rem; }
 }
+
+/* v3.1 diagrams: scaled to the column, never upscaled; a light card in both themes (the SVGs have a white
+   background baked in). The caption and the <details> description use the page colours. */
+figure.diagram { margin: 1.5rem 0; }
+figure.diagram img { display: block; max-width: 100%; height: auto; background: #ffffff; border: 1px solid var(--border); border-radius: 0.3rem; }
+figure.diagram figcaption { font-size: 0.9rem; margin-top: 0.5rem; max-width: 48rem; }
+figure.diagram .fig-caption { margin: 0 0 0.4rem; }
+figure.diagram details { margin: 0.4rem 0; }
+figure.diagram summary { cursor: pointer; color: var(--link); }
+figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }

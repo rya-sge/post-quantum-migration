@@ -7,7 +7,8 @@ like those of the data, and the page ends with the lesson's own reference list.
 from __future__ import annotations
 
 from ..sitedata import LESSON_TITLE, Site
-from .base import PageContext, esc, markers, page, ref_list
+from .base import PageContext, esc, page, ref_list
+from .figures import with_figures
 
 
 def render(site: Site) -> dict[str, str]:
@@ -20,7 +21,7 @@ def render(site: Site) -> dict[str, str]:
         body = "\n".join(
             part for part in (
                 f'<p class="as-of">Lesson {position + 1} of {len(lessons)}</p>',
-                markers(LESSON_TITLE.sub("", lesson["html"], count=1), site, ctx),
+                with_figures(LESSON_TITLE.sub("", lesson["html"], count=1), site, ctx),
                 _pager(previous, following, ctx),
                 ref_list(site, ctx),
             ) if part

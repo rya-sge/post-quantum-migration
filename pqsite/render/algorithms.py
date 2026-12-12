@@ -9,6 +9,7 @@ from __future__ import annotations
 from ..sitedata import CATEGORY_TITLES, Site
 from . import assumptions
 from .base import PageContext, esc, human_date, page, prose, ref_list, text, text_with_refs
+from .figures import figures_at
 
 SECURITY_KIND_LABELS = {"paper": "paper", "blog": "blog post", "news": "news", "advisory": "advisory", "standard": "standard"}
 FACT_LABELS = (
@@ -277,6 +278,7 @@ def _algorithm_page(algo_id: str, algorithm: dict, site: Site) -> str:
         if algorithm.get("classical") else "",
         _security_research(algorithm, site, ctx),
         _summary(algorithm, site, ctx),
+        figures_at(ctx.path, "summary", site, ctx),
         _sizes(algorithm, site, ctx),
         _users(algo_id, algorithm, site, ctx),
         ref_list(site, ctx),

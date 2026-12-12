@@ -1,0 +1,66 @@
+' Shared style for the v3.1 diagrams (Okabe-Ito role palette, colour-blind-safe-figures skill).
+' Green thick border = the subject / post-quantum part; vermillion = what breaks or is at risk;
+' blue = third party or external input; grey dashed = neutral or intermediate.
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #000000
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 13
+skinparam ArrowThickness 1.2
+skinparam rectangle {
+  BorderColor #555555
+  BackgroundColor #F0F2F5
+}
+skinparam note {
+  BorderColor #555555
+  BackgroundColor #FFFFFF
+  FontSize 13
+}
+skinparam activity {
+  BorderColor #555555
+  BackgroundColor #F0F2F5
+  DiamondBorderColor #555555
+  DiamondBackgroundColor #FFFFFF
+}
+skinparam sequence {
+  ParticipantBorderColor #555555
+  ParticipantBackgroundColor #F0F2F5
+  LifeLineBorderColor #888888
+  ArrowColor #333333
+  GroupBorderColor #555555
+  GroupBackgroundColor #F0F2F5
+  DividerBackgroundColor #F0F2F5
+  DividerBorderColor #555555
+}
+skinparam partition {
+  BorderColor #555555
+  BackgroundColor #FFFFFF
+}
+skinparam package {
+  BorderColor #555555
+  BackgroundColor #FFFFFF
+}
+hide stereotype
+skinparam rectangle<<pq>> {
+  BorderColor #009E73
+  BackgroundColor #D8F1E9
+  BorderThickness 3
+}
+skinparam rectangle<<risk>> {
+  BorderColor #D55E00
+  BackgroundColor #FBE3D3
+  BorderThickness 1.5
+}
+skinparam rectangle<<ext>> {
+  BorderColor #0072B2
+  BackgroundColor #DCEAF6
+  BorderThickness 1.5
+}
+skinparam rectangle<<neutral>> {
+  BorderColor #555555
+  BackgroundColor #F0F2F5
+  BorderStyle dashed
+}

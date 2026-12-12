@@ -15,7 +15,7 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ..sitedata import CATEGORY_TITLES, LEGEND, REF_MARKER, STD_MARKER, TERM_MARKER, Site, plain_join
+from ..sitedata import CATEGORY_TITLES, FIG_MARKER, LEGEND, REF_MARKER, STD_MARKER, TERM_MARKER, Site, plain_join
 
 SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
 SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
@@ -216,7 +216,7 @@ def plain_text(s: str, site: Site) -> str:
 
 def html_plain_text(fragment: str, site: Site) -> str:
     """An HTML fragment (a lesson) as plain words, its tags stripped and its markers resolved."""
-    return plain_text(html.unescape(HTML_TAG.sub(" ", fragment)), site)
+    return plain_text(html.unescape(HTML_TAG.sub(" ", FIG_MARKER.sub(" ", fragment))), site)
 
 
 def contact_note(ctx: PageContext) -> str:

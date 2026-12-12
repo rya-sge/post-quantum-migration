@@ -1,0 +1,55 @@
+@startuml ml-dsa-keygen-sign-verify
+' ML-DSA at a high level, restated from NIST FIPS 204: Algorithm 6 (KeyGen_internal),
+' Algorithm 7 (Sign_internal) and section 6.2, Algorithm 8 (Verify_internal), Table 1.
+!include _style.iuml
+skinparam ActivityFontSize 14
+
+partition "KeyGen" {
+  :32-byte random seed ξ
+  expands to seeds
+  ρ, ρ′, K;
+  :matrix A from ρ;
+  :short secret vectors
+  s1, s2 from ρ′;
+  :t = A·s1 + s2, split
+  into t1 (high bits)
+  and t0 (low bits);
+  :public key = (ρ, t1)
+  private key =
+  (ρ, K, tr, s1, s2, t0),
+  tr = hash of public key;
+}
+partition "Sign (private key, message M)" {
+  :μ = H(tr ‖ M′)
+  (M′ = M with a domain
+  prefix and context);
+  repeat
+    :fresh mask y;
+    :w = A·y, keep its
+    high bits w1;
+    :c̃ = H(μ ‖ w1),
+    challenge c from c̃;
+    :response z = y + c·s1
+    and hint h;
+  backward :discard:
+  releasing it
+  would leak
+  information
+  about the
+  private key;
+  repeat while (z, low bits,\nc·t0 and hint\nwithin bounds?) is (no) not (yes)
+  :signature = (c̃, z, h);
+}
+partition "Verify (public key, M,\nsignature)" {
+  :μ = H(H(public key) ‖ M′);
+  :rebuild w1′ from
+  A·z − c·t1·2^d
+  with the hint h;
+  if (z is short enough and
+c̃ = H(μ ‖ w1′)?) then (yes)
+    :valid;
+  else (no)
+    :invalid;
+  endif
+}
+@enduml

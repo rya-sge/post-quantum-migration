@@ -1,0 +1,32 @@
+@startuml harvest-vs-forgery
+' Harvest now, decrypt later versus signature forgery. Restated from the Learn lesson
+' "Harvest now, decrypt later, or forge later?" and its sources (GU-013, TL-008, LE-012),
+' and BIP-360 (CH-073) for long and short exposure attacks.
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 30
+skinparam ranksep 28
+
+package "Harvest now, decrypt later:\na threat to **secrets**" as H {
+  rectangle "**Today**: an attacker records\nan encrypted session set up\nwith elliptic-curve key exchange" as h1 <<risk>>
+  rectangle "**Later, with a quantum**\n**computer**: recovers the key\nfrom the recording and reads\nthe data" as h2 <<risk>>
+  rectangle "Needs **a recorded past**:\ntraffic recorded today is\nalready exposed. Defence:\npost-quantum key exchange\n(ML-KEM) as early as possible" as h3 <<pq>>
+}
+
+package "Forgery:\na threat to **authority**" as F {
+  rectangle "**Today**: many public keys\nare already visible on chain:\nthe attacker's input is collected" as f1 <<risk>>
+  rectangle "**Later, with a quantum**\n**computer**: derives the private\nkey and signs as the owner" as f2 <<risk>>
+  rectangle "Needs **a live key**: useful only\nwhile the key still controls\ncoins, a validator seat, a\nbridge or an admin role.\nDefence: move value under\npost-quantum signatures first" as f3 <<pq>>
+  rectangle "Exception: retired validator\nkeys can sign a fake history\nfor a node syncing from\nscratch. Defence: a trusted\ncheckpoint (LE-012)" as f4 <<neutral>>
+}
+
+h1 -down-> h2 : years pass
+h2 -down-> h3
+f1 -down-> f2 : years pass
+f2 -down-> f3
+f3 -[hidden]down-> f4
+!if %variable_exists("$PORTRAIT")
+' Portrait variant for phones: the forgery column goes under the harvest column.
+h3 -[hidden]down-> f1
+!endif
+@enduml

@@ -8,6 +8,7 @@ from ..sitedata import CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, USE_PURPOSES, U
 from .base import (
     PageContext, esc, external_link, legend_line, page, prose, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
 )
+from .figures import figures_at
 
 LAYER_LABELS = {
     "accounts": "Accounts",
@@ -45,6 +46,7 @@ def _category_page(category_id: str, site: Site) -> str:
         return page(title, body, site, ctx)
     sections = [
         _intro(category.get("intro", ""), site, ctx),
+        figures_at(ctx.path, "intro", site, ctx),
         f'<p class="as-of">Data as of {time_tag(category.get("as_of", ""))}.</p>',
         legend_line(ctx, provider=bool(category.get("provider"))),
         _legend_note(category, site, ctx),
@@ -295,10 +297,11 @@ def _details(category: dict, site: Site, ctx: PageContext) -> str:
 def _entry_details(entry: dict, site: Site, ctx: PageContext) -> str:
     items = "".join(f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", []))
     listing = f"<ul>{items}</ul>" if items else ""
+    figures = figures_at(ctx.path, f"entry:{entry.get('id', '')}", site, ctx)
     return (
         f'<section class="entry" id="e-{esc(entry.get("id", ""))}">'
         f'<h3>{esc(entry.get("name", ""))}</h3>'
-        f'<p class="as-of">As of {time_tag(entry.get("as_of", ""))}.</p>{_channels(entry)}{listing}</section>'
+        f'<p class="as-of">As of {time_tag(entry.get("as_of", ""))}.</p>{_channels(entry)}{listing}{figures}</section>'
     )
 
 

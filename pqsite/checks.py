@@ -26,6 +26,15 @@ SCRIPT_FORBIDDEN_CALL = re.compile(
     r"\bfetch\b|XMLHttpRequest|\bimport\s*\(|WebSocket|EventSource|sendBeacon|indexedDB|"
     r"\beval\b|new\s+Function\b|\binnerHTML\b|\bouterHTML\b|insertAdjacentHTML|document\.write"
 )
+# A shipped SVG (the v3.1 diagrams) is self-contained: no script, event handler, foreign HTML, external font or
+# reference to another file or host; the only URLs it may name are the SVG and XLink namespace names.
+SVG_NAMESPACES = frozenset({"http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"})
+SVG_URL = re.compile(r"[a-z][a-z0-9+.-]*://[^\s\"'<>)]*", re.IGNORECASE)
+SVG_FORBIDDEN = re.compile(
+    r"<script\b|<foreignObject\b|<iframe\b|<embed\b|<object\b|@import|@font-face|javascript:|\s(on[a-z]+)\s*=",
+    re.IGNORECASE,
+)
+SVG_REFERENCE = re.compile(r"""\b(?:xlink:)?href\s*=\s*["']([^"']*)["']|url\(\s*['"]?([^)'"]*)""", re.IGNORECASE)
 CSS_REMOTE = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.-]*:)?//|@import", re.IGNORECASE)
 # The site's policy (templates/base.html); every page must carry exactly this one, directive by directive,
 # so a policy weakened by an added source or directive fails (pq-roadmap-site#D2).
@@ -192,6 +201,20 @@ def _check_shipped_file(path: Path, out_dir: Path) -> list[Problem]:
     problems = [error(relative, f"browser storage or cookie call: {match}") for match in sorted(set(STORAGE_CALL.findall(content)))]
     if path.suffix.lower() == ".css" and CSS_REMOTE.search(content):
         problems.append(error(relative, "CSS url() to another host, or an @import"))
+    if path.suffix.lower() == ".svg":
+        problems += [error(relative, message) for message in svg_problems(content)]
     if path.suffix.lower() == ".js":
         problems += [error(relative, f"forbidden call in a shipped script: {match.group(0)}") for match in SCRIPT_FORBIDDEN_CALL.finditer(content)]
+    return problems
+
+
+def svg_problems(content: str) -> list[str]:
+    """Why an SVG is not self-contained: a script, an event handler, foreign HTML, an external font, a reference to
+    anything but a fragment of itself, or a URL other than the SVG and XLink namespace names."""
+    problems = [f"forbidden in a shipped SVG: {match.group(0).strip()}" for match in SVG_FORBIDDEN.finditer(content)]
+    for match in SVG_REFERENCE.finditer(content):
+        target = (match.group(1) or match.group(2) or "").strip()
+        if target and not target.startswith("#"):
+            problems.append(f"SVG reference to another file or host: {target}")
+    problems += [f"URL in a shipped SVG: {url}" for url in sorted(set(SVG_URL.findall(content)) - SVG_NAMESPACES)]
     return problems

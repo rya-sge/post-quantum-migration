@@ -1,0 +1,41 @@
+@startuml ml-kem-keygen-encaps-decaps
+' ML-KEM, restated from NIST FIPS 203: sections 3.1 and 7, Algorithms 16-21
+' (KeyGen, Encaps, Decaps and their internal versions), section 7.2-7.3 input checks, Table 3.
+!include _style.iuml
+skinparam ParticipantPadding 10
+skinparam BoxPadding 4
+hide footbox
+
+participant "Alice\n(key owner)" as A
+participant "Bob" as B
+
+note over A
+  **KeyGen**: random seeds d, z
+  → encapsulation key ek (public)
+  → decapsulation key dk (private)
+end note
+A -> B : ek
+note over B
+  **Encaps(ek)**
+  check ek first;
+  random m;
+  (K, r) = G(m ‖ H(ek));
+  c = K-PKE.Encrypt(ek, m, r);
+  Bob keeps K
+end note
+B -> A : ciphertext c
+note over A
+  **Decaps(dk, c)**
+  check dk and c first;
+  m′ = K-PKE.Decrypt(c);
+  (K′, r′) = G(m′ ‖ H(ek));
+  re-encrypt: c′ from m′, r′;
+  if c′ ≠ c: K′ = J(z ‖ c)
+  (implicit rejection)
+end note
+note over A, B
+  If c arrived unaltered, both now hold
+  the same 32-byte shared secret K.
+  ML-KEM-768: ek 1,184 bytes, c 1,088 bytes.
+end note
+@enduml

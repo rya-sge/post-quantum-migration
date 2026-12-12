@@ -1,0 +1,36 @@
+@startuml solana-pq-key-registry
+' Solana's PQ Key Registry, restated from Anza, "Solana's post-quantum path in the AI era"
+' (3 Dec 2026; CH-017, section "The PQ Key Registry") and Solana, "Solana is going post-quantum" (CH-016).
+' Note: inside an activity label a semicolon ends the step, so the labels use commas.
+!include _style.iuml
+skinparam ActivityFontSize 14
+
+:**Today**: the wallet signs
+with its Ed25519 key;<<#FBE3D3>>
+:**1. Derive** post-quantum keys
+from the seed phrase the wallet
+already has, possibly for several
+schemes (e.g. Falcon-512,
+ML-DSA-44, SLH-DSA-128s).
+An attack on Ed25519's curve
+does not reveal them;<<#D8F1E9>>
+:**2. Register** in a new native
+program a 32-byte Merkle root
+committing to those keys, signed
+with the current Ed25519 key.
+Refundable deposit about 0.0014 SOL,
+replaceable or removable;<<#D8F1E9>>
+:**Only if Ed25519 is broken**:
+the chain stops accepting it
+(worst case after a coordinated
+halt), and validators look up
+the registered keys. Otherwise
+no switch is needed: the
+registry was a safeguard and
+the planned transition goes
+ahead;
+:**3. Switch**: the wallet signs
+with a registered post-quantum
+key. **Same address**, funds
+stay where they are;<<#D8F1E9>>
+@enduml

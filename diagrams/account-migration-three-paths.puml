@@ -1,0 +1,31 @@
+@startuml account-migration-three-paths
+' Three ways an account moves to post-quantum signatures. Restated from the site's sources:
+' Solana CH-016, CH-017; NEAR CH-001 and rotation CU-001; Bitcoin CH-071, CH-073, CH-074;
+' Ethereum LE-011 (ERC-4337), CH-054, CH-143 (EIP-8141); Learn lessons 04 and 05.
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 14
+skinparam ranksep 36
+
+rectangle "Today: an account or coins\ncontrolled by a classical key\n(ECDSA, EdDSA or Schnorr)" as today <<risk>>
+
+rectangle "**1. Same address,**\n**new key**\nthe account is linked\nto a post-quantum key" as p1 <<pq>>
+rectangle "**2. New address**\nthe holder moves\nthe funds to a new\npost-quantum output" as p2 <<pq>>
+rectangle "**3. Smart-account**\n**verifier**\nthe account's own\ncode decides which\npost-quantum\nsignature it accepts" as p3 <<pq>>
+
+rectangle "Solana PQ Key\nRegistry: keys\nregistered now,\nused after a switch;\naddress and funds\nstay\n\nNEAR: ML-DSA-65\nkeys live on\nmainnet, opt-in;\nFireblocks rotated\na funded account\nfrom Ed25519" as e1 <<neutral>>
+rectangle "Bitcoin: proposed\nP2MR-like output\nwith SHRINCS\nleaves\n\nBIP-361 (draft):\nlater, no coins\nmay be sent to\nquantum-vulnerable\noutputs" as e2 <<neutral>>
+rectangle "Ethereum:\nERC-4337 post-\nquantum smart\naccounts as the\ninterim path;\nEIP-8141 (draft):\nbuilt-in leanSPHINCS\nverifier" as e3 <<neutral>>
+
+today -down-> p1
+today -down-> p2
+today -down-> p3
+p1 -down-> e1 : example
+p2 -down-> e2 : example
+p3 -down-> e3 : example
+!if %variable_exists("$PORTRAIT")
+' Portrait variant for phones: the three paths are stacked.
+e1 -[hidden]down-> p2
+e2 -[hidden]down-> p3
+!endif
+@enduml

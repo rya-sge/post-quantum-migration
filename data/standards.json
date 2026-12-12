@@ -108,6 +108,12 @@
     "body": "IRTF"
   },
   {
+    "id": "rfc-10024",
+    "name": "RFC 10024",
+    "url": "https://www.rfc-editor.org/rfc/rfc10024",
+    "body": "IETF"
+  },
+  {
     "id": "draft-ietf-tls-ecdhe-mlkem",
     "name": "draft-ietf-tls-ecdhe-mlkem",
     "url": "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/",

@@ -127,7 +127,13 @@ LEVELS_NEEDING_REFS = frozenset({"production", "live", "partial", "planned", "re
 
 # A standard marker `[[std:<id>]]` links a standard and is never a reference (pq-roadmap-site-v2#D7).
 STD_MARKER = re.compile(r"\[\[std:([a-z0-9-]+)\]\]")
-REF_MARKER = re.compile(r"\[\[(?!std:)([^\[\]|]+)\]\]")
+REF_MARKER = re.compile(r"\[\[(?!std:|fig:)([^\[\]|]+)\]\]")
+# A figure marker `[[fig:<diagram id>]]` places a diagram of `data/diagrams.json` in a lesson (v3.1 diagrams).
+FIG_MARKER = re.compile(r"\[\[fig:([a-z0-9-]+)\]\]")
+# The diagrams' SVG files, copied into the site with the rest of `static/` (served under `diagrams/`).
+DIAGRAM_DIR = Path(__file__).resolve().parents[1] / "static" / "diagrams"
+DIAGRAM_SLOTS = ("summary", "intro", "marker")  # plus "entry:<entry id>" on a category page
+SVG_SIZE = re.compile(r'<svg\b[^>]*\bviewBox="0 0 (\d+) (\d+)"')
 STANDARD_ID = re.compile(
     r"^(fips-\d+(-\d+)?|sp-800-\d+[a-z0-9]*|ir-\d+|rfc-\d+|draft-[a-z0-9-]+|eip-\d+|erc-\d+|bip-\d+"
     r"|simd-\d{4}|cip-\d+|cps-\d{4}|tip-\d+|nep-\d+|cap-\d{4})$"
@@ -206,6 +212,7 @@ class Site:
     market_rank: MarketRank | None = None  # None when no rank file is in place: the site builds unranked
     quantum: dict = field(default_factory=dict)  # data/quantum.json (pq-roadmap-site-v3#D34); {} when missing
     assumptions: dict = field(default_factory=dict)  # {as_of, intro, note, rows}, pq-roadmap-site-v3#D29
+    diagrams: dict[str, dict] = field(default_factory=dict)  # data/diagrams.json by id (v3.1 diagrams)
     load_problems: list[Problem] = field(default_factory=list, repr=False)
 
     def validate(self) -> list[Problem]:
@@ -222,6 +229,7 @@ class Site:
         problems += _check_assumptions(self)
         problems += _check_signature_sizes(self)
         problems += _check_kem_sizes(self)
+        problems += _check_diagrams(self)
         return problems
 
     def users_of(self, algo_id: str) -> list[tuple[str, dict]]:
@@ -292,6 +300,7 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
         market_rank=market_rank,
         quantum=reader.read("quantum.json", dict, missing_is=None) or {},
         assumptions=reader.read("assumptions.json", dict) or {},
+        diagrams=_by_id(reader.read("diagrams.json", list, missing_is=None) or [], "diagrams.json", reader.problems),
     )
     site.load_problems = reader.problems + lesson_problems + rank_problems
     return site
@@ -717,6 +726,8 @@ def _cited_places(site: Site) -> Iterator[tuple[str, object]]:
         yield f"content/learn/{lesson['order']:02d}-{lesson['slug']}.html", lesson["html"]
     if site.assumptions:
         yield "assumptions.json", site.assumptions
+    for diagram_id, diagram in site.diagrams.items():
+        yield f"diagrams.json#{diagram_id}", {key: value for key, value in diagram.items() if key != "placements"}
 
 
 def _walk(value: object) -> Iterator[tuple[str, object]]:
@@ -1051,3 +1062,76 @@ def _check_size_row(row: object, where: str, site: Site) -> list[Problem]:
         problems += [error(where, f"reference {ref_id!r} is not in references/algorithms.json")
                      for ref_id in refs if ref_id in site.refs and site.ref_files[ref_id] != "algorithms"]
     return problems
+
+
+# --- diagrams (v3.1) -------------------------------------------------------------------------
+
+
+def diagram_placements(site: Site, page: str, slot: str) -> list[str]:
+    """The ids of the diagrams placed at `slot` of `page`, in the order of `data/diagrams.json`."""
+    return [
+        diagram_id for diagram_id, diagram in site.diagrams.items()
+        if any(isinstance(place, dict) and place.get("page") == page and place.get("slot") == slot
+               for place in diagram.get("placements") or [])
+    ]
+
+
+def svg_size(path: Path) -> tuple[int, int] | None:
+    """An SVG's (width, height) from its `viewBox="0 0 w h"`, or None when it has none."""
+    match = SVG_SIZE.search(path.read_text(encoding="utf-8", errors="replace"))
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
+
+def _check_diagrams(site: Site) -> list[Problem]:
+    """Each diagram: a title, a caption and a prose description, an SVG whose size matches the data (and its
+    portrait variant, if any), and at least one placement on a page that exists; a lesson's `[[fig:id]]`
+    markers and the "marker" placements agree."""
+    problems = []
+    lesson_markers = {f"learn/{lesson['slug']}.html": set(FIG_MARKER.findall(lesson["html"])) for lesson in site.lessons}
+    for diagram_id, diagram in site.diagrams.items():
+        where = f"diagrams.json#{diagram_id}"
+        for key in ("title", "caption"):
+            if not isinstance(diagram.get(key), str) or not diagram[key].strip():
+                problems.append(error(where, f"{key} missing"))
+        if not is_prose(diagram.get("description")):
+            problems.append(error(where, "description missing or not prose (paragraphs and bulleted lists)"))
+        variants = [("", diagram)] + ([("-portrait", diagram["portrait"])] if isinstance(diagram.get("portrait"), dict) else [])
+        for suffix, size in variants:
+            path = DIAGRAM_DIR / f"{diagram_id}{suffix}.svg"
+            if not path.is_file():
+                problems.append(error(where, f"static/diagrams/{path.name} missing"))
+                continue
+            if svg_size(path) != (size.get("width"), size.get("height")):
+                problems.append(error(where, f"{path.name} is {svg_size(path)}, the data says {size.get('width')} x {size.get('height')}"))
+        placements = diagram.get("placements") or []
+        if not placements:
+            problems.append(error(where, "no placement: the diagram is on no page"))
+        for place in placements:
+            problems += _check_placement(diagram_id, place if isinstance(place, dict) else {}, site, lesson_markers, where)
+    for page, found in lesson_markers.items():
+        for diagram_id in found:
+            if diagram_id not in site.diagrams:
+                problems.append(error(page, f"[[fig:{diagram_id}]]: unknown diagram id"))
+            elif page not in [place.get("page") for place in site.diagrams[diagram_id].get("placements") or [] if place.get("slot") == "marker"]:
+                problems.append(error(page, f"[[fig:{diagram_id}]] without a 'marker' placement for this page in diagrams.json"))
+    return problems
+
+
+def _check_placement(diagram_id: str, place: dict, site: Site, lesson_markers: dict[str, set[str]], where: str) -> list[Problem]:
+    page, slot = str(place.get("page", "")), str(place.get("slot", ""))
+    label = f"placement {page} / {slot}"
+    if slot == "summary":
+        algo_id = page.removeprefix("algorithms/").removesuffix(".html")
+        ok = page.startswith("algorithms/") and algo_id in site.algorithms
+    elif slot == "intro":
+        ok = page.removesuffix(".html") in site.categories
+    elif slot.startswith("entry:"):
+        entries = (site.categories.get(page.removesuffix(".html")) or {}).get("entries", [])
+        ok = any(entry.get("id") == slot.removeprefix("entry:") for entry in entries)
+    elif slot == "marker":
+        ok = diagram_id in lesson_markers.get(page, set())
+        if not ok:
+            return [error(where, f"{label}: the lesson has no [[fig:{diagram_id}]] marker")]
+    else:
+        return [error(where, f"{label}: unknown slot (one of {', '.join(DIAGRAM_SLOTS)} or entry:<id>)")]
+    return [] if ok else [error(where, f"{label}: no such page or entry")]

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "slh-dsa-structure",
+    "title": "SLH-DSA: how one signature is built",
+    "width": 309,
+    "height": 931,
+    "caption": "From the message down to the public key: FORS signs the message digest, and a hypertree of XMSS trees, signed layer by layer with WOTS+ keys, certifies the FORS key [[AL-003]].",
+    "description": [
+      "SLH-DSA first hashes the message with a randomizer R into a digest. The digest gives the part md and the indices idx_tree and idx_leaf; the FORS few-time key at idx_tree, idx_leaf signs md with its k trees of 2^a leaves [[AL-003]].",
+      "The FORS public key is then signed by the WOTS+ one-time key at leaf idx_leaf of an XMSS tree in layer 0 of the hypertree. Each tree's root is signed by a WOTS+ key one layer up, and the root of the single top tree is the public key PK.root.",
+      "The signature is R, the FORS signature and, for each layer, a WOTS+ signature with its authentication path: 7,856 bytes for SLH-DSA-SHA2-128s [[AL-003]]."
+    ],
+    "placements": [
+      {
+        "page": "algorithms/slh-dsa.html",
+        "slot": "summary"
+      }
+    ]
+  },
+  {
+    "id": "stateful-hash-based-xmss-lms",
+    "title": "XMSS and LMS: a Merkle tree of one-time keys, and why it is stateful",
+    "width": 360,
+    "height": 930,
+    "caption": "Each leaf is a one-time key, the signer must remember which leaves are used, and the root of the tree is the public key [[AL-010]] [[AL-013]].",
+    "description": [
+      "XMSS and LMS put many one-time signing keys at the leaves of a Merkle tree whose root is the public key. Each one-time key may sign only one message: using one twice makes forging a signature on a new message feasible [[AL-010]] [[AL-013]].",
+      "So the private key keeps the index of the next unused key and updates it with every signature, and LMS requires that index to be incremented before the signature is released [[AL-013]].",
+      "A signature is the leaf index (idx in XMSS, q in LMS), the one-time signature and the authentication path, the sibling nodes that let the verifier recompute the root and compare it with the public key. XMSS adds a randomizer r, LMS type codes [[AL-010]] [[AL-013]].",
+      "In the example, key 0 is used and its leaf node is in the authentication path, key 1 signs now, and the node above keys 2 and 3 completes the path.",
+      "NIST [[std:sp-800-208]] specifies profiles of XMSS, LMS and their multi-tree variants, approves some of their parameter sets, and requires key and signature generation in hardware cryptographic modules that do not allow secret keying material to be exported, even in encrypted form [[AL-011]]."
+    ],
+    "placements": [
+      {
+        "page": "algorithms/xmss.html",
+        "slot": "summary"
+      },
+      {
+        "page": "algorithms/lms.html",
+        "slot": "summary"
+      }
+    ]
+  },
+  {
+    "id": "ml-dsa-keygen-sign-verify",
+    "title": "ML-DSA: key generation, signing with rejection sampling, verification",
+    "width": 380,
+    "height": 1397,
+    "caption": "The three algorithms of [[std:fips-204]] at a high level, with the rejection loop that is ML-DSA's most visible difference from ECDSA-style signing [[AL-002]].",
+    "description": [
+      "Key generation expands a 32-byte seed into a matrix A and two short secret vectors s1 and s2. It computes t = A·s1 + s2 and publishes the matrix seed and the high bits t1 of t as the public key [[AL-002]].",
+      "Signing hashes the formatted message M′ (M with a domain prefix and context) with a hash tr of the public key into μ. It then repeats a loop: draw a fresh mask y, commit to the high bits of A·y, derive a challenge c, and compute the response z = y + c·s1 with a hint.",
+      "If z, the low bits, c·t0 or the hint fall outside their bounds, the try is discarded, because releasing it would leak information about the private key. On average ML-DSA-44 needs 4.25 tries, ML-DSA-65 5.1 and ML-DSA-87 3.85 [[AL-002]].",
+      "Verification recomputes μ from the public key and M′, rebuilds the commitment from A·z − c·t1·2^d and the hint, and accepts only if z is short enough and the challenge hash matches [[AL-002]]."
+    ],
+    "placements": [
+      {
+        "page": "algorithms/ml-dsa.html",
+        "slot": "summary"
+      }
+    ]
+  },
+  {
+    "id": "ml-kem-keygen-encaps-decaps",
+    "title": "ML-KEM: key generation, encapsulation, decapsulation",
+    "width": 332,
+    "height": 505,
+    "caption": "One message each way leaves both sides with the same 32-byte secret; a ciphertext that does not re-encrypt correctly gets a pseudorandom key instead (implicit rejection) [[AL-001]].",
+    "description": [
+      "Alice generates an encapsulation key ek, which she sends, and a decapsulation key dk, which she keeps. Bob checks ek, picks a random m, and derives the shared secret K and the encryption randomness r from m and a hash of ek. He encrypts m into the ciphertext c, keeps K and sends c [[AL-001]].",
+      "Alice checks dk and c, decrypts c to m′, derives K′ and r′ again, and re-encrypts m′. If the result differs from c, she returns a pseudorandom key J(z ‖ c) instead (implicit rejection).",
+      "If c arrived unaltered, both sides end with the same 32-byte secret. For ML-KEM-768 the encapsulation key is 1,184 bytes and the ciphertext 1,088 bytes [[AL-001]]."
+    ],
+    "placements": [
+      {
+        "page": "algorithms/ml-kem.html",
+        "slot": "summary"
+      }
+    ]
+  },
+  {
+    "id": "hybrid-key-exchange-x25519-mlkem768",
+    "title": "Hybrid key exchange: X25519 + ML-KEM-768 in TLS 1.3",
+    "width": 337,
+    "height": 625,
+    "caption": "How TLS 1.3's X25519MLKEM768 group combines an ML-KEM-768 exchange and an X25519 exchange into one 64-byte shared secret [[AL-038]].",
+    "description": [
+      "The client creates an ML-KEM-768 key pair and an ephemeral X25519 share. In one key share it sends the ML-KEM-768 encapsulation key (1,184 bytes) followed by the X25519 share (32 bytes) [[AL-038]].",
+      "The server checks the encapsulation key: [[std:fips-203]] §7.2 defines the check, and [[std:rfc-10024]] §4.2 requires it, with an abort (illegal_parameter) on failure [[AL-001]] [[AL-038]]. It encapsulates to the key, computes the X25519 secret, and replies with the ML-KEM ciphertext (1,088 bytes) followed by its own X25519 share (32 bytes).",
+      "The client decapsulates and computes the X25519 secret too. Both sides concatenate the ML-KEM secret and the X25519 secret into a 64-byte shared secret, which feeds TLS 1.3's HKDF-based key derivation [[AL-038]]."
+    ],
+    "placements": [
+      {
+        "page": "algorithms/ml-kem.html",
+        "slot": "summary"
+      }
+    ]
+  },
+  {
+    "id": "account-migration-three-paths",
+    "title": "Three ways an account moves to post-quantum signatures",
+    "width": 550,
+    "height": 521,
+    "portrait": {
+      "width": 323,
+      "height": 1205
+    },
+    "caption": "An account or coins under a classical key can move to post-quantum signatures in three ways; each path has an example from a chain on this site.",
+    "description": [
+      "The starting point is an account or coins controlled by a classical key (ECDSA, EdDSA or Schnorr). The three paths:",
+      [
+        "Same address, new key. Solana's PQ Key Registry lets a wallet register post-quantum keys now and use them after a switch, keeping its address and funds [[CH-016]] [[CH-017]]. On NEAR, ML-DSA-65 keys are live on mainnet, opt-in [[CH-001]], and Fireblocks rotated a funded account from Ed25519 [[CU-001]].",
+        "New address. The holder moves the funds to a new post-quantum output, such as Bitcoin's proposed P2MR-like output with SHRINCS leaves [[CH-071]] [[CH-073]]. [[std:bip-361]] (draft) proposes that later no coins may be sent to quantum-vulnerable outputs [[CH-074]].",
+        "Smart-account verifier. The account's own code decides which post-quantum signature it accepts: [[std:erc-4337]] post-quantum smart accounts as Ethereum's interim path [[LE-011]] [[CH-054]], and [[std:eip-8141]] (draft) with a built-in leanSPHINCS verifier [[CH-143]]."
+      ]
+    ],
+    "placements": [
+      {
+        "page": "learn/accounts-and-consensus.html",
+        "slot": "marker"
+      }
+    ]
+  },
+  {
+    "id": "harvest-vs-forgery",
+    "title": "Harvest now, decrypt later versus forgery",
+    "width": 589,
+    "height": 566,
+    "portrait": {
+      "width": 293,
+      "height": 969
+    },
+    "caption": "Decrypting later needs a recording made in the past; forging needs a key that still controls something when the attack happens.",
+    "description": [
+      "First panel: harvest now, decrypt later, a threat to secrets. Today an attacker records an encrypted session set up with elliptic-curve key exchange. Years later, with a quantum computer, the attacker recovers the key from the recording and reads the data.",
+      "So this attack needs a recorded past: traffic recorded today is already exposed, and the defence is post-quantum key exchange (ML-KEM) as early as possible [[GU-013]] [[TL-008]].",
+      "Second panel: forgery, a threat to authority. Today many public keys are already visible on chain, so the attacker's input is already collected. Later, with a quantum computer, the attacker derives the private key and signs as the owner.",
+      "That is useful only while the key still controls coins, a validator seat, a bridge or an admin role, so the defence is to move value under post-quantum signatures first. One exception: retired validator keys can sign a fake history for a node syncing from scratch, which a trusted checkpoint prevents [[LE-012]]."
+    ],
+    "placements": [
+      {
+        "page": "learn/harvest-or-forge.html",
+        "slot": "marker"
+      }
+    ]
+  },
+  {
+    "id": "ethereum-validator-key-registration",
+    "title": "Ethereum: validator post-quantum key registration (EIP-8483) and the switch at the fork (EIP-8530)",
+    "width": 355,
+    "height": 850,
+    "caption": "Why the registration goes through the withdrawal address and not through BLS, and what the fork does to validators that registered and to those that did not. Both EIPs are drafts [[CH-142]] [[CH-138]].",
+    "description": [
+      "Before the fork, a validator's withdrawal address sends the registration contract of [[std:eip-8483]] its BLS public key, 72 bytes of post-quantum material (a 36-byte leanXMSS public key and 36 bytes intended for VRF data), a proof of possession (a leanXMSS signature) and a fee [[CH-142]].",
+      "The contract verifies the proof, reverts if it is invalid, and queues the request with its sender. Once [[std:eip-8483]] is active, the queued requests are passed to the consensus layer at the end of each block.",
+      "The consensus layer checks that the sender is the validator's withdrawal address (only 0x02 credentials can register), records the key, and lets a later request replace it. Requests for 0x00 and 0x01 validators are ignored and the fee is not refunded, so the owner must switch to 0x02 first [[CH-142]].",
+      "At the [[std:eip-8530]] fork, registered validators switch to their leanXMSS key and VRF root. Validators that did not register are exited, bypassing the exit queue, and become withdrawable only after a long delay; validators with 0x00 credentials, which have no withdrawal address, have their funds locked [[CH-138]].",
+      "All Core Devs Consensus call #193 (10 December 2026) scheduled [[std:eip-8483]] for Hegotá [[CH-141]]."
+    ],
+    "placements": [
+      {
+        "page": "chains.html",
+        "slot": "entry:ethereum"
+      }
+    ]
+  },
+  {
+    "id": "ethereum-xmss-stark-aggregation",
+    "title": "Ethereum: leanXMSS signatures aggregated by STARK proofs (EIP-8530)",
+    "width": 256,
+    "height": 793,
+    "caption": "What replaces BLS aggregation in [[std:eip-8530]] (draft): each validator signs with a hash-based one-time leaf, aggregators prove the signatures with a STARK, and the block carries one proof [[CH-138]].",
+    "description": [
+      "After [[std:eip-8530]], the attesters of a committee each sign their attestation with leanXMSS, at the one-time leaf fixed by the attestation's target epoch. An aggregation committee of four validators per attestation committee publishes the aggregate with a STARK proof of the signatures behind it [[CH-138]].",
+      "The proposer merges the aggregates' proofs, or reuses one, into a single proof, so the block carries its attestations and one STARK proof and no aggregate signature. Sync committees are removed, because their signatures in every block would cost too much [[CH-138]].",
+      "Signing two messages at the same leaf lets anyone forge at that leaf, so running one key on several machines, or restoring it without its slashing-protection history, is more dangerous than with BLS [[CH-138]]."
+    ],
+    "placements": [
+      {
+        "page": "chains.html",
+        "slot": "entry:ethereum"
+      }
+    ]
+  },
+  {
+    "id": "bitcoin-pq-output-proposals",
+    "title": "Bitcoin: the main post-quantum proposals",
+    "width": 316,
+    "height": 749,
+    "caption": "The design of 7 December 2026: a P2MR-like output whose post-quantum SHRINCS leaf must always be present and whose elliptic-curve leaf may be switched off, and where the separate [[std:bip-361]] sunset fits [[CH-071]] [[CH-074]].",
+    "description": [
+      "The design published on 7 December 2026 proposes a new output type that commits to the root of a Merkle tree of scripts, like [[std:bip-360]]'s Pay-to-Merkle-Root, which has no key-path spend [[CH-071]] [[CH-073]].",
+      "Its post-quantum leaves sign with SHRINCS, a hash-based scheme, alone or in a hybrid with P-521 and optionally secp256k1. Its elliptic-curve leaves sign with P-521, optionally with secp256k1 [[CH-071]].",
+      "The elliptic-curve leaves may be disabled by a later soft fork if funds secured only by P-521 are at imminent risk, an expectation that a Tripwire enshrines. Wallets must therefore keep a SHRINCS path, so that coins stay spendable if the elliptic-curve leaves are disabled [[CH-071]].",
+      "Separately, the draft [[std:bip-361]], by other authors (the design takes no stance on freezing), would act once a post-quantum output type exists. It would first forbid sending coins to quantum-vulnerable outputs (Phase A, 160,000 blocks, about three years, after [[std:bip-361]]'s activation), then two years later encumber ECDSA and Schnorr spends with a quantum-safe rescue protocol (Phase B) [[CH-074]]."
+    ],
+    "placements": [
+      {
+        "page": "chains.html",
+        "slot": "entry:bitcoin"
+      },
+      {
+        "page": "algorithms/shrincs.html",
+        "slot": "summary"
+      }
+    ]
+  },
+  {
+    "id": "solana-pq-key-registry",
+    "title": "Solana: the PQ Key Registry (same address)",
+    "width": 312,
+    "height": 658,
+    "caption": "Derive post-quantum keys, register a commitment now, and switch only if Ed25519 is broken; the address does not change [[CH-017]].",
+    "description": [
+      "Today a Solana wallet signs with its Ed25519 key. First, the wallet derives post-quantum keys from the seed phrase it already has, possibly for several schemes such as Falcon-512, ML-DSA-44 and SLH-DSA-128s; an attack on Ed25519's curve does not reveal them [[CH-016]] [[CH-017]].",
+      "Second, it registers in a new native program a 32-byte Merkle root committing to those keys, signed with its current Ed25519 key, with a refundable deposit of about 0.0014 SOL; the commitment can be replaced or removed [[CH-017]].",
+      "If Ed25519 is never broken, no switch is needed: the registry was a safeguard and the planned transition goes ahead.",
+      "If it is broken, the chain stops accepting Ed25519, in the worst case after a coordinated halt, and validators look up the registered keys. The wallet then signs with a registered post-quantum key, keeps its address, and its funds stay where they are [[CH-017]]."
+    ],
+    "placements": [
+      {
+        "page": "chains.html",
+        "slot": "entry:solana"
+      }
+    ]
+  },
+  {
+    "id": "custody-dependencies",
+    "title": "Custody dependencies: custodian, HSM or MPC, post-quantum support, chain",
+    "width": 364,
+    "height": 577,
+    "caption": "A custodian's readiness depends on its signing back end, where HSM support ships and MPC support is still research, and on the chain. The two back ends are not exclusive: Coinbase's planned PQ-CoreKMS combines secure enclaves, secret sharing and threshold cryptography [[CU-006]], and DFNS integrates Securosys HSMs [[CU-041]].",
+    "description": [
+      "A custodian signs for its clients' accounts through a signing back end of one of two kinds; the figure draws them as alternatives, but a provider may use both.",
+      "In the first, an HSM or a cloud key-management service holds and uses the key. HSM firmware already ships ML-DSA, and on some models SLH-DSA, LMS and XMSS [[CU-011]] [[CU-014]] [[CU-016]] [[CU-025]]. Cloud KMS services do too, some at a software protection level rather than in an HSM [[CU-017]] [[CU-020]] [[CU-021]].",
+      "In the second, MPC or threshold signing, the key is split so that no single machine holds the whole key. Those protocols were built for ECDSA and EdDSA, and a new threshold protocol is needed for each post-quantum family [[CU-009]] [[CU-040]].",
+      "ML-DSA MPC has so far appeared in a simulation [[CU-003]], a pilot [[CU-032]] and a release to select design partners [[CU-030]]. NIST's IR 8214C call for threshold schemes plans an initial report around 2027 [[CU-043]] [[CU-044]].",
+      "Until threshold post-quantum signing matures, keys are expected to sign inside HSMs and enclaves instead [[CU-040]]. Either way, the chain must accept the post-quantum scheme before clients' assets can use it [[CU-009]]."
+    ],
+    "placements": [
+      {
+        "page": "custody.html",
+        "slot": "intro"
+      }
+    ]
+  }
+]

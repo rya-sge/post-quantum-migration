@@ -1,0 +1,28 @@
+@startuml custody-dependencies
+' Custody dependencies: custodian -> HSM or MPC -> post-quantum algorithm support -> chain.
+' Restated from the custody page's sources: intro (CU-009, CU-002, CU-043, CU-044), HSM rows
+' (CU-011 to CU-037), MPC rows (CU-003, CU-006, CU-030, CU-032, CU-040), CU-001, CU-041,
+' and the Learn lesson "separate dependencies" (CU-003).
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 30
+
+rectangle "**Custodian**\nsigns for its\nclients' accounts" as cust <<ext>>
+
+rectangle "**HSM or**\n**cloud KMS**\nholds and uses\nthe key" as hsm <<neutral>>
+rectangle "**MPC or**\n**threshold**\nthe key is split:\nno single machine\nholds all of it" as mpc <<neutral>>
+
+rectangle "PQ signing\n**shipping**:\nML-DSA, and on\nsome models\nSLH-DSA, LMS,\nXMSS, in HSM\nfirmware; cloud\nKMS too (some\nat a software\nprotection level)" as hsmpq <<pq>>
+rectangle "PQ signing\n**still research**:\nprotocols built\nfor ECDSA, EdDSA;\nML-DSA MPC so far\nin a simulation,\na pilot and a\nrelease to select\ndesign partners.\nNIST IR 8214C\ncall: first report\naround 2027" as mpcpq <<risk>>
+
+rectangle "**The chain** must\naccept the scheme\nbefore clients'\nassets can use it" as chain <<ext>>
+
+cust -down-> hsm
+cust -down-> mpc
+hsm -down-> hsmpq
+mpc -down-> mpcpq
+hsmpq -down-> chain
+mpcpq -down-> chain
+mpc .left.> hsm : fallback\nuntil PQ\nthreshold\nmatures
+@enduml

@@ -24,6 +24,7 @@ only, no other dependency) into `docs/`, which GitHub Pages serves.
 | Standards that become links | `data/standards.json` |
 | Terms (the "?" help) | `data/terms.json` |
 | Lessons | `content/learn/<nn>-<slug>.html` |
+| Diagrams: caption, description, placements | `data/diagrams.json` (SVG in `static/diagrams/`, PlantUML source in `diagrams/`) |
 
 The categories are `chains`, `oracles`, `bridges`, `hardware-wallets`,
 `stablecoins`, `software-wallets`, `smart-wallets`, `custody` and
@@ -103,6 +104,25 @@ that holds a nested list, and a term's `long`, an algorithm's `summary`, a
 family's `description`, a category's `legend_note` and the `stage_note`
 `text`, are paragraphs (strings) and bulleted lists (nested lists of
 strings).
+
+### Diagrams
+
+Each diagram in `data/diagrams.json` has a title, a short `caption`, a
+`description` (prose: paragraphs and bulleted lists, the full text
+alternative, shown in a `<details>` element) and its `placements`: an
+algorithm page's `summary` slot, a category page's `intro` or
+`entry:<id>` slot, or a lesson's `marker` slot, where the lesson holds
+`[[fig:<id>]]` on its own line. Every box restates a cited source (D27); the
+caption and description cite the references.
+
+The SVGs are rendered by hand from `diagrams/<id>.puml` (all include
+`_style.iuml`, the Okabe-Ito palette): `plantuml -tsvg <id>.puml`, then add
+the font fallback (replace `font-family="'DejaVu Sans'"` with
+`font-family="'DejaVu Sans', Verdana, sans-serif"`) and copy the file to
+`static/diagrams/`. A `*-portrait.puml` variant is served below 40rem. The
+build refuses an SVG whose size differs from the data, and any SVG with a
+script, an event handler, an external font or a reference to another host
+(`tests/test_diagrams.py`).
 
 ### Standards are links
 

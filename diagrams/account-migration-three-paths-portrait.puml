@@ -1,0 +1,5 @@
+@startuml account-migration-three-paths-portrait
+' Portrait variant of account-migration-three-paths.puml for narrow screens: same content, stacked.
+!$PORTRAIT = %true()
+!include account-migration-three-paths.puml
+@enduml

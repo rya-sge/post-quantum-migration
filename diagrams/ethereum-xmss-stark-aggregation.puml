@@ -1,0 +1,22 @@
+@startuml ethereum-xmss-stark-aggregation
+' Ethereum consensus signatures after EIP-8530 (Draft; site ref CH-138): leanXMSS signatures,
+' aggregated by STARK proofs instead of BLS aggregate signatures. Sections: Keys and Signatures,
+' Aggregation Committees, Attestation Proofs, Removed Features, Security Considerations.
+!include _style.iuml
+top to bottom direction
+skinparam ranksep 34
+
+rectangle "**Attesters** of one committee\neach sign the attestation with\nleanXMSS, at the one-time leaf\nfixed by its target epoch" as att <<pq>>
+rectangle "**Aggregation committee**\n(4 validators per attestation\ncommittee) publish the\naggregate with a **STARK proof**\nof the signatures behind it" as agg <<pq>>
+rectangle "**Proposer**: merges the\naggregates' proofs (or reuses\none) into a single proof" as prop <<pq>>
+rectangle "**Block**: its attestations\nand one STARK proof;\nno aggregate signature" as blk <<pq>>
+
+att -down-> agg : leanXMSS\nsignatures
+agg -down-> prop : aggregates\n+ proofs
+prop -down-> blk
+
+rectangle "Removed: sync committees\n(their signatures in every\nblock would cost too much)" as rm <<neutral>>
+rectangle "Risk: signing two messages at\nthe same leaf lets anyone forge\nat that leaf; running one key\non several machines, or\nrestoring it without its\nslashing-protection history,\nis more dangerous than\nwith BLS" as risk <<risk>>
+blk -[hidden]down-> rm
+rm -[hidden]down-> risk
+@enduml
