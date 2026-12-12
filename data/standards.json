@@ -286,5 +286,11 @@
     "name": "EIP-8502",
     "url": "https://eips.ethereum.org/EIPS/eip-8502",
     "body": "Ethereum"
+  },
+  {
+    "id": "eip-8365",
+    "name": "EIP-8365",
+    "url": "https://eips.ethereum.org/EIPS/eip-8365",
+    "body": "Ethereum"
   }
 ]

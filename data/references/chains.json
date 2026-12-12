@@ -1393,5 +1393,86 @@
     "url": "https://github.com/litecoin-project/litecoin/blob/master/src/pubkey.h",
     "kind": "code",
     "accessed": "2026-12-11"
+  },
+  {
+    "id": "CH-161",
+    "title": "The fastest path to pqai consensus: pq-orbit",
+    "publisher": "Ethlabs (Caspar Schwarz-Schilling, Francesco, Barnabé), on Ethereum Magicians",
+    "date": "2026-12-10",
+    "url": "https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718",
+    "kind": "third-party",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-162",
+    "title": "Road to pqai Ethereum - Day#6 (on X)",
+    "publisher": "Francesco (@fradamt)",
+    "date": "2026-12-10",
+    "url": "https://x.com/fradamt/status/2131170183687401652",
+    "kind": "x",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-163",
+    "title": "NU8 update",
+    "publisher": "Zcash Foundation",
+    "date": "2026-12-11",
+    "url": "https://zfnd.org/nu8-update/",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-164",
+    "title": "ZIP 280: Deployment of the NU8 Network Upgrade (Draft)",
+    "publisher": "Zcash (Jack Grigg)",
+    "date": "2026-12-04",
+    "url": "https://zips.z.cash/zip-0280",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-165",
+    "title": "NU8 brings the first post-quantum protections to Zcash (on Bluesky)",
+    "publisher": "Zcash Foundation (zfnd.org)",
+    "date": "2026-12-11",
+    "url": "https://bsky.app/profile/zfnd.org/post/3n4fnv2sb2527",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-166",
+    "title": "$30 billion in quantum-vulnerable BTC moved to safer addresses since AI warning (on X)",
+    "publisher": "Chainalysis (@chainalysis)",
+    "date": "2026-12-11",
+    "url": "https://x.com/chainalysis/status/2131451782794555822",
+    "kind": "x",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-167",
+    "title": "Aptos testnet on-chain feature flags (0x1::features::Features)",
+    "publisher": "Aptos Labs",
+    "date": "2026-12-12",
+    "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-168",
+    "title": "Aptos mainnet on-chain feature flags (0x1::features::Features)",
+    "publisher": "Aptos Labs",
+    "date": "2026-12-12",
+    "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-169",
+    "title": "New Aptos CTO sees post-quantum accounts and consensus finished in the first quarter",
+    "publisher": "TheStreet (Jackson Alton Hinkle)",
+    "date": "2026-12-10",
+    "url": "https://www.thestreet.com/crypto/innovation/new-aptos-cto-sees-post-quantum-accounts-and-consensus-finished-in-the-first-quarter",
+    "kind": "media",
+    "accessed": "2026-12-12"
   }
 ]

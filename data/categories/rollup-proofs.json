@@ -250,10 +250,10 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published by Taiko; its ZK sub-proofs (RISC Zero, SP1) are checked on Ethereum by Groth16 verifiers over {{bn254}} [[RP-018]] [[RP-019]] (searched 2026-12-09)",
+          "text": "No post-quantum plan published by Taiko. Its mainnet verifier accepts two sub-proofs, the second a ZK proof (RISC Zero or SP1), and no TEE-only pair [[RP-018]]; Taiko says each mainnet block today carries an SGX proof and an SP1 proof, and only the SP1 proof's final on-chain step uses {{bn254}} [[RP-034]] (searched 2026-12-12)",
           "refs": [
             "RP-018",
-            "RP-019"
+            "RP-034"
           ]
         }
       },
@@ -262,11 +262,24 @@
         "bn254"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-12)",
         "refs": []
       },
-      "details": [],
-      "as_of": "2026-12-09",
+      "details": [
+        {
+          "text": "Taiko says its own contracts (the inbox, bridge and vaults) do not use BN254 [[RP-034]]",
+          "refs": [
+            "RP-034"
+          ]
+        },
+        {
+          "text": "The ZK verifiers in Taiko's layer-1 contracts check Groth16 proofs over BN254 [[RP-019]]",
+          "refs": [
+            "RP-019"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12",
       "rollup_stage": {
         "stage": 0,
         "label": "Full training wheels",

@@ -540,16 +540,19 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "AIP-137 on devnet [[CH-023]]; a one-week governance vote announced, mainnet possibly before end-2026 (media) [[CH-024]]",
+          "text": "AIP-137 enabled on testnet, not on mainnet (on-chain feature flag 107, read 12 Dec 2026) [[CH-167]] [[CH-168]]; a one-week governance vote announced, mainnet possibly before end-2026 (media) [[CH-024]]",
           "refs": [
-            "CH-023",
+            "CH-167",
+            "CH-168",
             "CH-024"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "No published consensus plan found in Aptos sources; a Q1 2027 target is reported by media only (searched 2026-12-10)",
-          "refs": []
+          "text": "No published consensus plan found in Aptos sources; the new Aptos Labs CTO told TheStreet he hopes to finish post-quantum accounts and consensus by Q1 (media) [[CH-169]] (searched 2026-12-12)",
+          "refs": [
+            "CH-169"
+          ]
         }
       },
       "schemes": [
@@ -573,8 +576,10 @@
           ]
         },
         {
-          "text": "On-chain feature flag 107 is enabled on devnet only (disabled on testnet and mainnet as of 3 Dec 2026); no deployment date [[CH-025]]",
+          "text": "On-chain feature flag 107 is enabled on testnet and disabled on mainnet (read 12 Dec 2026); on 3 Dec it was enabled on devnet only; no deployment date [[CH-167]] [[CH-168]] [[CH-025]]",
           "refs": [
+            "CH-167",
+            "CH-168",
             "CH-025"
           ]
         },
@@ -602,7 +607,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-10"
+      "as_of": "2026-12-12"
     },
     {
       "id": "xrp-ledger",
@@ -1103,10 +1108,12 @@
       "layers": {
         "accounts": {
           "level": "partial",
-          "text": "Ironwood recoverable pool live [[CH-050]]; NU8 with Bonsai (SPHINCS-based) transparent addresses on testnet about 11 Dec; holder vote above 99.8% (media) [[CH-051]]",
+          "text": "Ironwood recoverable pool live [[CH-050]]; NU8 (ZIP 280) activated on Testnet, adding post-quantum transparent addresses secured by the hash-based Bonsai signature scheme; the Mainnet activation height is not set, and the Zcash Foundation targets Mainnet activation for the following week [[CH-163]] [[CH-164]] [[CH-165]]",
           "refs": [
             "CH-050",
-            "CH-051"
+            "CH-163",
+            "CH-164",
+            "CH-165"
           ]
         },
         "consensus": {
@@ -1119,12 +1126,13 @@
         "hash-based-other"
       ],
       "today": [],
-      "params": "Bonsai (SPHINCS-based, hash-based); ZIP 2005 quantum recoverability",
+      "params": "Bonsai (hash-based, ZIP 274); ZIP 2005 quantum recoverability",
       "milestone": {
-        "text": "NU8 on testnet about 11 Dec 2026; mainnet height not set [[CH-051]]",
-        "date": "2026-12-11",
+        "text": "NU8 activated on Testnet (height 4,726,000); Mainnet activation targeted for the week after 11 Dec 2026, height not yet set [[CH-164]] [[CH-165]]",
+        "date": "2026-12",
         "refs": [
-          "CH-051"
+          "CH-164",
+          "CH-165"
         ]
       },
       "details": [
@@ -1152,13 +1160,20 @@
           "refs": []
         },
         {
-          "text": "Update 8 Dec: an independent holder vote (non-binding; ZODL supports the substance) backed by more than 99.8%: SPHINCS-based Bonsai signatures for transparent transactions, pausing Ironwood if exploited, stopping Sapling deposits. NU8 (Bonsai transparent addresses) expected on testnet at block 4,726,000 on 11 Dec; no mainnet height yet (media) [[CH-051]]",
+          "text": "Update 8 Dec: an independent holder vote (non-binding; ZODL supports the substance) backed by more than 99.8%: Bonsai signatures for transparent transactions, pausing Ironwood if exploited, stopping Sapling deposits (media) [[CH-051]]",
           "refs": [
             "CH-051"
           ]
+        },
+        {
+          "text": "NU8 also stops new value from entering the Sapling pool (funds already there can still move out), introduces version 7 transactions and prepares a post-quantum shielded pool [[CH-163]] [[CH-164]]",
+          "refs": [
+            "CH-163",
+            "CH-164"
+          ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-12"
     },
     {
       "id": "ethereum",
@@ -1174,12 +1189,13 @@
         },
         "consensus": {
           "level": "partial",
-          "text": "pq-devnets ({{xmss}} + leanVM); a consensus-layer path for Q1 2027 being explored [[CH-055]] [[CH-054]]; [[std:eip-8530]] (Draft, 3 Dec) specifies the switch from BLS to leanXMSS, with STARK proofs in place of aggregate signatures [[CH-138]]; validator key registration ([[std:eip-8483]]) scheduled for Hegotá on 10 Dec [[CH-141]]",
+          "text": "pq-devnets ({{xmss}} + leanVM); a consensus-layer path for Q1 2027 being explored [[CH-055]] [[CH-054]]; [[std:eip-8530]] (Draft, 3 Dec) specifies the switch from BLS to leanXMSS, with STARK proofs in place of aggregate signatures [[CH-138]]; validator key registration ([[std:eip-8483]]) scheduled for Hegotá on 10 Dec [[CH-141]]; Ethlabs' pq-orbit proposal (10 Dec), which the EF lists as an Ecosystem item, targets a post-quantum consensus layer in Q1 2027 without leanVM aggregation, with a capped, rotating attester set [[CH-161]] [[CH-141]]",
           "refs": [
             "CH-055",
             "CH-054",
             "CH-138",
-            "CH-141"
+            "CH-141",
+            "CH-161"
           ]
         }
       },
@@ -1190,7 +1206,7 @@
         "ecdsa-secp256k1",
         "bls12-381"
       ],
-      "params": "leanSPHINCS (accounts), leanXMSS (validators), aggregated with leanVM",
+      "params": "leanSPHINCS (accounts); leanXMSS (validators), aggregated with leanVM, or unaggregated with a capped attester set in the pq-orbit proposal",
       "milestone": {
         "text": "Hegotá on mainnet Q1 2027, favoured by the EF [[CH-054]]",
         "date": "2027-03",
@@ -1235,9 +1251,28 @@
           ]
         },
         {
-          "text": "[[std:eip-8483]] (Draft): the execution address in a validator's withdrawal credentials commits post-quantum material for the validator, a leanXMSS public key with a proof of possession, so the key is bound before BLS can no longer be trusted; All Core Devs Consensus call #193 (10 Dec) scheduled it for Hegotá [[CH-142]] [[CH-141]]",
+          "text": "[[std:eip-8483]] (Draft): the execution address in a validator's withdrawal credentials commits post-quantum material for the validator, a leanXMSS public key with a proof of possession, so the key is bound before BLS can no longer be trusted; All Core Devs Consensus call #193 (10 Dec) scheduled it for Hegotá, together with [[std:eip-8365]], which stops new BLS withdrawal credentials [[CH-142]] [[CH-141]]",
           "refs": [
             "CH-142",
+            "CH-141"
+          ]
+        },
+        {
+          "text": "pq-orbit (Ethlabs: Caspar Schwarz-Schilling, Francesco and Barnabé, 10 Dec 2026): validators sign with leanXMSS, about 2.2 KB against 96 bytes for BLS, without aggregation, so only a capped set of attesters votes each epoch (preliminary 8,000 to 16,000): the largest validators every epoch, the others in rotation; every validator still proposes [[CH-161]]",
+          "refs": [
+            "CH-161"
+          ]
+        },
+        {
+          "text": "Its stated trade-off is lower economic security until stake consolidates; Ethlabs says Ethereum should commit to pq-orbit now as the primary path, with full participation through leanVM later [[CH-161]]. Francesco (@fradamt) says the consensus-layer call (ACDC) has discussed it [[CH-162]]",
+          "refs": [
+            "CH-161",
+            "CH-162"
+          ]
+        },
+        {
+          "text": "Hegotá's final scope is due to be decided at All Core Devs Execution call #251 on 17 Dec [[CH-141]]",
+          "refs": [
             "CH-141"
           ]
         },
@@ -1279,7 +1314,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "base",
@@ -1726,6 +1761,12 @@
           "text": "Exposure is concentrated in P2PK outputs (including Satoshi-era coins), reused addresses and Taproot outputs. On 3 Dec 2026, six 50 BTC mining rewards from Dec 2009 - Jan 2010 (300 BTC) moved from P2PK to new script-hash outputs and have not moved since, consistent with an owner upgrading custody rather than a sale [[CH-075]]",
           "refs": [
             "CH-075"
+          ]
+        },
+        {
+          "text": "Chainalysis (11 Dec, third party): after the NSA's 2 Dec warning, more than 610,000 transactions moved over $30 billion out of addresses with exposed public keys, cutting their share of all bitcoin from 35.9% to 33%; about $1 billion of it had not moved in 10 years [[CH-166]]",
+          "refs": [
+            "CH-166"
           ]
         },
         {
