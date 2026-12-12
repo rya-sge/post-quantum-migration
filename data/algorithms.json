@@ -17,7 +17,8 @@
     "refs": [
       "AL-001",
       "AL-038",
-      "AL-039"
+      "AL-039",
+      "AL-097"
     ],
     "classical": false,
     "security": [
@@ -52,6 +53,65 @@
         "finding": "Ledger Donjon recovered secret-key coefficients of an unprotected open-source ML-KEM implementation on a Cortex-M4 microcontroller from about 40 electromagnetic traces, a physical side channel on an unmasked implementation, not a weakness of the scheme.",
         "refs": [
           "AL-061"
+        ]
+      }
+    ],
+    "kem_sizes": [
+      {
+        "scheme": "X25519",
+        "set": "X25519 (Curve25519)",
+        "kind": "classical",
+        "category": "about 128 bits",
+        "public_key": 32,
+        "ciphertext": 32,
+        "shared_secret": 32,
+        "note": "Inputs and outputs are 32-byte strings; the ciphertext column is the other party's 32-byte public value, and the security level is \"slightly under the standard 128-bit level\" [[AL-097]].",
+        "refs": [
+          "AL-097"
+        ]
+      },
+      {
+        "set": "ML-KEM-512",
+        "category": 1,
+        "public_key": 800,
+        "ciphertext": 768,
+        "shared_secret": 32,
+        "note": "Sizes from Table 3 of [[std:fips-203]]; category from its section 8 [[AL-001]].",
+        "refs": [
+          "AL-001"
+        ]
+      },
+      {
+        "set": "ML-KEM-768",
+        "category": 3,
+        "public_key": 1184,
+        "ciphertext": 1088,
+        "shared_secret": 32,
+        "refs": [
+          "AL-001"
+        ]
+      },
+      {
+        "set": "ML-KEM-1024",
+        "category": 5,
+        "public_key": 1568,
+        "ciphertext": 1568,
+        "shared_secret": 32,
+        "refs": [
+          "AL-001"
+        ]
+      },
+      {
+        "scheme": "X25519MLKEM768",
+        "set": "X25519MLKEM768 (TLS 1.3 hybrid)",
+        "kind": "hybrid",
+        "category": "not stated",
+        "public_key": 1216,
+        "ciphertext": 1120,
+        "shared_secret": 64,
+        "note": "The client share is 1,216 bytes (1,184 for ML-KEM, 32 for X25519), the server share 1,120 bytes (1,088 and 32), and the shared secret the 64-byte concatenation of both secrets [[AL-038]].",
+        "refs": [
+          "AL-038"
         ]
       }
     ]
@@ -351,7 +411,8 @@
     "summary": "HQC is a key-encapsulation mechanism that NIST selected as a backup to ML-KEM [[AL-008]]. Its security rests on decoding random quasi-cyclic codes, a different mathematical family from lattices, so a break of ML-KEM would not carry over [[AL-008]] [[AL-009]]. Its keys and ciphertexts are larger than ML-KEM's [[AL-009]]. No blockchain uses it yet.",
     "refs": [
       "AL-008",
-      "AL-009"
+      "AL-009",
+      "AL-069"
     ],
     "classical": false,
     "security": [
@@ -380,6 +441,39 @@
           "AL-069"
         ]
       }
+    ],
+    "kem_sizes": [
+      {
+        "set": "HQC-1",
+        "category": 1,
+        "public_key": 2241,
+        "ciphertext": 4433,
+        "shared_secret": 32,
+        "note": "Encapsulation key, ciphertext and shared key sizes from Table 6 of the HQC specification of 22 Aug 2025 [[AL-069]].",
+        "refs": [
+          "AL-069"
+        ]
+      },
+      {
+        "set": "HQC-3",
+        "category": 3,
+        "public_key": 4514,
+        "ciphertext": 8978,
+        "shared_secret": 32,
+        "refs": [
+          "AL-069"
+        ]
+      },
+      {
+        "set": "HQC-5",
+        "category": 5,
+        "public_key": 7237,
+        "ciphertext": 14421,
+        "shared_secret": 32,
+        "refs": [
+          "AL-069"
+        ]
+      }
     ]
   },
   {
@@ -391,8 +485,8 @@
     "family": "hash-based",
     "use": "signature (stateful)",
     "sizes": {
-      "XMSS-SHA2_10_256": "public key 64 B (68 B with its type code), signature 2,500 B, 2^10 signatures per key",
-      "XMSS-SHA2_20_256": "public key 64 B (68 B with its type code), signature 2,820 B, 2^20 signatures per key"
+      "XMSS-SHA2_10_256": "public key not printed in the standard (formula in the note above); signature 2,500 B; 2^10 signatures per key",
+      "XMSS-SHA2_20_256": "public key not printed in the standard (formula in the note above); signature 2,820 B; 2^20 signatures per key"
     },
     "signature_sizes": [
       {
@@ -466,7 +560,7 @@
     "family": "hash-based",
     "use": "signature (stateful)",
     "sizes": {
-      "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8": "public key 56 B, signature 1,452 B, 2^10 signatures per key"
+      "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8": "public key and signature not printed in the standard (formulas in the note above); 2^10 signatures per key"
     },
     "signature_sizes": [
       {
@@ -476,7 +570,7 @@
         "signature": "not printed",
         "per_key": 1024,
         "stateful": true,
-        "note": "[[std:rfc-8554]] gives the LMS sizes only as formulas: public key 24 + m bytes, signature 12 + n(p + 1) + m·h bytes; for LMOTS_SHA256_N32_W8 its Table 1 gives p = 34 [[AL-013]]. That is 56 B and 1,452 B here, 1,772 B for H20. W8 is shown as an example, not a recommendation: it gives the smallest LMS signature at the highest signing cost. Category of LMS with SHA-256 [[AL-024]].",
+        "note": "[[std:rfc-8554]] gives the LMS sizes only as formulas: public key 24 + m bytes, signature 12 + n(p + 1) + m·h bytes; for LMOTS_SHA256_N32_W8 its Table 1 gives p = 34 [[AL-013]]. W8 is shown as an example, not a recommendation: it gives the smallest LMS signature at the highest signing cost. Category of LMS with SHA-256 [[AL-024]].",
         "refs": [
           "AL-013",
           "AL-024"
@@ -637,8 +731,8 @@
     "family": "hash-based",
     "use": "signature",
     "sizes": {
-      "Lamport one-time": "about 8 KB signature and 16 KB public key at 256-bit hashes (one use per key)",
-      "WOTS+ (n = 32, w = 16)": "signature 2,144 B (67 chain values of 32 B), one use per key",
+      "Lamport one-time": "one use per key; no size is printed in the sources cited on this page",
+      "WOTS+ (n = 32, w = 16)": "a signature of len = 67 chain values of n = 32 bytes each, per [[std:rfc-8391]] (WOTSP-SHA2_256); one use per key",
       "others": "depend on the design; see each chain's page"
     },
     "summary": "This group collects hash-based signatures that are not XMSS, LMS, SLH-DSA or SHRINCS: one-time schemes such as Lamport and Winternitz (WOTS+), and chain-specific variants such as Zcash's Bonsai [[AL-040]], Ethereum's leanSPHINCS and leanXMSS [[AL-041]], and Solana's Ax, modelled on XMSS [[AL-042]]. The one-time building blocks are surveyed in [[AL-014]]. All rest only on the security of a hash function [[AL-010]]. One-time schemes must never sign twice with the same key, so they are used for single spends, vaults or as building blocks of larger trees [[AL-010]]. The parameters of each variant are on the chain's own page.",
@@ -1029,7 +1123,7 @@
     "sizes": {
       "G1 point": "64 B (uncompressed encoding of [[std:eip-196]])",
       "G2 point": "128 B",
-      "Groth16 proof": "256 B (two G1 points and one G2 point)"
+      "Groth16 proof": "two G1 points and one G2 point"
     },
     "summary": "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-029]] [[AL-030]]. It was designed for about 128-bit security, but advances in the number field sieve (the extended tower variant) lowered its classical security estimate to about 100 bits (100 to 103 bits depending on the cost model; 110 bits in an older estimate) [[AL-031]] [[AL-045]] [[AL-046]]. A 2023 survey puts the discrete logarithm in the target field at about 2^103 for Ethereum's own curve parameter [[AL-079]]. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers, without publishing the reason or a cost estimate [[AL-032]]. For a SNARK curve the risk is forged proofs: Shor's algorithm on a large enough quantum computer would recover the secret behind the proof system's public setup, letting an attacker produce proofs that verify for false statements [[AL-021]] [[AL-046]]. Groth16 proofs themselves reveal nothing, but in Tornado Cash a quantum attacker able to compute discrete logarithms on its commitment curve (Baby Jubjub, built over BN254's scalar field) could link past deposits to withdrawals; a 2026 analysis estimates that a simple version of this attack shrinks the anonymity set about sevenfold [[AL-080]].",
     "refs": [

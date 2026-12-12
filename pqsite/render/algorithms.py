@@ -39,6 +39,7 @@ def _index_page(site: Site) -> str:
         "what a quantum computer does to the scheme, and which projects use it, taken from the status data.</p>",
         _assumptions_link(site, ctx, "What each classical scheme rests on, with its published security levels"),
         _sizes_compared(site, ctx),
+        _kem_sizes_compared(site, ctx),
         "<h2>Post-quantum</h2>",
         _family_groups(post_quantum, site, ctx),
         '<h2 id="classical">Classical schemes being replaced</h2>',
@@ -90,6 +91,67 @@ def _sizes_compared(site: Site, ctx: PageContext) -> str:
         + '\n<div class="table-scroll"><table class="sizes-compared">'
         f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
     )
+
+
+# --- key-exchange (KEM) sizes (the person's "key sizes for the different algorithms", 2026-12-12) ----------
+
+X25519_PUBLIC_KEY_BYTES = 32  # the baseline of the ratio column: X25519's 32-byte public value
+KEM_KIND_ORDER = {"classical": 0, "post-quantum": 1, "hybrid": 2}
+KEM_INTRO = (
+    "Encapsulation (public) key, ciphertext and shared-secret sizes in bytes, each as the cited standard or "
+    "specification gives it. In X25519 key exchange each side sends a 32-byte public value; the ratio compares each "
+    f"encapsulation key with that {X25519_PUBLIC_KEY_BYTES}-byte value. For post-quantum schemes the level is NIST's category, as above."
+)
+
+
+def kem_rows(site: Site) -> list[tuple[str, dict, dict]]:
+    """Every `kem_sizes` row as (algorithm id, algorithm, row): classical first, then post-quantum, then hybrid."""
+    rows = [(algo_id, algorithm, row) for algo_id, algorithm in site.algorithms.items()
+            for row in algorithm.get("kem_sizes") or [] if isinstance(row, dict)]
+    return sorted(rows, key=lambda item: KEM_KIND_ORDER.get(item[2].get("kind", "post-quantum"), 1))
+
+
+def _kem_sizes_compared(site: Site, ctx: PageContext) -> str:
+    rows = kem_rows(site)
+    if not rows:
+        return ""
+    head = "".join(f'<th scope="col">{label}</th>' for label in (
+        "Scheme", "Parameter set", "Security level", "Encapsulation (public) key (bytes)", "Ciphertext (bytes)",
+        "Shared secret (bytes)", f"Key vs X25519 ({X25519_PUBLIC_KEY_BYTES} B)"))
+    body = "".join(_kem_row(algo_id, algorithm, row, site, ctx, scheme_column=True) for algo_id, algorithm, row in rows)
+    return (
+        '<h2 id="kem-sizes">Key exchange (KEM) sizes</h2>\n'
+        f"<p>{text(KEM_INTRO, site, ctx)}</p>"
+        + '\n<div class="table-scroll"><table class="sizes-compared">'
+        f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+    )
+
+
+def _kem_row(algo_id: str, algorithm: dict, row: dict, site: Site, ctx: PageContext, scheme_column: bool) -> str:
+    cells = []
+    if scheme_column:
+        if row.get("kind") == "classical":
+            name = esc(row.get("scheme", ""))
+        else:
+            label = row.get("scheme") or algorithm.get("name", algo_id)
+            name = f'<a href="{ctx.link(f"algorithms/{esc(algo_id)}.html")}">{esc(label)}</a>'
+        cells.append(f'<th scope="row">{name}</th>')
+        cells.append(f"<td>{_set_cell(row, site, ctx)}</td>")
+    else:
+        cells.append(f'<th scope="row">{_set_cell(row, site, ctx)}</th>')
+    public_key = row.get("public_key")
+    ratio = ""
+    if isinstance(public_key, int) and not isinstance(public_key, bool):
+        shown = f"{public_key / X25519_PUBLIC_KEY_BYTES:,.1f}"
+        ratio = "×" + (shown.rstrip("0").rstrip(".") if "." in shown else shown)
+    cells += [
+        f"<td>{level_text(row)}</td>",
+        f'<td class="num">{_bytes(public_key)}</td>',
+        f'<td class="num">{_bytes(row.get("ciphertext"))}</td>',
+        f'<td class="num">{_bytes(row.get("shared_secret"))}</td>',
+        f'<td class="num">{ratio}</td>',
+    ]
+    return f"<tr>{''.join(cells)}</tr>"
 
 
 def _size_row(algo_id: str, algorithm: dict, row: dict, site: Site, ctx: PageContext) -> str:
@@ -255,9 +317,21 @@ def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:
     """The structured `signature_sizes` (the same rows as the index table, D37), then the free-text notes."""
     sizes = algorithm.get("sizes") or {}
     structured = [row for row in algorithm.get("signature_sizes") or [] if isinstance(row, dict)]
-    if not sizes and not structured:
+    kem = [row for row in algorithm.get("kem_sizes") or [] if isinstance(row, dict)]
+    if not sizes and not structured and not kem:
         return ""
     parts = ['<h2 id="sizes">Sizes</h2>']
+    if kem:
+        head = "".join(f'<th scope="col">{label}</th>' for label in (
+            "Parameter set", "Security level", "Encapsulation (public) key (bytes)", "Ciphertext (bytes)",
+            "Shared secret (bytes)", f"Key vs X25519 ({X25519_PUBLIC_KEY_BYTES} B)"))
+        body = "".join(_kem_row("", algorithm, row, site, ctx, scheme_column=False) for row in kem)
+        link = f'<a href="{ctx.link("algorithms/index.html")}#kem-sizes">all key-exchange schemes compared</a>'
+        parts.append(f'<div class="table-scroll"><table class="sizes-compared"><thead><tr>{head}</tr></thead>'
+                     f"<tbody>{body}</tbody></table></div>\n<p>See also {link}.</p>")
+        structured_or_kem = True
+    else:
+        structured_or_kem = bool(structured)
     if structured:
         head = "".join(f'<th scope="col">{label}</th>' for label in (
             "Parameter set", "Security level", "Public key (bytes)", "Signature (bytes)",
@@ -275,7 +349,7 @@ def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:
         rows = "".join(f'<tr><th scope="row">{text(label, site, ctx)}</th><td>{text(value, site, ctx)}</td></tr>'
                        for label, value in sizes.items())
         parts.append(
-            ('<h3>Notes on sizes</h3>\n' if structured else "")
+            ('<h3>Notes on sizes</h3>\n' if structured_or_kem else "")
             + '<div class="table-scroll"><table class="sizes">'
             '<thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead>'
             f"<tbody>{rows}</tbody></table></div>"

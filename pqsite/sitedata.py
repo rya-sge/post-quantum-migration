@@ -211,6 +211,7 @@ class Site:
         problems += _check_quantum(self)
         problems += _check_assumptions(self)
         problems += _check_signature_sizes(self)
+        problems += _check_kem_sizes(self)
         return problems
 
     def users_of(self, algo_id: str) -> list[tuple[str, dict]]:
@@ -914,6 +915,51 @@ def _check_signature_sizes(site: Site) -> list[Problem]:
             continue
         for index, row in enumerate(rows):
             problems += _check_size_row(row, f"{where}[{index}]", site)
+    return problems
+
+
+KEM_KINDS = ("classical", "post-quantum", "hybrid")
+
+
+def _check_kem_sizes(site: Site) -> list[Problem]:
+    """An algorithm's optional `kem_sizes`: integer byte sizes > 0 (key, ciphertext, shared secret), a level, cited.
+
+    A classical or hybrid row names its scheme (`scheme`); a hybrid's level may be "not stated" by its source."""
+    problems = []
+    for algo_id, algorithm in site.algorithms.items():
+        rows = algorithm.get("kem_sizes")
+        if rows is None:
+            continue
+        where = f"algorithms.json#{algo_id} kem_sizes"
+        if not isinstance(rows, list) or not rows:
+            problems.append(error(where, "is not a non-empty list"))
+            continue
+        for index, row in enumerate(rows):
+            here = f"{where}[{index}]"
+            if not isinstance(row, dict):
+                problems.append(error(here, "not an object"))
+                continue
+            kind = row.get("kind", "post-quantum")
+            if kind not in KEM_KINDS:
+                problems.append(error(here, f"kind {kind!r} is not one of {KEM_KINDS}"))
+            if kind != "post-quantum" and not (isinstance(row.get("scheme"), str) and row["scheme"].strip()):
+                problems.append(error(here, "a classical or hybrid row must name its scheme"))
+            if not (isinstance(row.get("set"), str) and row["set"].strip()):
+                problems.append(error(here, "no parameter set name"))
+            category = row.get("category")
+            if not ((isinstance(category, int) and not isinstance(category, bool) and category in SIGNATURE_CATEGORIES)
+                    or (isinstance(category, str) and CLASSICAL_LEVEL.match(category))
+                    or (kind == "hybrid" and category == "not stated")):
+                problems.append(error(here, f"category {category!r} is not 1, 2, 3, 5 or a level such as '128 bits'"))
+            for key in ("public_key", "ciphertext", "shared_secret"):
+                if not _is_positive_int(row.get(key)):
+                    problems.append(error(here, f"{key} is not an integer number of bytes > 0: {row.get(key)!r}"))
+            refs = row.get("refs")
+            if not (isinstance(refs, list) and refs):
+                problems.append(error(here, "cites no reference"))
+            else:
+                problems += [error(here, f"reference {ref_id!r} is not in references/algorithms.json")
+                             for ref_id in refs if ref_id in site.refs and site.ref_files[ref_id] != "algorithms"]
     return problems
 
 
