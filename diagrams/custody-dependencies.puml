@@ -14,7 +14,7 @@ rectangle "**HSM or**\n**cloud KMS**\nholds and uses\nthe key" as hsm <<neutral>
 rectangle "**MPC or**\n**threshold**\nthe key is split:\nno single machine\nholds all of it" as mpc <<neutral>>
 
 rectangle "PQ signing\n**shipping**:\nML-DSA, and on\nsome models\nSLH-DSA, LMS,\nXMSS, in HSM\nfirmware; cloud\nKMS too (some\nat a software\nprotection level)" as hsmpq <<pq>>
-rectangle "PQ signing\n**still research**:\nprotocols built\nfor ECDSA, EdDSA;\nML-DSA MPC so far\nin a simulation,\na pilot and a\nrelease to select\ndesign partners.\nNIST IR 8214C\ncall: first report\naround 2027" as mpcpq <<risk>>
+rectangle "PQ signing\n**still limited**:\nprotocols built\nfor ECDSA, EdDSA;\nML-DSA MPC so far\nin a simulation,\na pilot and a\nrelease to select\ndesign partners.\nNIST IR 8214C\ncall: first report\naround 2027" as mpcpq <<risk>>
 
 rectangle "**The chain** must\naccept the scheme\nbefore clients'\nassets can use it" as chain <<ext>>
 

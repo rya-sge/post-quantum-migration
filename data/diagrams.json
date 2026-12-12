@@ -229,7 +229,7 @@
     "title": "Custody dependencies: custodian, HSM or MPC, post-quantum support, chain",
     "width": 364,
     "height": 577,
-    "caption": "A custodian's readiness depends on its signing back end, where HSM support ships and MPC support is still research, and on the chain. The two back ends are not exclusive: Coinbase's planned PQ-CoreKMS is to combine secure enclaves, secret sharing and threshold cryptography [[CU-006]], and DFNS integrates Securosys HSMs [[CU-041]].",
+    "caption": "A custodian's readiness depends on its signing back end, where HSM support ships and MPC support is still limited to a simulation, a pilot and a release to select design partners [[CU-003]] [[CU-032]] [[CU-030]], and on the chain. The two back ends are not exclusive: Coinbase's planned PQ-CoreKMS is to combine secure enclaves, secret sharing and threshold cryptography [[CU-006]], and DFNS integrates Securosys HSMs [[CU-041]].",
     "description": [
       "A custodian signs for its clients' accounts through a signing back end of one of two kinds; the figure draws them as alternatives, but a provider may use both.",
       "In the first, an HSM or a cloud key-management service holds and uses the key. HSM firmware already ships ML-DSA, and on some models SLH-DSA, LMS and XMSS [[CU-011]] [[CU-014]] [[CU-016]] [[CU-025]]. Cloud KMS services do too, some at a software protection level rather than in an HSM [[CU-017]] [[CU-020]] [[CU-021]].",
