@@ -21,6 +21,9 @@
       "id": "binance",
       "name": "Binance",
       "url": "https://www.binance.com",
+      "channels": {
+        "blog": "https://www.binance.com/en/blog"
+      },
       "kind": "centralised exchange",
       "layers": {
         "infrastructure": {
@@ -284,6 +287,9 @@
       "id": "gemini",
       "name": "Gemini",
       "url": "https://www.gemini.com",
+      "channels": {
+        "blog": "https://www.gemini.com/blog"
+      },
       "kind": "centralised exchange",
       "layers": {
         "infrastructure": {
@@ -316,6 +322,9 @@
       "id": "mexc",
       "name": "MEXC",
       "url": "https://www.mexc.com",
+      "channels": {
+        "blog": "https://www.mexc.com/announcements"
+      },
       "kind": "centralised exchange",
       "layers": {
         "infrastructure": {
@@ -411,6 +420,9 @@
       "id": "kucoin",
       "name": "KuCoin",
       "url": "https://www.kucoin.com",
+      "channels": {
+        "blog": "https://www.kucoin.com/blog"
+      },
       "kind": "centralised exchange",
       "layers": {
         "infrastructure": {
@@ -512,6 +524,9 @@
       "id": "coinbase",
       "name": "Coinbase",
       "url": "https://www.coinbase.com",
+      "channels": {
+        "x": "@coinbase"
+      },
       "kind": "centralised exchange (the custody business has its own row)",
       "layers": {
         "infrastructure": {

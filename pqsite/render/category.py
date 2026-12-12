@@ -29,6 +29,7 @@ LEVEL_SORT = {level: position for position, level in enumerate(LEGEND, start=1)}
 STAGE_HEADING = "Rollup stage (ETHBEAT)"  # only on a category with a `stage_note`
 RANK_CHAINS = "chains"  # the one category ranked by market cap (#D5)
 CMC_ATTRIBUTION_URL = "https://coinmarketcap.com/"
+X_PROFILE = "https://x.com/"  # a row's `channels.x` handle links here (N5)
 
 
 def render(site: Site) -> dict[str, str]:
@@ -297,8 +298,20 @@ def _entry_details(entry: dict, site: Site, ctx: PageContext) -> str:
     return (
         f'<section class="entry" id="e-{esc(entry.get("id", ""))}">'
         f'<h3>{esc(entry.get("name", ""))}</h3>'
-        f'<p class="as-of">As of {time_tag(entry.get("as_of", ""))}.</p>{listing}</section>'
+        f'<p class="as-of">As of {time_tag(entry.get("as_of", ""))}.</p>{_channels(entry)}{listing}</section>'
     )
+
+
+def _channels(entry: dict) -> str:
+    """The row's own X account and blog, as text links (N5 "verified only, per row"; #D46: no logos)."""
+    channels = entry.get("channels") or {}
+    links = []
+    if channels.get("x"):
+        handle = channels["x"]
+        links.append("X " + external_link(X_PROFILE + handle.removeprefix("@"), esc(handle)))
+    if channels.get("blog"):
+        links.append(external_link(channels["blog"], "Blog"))
+    return f'<p class="channels">Channels: {" · ".join(links)}</p>' if links else ""
 
 
 def _item_list(heading: str, anchor: str, items: list[dict], site: Site, ctx: PageContext) -> str:

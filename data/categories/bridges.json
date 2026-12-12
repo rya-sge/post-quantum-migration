@@ -18,6 +18,7 @@
       "id": "layerzero",
       "name": "LayerZero",
       "url": "https://layerzero.network",
+      "channels": {"x": "@LayerZero_Core", "blog": "https://layerzero.network/blog"},
       "kind": "Configurable verifier networks (DVNs); Zero guardians",
       "layers": {
         "status": {"level": "planned", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report {{ml-dsa}} guardian signatures and a 5 Feb 2027 date (see details); no LayerZero primary source for either found (searched 2026-12-11). The {{dvn}} path is not detailed.", "refs": ["OR-018"]}
@@ -38,6 +39,7 @@
       "id": "chainlink",
       "name": "Chainlink CCIP",
       "url": "https://chain.link/cross-chain",
+      "channels": {"x": "@chainlink", "blog": "https://chain.link/blog"},
       "kind": "Chainlink DONs + risk management network",
       "layers": {
         "status": {"level": "planned", "text": "7 Dec 2026: platform-wide {{hybrid-signature|hybrid}} post-quantum rollout set for 2027; CCIP not itemised separately and no algorithm named [[BR-006]].", "refs": ["BR-006"]}
@@ -55,6 +57,7 @@
       "id": "circle-cctp",
       "name": "Circle CCTP",
       "url": "https://www.circle.com/cross-chain-transfer-protocol",
+      "channels": {"x": "@circle", "blog": "https://www.circle.com/blog"},
       "kind": "Issuer attestation (Circle attestation service)",
       "layers": {
         "status": {"level": "planned", "text": "4 Dec 2026: Circle's post-quantum program includes USDC and CCTP; almost all Circle smart contracts are upgradeable and will initially accept classical and post-quantum signatures together; no scheme or date named for CCTP [[ST-001]].", "refs": ["ST-001"]}
@@ -73,6 +76,7 @@
       "id": "base",
       "name": "Base canonical bridge",
       "url": "https://www.base.org",
+      "channels": {"x": "@base", "blog": "https://www.base.org/blog"},
       "kind": "Canonical rollup bridge: OP Stack proofs on Ethereum",
       "layers": {
         "status": {"level": "planned", "text": "{{bridge}} verification is part of the H1 2027 full-stack upgrade [[BR-011]].", "refs": ["BR-011"]}
@@ -89,6 +93,7 @@
       "id": "polygon-pos",
       "name": "Polygon PoS bridge",
       "url": "https://polygon.technology",
+      "channels": {"x": "@0xPolygon", "blog": "https://polygon.technology/blog"},
       "kind": "Canonical bridge: Heimdall validator checkpoints on Ethereum",
       "layers": {
         "status": {"level": "planned", "text": "The checkpoints Ethereum verifies will move to post-quantum schemes following NIST standards, in step with Ethereum; rate limits and other safeguards on the bridge meanwhile. A roadmap with dates is promised for early 2027; no scheme or date yet [[BR-012]].", "refs": ["BR-012"]}
@@ -105,6 +110,7 @@
       "id": "arbitrum",
       "name": "Arbitrum canonical bridge",
       "url": "https://arbitrum.io",
+      "channels": {"x": "@arbitrum"},
       "kind": "Canonical rollup bridge: fraud proofs (mostly hash-based) on Ethereum",
       "layers": {
         "status": {"level": "none", "text": "Offchain Labs has a post-quantum working group and says the bridge follows Ethereum's migration, with a roadmap aligned with Ethereum's to be published [[RP-025]] [[BR-013]]: an intention naming no bridge component, scheme or date (searched 2026-12-11)", "refs": ["RP-025", "BR-013"]}
@@ -122,6 +128,7 @@
       "id": "starknet",
       "name": "Starknet",
       "url": "https://www.starknet.io",
+      "channels": {"x": "@Starknet"},
       "kind": "STARK validity proofs (hash-based)",
       "layers": {
         "status": {"level": "planned", "text": "A proposed hash-based Starknet L1 would take over settlement and the bridge (binding vote pending) [[BR-014]].", "refs": ["BR-014"]}
@@ -138,6 +145,7 @@
       "id": "wormhole",
       "name": "Wormhole",
       "url": "https://wormhole.com",
+      "channels": {"x": "@wormhole", "blog": "https://wormhole.com/blog"},
       "kind": "Guardian committee: 13-of-19 Guardians (elliptic curve)",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
@@ -157,6 +165,7 @@
       "id": "axelar",
       "name": "Axelar",
       "url": "https://www.axelar.network",
+      "channels": {"x": "@axelar"},
       "kind": "Guardian / validator committee: proof-of-stake validator set",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
@@ -194,6 +203,7 @@
       "id": "hyperlane",
       "name": "Hyperlane",
       "url": "https://hyperlane.xyz",
+      "channels": {"x": "@hyperlane"},
       "kind": "Modular security: validator sets per route",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
@@ -210,6 +220,7 @@
       "id": "across",
       "name": "Across",
       "url": "https://across.to",
+      "channels": {"x": "@AcrossProtocol"},
       "kind": "Intent network: relayers, optimistic settlement (UMA)",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
@@ -226,6 +237,7 @@
       "id": "debridge",
       "name": "deBridge",
       "url": "https://debridge.finance",
+      "channels": {"x": "@deBridge"},
       "kind": "Intent network (DLN) + validator-signed messaging",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}

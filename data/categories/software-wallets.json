@@ -12,6 +12,9 @@
       "id": "metamask",
       "name": "MetaMask",
       "url": "https://metamask.io",
+      "channels": {
+        "x": "@MetaMask"
+      },
       "kind": "browser extension and mobile wallet (EVM)",
       "layers": {
         "status": {
@@ -56,6 +59,9 @@
       "id": "phantom",
       "name": "Phantom",
       "url": "https://phantom.com",
+      "channels": {
+        "x": "@phantom"
+      },
       "kind": "browser extension and mobile wallet (Solana, EVM, Bitcoin)",
       "layers": {
         "status": {
@@ -84,6 +90,9 @@
       "id": "trust-wallet",
       "name": "Trust Wallet",
       "url": "https://trustwallet.com",
+      "channels": {
+        "x": "@TrustWallet"
+      },
       "kind": "mobile and browser extension multi-chain wallet",
       "layers": {
         "status": {
@@ -112,6 +121,10 @@
       "id": "coinbase-wallet",
       "name": "Coinbase Wallet / Base app",
       "url": "https://www.base.org",
+      "channels": {
+        "x": "@base",
+        "blog": "https://www.base.org/blog"
+      },
       "kind": "mobile and smart wallet (Base Account, passkeys)",
       "layers": {
         "status": {
@@ -152,6 +165,9 @@
       "id": "rabby",
       "name": "Rabby",
       "url": "https://rabby.io",
+      "channels": {
+        "x": "@Rabby_io"
+      },
       "kind": "browser extension and mobile EVM wallet",
       "layers": {
         "status": {
@@ -173,6 +189,9 @@
       "id": "exodus",
       "name": "Exodus",
       "url": "https://www.exodus.com",
+      "channels": {
+        "x": "@exodus"
+      },
       "kind": "desktop, mobile and extension multi-chain wallet",
       "layers": {
         "status": {
@@ -194,6 +213,9 @@
       "id": "pera",
       "name": "Pera (Algorand)",
       "url": "https://perawallet.app",
+      "channels": {
+        "x": "@PeraAlgoWallet"
+      },
       "kind": "mobile and web wallet (Algorand, EVM)",
       "layers": {
         "status": {
@@ -248,6 +270,9 @@
       "id": "slush",
       "name": "Slush (Sui)",
       "url": "https://slush.app",
+      "channels": {
+        "x": "@SlushWallet"
+      },
       "kind": "browser extension and mobile wallet (Sui)",
       "layers": {
         "status": {
@@ -283,6 +308,9 @@
       "id": "electrum",
       "name": "Electrum",
       "url": "https://electrum.org",
+      "channels": {
+        "x": "@ElectrumWallet"
+      },
       "kind": "desktop and Android Bitcoin wallet",
       "layers": {
         "status": {
@@ -306,6 +334,9 @@
       "id": "sparrow",
       "name": "Sparrow",
       "url": "https://sparrowwallet.com",
+      "channels": {
+        "x": "@SparrowWallet"
+      },
       "kind": "desktop Bitcoin wallet",
       "layers": {
         "status": {
@@ -336,6 +367,9 @@
       "id": "bitcoin-core",
       "name": "Bitcoin Core wallet",
       "url": "https://bitcoincore.org",
+      "channels": {
+        "x": "@bitcoincoreorg"
+      },
       "kind": "full-node wallet",
       "layers": {
         "status": {

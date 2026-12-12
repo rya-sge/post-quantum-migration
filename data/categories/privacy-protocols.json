@@ -267,6 +267,9 @@
       "id": "interfold",
       "name": "The Interfold (CRISP)",
       "url": "https://www.theinterfold.com",
+      "channels": {
+        "blog": "https://blog.theinterfold.com/"
+      },
       "kind": "Encrypted computation with fully homomorphic encryption (CRISP: secret-ballot voting)",
       "layers": {
         "soundness": {

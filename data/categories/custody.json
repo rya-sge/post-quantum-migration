@@ -28,6 +28,10 @@
       "id": "anchorage",
       "name": "Anchorage Digital",
       "url": "https://www.anchorage.com",
+      "channels": {
+        "x": "@Anchorage",
+        "blog": "https://www.anchorage.com/insights"
+      },
       "kind": "qualified custodian (federally chartered bank), HSM-based",
       "layers": {
         "infrastructure": {
@@ -77,6 +81,9 @@
       "id": "bitgo",
       "name": "BitGo",
       "url": "https://www.bitgo.com",
+      "channels": {
+        "x": "@BitGo"
+      },
       "kind": "qualified custodian; multisig and MPC wallets",
       "layers": {
         "infrastructure": {
@@ -134,6 +141,9 @@
       "id": "coinbase-custody",
       "name": "Coinbase Custody / Prime",
       "url": "https://www.coinbase.com",
+      "channels": {
+        "blog": "https://www.coinbase.com/blog"
+      },
       "kind": "qualified custodian; MPC key management (CoreKMS)",
       "layers": {
         "infrastructure": {
@@ -202,6 +212,9 @@
       "id": "copper",
       "name": "Copper",
       "url": "https://copper.co",
+      "channels": {
+        "x": "@CopperHQ"
+      },
       "kind": "MPC custodian",
       "layers": {
         "infrastructure": {
@@ -230,6 +243,9 @@
       "id": "taurus",
       "name": "Taurus",
       "url": "https://www.taurushq.com",
+      "channels": {
+        "x": "@taurus_hq"
+      },
       "kind": "custody technology vendor (Taurus-PROTECT) and regulated bank",
       "layers": {
         "infrastructure": {
@@ -313,6 +329,9 @@
       "id": "ledger-enterprise",
       "name": "Ledger Enterprise",
       "url": "https://www.ledger.com/enterprise",
+      "channels": {
+        "x": "@ledger_business"
+      },
       "kind": "institutional custody platform (Ledger HSMs)",
       "layers": {
         "infrastructure": {
@@ -368,6 +387,9 @@
       "id": "crypto-finance",
       "name": "Crypto Finance",
       "url": "https://www.crypto-finance.com",
+      "channels": {
+        "x": "@CryptoFinanceAG"
+      },
       "kind": "custodian and broker (Deutsche Börse Group, Switzerland)",
       "layers": {
         "infrastructure": {

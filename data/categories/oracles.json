@@ -14,6 +14,7 @@
       "id": "chainlink",
       "name": "Chainlink",
       "url": "https://chain.link",
+      "channels": {"x": "@chainlink", "blog": "https://chain.link/blog"},
       "kind": "Decentralized oracle networks (DONs): node and DON signatures",
       "layers": {
         "status": {"level": "planned", "text": "7 Dec 2026: implementation under way and a top priority since Q4 2026; {{hybrid-signature|hybrid}} classical + post-quantum cryptography, building on {{nist}} standards, planned for the platform, rollout set for 2027. No algorithm named [[OR-001]].", "refs": ["OR-001"]}
@@ -34,6 +35,7 @@
       "id": "layerzero",
       "name": "LayerZero",
       "url": "https://layerzero.network",
+      "channels": {"x": "@LayerZero_Core", "blog": "https://layerzero.network/blog"},
       "kind": "Configurable verifier networks (DVNs) for messaging; Zero guardians",
       "layers": {
         "status": {"level": "planned", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report {{ml-dsa}} guardian signatures and a 5 Feb 2027 date (see details); no LayerZero primary source for either found (searched 2026-12-11).", "refs": ["OR-018"]}
@@ -56,6 +58,7 @@
       "id": "chronicle",
       "name": "Chronicle",
       "url": "https://chroniclelabs.org",
+      "channels": {"x": "@ChronicleLabs"},
       "kind": "Scribe: aggregated Schnorr signatures; optimistic verification in ScribeOptimistic",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-11)", "refs": []}
@@ -76,6 +79,7 @@
       "id": "redstone",
       "name": "RedStone",
       "url": "https://www.redstone.finance",
+      "channels": {"x": "@redstone_defi"},
       "kind": "Signed data packages; signer list and threshold set per consumer contract",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
@@ -95,6 +99,7 @@
       "id": "wormhole",
       "name": "Wormhole (messaging)",
       "url": "https://wormhole.com",
+      "channels": {"x": "@wormhole", "blog": "https://wormhole.com/blog"},
       "kind": "13-of-19 Guardian network",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}
@@ -114,6 +119,7 @@
       "id": "pyth",
       "name": "Pyth",
       "url": "https://www.pyth.network",
+      "channels": {"x": "@PythNetwork"},
       "kind": "Five independent routers, 3-of-5 quorum",
       "layers": {
         "status": {"level": "none", "text": "No published post-quantum plan found (searched 2026-12-09)", "refs": []}

@@ -26,6 +26,9 @@
       "id": "starknet",
       "name": "Starknet (Stwo)",
       "url": "https://www.starknet.io",
+      "channels": {
+        "x": "@Starknet"
+      },
       "kind": "zk-rollup, STARK prover (S-two)",
       "layers": {
         "status": {
@@ -73,6 +76,10 @@
       "id": "zksync",
       "name": "ZKsync (Airbender)",
       "url": "https://www.zksync.io",
+      "channels": {
+        "x": "@zksync",
+        "blog": "https://zksync.io/blog"
+      },
       "kind": "zk-rollup stack, RISC-V zkVM prover",
       "layers": {
         "status": {
@@ -123,6 +130,10 @@
       "id": "polygon-zkevm",
       "name": "Polygon zkEVM / Plonky",
       "url": "https://polygon.technology",
+      "channels": {
+        "x": "@0xPolygon",
+        "blog": "https://polygon.technology/blog"
+      },
       "kind": "zk-rollup (sunset) and Plonky proving toolkits",
       "layers": {
         "status": {
@@ -199,6 +210,9 @@
       "id": "linea",
       "name": "Linea",
       "url": "https://linea.build",
+      "channels": {
+        "x": "@LineaBuild"
+      },
       "kind": "zk-rollup (gnark, moving to RISC-V)",
       "layers": {
         "status": {
@@ -246,6 +260,9 @@
       "id": "taiko",
       "name": "Taiko",
       "url": "https://taiko.xyz",
+      "channels": {
+        "x": "@taikoxyz"
+      },
       "kind": "based rollup with multi-proofs",
       "layers": {
         "status": {
@@ -294,6 +311,9 @@
       "id": "sp1",
       "name": "Succinct SP1",
       "url": "https://succinct.xyz",
+      "channels": {
+        "x": "@SuccinctLabs"
+      },
       "kind": "zkVM",
       "layers": {
         "status": {
@@ -359,6 +379,10 @@
       "id": "aztec",
       "name": "Aztec (Honk)",
       "url": "https://aztec.network",
+      "channels": {
+        "x": "@aztecnetwork",
+        "blog": "https://aztec.network/blog"
+      },
       "kind": "privacy zk-rollup",
       "layers": {
         "status": {
@@ -405,6 +429,9 @@
       "id": "arbitrum",
       "name": "Arbitrum (BoLD fraud proofs)",
       "url": "https://arbitrum.io",
+      "channels": {
+        "x": "@arbitrum"
+      },
       "kind": "optimistic rollup, interactive fraud proofs",
       "layers": {
         "status": {
@@ -457,6 +484,10 @@
       "id": "op-stack",
       "name": "OP Stack (fault proofs / Kona)",
       "url": "https://optimism.io",
+      "channels": {
+        "x": "@Optimism",
+        "blog": "https://optimism.io/blog"
+      },
       "kind": "optimistic rollup, fault proofs",
       "layers": {
         "status": {

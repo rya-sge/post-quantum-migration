@@ -18,6 +18,7 @@
       "id": "ledger",
       "name": "Ledger",
       "url": "https://www.ledger.com",
+      "channels": {"x": "@Ledger"},
       "layers": {
         "integrity": {"level": "planned", "text": "The signed-update process and Genuine Check will migrate to quantum-resistant algorithms, on Ledger OS and Ledger {{hsm|HSMs}}; no algorithm or date named [[HW-001]].", "refs": ["HW-001"]},
         "channel": {"level": "planned", "text": "2027: a hybrid Secure Channel \"with post-quantum algorithms built in\" (the encrypted communication between Ledger products and Ledger HSMs); no algorithm named [[HW-001]].", "refs": ["HW-001"]},
@@ -46,6 +47,7 @@
       "id": "trezor",
       "name": "Trezor",
       "url": "https://trezor.io",
+      "channels": {"x": "@trezor"},
       "layers": {
         "integrity": {"level": "live", "text": "Safe 7: {{slh-dsa}} firmware verification, {{ml-dsa|ML-DSA-44}} attestation [[HW-002]].", "refs": ["HW-002"]},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
@@ -70,6 +72,7 @@
       "id": "blockstream-jade",
       "name": "Blockstream Jade",
       "url": "https://blockstream.com/jade/",
+      "channels": {"x": "@BlockstreamJade", "blog": "https://blog.blockstream.com/"},
       "layers": {
         "integrity": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
@@ -92,6 +95,7 @@
       "id": "bitbox",
       "name": "BitBox (Shift Crypto)",
       "url": "https://bitbox.swiss",
+      "channels": {"x": "@BitBoxSwiss"},
       "layers": {
         "integrity": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
@@ -110,6 +114,7 @@
       "id": "coldcard",
       "name": "Coldcard (Coinkite)",
       "url": "https://coldcard.com",
+      "channels": {"x": "@COLDCARDwallet"},
       "layers": {
         "integrity": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
@@ -127,6 +132,7 @@
       "id": "tangem",
       "name": "Tangem",
       "url": "https://tangem.com",
+      "channels": {"x": "@tangem", "blog": "https://tangem.com/en/blog/"},
       "layers": {
         "integrity": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
@@ -144,6 +150,7 @@
       "id": "keystone",
       "name": "Keystone",
       "url": "https://keyst.one",
+      "channels": {"x": "@KeystoneWallet"},
       "layers": {
         "integrity": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
@@ -161,6 +168,7 @@
       "id": "pq1",
       "name": "PQ1 (Freedom Factory)",
       "url": "https://freedomfactory.io",
+      "channels": {"x": "@FreedomFactory"},
       "kind": "hardware wallet for Ethereum and EVM chains, post-quantum only",
       "layers": {
         "integrity": {"level": "planned", "text": "Open firmware with reproducible builds; the bootloader verifies firmware signatures against on-die root keys at every power-up. The whitepaper says there is \"one signature primitive in the wallet and one in the firmware-update path; no ECDSA, no hybrid fallback, no 'just in case' classical signer\", without naming the firmware one. Shipping in Q4 2026 [[HW-008]].", "refs": ["HW-008"]},

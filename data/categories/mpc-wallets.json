@@ -20,6 +20,10 @@
       "id": "fireblocks",
       "name": "Fireblocks",
       "url": "https://www.fireblocks.com",
+      "channels": {
+        "x": "@FireblocksHQ",
+        "blog": "https://www.fireblocks.com/blog"
+      },
       "kind": "MPC custody and wallet infrastructure platform",
       "layers": {
         "infrastructure": {
@@ -106,6 +110,9 @@
       "id": "silence-laboratories",
       "name": "Silence Laboratories",
       "url": "https://silencelaboratories.com",
+      "channels": {
+        "blog": "https://silencelaboratories.com/blog"
+      },
       "kind": "MPC wallet technology vendor (Post Quantum MPC)",
       "layers": {
         "infrastructure": {
@@ -164,6 +171,9 @@
       "id": "safeheron",
       "name": "Safeheron",
       "url": "https://safeheron.com",
+      "channels": {
+        "blog": "https://safeheron.com/blog"
+      },
       "kind": "MPC wallet and self-custody infrastructure provider",
       "layers": {
         "infrastructure": {
@@ -211,6 +221,10 @@
       "id": "dfns",
       "name": "DFNS",
       "url": "https://dfns.co",
+      "channels": {
+        "x": "@dfnsHQ",
+        "blog": "https://dfns.co/article/securosys-hsm-integration"
+      },
       "kind": "wallet-as-a-service and key infrastructure (MPC, HSM or offline keys)",
       "layers": {
         "infrastructure": {

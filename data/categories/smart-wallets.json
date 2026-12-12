@@ -113,6 +113,9 @@
       "id": "ambire",
       "name": "Ambire (Ambire Ice)",
       "url": "https://www.ambire.com",
+      "channels": {
+        "blog": "https://blog.ambire.com/"
+      },
       "kind": "smart-account wallet and Safe-compatible hardware signer",
       "layers": {
         "status": {

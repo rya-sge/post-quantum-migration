@@ -136,6 +136,10 @@ FULL_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TERM_MARKER = re.compile(r"\{\{([a-z0-9-]+)(?:\|([^{}]*))?\}\}")
 SEARCHED_SUFFIX = re.compile(r"\(searched \d{4}-\d{2}-\d{2}\)\s*$")
 # Typed market figures are refused: the rank is derived, never typed; no price, market cap or volume (D5).
+# A row's own channels (N5, "verified only, per row"): an X handle from the x-twitter account graph, and the blog it
+# already cites; text links only, no logos (#D46).
+CHANNEL_KEYS = ("x", "blog")
+X_HANDLE = re.compile(r"^@[A-Za-z0-9_]{1,15}$")
 MARKET_FIELD = re.compile(r"(^|_)(price|market|volume|rank)", re.IGNORECASE)
 LESSON_FILE = re.compile(r"^(\d+)-([a-z0-9-]+)\.html$")
 LESSON_TITLE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
@@ -550,6 +554,7 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
     for layer in layers:
         if layer not in (entry.get("layers") or {}):
             problems.append(warning(where, f"no cell for layer {layer!r}"))
+    problems += _check_channels(entry, where)
     problems += _check_algorithm_ids(entry, where, site)
     if "key_tech" in entry and entry["key_tech"] not in KEY_TECH_VALUES:
         problems.append(error(where, f"key_tech {entry['key_tech']!r} is not one of {', '.join(KEY_TECH_VALUES)}"))
@@ -561,6 +566,24 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
         if target is None or item.get("id") not in {row.get("id") for row in target.get("entries", [])}:
             problems.append(error(where, f"see_also {item!r} is not a row of a loaded category"))
     return problems
+
+
+def check_channels(channels: object) -> list[str]:
+    """What is wrong with a row's `channels`: an object with only `x` ("@handle") and `blog` (an https URL)."""
+    if not isinstance(channels, dict) or not channels:
+        return ["channels is not a non-empty object {x, blog}"]
+    messages = [f"channels key {key!r} is not one of {', '.join(CHANNEL_KEYS)}" for key in channels if key not in CHANNEL_KEYS]
+    if "x" in channels and not (isinstance(channels["x"], str) and X_HANDLE.fullmatch(channels["x"])):
+        messages.append(f"channels x {channels['x']!r} is not an @handle of 1 to 15 letters, digits or _")
+    if "blog" in channels:
+        blog = channels["blog"]
+        if not (isinstance(blog, str) and urlsplit(blog).scheme == "https" and urlsplit(blog).netloc):
+            messages.append(f"channels blog {blog!r} is not an https URL")
+    return messages
+
+
+def _check_channels(entry: dict, where: str) -> list[Problem]:
+    return [error(where, message) for message in check_channels(entry["channels"])] if "channels" in entry else []
 
 
 def _check_uses(entry: dict, where: str, site: Site) -> list[Problem]:

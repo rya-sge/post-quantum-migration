@@ -20,6 +20,10 @@
       "id": "thales-luna",
       "name": "Thales Luna HSM",
       "url": "https://cpl.thalesgroup.com/encryption/hardware-security-modules",
+      "channels": {
+        "x": "@ThalesCloudSec",
+        "blog": "https://cpl.thalesgroup.com/blog"
+      },
       "kind": "HSM",
       "layers": {
         "infrastructure": {
@@ -94,6 +98,10 @@
       "id": "utimaco",
       "name": "Utimaco",
       "url": "https://utimaco.com",
+      "channels": {
+        "x": "@Utimaco",
+        "blog": "https://utimaco.com/news"
+      },
       "kind": "HSM",
       "layers": {
         "infrastructure": {
@@ -179,6 +187,9 @@
       "id": "entrust-nshield",
       "name": "Entrust nShield",
       "url": "https://www.entrust.com/products/hsm",
+      "channels": {
+        "x": "@Entrust_Corp"
+      },
       "kind": "HSM",
       "layers": {
         "infrastructure": {
@@ -243,6 +254,9 @@
       "id": "securosys",
       "name": "Securosys",
       "url": "https://www.securosys.com",
+      "channels": {
+        "blog": "https://www.securosys.com/en/news"
+      },
       "kind": "HSM (Primus HSM, CloudHSM); Swiss maker with a blockchain HSM line",
       "layers": {
         "infrastructure": {
@@ -423,6 +437,9 @@
       "id": "futurex",
       "name": "Futurex",
       "url": "https://www.futurex.com",
+      "channels": {
+        "blog": "https://www.futurex.com/news"
+      },
       "kind": "HSM maker",
       "layers": {
         "infrastructure": {
@@ -563,6 +580,9 @@
       "id": "aws",
       "name": "AWS CloudHSM / KMS",
       "url": "https://aws.amazon.com/kms/",
+      "channels": {
+        "x": "@awscloud"
+      },
       "kind": "cloud KMS and cloud HSM",
       "layers": {
         "infrastructure": {
@@ -636,6 +656,10 @@
       "id": "google-cloud-kms",
       "name": "Google Cloud KMS",
       "url": "https://cloud.google.com/security/products/security-key-management",
+      "channels": {
+        "x": "@googlecloud",
+        "blog": "https://cloud.google.com/blog/products/identity-security"
+      },
       "kind": "cloud KMS",
       "layers": {
         "infrastructure": {
@@ -702,6 +726,9 @@
       "id": "azure-key-vault",
       "name": "Azure Key Vault / Managed HSM",
       "url": "https://azure.microsoft.com/products/key-vault",
+      "channels": {
+        "blog": "https://www.microsoft.com/en-us/security/blog/"
+      },
       "kind": "cloud KMS and managed HSM",
       "layers": {
         "infrastructure": {

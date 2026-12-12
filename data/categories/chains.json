@@ -12,6 +12,10 @@
       "id": "near",
       "name": "NEAR",
       "url": "https://near.org",
+      "channels": {
+        "x": "@nearprotocol",
+        "blog": "https://www.near.org/blog"
+      },
       "layers": {
         "accounts": {
           "level": "live",
@@ -93,6 +97,9 @@
       "id": "bittensor",
       "name": "Bittensor",
       "url": "https://bittensor.com",
+      "channels": {
+        "x": "@bittensor"
+      },
       "layers": {
         "accounts": {
           "level": "live",
@@ -162,6 +169,10 @@
       "id": "algorand",
       "name": "Algorand",
       "url": "https://algorand.co",
+      "channels": {
+        "x": "@Algorand",
+        "blog": "https://algorand.co/blog"
+      },
       "layers": {
         "accounts": {
           "level": "live",
@@ -230,6 +241,10 @@
       "id": "qrl",
       "name": "QRL",
       "url": "https://www.theqrl.org",
+      "channels": {
+        "x": "@qrledger",
+        "blog": "https://www.theqrl.org/blog"
+      },
       "layers": {
         "accounts": {
           "level": "live",
@@ -284,6 +299,9 @@
       "id": "arc",
       "name": "Arc (Circle)",
       "url": "https://www.arc.network",
+      "channels": {
+        "x": "@arc"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -361,6 +379,10 @@
       "id": "solana",
       "name": "Solana",
       "url": "https://solana.com",
+      "channels": {
+        "x": "@solana",
+        "blog": "https://solana.com/news"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -465,6 +487,10 @@
       "id": "sui",
       "name": "Sui",
       "url": "https://www.sui.io",
+      "channels": {
+        "x": "@SuiNetwork",
+        "blog": "https://www.sui.io/blog"
+      },
       "layers": {
         "accounts": {
           "level": "live",
@@ -537,6 +563,9 @@
       "id": "aptos",
       "name": "Aptos",
       "url": "https://aptosfoundation.org",
+      "channels": {
+        "x": "@aptos"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -613,6 +642,9 @@
       "id": "xrp-ledger",
       "name": "XRP Ledger",
       "url": "https://xrpl.org",
+      "channels": {
+        "x": "@XRPLF"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -690,6 +722,10 @@
       "id": "cosmos",
       "name": "Cosmos (SDK stack / Cosmos Hub)",
       "url": "https://cosmos.network",
+      "channels": {
+        "x": "@cosmos",
+        "blog": "https://cosmos.network/blog"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -779,6 +815,10 @@
       "id": "stellar",
       "name": "Stellar",
       "url": "https://stellar.org",
+      "channels": {
+        "x": "@StellarOrg",
+        "blog": "https://stellar.org/blog"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -835,6 +875,9 @@
       "id": "starknet",
       "name": "Starknet",
       "url": "https://www.starknet.io",
+      "channels": {
+        "x": "@Starknet"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -898,6 +941,9 @@
       "id": "tron",
       "name": "TRON",
       "url": "https://tron.network",
+      "channels": {
+        "x": "@trondao"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -974,6 +1020,9 @@
       "id": "tezos",
       "name": "Tezos",
       "url": "https://tezos.com",
+      "channels": {
+        "x": "@tezos"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -1033,6 +1082,9 @@
       "id": "canton",
       "name": "Canton Network",
       "url": "https://www.canton.network",
+      "channels": {
+        "x": "@cantonnetwork"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -1105,6 +1157,9 @@
       "id": "zcash",
       "name": "Zcash",
       "url": "https://z.cash",
+      "channels": {
+        "x": "@zcash"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -1179,6 +1234,10 @@
       "id": "ethereum",
       "name": "Ethereum",
       "url": "https://ethereum.org",
+      "channels": {
+        "x": "@ethereum",
+        "blog": "https://blog.ethereum.org/"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -1320,6 +1379,10 @@
       "id": "base",
       "name": "Base",
       "url": "https://www.base.org",
+      "channels": {
+        "x": "@base",
+        "blog": "https://www.base.org/blog"
+      },
       "kind": "L2 (OP Stack)",
       "layers": {
         "accounts": {
@@ -1376,6 +1439,10 @@
       "id": "monad",
       "name": "Monad",
       "url": "https://www.monad.xyz",
+      "channels": {
+        "x": "@monad",
+        "blog": "https://monad.xyz/blog"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -1431,6 +1498,10 @@
       "id": "hedera",
       "name": "Hedera",
       "url": "https://hedera.com",
+      "channels": {
+        "x": "@hedera",
+        "blog": "https://hedera.com/blog"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -1496,6 +1567,9 @@
       "id": "polkadot",
       "name": "Polkadot",
       "url": "https://polkadot.com",
+      "channels": {
+        "x": "@Polkadot"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -1615,6 +1689,10 @@
       "id": "bnb-chain",
       "name": "BNB Chain (BSC)",
       "url": "https://www.bnbchain.org",
+      "channels": {
+        "x": "@BNBChain",
+        "blog": "https://www.bnbchain.org/en/blog"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -1786,6 +1864,9 @@
       "id": "cardano",
       "name": "Cardano",
       "url": "https://cardano.org",
+      "channels": {
+        "x": "@Cardano"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -1873,6 +1954,10 @@
       "id": "midnight",
       "name": "Midnight",
       "url": "https://midnight.network",
+      "channels": {
+        "x": "@MidnightNtwrk",
+        "blog": "https://midnight.network/blog"
+      },
       "kind": "Cardano partner chain",
       "layers": {
         "accounts": {
@@ -1926,6 +2011,10 @@
       "id": "optimism",
       "name": "Optimism / Superchain",
       "url": "https://optimism.io",
+      "channels": {
+        "x": "@Optimism",
+        "blog": "https://optimism.io/blog"
+      },
       "kind": "L2 (OP Stack)",
       "layers": {
         "accounts": {
@@ -1981,6 +2070,10 @@
       "id": "aztec",
       "name": "Aztec",
       "url": "https://aztec.network",
+      "channels": {
+        "x": "@aztecnetwork",
+        "blog": "https://aztec.network/blog"
+      },
       "kind": "L2 (privacy rollup)",
       "layers": {
         "accounts": {
@@ -2054,6 +2147,9 @@
       "id": "stacks",
       "name": "Stacks",
       "url": "https://www.stacks.co",
+      "channels": {
+        "x": "@Stacks"
+      },
       "kind": "Bitcoin layer",
       "layers": {
         "accounts": {
@@ -2109,6 +2205,9 @@
       "id": "zama",
       "name": "Zama",
       "url": "https://www.zama.ai",
+      "channels": {
+        "x": "@zama"
+      },
       "kind": "Confidentiality protocol on host chains",
       "layers": {
         "accounts": {
@@ -2204,6 +2303,9 @@
       "id": "arbitrum",
       "name": "Arbitrum",
       "url": "https://arbitrum.io",
+      "channels": {
+        "x": "@arbitrum"
+      },
       "kind": "L2 (optimistic rollup)",
       "layers": {
         "accounts": {
@@ -2270,6 +2372,9 @@
       "id": "aleo",
       "name": "Aleo",
       "url": "https://aleo.org",
+      "channels": {
+        "x": "@AleoHQ"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -2338,6 +2443,9 @@
       "id": "avalanche",
       "name": "Avalanche",
       "url": "https://www.avax.network",
+      "channels": {
+        "x": "@avax"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -2406,6 +2514,9 @@
       "id": "zksync-era",
       "name": "ZKsync Era",
       "url": "https://zksync.io",
+      "channels": {
+        "x": "@zksync"
+      },
       "kind": "L2 (zk rollup)",
       "layers": {
         "accounts": {
@@ -2467,6 +2578,9 @@
       "id": "hyperliquid",
       "name": "Hyperliquid (HYPE)",
       "url": "https://hyperliquid.xyz",
+      "channels": {
+        "x": "@hyperliquidx"
+      },
       "layers": {
         "accounts": {
           "level": "none",
@@ -2529,6 +2643,10 @@
       "id": "polygon-pos",
       "name": "Polygon PoS",
       "url": "https://polygon.technology",
+      "channels": {
+        "x": "@0xPolygon",
+        "blog": "https://polygon.technology/blog"
+      },
       "layers": {
         "accounts": {
           "level": "partial",
@@ -2643,6 +2761,9 @@
       "id": "dogecoin",
       "name": "Dogecoin",
       "url": "https://dogecoin.com",
+      "channels": {
+        "x": "@dogecoin"
+      },
       "layers": {
         "accounts": {
           "level": "none",
@@ -2677,6 +2798,9 @@
       "id": "internet-computer",
       "name": "Internet Computer (ICP)",
       "url": "https://internetcomputer.org",
+      "channels": {
+        "x": "@dfinity"
+      },
       "layers": {
         "accounts": {
           "level": "none",
@@ -2840,6 +2964,10 @@
       "id": "tempo",
       "name": "Tempo",
       "url": "https://tempo.com",
+      "channels": {
+        "x": "@tempo",
+        "blog": "https://tempo.com/blog"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -2903,6 +3031,9 @@
       "id": "quantus",
       "name": "Quantus",
       "url": "https://www.quantus.com",
+      "channels": {
+        "blog": "https://www.quantus.com/blog"
+      },
       "kind": "L1 (proof-of-work, post-quantum by design)",
       "layers": {
         "accounts": {
@@ -3040,6 +3171,9 @@
       "id": "cellframe",
       "name": "Cellframe",
       "url": "https://cellframe.net",
+      "channels": {
+        "blog": "https://cellframe.net/blog"
+      },
       "kind": "L1 (post-quantum by design)",
       "layers": {
         "accounts": {

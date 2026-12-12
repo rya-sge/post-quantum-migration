@@ -19,6 +19,9 @@
       "id": "google-confidential-space",
       "name": "Google Cloud Confidential Space",
       "url": "https://cloud.google.com/confidential-computing",
+      "channels": {
+        "x": "@googlecloud"
+      },
       "kind": "TEE (cloud)",
       "layers": {
         "infrastructure": {
@@ -296,6 +299,9 @@
       "id": "nxp",
       "name": "NXP (i.MX 94 EdgeLock Secure Enclave, next-generation secure elements)",
       "url": "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SECURING-TOMORROW-PQC-STRATEGY",
+      "channels": {
+        "blog": "https://www.nxp.com/company/about-nxp/newsroom"
+      },
       "kind": "Processors and secure elements",
       "layers": {
         "infrastructure": {
@@ -422,6 +428,9 @@
       "id": "intel",
       "name": "Intel TDX and SGX",
       "url": "https://intel.com/content/www/us/en/newsroom/opinion/confidential-computing-growing-momentum-sharpened-focus.html",
+      "channels": {
+        "blog": "https://intel.com/content/www/us/en/newsroom/opinion/confidential-computing-growing-momentum-sharpened-focus.html"
+      },
       "kind": "TEE (CPU)",
       "layers": {
         "infrastructure": {
@@ -583,6 +592,9 @@
       "id": "aws-nitro-enclaves",
       "name": "AWS Nitro Enclaves",
       "url": "https://aws.amazon.com/ec2/nitro/nitro-enclaves/",
+      "channels": {
+        "x": "@awscloud"
+      },
       "kind": "TEE (cloud)",
       "layers": {
         "infrastructure": {

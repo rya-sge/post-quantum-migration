@@ -11,6 +11,9 @@
       "id": "tether",
       "name": "Tether (USDT)",
       "url": "https://tether.io",
+      "channels": {
+        "x": "@tether"
+      },
       "kind": "fiat-backed stablecoin issuer",
       "layers": {
         "status": {
@@ -39,6 +42,10 @@
       "id": "circle",
       "name": "Circle (USDC, EURC, CCTP)",
       "url": "https://www.circle.com",
+      "channels": {
+        "x": "@circle",
+        "blog": "https://www.circle.com/blog"
+      },
       "kind": "fiat-backed stablecoin issuer; runs CCTP and the Arc L1",
       "layers": {
         "status": {
@@ -100,6 +107,9 @@
       "id": "sky",
       "name": "Sky (USDS/DAI)",
       "url": "https://sky.money",
+      "channels": {
+        "x": "@SkyMoney"
+      },
       "kind": "decentralised, over-collateralised stablecoin protocol (formerly MakerDAO)",
       "layers": {
         "status": {
@@ -121,6 +131,9 @@
       "id": "ethena",
       "name": "Ethena (USDe)",
       "url": "https://ethena.fi",
+      "channels": {
+        "x": "@ethena"
+      },
       "kind": "synthetic dollar protocol",
       "layers": {
         "status": {
@@ -149,6 +162,9 @@
       "id": "paxos",
       "name": "Paxos (USDP, PYUSD issuer)",
       "url": "https://paxos.com",
+      "channels": {
+        "x": "@Paxos"
+      },
       "kind": "regulated fiat-backed stablecoin issuer",
       "layers": {
         "status": {
@@ -170,6 +186,10 @@
       "id": "ripple",
       "name": "Ripple (RLUSD)",
       "url": "https://ripple.com",
+      "channels": {
+        "x": "@Ripple",
+        "blog": "https://ripple.com/insights"
+      },
       "kind": "fiat-backed stablecoin issuer on the XRP Ledger and Ethereum",
       "layers": {
         "status": {
@@ -198,6 +218,9 @@
       "id": "first-digital",
       "name": "First Digital (FDUSD)",
       "url": "https://www.firstdigitallabs.com",
+      "channels": {
+        "x": "@FDLabsHQ"
+      },
       "kind": "fiat-backed stablecoin issuer",
       "layers": {
         "status": {
