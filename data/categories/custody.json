@@ -88,7 +88,7 @@
       "layers": {
         "infrastructure": {
           "level": "partial",
-          "text": "26 May 2026: with Silence Laboratories [[CU-028]], an {{ml-dsa}} ([[std:fips-204]]) based {{mpc}} protocol used in a transaction simulation on BitGo's MPC wallet infrastructure [[CU-003]].",
+          "text": "26 May 2026: with Silence Laboratories [[CU-028]], an {{mpc}} protocol producing {{ml-dsa}} signatures (threshold ML-DSA is not a NIST standard) used in a transaction simulation on BitGo's MPC wallet infrastructure [[CU-003]].",
           "refs": [
             "CU-003",
             "CU-028"

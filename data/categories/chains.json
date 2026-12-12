@@ -2086,7 +2086,7 @@
         },
         "consensus": {
           "level": "partial",
-          "text": "The internal testnet builds and proves blocks, and the proof that settles on Ethereum is post-quantum [[CH-122]]; completion depends on Ethereum [[CH-086]]",
+          "text": "The internal testnet builds and proves blocks, and on it the proof that settles on Ethereum is post-quantum [[CH-122]]; completion depends on Ethereum [[CH-086]]",
           "refs": [
             "CH-122",
             "CH-086"
@@ -3092,7 +3092,7 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "Lattice-based ring confidential transactions (PQRingCTX, a module-lattice scheme, not ML-DSA) since genesis (17 Apr 2022) [[CH-129]] [[CH-128]]",
+          "text": "Lattice-based ring confidential transactions (PQRingCTX, a custom lattice-based scheme, not ML-DSA) since genesis (17 Apr 2022) [[CH-129]] [[CH-128]]",
           "refs": [
             "CH-129",
             "CH-128"
@@ -3106,14 +3106,14 @@
       },
       "schemes": [],
       "today": [],
-      "params": "PQRingCTX (custom module-lattice linkable ring signature; Kyber as KEM); no NIST parameter set",
+      "params": "PQRingCTX (custom lattice-based linkable ring signature); no NIST parameter set",
       "milestone": {
         "text": "No milestone published",
         "refs": []
       },
       "details": [
         {
-          "text": "A privacy chain built for post-quantum security: spends are authorised by a lattice-based linkable ring signature from the PQRingCTX library, with Kyber for key encapsulation; it is a custom scheme, not a NIST standard [[CH-129]]",
+          "text": "A privacy chain built for post-quantum security: spends are authorised by a lattice-based linkable ring signature from the PQRingCTX library; it is a custom scheme, not a NIST standard [[CH-129]]",
           "refs": [
             "CH-129"
           ]
@@ -3178,7 +3178,7 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "Wallets sign with {{fn-dsa|Falcon}}, CRYSTALS-Dilithium ({{ml-dsa}}) or SPHINCS+ ({{slh-dsa}}); non-NIST schemes are being retired (Sep 2025) [[CH-131]]",
+          "text": "Wallets sign with {{fn-dsa|Falcon}}, CRYSTALS-Dilithium (the predecessor of {{ml-dsa}}) or SPHINCS+ (the predecessor of {{slh-dsa}}); non-NIST schemes are being retired (Sep 2025) [[CH-131]]",
           "refs": [
             "CH-131"
           ]

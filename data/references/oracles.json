@@ -16,6 +16,6 @@
   {"id": "OR-015", "title": "Pyth Pro (Lazer) on-chain verifier contracts (EVM, Solana, Aptos, Cardano and others)", "publisher": "Pyth Network (pyth-crosschain on GitHub)", "date": "", "url": "https://github.com/pyth-network/pyth-crosschain/tree/main/lazer/contracts", "kind": "code", "accessed": "2026-12-10"},
   {"id": "OR-016", "title": "Schnorr Signature Scheme Specification (Scribe, docs/Schnorr.md)", "publisher": "Chronicle Protocol (GitHub)", "date": "", "url": "https://github.com/chronicleprotocol/scribe/blob/main/docs/Schnorr.md", "kind": "code", "accessed": "2026-12-10"},
   {"id": "OR-017", "title": "Scribe documentation: optimistic-flavored Scribe (docs/Scribe.md)", "publisher": "Chronicle Protocol (GitHub)", "date": "", "url": "https://github.com/chronicleprotocol/scribe/blob/main/docs/Scribe.md", "kind": "code", "accessed": "2026-12-10"},
-  {"id": "OR-018", "title": "Hash-based proving for Jolt Pro", "publisher": "LayerZero Labs", "date": "", "url": "https://layerzero.network/blog/hash-based-proving-jolt-pro", "kind": "official", "accessed": "2026-12-10"},
+  {"id": "OR-018", "title": "Hash-based proving for Jolt Pro", "publisher": "LayerZero Labs", "date": "2026-11-29", "url": "https://layerzero.network/blog/hash-based-proving-jolt-pro", "kind": "official", "accessed": "2026-12-12"},
   {"id": "OR-019", "title": "VAAs", "publisher": "Wormhole documentation", "date": "", "url": "https://wormhole.com/docs/protocol/infrastructure/vaas/", "kind": "official", "accessed": "2026-12-11"}
 ]
