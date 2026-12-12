@@ -101,7 +101,8 @@ its reference.</p>
 <tbody>{legend_rows}</tbody>
 </table></div>
 <p id="levels-note">The line between two levels is not always sharp. A pilot with real funds, a testnet that is
-&ldquo;partly live&rdquo;, or an announcement with a date can each sit near a boundary. A level is assigned from what
+&ldquo;partly live&rdquo;, or an announcement with a date can each sit near a boundary.</p>
+<p>A level is assigned from what
 the cited sources say; the assignment can be debated, and it may change as projects publish more. The text in each
 cell and its sources carry the detail: check them before relying on a level, and send a correction if you read them
 differently.</p>
@@ -124,7 +125,8 @@ process (a paper or a vendor design) that the project has not taken up. A search
 accounts and consensus. Some categories add a note under their legend where a level needs a word more for that kind
 of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
 <p id="providers-note">For providers (wallets, custodians, MPC, HSM, enclave and exchange providers), both the level
-and the category a provider is placed in are assigned from its published material. A provider may describe its own
+and the category a provider is placed in are assigned from its published material.</p>
+<p>A provider may describe its own
 products differently: a &ldquo;production&rdquo; feature in its words may be partial here, or it may see itself in
 another category. Providers are welcome to send corrections with a source; see <a href="#contact">Corrections</a>.</p>
 <h2>Sources</h2>
@@ -143,7 +145,8 @@ They are not used as sources here.</p>
 <ul>{"".join(f"<li>{external_link(url, esc(label))}: {esc(note)}</li>" for url, label, note in OTHER_TRACKERS)}</ul>
 <h2>How it is built</h2>
 <p>The facts live in JSON data files. A short Python program using only the standard library checks every
-reference and turns the data into these static pages, which GitHub Pages serves. The pages use no web fonts and
+reference and turns the data into these static pages, which GitHub Pages serves.</p>
+<p>The pages use no web fonts and
 nothing from another host; the &ldquo;?&rdquo; help next to a term is a native browser popover. One small local
 script filters the search page and sorts the tables; it sends and stores nothing, and the pages work without it.
 See the <a href="{ctx.link("privacy.html")}">privacy page</a>.</p>

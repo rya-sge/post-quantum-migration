@@ -2,29 +2,38 @@
 
 <p>Moving to post-quantum cryptography means trusting algorithms that are much younger than the ones they replace.
 Two ideas reduce the risk of that move: combining old and new algorithms so that one failure is not enough, and
-building systems that can change algorithm again without being rebuilt. This lesson explains both, and why many
+building systems that can change algorithm again without being rebuilt.</p>
+
+<p>This lesson explains both, and why many
 projects on this site plan for them.</p>
 
 <h2>Hybrid signatures</h2>
 
 <p>A {{hybrid-signature|hybrid signature}} combines two signatures on the same message: one classical, such as ECDSA, and one
-post-quantum, such as ML-DSA. The verifier accepts the message only if both are valid. A forger then has to break
+post-quantum, such as ML-DSA. The verifier accepts the message only if both are valid.</p>
+
+<p>A forger then has to break
 both schemes: a quantum computer defeats the classical half, but not the post-quantum half; an unexpected flaw in the
 new algorithm defeats the post-quantum half, but not the classical one. The IETF describes the different ways of
 binding the two halves together, and the properties each way gives [[LE-009]].</p>
 
 <p>Hybrids have a cost. Post-quantum signatures are large: an ML-DSA signature is 2,420 to 4,627 bytes depending on
 the security level [[GU-005]], and an SLH-DSA signature 7,856 bytes or more [[GU-006]], against about 64 bytes for
-an elliptic-curve signature. A hybrid carries both, and every node of a blockchain stores and checks it. Hybrids are
+an elliptic-curve signature.</p>
+
+<p>A hybrid carries both, and every node of a blockchain stores and checks it. Hybrids are
 therefore most common as a transition step, and where the stakes justify the extra bytes.</p>
 
 <h2>Why hybrids came back into focus</h2>
 
 <p>In late November 2026, new research on structured {{lattice|lattice}} problems, the family behind ML-KEM and ML-DSA,
 lowered some confidence in that family's long-term margin, even though it does not threaten the standardised
-parameters. A group of 21 cryptographers responded by recommending to keep migrating, to use the highest security
-level, to combine algorithms from different mathematical families in hybrids, and to keep designs agile [[TL-004]].
-A {{hash-based-signature|hash-based signature}} such as SLH-DSA rests on different assumptions from a lattice signature, which is why some
+parameters.</p>
+
+<p>A group of 21 cryptographers responded by recommending to keep migrating, to use the highest security
+level, to combine algorithms from different mathematical families in hybrids, and to keep designs agile [[TL-004]].</p>
+
+<p>A {{hash-based-signature|hash-based signature}} such as SLH-DSA rests on different assumptions from a lattice signature, which is why some
 projects pair or replace one with the other. Several authorities also ask for hybrids: see the
 <a href="../guidance.html">guidance page</a>.</p>
 
@@ -32,7 +41,9 @@ projects pair or replace one with the other. Several authorities also ask for hy
 
 <p>{{crypto-agility}} is the ability to change cryptographic algorithms without redesigning the system around them.
 NIST describes what it takes: knowing where each algorithm is used, separating the algorithm from the code that calls
-it, and planning how to retire an algorithm before it is needed [[LE-010]]. The UK NCSC repeated the advice after the
+it, and planning how to retire an algorithm before it is needed [[LE-010]].</p>
+
+<p>The UK NCSC repeated the advice after the
 November 2026 research: build crypto-agility into systems now [[GU-015]].</p>
 
 <p>On a blockchain, agility is mostly a question of how accounts verify signatures:</p>

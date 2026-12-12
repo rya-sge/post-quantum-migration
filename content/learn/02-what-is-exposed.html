@@ -1,7 +1,9 @@
 <h1>What is exposed on chain</h1>
 
 <p>Shor's algorithm needs a public key to work on. A blockchain publishes a great deal, but not always the public
-key itself: often it shows only a hash of the key, and a hash gives a quantum attacker nothing to start from. Whether
+key itself: often it shows only a hash of the key, and a hash gives a quantum attacker nothing to start from.</p>
+
+<p>Whether
 your key is exposed therefore depends on how the chain builds its addresses and on how you have used yours. This is
 called {{public-key-exposure|public-key exposure}}.</p>
 
@@ -28,7 +30,9 @@ as [[std:bip-360]] [[CH-073]]. The <a href="../chains.html">blockchains page</a>
 
 <p>On Ethereum, an {{eoa}} address is derived from a hash of the account's public key [[LE-005]]. Before the account
 sends anything, only the hash is known. But an ECDSA signature lets anyone recover the public key that made it, so the
-first outgoing transaction reveals the key for good. Accounts are meant to be reused, so nearly every active account
+first outgoing transaction reveals the key for good.</p>
+
+<p>Accounts are meant to be reused, so nearly every active account
 has an exposed key. Ethereum and some others work this way; many account chains expose the key from the start, or
 keep it in the chain's state: see <a href="../chains.html#e-solana">Solana</a>,
 <a href="../chains.html#e-stellar">Stellar</a>, <a href="../chains.html#e-algorand">Algorand</a>,
@@ -41,8 +45,9 @@ keep it in the chain's state: see <a href="../chains.html#e-solana">Solana</a>,
 <h2>The window during a transaction</h2>
 
 <p>Even a key that has never been shown is revealed when you broadcast a transaction that spends from it. Between that
-moment and the block that includes it, a fast enough attacker could compute the key and send a competing transaction.
-Hiding keys therefore protects coins at rest; it does not make spending safe once quantum computers are fast. Only a
+moment and the block that includes it, a fast enough attacker could compute the key and send a competing transaction.</p>
+
+<p>Hiding keys therefore protects coins at rest; it does not make spending safe once quantum computers are fast. Only a
 post-quantum signature does that.</p>
 
 <h2>What this means for a holder</h2>

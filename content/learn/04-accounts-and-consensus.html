@@ -2,13 +2,17 @@
 
 <p>A blockchain uses signatures in two different places. Users sign transactions with the keys of their accounts.
 Validators sign blocks and votes with their own keys to run {{consensus|consensus}}. Both kinds of key fall to the same quantum
-attack, but they are replaced in very different ways, by different people, on different schedules. That is why the
+attack, but they are replaced in very different ways, by different people, on different schedules.</p>
+
+<p>That is why the
 <a href="../chains.html">blockchains page</a> rates every chain twice: an accounts column and a consensus column.</p>
 
 <h2>Two kinds of key</h2>
 
 <p>On Ethereum, an ordinary account signs with {{ecdsa}} on the secp256k1 curve. Each {{validator|validator}} signs its blocks
-and attestations with a {{bls|BLS}} signature on the BLS12-381 curve [[LE-008]]. BLS has a special property: thousands of
+and attestations with a {{bls|BLS}} signature on the BLS12-381 curve [[LE-008]].</p>
+
+<p>BLS has a special property: thousands of
 signatures on the same message can be combined into one short signature, which is how Ethereum checks votes from
 hundreds of thousands of validators in every epoch without drowning in data. Other chains use other pairs, often
 {{eddsa}} for both, but the split is the same.</p>

@@ -2,14 +2,18 @@
 
 <p>Most writing about the quantum threat starts with one scenario: someone records encrypted traffic today and
 decrypts it years from now, once a quantum computer exists. That scenario is real, but it is mostly about secrecy.
-Blockchains are public by design, so their main risk is a different one: forged signatures. Telling the two apart
+Blockchains are public by design, so their main risk is a different one: forged signatures.</p>
+
+<p>Telling the two apart
 explains why the order of migration differs between, say, a messaging app and a blockchain.</p>
 
 <h2>Harvest now, decrypt later: a threat to secrets</h2>
 
 <p>When two computers set up an encrypted connection, they agree on a secret key using public-key cryptography, today
 mostly elliptic-curve key exchange. An attacker who records the whole exchange cannot read it now. With a quantum
-computer, they could later recover the key and read everything. This is {{hndl|harvest now, decrypt later}}. Anything that must stay secret for
+computer, they could later recover the key and read everything.</p>
+
+<p>This is {{hndl|harvest now, decrypt later}}. Anything that must stay secret for
 ten or twenty years is already at risk, because the recording can happen today.</p>
 
 <p>That is why key exchange moved first. Standards bodies tell organisations to protect long-lived secrets early
@@ -19,10 +23,13 @@ that about 73% of human traffic reaching it was post-quantum encrypted by Decemb
 <h2>Forgery: a threat to authority</h2>
 
 <p>A {{digital-signature|digital signature}} does not hide anything. It proves who approved a message: this transaction, this block, this
-price. A quantum attacker who derives a private key from its public key can sign as the owner. Unlike decryption,
+price. A quantum attacker who derives a private key from its public key can sign as the owner.</p>
+
+<p>Unlike decryption,
 forgery cannot be prepared by recording traffic today and acting decades later on old messages: a forged signature is
-only useful while the key still controls something, such as coins, a validator seat, a bridge or an admin role.
-Proof-of-stake chains also guard against old validator keys being used to rewrite history: a node that syncs from
+only useful while the key still controls something, such as coins, a validator seat, a bridge or an admin role.</p>
+
+<p>Proof-of-stake chains also guard against old validator keys being used to rewrite history: a node that syncs from
 scratch without a recent trusted checkpoint could be shown a fake history signed with keys that no longer hold any
 stake (a long-range attack), so Ethereum's specifications let a syncing node start from a trusted weak-subjectivity checkpoint
 [[LE-012]].</p>
@@ -55,6 +62,8 @@ then.</p>
 
 <p>The UK NCSC puts discovery and planning first, by 2028, and the highest-priority migrations by 2031 [[GU-012]].
 For a blockchain, "highest priority" usually means signatures that control large amounts for a long time: exchange and
-custody wallets, bridge and oracle signers, and validator keys. The difference between the two threats is also why
+custody wallets, bridge and oracle signers, and validator keys.</p>
+
+<p>The difference between the two threats is also why
 this site rates signatures and key exchange separately wherever both apply, and why the
 <a href="../chains.html">blockchains page</a> is about signatures above all.</p>

@@ -2,16 +2,22 @@
 
 <p>A chain that has finished its own migration is not automatically safe to use. Tokens reach it over bridges, prices
 reach it through oracles, users reach it through wallets, institutions reach it through custody systems, and rollups
-settle on it through proofs. Each of these relies on its own keys and its own cryptography, upgraded by its own team on
+settle on it through proofs.</p>
+
+<p>Each of these relies on its own keys and its own cryptography, upgraded by its own team on
 its own schedule. This site tracks them as separate categories for that reason.</p>
 
 <h2>Bridges</h2>
 
 <p>A {{bridge|bridge}} moves tokens or messages between chains. Something must attest, on the destination chain, that an event
 happened on the source chain. In many bridges that attestation is a set of signatures from a committee: a
-{{guardian|guardian}} set, a {{dvn}}, or a multisig of operators, usually signing with ECDSA or EdDSA. If those keys can be
+{{guardian|guardian}} set, a {{dvn}}, or a multisig of operators, usually signing with ECDSA or EdDSA.</p>
+
+<p>If those keys can be
 forged, the bridge can be told to release tokens that were never locked. A chain whose own accounts are post-quantum
-can still hold bridged tokens that depend on a classical committee [[BR-016]]. The same applies to issuers that move
+can still hold bridged tokens that depend on a classical committee [[BR-016]].</p>
+
+<p>The same applies to issuers that move
 their own tokens across chains: Circle's cross-chain transfer attestations, for instance, are signed with ECDSA today
 [[ST-004]]. See the <a href="../bridges.html">bridges page</a>.</p>
 
@@ -19,14 +25,18 @@ their own tokens across chains: Circle's cross-chain transfer attestations, for 
 
 <p>An {{oracle|oracle}} brings outside data on chain, most often prices. Node operators sign their reports, and contracts accept
 a report when enough valid signatures are present. A forged report can trigger liquidations or mint assets at a false
-price. Oracle networks therefore need post-quantum signatures for their reports, and the contracts that read them must
+price.</p>
+
+<p>Oracle networks therefore need post-quantum signatures for their reports, and the contracts that read them must
 be able to verify those signatures [[OR-001]]. See the <a href="../oracles.html">oracles page</a>.</p>
 
 <h2>Wallets</h2>
 
 <p>A post-quantum account is useless if no wallet can sign for it. Software wallets must add the new schemes; hardware
 wallets must run them inside a {{secure-element|secure element}} or a microcontroller that was not designed for keys and signatures
-this large. Hardware wallets also have their own firmware signatures and their own encrypted channel to protect. Some
+this large.</p>
+
+<p>Hardware wallets also have their own firmware signatures and their own encrypted channel to protect. Some
 vendors now ship devices described as quantum-ready [[HW-002]]. See the
 <a href="../hardware-wallets.html">hardware wallets</a> and <a href="../software-wallets.html">software wallets</a>
 pages.</p>
@@ -35,17 +45,23 @@ pages.</p>
 
 <p>Institutional custody often splits keys between several parties with {{mpc}} or a {{tss}}, so that no single machine
 holds a whole key. Those protocols were designed for ECDSA and EdDSA; post-quantum threshold signing is a new research
-and engineering field, and early results are simulations [[CU-003]]. Custody also relies on {{hsm}} devices, which
+and engineering field, and early results are simulations [[CU-003]].</p>
+
+<p>Custody also relies on {{hsm}} devices, which
 need firmware that supports the new algorithms. See the <a href="../custody.html">custody providers</a>,
 <a href="../mpc-wallets.html">MPC &amp; wallet infrastructure</a> and <a href="../hsm-kms.html">HSMs &amp; cloud KMS</a> pages.</p>
 
 <h2>Rollup provers</h2>
 
 <p>A rollup posts a {{zk-proof|zero-knowledge proof}}, or allows a fraud proof, to show its state is correct. Many proof verifiers on
-Ethereum check a {{snark}} that relies on pairings over the {{bn254}} curve. On 6 December 2026 the Ethereum
+Ethereum check a {{snark}} that relies on pairings over the {{bn254}} curve.</p>
+
+<p>On 6 December 2026 the Ethereum
 Foundation warned that "BN254 should now be treated as insecure, including against classical, non-quantum
 attackers", and that "rollups, bridges and applications using BN254 proofs, on any chain, should re-examine their
-defence in depth" [[BR-001]]. A {{stark}} relies on hash
+defence in depth" [[BR-001]].</p>
+
+<p>A {{stark}} relies on hash
 functions instead and is considered post-quantum. See the <a href="../rollup-proofs.html">rollup proofs page</a>.</p>
 
 <h2>Reading across categories</h2>
