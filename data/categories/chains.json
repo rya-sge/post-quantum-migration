@@ -186,9 +186,10 @@
       "layers": {
         "accounts": {
           "level": "production",
-          "text": "Native {{fn-dsa|Falcon-1024}} accounts live on mainnet (v5.0.0, Aug 2026), supported in the Pera wallet [[CH-007]]",
+          "text": "Native {{fn-dsa|Falcon-1024}} accounts live on mainnet (v5.0.0, Aug 2026), supported in the Pera wallet [[CH-007]] [[SW-009]]",
           "refs": [
-            "CH-007"
+            "CH-007",
+            "SW-009"
           ]
         },
         "consensus": {
@@ -508,10 +509,11 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "{{ml-dsa|ML-DSA-65}} account signatures enabled on mainnet from protocol version 145 (PR #28830, merged 3 Dec [[CH-020]]; shipped in mainnet-v1.85.3, 7 Dec [[CH-114]]; mainnet ran protocol 145 with mldsa65_auth = true on 9 Dec), ahead of the Sui blog's \"Mainnet in Q1 2027\" target [[CH-021]]; {{slh-dsa}} vaults targeted H1 2027 [[CH-021]]; no wallet supports it yet: Slush has published nothing and the Sui Ledger app cannot sign with ML-DSA-65 [[SW-012]] [[SW-013]]",
+          "text": "{{ml-dsa|ML-DSA-65}} account signatures enabled on mainnet from protocol version 145 (PR #28830, merged 3 Dec [[CH-020]]; shipped in mainnet-v1.85.3, 7 Dec [[CH-114]]; mainnet ran protocol 145 with mldsa65_auth = true on 9 Dec [[CH-178]]), ahead of the Sui blog's \"Mainnet in Q1 2027\" target [[CH-021]]; {{slh-dsa}} vaults targeted H1 2027 [[CH-021]]; no wallet supports it yet: Slush has published nothing and the Sui Ledger app cannot sign with ML-DSA-65 [[SW-012]] [[SW-013]]",
           "refs": [
             "CH-020",
             "CH-114",
+            "CH-178",
             "CH-021",
             "SW-012",
             "SW-013"
@@ -562,10 +564,12 @@
           ]
         },
         {
-          "text": "Update 3-9 Dec: ML-DSA-65 account signatures were enabled on mainnet in protocol version 145 (PR #28830, merged 3 Dec 2026) [[CH-020]], shipped in the mainnet-v1.85.3 release of 7 Dec [[CH-114]]; a query of Sui mainnet (GraphQL) on 9 Dec returned protocol version 145 with mldsa65_auth = true (epoch 1336). Open PRs (8 Dec) add ML-DSA-44 network keys for validators and a post-quantum signature over consensus blocks and checkpoints [[CH-020]]",
+          "text": "Update 3-9 Dec: ML-DSA-65 account signatures were enabled on mainnet in protocol version 145 (PR #28830, merged 3 Dec 2026) [[CH-020]], shipped in the mainnet-v1.85.3 release of 7 Dec [[CH-114]]; a query of Sui's public mainnet GraphQL service [[CH-179]] on 9 Dec returned protocol version 145 with mldsa65_auth = true (epoch 1336) [[CH-178]]. Open PRs (8 Dec) add ML-DSA-44 network keys for validators and a post-quantum signature over consensus blocks and checkpoints [[CH-020]]",
           "refs": [
             "CH-020",
-            "CH-114"
+            "CH-114",
+            "CH-179",
+            "CH-178"
           ]
         },
         {
@@ -1227,10 +1231,6 @@
           ]
         },
         {
-          "text": "Privacy chains also face {{hndl|harvest-now-decrypt-later}} on encrypted notes; the Tachyon project addresses this",
-          "refs": []
-        },
-        {
           "text": "Update 8 Dec: an independent holder vote (non-binding; ZODL supports the substance) backed by more than 99.8%: Bonsai signatures for transparent transactions, pausing Ironwood if exploited, stopping Sapling deposits (media) [[CH-051]]",
           "refs": [
             "CH-051"
@@ -1462,29 +1462,33 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Flexible Authentication draft: switch to post-quantum schemes keeping the address [[CH-060]]",
+          "text": "Post-quantum accounts targeted for Q1 2027: Flexible Account Authentication is designed to let an owner add a post-quantum key and retire the old one while keeping the address [[CH-177]] [[CH-060]]; signature-verification precompiles for {{slh-dsa}} (MIP-24) and {{ml-dsa|ML-DSA-44, ML-DSA-65 and ML-DSA-87}} (MIP-27) targeted for January 2027; the post says the design is still under review and details may change [[CH-177]]",
           "refs": [
+            "CH-177",
             "CH-060"
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "Monad says post-quantum consensus is in development [[CH-061]]. No scheme or date named (searched 2026-12-11)",
+          "level": "planned",
+          "text": "Post-quantum consensus targeted for H1 2027; one approach under study removes signature certificates, with votes sent over connections protected by post-quantum key exchange and still signed with post-quantum signatures; validators sign votes with {{bls|BLS}} keys today [[CH-177]]",
           "refs": [
-            "CH-061"
+            "CH-177"
           ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "Not named",
+      "params": "ML-DSA-44, ML-DSA-65 and ML-DSA-87 (MIP-27 precompiles); SLH-DSA (MIP-24 precompile); consensus scheme not named",
       "milestone": {
-        "text": "Team cites Q1 2027 (unverified) [[CH-061]]",
-        "date": "2027-03",
+        "text": "Precompiles (MIP-24, MIP-27) January 2027; accounts Q1 2027; consensus H1 2027 [[CH-177]]",
+        "date": "2027-01",
         "refs": [
-          "CH-061"
+          "CH-177"
         ]
       },
       "details": [
@@ -1496,9 +1500,15 @@
           ]
         },
         {
-          "text": "The team has said post-quantum accounts would come \"in Q1\" (2027): a team claim, with no network upgrade scheduled yet [[CH-061]]",
+          "text": "Update 9 Dec: the Monad Foundation's post targets post-quantum accounts and signature-verification precompiles for Q1 2027 and post-quantum consensus for H1 2027. MIP-24 proposes a precompile verifying SLH-DSA ([[std:fips-205]]) signatures, for keys that sign rarely such as recovery keys; MIP-27 proposes three precompiles verifying ML-DSA ([[std:fips-204]]) signatures, one per parameter set (ML-DSA-44, ML-DSA-65, ML-DSA-87); both target January 2027 [[CH-177]]",
           "refs": [
-            "CH-061"
+            "CH-177"
+          ]
+        },
+        {
+          "text": "The precompiles do not depend on Flexible Account Authentication and could let Safe wallets and [[std:erc-4337]] smart accounts verify ML-DSA and SLH-DSA signatures before native accounts upgrade. The post says the account design is still under review and details may change [[CH-177]]",
+          "refs": [
+            "CH-177"
           ]
         },
         {
@@ -1508,7 +1518,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-12"
     },
     {
       "id": "hedera",
@@ -2600,7 +2610,7 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Announced 4 Dec: post-quantum migration is a top priority; users and validators sign with secp256k1 {{ecdsa}} today [[CH-101]] [[CH-102]]. No scheme, component or date named (searched 2026-12-11)",
+          "text": "Announced 4 Dec: post-quantum migration is a top priority; users and validators sign with secp256k1 {{ecdsa}} today [[CH-101]] [[CH-102]]. No scheme or delivery date named; a technical proposal is expected in Q1 2027 [[CH-101]] (searched 2026-12-11)",
           "refs": [
             "CH-101",
             "CH-102"
@@ -2608,7 +2618,7 @@
         },
         "consensus": {
           "level": "none",
-          "text": "Hyperliquid notes that HyperBFT has no {{bls|BLS}} or aggregation, so validator signatures are easier to migrate [[CH-101]]. No consensus plan with a scheme or date found (searched 2026-12-11)",
+          "text": "Hyperliquid notes that HyperBFT has no {{bls|BLS}} or aggregation, so validator signatures are easier to migrate [[CH-101]]. No consensus scheme or delivery date found (searched 2026-12-11)",
           "refs": [
             "CH-101"
           ]
@@ -2802,10 +2812,6 @@
         {
           "text": "No published post-quantum plan; heavy address reuse increases key exposure",
           "refs": []
-        },
-        {
-          "text": "A core developer attached a post-quantum proof to a mainnet transaction in April 2026 without any protocol change (media-reported, confirmed by the Dogecoin Foundation per those reports; the draft gives no link)",
-          "refs": []
         }
       ],
       "as_of": "2026-12-09"
@@ -2864,10 +2870,6 @@
           "refs": [
             "CH-106"
           ]
-        },
-        {
-          "text": "Founder Dominic Williams has publicly argued against rushing to post-quantum schemes (X, 2026; the draft gives no link)",
-          "refs": []
         }
       ],
       "as_of": "2026-12-09"
@@ -2898,8 +2900,8 @@
       ],
       "params": "Several post-quantum algorithms (details pending)",
       "milestone": {
-        "text": "About 19 Dec 2026 [[CH-109]]",
-        "date": "2026-12-19",
+        "text": "Within two weeks of 5 Dec (TON Core) [[CH-109]]",
+        "date": "2026-12",
         "refs": [
           "CH-109"
         ]

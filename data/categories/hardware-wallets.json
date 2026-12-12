@@ -49,24 +49,24 @@
       "url": "https://trezor.io",
       "channels": {"x": "@trezor"},
       "layers": {
-        "integrity": {"level": "live", "text": "Safe 7: {{slh-dsa}} firmware verification, {{ml-dsa|ML-DSA-44}} attestation [[HW-002]].", "refs": ["HW-002"]},
+        "integrity": {"level": "production", "text": "Safe 7 sold on Trezor's shop (product page, 12 Dec 2026); Trezor states that {{slh-dsa|SLH-DSA-128}} verifies the bootloader and firmware every time the device powers on [[HW-010]]; {{ml-dsa|ML-DSA-44}} attestation [[HW-002]].", "refs": ["HW-010", "HW-002"]},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "coin-keys": {"level": "none", "text": "Classical signing; \"quantum-ready\" for future firmware; nothing published on post-quantum coin keys (searched 2026-12-09)", "refs": []}
       },
       "schemes": ["slh-dsa", "ml-dsa"],
       "today": ["ecdsa-secp256k1", "schnorr-secp256k1", "eddsa-ed25519"],
       "uses": [
-        {"scheme": "slh-dsa", "params": "SLH-DSA-128", "purpose": "firmware or code signing", "status": "live", "refs": ["HW-002"]},
+        {"scheme": "slh-dsa", "params": "SLH-DSA-128 (Trezor's name; the FIPS 205 parameter set, SHA2 or SHAKE and s or f, is not stated)", "purpose": "firmware or code signing", "status": "production", "refs": ["HW-010", "HW-002"]},
         {"scheme": "ml-dsa", "params": "ML-DSA-44", "purpose": "attestation", "status": "live", "refs": ["HW-002"]}
       ],
-      "milestone": {"text": "Partial (Safe 7)", "refs": ["HW-002"]},
+      "milestone": {"text": "Safe 7 sold on Trezor's shop (12 Dec 2026) [[HW-010]]", "refs": ["HW-010"]},
       "details": [
         {"text": "Trezor Safe 7: boot, firmware updates and device authentication already use post-quantum cryptography: SLH-DSA-128 for firmware signatures, ML-DSA-44 for the attestation certificate [[HW-002]].", "refs": ["HW-002"]},
         {"text": "Coin keys still sign with {{ecdsa}}, {{schnorr|Schnorr}} and {{eddsa}}; post-quantum signing would come by firmware update once chains support it. No December statement found.", "refs": []},
         {"text": "Benchmark: Trezor Safe 3, 5 and 7 could all produce {{hash-based-signature|hash-based post-quantum signatures}} in Blockstream Research's tests (Q3 2026) [[HW-003]].", "refs": ["HW-003"]},
         {"text": "The crypto library in Trezor's firmware repository lists {{ecdsa|ECDSA}} signing and verifying on secp256k1 and nist256p1, [[std:bip-340]] {{schnorr|Schnorr}} signing and verifying, and {{eddsa|Ed25519}} signing and verifying [[HW-009]].", "refs": ["HW-009"]}
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-12"
     },
     {
       "id": "blockstream-jade",
