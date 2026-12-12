@@ -25,8 +25,8 @@
 <p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
 </div>
 </div>
-<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../quantum.html">Quantum computers</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody providers</a></li><li><a href="../mpc-wallets.html">MPC &amp; wallet infrastructure</a></li><li><a href="../hsm-kms.html">HSMs &amp; cloud KMS</a></li><li><a href="../exchanges.html">Centralised exchanges</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../privacy-protocols.html">Privacy protocols</a></li><li><a href="../enclaves.html">Secure enclaves &amp; secure elements</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>Hybrid signatures and crypto-agility</h1>
@@ -35,29 +35,38 @@
 
 <p>Moving to post-quantum cryptography means trusting algorithms that are much younger than the ones they replace.
 Two ideas reduce the risk of that move: combining old and new algorithms so that one failure is not enough, and
-building systems that can change algorithm again without being rebuilt. This lesson explains both, and why many
+building systems that can change algorithm again without being rebuilt.</p>
+
+<p>This lesson explains both, and why many
 projects on this site plan for them.</p>
 
 <h2>Hybrid signatures</h2>
 
 <p>A <span class="term">hybrid signature<button type="button" class="help" popovertarget="t-hybrid-signature-1" aria-label="What is Hybrid signature?">?</button><a class="help-link" href="../terms.html#hybrid-signature" aria-label="What is Hybrid signature?">?</a><span popover id="t-hybrid-signature-1" class="help-pop"><strong>Hybrid signature</strong>: A combination of a classical and a post-quantum signature, so the result stays secure while either scheme holds. <a href="../terms.html#hybrid-signature">more</a></span></span> combines two signatures on the same message: one classical, such as ECDSA, and one
-post-quantum, such as ML-DSA. The verifier accepts the message only if both are valid. A forger then has to break
+post-quantum, such as ML-DSA. The verifier accepts the message only if both are valid.</p>
+
+<p>A forger then has to break
 both schemes: a quantum computer defeats the classical half, but not the post-quantum half; an unexpected flaw in the
 new algorithm defeats the post-quantum half, but not the classical one. The IETF describes the different ways of
 binding the two halves together, and the properties each way gives <sup class="ref"><a href="#ref-LE-009" aria-label="Reference 1">[1]</a></sup>.</p>
 
 <p>Hybrids have a cost. Post-quantum signatures are large: an ML-DSA signature is 2,420 to 4,627 bytes depending on
 the security level <sup class="ref"><a href="#ref-GU-005" aria-label="Reference 2">[2]</a></sup>, and an SLH-DSA signature 7,856 bytes or more <sup class="ref"><a href="#ref-GU-006" aria-label="Reference 3">[3]</a></sup>, against about 64 bytes for
-an elliptic-curve signature. A hybrid carries both, and every node of a blockchain stores and checks it. Hybrids are
+an elliptic-curve signature.</p>
+
+<p>A hybrid carries both, and every node of a blockchain stores and checks it. Hybrids are
 therefore most common as a transition step, and where the stakes justify the extra bytes.</p>
 
 <h2>Why hybrids came back into focus</h2>
 
 <p>In late November 2026, new research on structured <span class="term">lattice<button type="button" class="help" popovertarget="t-lattice-2" aria-label="What is Lattice-based cryptography?">?</button><a class="help-link" href="../terms.html#lattice" aria-label="What is Lattice-based cryptography?">?</a><span popover id="t-lattice-2" class="help-pop"><strong>Lattice-based cryptography</strong>: Cryptography whose security rests on hard problems over lattices, the basis of ML-KEM, ML-DSA and FN-DSA. <a href="../terms.html#lattice">more</a></span></span> problems, the family behind ML-KEM and ML-DSA,
 lowered some confidence in that family's long-term margin, even though it does not threaten the standardised
-parameters. A group of 21 cryptographers responded by recommending to keep migrating, to use the highest security
-level, to combine algorithms from different mathematical families in hybrids, and to keep designs agile <sup class="ref"><a href="#ref-TL-004" aria-label="Reference 4">[4]</a></sup>.
-A <span class="term">hash-based signature<button type="button" class="help" popovertarget="t-hash-based-signature-3" aria-label="What is Hash-based signature?">?</button><a class="help-link" href="../terms.html#hash-based-signature" aria-label="What is Hash-based signature?">?</a><span popover id="t-hash-based-signature-3" class="help-pop"><strong>Hash-based signature</strong>: A signature scheme whose security rests only on the properties of a hash function. <a href="../terms.html#hash-based-signature">more</a></span></span> such as SLH-DSA rests on different assumptions from a lattice signature, which is why some
+parameters.</p>
+
+<p>A group of 21 cryptographers responded by recommending to keep migrating, to use the highest security
+level, to combine algorithms from different mathematical families in hybrids, and to keep designs agile <sup class="ref"><a href="#ref-TL-004" aria-label="Reference 4">[4]</a></sup>.</p>
+
+<p>A <span class="term">hash-based signature<button type="button" class="help" popovertarget="t-hash-based-signature-3" aria-label="What is Hash-based signature?">?</button><a class="help-link" href="../terms.html#hash-based-signature" aria-label="What is Hash-based signature?">?</a><span popover id="t-hash-based-signature-3" class="help-pop"><strong>Hash-based signature</strong>: A signature scheme whose security rests only on the properties of a hash function. <a href="../terms.html#hash-based-signature">more</a></span></span> such as SLH-DSA rests on different assumptions from a lattice signature, which is why some
 projects pair or replace one with the other. Several authorities also ask for hybrids: see the
 <a href="../guidance.html">guidance page</a>.</p>
 
@@ -65,7 +74,9 @@ projects pair or replace one with the other. Several authorities also ask for hy
 
 <p><span class="term">Crypto-agility<button type="button" class="help" popovertarget="t-crypto-agility-4" aria-label="What is Crypto-agility?">?</button><a class="help-link" href="../terms.html#crypto-agility" aria-label="What is Crypto-agility?">?</a><span popover id="t-crypto-agility-4" class="help-pop"><strong>Crypto-agility</strong>: The ability of a system to change its cryptographic algorithms without redesigning the system. <a href="../terms.html#crypto-agility">more</a></span></span> is the ability to change cryptographic algorithms without redesigning the system around them.
 NIST describes what it takes: knowing where each algorithm is used, separating the algorithm from the code that calls
-it, and planning how to retire an algorithm before it is needed <sup class="ref"><a href="#ref-LE-010" aria-label="Reference 5">[5]</a></sup>. The UK NCSC repeated the advice after the
+it, and planning how to retire an algorithm before it is needed <sup class="ref"><a href="#ref-LE-010" aria-label="Reference 5">[5]</a></sup>.</p>
+
+<p>The UK NCSC repeated the advice after the
 November 2026 research: build crypto-agility into systems now <sup class="ref"><a href="#ref-GU-015" aria-label="Reference 6">[6]</a></sup>.</p>
 
 <p>On a blockchain, agility is mostly a question of how accounts verify signatures:</p>

@@ -25,14 +25,14 @@
 <p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
 </div>
 </div>
-<nav class="main-nav" aria-label="Sections"><ul><li><a href="index.html">Status</a></li><li><a href="learn/index.html">Learn</a></li><li><a href="algorithms/index.html">Algorithms</a></li><li><a href="terms.html">Terms</a></li><li><a href="gaps.html">Gaps</a></li><li><a href="references.html">References</a></li><li><a href="search.html">Search</a></li><li><a href="about.html" aria-current="page">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="chains.html">Blockchains</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="smart-wallets.html">Smart-contract wallets</a></li><li><a href="custody.html">Custody, MPC and HSM</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li><li><a href="guidance.html">Guidance</a></li><li><a href="timeline.html">Timeline</a></li></ul></nav>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="index.html">Status</a></li><li><a href="learn/index.html">Learn</a></li><li><a href="quantum.html">Quantum computers</a></li><li><a href="algorithms/index.html">Algorithms</a></li><li><a href="terms.html">Terms</a></li><li><a href="gaps.html">Gaps</a></li><li><a href="references.html">References</a></li><li><a href="search.html">Search</a></li><li><a href="about.html" aria-current="page">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="chains.html">Blockchains</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="smart-wallets.html">Smart-contract wallets</a></li><li><a href="custody.html">Custody providers</a></li><li><a href="mpc-wallets.html">MPC &amp; wallet infrastructure</a></li><li><a href="hsm-kms.html">HSMs &amp; cloud KMS</a></li><li><a href="exchanges.html">Centralised exchanges</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li><li><a href="privacy-protocols.html">Privacy protocols</a></li><li><a href="enclaves.html">Secure enclaves &amp; secure elements</a></li><li><a href="guidance.html">Guidance</a></li><li><a href="timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>About</h1>
 <p>This site tracks who is moving to post-quantum cryptography, with which algorithm, and by when,
 and what is still missing. It covers:</p>
-<ul><li><a href="chains.html">Blockchains</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="smart-wallets.html">Smart-contract wallets</a></li><li><a href="custody.html">Custody, MPC and HSM</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li></ul>
+<ul><li><a href="chains.html">Blockchains</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="smart-wallets.html">Smart-contract wallets</a></li><li><a href="custody.html">Custody providers</a></li><li><a href="mpc-wallets.html">MPC &amp; wallet infrastructure</a></li><li><a href="hsm-kms.html">HSMs &amp; cloud KMS</a></li><li><a href="exchanges.html">Centralised exchanges</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li><li><a href="privacy-protocols.html">Privacy protocols</a></li><li><a href="enclaves.html">Secure enclaves &amp; secure elements</a></li></ul>
 <p>It also follows <a href="guidance.html">guidance from standards bodies and governments</a> and
 keeps a <a href="timeline.html">timeline</a> of announcements.</p>
 <h2 id="what-this-site-is">What this site is</h2>
@@ -46,6 +46,35 @@ its reference.</p>
 <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
 <tbody><tr><td><span class="status status-live" title="live on mainnet, or shipped"><span class="shape" aria-hidden="true">●</span> Live</span></td><td>live on mainnet, or shipped</td></tr><tr><td><span class="status status-partial" title="on a testnet or devnet, or partly live"><span class="shape" aria-hidden="true">◐</span> Partial</span></td><td>on a testnet or devnet, or partly live</td></tr><tr><td><span class="status status-planned" title="on a roadmap or in a proposal"><span class="shape" aria-hidden="true">◇</span> Planned</span></td><td>on a roadmap or in a proposal</td></tr><tr><td><span class="status status-none" title="no published plan found"><span class="shape" aria-hidden="true">✕</span> None</span></td><td>no published plan found</td></tr><tr><td><span class="status status-not-covered" title="outside the published plan"><span class="shape" aria-hidden="true">○</span> Not covered</span></td><td>outside the published plan</td></tr><tr><td><span class="status status-na" title="not applicable"><span class="shape" aria-hidden="true">–</span> n/a</span></td><td>not applicable</td></tr></tbody>
 </table></div>
+<p id="levels-note">The line between two levels is not always sharp. A pilot with real funds, a testnet that is
+&ldquo;partly live&rdquo;, or an announcement with a date can each sit near a boundary.</p>
+<p>A level is assigned from what
+the cited sources say; the assignment can be debated, and it may change as projects publish more. The text in each
+cell and its sources carry the detail: check them before relying on a level, and send a correction if you read them
+differently.</p>
+<h3 id="criteria">How levels are assigned</h3>
+<p>A level is assigned per layer (a column of a category table), from the cell&rsquo;s cited sources.</p>
+<ul>
+<li><strong>Live</strong>: in production on mainnet, or generally available to customers, and usable now, according to a
+cited source.</li>
+<li><strong>Partial</strong>: a testnet or devnet, a pilot or proof of concept, a single or limited mainnet use, only part of
+the layer, or availability to selected customers only.</li>
+<li><strong>Planned</strong>: a commitment published by the project, its core contributors or its governance that names at
+least one concrete element: a scheme, a specific component named more narrowly than the product as a whole (for example checkpoint signatures or firmware updates), a date or milestone, or a formal proposal submitted to the project&rsquo;s own improvement
+process (an EIP, BIP, SIMD, CIP or similar), even while it is a draft.</li>
+<li><strong>None (searched date)</strong>: nothing of the above found on the date given. This covers statements of intent
+that name no scheme, component or date, general awareness posts, and proposals made outside the project&rsquo;s own
+process (a paper or a vendor design) that the project has not taken up. A search that finds nothing is not a claim that no work exists.</li>
+<li><strong>Not covered</strong> and <strong>n/a</strong>: as in the table above.</li>
+</ul>
+<p>A row&rsquo;s summary, as counted on the home page, is its most advanced layer; for blockchains, the better of
+accounts and consensus. Some categories add a note under their legend where a level needs a word more for that kind
+of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
+<p id="providers-note">For providers (wallets, custodians, MPC, HSM, enclave and exchange providers), both the level
+and the category a provider is placed in are assigned from its published material.</p>
+<p>A provider may describe its own
+products differently: a &ldquo;production&rdquo; feature in its words may be partial here, or it may see itself in
+another category. Providers are welcome to send corrections with a source; see <a href="#contact">Corrections</a>.</p>
 <h2>Sources</h2>
 <ul>
 <li>Every live, partial or planned status cites at least one source; the numbers in brackets link to the
@@ -56,9 +85,14 @@ page's reference list.</li>
 no work exists.</li>
 <li>The data is a snapshot as of <time datetime="2026-12-11">11 December 2026</time>; each entry shows its own &ldquo;as of&rdquo; date.</li>
 </ul>
+<h2 id="other-trackers">Other trackers</h2>
+<p>Other sites follow the same migration with their own methods; comparing them is a good check.
+They are not used as sources here.</p>
+<ul><li><a href="https://defillama.com/quantum-readiness" target="_blank" rel="noopener noreferrer">DefiLlama, Quantum Readiness by Chain<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>: per chain: the signing curve, key exposure, key rotation, a post-quantum stage, the scheme and whether it is usable today.</li><li><a href="https://www.certik.com/post-quantum/migration" target="_blank" rel="noopener noreferrer">CertiK, Blockchain PQC Migration<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>: compares post-quantum work across blockchains, from signatures and networking to privacy and existing-key migration.</li></ul>
 <h2>How it is built</h2>
 <p>The facts live in JSON data files. A short Python program using only the standard library checks every
-reference and turns the data into these static pages, which GitHub Pages serves. The pages use no web fonts and
+reference and turns the data into these static pages, which GitHub Pages serves.</p>
+<p>The pages use no web fonts and
 nothing from another host; the &ldquo;?&rdquo; help next to a term is a native browser popover. One small local
 script filters the search page and sorts the tables; it sends and stores nothing, and the pages work without it.
 See the <a href="privacy.html">privacy page</a>.</p>

@@ -25,8 +25,8 @@
 <p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
 </div>
 </div>
-<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody, MPC and HSM</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../quantum.html">Quantum computers</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody providers</a></li><li><a href="../mpc-wallets.html">MPC &amp; wallet infrastructure</a></li><li><a href="../hsm-kms.html">HSMs &amp; cloud KMS</a></li><li><a href="../exchanges.html">Centralised exchanges</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../privacy-protocols.html">Privacy protocols</a></li><li><a href="../enclaves.html">Secure enclaves &amp; secure elements</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>What is exposed on chain</h1>
@@ -34,7 +34,9 @@
 
 
 <p>Shor's algorithm needs a public key to work on. A blockchain publishes a great deal, but not always the public
-key itself: often it shows only a hash of the key, and a hash gives a quantum attacker nothing to start from. Whether
+key itself: often it shows only a hash of the key, and a hash gives a quantum attacker nothing to start from.</p>
+
+<p>Whether
 your key is exposed therefore depends on how the chain builds its addresses and on how you have used yours. This is
 called <span class="term">public-key exposure<button type="button" class="help" popovertarget="t-public-key-exposure-1" aria-label="What is Public-key exposure?">?</button><a class="help-link" href="../terms.html#public-key-exposure" aria-label="What is Public-key exposure?">?</a><span popover id="t-public-key-exposure-1" class="help-pop"><strong>Public-key exposure</strong>: A public key visible to everyone, for example on chain, which a quantum attacker could use to derive the private key. <a href="../terms.html#public-key-exposure">more</a></span></span>.</p>
 
@@ -61,7 +63,9 @@ as <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" targ
 
 <p>On Ethereum, an <span class="term">EOA<button type="button" class="help" popovertarget="t-eoa-4" aria-label="What is EOA?">?</button><a class="help-link" href="../terms.html#eoa" aria-label="What is EOA?">?</a><span popover id="t-eoa-4" class="help-pop"><strong>EOA</strong>: An externally owned account: an Ethereum account controlled directly by one private key. <a href="../terms.html#eoa">more</a></span></span> address is derived from a hash of the account's public key <sup class="ref"><a href="#ref-LE-005" aria-label="Reference 4">[4]</a></sup>. Before the account
 sends anything, only the hash is known. But an ECDSA signature lets anyone recover the public key that made it, so the
-first outgoing transaction reveals the key for good. Accounts are meant to be reused, so nearly every active account
+first outgoing transaction reveals the key for good.</p>
+
+<p>Accounts are meant to be reused, so nearly every active account
 has an exposed key. Ethereum and some others work this way; many account chains expose the key from the start, or
 keep it in the chain's state: see <a href="../chains.html#e-solana">Solana</a>,
 <a href="../chains.html#e-stellar">Stellar</a>, <a href="../chains.html#e-algorand">Algorand</a>,
@@ -74,8 +78,9 @@ keep it in the chain's state: see <a href="../chains.html#e-solana">Solana</a>,
 <h2>The window during a transaction</h2>
 
 <p>Even a key that has never been shown is revealed when you broadcast a transaction that spends from it. Between that
-moment and the block that includes it, a fast enough attacker could compute the key and send a competing transaction.
-Hiding keys therefore protects coins at rest; it does not make spending safe once quantum computers are fast. Only a
+moment and the block that includes it, a fast enough attacker could compute the key and send a competing transaction.</p>
+
+<p>Hiding keys therefore protects coins at rest; it does not make spending safe once quantum computers are fast. Only a
 post-quantum signature does that.</p>
 
 <h2>What this means for a holder</h2>
