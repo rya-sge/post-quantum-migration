@@ -1537,5 +1537,32 @@
     "url": "https://github.com/near/nearcore/releases/tag/2.15.0",
     "kind": "code",
     "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-177",
+    "title": "Monad targets PQAI readiness by Q1 2027",
+    "publisher": "Monad Foundation",
+    "date": "2026-12-09",
+    "url": "https://monad.xyz/blog/pqai-readiness-q1-2027",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-178",
+    "title": "Sui mainnet protocol config (GraphQL protocolConfigs, mldsa65_auth), read 9 Dec 2026",
+    "publisher": "Sui",
+    "date": "2026-12-09",
+    "url": "https://graphql.mainnet.sui.io/graphql",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CH-179",
+    "title": "Querying Data with GraphQL RPC (lists the Mainnet endpoint https://graphql.mainnet.sui.io/graphql)",
+    "publisher": "Sui documentation",
+    "date": "",
+    "url": "https://docs.sui.io/develop/accessing-data/graphql/query-with-graphql",
+    "kind": "official",
+    "accessed": "2026-12-12"
   }
 ]

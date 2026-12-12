@@ -137,11 +137,15 @@ that name no scheme, component or date, general awareness posts, and proposals m
 process (a paper or a vendor design), and outside work (a proof of concept or a benchmark by another team) that the project has not taken up. A search that finds nothing is not a claim that no work exists.</li>
 <li><strong>Not covered</strong> and <strong>n/a</strong>: as in the table above.</li>
 </ul>
+<p id="chains-rule">For blockchains, a feature flag or released tools alone give live (announced). In production
+needs real use, or a running mainnet of a chain that is post-quantum by design.</p>
+<p id="search-dates">A &ldquo;none&rdquo; cell&rsquo;s date is the date of its last search. Cells are re-checked
+when news arrives.</p>
 <p>A cell covers one layer: post-quantum key exchange (hybrid TLS, for example) does not count for a signature layer,
 and the reverse. A level measures deployment, not the strength of the scheme: a custom or pre-standard scheme in
 production is still in production.</p>
-<p>A row&rsquo;s summary, as counted on the home page, is its most advanced layer; for blockchains, the better of
-accounts and consensus. Some categories add a note under their legend where a level needs a word more for that kind
+<p>A row&rsquo;s summary, as counted on the home page, is its most advanced layer; blockchains are counted per
+layer instead, one line for accounts and one for consensus. Some categories add a note under their legend where a level needs a word more for that kind
 of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
 <p id="providers-note">For providers (wallets, custodians, MPC, HSM, enclave and exchange providers), both the level
 and the category a provider is placed in are assigned from its published material.</p>

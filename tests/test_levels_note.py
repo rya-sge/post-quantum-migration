@@ -86,5 +86,10 @@ class LevelCriteriaTest(unittest.TestCase):
         section = about.split('id="criteria"', 1)[1].split('id="providers-note"', 1)[0]
         for word in ("In production", "Live (announced)", "Partial", "Planned", "Research", "None (searched date)", "Not covered", "n/a"):
             self.assertIn(f"<strong>{word}</strong>", section)
-        self.assertIn("better of\naccounts and consensus", section)
+        self.assertIn("blockchains are counted per\nlayer instead, one line for accounts and one for consensus", section)
+        self.assertNotIn("better of", section)
+        # The 12 Dec chain refinement and the search-date rule (N7).
+        self.assertIn("a feature flag or released tools alone give live (announced)", section)
+        self.assertIn("running mainnet of a chain that is post-quantum by design", section)
+        self.assertIn("date is the date of its last search", section)
         self.assertLess(about.index('id="legend"'), about.index('id="criteria"'))

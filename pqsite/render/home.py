@@ -6,11 +6,15 @@ from collections import Counter
 
 from ..sitedata import CATEGORY_TITLES, LEGEND, Site
 from .base import SITE_NAME, PageContext, esc, page, ref_list, status_badge, text_with_refs, time_tag
+from .category import LAYER_LABELS
 
 # LEGEND's order runs from most to least advanced; an entry is counted once, at its most advanced layer.
 LEVEL_RANK = {level: rank for rank, level in enumerate(LEGEND)}
 NOT_RECORDED = "not-recorded"
 LATEST_NEWS_COUNT = 5
+# Blockchains are counted once per layer, one row for accounts and one for consensus (N7, review §5.1),
+# instead of once at the better of the two.
+PER_LAYER_CATEGORIES = {"chains": ("accounts", "consensus")}
 
 
 def render(site: Site) -> dict[str, str]:
@@ -18,8 +22,8 @@ def render(site: Site) -> dict[str, str]:
     sections = [
         _intro(site, ctx),
         "<h2>Where each category stands</h2>",
-        "<p>Each entry is counted once, at the most advanced status of its layers "
-        "(for blockchains, the better of accounts and consensus). The category page gives every layer. "
+        "<p>Each entry is counted once, at the most advanced status of its layers. "
+        "Blockchains are counted per layer: one row for accounts and one for consensus. The category page gives every layer. "
         f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p>',
         _overview_table(site, ctx),
         _more_links(ctx),
@@ -61,16 +65,32 @@ def _overview_table(site: Site, ctx: PageContext) -> str:
     )
 
 
+def layer_level(entry: dict, layer: str) -> str:
+    """The level of one layer of an entry; "not-recorded" when the layer has no known level."""
+    level = ((entry.get("layers") or {}).get(layer) or {}).get("level")
+    return level if level in LEVEL_RANK else NOT_RECORDED
+
+
 def _overview_row(category_id: str, title: str, site: Site, ctx: PageContext) -> str:
     category = site.categories.get(category_id)
     link = f'<a href="{ctx.link(f"{category_id}.html")}">{esc((category or {}).get("title") or title)}</a>'
     if category is None:
         return f'<tr><th scope="row">{link}</th><td colspan="{len(LEGEND) + 1}" class="muted">data coming</td></tr>'
     entries = category.get("entries", [])
-    counts = Counter(entry_level(entry) for entry in entries)
+    layers = PER_LAYER_CATEGORIES.get(category_id)
+    if layers:
+        return "\n".join(
+            _count_row(f"{link}: {esc(LAYER_LABELS.get(layer, layer).lower())}", entries,
+                       Counter(layer_level(entry, layer) for entry in entries))
+            for layer in layers
+        )
+    return _count_row(link, entries, Counter(entry_level(entry) for entry in entries))
+
+
+def _count_row(heading: str, entries: list, counts: Counter) -> str:
     cells = "".join(_count_cell(counts[level], LEGEND[level].word) for level in LEGEND)
     unrecorded = f' <span class="muted">({counts[NOT_RECORDED]} not recorded)</span>' if counts[NOT_RECORDED] else ""
-    return f'<tr><th scope="row">{link}</th><td>{len(entries)}{unrecorded}</td>{cells}</tr>'
+    return f'<tr><th scope="row">{heading}</th><td>{len(entries)}{unrecorded}</td>{cells}</tr>'
 
 
 def _count_cell(count: int, word: str) -> str:
