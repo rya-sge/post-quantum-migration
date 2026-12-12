@@ -105,7 +105,7 @@
       "width": 323,
       "height": 1205
     },
-    "caption": "An account or coins under a classical key can move to post-quantum signatures in three ways; each path has an example from a chain on this site.",
+    "caption": "An account or coins under a classical key can move to post-quantum signatures in three ways; each path has an example from a chain on this site: Solana [[CH-017]], Bitcoin [[CH-074]] and Ethereum [[CH-143]].",
     "description": [
       "The starting point is an account or coins controlled by a classical key (ECDSA, EdDSA or Schnorr). The three paths:",
       [
@@ -130,7 +130,7 @@
       "width": 293,
       "height": 969
     },
-    "caption": "Decrypting later needs a recording made in the past; forging needs a key that still controls something when the attack happens.",
+    "caption": "Decrypting later needs a recording made in the past; forging needs a key that still controls something when the attack happens [[GU-013]] [[LE-012]].",
     "description": [
       "First panel: harvest now, decrypt later, a threat to secrets. Today an attacker records an encrypted session set up with elliptic-curve key exchange. Years later, with a quantum computer, the attacker recovers the key from the recording and reads the data.",
       "So this attack needs a recorded past: traffic recorded today is already exposed, and the defence is post-quantum key exchange (ML-KEM) as early as possible [[GU-013]] [[TL-008]].",
