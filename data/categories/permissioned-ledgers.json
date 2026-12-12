@@ -1,0 +1,252 @@
+{
+  "id": "permissioned-ledgers",
+  "title": "Permissioned ledgers",
+  "intro": [
+    "This page lists permissioned ledgers, where approved operators order and confirm transactions. In Besu's QBFT protocol, \"approved accounts, known as validators, validate transactions and blocks\" [[PL-003]]. Canton was on the Blockchains page until 12 Dec 2026.",
+    "As on the Blockchains page, each row has two layers: the keys parties sign transactions with, and the keys of the nodes that order or confirm them. Each row rests on the project's own documentation, code and posts."
+  ],
+  "legend_note": [
+    "Two columns, as on the Blockchains page.",
+    [
+      "Accounts: the keys a party or account signs transactions with (Besu accounts, Corda parties, Canton parties).",
+      "Consensus: the keys of the nodes that order or confirm transactions (Besu's QBFT and IBFT 2.0 validators, Corda's notaries, Canton's synchronizer and participant nodes).",
+      "Besu is also an Ethereum client: work in its code for Ethereum's devnets counts for its row, because private Besu networks run the same software; a branch that is not in a release is at most planned."
+    ]
+  ],
+  "as_of": "2026-12-12",
+  "layers": [
+    "accounts",
+    "consensus"
+  ],
+  "entries": [
+    {
+      "id": "canton",
+      "name": "Canton Network",
+      "url": "https://www.canton.network",
+      "channels": {
+        "x": "@cantonnetwork"
+      },
+      "layers": {
+        "accounts": {
+          "level": "partial",
+          "text": "{{ml-dsa}} signing available behind an experimental flag [[CH-046]]",
+          "refs": [
+            "CH-046"
+          ]
+        },
+        "consensus": {
+          "level": "partial",
+          "text": "The same signing framework covers synchronizer and participant keys (experimental) [[CH-046]]",
+          "refs": [
+            "CH-046"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519",
+        "ecdsa-p256",
+        "ecdsa-secp256k1"
+      ],
+      "params": "ML-DSA (more schemes planned)",
+      "milestone": {
+        "text": "Digital Asset: post-quantum cryptography implemented within 6-12 months of Aug 2026 [[CH-046]]",
+        "refs": [
+          "CH-046"
+        ]
+      },
+      "details": [
+        {
+          "text": "Signatures today: Canton's documentation lists Ed25519 signing (the default with Canton's software crypto provider, JCE) and {{ecdsa|ECDSA}} on P-256 (the default with AWS or GCP KMS), P-384 and secp256k1; asymmetric encryption uses ECIES with HMAC-SHA256 and AES-128-CBC on P-256 (the JCE default) or RSA-OAEP with RSA-2048 (the KMS default) [[PL-001]]",
+          "refs": [
+            "PL-001"
+          ]
+        },
+        {
+          "text": "Digital Asset's official position (forum, updated 26 Aug 2026): Canton intends to implement post-quantum algorithms within 6-12 months; ML-DSA signing is already available behind an experimental flag, and several partners are testing it [[CH-046]]",
+          "refs": [
+            "CH-046"
+          ]
+        },
+        {
+          "text": "Planned steps: (1) post-quantum schemes for signing and encryption, (2) support from ecosystem partners (wallets, {{mpc}}, exchanges, SDKs), (3) migration of parties from elliptic-curve/RSA keys to post-quantum keys [[CH-046]]",
+          "refs": [
+            "CH-046"
+          ]
+        },
+        {
+          "text": "Canton's cryptography is pluggable; transaction-view encryption is still classical, which matters for {{hndl|harvest-now-decrypt-later}} given Canton's privacy model [[CH-046]]",
+          "refs": [
+            "CH-046"
+          ]
+        },
+        {
+          "text": "On 30 Nov 2026 Digital Asset pointed to the CIRG assessment: {{nist}} post-quantum standards considered safe for now, {{crypto-agility|crypto-agility}} recommended [[CH-047]]",
+          "refs": [
+            "CH-047"
+          ]
+        },
+        {
+          "text": "Community proposals to the Canton Development Fund: Quanton (native ML-DSA, {{slh-dsa}}, {{fn-dsa}} verification) [[CH-048]] and Post-Quantum Assets (opt-in hash-based authorisation for token-standard assets) [[CH-049]]",
+          "refs": [
+            "CH-048",
+            "CH-049"
+          ]
+        },
+        {
+          "text": "No network-wide activation date on the Global Synchronizer [[CH-046]]",
+          "refs": [
+            "CH-046"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12"
+    },
+    {
+      "id": "besu",
+      "name": "Hyperledger Besu",
+      "url": "https://www.lfdecentralizedtrust.org/projects/besu",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Besu's hegota-devnet-0 branch follows [[std:eip-8141]]'s leanSPHINCS verifier (pull request merged 11 Dec 2026, \"a devnet-only EIP change\") [[PL-004]]; the latest release is 26.11.3 (27 Nov 2026) [[PL-006]]. Today keys are secp256k1, or secp256r1 on a private network configured for it [[PL-002]]",
+          "refs": [
+            "PL-004",
+            "PL-006",
+            "PL-002"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "QBFT {{validator|validators}} sign each block with their node key [[PL-003]], on the network's curve, secp256k1 or secp256r1 [[PL-002]]. Besu's code for Ethereum's post-quantum key registration of validators and builders ([[std:eip-8483]]) keeps the no-op request coordinator on proof-of-authority chains without the system contract addresses [[PL-005]]. No post-quantum plan for QBFT or IBFT 2.0 found (searched 2026-12-12)",
+          "refs": [
+            "PL-003",
+            "PL-002",
+            "PL-005"
+          ]
+        }
+      },
+      "schemes": [
+        "hash-based-other"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
+      "params": "leanSPHINCS (devnet branch only)",
+      "details": [
+        {
+          "text": "Besu's documentation says it uses \"the Ethereum standard secp256k1 elliptic curve\" by default; a private network can set secp256r1 instead in its genesis file, an early access feature, and all nodes must use the same curve [[PL-002]]",
+          "refs": [
+            "PL-002"
+          ]
+        },
+        {
+          "text": "The leanSPHINCS change (11 Dec 2026) checks a 36-byte public key and a 5,646-byte signature, through the lean-pq library (0.23.0-beta.3, a beta release), on the hegota-devnet-0 branch [[PL-004]]",
+          "refs": [
+            "PL-004"
+          ]
+        },
+        {
+          "text": "The same branch adds Ethereum's post-quantum registration requests for {{validator|validators}} and builders ([[std:eip-8483]], 36-byte leanXMSS keys); proof-of-authority chains without the system contracts keep a no-op request coordinator [[PL-005]]",
+          "refs": [
+            "PL-005"
+          ]
+        },
+        {
+          "text": "QBFT is \"the recommended enterprise-grade consensus protocol for private networks\"; a validator's node key can be kept in a hardware security module through a plugin [[PL-003]]",
+          "refs": [
+            "PL-003"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12"
+    },
+    {
+      "id": "corda",
+      "name": "Corda (R3)",
+      "url": "https://github.com/corda/corda",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Open-source Corda 4.15 supports four signature schemes, RSA, {{ecdsa|ECDSA}} on secp256k1 and on P-256, and Ed25519 (the default), plus composite keys built from them [[PL-007]]; SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-009]], was removed in April 2024, from Corda 4.12 on [[PL-008]]. No post-quantum signing plan found (searched 2026-12-12)",
+          "refs": [
+            "PL-007",
+            "PL-009",
+            "PL-008"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Corda's Crypto object lists every signature scheme Corda supports: RSA, {{ecdsa|ECDSA}} on secp256k1 and P-256, Ed25519, and composite keys [[PL-007]]; the post-quantum algorithms were removed in April 2024 [[PL-008]]. No post-quantum plan for notary signatures found (searched 2026-12-12)",
+          "refs": [
+            "PL-007",
+            "PL-008"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "eddsa-ed25519",
+        "ecdsa-secp256k1",
+        "ecdsa-p256",
+        "rsa"
+      ],
+      "details": [
+        {
+          "text": "Corda 4.3's list of cipher suites described SPHINCS-256 as experimental, \"a post-quantum secure algorithm that relies only on hash functions\", included \"as a hedge\" against a future quantum computer, and not usable for TLS [[PL-009]]",
+          "refs": [
+            "PL-009"
+          ]
+        },
+        {
+          "text": "The April 2024 change moved Corda to the long-term-support version of the Bouncy Castle library and removed the post-quantum algorithms, which that version did not support [[PL-008]]",
+          "refs": [
+            "PL-008"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "No ledger here offers post-quantum signing for its consensus nodes outside an experimental flag: Canton's is behind one [[CH-046]]; Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-003]] [[PL-002]], and Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-007]].",
+      "refs": [
+        "CH-046",
+        "PL-003",
+        "PL-002",
+        "PL-007"
+      ]
+    },
+    {
+      "text": "No date for network-wide activation: Canton on the Global Synchronizer [[CH-046]].",
+      "refs": [
+        "CH-046"
+      ]
+    },
+    {
+      "text": "Corda removed SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-009]], in April 2024 [[PL-008]]; no post-quantum scheme has replaced it (searched 2026-12-12).",
+      "refs": [
+        "PL-009",
+        "PL-008"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "On a private Besu network, the genesis file sets the curve, secp256k1 or secp256r1, and all nodes must use the same one [[PL-002]]: check which one yours sets.",
+      "refs": [
+        "PL-002"
+      ]
+    },
+    {
+      "text": "Canton's {{ml-dsa}} signing is experimental and its transaction-view encryption is still classical; Digital Asset plans post-quantum signing and encryption, then partner support, then the migration of parties' keys [[CH-046]].",
+      "refs": [
+        "CH-046"
+      ]
+    }
+  ]
+}
