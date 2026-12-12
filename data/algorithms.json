@@ -1176,8 +1176,8 @@
     },
     "summary": [
       "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-029]] [[AL-030]].",
-      "It was designed for about 128-bit security, but advances in the number field sieve (the extended tower variant) lowered its classical security estimate to about 100 bits (100 to 103 bits depending on the cost model; 110 bits in an older estimate) [[AL-031]] [[AL-045]] [[AL-046]]. A 2023 survey puts the discrete logarithm in the target field at about 2^103 for Ethereum's own curve parameter [[AL-079]].",
-      "On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers, without publishing the reason or a cost estimate [[AL-032]].",
+      "It was designed for about 128-bit security, but advances in the number field sieve (the extended tower variant) lowered its classical security estimate to about 100 bits (100 to 103 bits depending on the cost model; 110 bits in an older estimate) [[AL-031]] [[AL-045]] [[AL-046]].",
+      "A 2023 survey puts the discrete logarithm in the target field at about 2^103 for Ethereum's own curve parameter [[AL-079]]. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers, without publishing the reason or a cost estimate [[AL-032]].",
       "For a SNARK curve the risk is forged proofs: Shor's algorithm on a large enough quantum computer would recover the secret behind the proof system's public setup, letting an attacker produce proofs that verify for false statements [[AL-021]] [[AL-046]].",
       "Groth16 proofs themselves reveal nothing, but in Tornado Cash a quantum attacker able to compute discrete logarithms on its commitment curve (Baby Jubjub, built over BN254's scalar field) could link past deposits to withdrawals; a 2026 analysis estimates that a simple version of this attack shrinks the anonymity set about sevenfold [[AL-080]]."
     ],

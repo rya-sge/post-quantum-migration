@@ -64,14 +64,16 @@ def _assumptions_link(site: Site, ctx: PageContext, label: str, algo_id: str = "
 # --- signature sizes (pq-roadmap-site-v3#D37) -------------------------------------------------
 
 ECDSA_SIGNATURE_BYTES = 64  # the baseline of the ratio column: ECDSA's 64-byte signature (US17)
-SIZES_INTRO = (
+SIZES_INTRO = [  # paragraphs (#D60)
     "Public-key and signature sizes in bytes, each as the cited standard or specification gives it. The ratio compares "
-    f"each signature with ECDSA's {ECDSA_SIGNATURE_BYTES}-byte signature [[AL-027]]. For post-quantum schemes the level is "
+    f"each signature with ECDSA's {ECDSA_SIGNATURE_BYTES}-byte signature [[AL-027]].",
+    "For post-quantum schemes the level is "
     "NIST's security category: 1 is as hard to break as a key search on AES-128, 2 as a collision search on SHA-256, "
-    "3 as a key search on AES-192 and 5 as a key search on AES-256 [[AL-024]]. In a stateful scheme a private key is a "
+    "3 as a key search on AES-192 and 5 as a key search on AES-256 [[AL-024]].",
+    "In a stateful scheme a private key is a "
     "large set of one-time keys, and none of them may ever sign twice [[AL-011]]: the last column gives how many "
-    "signatures one key allows."
-)
+    "signatures one key allows.",
+]
 
 
 def _sizes_compared(site: Site, ctx: PageContext) -> str:
@@ -87,7 +89,7 @@ def _sizes_compared(site: Site, ctx: PageContext) -> str:
     body = "".join(_size_row(algo_id, algorithm, row, site, ctx) for algo_id, algorithm, row in rows)
     return (
         '<h2 id="signature-sizes">Signature sizes compared</h2>\n'
-        f"<p>{text(SIZES_INTRO, site, ctx)}</p>"
+        + prose(SIZES_INTRO, site, ctx)
         + '\n<div class="table-scroll"><table class="sizes-compared">'
         f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
     )
