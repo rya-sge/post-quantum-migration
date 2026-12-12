@@ -4,6 +4,7 @@
   "provider": true,
   "intro": [
     "This page lists custody providers, firms that hold digital assets for clients; their keys sit in {{mpc}} platforms or hardware security modules ({{hsm|HSMs}}). MPC and wallet-infrastructure vendors, and HSMs and cloud key-management services, have their own pages.",
+    "DFNS, an MPC and wallet-infrastructure vendor, says it \"does not hold or control digital assets\" and is not a custodian under the EU's MiCA rules [[CU-054]]; its French custody registration was struck off on 2 July 2026 [[CU-055]]. It is listed on the MPC & wallet infrastructure page, not here.",
     "A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. That depends on the key technology:",
     [
       "Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware version, while MPC needs a new threshold protocol for each family, recent (2025–2026) for {{ml-dsa}} [[CU-009]].",
@@ -453,6 +454,87 @@
       ],
       "as_of": "2026-12-12",
       "uses": []
+    },
+    {
+      "id": "fireblocks-trust",
+      "name": "Fireblocks Trust Company",
+      "url": "https://www.fireblocks.com/fireblocks-regulated-entities/",
+      "kind": "qualified custodian (NYDFS limited purpose trust charter, 2024-08)",
+      "layers": {
+        "infrastructure": {
+          "level": "planned",
+          "text": "Fireblocks' platform-wide roadmap, which its custody business runs on: 3 Dec 2026, building post-quantum signing ({{ml-dsa|ML-DSA}} and hash-based schemes) [[CU-002]]; 9 Dec 2026, platform and wallet signing to move to post-quantum cryptography in phases through the end of 2027 [[CU-038]]. Neither post names Fireblocks Trust Company itself.",
+          "refs": [
+            "CU-002",
+            "CU-038"
+          ]
+        },
+        "chain-support": {
+          "level": "research",
+          "text": "Fireblocks' platform-wide demonstration: on 1 Oct 2026 it rotated one funded NEAR mainnet account to {{ml-dsa|ML-DSA-65}}, a demonstration, not customer custody [[CU-001]]. No statement names Fireblocks Trust Company itself.",
+          "refs": [
+            "CU-001"
+          ]
+        }
+      },
+      "key_tech": "not disclosed",
+      "schemes": [
+        "ml-dsa",
+        "hash-based-other"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Platform-wide: Q1 2027, API keys and other harvest-now-decrypt-later exposed components first; all internal systems, communications and client software by end-2027 [[CU-038]]",
+        "date": "2027",
+        "refs": [
+          "CU-038"
+        ]
+      },
+      "details": [
+        {
+          "text": "Fireblocks Trust Company, LLC holds a limited purpose trust charter from the New York State Department of Financial Services, granted in August 2024 [[CU-056]]; Fireblocks says it \"is authorized to offer digital asset custody services to its clients\" [[CU-057]].",
+          "refs": [
+            "CU-056",
+            "CU-057"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12",
+      "see_also": [
+        {
+          "category": "mpc-wallets",
+          "id": "fireblocks"
+        }
+      ],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65",
+          "purpose": "transaction signing",
+          "status": "research",
+          "refs": [
+            "CU-001"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-002"
+          ]
+        },
+        {
+          "scheme": "hash-based-other",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-002"
+          ]
+        }
+      ]
     }
   ],
   "gaps": [
@@ -464,9 +546,10 @@
       ]
     },
     {
-      "text": "No custody provider here has post-quantum chain support in production with customer assets; the 1 research entry (BitGo) is a transaction simulation [[CU-003]].",
+      "text": "No custody provider here has post-quantum chain support in production with customer assets; of the 2 research entries, BitGo has run a transaction simulation [[CU-003]] and Fireblocks Trust Company relies on Fireblocks' platform-wide NEAR demonstration [[CU-001]].",
       "refs": [
-        "CU-003"
+        "CU-003",
+        "CU-001"
       ]
     },
     {

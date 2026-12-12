@@ -77,10 +77,19 @@ class TwoColumnTest(unittest.TestCase):
         # One fact, one row (#D45): CoreKMS stays in the custody row.
         self.assertNotIn("CU-006", json.dumps(exchange))
 
+    def test_fireblocks_rows_link_each_other(self):
+        custody = next(e for e in self.cats["custody"]["entries"] if e["id"] == "fireblocks-trust")
+        platform = next(e for e in self.cats["mpc-wallets"]["entries"] if e["id"] == "fireblocks")
+        self.assertIn({"category": "mpc-wallets", "id": "fireblocks"}, custody["see_also"])
+        self.assertIn({"category": "custody", "id": "fireblocks-trust"}, platform["see_also"])
+        # The person (N6): a provider's custody arm takes its platform's levels.
+        for layer in ("infrastructure", "chain-support"):
+            self.assertEqual(custody["layers"][layer]["level"], platform["layers"][layer]["level"], layer)
+
     def test_every_moved_row_kept_its_references(self):
         ids = [e["id"] for c in ("custody", "mpc-wallets", "hsm-kms") for e in self.cats[c]["entries"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(ids), 25)
+        self.assertEqual(len(ids), 26)
 
     def _mpc_rows(self, category_id):
         return [e for e in self.cats[category_id]["entries"] if e["key_tech"] in ("MPC", "both", "MPC + TEE")]
