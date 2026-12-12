@@ -1474,5 +1474,59 @@
     "url": "https://www.thestreet.com/crypto/innovation/new-aptos-cto-sees-post-quantum-accounts-and-consensus-finished-in-the-first-quarter",
     "kind": "media",
     "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-170",
+    "title": "near-cli-rs v0.32.0 release notes",
+    "publisher": "NEAR (near/near-cli-rs, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/near/near-cli-rs/releases/tag/v0.32.0",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-171",
+    "title": "near-api-js@7.3.0 release notes",
+    "publisher": "NEAR (near/near-api-js, GitHub)",
+    "date": "2026-07-30",
+    "url": "https://github.com/near/near-api-js/releases/tag/near-api-js%407.3.0",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-172",
+    "title": "nearcore 2.13.0 release notes",
+    "publisher": "NEAR (near/nearcore, GitHub)",
+    "date": "2026-07-09",
+    "url": "https://github.com/near/nearcore/releases/tag/2.13.0",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-173",
+    "title": "QRL node: Transaction.py, signature check (commit 0c2b205)",
+    "publisher": "The QRL Foundation (theQRL/QRL, GitHub)",
+    "date": "2026-11-18",
+    "url": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/txs/Transaction.py#L333-L336",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-174",
+    "title": "Quantus chain runtime/src/lib.rs (commit 46d728a)",
+    "publisher": "Quantus Network (GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/Quantus-Network/chain/blob/46d728a69f604d18ad0f5870ba993d75435a50b2/runtime/src/lib.rs#L129-L135",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-175",
+    "title": "Quantus chain node/src/chain-specs/mainnet.json (commit 46d728a)",
+    "publisher": "Quantus Network (GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/Quantus-Network/chain/blob/46d728a69f604d18ad0f5870ba993d75435a50b2/node/src/chain-specs/mainnet.json",
+    "kind": "code",
+    "accessed": "2026-12-12"
   }
 ]

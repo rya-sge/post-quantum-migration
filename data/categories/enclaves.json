@@ -200,10 +200,11 @@
       "kind": "TPMs and security controllers",
       "layers": {
         "infrastructure": {
-          "level": "live",
-          "text": "OPTIGA TPM SLB 9672 and SLB 9673 use {{xmss}} for firmware updates; the TEGRION SLC27 security controller (Common Criteria EAL6+) includes a cryptographic library with {{ml-kem}} and {{ml-dsa}} [[SE-002]]. Next: OPTIGA TPM SLB 9678, \"designed to be fully PQC-ready\", in 2027 [[SE-002]].",
+          "level": "production",
+          "text": "OPTIGA TPM SLB 9672 and SLB 9673 use {{xmss}} for firmware updates; the TEGRION SLC27 security controller includes a cryptographic library with {{ml-kem}} and {{ml-dsa}} [[SE-002]]. Its Common Criteria certificate from BSI (EAL6+, 1 Oct 2025) added ML-KEM and ML-DSA to the certified scope [[SE-015]]; no certificate naming the TPMs' XMSS was found. Next: OPTIGA TPM SLB 9678, \"designed to be fully PQC-ready\", in 2027 [[SE-002]].",
           "refs": [
-            "SE-002"
+            "SE-002",
+            "SE-015"
           ]
         },
         "chain-support": {
@@ -232,18 +233,20 @@
           "scheme": "ml-kem",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
-            "SE-002"
+            "SE-002",
+            "SE-015"
           ]
         },
         {
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
-            "SE-002"
+            "SE-002",
+            "SE-015"
           ]
         },
         {
@@ -293,7 +296,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "nxp",

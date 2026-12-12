@@ -18,11 +18,14 @@
       },
       "layers": {
         "accounts": {
-          "level": "live",
-          "text": "{{ml-dsa|ML-DSA-65}} keys live on mainnet, opt-in (Jul 2026) [[CH-001]] [[CH-003]]",
+          "level": "production",
+          "text": "{{ml-dsa|ML-DSA-65}} keys live on mainnet, opt-in (Jul 2026) [[CH-001]] [[CH-003]], stabilised in nearcore 2.13.0 [[CH-172]]; anyone can create and use them with NEAR's official tools: near-api-js since 7.3.0 (Jul 2026) [[CH-171]] and near-cli-rs, whose v0.32.0 (8 Dec 2026) fixed creating a named account with an ML-DSA-65 key [[CH-170]]",
           "refs": [
             "CH-001",
-            "CH-003"
+            "CH-003",
+            "CH-172",
+            "CH-171",
+            "CH-170"
           ]
         },
         "consensus": {
@@ -91,7 +94,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "bittensor",
@@ -247,10 +250,11 @@
       },
       "layers": {
         "accounts": {
-          "level": "live",
-          "text": "Post-quantum since 2018 ({{xmss}}, hash-based) [[CH-009]]",
+          "level": "production",
+          "text": "Post-quantum since 2018 ({{xmss}}, hash-based) [[CH-009]]: the mainnet node checks every transaction's signature with XMSS and rejects an invalid one [[CH-173]]",
           "refs": [
-            "CH-009"
+            "CH-009",
+            "CH-173"
           ]
         },
         "consensus": {
@@ -293,7 +297,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-12"
     },
     {
       "id": "arc",
@@ -3041,10 +3045,12 @@
       "layers": {
         "accounts": {
           "level": "production",
-          "text": "{{ml-dsa|ML-DSA-65}} by default, ML-DSA-87 also supported, since mainnet genesis (9 Sep 2026) [[CH-126]] [[CH-127]]",
+          "text": "{{ml-dsa|ML-DSA-65}} by default, ML-DSA-87 also supported, since mainnet genesis (9 Sep 2026) [[CH-126]] [[CH-127]]; the node's runtime takes Dilithium (ML-DSA) signatures as its transaction signature type, and the repository ships the mainnet chain specification [[CH-174]] [[CH-175]]",
           "refs": [
             "CH-126",
-            "CH-127"
+            "CH-127",
+            "CH-174",
+            "CH-175"
           ]
         },
         "consensus": {
