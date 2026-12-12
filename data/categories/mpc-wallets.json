@@ -369,6 +369,65 @@
       "details": [],
       "as_of": "2026-12-11",
       "uses": []
+    },
+    {
+      "id": "privy",
+      "name": "Privy",
+      "url": "https://privy.io",
+      "channels": {
+        "x": "@privy_io",
+        "blog": "https://privy.io/blog"
+      },
+      "kind": "embedded and agent wallet infrastructure (keys split into Shamir shares, rebuilt only inside AWS Nitro Enclaves)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Wallet keys are split into two encrypted Shamir shares and rebuilt only inside AWS Nitro Enclaves [[CU-050]]. Privy is a founding partner of Tempo's Post-Quantum Readiness Group [[CU-048]], but names no post-quantum scheme, component or date for its own product (searched 2026-12-12)",
+          "refs": [
+            "CU-050",
+            "CU-048"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Privy joined Solana's Post-Quantum Working Group [[CU-049]] [[CH-137]]; no support for post-quantum transactions or chains published by Privy (searched 2026-12-12)",
+          "refs": [
+            "CU-049",
+            "CH-137"
+          ]
+        }
+      },
+      "key_tech": "not disclosed",
+      "enclaves": [
+        "aws-nitro-enclaves"
+      ],
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519",
+        "schnorr-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-12)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A wallet is split into a 2-of-2 Shamir share set: an enclave share encrypted to the TEE and an auth share stored by Privy; the key is rebuilt in memory inside an AWS Nitro Enclave only to sign [[CU-050]].",
+          "refs": [
+            "CU-050"
+          ]
+        },
+        {
+          "text": "Exported keys are standard elliptic-curve keys, secp256k1 for EVM chains and ed25519 for Solana [[CU-051]]; Bitcoin segwit and Cosmos use {{ecdsa}} on secp256k1, taproot {{schnorr|Schnorr}} ([[std:bip-340]]), TON Ed25519 ({{eddsa}}) [[CU-052]].",
+          "refs": [
+            "CU-051",
+            "CU-052"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12",
+      "uses": []
     }
   ],
   "gaps": [
@@ -383,7 +442,7 @@
       ]
     },
     {
-      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 partial entry (Safeheron) is a testnet pilot with banks, and the 2 research entries (Fireblocks and Silence Laboratories) are a single mainnet demonstration account (Fireblocks) and a testnet transaction shown with BitGo at an invite-only event (Silence Laboratories) [[CU-001]] [[CU-029]] [[CU-032]]; Blockdaemon, DFNS and Kaleido have published no post-quantum chain support (searched 2026-12-11).",
+      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 partial entry (Safeheron) is a testnet pilot with banks, and the 2 research entries (Fireblocks and Silence Laboratories) are a single mainnet demonstration account (Fireblocks) and a testnet transaction shown with BitGo at an invite-only event (Silence Laboratories) [[CU-001]] [[CU-029]] [[CU-032]]; Blockdaemon, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12).",
       "refs": [
         "CU-001",
         "CU-029",
