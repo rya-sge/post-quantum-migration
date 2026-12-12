@@ -5,7 +5,7 @@
     "A privacy protocol faces two quantum risks. Ethereum Research separates authenticity, the \"forgery of digital signatures and their broader form — zero-knowledge proofs\", from privacy, \"the confidentiality of on-chain and off-chain data\", and notes that \"privacy breaches are irreversible\" [[PR-019]]. This page shows the first as Soundness and the second as Privacy.",
     "Soundness: can proofs or signatures be forged to move funds. The Ethereum Foundation says {{bn254}} \"should now be treated as insecure, including against classical, non-quantum attackers\", and that RAILGUN and Privacy Pools, besides Tornado Cash, depend on it [[RP-001]].",
     "Privacy: can what a protocol published be read or linked later ({{hndl|harvest now, decrypt later}}). In this column, Live means the protocol's on-chain confidentiality already rests on post-quantum assumptions, as its own source says.",
-    "Each row rests on the protocol's own code, docs or posts. Where a row cites ZKNOX, a cryptography research team, the claim is that team's analysis of the protocol, not the protocol's own statement [[PR-025]]."
+    "Each row rests on the protocol's own code, docs or posts, plus the Ethereum Foundation's BN254 statement [[RP-001]]. Where a row cites ZKNOX, a cryptography research team, the claim is that team's analysis of the protocol, not the protocol's own statement [[PR-025]]; news reports are marked (media)."
   ],
   "as_of": "2026-12-12",
   "layers": [
@@ -60,7 +60,7 @@
         },
         "privacy": {
           "level": "none",
-          "text": "Optional note backups from a Note Account are emitted on chain as encrypted notes [[PR-024]] [[PR-003]]; Tornado Nova encrypts its outputs with x25519-xsalsa20-poly1305 [[PR-002]]. ZKNOX, a cryptography team, describes a quantum test that checks whether a deposit's Pedersen commitment can match a withdrawal's nullifier hash, which shrinks the set of candidate deposits [[PR-025]]. No post-quantum plan found (searched 2026-12-12)",
+          "text": "Optional note backups from a Note Account are emitted on chain as encrypted notes [[PR-024]] [[PR-003]]; Tornado Nova encrypts its outputs with x25519-xsalsa20-poly1305 [[PR-002]]. ZKNOX, a cryptography team, describes a quantum test of whether a deposit's commitment, a Pedersen hash, is consistent with a withdrawal's nullifier hash, which shrinks the set of candidate deposits [[PR-025]]. No post-quantum plan found (searched 2026-12-12)",
           "refs": [
             "PR-024",
             "PR-003",
@@ -89,20 +89,22 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "RAILGUN's engine generates {{groth16|Groth16}} proofs [[PR-027]], and the on-chain verifier checks pairings on Ethereum's {{bn254}} precompiles [[PR-026]]; the Ethereum Foundation says RAILGUN depends on BN254 [[RP-001]]. No post-quantum plan published by RAILGUN (searched 2026-12-12)",
+          "text": "RAILGUN's engine generates {{groth16|Groth16}} proofs [[PR-027]], and the on-chain verifier checks pairings on Ethereum's {{bn254}} precompiles [[PR-026]]; the Ethereum Foundation says RAILGUN depends on BN254 [[RP-001]]. Contributors say an upgrade path to an alternate proving system exists if an attack is confirmed (media) [[PR-008]]. No post-quantum plan published by RAILGUN (searched 2026-12-12)",
           "refs": [
             "PR-027",
             "PR-026",
-            "RP-001"
+            "RP-001",
+            "PR-008"
           ]
         },
         "privacy": {
           "level": "none",
-          "text": "Notes are encrypted with AES-256-GCM under a key from ECDH on blinded Ed25519 viewing keys [[PR-004]] [[PR-005]]. ZKNOX, a cryptography team, writes that Shor's algorithm breaks this ECDH, and built PQP Railgun, a proof of concept with ML-KEM hybrid note encryption tried on the Sepolia testnet; it is not a RAILGUN release [[PR-025]]. No post-quantum plan published by RAILGUN (searched 2026-12-12)",
+          "text": "Notes are encrypted with AES-256-GCM under a key from ECDH on blinded Ed25519 viewing keys [[PR-004]] [[PR-005]]. ZKNOX, a cryptography team, writes that Shor's algorithm breaks this ECDH, and built PQP Railgun, a proof-of-concept wallet with ML-KEM hybrid note encryption tried on the Sepolia testnet; it is not a RAILGUN release [[PR-025]] [[PR-007]]. No post-quantum plan published by RAILGUN (searched 2026-12-12)",
           "refs": [
             "PR-004",
             "PR-005",
-            "PR-025"
+            "PR-025",
+            "PR-007"
           ]
         }
       },
@@ -126,17 +128,18 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "The v1 pool verifies {{groth16|Groth16}} proofs [[PR-028]] with a verifier on Ethereum's {{bn254}} precompiles [[PR-029]], and v2 uses Groth16 for all its circuits [[PR-030]]; the Ethereum Foundation says Privacy Pools depends on BN254 [[RP-001]]. No post-quantum plan published (searched 2026-12-12)",
+          "text": "The v1 pool verifies {{groth16|Groth16}} proofs [[PR-028]] with a verifier on Ethereum's {{bn254}} precompiles [[PR-029]], and v2 uses Groth16 for all its circuits [[PR-030]]; the Ethereum Foundation says Privacy Pools depends on BN254 [[RP-001]]. Bankless reports 0xbow upgrading v2 to stronger cryptography (media) [[PR-008]]. No post-quantum plan published (searched 2026-12-12)",
           "refs": [
             "PR-028",
             "PR-029",
             "PR-030",
-            "RP-001"
+            "RP-001",
+            "PR-008"
           ]
         },
         "privacy": {
           "level": "none",
-          "text": "In v1, the pool's events carry commitments, nullifiers, labels and amounts, and no ciphertext [[PR-028]]. v2 encrypts notes with X25519 ECDH and XChaCha20-Poly1305 [[PR-031]] [[PR-032]] to viewing keys held in an on-chain keystore [[PR-033]]; its SDK says \"Mainnet is not yet deployed\" [[PR-034]]. ZKNOX writes that Shor's algorithm would recover every viewing key and decrypt every v2 note [[PR-025]]. No post-quantum plan published (searched 2026-12-12)",
+          "text": "v1 events carry commitments, nullifiers, labels and amounts, and no ciphertext [[PR-028]]. v2 encrypts notes with X25519 ECDH and XChaCha20-Poly1305 [[PR-031]] [[PR-032]] to viewing public keys in an on-chain keystore [[PR-033]]; its SDK says \"Mainnet is not yet deployed\" [[PR-034]]. ZKNOX writes that Shor's algorithm would recover every viewing key and decrypt every v2 note [[PR-025]]. No post-quantum plan published (searched 2026-12-12)",
           "refs": [
             "PR-028",
             "PR-031",
@@ -280,7 +283,7 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "The Interfold's docs say its proofs are Noir circuits proved with Barretenberg UltraHonk, and that CRISP's computation is proved with OpenVM [[PR-038]]. CRISP's on-chain Honk verifier checks pairings on Ethereum's {{bn254}} precompile [[PR-040]]; the OpenVM receipt goes to a Halo2 verifier [[PR-039]]. The Interfold says parts of its proving stack are not yet post-quantum and gives no migration date [[PR-041]] [[PR-017]] (searched 2026-12-12)",
+          "text": "The Interfold's docs say its proofs are Noir circuits proved with Barretenberg UltraHonk, and that the FHE computation is proved with OpenVM in the current code [[PR-038]]. CRISP's on-chain Honk verifier checks pairings on Ethereum's {{bn254}} precompile [[PR-040]]; the OpenVM receipt goes to a Halo2 verifier [[PR-039]]. The Interfold says parts of its proving stack are not yet post-quantum and gives no migration date [[PR-041]] [[PR-017]] (searched 2026-12-12)",
           "refs": [
             "PR-038",
             "PR-040",
