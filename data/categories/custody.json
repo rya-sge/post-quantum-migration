@@ -557,6 +557,17 @@
       "refs": [
         "CU-010"
       ]
+    },
+    {
+      "text": "FINMA's Guidance 05/2026 expects a board-approved post-quantum roadmap by mid-2027, with a cryptographic inventory that includes distributed ledger technology [[GU-023]] [[CH-112]]. Several chains tracked here have published no mainnet activation date, for example Polkadot [[CH-063]], Cardano [[CH-078]], Avalanche [[CH-096]] and Tezos [[CH-043]], and Litecoin and Dogecoin have published no post-quantum plan (each row gives its search date).",
+      "refs": [
+        "GU-023",
+        "CH-112",
+        "CH-063",
+        "CH-078",
+        "CH-096",
+        "CH-043"
+      ]
     }
   ],
   "takeaways": [

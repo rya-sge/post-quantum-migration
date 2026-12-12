@@ -192,6 +192,24 @@
     "body": "Ethereum"
   },
   {
+    "id": "erc-8499",
+    "name": "ERC-8499",
+    "url": "https://ercs.ethereum.org/ERCS/erc-8499",
+    "body": "Ethereum"
+  },
+  {
+    "id": "erc-8517",
+    "name": "ERC-8517",
+    "url": "https://ercs.ethereum.org/ERCS/erc-8517",
+    "body": "Ethereum"
+  },
+  {
+    "id": "erc-8519",
+    "name": "ERC-8519",
+    "url": "https://ercs.ethereum.org/ERCS/erc-8519",
+    "body": "Ethereum"
+  },
+  {
     "id": "bip-340",
     "name": "BIP-340",
     "url": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
