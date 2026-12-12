@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from ..sitedata import CATEGORY_TITLES, Site
 from . import assumptions
-from .base import PageContext, esc, human_date, page, ref_list, text, text_with_refs
+from .base import PageContext, esc, human_date, page, prose, ref_list, text, text_with_refs
 
 SECURITY_KIND_LABELS = {"paper": "paper", "blog": "blog post", "news": "news", "advisory": "advisory", "standard": "standard"}
 FACT_LABELS = (
@@ -232,7 +232,7 @@ def _family_groups(algorithms: dict[str, dict], site: Site, ctx: PageContext) ->
             continue
         family = families.get(family_id, {})
         title = _family_name(family_id, site)
-        description = f'<p class="family-description">{text(family["description"], site, ctx)}</p>' if family.get("description") else ""
+        description = prose(family["description"], site, ctx, css="family-description") if family.get("description") else ""
         items = "".join(_index_item(algo_id, a, site, ctx) for algo_id, a in members)
         groups.append(f'<h3 id="family-{esc(family_id or "other")}">{esc(title)}</h3>\n{description}<ul class="algorithm-list">{items}</ul>')
     return "\n".join(groups)
@@ -310,7 +310,7 @@ def _security_research(algorithm: dict, site: Site, ctx: PageContext) -> str:
 def _summary(algorithm: dict, site: Site, ctx: PageContext) -> str:
     if not algorithm.get("summary"):
         return ""
-    return f"<h2>In short</h2>\n<p>{text_with_refs({'text': algorithm['summary'], 'refs': algorithm.get('refs', [])}, site, ctx)}</p>"
+    return f"<h2>In short</h2>\n{prose(algorithm['summary'], site, ctx, refs=algorithm.get('refs', []))}"
 
 
 def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:

@@ -490,7 +490,7 @@ def _check_rollup_stages(category: dict, where: str) -> list[Problem]:
     if note is None and not any("rollup_stage" in entry for entry in entries):
         return []
     problems = []
-    if not (isinstance(note, dict) and isinstance(note.get("text"), str) and STAGE_NOTE_PLAIN in note["text"] and note.get("refs")):
+    if not (isinstance(note, dict) and is_prose(note.get("text")) and STAGE_NOTE_PLAIN in plain_join(note["text"]) and note.get("refs")):
         problems.append(error(where, f"stage_note needs a text containing {STAGE_NOTE_PLAIN!r} and refs"))
     for entry in entries:
         entry_where = f"{where}#{entry.get('id', '?')}"
@@ -615,11 +615,30 @@ def _check_vendor_links(entry: dict, where: str, site: Site) -> list[Problem]:
     return problems
 
 
+def plain_join(value: str | list) -> str:
+    """A prose field (string, or list of paragraphs and bullet lists) as one string, blocks joined by spaces."""
+    if isinstance(value, str):
+        return value
+    return " ".join(plain_join(block) for block in value or [])
+
+
+def is_prose(value: object) -> bool:
+    """A prose field: a non-empty string, or a non-empty list of non-empty strings and non-empty lists of them."""
+    if isinstance(value, str):
+        return bool(value.strip())
+    return isinstance(value, list) and bool(value) and all(
+        (isinstance(block, str) and block.strip())
+        or (isinstance(block, list) and block and all(isinstance(item, str) and item.strip() for item in block))
+        for block in value
+    )
+
+
 def _is_intro(intro: object) -> bool:
-    """A category intro: one string, or a list of strings (a lead paragraph, then a list; pq-roadmap-site-v2 §3.2)."""
+    """A category intro: one string, a list of strings (a lead paragraph, then a list; pq-roadmap-site-v2 §3.2), or
+    a prose list holding a nested list (paragraphs and bulleted lists, #D60)."""
     if isinstance(intro, str):
         return True
-    return isinstance(intro, list) and bool(intro) and all(isinstance(item, str) for item in intro)
+    return isinstance(intro, list) and bool(intro) and (all(isinstance(item, str) for item in intro) or is_prose(intro))
 
 
 def _check_cell(cell: dict, where: str) -> list[Problem]:
@@ -731,6 +750,8 @@ def _check_algorithms(site: Site) -> list[Problem]:
             problems.append(error(f"algorithms.json#{algo_id}", "id not in the closed list of plan §3.6"))
         if not algorithm.get("name"):
             problems.append(error(f"algorithms.json#{algo_id}", "algorithm without a name"))
+        if algorithm.get("summary") and not is_prose(algorithm["summary"]):
+            problems.append(error(f"algorithms.json#{algo_id}", "summary is neither a string nor a list of paragraphs and bulleted lists (#D60)"))
         problems += _check_security(algo_id, algorithm, site)
     return problems
 
@@ -794,8 +815,8 @@ def _check_families(site: Site) -> list[Problem]:
             problems.append(error(where, "family without a name"))
         if family.get("group") not in FAMILY_GROUPS:
             problems.append(error(where, f"group {family.get('group')!r} is not one of {', '.join(FAMILY_GROUPS)}"))
-        if not family.get("description"):
-            problems.append(error(where, "family without a description (D8)"))
+        if not is_prose(family.get("description")):
+            problems.append(error(where, "family without a description (D8), or one that is not a prose field (#D60)"))
     # Without families.json (already reported missing) every family would be unknown: say it once, not per algorithm.
     for algo_id, algorithm in site.algorithms.items() if seen else ():
         if algorithm.get("family") not in seen:
@@ -809,6 +830,8 @@ def _check_terms(site: Site) -> list[Problem]:
         where = f"terms.json#{term_id}"
         if not term.get("term") or not term.get("short"):
             problems.append(error(where, "term without its 'term' or 'short' text"))
+        if "long" in term and term["long"] != "" and not is_prose(term["long"]):
+            problems.append(error(where, "long is neither a string nor a list of paragraphs and bulleted lists (#D60)"))
         problems += [warning(where, f"related term {related!r} is not a term id") for related in term.get("related", []) if related not in site.terms]
     return problems
 

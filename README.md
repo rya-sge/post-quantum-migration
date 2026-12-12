@@ -92,6 +92,18 @@ wheels", 1 "Limited training wheels", 2 "No training wheels"), or
 "Decentralisation stage, not post-quantum readiness." A category without
 `stage_note` gets no column; `build.py --check` enforces the rest.
 
+### Short paragraphs
+
+One idea per paragraph, at most about 3 sentences or 60 words; a run of
+parallel items (risks, schemes, conditions, steps) becomes a lead sentence
+and a list. `tests/test_paragraph_length.py` fails on any paragraph of the
+built site over 80 words. Long prose fields take a list: a category `intro`
+of plain strings is a lead paragraph and a bulleted list; a category `intro`
+that holds a nested list, and a term's `long`, an algorithm's `summary`, a
+family's `description`, a category's `legend_note` and the `stage_note`
+`text`, are paragraphs (strings) and bulleted lists (nested lists of
+strings).
+
 ### Standards are links
 
 Write a standard as a marker, never as plain text: `[[std:fips-204]]`

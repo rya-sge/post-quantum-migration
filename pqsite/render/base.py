@@ -15,7 +15,7 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ..sitedata import CATEGORY_TITLES, LEGEND, REF_MARKER, STD_MARKER, TERM_MARKER, Site
+from ..sitedata import CATEGORY_TITLES, LEGEND, REF_MARKER, STD_MARKER, TERM_MARKER, Site, plain_join
 
 SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
 SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
@@ -148,6 +148,31 @@ def text_with_refs(item: dict, site: Site, ctx: PageContext) -> str:
     return text(item_text, site, ctx) + trailing
 
 
+def prose(
+    value: str | list, site: Site, ctx: PageContext, refs: list[str] | tuple[str, ...] = (), css: str = "", first_css: str = ""
+) -> str:
+    """A prose field as HTML (pq-roadmap-site-v2#D60): a string is one paragraph; a list holds blocks, each a string
+    (a paragraph) or a list of strings (a bulleted list). Each of `refs` not already cited inline is added after the
+    last block's text, where a one-paragraph field put it. `css` goes on every block, `first_css` on the first one."""
+    blocks = [value] if isinstance(value, str) else list(value or [])
+    inline = set(REF_MARKER.findall(plain_join(value)))
+    trailing = "".join(ref_marker(ref_id, site, ctx) for ref_id in refs if ref_id not in inline)
+    parts = []
+    for position, block in enumerate(blocks):
+        tail = trailing if position == len(blocks) - 1 else ""
+        classes = " ".join(name for name in (css, first_css if position == 0 else "") if name)
+        if isinstance(block, str):
+            attribute = f' class="{esc(classes)}"' if classes else ""
+            parts.append(f"<p{attribute}>{text(block, site, ctx)}{tail}</p>")
+        else:
+            items = [text(item, site, ctx) for item in block]
+            if items and tail:
+                items[-1] += tail
+            list_classes = " ".join(name for name in ("prose-list", css) if name)
+            parts.append(f'<ul class="{esc(list_classes)}">' + "".join(f"<li>{item}</li>" for item in items) + "</ul>")
+    return "\n".join(parts)
+
+
 def ref_marker(ref_id: str, site: Site, ctx: PageContext) -> str:
     ref_id = ref_id.strip()
     if ref_id not in site.refs:
@@ -178,8 +203,9 @@ HTML_TAG = re.compile(r"<[^>]+>")
 
 
 def plain_text(s: str, site: Site) -> str:
-    """A data string as plain words: standards by name, terms by label, references dropped, spaces collapsed."""
-    with_standards = STD_MARKER.sub(lambda match: site.standards.get(match.group(1), {}).get("name", match.group(1)), s or "")
+    """A data string (or a prose list, its blocks joined) as plain words: standards by name, terms by label,
+    references dropped, spaces collapsed."""
+    with_standards = STD_MARKER.sub(lambda match: site.standards.get(match.group(1), {}).get("name", match.group(1)), plain_join(s or ""))
     without_refs = REF_MARKER.sub("", with_standards)
     with_terms = TERM_MARKER.sub(
         lambda match: match.group(2) if match.group(2) is not None else site.terms.get(match.group(1), {}).get("term", match.group(1)),

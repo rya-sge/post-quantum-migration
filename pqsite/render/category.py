@@ -6,7 +6,7 @@ import calendar
 
 from ..sitedata import CATEGORY_TITLES, LEGEND, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
 from .base import (
-    PageContext, esc, external_link, legend_line, page, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
+    PageContext, esc, external_link, legend_line, page, prose, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
 )
 
 LAYER_LABELS = {
@@ -60,10 +60,13 @@ def _category_page(category_id: str, site: Site) -> str:
     return page(title, "\n".join(section for section in sections if section), site, ctx)
 
 
-def _intro(intro: str | list[str], site: Site, ctx: PageContext) -> str:
-    """One paragraph, or a lead paragraph and a list of the rest (pq-roadmap-site-v2 §3.2, D14)."""
+def _intro(intro: str | list, site: Site, ctx: PageContext) -> str:
+    """One paragraph, or a lead paragraph and a list of the rest (pq-roadmap-site-v2 §3.2, D14); a list that holds a
+    nested list is a prose field instead: paragraphs and bulleted lists, the first paragraph as the lead (#D60)."""
     if isinstance(intro, str):
         return f"<p>{text(intro, site, ctx)}</p>"
+    if any(isinstance(item, list) for item in intro):  # paragraphs and bulleted lists (#D60)
+        return prose(intro, site, ctx, first_css="lead")
     lead, rest = (intro[0], intro[1:]) if intro else ("", [])
     listing = "<ul class=\"intro-list\">" + "".join(f"<li>{text(item, site, ctx)}</li>" for item in rest) + "</ul>" if rest else ""
     return f'<p class="lead">{text(lead, site, ctx)}</p>{listing}'
@@ -183,13 +186,13 @@ def _stage_cell(stage: dict, site: Site, ctx: PageContext) -> str:
 def _stage_note(category: dict, site: Site, ctx: PageContext) -> str:
     """Under a table with a stage column: a decentralisation stage, not a PQ level, and the source's caveat."""
     note = category.get("stage_note")
-    return f'<p class="legend-note stage-note">{text_with_refs(note, site, ctx)}</p>' if note else ""
+    return prose(note["text"], site, ctx, refs=note.get("refs", []), css="legend-note stage-note") if note else ""
 
 
 def _legend_note(category: dict, site: Site, ctx: PageContext) -> str:
     """What the category's columns and levels mean, when the generic legend is not enough (#D41)."""
     note = category.get("legend_note")
-    return f'<p class="legend-note">{text(note, site, ctx)}</p>' if note else ""
+    return prose(note, site, ctx, css="legend-note") if note else ""
 
 
 def _key_tech(entry: dict, site: Site, ctx: PageContext) -> str:
