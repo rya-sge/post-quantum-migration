@@ -3418,17 +3418,16 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Developing post-quantum security with NIST-standardized, lattice-based cryptography [[CH-253]]; media report that the 4 Dec statement names {{ml-dsa|ML-DSA-65}}, with signature keys replaceable without changing account addresses, for native and EVM transactions; no date [[CH-255]]",
+          "text": "Injective's 4 Dec statement: {{ml-dsa|ML-DSA-65}} is \"the planned signing scheme\" for account authentication, with signing keys replaceable \"without changing account addresses\", across native and EVM transaction paths; no date [[CH-254]]",
           "refs": [
-            "CH-253",
-            "CH-255"
+            "CH-254"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Media report that the 4 Dec statement includes coordinated {{validator}} key rotation, without saying which validator keys [[CH-255]]; consensus-node keys are ed25519 today [[CH-256]]",
+          "text": "The same statement says the ML-DSA-65 work covers \"consensus signing\" and includes \"coordinating validator key rotation\" [[CH-254]]; consensus-node keys are ed25519 today [[CH-256]]",
           "refs": [
-            "CH-255",
+            "CH-254",
             "CH-256"
           ]
         }
@@ -3442,9 +3441,9 @@
       ],
       "params": "ML-DSA-65 (named in the 4 Dec statement as media report it)",
       "milestone": {
-        "text": "No date; mainnet after testing, external audits and governance approval, with a full roadmap promised in the coming weeks (4 Dec, as media report it) [[CH-255]]",
+        "text": "No date; mainnet deployment \"following testing, external security review, and governance approval\", with a roadmap and technical writeup promised \"in the coming weeks\" (4 Dec) [[CH-254]]",
         "refs": [
-          "CH-255"
+          "CH-254"
         ]
       },
       "details": [
@@ -3455,7 +3454,7 @@
           ]
         },
         {
-          "text": "4 Dec 2026 statement: there is no known imminent quantum threat to Injective, and no action is required from users, builders or institutions [[CH-254]]. Media report the rest of it: ML-DSA-65 in a crypto-agile design, coordinated validator key rotation, native and EVM transaction paths, mainnet after audits and governance approval [[CH-255]]",
+          "text": "4 Dec 2026 statement: there is no known imminent quantum threat to Injective, and no action is required from users, builders or institutions; Injective is designing for repeatable key rotation and replaceable signing algorithms [[CH-254]]. The full text of this X article was read through the fxtwitter relay; media also reported it [[CH-255]]",
           "refs": [
             "CH-254",
             "CH-255"
