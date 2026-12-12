@@ -7,6 +7,15 @@
     "accounts",
     "consensus"
   ],
+  "see_also": {
+    "text": "Canton moved to the Permissioned ledgers page on 12 Dec 2026, with Hyperledger Besu and Corda; the link opens its row there, with its sources.",
+    "links": [
+      {
+        "category": "permissioned-ledgers",
+        "entry": "canton"
+      }
+    ]
+  },
   "entries": [
     {
       "id": "near",
@@ -1118,81 +1127,6 @@
         }
       ],
       "as_of": "2026-12-11"
-    },
-    {
-      "id": "canton",
-      "name": "Canton Network",
-      "url": "https://www.canton.network",
-      "channels": {
-        "x": "@cantonnetwork"
-      },
-      "layers": {
-        "accounts": {
-          "level": "partial",
-          "text": "{{ml-dsa}} signing available behind an experimental flag [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        },
-        "consensus": {
-          "level": "partial",
-          "text": "The same signing framework covers synchronizer and participant keys (experimental) [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        }
-      },
-      "schemes": [
-        "ml-dsa"
-      ],
-      "today": [],
-      "params": "ML-DSA (more schemes planned)",
-      "milestone": {
-        "text": "Digital Asset: post-quantum cryptography implemented within 6-12 months of Aug 2026 [[CH-046]]",
-        "refs": [
-          "CH-046"
-        ]
-      },
-      "details": [
-        {
-          "text": "Digital Asset's official position (forum, updated 26 Aug 2026): Canton intends to implement post-quantum algorithms within 6-12 months; ML-DSA signing is already available behind an experimental flag, and several partners are testing it [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        },
-        {
-          "text": "Planned steps: (1) post-quantum schemes for signing and encryption, (2) support from ecosystem partners (wallets, {{mpc}}, exchanges, SDKs), (3) migration of parties from elliptic-curve/RSA keys to post-quantum keys [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        },
-        {
-          "text": "Canton's cryptography is pluggable; transaction-view encryption is still classical, which matters for {{hndl|harvest-now-decrypt-later}} given Canton's privacy model [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        },
-        {
-          "text": "On 30 Nov 2026 Digital Asset pointed to the CIRG assessment: {{nist}} post-quantum standards considered safe for now, {{crypto-agility|crypto-agility}} recommended [[CH-047]]",
-          "refs": [
-            "CH-047"
-          ]
-        },
-        {
-          "text": "Community proposals to the Canton Development Fund: Quanton (native ML-DSA, {{slh-dsa}}, {{fn-dsa}} verification) [[CH-048]] and Post-Quantum Assets (opt-in hash-based authorisation for token-standard assets) [[CH-049]]",
-          "refs": [
-            "CH-048",
-            "CH-049"
-          ]
-        },
-        {
-          "text": "No network-wide activation date on the Global Synchronizer [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        }
-      ],
-      "as_of": "2026-12-09"
     },
     {
       "id": "zcash",
@@ -3350,7 +3284,7 @@
       ]
     },
     {
-      "text": "No date for mainnet activation: Polkadot [[CH-063]], Cardano [[CH-078]], Avalanche [[CH-096]], Tezos [[CH-043]], QRL 2.0 [[CH-010]], BNB Chain mainnet [[CH-067]], Bitcoin Cash [[CH-065]], Canton network-wide [[CH-046]]",
+      "text": "No date for mainnet activation: Polkadot [[CH-063]], Cardano [[CH-078]], Avalanche [[CH-096]], Tezos [[CH-043]], QRL 2.0 [[CH-010]], BNB Chain mainnet [[CH-067]], Bitcoin Cash [[CH-065]]",
       "refs": [
         "CH-063",
         "CH-078",
@@ -3358,8 +3292,7 @@
         "CH-043",
         "CH-010",
         "CH-067",
-        "CH-065",
-        "CH-046"
+        "CH-065"
       ]
     },
     {
