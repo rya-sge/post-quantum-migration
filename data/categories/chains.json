@@ -10,6 +10,7 @@
   "entries": [
     {
       "id": "near",
+      "cmc_id": 6535,
       "name": "NEAR",
       "url": "https://near.org",
       "channels": {
@@ -105,6 +106,7 @@
     },
     {
       "id": "bittensor",
+      "cmc_id": 22974,
       "name": "Bittensor",
       "url": "https://bittensor.com",
       "channels": {
@@ -177,6 +179,7 @@
     },
     {
       "id": "algorand",
+      "cmc_id": 4030,
       "name": "Algorand",
       "url": "https://algorand.co",
       "channels": {
@@ -391,6 +394,7 @@
     },
     {
       "id": "solana",
+      "cmc_id": 5426,
       "name": "Solana",
       "url": "https://solana.com",
       "channels": {
@@ -502,6 +506,7 @@
     },
     {
       "id": "sui",
+      "cmc_id": 20947,
       "name": "Sui",
       "url": "https://www.sui.io",
       "channels": {
@@ -583,6 +588,7 @@
     },
     {
       "id": "aptos",
+      "cmc_id": 21794,
       "name": "Aptos",
       "url": "https://aptosfoundation.org",
       "channels": {
@@ -672,6 +678,7 @@
     },
     {
       "id": "xrp-ledger",
+      "cmc_id": 52,
       "name": "XRP Ledger",
       "url": "https://xrpl.org",
       "channels": {
@@ -761,6 +768,7 @@
     },
     {
       "id": "cosmos",
+      "cmc_id": 3794,
       "name": "Cosmos (SDK stack / Cosmos Hub)",
       "url": "https://cosmos.network",
       "channels": {
@@ -854,6 +862,7 @@
     },
     {
       "id": "stellar",
+      "cmc_id": 512,
       "name": "Stellar",
       "url": "https://stellar.org",
       "channels": {
@@ -914,6 +923,7 @@
     },
     {
       "id": "starknet",
+      "cmc_id": 22691,
       "name": "Starknet",
       "url": "https://www.starknet.io",
       "channels": {
@@ -980,6 +990,7 @@
     },
     {
       "id": "tron",
+      "cmc_id": 1958,
       "name": "TRON",
       "url": "https://tron.network",
       "channels": {
@@ -1059,6 +1070,7 @@
     },
     {
       "id": "tezos",
+      "cmc_id": 2011,
       "name": "Tezos",
       "url": "https://tezos.com",
       "channels": {
@@ -1121,6 +1133,7 @@
     },
     {
       "id": "canton",
+      "cmc_id": 37263,
       "name": "Canton Network",
       "url": "https://www.canton.network",
       "channels": {
@@ -1206,6 +1219,7 @@
     },
     {
       "id": "zcash",
+      "cmc_id": 1437,
       "name": "Zcash",
       "url": "https://z.cash",
       "channels": {
@@ -1288,6 +1302,7 @@
     },
     {
       "id": "ethereum",
+      "cmc_id": 1027,
       "name": "Ethereum",
       "url": "https://ethereum.org",
       "channels": {
@@ -1493,6 +1508,7 @@
     },
     {
       "id": "monad",
+      "cmc_id": 30495,
       "name": "Monad",
       "url": "https://www.monad.xyz",
       "channels": {
@@ -1562,6 +1578,7 @@
     },
     {
       "id": "hedera",
+      "cmc_id": 4642,
       "name": "Hedera",
       "url": "https://hedera.com",
       "channels": {
@@ -1631,6 +1648,7 @@
     },
     {
       "id": "polkadot",
+      "cmc_id": 6636,
       "name": "Polkadot",
       "url": "https://polkadot.com",
       "channels": {
@@ -1698,6 +1716,7 @@
     },
     {
       "id": "bitcoin-cash",
+      "cmc_id": 1831,
       "name": "Bitcoin Cash",
       "url": "https://bitcoincash.org",
       "layers": {
@@ -1753,6 +1772,7 @@
     },
     {
       "id": "bnb-chain",
+      "cmc_id": 1839,
       "name": "BNB Chain (BSC)",
       "url": "https://www.bnbchain.org",
       "channels": {
@@ -1843,6 +1863,7 @@
     },
     {
       "id": "bitcoin",
+      "cmc_id": 1,
       "name": "Bitcoin",
       "url": "https://bitcoin.org",
       "layers": {
@@ -1928,6 +1949,7 @@
     },
     {
       "id": "cardano",
+      "cmc_id": 2010,
       "name": "Cardano",
       "url": "https://cardano.org",
       "channels": {
@@ -2018,6 +2040,7 @@
     },
     {
       "id": "midnight",
+      "cmc_id": 39064,
       "name": "Midnight",
       "url": "https://midnight.network",
       "channels": {
@@ -2228,6 +2251,7 @@
     },
     {
       "id": "stacks",
+      "cmc_id": 4847,
       "name": "Stacks",
       "url": "https://www.stacks.co",
       "channels": {
@@ -2294,6 +2318,7 @@
     },
     {
       "id": "zama",
+      "cmc_id": 39332,
       "name": "Zama",
       "url": "https://www.zama.ai",
       "channels": {
@@ -2351,6 +2376,7 @@
     },
     {
       "id": "monero",
+      "cmc_id": 328,
       "name": "Monero",
       "url": "https://www.getmonero.org",
       "layers": {
@@ -2532,6 +2558,7 @@
     },
     {
       "id": "avalanche",
+      "cmc_id": 5805,
       "name": "Avalanche",
       "url": "https://www.avax.network",
       "channels": {
@@ -2667,6 +2694,7 @@
     },
     {
       "id": "hyperliquid",
+      "cmc_id": 32196,
       "name": "Hyperliquid (HYPE)",
       "url": "https://hyperliquid.xyz",
       "channels": {
@@ -2732,6 +2760,7 @@
     },
     {
       "id": "polygon-pos",
+      "cmc_id": 28321,
       "name": "Polygon PoS",
       "url": "https://polygon.technology",
       "channels": {
@@ -2812,6 +2841,7 @@
     },
     {
       "id": "litecoin",
+      "cmc_id": 2,
       "name": "Litecoin",
       "url": "https://litecoin.org",
       "layers": {
@@ -2850,6 +2880,7 @@
     },
     {
       "id": "dogecoin",
+      "cmc_id": 74,
       "name": "Dogecoin",
       "url": "https://dogecoin.com",
       "channels": {
@@ -2891,6 +2922,7 @@
     },
     {
       "id": "internet-computer",
+      "cmc_id": 8916,
       "name": "Internet Computer (ICP)",
       "url": "https://internetcomputer.org",
       "channels": {
@@ -2962,6 +2994,7 @@
     },
     {
       "id": "ton",
+      "cmc_id": 11419,
       "name": "TON",
       "url": "https://ton.org",
       "layers": {
@@ -3021,6 +3054,7 @@
     },
     {
       "id": "plume",
+      "cmc_id": 35364,
       "name": "Plume",
       "url": "https://plume.org",
       "kind": "L2 (optimistic rollup)",
@@ -3340,6 +3374,7 @@
     },
     {
       "id": "celestia",
+      "cmc_id": 22861,
       "name": "Celestia",
       "url": "https://celestia.org",
       "channels": {
@@ -3409,6 +3444,7 @@
     },
     {
       "id": "injective",
+      "cmc_id": 7226,
       "name": "Injective",
       "url": "https://injective.com",
       "channels": {

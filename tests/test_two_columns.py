@@ -5,6 +5,7 @@ Coinbase cross-links (#D45), and the gap counts written in the text, which must 
 
 import json
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -151,8 +152,18 @@ class TwoColumnTest(unittest.TestCase):
 class TwoColumnRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=ROOT / "no-rank-file.json")
+        # A fixture rank file for every chain with a cmc_id: a cmc_id without one is a build error (#D5).
+        cls.tmp = tempfile.TemporaryDirectory()
+        ranks = {str(entry["cmc_id"]): rank for rank, entry in enumerate(
+            (e for e in load("chains")["entries"] if isinstance(e.get("cmc_id"), int)), start=1)}
+        rank_file = Path(cls.tmp.name) / "market-rank.json"
+        rank_file.write_text(json.dumps({"source": "CoinMarketCap", "as_of": "2026-01-01", "ranks": ranks}), encoding="utf-8")
+        cls.site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=rank_file)
         cls.pages = category_page.render(cls.site)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
 
     def test_pages_show_the_key_tech_the_note_and_the_links(self):
         custody = self.pages["custody.html"]
