@@ -1528,5 +1528,14 @@
     "url": "https://github.com/Quantus-Network/chain/blob/46d728a69f604d18ad0f5870ba993d75435a50b2/node/src/chain-specs/mainnet.json",
     "kind": "code",
     "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-176",
+    "title": "nearcore 2.15.0 release notes",
+    "publisher": "NEAR (near/nearcore, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/near/nearcore/releases/tag/2.15.0",
+    "kind": "code",
+    "accessed": "2026-12-12"
   }
 ]
