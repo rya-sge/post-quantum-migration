@@ -2,14 +2,15 @@
   "id": "permissioned-ledgers",
   "title": "Permissioned ledgers",
   "intro": [
-    "This page lists permissioned ledgers, where approved operators order and confirm transactions. In Besu's QBFT protocol, \"approved accounts, known as validators, validate transactions and blocks\" [[PL-003]]. Canton was on the Blockchains page until 12 Dec 2026.",
-    "As on the Blockchains page, each row has two layers: the keys parties sign transactions with, and the keys of the nodes that order or confirm them. Each row rests on the project's own documentation, code and posts."
+    "This page lists permissioned ledgers, where approved operators order and confirm transactions. In Besu's QBFT protocol, \"approved accounts, known as validators, validate transactions and blocks\" [[PL-003]].",
+    "As on the Blockchains page, each row has two layers: the keys parties sign transactions with, and the keys of the nodes that order or confirm them. Each row rests on the project's own documentation, code and posts.",
+    "Not yet assessed, for further analysis later: Hyperledger Fabric, a permissioned distributed ledger platform [[PL-010]], and GoQuorum, which Consensys says is no longer actively maintained; its repository was archived on 5 June 2026 [[PL-011]]."
   ],
   "legend_note": [
     "Two columns, as on the Blockchains page.",
     [
-      "Accounts: the keys a party or account signs transactions with (Besu accounts, Corda parties, Canton parties).",
-      "Consensus: the keys of the nodes that order or confirm transactions (Besu's QBFT and IBFT 2.0 validators, Corda's notaries, Canton's synchronizer and participant nodes).",
+      "Accounts: the keys a party or account signs transactions with (Besu accounts, Corda parties).",
+      "Consensus: the keys of the nodes that order or confirm transactions (Besu's QBFT and IBFT 2.0 validators, Corda's notaries).",
       "Besu is also an Ethereum client: work in its code for Ethereum's devnets counts for its row, because private Besu networks run the same software; a branch that is not in a release is at most planned."
     ]
   ],
@@ -19,91 +20,6 @@
     "consensus"
   ],
   "entries": [
-    {
-      "id": "canton",
-      "name": "Canton Network",
-      "url": "https://www.canton.network",
-      "channels": {
-        "x": "@cantonnetwork"
-      },
-      "layers": {
-        "accounts": {
-          "level": "partial",
-          "text": "{{ml-dsa}} signing available behind an experimental flag [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        },
-        "consensus": {
-          "level": "partial",
-          "text": "The same signing framework covers synchronizer and participant keys (experimental) [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        }
-      },
-      "schemes": [
-        "ml-dsa"
-      ],
-      "today": [
-        "eddsa-ed25519",
-        "ecdsa-p256",
-        "ecdsa-secp256k1"
-      ],
-      "params": "ML-DSA (more schemes planned)",
-      "milestone": {
-        "text": "Digital Asset: post-quantum cryptography implemented within 6-12 months of Aug 2026 [[CH-046]]",
-        "refs": [
-          "CH-046"
-        ]
-      },
-      "details": [
-        {
-          "text": "Signatures today: Canton's documentation lists Ed25519 signing (the default with Canton's software crypto provider, JCE) and {{ecdsa|ECDSA}} on P-256 (the default with AWS or GCP KMS), P-384 and secp256k1; asymmetric encryption uses ECIES with HMAC-SHA256 and AES-128-CBC on P-256 (the JCE default) or RSA-OAEP with RSA-2048 (the KMS default) [[PL-001]]",
-          "refs": [
-            "PL-001"
-          ]
-        },
-        {
-          "text": "Digital Asset's official position (forum, updated 26 Aug 2026): Canton intends to implement post-quantum algorithms within 6-12 months; ML-DSA signing is already available behind an experimental flag, and several partners are testing it [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        },
-        {
-          "text": "Planned steps: (1) post-quantum schemes for signing and encryption, (2) support from ecosystem partners (wallets, {{mpc}}, exchanges, SDKs), (3) migration of parties from elliptic-curve/RSA keys to post-quantum keys [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        },
-        {
-          "text": "Canton's cryptography is pluggable; transaction-view encryption is still classical, which matters for {{hndl|harvest-now-decrypt-later}} given Canton's privacy model [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        },
-        {
-          "text": "On 30 Nov 2026 Digital Asset pointed to the CIRG assessment: {{nist}} post-quantum standards considered safe for now, {{crypto-agility|crypto-agility}} recommended [[CH-047]]",
-          "refs": [
-            "CH-047"
-          ]
-        },
-        {
-          "text": "Community proposals to the Canton Development Fund: Quanton (native ML-DSA, {{slh-dsa}}, {{fn-dsa}} verification) [[CH-048]] and Post-Quantum Assets (opt-in hash-based authorisation for token-standard assets) [[CH-049]]",
-          "refs": [
-            "CH-048",
-            "CH-049"
-          ]
-        },
-        {
-          "text": "No network-wide activation date on the Global Synchronizer [[CH-046]]",
-          "refs": [
-            "CH-046"
-          ]
-        }
-      ],
-      "as_of": "2026-12-12"
-    },
     {
       "id": "besu",
       "name": "Hyperledger Besu",
@@ -213,18 +129,11 @@
   ],
   "gaps": [
     {
-      "text": "No ledger here offers post-quantum signing for its consensus nodes outside an experimental flag: Canton's is behind one [[CH-046]]; Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-003]] [[PL-002]], and Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-007]].",
+      "text": "No ledger here offers post-quantum signing for its consensus nodes: Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-003]] [[PL-002]], and Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-007]].",
       "refs": [
-        "CH-046",
         "PL-003",
         "PL-002",
         "PL-007"
-      ]
-    },
-    {
-      "text": "No date for network-wide activation: Canton on the Global Synchronizer [[CH-046]].",
-      "refs": [
-        "CH-046"
       ]
     },
     {
@@ -241,12 +150,15 @@
       "refs": [
         "PL-002"
       ]
-    },
-    {
-      "text": "Canton's {{ml-dsa}} signing is experimental and its transaction-view encryption is still classical; Digital Asset plans post-quantum signing and encryption, then partner support, then the migration of parties' keys [[CH-046]].",
-      "refs": [
-        "CH-046"
-      ]
     }
-  ]
+  ],
+  "see_also": {
+    "text": "Canton's protocol also runs on private synchronizers; its row is on the Blockchains page (Canton Network).",
+    "links": [
+      {
+        "category": "chains",
+        "entry": "canton"
+      }
+    ]
+  }
 }

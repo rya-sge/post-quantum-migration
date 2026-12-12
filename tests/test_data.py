@@ -20,8 +20,8 @@ DATA_DIR = REPO_ROOT / "data"
 CONTENT_DIR = REPO_ROOT / "content"
 
 EXPECTED_ENTRY_COUNTS = {
-    "chains": 46,  # N7 seat E: Canton moved to permissioned-ledgers
-    "permissioned-ledgers": 3,
+    "chains": 47,  # Canton back on Blockchains (the person, 12 Dec)
+    "permissioned-ledgers": 2,
     "oracles": 6,
     "bridges": 13,
     "hardware-wallets": 8,
