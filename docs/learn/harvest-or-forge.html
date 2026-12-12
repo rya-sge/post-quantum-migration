@@ -40,6 +40,19 @@ Blockchains are public by design, so their main risk is a different one: forged 
 <p>Telling the two apart
 explains why the order of migration differs between, say, a messaging app and a blockchain.</p>
 
+<figure class="diagram" id="fig-harvest-vs-forgery">
+<picture><source media="(max-width: 40rem)" srcset="../diagrams/harvest-vs-forgery-portrait.svg" width="293" height="969"><img src="../diagrams/harvest-vs-forgery.svg" width="589" height="566" alt="Diagram: Harvest now, decrypt later versus forgery. Described in the text below." loading="lazy" decoding="async"></picture>
+<figcaption>
+<p class="fig-caption"><strong>Harvest now, decrypt later versus forgery.</strong> Decrypting later needs a recording made in the past; forging needs a key that still controls something when the attack happens <sup class="ref"><a href="#ref-GU-013" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-LE-012" aria-label="Reference 2">[2]</a></sup>.</p>
+<details class="fig-description"><summary>Text description of the diagram</summary>
+<p>First panel: harvest now, decrypt later, a threat to secrets. Today an attacker records an encrypted session set up with elliptic-curve key exchange. Years later, with a quantum computer, the attacker recovers the key from the recording and reads the data.</p>
+<p>So this attack needs a recorded past: traffic recorded today is already exposed, and the defence is post-quantum key exchange (ML-KEM) as early as possible <sup class="ref"><a href="#ref-GU-013" aria-label="Reference 1">[1]</a></sup> <sup class="ref"><a href="#ref-TL-008" aria-label="Reference 3">[3]</a></sup>.</p>
+<p>Second panel: forgery, a threat to authority. Today many public keys are already visible on chain, so the attacker&#x27;s input is already collected. Later, with a quantum computer, the attacker derives the private key and signs as the owner.</p>
+<p>That is useful only while the key still controls coins, a validator seat, a bridge or an admin role, so the defence is to move value under post-quantum signatures first. One exception: retired validator keys can sign a fake history for a node syncing from scratch, which a trusted checkpoint prevents <sup class="ref"><a href="#ref-LE-012" aria-label="Reference 2">[2]</a></sup>.</p>
+</details>
+</figcaption>
+</figure>
+
 <h2>Harvest now, decrypt later: a threat to secrets</h2>
 
 <p>When two computers set up an encrypted connection, they agree on a secret key using public-key cryptography, today
@@ -51,7 +64,9 @@ ten or twenty years is already at risk, because the recording can happen today.<
 
 <p>That is why key exchange moved first. Standards bodies tell organisations to protect long-lived secrets early
 <sup class="ref"><a href="#ref-GU-013" aria-label="Reference 1">[1]</a></sup>, and much of the web already uses a <span class="term">KEM<button type="button" class="help" popovertarget="t-kem-2" aria-label="What is KEM?">?</button><a class="help-link" href="../terms.html#kem" aria-label="What is KEM?">?</a><span popover id="t-kem-2" class="help-pop"><strong>KEM</strong>: A key-encapsulation mechanism: a public-key method for two parties to agree on a shared secret key. <a href="../terms.html#kem">more</a></span></span>, ML-KEM, alongside the classical exchange: Cloudflare reported
-that about 73% of human traffic reaching it was post-quantum encrypted by December 2026 <sup class="ref"><a href="#ref-TL-008" aria-label="Reference 2">[2]</a></sup>.</p>
+that about 73% of human traffic reaching it was post-quantum encrypted by December 2026 <sup class="ref"><a href="#ref-TL-008" aria-label="Reference 3">[3]</a></sup>.</p>
+
+<p>How TLS 1.3 combines the two exchanges is drawn on the ML-KEM page: <a href="../algorithms/ml-kem.html#fig-hybrid-key-exchange-x25519-mlkem768">hybrid key exchange, X25519 + ML-KEM-768</a>.</p>
 
 <h2>Forgery: a threat to authority</h2>
 
@@ -65,7 +80,7 @@ only useful while the key still controls something, such as coins, a validator s
 <p>Proof-of-stake chains also guard against old validator keys being used to rewrite history: a node that syncs from
 scratch without a recent trusted checkpoint could be shown a fake history signed with keys that no longer hold any
 stake (a long-range attack), so Ethereum's specifications let a syncing node start from a trusted weak-subjectivity checkpoint
-<sup class="ref"><a href="#ref-LE-012" aria-label="Reference 3">[3]</a></sup>.</p>
+<sup class="ref"><a href="#ref-LE-012" aria-label="Reference 2">[2]</a></sup>.</p>
 
 <p>For a blockchain this is the central risk:</p>
 
@@ -106,8 +121,8 @@ this site rates signatures and key exchange separately wherever both apply, and 
 <h2>References</h2>
 <ol>
 <li id="ref-GU-013"><a href="https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">Next steps in preparing for post-quantum cryptography (white paper, v2)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, UK NCSC, 2024-08, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-013</span></li>
-<li id="ref-TL-008"><a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener noreferrer">Post-quantum cryptography is still safe<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Cloudflare, 2026-12-01, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">TL-008</span></li>
 <li id="ref-LE-012"><a href="https://github.com/ethereum/consensus-specs/blob/dev/specs/phase0/weak-subjectivity.md" target="_blank" rel="noopener noreferrer">Ethereum consensus specifications, phase 0: weak subjectivity guide<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Ethereum consensus-specs, <span class="kind kind-code">code</span>, accessed 2026-12-10 <span class="ref-id">LE-012</span></li>
+<li id="ref-TL-008"><a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener noreferrer">Post-quantum cryptography is still safe<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Cloudflare, 2026-12-01, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">TL-008</span></li>
 <li id="ref-GU-012"><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" target="_blank" rel="noopener noreferrer">Timelines for migration to post-quantum cryptography<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, UK NCSC, 2025-03, <span class="kind kind-official">official</span>, accessed 2026-12-09 <span class="ref-id">GU-012</span></li>
 </ol>
 </section>

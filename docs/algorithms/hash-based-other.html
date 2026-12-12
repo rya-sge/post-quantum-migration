@@ -40,13 +40,15 @@
 <h2 id="sizes">Sizes</h2>
 <div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">Lamport one-time</th><td>one use per key; no size is printed in the sources cited on this page</td></tr><tr><th scope="row">WOTS+ (n = 32, w = 16)</th><td>a signature of len = 67 n-byte strings with n = 32, per <a href="https://www.rfc-editor.org/rfc/rfc8391" target="_blank" rel="noopener noreferrer">RFC 8391<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> (WOTSP-SHA2_256); one use per key</td></tr><tr><th scope="row">others</th><td>depend on the design; see each chain&#x27;s page</td></tr></tbody></table></div>
 <h2>Who uses it</h2>
-<p>14 entries on this site use it, test it or plan to use it, from the status data.</p>
+<p>15 entries on this site use it, test it or plan to use it, from the status data.</p>
 <h3><a href="../chains.html">Blockchains</a></h3>
 <ul><li><a href="../chains.html#e-solana">Solana</a> <span class="params">Falcon-512, ML-DSA-44 and SLH-DSA-128s in Solana&#x27;s scheme comparison (recovery keys under several post-quantum schemes); Ax (hash-based, XMSS-like) for votes and Falcon-512 for transactions, blocks and gossip in Anza&#x27;s prototype; ML-KEM for validator links</span></li><li><a href="../chains.html#e-zcash">Zcash</a> <span class="params">Bonsai (hash-based, ZIP 274); ZIP 2005 quantum recoverability</span></li><li><a href="../chains.html#e-ethereum">Ethereum</a> <span class="params">leanSPHINCS (accounts); leanXMSS (validators), aggregated with leanVM, or unaggregated with a capped attester set in the pq-orbit proposal</span></li><li><a href="../chains.html#e-polkadot">Polkadot</a> <span class="params">Falcon (accounts), ML-DSA (consensus), hash-based and hybrid accounts (draft RFC)</span></li><li><a href="../chains.html#e-bitcoin-cash">Bitcoin Cash</a> <span class="params">Hash-based script vaults (Quantumroot); hybrid secp256k1 + SLH-DSA-SHA2-128s proposed (CHIP-2026-06)</span></li><li><a href="../chains.html#e-stacks">Stacks</a> <span class="params">Lamport one-time signature (vault test)</span></li><li><a href="../chains.html#e-arbitrum">Arbitrum</a> <span class="params">SPHINCS family (preferred; variant not named)</span></li><li><a href="../chains.html#e-mochimo">Mochimo</a> <span class="params">WOTS+ (n = 32, w = 16, 67 chains, SHA-256; 2,144-byte signatures)</span></li></ul>
 <h3><a href="../hardware-wallets.html">Hardware wallets</a></h3>
 <ul><li><a href="../hardware-wallets.html#e-blockstream-jade">Blockstream Jade</a></li><li><a href="../hardware-wallets.html#e-bitbox">BitBox (Shift Crypto)</a></li><li><a href="../hardware-wallets.html#e-pq1">PQ1 (Freedom Factory)</a></li></ul>
 <h3><a href="../software-wallets.html">Software wallets</a></h3>
 <ul><li><a href="../software-wallets.html#e-metamask">MetaMask</a></li></ul>
+<h3><a href="../custody.html">Custody providers</a></h3>
+<ul><li><a href="../custody.html#e-fireblocks-trust">Fireblocks Trust Company</a></li></ul>
 <h3><a href="../mpc-wallets.html">MPC &amp; wallet infrastructure</a></h3>
 <ul><li><a href="../mpc-wallets.html#e-fireblocks">Fireblocks</a></li></ul>
 <h3><a href="../rollup-proofs.html">Rollup proof systems</a></h3>
