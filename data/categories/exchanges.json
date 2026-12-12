@@ -6,7 +6,7 @@
   "legend_note": [
     "Two columns.",
     [
-      "Infrastructure: the post-quantum cryptography the exchange's own systems use or plan (TLS, key management, wallets, {{hsm}} or {{mpc}}), preceded by a key-technology label only where the exchange's own source states one.",
+      "Infrastructure: the post-quantum cryptography the exchange's own systems use or plan (TLS, key management, wallets, {{hsm}} or {{mpc}}), preceded by a key-technology label (HSM, MPC, both, TEE, MPC + TEE) only where the exchange's own source states one.",
       "Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, partial means a pilot or a public test, live (announced) that the exchange says deposits and withdrawals are open, and in production that this is shown beyond its own announcement."
     ]
   ],
@@ -162,7 +162,8 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-12",
+      "key_tech": "MPC + TEE"
     },
     {
       "id": "bitfinex",
@@ -483,7 +484,7 @@
           "refs": []
         }
       },
-      "key_tech": "MPC",
+      "key_tech": "MPC + TEE",
       "uses": [],
       "schemes": [],
       "today": [],
@@ -495,7 +496,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "poloniex",

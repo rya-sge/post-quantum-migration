@@ -6,7 +6,7 @@
   "legend_note": [
     "Two columns.",
     [
-      "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, or not disclosed) taken from the provider's own source; there, live (announced) and in production mean a post-quantum algorithm is in use somewhere in the product, which may be key exchange or backups rather than signing.",
+      "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, MPC + TEE, or not disclosed) taken from the provider's own source; there, live (announced) and in production mean a post-quantum algorithm is in use somewhere in the product, which may be key exchange or backups rather than signing.",
       "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, partial a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement."
     ]
   ],
@@ -130,7 +130,7 @@
           ]
         }
       },
-      "key_tech": "MPC",
+      "key_tech": "MPC + TEE",
       "schemes": [
         "ml-dsa"
       ],
@@ -452,7 +452,7 @@
   ],
   "gaps": [
     {
-      "text": "None of the 5 vendors here that sign with {{mpc}} (key technology MPC or both) reports a post-quantum threshold protocol in production with customer assets: Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, DFNS targets a threshold library in the second half of 2027, Fireblocks describes research and a phased plan, and Blockdaemon has published none [[CU-030]] [[CU-032]] [[CU-040]] [[CU-038]] [[CU-031]].",
+      "text": "None of the 5 vendors here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, DFNS targets a threshold library in the second half of 2027, Fireblocks describes research and a phased plan, and Blockdaemon has published none [[CU-030]] [[CU-032]] [[CU-040]] [[CU-038]] [[CU-031]].",
       "refs": [
         "CU-030",
         "CU-032",

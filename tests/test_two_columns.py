@@ -83,13 +83,13 @@ class TwoColumnTest(unittest.TestCase):
         self.assertEqual(len(ids), 25)
 
     def _mpc_rows(self, category_id):
-        return [e for e in self.cats[category_id]["entries"] if e["key_tech"] in ("MPC", "both")]
+        return [e for e in self.cats[category_id]["entries"] if e["key_tech"] in ("MPC", "both", "MPC + TEE")]
 
     def test_mpc_gap_counts_follow_the_data(self):
         for category_id, noun in (("custody", "custody providers"), ("mpc-wallets", "vendors")):
             mpc = self._mpc_rows(category_id)
             self.assertFalse([e for e in mpc if e["layers"]["infrastructure"]["level"] in ("production", "live")], category_id)
-            gap = gap_text(self.cats[category_id], "(key technology MPC or both)")
+            gap = gap_text(self.cats[category_id], "(key technology MPC, both or MPC + TEE)")
             self.assertIn(f"None of the {len(mpc)} {noun} here", gap)
             for entry in mpc:
                 self.assertIn(entry["name"].split(" ")[0], gap, entry["id"])
