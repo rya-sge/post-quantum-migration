@@ -1,7 +1,12 @@
 {
   "id": "oracles",
   "title": "Oracles and cross-chain messaging",
-  "intro": "{{oracle|Oracles}} and cross-chain messaging protocols are signer networks: prices and messages are accepted because a quorum of operators signed them. Today those signatures are elliptic-curve ({{ecdsa}}, {{eddsa|Ed25519}}, {{schnorr|Schnorr}}) or pairing-based ({{bls|BLS}}), all in the scope of the NSA advisory of 2 December 2026 [[OR-014]]. An attacker able to forge a quorum could push false prices (liquidations, mispriced collateral) or mint bridged tokens, a risk independent of whether the host chain itself is post-quantum safe. Even when an oracle migrates, the verifying contract on each destination chain must accept the new signatures, so timelines depend on each chain's gas costs and {{precompile|precompiles}}. Several {{bridge|bridges}} and apps also verify {{bn254}}-based proofs, which, the Ethereum Foundation now says, \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-013]].",
+  "intro": [
+    "{{oracle|Oracles}} and cross-chain messaging protocols are signer networks: prices and messages are accepted because a quorum of operators signed them. Today those signatures are elliptic-curve ({{ecdsa}}, {{eddsa|Ed25519}}, {{schnorr|Schnorr}}) or pairing-based ({{bls|BLS}}), all in the scope of the NSA advisory of 2 December 2026 [[OR-014]].",
+    "An attacker able to forge a quorum could push false prices (liquidations, mispriced collateral) or mint bridged tokens, a risk independent of whether the host chain itself is post-quantum safe.",
+    "Even when an oracle migrates, the verifying contract on each destination chain must accept the new signatures, so timelines depend on each chain's gas costs and {{precompile|precompiles}}.",
+    "Several {{bridge|bridges}} and apps also verify {{bn254}}-based proofs, which, the Ethereum Foundation now says, \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-013]]."
+  ],
   "as_of": "2026-12-11",
   "layers": ["status"],
   "entries": [

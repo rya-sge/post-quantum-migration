@@ -3,7 +3,13 @@
   "title": "MPC & wallet infrastructure",
   "provider": true,
   "intro": "This page lists vendors of {{mpc}} and {{tss}} signing and wallet infrastructure; each row's kind is the vendor's own description. Taurus says MPC needs a new threshold protocol for each post-quantum signature family, recent (2025–2026) for {{ml-dsa}} [[CU-009]]; DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme [[CU-040]]. The custody providers page sets out the dependency and NIST's call for threshold schemes.",
-  "legend_note": "Two columns. Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, or not disclosed) taken from the provider's own source; there, live means a post-quantum algorithm is in production somewhere in the product, which may be key exchange or backups rather than signing. Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, partial means a proof of concept, pilot or testnet only, and live means in production with customer assets.",
+  "legend_note": [
+    "Two columns.",
+    [
+      "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, or not disclosed) taken from the provider's own source; there, live means a post-quantum algorithm is in production somewhere in the product, which may be key exchange or backups rather than signing.",
+      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, partial means a proof of concept, pilot or testnet only, and live means in production with customer assets."
+    ]
+  ],
   "as_of": "2026-12-11",
   "layers": [
     "infrastructure",

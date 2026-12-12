@@ -3,7 +3,13 @@
   "title": "Centralised exchanges",
   "provider": true,
   "intro": "This page lists centralised exchanges and what each has published on post-quantum cryptography for its own systems (Infrastructure) and on post-quantum chains (Chain support). The rows are the largest exchanges by a public selection, plus Coinbase and the exchanges that have published post-quantum work of their own; no market figure is shown. Coinbase's custody business has its own row on the custody providers page.",
-  "legend_note": "Two columns. Infrastructure: the post-quantum cryptography the exchange's own systems use or plan (TLS, key management, wallets, {{hsm}} or {{mpc}}), preceded by a key-technology label only where the exchange's own source states one. Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, partial means a pilot or announced testing, and live means in production.",
+  "legend_note": [
+    "Two columns.",
+    [
+      "Infrastructure: the post-quantum cryptography the exchange's own systems use or plan (TLS, key management, wallets, {{hsm}} or {{mpc}}), preceded by a key-technology label only where the exchange's own source states one.",
+      "Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, partial means a pilot or announced testing, and live means in production."
+    ]
+  ],
   "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements); Bithumb left out: no statement on its own site, X or blog could be retrieved, only media. The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
   "as_of": "2026-12-11",
   "layers": [

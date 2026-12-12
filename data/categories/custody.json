@@ -2,8 +2,22 @@
   "id": "custody",
   "title": "Custody providers",
   "provider": true,
-  "intro": "This page lists custody providers, firms that hold digital assets for clients; their keys sit in {{mpc}} platforms or hardware security modules ({{hsm|HSMs}}). MPC and wallet-infrastructure vendors, and HSMs and cloud key-management services, have their own pages. A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. That depends on the key technology: Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware version, while MPC needs a new threshold protocol for each family, recent (2025–2026) for {{ml-dsa}} [[CU-009]]. DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme, and that post-quantum keys will sign inside HSMs and enclaves until threshold protocols mature [[CU-040]]. In January 2026 {{nist}} published its First Call for Multi-Party Threshold Schemes (IR 8214C) [[CU-043]], whose scope covers threshold signing for NIST-standardised signatures, ML-DSA, SLH-DSA and LMS/XMSS among them (FN-DSA only once standardised); complete submissions, with an open-source reference implementation, were due on 19 Oct 2026; the call commits NIST to no standard; it plans an initial report around 2027 to inform future recommendations [[CU-044]].",
-  "legend_note": "Two columns. Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, or not disclosed) taken from the provider's own source; there, live means a post-quantum algorithm is in production somewhere in the product, which may be key exchange or backups rather than signing. Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, partial means a proof of concept, pilot or testnet only, and live means in production with customer assets.",
+  "intro": [
+    "This page lists custody providers, firms that hold digital assets for clients; their keys sit in {{mpc}} platforms or hardware security modules ({{hsm|HSMs}}). MPC and wallet-infrastructure vendors, and HSMs and cloud key-management services, have their own pages.",
+    "A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. That depends on the key technology:",
+    [
+      "Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware version, while MPC needs a new threshold protocol for each family, recent (2025–2026) for {{ml-dsa}} [[CU-009]].",
+      "DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme, and that post-quantum keys will sign inside HSMs and enclaves until threshold protocols mature [[CU-040]]."
+    ],
+    "In January 2026 {{nist}} published its First Call for Multi-Party Threshold Schemes (IR 8214C) [[CU-043]], whose scope covers threshold signing for NIST-standardised signatures, ML-DSA, SLH-DSA and LMS/XMSS among them (FN-DSA only once standardised); complete submissions, with an open-source reference implementation, were due on 19 Oct 2026; the call commits NIST to no standard; it plans an initial report around 2027 to inform future recommendations [[CU-044]]."
+  ],
+  "legend_note": [
+    "Two columns.",
+    [
+      "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, or not disclosed) taken from the provider's own source; there, live means a post-quantum algorithm is in production somewhere in the product, which may be key exchange or backups rather than signing.",
+      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, partial means a proof of concept, pilot or testnet only, and live means in production with customer assets."
+    ]
+  ],
   "as_of": "2026-12-11",
   "layers": [
     "infrastructure",

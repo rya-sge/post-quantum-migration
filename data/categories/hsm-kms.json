@@ -3,7 +3,13 @@
   "title": "HSMs & cloud KMS",
   "provider": true,
   "intro": "This page lists hardware security modules ({{hsm|HSMs}}) and cloud key-management services. Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware version [[CU-009]]; the rows below find no listed HSM offering FN-DSA (Falcon), whose standard is not final. Whether a given HSM or service offers the exact signature a chain uses, and whether that support is validated, is listed row by row.",
-  "legend_note": "Two columns. Infrastructure: the post-quantum algorithms the {{hsm}} or key-management service offers, preceded by a key-technology label taken from the vendor's own source; live means available in a shipped product, validated or not. Chain support is n/a: these vendors sell key-protection products and neither custody assets nor run wallet signing.",
+  "legend_note": [
+    "Two columns.",
+    [
+      "Infrastructure: the post-quantum algorithms the {{hsm}} or key-management service offers, preceded by a key-technology label taken from the vendor's own source; live means available in a shipped product, validated or not.",
+      "Chain support is n/a: these vendors sell key-protection products and neither custody assets nor run wallet signing."
+    ]
+  ],
   "as_of": "2026-12-11",
   "layers": [
     "infrastructure",
