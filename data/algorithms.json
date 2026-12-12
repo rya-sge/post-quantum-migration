@@ -497,8 +497,8 @@
     "family": "hash-based",
     "use": "signature (stateful)",
     "sizes": {
-      "XMSS-SHA2_10_256": "public key not printed in the standard (formula in the note above); signature 2,500 B; 2^10 signatures per key",
-      "XMSS-SHA2_20_256": "public key not printed in the standard (formula in the note above); signature 2,820 B; 2^20 signatures per key"
+      "XMSS-SHA2_10_256": "public key not printed in the standard (format in the note above); signature 2,500 B; 2^10 signatures per key",
+      "XMSS-SHA2_20_256": "public key not printed in the standard (format in the note above); signature 2,820 B; 2^20 signatures per key"
     },
     "signature_sizes": [
       {
@@ -575,7 +575,7 @@
     "family": "hash-based",
     "use": "signature (stateful)",
     "sizes": {
-      "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8": "public key and signature not printed in the standard (formulas in the note above); 2^10 signatures per key"
+      "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8": "public key and signature not printed in the standard (see the note above); 2^10 signatures per key"
     },
     "signature_sizes": [
       {
@@ -602,7 +602,7 @@
           "AL-013",
           "AL-024"
         ],
-        "note": "Sizes by the same formulas as above [[AL-013]]."
+        "note": "Sizes by the same formulas as above [[AL-013]]. For a one-level HSS signature with height 20 and W=8, Table 3 of [[std:rfc-8554]] prints 1,776 bytes, measured with the hash-sigs implementation: an HSS signature, not a bare LMS signature [[AL-013]]."
       }
     ],
     "summary": [
@@ -754,7 +754,7 @@
     "use": "signature",
     "sizes": {
       "Lamport one-time": "one use per key; no size is printed in the sources cited on this page",
-      "WOTS+ (n = 32, w = 16)": "a signature of len = 67 chain values of n = 32 bytes each, per [[std:rfc-8391]] (WOTSP-SHA2_256); one use per key",
+      "WOTS+ (n = 32, w = 16)": "a signature of len = 67 n-byte strings with n = 32, per [[std:rfc-8391]] (WOTSP-SHA2_256); one use per key",
       "others": "depend on the design; see each chain's page"
     },
     "summary": [
@@ -1170,9 +1170,9 @@
     "family": "classical-pairing",
     "use": "pairing curve for SNARK proofs",
     "sizes": {
-      "G1 point": "64 B (uncompressed encoding of [[std:eip-196]])",
-      "G2 point": "128 B",
-      "Groth16 proof": "two G1 points and one G2 point"
+      "G1 point": "two 32-byte field elements (x, y), uncompressed [[std:eip-196]]",
+      "G2 point": "two coordinates in F_p², each encoded as two 32-byte F_p elements [[std:eip-197]]",
+      "Groth16 proof": "two G1 points and one G2 point [[AL-094]]"
     },
     "summary": [
       "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-029]] [[AL-030]].",
@@ -1188,7 +1188,8 @@
       "AL-045",
       "AL-046",
       "AL-032",
-      "AL-021"
+      "AL-021",
+      "AL-094"
     ],
     "classical": true,
     "security": [

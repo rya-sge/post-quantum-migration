@@ -99,11 +99,15 @@ def _sizes_compared(site: Site, ctx: PageContext) -> str:
 
 X25519_PUBLIC_KEY_BYTES = 32  # the baseline of the ratio column: X25519's 32-byte public value
 KEM_KIND_ORDER = {"classical": 0, "post-quantum": 1, "hybrid": 2}
-KEM_INTRO = (
-    "Encapsulation (public) key, ciphertext and shared-secret sizes in bytes, each as the cited standard or "
-    "specification gives it. In X25519 key exchange each side sends a 32-byte public value; the ratio compares each "
-    f"encapsulation key with that {X25519_PUBLIC_KEY_BYTES}-byte value. For post-quantum schemes the level is NIST's category, as above."
-)
+KEM_INTRO = [  # paragraphs (#D60)
+    "Encapsulation (public) key, ciphertext and shared-secret sizes in bytes, as the cited standard or specification "
+    "prints them. X25519 has no ciphertext: its row puts the other party's public value in that column. For the TLS "
+    "hybrid, the client share is in the key column and the server share in the ciphertext column.",
+    "In X25519 key exchange each side sends a 32-byte public value; the ratio compares each encapsulation key with "
+    f"that {X25519_PUBLIC_KEY_BYTES}-byte value. For post-quantum schemes the level is the NIST security category "
+    "claimed in the cited standard or specification, as above.",
+]
+KEM_QUANTUM_SAFE = {"classical": "No", "post-quantum": "Yes", "hybrid": "Hybrid"}
 
 
 def kem_rows(site: Site) -> list[tuple[str, dict, dict]]:
@@ -119,11 +123,11 @@ def _kem_sizes_compared(site: Site, ctx: PageContext) -> str:
         return ""
     head = "".join(f'<th scope="col">{label}</th>' for label in (
         "Scheme", "Parameter set", "Security level", "Encapsulation (public) key (bytes)", "Ciphertext (bytes)",
-        "Shared secret (bytes)", f"Key vs X25519 ({X25519_PUBLIC_KEY_BYTES} B)"))
+        "Shared secret (bytes)", f"Key vs X25519 ({X25519_PUBLIC_KEY_BYTES} B)", "Quantum-safe"))
     body = "".join(_kem_row(algo_id, algorithm, row, site, ctx, scheme_column=True) for algo_id, algorithm, row in rows)
     return (
         '<h2 id="kem-sizes">Key exchange (KEM) sizes</h2>\n'
-        f"<p>{text(KEM_INTRO, site, ctx)}</p>"
+        + prose(KEM_INTRO, site, ctx)
         + '\n<div class="table-scroll"><table class="sizes-compared">'
         f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
     )
@@ -153,6 +157,8 @@ def _kem_row(algo_id: str, algorithm: dict, row: dict, site: Site, ctx: PageCont
         f'<td class="num">{_bytes(row.get("shared_secret"))}</td>',
         f'<td class="num">{ratio}</td>',
     ]
+    if scheme_column:
+        cells.append(f'<td>{KEM_QUANTUM_SAFE.get(row.get("kind", "post-quantum"), "")}</td>')
     return f"<tr>{''.join(cells)}</tr>"
 
 
@@ -195,7 +201,7 @@ NOT_PRINTED = "not printed"  # a size the standard gives only as a formula (D27:
 
 def _bytes(value: object) -> str:
     if value == NOT_PRINTED:
-        return '<span class="muted">not printed in the standard (formula in the note)</span>'
+        return '<span class="muted">not printed in the standard (see the note)</span>'
     return f"{value:,}" if isinstance(value, int) else ""
 
 
@@ -325,7 +331,7 @@ def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:
     parts = ['<h2 id="sizes">Sizes</h2>']
     if kem:
         head = "".join(f'<th scope="col">{label}</th>' for label in (
-            "Parameter set", "Security level", "Encapsulation (public) key (bytes)", "Ciphertext (bytes)",
+            "Parameter set or scheme", "Security level", "Encapsulation (public) key (bytes)", "Ciphertext (bytes)",
             "Shared secret (bytes)", f"Key vs X25519 ({X25519_PUBLIC_KEY_BYTES} B)"))
         body = "".join(_kem_row("", algorithm, row, site, ctx, scheme_column=False) for row in kem)
         link = f'<a href="{ctx.link("algorithms/index.html")}#kem-sizes">all key-exchange schemes compared</a>'
