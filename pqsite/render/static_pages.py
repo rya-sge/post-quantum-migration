@@ -109,18 +109,37 @@ differently.</p>
 <h3 id="criteria">How levels are assigned</h3>
 <p>A level is assigned per layer (a column of a category table), from the cell&rsquo;s cited sources.</p>
 <ul>
-<li><strong>Live</strong>: in production on mainnet, or generally available to customers, and usable now, according to a
-cited source.</li>
-<li><strong>Partial</strong>: a testnet or devnet, a pilot or proof of concept, a single or limited mainnet use, only part of
-the layer, or availability to selected customers only.</li>
+<li><strong>In production</strong>: in use now, with cited proof beyond the provider&rsquo;s own announcement or press
+release: a named client or user confirming production use; a post-quantum transaction, account or key on mainnet that
+anyone can check (an explorer link, a dated on-chain read, or the chain&rsquo;s own data or code); or public
+documentation, an API or SDK, or a released product that anyone can use now (dated release notes or a download
+page). On mainnet, the chain must check the account&rsquo;s or transaction&rsquo;s authorisation with a post-quantum
+signature; a chain&rsquo;s own code counts when it is the released mainnet node and makes the scheme mandatory. A
+FIPS 140-3 (CMVP) certificate listing the algorithms counts for a vendor&rsquo;s module; a CAVP algorithm validation
+counts only together with a released product. For a vendor (HSM, cloud KMS, chip), the level means available to
+anyone; for a custodian or an exchange, used in its own operations.</li>
+<li><strong>Live (announced)</strong>: the provider itself says it is available now, and no such proof was found. Only
+cited sources count, never our own tests.</li>
+<li><strong>Partial</strong>: something users or customers can actually use: a public testnet or devnet, a pilot with
+customers, a limited mainnet use, a release behind an experimental flag, or only some of the layer&rsquo;s keys or
+signing paths migrated. A proof of concept or a benchmark alone is not enough.</li>
 <li><strong>Planned</strong>: a commitment published by the project, its core contributors or its governance that names at
 least one concrete element: a scheme, a specific component named more narrowly than the product as a whole (for example checkpoint signatures or firmware updates), a date or milestone, or a formal proposal submitted to the project&rsquo;s own improvement
 process (an EIP, BIP, SIMD, CIP or similar), even while it is a draft.</li>
+<li><strong>Research</strong>: the project itself (or its core contributors) built or published a proof of concept,
+experiment, benchmark, prototype or paper on post-quantum cryptography, but nothing users or customers can use, and no
+commitment that would make it planned: for example an unmerged pull request, an internal or private testnet, an
+invite-only demonstration, a simulation, or a single demonstration transaction made by the project itself. A
+commitment is a public statement that the project will ship, with a date or a named deliverable; a cell with both a
+commitment and a proof of concept is planned.</li>
 <li><strong>None (searched date)</strong>: nothing of the above found on the date given. This covers statements of intent
 that name no scheme, component or date, general awareness posts, and proposals made outside the project&rsquo;s own
-process (a paper or a vendor design) that the project has not taken up. A search that finds nothing is not a claim that no work exists.</li>
+process (a paper or a vendor design), and outside work (a proof of concept or a benchmark by another team) that the project has not taken up. A search that finds nothing is not a claim that no work exists.</li>
 <li><strong>Not covered</strong> and <strong>n/a</strong>: as in the table above.</li>
 </ul>
+<p>A cell covers one layer: post-quantum key exchange (hybrid TLS, for example) does not count for a signature layer,
+and the reverse. A level measures deployment, not the strength of the scheme: a custom or pre-standard scheme in
+production is still in production.</p>
 <p>A row&rsquo;s summary, as counted on the home page, is its most advanced layer; for blockchains, the better of
 accounts and consensus. Some categories add a note under their legend where a level needs a word more for that kind
 of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
@@ -131,7 +150,7 @@ products differently: a &ldquo;production&rdquo; feature in its words may be par
 another category. Providers are welcome to send corrections with a source; see <a href="#contact">Corrections</a>.</p>
 <h2>Sources</h2>
 <ul>
-<li>Every live, partial or planned status cites at least one source; the numbers in brackets link to the
+<li>Every status other than none, not covered and n/a cites at least one source; the numbers in brackets link to the
 page's reference list.</li>
 <li>Primary sources come first: the project's own announcements, specifications, code and governance forums.</li>
 <li>Media reports are marked &ldquo;media&rdquo;; posts on X are marked &ldquo;on X&rdquo;.</li>

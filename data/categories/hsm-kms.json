@@ -6,7 +6,7 @@
   "legend_note": [
     "Two columns.",
     [
-      "Infrastructure: the post-quantum algorithms the {{hsm}} or key-management service offers, preceded by a key-technology label taken from the vendor's own source; live means available in a shipped product, validated or not.",
+      "Infrastructure: the post-quantum algorithms the {{hsm}} or key-management service offers, preceded by a key-technology label taken from the vendor's own source; live (announced) means the vendor says a shipped product offers it, and in production that dated release notes, public documentation or a download show it, validated or not.",
       "Chain support is n/a: these vendors sell key-protection products and neither custody assets nor run wallet signing."
     ]
   ],

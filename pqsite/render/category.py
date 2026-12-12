@@ -24,7 +24,7 @@ LAYER_LABELS = {
 KEY_TECH_LAYER = "infrastructure"
 VENDOR_LINK_LABELS = {"hsm_vendors": "HSM named", "mpc_vendors": "MPC vendor named", "enclaves": "enclave named"}
 
-# Sort values (pq-roadmap-site-v2 §3.2): a layer level by its rank in the legend, live 1 ... n/a 6.
+# Sort values (pq-roadmap-site-v2 §3.2): a layer level by its rank in the legend, in production 1 ... n/a 8.
 LEVEL_SORT = {level: position for position, level in enumerate(LEGEND, start=1)}
 STAGE_HEADING = "Rollup stage (ETHBEAT)"  # only on a category with a `stage_note`
 RANK_CHAINS = "chains"  # the one category ranked by market cap (#D5)
@@ -245,7 +245,7 @@ def _uses_legend(category: dict) -> str:
         return ""
     purposes = "; ".join(esc(purpose) for purpose in USE_PURPOSES)
     return (f'<p class="legend-note">PQ schemes column: each line is an algorithm (or its parameter set), what the source '
-            f'says it is used for, and its status (live, partial or planned). Purposes: {purposes}; or other, with a word.</p>')
+            f'says it is used for, and its status (in production, live, partial, planned or research). Purposes: {purposes}; or other, with a word.</p>')
 
 
 def _params(entry: dict) -> str:

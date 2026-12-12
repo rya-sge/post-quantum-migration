@@ -7,7 +7,7 @@
     "Two columns.",
     [
       "Infrastructure: the post-quantum cryptography the exchange's own systems use or plan (TLS, key management, wallets, {{hsm}} or {{mpc}}), preceded by a key-technology label only where the exchange's own source states one.",
-      "Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, partial means a pilot or announced testing, and live means in production."
+      "Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, partial means a pilot or a public test, live (announced) that the exchange says deposits and withdrawals are open, and in production that this is shown beyond its own announcement."
     ]
   ],
   "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements) and Bitpanda (added at the person's request, 2026-12-12); Bithumb left out: no statement on its own site, X or blog could be retrieved, only media. The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
@@ -426,7 +426,7 @@
       "kind": "centralised exchange",
       "layers": {
         "infrastructure": {
-          "level": "partial",
+          "level": "research",
           "text": "9 Dec 2025: a post-quantum gateway proof of concept on a test site, whose connections use the hybrid key exchange X25519MLKEM768 (X25519 with {{ml-kem|ML-KEM-768}}); post-quantum signatures are \"being improved in browsers\"; it is adapting its key management system and exploring post-quantum algorithms to generate and store wallet keys [[EX-019]].",
           "refs": [
             "EX-019"
@@ -444,7 +444,7 @@
           "scheme": "ml-kem",
           "params": "X25519MLKEM768 (hybrid)",
           "purpose": "key exchange / transport",
-          "status": "partial",
+          "status": "research",
           "refs": [
             "EX-019"
           ]
@@ -462,7 +462,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "crypto-com",

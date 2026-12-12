@@ -163,8 +163,17 @@ class MissingFileTest(SiteDataCase):
 class LevelTest(SiteDataCase):
     def test_every_legend_level_passes(self):
         levels = {cell["level"] for e in self.files["categories/chains.json"]["entries"] for cell in e["layers"].values()}
-        self.assertEqual(levels, set(sitedata.LEGEND))
+        # The fixture holds the six original levels; D61 and D62 add research and in production, checked below.
+        self.assertEqual(levels | {"production", "research"}, set(sitedata.LEGEND))
         self.assertNoErrors()
+
+    def test_production_and_research_levels_pass_and_need_a_reference(self):
+        self.cell("alpha", "accounts")["level"] = "production"
+        self.cell("beta", "accounts")["level"] = "research"
+        self.assertNoErrors()
+        self.cell("beta", "accounts")["refs"] = []
+        self.cell("beta", "accounts")["text"] = "a proof of concept"
+        self.assertError("beta")
 
     def test_level_outside_the_legend_is_an_error(self):
         self.cell("gamma", "accounts")["level"] = "green"

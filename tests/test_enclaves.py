@@ -9,7 +9,7 @@ from pathlib import Path
 from pqsite import sitedata
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-CITED_LEVELS = ("live", "partial", "planned")
+CITED_LEVELS = ("production", "live", "partial", "planned", "research")
 
 
 def read_json(relative: str):

@@ -35,7 +35,7 @@ def _intro(site: Site, ctx: PageContext) -> str:
         "<p>This site tracks how blockchains, oracles, bridges, wallets, stablecoin issuers, custody providers and "
         "rollup proof systems are moving to post-quantum cryptography: which algorithm, by when, and what is still "
         "missing.</p>\n"
-        "<p>Every live, partial or planned status cites at least one source; a &ldquo;none&rdquo; status gives "
+        "<p>Every status other than none, not covered and n/a cites at least one source; a &ldquo;none&rdquo; status gives "
         "the date of the search that found nothing. It gathers published sources and adds no hypotheses of its own; "
         f'see <a href="{ctx.link("about.html")}#what-this-site-is">About</a>. It is a snapshot prepared with Claude, '
         "not investment advice and not a security audit of any project.</p>\n"

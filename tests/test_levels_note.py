@@ -84,7 +84,7 @@ class LevelCriteriaTest(unittest.TestCase):
         about = PAGES["static"](site)["about.html"]
         self.assertIn('<h3 id="criteria">How levels are assigned</h3>', about)
         section = about.split('id="criteria"', 1)[1].split('id="providers-note"', 1)[0]
-        for word in ("Live", "Partial", "Planned", "None (searched date)", "Not covered", "n/a"):
+        for word in ("In production", "Live (announced)", "Partial", "Planned", "Research", "None (searched date)", "Not covered", "n/a"):
             self.assertIn(f"<strong>{word}</strong>", section)
         self.assertIn("better of\naccounts and consensus", section)
         self.assertLess(about.index('id="legend"'), about.index('id="criteria"'))

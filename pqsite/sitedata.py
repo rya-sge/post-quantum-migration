@@ -92,9 +92,13 @@ class Level:
 
 
 LEGEND: dict[str, Level] = {
-    "live": Level("Live", "●", "live on mainnet, or shipped"),
-    "partial": Level("Partial", "◐", "on a testnet or devnet, or partly live"),
+    # pq-roadmap-site-v2#D62: "in production" needs cited proof of use beyond the provider's own announcement.
+    "production": Level("In production", "■", "in use, with proof beyond the provider's own announcement"),
+    "live": Level("Live (announced)", "●", "available now by the provider's own statement"),
+    "partial": Level("Partial", "◐", "usable on a public testnet or devnet, in a pilot, or partly live"),
     "planned": Level("Planned", "◇", "on a roadmap or in a proposal"),
+    # pq-roadmap-site-v2#D61: the project's own proof of concept, benchmark, prototype or paper, nothing usable.
+    "research": Level("Research", "△", "a proof of concept, benchmark or paper only"),
     "none": Level("None", "✕", "no published plan found"),
     "not-covered": Level("Not covered", "○", "outside the published plan"),
     "na": Level("n/a", "–", "not applicable"),
@@ -112,12 +116,12 @@ USE_PURPOSES = (
     "firmware or code signing", "attestation", "key generation in an HSM", "purpose not stated",
 )
 USE_OTHER = re.compile(r"^other: \S.*$")
-USE_STATUSES = ("live", "partial", "planned")
+USE_STATUSES = ("production", "live", "partial", "planned", "research")
 # The scheme of a use whose source names no algorithm (Taurus's quantum-safe backups, for example).
 USE_SCHEME_NOT_NAMED = "not named"
 
 # A cell at one of these levels must cite at least one reference.
-LEVELS_NEEDING_REFS = frozenset({"live", "partial", "planned"})
+LEVELS_NEEDING_REFS = frozenset({"production", "live", "partial", "planned", "research"})
 
 # A standard marker `[[std:<id>]]` links a standard and is never a reference (pq-roadmap-site-v2#D7).
 STD_MARKER = re.compile(r"\[\[std:([a-z0-9-]+)\]\]")
@@ -292,10 +296,10 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
 
 
 # Counts written into a gap's text at build time, so they follow the data (v3 D39): `{chains}` is the number of
-# chain rows, `{accounts_before_consensus}` the chains whose accounts layer is live or partial while consensus is
-# planned, none, not covered or n/a.
-ACCOUNTS_AHEAD = frozenset({"live", "partial"})
-CONSENSUS_BEHIND = frozenset({"planned", "none", "not-covered", "na"})
+# chain rows, `{accounts_before_consensus}` the chains whose accounts layer is in production, live or partial
+# while consensus is planned, research, none, not covered or n/a.
+ACCOUNTS_AHEAD = frozenset({"production", "live", "partial"})
+CONSENSUS_BEHIND = frozenset({"planned", "research", "none", "not-covered", "na"})
 
 
 def gap_counts(categories: dict) -> dict[str, int]:

@@ -50,7 +50,7 @@ class TwoColumnTest(unittest.TestCase):
         for category in self.cats.values():
             for entry in category["entries"]:
                 cell = entry["layers"]["chain-support"]
-                if cell["level"] in ("live", "partial", "planned"):
+                if cell["level"] in ("production", "live", "partial", "planned", "research"):
                     self.assertTrue(cell.get("refs"), entry["id"])
                     self.assertRegex(cell["text"], r"\[\[[A-Z]{2}-\d+\]\]")
 
@@ -88,7 +88,7 @@ class TwoColumnTest(unittest.TestCase):
     def test_mpc_gap_counts_follow_the_data(self):
         for category_id, noun in (("custody", "custody providers"), ("mpc-wallets", "vendors")):
             mpc = self._mpc_rows(category_id)
-            self.assertFalse([e for e in mpc if e["layers"]["infrastructure"]["level"] == "live"], category_id)
+            self.assertFalse([e for e in mpc if e["layers"]["infrastructure"]["level"] in ("production", "live")], category_id)
             gap = gap_text(self.cats[category_id], "(key technology MPC or both)")
             self.assertIn(f"None of the {len(mpc)} {noun} here", gap)
             for entry in mpc:
@@ -98,7 +98,7 @@ class TwoColumnTest(unittest.TestCase):
         for category_id in ("custody", "mpc-wallets"):
             entries = self.cats[category_id]["entries"]
             partial = [e for e in entries if e["layers"]["chain-support"]["level"] == "partial"]
-            self.assertFalse([e for e in entries if e["layers"]["chain-support"]["level"] == "live"])
+            self.assertFalse([e for e in entries if e["layers"]["chain-support"]["level"] in ("production", "live")])
             gap = gap_text(self.cats[category_id], "partial entr")
             word = "entry" if len(partial) == 1 else "entries"
             self.assertIn(f"the {len(partial)} partial {word}", gap)
@@ -120,7 +120,7 @@ class TwoColumnTest(unittest.TestCase):
     def test_exchange_gap_counts_follow_the_data(self):
         entries = self.cats["exchanges"]["entries"]
         for layer, needle in (("infrastructure", "infrastructure gap"), ("chain-support", "chain-support gap")):
-            counted = [e for e in entries if e["layers"][layer]["level"] in ("live", "partial", "planned")]
+            counted = [e for e in entries if e["layers"][layer]["level"] in ("production", "live", "partial", "planned", "research")]
             gap = next(item for item in self.cats["exchanges"]["gaps"] if item.get("check") == needle)
             match = re.search(r"\b(\d+) of the (\d+) exchanges", gap["text"])
             self.assertIsNotNone(match, needle)

@@ -6,8 +6,8 @@
   "legend_note": [
     "Two columns.",
     [
-      "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, or not disclosed) taken from the provider's own source; there, live means a post-quantum algorithm is in production somewhere in the product, which may be key exchange or backups rather than signing.",
-      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, partial means a proof of concept, pilot or testnet only, and live means in production with customer assets."
+      "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, or not disclosed) taken from the provider's own source; there, live (announced) and in production mean a post-quantum algorithm is in use somewhere in the product, which may be key exchange or backups rather than signing.",
+      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, partial a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement."
     ]
   ],
   "as_of": "2026-12-11",

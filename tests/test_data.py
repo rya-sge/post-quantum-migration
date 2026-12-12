@@ -44,7 +44,7 @@ STARTER_TERM_IDS = (
     "validator", "consensus", "oracle", "bridge", "dvn", "guardian", "mpc", "tss", "hsm", "secure-element",
     "zk-proof", "snark", "stark", "nist", "fips",
 )
-CITED_LEVELS = ("live", "partial", "planned")
+CITED_LEVELS = ("production", "live", "partial", "planned", "research")
 PRIMARY_KINDS = ("official", "code", "x")  # media and third-party pages are leads, not status sources
 ALGORITHM_REQUIRED_FIELDS = ("standard", "sizes", "summary", "refs")
 ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
