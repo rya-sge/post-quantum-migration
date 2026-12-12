@@ -26,7 +26,7 @@
       "url": "https://www.lfdecentralizedtrust.org/projects/besu",
       "layers": {
         "accounts": {
-          "level": "planned",
+          "level": "research",
           "text": "Besu's hegota-devnet-0 branch follows [[std:eip-8141]]'s leanSPHINCS verifier (pull request merged 11 Dec 2026, \"a devnet-only EIP change\") [[PL-004]]; the latest release is 26.11.3 (27 Nov 2026) [[PL-006]]. Today keys are secp256k1, or secp256r1 on a private network configured for it [[PL-002]]",
           "refs": [
             "PL-004",

@@ -3546,10 +3546,11 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Ink is an OP Chain in the Superchain [[CH-280]] [[CH-281]]; the Superchain roadmap is on the Optimism / Superchain row. No Ink or Kraken post-quantum plan for Ink accounts found (searched 2026-12-12)",
+          "text": "Planned by OP Labs for the whole Superchain: its roadmap deprecates {{ecdsa}} {{eoa|EOAs}} across OP Mainnet and the Superchain by Jan 2036, subject to governance [[CH-085]]; Ink is an OP Chain in the Superchain [[CH-280]] [[CH-281]]. No Ink or Kraken post-quantum plan for Ink accounts found (searched 2026-12-12)",
           "refs": [
             "CH-280",
-            "CH-281"
+            "CH-281",
+            "CH-085"
           ]
         },
         "consensus": {
