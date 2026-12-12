@@ -105,7 +105,9 @@ LEGEND: dict[str, Level] = {
 }
 
 # The key technology of a two-column row (pq-roadmap-site-v3#D41), only as the provider's own source states it.
-KEY_TECH_VALUES = ("HSM", "MPC", "both", "not disclosed")
+KEY_TECH_VALUES = ("HSM", "MPC", "both", "TEE", "not disclosed")
+# How a key-technology value is shown; TEE added at the person's request (2026-12-12, Privy).
+KEY_TECH_LABELS = {"TEE": "TEE (secure enclave)"}
 # Vendor-link fields (#D41): an id list linking to rows of one category, only where the row's own source names them.
 VENDOR_LINK_CATEGORIES = {"hsm_vendors": "hsm-kms", "mpc_vendors": "mpc-wallets", "enclaves": "enclaves"}
 

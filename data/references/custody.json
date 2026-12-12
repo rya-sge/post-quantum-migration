@@ -50,5 +50,6 @@
   {"id": "CU-049", "title": "Privy is joining Solana's Post-Quantum Working Group (on X)", "publisher": "Privy (@privy_io)", "date": "2026-12-09", "url": "https://x.com/privy_io/status/2130678329472913889", "kind": "x", "accessed": "2026-12-12"},
   {"id": "CU-050", "title": "Security architecture (wallet infrastructure)", "publisher": "Privy", "date": "", "url": "https://docs.privy.io/security/wallet-infrastructure/architecture", "kind": "official", "accessed": "2026-12-12"},
   {"id": "CU-051", "title": "Threat models & security FAQ", "publisher": "Privy", "date": "", "url": "https://docs.privy.io/security/security-faqs", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "CU-052", "title": "Tier 1 wallet integration", "publisher": "Privy", "date": "", "url": "https://docs.privy.io/recipes/tier-1-wallet-integration", "kind": "official", "accessed": "2026-12-12"}
+  {"id": "CU-052", "title": "Tier 1 wallet integration", "publisher": "Privy", "date": "", "url": "https://docs.privy.io/recipes/tier-1-wallet-integration", "kind": "official", "accessed": "2026-12-12"},
+  {"id": "CU-053", "title": "Payment giant Stripe to buy crypto wallet firm Privy", "publisher": "The Block (RT Watson)", "date": "2025-06-11", "url": "https://www.theblock.co/news/deals/2025-06-11-payment-giant-stripe-to-buy-crypto-wallet-firm-privy-report-357803", "kind": "media", "accessed": "2026-12-12"}
 ]

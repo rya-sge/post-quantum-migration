@@ -112,8 +112,8 @@
       },
       "layers": {
         "accounts": {
-          "level": "production",
-          "text": "{{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} and Falcon-1024 wallets sign on mainnet, opt-in (runtime 488, 5 Nov 2026, switched on by root) [[CH-116]] [[CH-004]]",
+          "level": "live",
+          "text": "{{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} and Falcon-1024 wallets sign on mainnet, opt-in (runtime 488, 5 Nov 2026, switched on by root) [[CH-116]] [[CH-004]]; the switch is documented, but no wallet or user with a post-quantum account was found",
           "refs": [
             "CH-116",
             "CH-004"
@@ -507,12 +507,14 @@
       },
       "layers": {
         "accounts": {
-          "level": "production",
-          "text": "{{ml-dsa|ML-DSA-65}} account signatures enabled on mainnet from protocol version 145 (PR #28830, merged 3 Dec [[CH-020]]; shipped in mainnet-v1.85.3, 7 Dec [[CH-114]]; mainnet ran protocol 145 with mldsa65_auth = true on 9 Dec), ahead of the Sui blog's \"Mainnet in Q1 2027\" target [[CH-021]]; {{slh-dsa}} vaults targeted H1 2027 [[CH-021]]",
+          "level": "live",
+          "text": "{{ml-dsa|ML-DSA-65}} account signatures enabled on mainnet from protocol version 145 (PR #28830, merged 3 Dec [[CH-020]]; shipped in mainnet-v1.85.3, 7 Dec [[CH-114]]; mainnet ran protocol 145 with mldsa65_auth = true on 9 Dec), ahead of the Sui blog's \"Mainnet in Q1 2027\" target [[CH-021]]; {{slh-dsa}} vaults targeted H1 2027 [[CH-021]]; no wallet supports it yet: Slush has published nothing and the Sui Ledger app cannot sign with ML-DSA-65 [[SW-012]] [[SW-013]]",
           "refs": [
             "CH-020",
             "CH-114",
-            "CH-021"
+            "CH-021",
+            "SW-012",
+            "SW-013"
           ]
         },
         "consensus": {

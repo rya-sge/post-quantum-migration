@@ -6,7 +6,7 @@
   "legend_note": [
     "Two columns.",
     [
-      "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, or not disclosed) taken from the provider's own source; there, live (announced) and in production mean a post-quantum algorithm is in use somewhere in the product, which may be key exchange or backups rather than signing.",
+      "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, or not disclosed) taken from the provider's own source; there, live (announced) and in production mean a post-quantum algorithm is in use somewhere in the product, which may be key exchange or backups rather than signing.",
       "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, partial a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement."
     ]
   ],
@@ -397,7 +397,7 @@
           ]
         }
       },
-      "key_tech": "not disclosed",
+      "key_tech": "TEE",
       "enclaves": [
         "aws-nitro-enclaves"
       ],
@@ -423,6 +423,26 @@
           "refs": [
             "CU-051",
             "CU-052"
+          ]
+        },
+        {
+          "text": "Privy is a founding partner of Tempo's Post-Quantum Readiness Group [[CU-048]], whose members, Tempo says, are accelerating post-quantum migration on Tempo by Q1 2027, a date for Tempo, not for Privy [[TL-211]].",
+          "refs": [
+            "CU-048",
+            "TL-211"
+          ]
+        },
+        {
+          "text": "Privy also joined Solana's Post-Quantum Working Group [[CU-049]] [[CH-137]].",
+          "refs": [
+            "CU-049",
+            "CH-137"
+          ]
+        },
+        {
+          "text": "Stripe agreed to buy Privy in June 2025; Privy said it would continue as an independent product (media) [[CU-053]].",
+          "refs": [
+            "CU-053"
           ]
         }
       ],

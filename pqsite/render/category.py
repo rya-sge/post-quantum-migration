@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import calendar
 
-from ..sitedata import CATEGORY_TITLES, LEGEND, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
+from ..sitedata import CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
 from .base import (
     PageContext, esc, external_link, legend_line, page, prose, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
 )
@@ -204,7 +204,7 @@ def _key_tech(entry: dict, site: Site, ctx: PageContext) -> str:
         f"; {VENDOR_LINK_LABELS[key]}: " + ", ".join(_row_link(target, row_id, site, ctx) for row_id in entry[key])
         for key, target in VENDOR_LINK_CATEGORIES.items() if entry.get(key)
     )
-    return f'<span class="key-tech">Key technology: {esc(entry["key_tech"])}{named}</span><br>'
+    return f'<span class="key-tech">Key technology: {esc(KEY_TECH_LABELS.get(entry["key_tech"], entry["key_tech"]))}{named}</span><br>'
 
 
 def _layer_cell(cell: dict | None, site: Site, ctx: PageContext, prefix: str = "") -> str:
