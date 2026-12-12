@@ -5,9 +5,9 @@
     "A privacy protocol faces two quantum risks. Ethereum Research separates authenticity, the \"forgery of digital signatures and their broader form — zero-knowledge proofs\", from privacy, \"the confidentiality of on-chain and off-chain data\", and notes that \"privacy breaches are irreversible\" [[PR-019]]. This page shows the first as Soundness and the second as Privacy.",
     "Soundness: can proofs or signatures be forged to move funds. The Ethereum Foundation says {{bn254}} \"should now be treated as insecure, including against classical, non-quantum attackers\", and that RAILGUN and Privacy Pools, besides Tornado Cash, depend on it [[RP-001]].",
     "Privacy: can what a protocol published be read or linked later ({{hndl|harvest now, decrypt later}}). In this column, Live means the protocol's on-chain confidentiality already rests on post-quantum assumptions, as its own source says.",
-    "ETHBEAT, cited for several rows, is a third-party reviewer; its \"Future adversary\" archives public data, then runs the known quantum attacks, which break elliptic curves, pairings and RSA [[PR-020]]."
+    "Each row rests on the protocol's own code, docs or posts. Where a row cites ZKNOX, a cryptography research team, the claim is that team's analysis of the protocol, not the protocol's own statement [[PR-025]]."
   ],
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "layers": [
     "soundness",
     "privacy"
@@ -50,19 +50,22 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "ETHBEAT says withdrawals need a Groth16 proof over {{bn254}} and that the pools and verifier are immutable [[PR-001]]. The Ethereum Foundation says BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" and recommends that Tornado Cash users calmly withdraw their funds in the coming weeks [[RP-001]]. No post-quantum plan found (searched 2026-12-11)",
+          "text": "Tornado Cash's docs say it relies on {{groth16|Groth16}} and that its contracts are immutable [[PR-021]] [[PR-023]]; the withdrawal verifier checks pairings on Ethereum's {{bn254}} precompiles [[PR-022]]. The Ethereum Foundation says BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" and recommends that Tornado Cash users calmly withdraw their funds in the coming weeks [[RP-001]]. No post-quantum plan found (searched 2026-12-12)",
           "refs": [
-            "PR-001",
+            "PR-021",
+            "PR-023",
+            "PR-022",
             "RP-001"
           ]
         },
         "privacy": {
           "level": "none",
-          "text": "Optional note backups are emitted on chain as encrypted notes [[PR-003]]; ETHBEAT says that after an elliptic-curve break any deposit can be tested as a withdrawal's source and the note backups become readable [[PR-001]]. Tornado Nova encrypts its outputs with x25519-xsalsa20-poly1305 [[PR-002]]. No post-quantum plan found (searched 2026-12-11)",
+          "text": "Optional note backups from a Note Account are emitted on chain as encrypted notes [[PR-024]] [[PR-003]]; Tornado Nova encrypts its outputs with x25519-xsalsa20-poly1305 [[PR-002]]. ZKNOX, a cryptography team, describes a quantum test that checks whether a deposit's Pedersen commitment can match a withdrawal's nullifier hash, which shrinks the set of candidate deposits [[PR-025]]. No post-quantum plan found (searched 2026-12-12)",
           "refs": [
+            "PR-024",
             "PR-003",
-            "PR-001",
-            "PR-002"
+            "PR-002",
+            "PR-025"
           ]
         }
       },
@@ -72,11 +75,11 @@
       ],
       "params": "Groth16 / BN254; Nova outputs: x25519-xsalsa20-poly1305",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
+        "text": "No published milestone found (searched 2026-12-12)",
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "railgun",
@@ -86,21 +89,20 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "ETHBEAT says RAILGUN uses Groth16 proofs over {{bn254}} [[PR-006]]; the Ethereum Foundation says RAILGUN depends on BN254 [[RP-001]]. Contributors say an upgrade path to an alternate proving system exists if an attack is confirmed (media) [[PR-008]]. No post-quantum plan published by RAILGUN (searched 2026-12-11)",
+          "text": "RAILGUN's engine generates {{groth16|Groth16}} proofs [[PR-027]], and the on-chain verifier checks pairings on Ethereum's {{bn254}} precompiles [[PR-026]]; the Ethereum Foundation says RAILGUN depends on BN254 [[RP-001]]. No post-quantum plan published by RAILGUN (searched 2026-12-12)",
           "refs": [
-            "PR-006",
-            "RP-001",
-            "PR-008"
+            "PR-027",
+            "PR-026",
+            "RP-001"
           ]
         },
         "privacy": {
           "level": "none",
-          "text": "Notes are encrypted with AES-256-GCM under a key from ECDH on blinded Ed25519 viewing keys [[PR-004]] [[PR-005]]; ETHBEAT says an elliptic-curve break would recover every user's viewing key [[PR-006]]. ZKNOX demonstrated a post-quantum note-encryption prototype for RAILGUN on the Sepolia testnet (media) [[PR-007]]. No post-quantum plan published by RAILGUN (searched 2026-12-11)",
+          "text": "Notes are encrypted with AES-256-GCM under a key from ECDH on blinded Ed25519 viewing keys [[PR-004]] [[PR-005]]. ZKNOX, a cryptography team, writes that Shor's algorithm breaks this ECDH, and built PQP Railgun, a proof of concept with ML-KEM hybrid note encryption tried on the Sepolia testnet; it is not a RAILGUN release [[PR-025]]. No post-quantum plan published by RAILGUN (searched 2026-12-12)",
           "refs": [
             "PR-004",
             "PR-005",
-            "PR-006",
-            "PR-007"
+            "PR-025"
           ]
         }
       },
@@ -110,11 +112,11 @@
       ],
       "params": "Groth16 / BN254; BabyJubJub EdDSA-Poseidon spending key; Ed25519 viewing key; AES-256-GCM notes",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
+        "text": "No published milestone found (searched 2026-12-12)",
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "privacy-pools",
@@ -124,20 +126,24 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "ETHBEAT says v1 and v2 use Groth16 proofs [[PR-009]] [[PR-010]]; the Ethereum Foundation says Privacy Pools depends on {{bn254}} [[RP-001]]. Bankless reports 0xbow upgrading v2 to stronger cryptography (media) [[PR-008]]. No post-quantum plan published (searched 2026-12-11)",
+          "text": "The v1 pool verifies {{groth16|Groth16}} proofs [[PR-028]] with a verifier on Ethereum's {{bn254}} precompiles [[PR-029]], and v2 uses Groth16 for all its circuits [[PR-030]]; the Ethereum Foundation says Privacy Pools depends on BN254 [[RP-001]]. No post-quantum plan published (searched 2026-12-12)",
           "refs": [
-            "PR-009",
-            "PR-010",
-            "RP-001",
-            "PR-008"
+            "PR-028",
+            "PR-029",
+            "PR-030",
+            "RP-001"
           ]
         },
         "privacy": {
           "level": "none",
-          "text": "ETHBEAT says that in v1 \"Nothing is encrypted onchain\" [[PR-009]], and that v2 encrypts notes with X25519 ECDH and XChaCha20 to a viewing key registered in the Keystore, so that an elliptic-curve break decrypts every note to a registered account [[PR-010]]. No post-quantum plan published (searched 2026-12-11)",
+          "text": "In v1, the pool's events carry commitments, nullifiers, labels and amounts, and no ciphertext [[PR-028]]. v2 encrypts notes with X25519 ECDH and XChaCha20-Poly1305 [[PR-031]] [[PR-032]] to viewing keys held in an on-chain keystore [[PR-033]]; its SDK says \"Mainnet is not yet deployed\" [[PR-034]]. ZKNOX writes that Shor's algorithm would recover every viewing key and decrypt every v2 note [[PR-025]]. No post-quantum plan published (searched 2026-12-12)",
           "refs": [
-            "PR-009",
-            "PR-010"
+            "PR-028",
+            "PR-031",
+            "PR-032",
+            "PR-033",
+            "PR-034",
+            "PR-025"
           ]
         }
       },
@@ -145,9 +151,9 @@
       "today": [
         "bn254"
       ],
-      "params": "Groth16; Poseidon; v2 notes: X25519 + XChaCha20",
+      "params": "Groth16 / BN254; Poseidon; v2 notes: X25519 + XChaCha20-Poly1305",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
+        "text": "No published milestone found (searched 2026-12-12)",
         "refs": []
       },
       "details": [
@@ -158,7 +164,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "privacy-boost",
@@ -168,16 +174,17 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "ETHBEAT says Privacy Boost uses Groth16 (gnark) over {{bn254}} [[PR-012]]. No post-quantum plan found (searched 2026-12-11)",
+          "text": "Privacy Boost's protocol spec says it uses {{groth16|Groth16}} over {{bn254}}, with circuits written for the gnark frontend [[PR-035]]. No post-quantum plan found (searched 2026-12-12)",
           "refs": [
-            "PR-012"
+            "PR-035"
           ]
         },
         "privacy": {
           "level": "none",
-          "text": "ETHBEAT says the operator's enclave holds a key to every note, and that an elliptic-curve break recovers the enclave's long-lived key, exposing notes, registrations and wallet keys [[PR-012]]. No post-quantum plan found (searched 2026-12-11)",
+          "text": "Note secrets are posted on chain encrypted with AES-256-GCM under keys from a three-way ECDH over secp256k1, so that both the operator's decryptor and the recipient can recover them [[PR-036]]. The spec says privacy also depends on the TEE operator's hardware isolation [[PR-037]]. No post-quantum plan found (searched 2026-12-12)",
           "refs": [
-            "PR-012"
+            "PR-036",
+            "PR-037"
           ]
         }
       },
@@ -185,13 +192,13 @@
       "today": [
         "bn254"
       ],
-      "params": "Groth16 (gnark) / BN254; Poseidon2; BabyJubJub keys; TEE operator",
+      "params": "Groth16 (gnark) / BN254; Poseidon2; BabyJubJub EdDSA; secp256k1 ECDH + AES-256-GCM notes; TEE operator",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
+        "text": "No published milestone found (searched 2026-12-12)",
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "privacy-cash",
@@ -235,10 +242,9 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "Tacit says its post-quantum root \"does not make the proof system post-quantum: Groth16 over BN254 is pairing-based\" [[PR-015]]; ETHBEAT says the pool, router and verifier are immutable [[PR-016]]. No post-quantum plan for the proofs found (searched 2026-12-11)",
+          "text": "Tacit says its post-quantum root \"does not make the proof system post-quantum: Groth16 over BN254 is pairing-based\", and that the pool, router and verifier are immutable [[PR-015]]. No post-quantum plan for the proofs found (searched 2026-12-12)",
           "refs": [
-            "PR-015",
-            "PR-016"
+            "PR-015"
           ]
         },
         "privacy": {
@@ -257,11 +263,11 @@
       ],
       "params": "Groth16 / BN254; Poseidon; hybrid memos with ML-KEM-768 under a post-quantum root",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
+        "text": "No published milestone found (searched 2026-12-12)",
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "interfold",
@@ -274,9 +280,12 @@
       "layers": {
         "soundness": {
           "level": "none",
-          "text": "ETHBEAT says the proofs use Noir/Barretenberg (Honk) and OpenVM with a Halo2 verifier on a KZG setup over {{bn254}} [[PR-018]]. No post-quantum plan for proofs or signatures found; the Interfold says only that it \"will update its signature and proving stack as suitable upgrades become available\", with no scheme or date [[PR-017]] (searched 2026-12-11)",
+          "text": "The Interfold's docs say its proofs are Noir circuits proved with Barretenberg UltraHonk, and that CRISP's computation is proved with OpenVM [[PR-038]]. CRISP's on-chain Honk verifier checks pairings on Ethereum's {{bn254}} precompile [[PR-040]]; the OpenVM receipt goes to a Halo2 verifier [[PR-039]]. The Interfold says parts of its proving stack are not yet post-quantum and gives no migration date [[PR-041]] [[PR-017]] (searched 2026-12-12)",
           "refs": [
-            "PR-018",
+            "PR-038",
+            "PR-040",
+            "PR-039",
+            "PR-041",
             "PR-017"
           ]
         },
@@ -294,7 +303,7 @@
       "today": [
         "bn254"
       ],
-      "params": "BFV (lattice-based FHE); Honk, Halo2 / KZG over BN254",
+      "params": "BFV (lattice-based FHE); UltraHonk over BN254; OpenVM with a Halo2 verifier",
       "milestone": {
         "text": "No date; follows suitable upgrades in Ethereum and Noir/Barretenberg [[PR-017]]",
         "refs": [
@@ -302,14 +311,15 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     }
   ],
   "gaps": [
     {
-      "text": "Stealth-address payments have no row here. For Umbra Cash, a stealth-address payment protocol, ETHBEAT says \"An elliptic-curve break matches every past payment to its recipient from chain data alone\" [[PR-020]]; no post-quantum plan found (searched 2026-12-11).",
+      "text": "Stealth-address payments have no row here. In Umbra Cash, a payer encrypts the random number behind each stealth address to the recipient's viewing public key and emits it on chain in an Announcement event [[PR-042]]; these keys are secp256k1 keys [[PR-043]]. No post-quantum plan found (searched 2026-12-12).",
       "refs": [
-        "PR-020"
+        "PR-042",
+        "PR-043"
       ]
     }
   ]
