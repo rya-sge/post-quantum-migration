@@ -97,13 +97,18 @@ class TwoColumnTest(unittest.TestCase):
     def test_chain_support_gap_counts_follow_the_data(self):
         for category_id in ("custody", "mpc-wallets"):
             entries = self.cats[category_id]["entries"]
-            partial = [e for e in entries if e["layers"]["chain-support"]["level"] == "partial"]
             self.assertFalse([e for e in entries if e["layers"]["chain-support"]["level"] in ("production", "live")])
-            gap = gap_text(self.cats[category_id], "partial entr")
-            word = "entry" if len(partial) == 1 else "entries"
-            self.assertIn(f"the {len(partial)} partial {word}", gap)
-            for entry in partial:
-                self.assertIn(entry["name"], gap)
+            gap = gap_text(self.cats[category_id], "chain support in production with customer assets")
+            # D61: research entries (demonstrations, simulations) are named and counted like the partial ones.
+            for level in ("partial", "research"):
+                rows = [e for e in entries if e["layers"]["chain-support"]["level"] == level]
+                if not rows:
+                    self.assertNotIn(f" {level} entr", gap)
+                    continue
+                word = "entry" if len(rows) == 1 else "entries"
+                self.assertIn(f"the {len(rows)} {level} {word}", gap)
+                for entry in rows:
+                    self.assertIn(entry["name"], gap)
 
     def test_custody_none_gap_follows_the_data(self):
         entries = self.cats["custody"]["entries"]

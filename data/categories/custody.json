@@ -87,7 +87,7 @@
       "kind": "qualified custodian; multisig and MPC wallets",
       "layers": {
         "infrastructure": {
-          "level": "partial",
+          "level": "research",
           "text": "26 May 2026: with Silence Laboratories [[CU-028]], an {{mpc}} protocol producing {{ml-dsa}} signatures (threshold ML-DSA is not a NIST standard) used in a transaction simulation on BitGo's MPC wallet infrastructure [[CU-003]].",
           "refs": [
             "CU-003",
@@ -95,7 +95,7 @@
           ]
         },
         "chain-support": {
-          "level": "partial",
+          "level": "research",
           "text": "The same 26 May 2026 simulation, the first post-quantum transaction simulation by a regulated custodian according to BitGo; no production support announced [[CU-003]].",
           "refs": [
             "CU-003"
@@ -121,7 +121,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "mpc_vendors": [
         "silence-laboratories"
       ],
@@ -130,7 +130,7 @@
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "transaction signing",
-          "status": "partial",
+          "status": "research",
           "refs": [
             "CU-003"
           ]
@@ -464,7 +464,7 @@
       ]
     },
     {
-      "text": "No custody provider here has post-quantum chain support in production with customer assets; the 1 partial entry (BitGo) is a transaction simulation [[CU-003]].",
+      "text": "No custody provider here has post-quantum chain support in production with customer assets; the 1 research entry (BitGo) is a transaction simulation [[CU-003]].",
       "refs": [
         "CU-003"
       ]

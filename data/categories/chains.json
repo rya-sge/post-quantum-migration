@@ -102,7 +102,7 @@
       },
       "layers": {
         "accounts": {
-          "level": "live",
+          "level": "production",
           "text": "{{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} and Falcon-1024 wallets sign on mainnet, opt-in (runtime 488, 5 Nov 2026, switched on by root) [[CH-116]] [[CH-004]]",
           "refs": [
             "CH-116",
@@ -163,7 +163,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "algorand",
@@ -175,7 +175,7 @@
       },
       "layers": {
         "accounts": {
-          "level": "live",
+          "level": "production",
           "text": "Native {{fn-dsa|Falcon-1024}} accounts live on mainnet (v5.0.0, Aug 2026), supported in the Pera wallet [[CH-007]]",
           "refs": [
             "CH-007"
@@ -235,7 +235,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "qrl",
@@ -385,16 +385,19 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
-          "text": "Post-quantum test clusters since October (Anza, Firedancer); a PQ Key Registry for all wallets, keeping the same address [[CH-016]]",
+          "level": "planned",
+          "text": "Phase 1, securing assets, by 31 Mar 2027 [[CH-016]] [[CH-018]]: a PQ Key Registry for all wallets, keeping the same address [[CH-016]]; post-quantum test clusters (Anza, Firedancer) run privately since October [[CH-017]]",
           "refs": [
-            "CH-016"
+            "CH-016",
+            "CH-018",
+            "CH-017"
           ]
         },
         "consensus": {
-          "level": "partial",
-          "text": "Prototype with all four signature paths post-quantum: hash-based Ax votes, {{fn-dsa|Falcon-512}} for blocks and gossip, {{ml-kem}} for validator links [[CH-017]]",
+          "level": "planned",
+          "text": "Phase 2, consensus and liveness, on mainnet by end 2027 [[CH-016]]; a private prototype cluster runs all four signature paths post-quantum: hash-based Ax votes, {{fn-dsa|Falcon-512}} for blocks and gossip, {{ml-kem}} for validator links [[CH-017]]",
           "refs": [
+            "CH-016",
             "CH-017"
           ]
         }
@@ -481,7 +484,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "sui",
@@ -493,7 +496,7 @@
       },
       "layers": {
         "accounts": {
-          "level": "live",
+          "level": "production",
           "text": "{{ml-dsa|ML-DSA-65}} account signatures enabled on mainnet from protocol version 145 (PR #28830, merged 3 Dec [[CH-020]]; shipped in mainnet-v1.85.3, 7 Dec [[CH-114]]; mainnet ran protocol 145 with mldsa65_auth = true on 9 Dec), ahead of the Sui blog's \"Mainnet in Q1 2027\" target [[CH-021]]; {{slh-dsa}} vaults targeted H1 2027 [[CH-021]]",
           "refs": [
             "CH-020",
@@ -557,7 +560,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "aptos",
@@ -2077,7 +2080,7 @@
       "kind": "L2 (privacy rollup)",
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "planned",
           "text": "Internal post-quantum testnet (7 Dec, experimental): demo accounts secured by post-quantum signatures, private transactions proven in a browser [[CH-122]]; public network targeted for 2027 [[CH-086]]",
           "refs": [
             "CH-122",
@@ -2085,8 +2088,8 @@
           ]
         },
         "consensus": {
-          "level": "partial",
-          "text": "The internal testnet builds and proves blocks, and on it the proof that settles on Ethereum is post-quantum [[CH-122]]; completion depends on Ethereum [[CH-086]]",
+          "level": "planned",
+          "text": "The internal testnet builds and proves blocks, and on it the proof that settles on Ethereum is post-quantum [[CH-122]]; full post-quantum security targeted by end 2027, with completion depending on Ethereum [[CH-086]]",
           "refs": [
             "CH-122",
             "CH-086"
@@ -2141,7 +2144,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "stacks",
@@ -2264,8 +2267,8 @@
       "url": "https://www.getmonero.org",
       "layers": {
         "accounts": {
-          "level": "none",
-          "text": "Research only: Jamtis post-quantum addressing in progress [[CH-091]] (searched 2026-12-09)",
+          "level": "research",
+          "text": "Research: the Monero Project's roadmap lists Jamtis post-quantum addressing as in progress; it announces no change to how spends are signed [[CH-091]]",
           "refs": [
             "CH-091"
           ]
@@ -2285,7 +2288,7 @@
       },
       "details": [
         {
-          "text": "Monero's official roadmap lists Jamtis, a post-quantum addressing protocol, as in progress; FCMP++ is still being prepared and is not a post-quantum migration [[CH-091]]",
+          "text": "Monero's official roadmap lists Jamtis, described there as post-quantum addressing, as in progress; FCMP++ is still being prepared and is not a post-quantum migration [[CH-091]]",
           "refs": [
             "CH-091"
           ]
@@ -2297,7 +2300,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-12"
     },
     {
       "id": "arbitrum",
@@ -3037,7 +3040,7 @@
       "kind": "L1 (proof-of-work, post-quantum by design)",
       "layers": {
         "accounts": {
-          "level": "live",
+          "level": "production",
           "text": "{{ml-dsa|ML-DSA-65}} by default, ML-DSA-87 also supported, since mainnet genesis (9 Sep 2026) [[CH-126]] [[CH-127]]",
           "refs": [
             "CH-126",
@@ -3082,7 +3085,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "abelian",
@@ -3091,7 +3094,7 @@
       "kind": "L1 (proof-of-work, post-quantum by design)",
       "layers": {
         "accounts": {
-          "level": "live",
+          "level": "production",
           "text": "Lattice-based ring confidential transactions (PQRingCTX, a custom lattice-based scheme, not ML-DSA) since genesis (17 Apr 2022) [[CH-129]] [[CH-128]]",
           "refs": [
             "CH-129",
@@ -3125,7 +3128,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "mochimo",
@@ -3134,7 +3137,7 @@
       "kind": "L1 (proof-of-work, post-quantum by design)",
       "layers": {
         "accounts": {
-          "level": "live",
+          "level": "production",
           "text": "Hash-based one-time signatures (WOTS+, derived from the {{xmss}} reference code) on mainnet [[CH-130]]",
           "refs": [
             "CH-130"
@@ -3165,7 +3168,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "cellframe",
@@ -3177,10 +3180,11 @@
       "kind": "L1 (post-quantum by design)",
       "layers": {
         "accounts": {
-          "level": "live",
-          "text": "Wallets sign with {{fn-dsa|Falcon}}, CRYSTALS-Dilithium (the predecessor of {{ml-dsa}}) or SPHINCS+ (the predecessor of {{slh-dsa}}); non-NIST schemes are being retired (Sep 2025) [[CH-131]]",
+          "level": "production",
+          "text": "Wallets sign with {{fn-dsa|Falcon}}, CRYSTALS-Dilithium (the predecessor of {{ml-dsa}}) or SPHINCS+ (the predecessor of {{slh-dsa}}); non-NIST schemes are being retired (Sep 2025) [[CH-131]]; the Backbone mainnet has run with 100 external validators since May 2025 [[CH-132]]",
           "refs": [
-            "CH-131"
+            "CH-131",
+            "CH-132"
           ]
         },
         "consensus": {
@@ -3220,7 +3224,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     }
   ],
   "gaps": [

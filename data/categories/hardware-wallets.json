@@ -76,20 +76,20 @@
       "layers": {
         "integrity": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
-        "coin-keys": {"level": "partial", "text": "Hash-based post-quantum signing benchmarked on Jade Plus [[HW-003]].", "refs": ["HW-003"]}
+        "coin-keys": {"level": "research", "text": "Hash-based post-quantum signing benchmarked on Jade Plus [[HW-003]].", "refs": ["HW-003"]}
       },
       "schemes": ["shrincs", "hash-based-other"],
       "today": [],
       "uses": [
-        {"scheme": "shrincs", "params": "324-byte early SHRINCS design, benchmark only", "purpose": "other: benchmark", "status": "partial", "refs": ["HW-003"]},
-        {"scheme": "hash-based-other", "params": "Four other hash-based schemes (not named), benchmark only", "purpose": "other: benchmark", "status": "partial", "refs": ["HW-003"]}
+        {"scheme": "shrincs", "params": "324-byte early SHRINCS design, benchmark only", "purpose": "other: benchmark", "status": "research", "refs": ["HW-003"]},
+        {"scheme": "hash-based-other", "params": "Four other hash-based schemes (not named), benchmark only", "purpose": "other: benchmark", "status": "research", "refs": ["HW-003"]}
       ],
       "milestone": {"text": "Research (Q3 2026)", "refs": ["HW-003"]},
       "details": [
         {"text": "Blockstream Research (Q3 2026) benchmarked five hash-based schemes on Jade Plus, Trezor Safe 3/5/7, two Ledger devices and BitBox02 Nova: every device could produce {{hash-based-signature|hash-based post-quantum signatures}}; a 324-byte early SHRINCS design took about 22–42 s to sign, Jade Plus being the fastest [[HW-003]].", "refs": ["HW-003"]},
         {"text": "Relevant because the Bitcoin developers' design of 7 Dec 2026 centres on SHRINCS (hash-based) [[HW-006]].", "refs": ["HW-006"]}
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-12"
     },
     {
       "id": "bitbox",

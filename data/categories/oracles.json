@@ -38,7 +38,7 @@
       "channels": {"x": "@LayerZero_Core", "blog": "https://layerzero.network/blog"},
       "kind": "Configurable verifier networks (DVNs) for messaging; Zero guardians",
       "layers": {
-        "status": {"level": "planned", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report {{ml-dsa}} guardian signatures and a 5 Feb 2027 date (see details); no LayerZero primary source for either found (searched 2026-12-11).", "refs": ["OR-018"]}
+        "status": {"level": "research", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report {{ml-dsa}} guardian signatures and a 5 Feb 2027 date (see details); no LayerZero primary source for either found (searched 2026-12-11).", "refs": ["OR-018"]}
       },
       "schemes": ["hash-based-proofs"],
       "today": [],
@@ -52,7 +52,7 @@
         {"text": "Research: Aerie, aggregating 32,000 post-quantum signatures in under a second (LayerZero Labs, a16z crypto, CMU, Imperial College) [[OR-007]].", "refs": ["OR-007"]},
         {"text": "Open point: the plan covers Zero and ATLAS; how the classical {{dvn}} signatures securing OFT and omnichain messages migrate is not detailed yet.", "refs": []}
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "chronicle",

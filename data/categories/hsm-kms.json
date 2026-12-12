@@ -27,7 +27,7 @@
       "kind": "HSM",
       "layers": {
         "infrastructure": {
-          "level": "live",
+          "level": "production",
           "text": "{{ml-kem}} and {{ml-dsa}} integrated in Luna firmware since v7.9 (Jul 2025) [[CU-011]]; [[std:fips-140-3]] Level 3 certificate #5450 (Luna T7, 29 Jul 2026) lists ML-DSA, ML-{{kem}} and LMS [[CU-013]] [[CU-012]].",
           "refs": [
             "CU-011",
@@ -63,13 +63,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "uses": [
         {
           "scheme": "ml-kem",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-011"
           ]
@@ -78,7 +78,7 @@
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-011"
           ]
@@ -87,7 +87,7 @@
           "scheme": "lms",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-013"
           ]
@@ -193,7 +193,7 @@
       "kind": "HSM",
       "layers": {
         "infrastructure": {
-          "level": "live",
+          "level": "production",
           "text": "{{ml-dsa}}, {{ml-kem}} and {{slh-dsa}} available from firmware v13.8 with the PostQuantum feature enabled [[CU-016]].",
           "refs": [
             "CU-016"
@@ -219,13 +219,13 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-12",
       "uses": [
         {
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-016"
           ]
@@ -234,7 +234,7 @@
           "scheme": "ml-kem",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-016"
           ]
@@ -243,7 +243,7 @@
           "scheme": "slh-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-016"
           ]
@@ -260,7 +260,7 @@
       "kind": "HSM (Primus HSM, CloudHSM); Swiss maker with a blockchain HSM line",
       "layers": {
         "infrastructure": {
-          "level": "live",
+          "level": "production",
           "text": "Primus {{hsm|HSMs}} offer {{ml-kem}}, {{ml-dsa}} and {{slh-dsa}}, plus the stateful hash-based HSS-LMS and {{xmss}}; Securosys says its certified firmware from v3.x supports post-quantum cryptography under Common Criteria or FIPS [[CU-025]]. ML-DSA-44, -65 and -87 keys can be used through OpenSSL's PKCS#11 provider [[CU-027]].",
           "refs": [
             "CU-025",
@@ -297,13 +297,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "uses": [
         {
           "scheme": "ml-kem",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-025"
           ]
@@ -312,7 +312,7 @@
           "scheme": "ml-dsa",
           "params": "ML-DSA-44, -65, -87",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-025",
             "CU-027"
@@ -322,7 +322,7 @@
           "scheme": "slh-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-025"
           ]
@@ -331,7 +331,7 @@
           "scheme": "lms",
           "params": "HSS-LMS",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-025"
           ]
@@ -340,7 +340,7 @@
           "scheme": "xmss",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-025"
           ]
@@ -354,7 +354,7 @@
       "kind": "key management and HSM service (Data Security Manager)",
       "layers": {
         "infrastructure": {
-          "level": "live",
+          "level": "production",
           "text": "28 Mar 2025: Fortanix DSM 4.37 added the standard {{ml-dsa}} and {{ml-kem}} key types, replacing the earlier beta ones, and an {{xmss}} key type (SaaS first) [[CU-033]]. Its algorithm list also covers {{slh-dsa}} and LMS [[CU-034]].",
           "refs": [
             "CU-033",
@@ -384,13 +384,13 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "uses": [
         {
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-033"
           ]
@@ -399,7 +399,7 @@
           "scheme": "ml-kem",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-033"
           ]
@@ -408,7 +408,7 @@
           "scheme": "xmss",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-033"
           ]
@@ -417,7 +417,7 @@
           "scheme": "slh-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-034"
           ]
@@ -426,7 +426,7 @@
           "scheme": "lms",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-034"
           ]
@@ -508,7 +508,7 @@
       "kind": "HSM maker (QxHSM, built on its QASM module)",
       "layers": {
         "infrastructure": {
-          "level": "live",
+          "level": "production",
           "text": "Crypto4A sells its QxHSM as a quantum-safe {{hsm}} built on its QASM module [[CU-037]]; NIST certificate #5497 ([[std:fips-140-3]] Level 3, active) for the QASM Cryptographic Module lists {{ml-dsa}}, {{ml-kem}}, {{slh-dsa}} and LMS [[CU-036]].",
           "refs": [
             "CU-037",
@@ -536,13 +536,13 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "uses": [
         {
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-036"
           ]
@@ -551,7 +551,7 @@
           "scheme": "ml-kem",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-036"
           ]
@@ -560,7 +560,7 @@
           "scheme": "slh-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-036"
           ]
@@ -569,7 +569,7 @@
           "scheme": "lms",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-036"
           ]
@@ -586,7 +586,7 @@
       "kind": "cloud KMS and cloud HSM",
       "layers": {
         "infrastructure": {
-          "level": "live",
+          "level": "production",
           "text": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, held in [[std:fips-140-3]] Level 3 validated {{hsm|HSMs}} [[CU-017]]; {{ml-kem}} keys and CloudHSM ML-DSA support are documented [[CU-018]] [[CU-019]].",
           "refs": [
             "CU-017",
@@ -621,13 +621,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "uses": [
         {
           "scheme": "ml-dsa",
           "params": "ML-DSA (AWS KMS)",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-017"
           ]
@@ -636,7 +636,7 @@
           "scheme": "ml-kem",
           "params": "ML-KEM (AWS KMS)",
           "purpose": "key exchange / transport",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-018"
           ]
@@ -645,7 +645,7 @@
           "scheme": "ml-dsa",
           "params": "ML-DSA (CloudHSM)",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-019"
           ]
@@ -663,7 +663,7 @@
       "kind": "cloud KMS",
       "layers": {
         "infrastructure": {
-          "level": "live",
+          "level": "production",
           "text": "Quantum-safe signatures ({{ml-dsa}}, {{slh-dsa}}) and {{kem|key encapsulation}} ({{ml-kem}}) generally available since 29 Jul 2026 [[CU-020]], at the software protection level [[CU-021]].",
           "refs": [
             "CU-020",
@@ -691,13 +691,13 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-12",
       "uses": [
         {
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-020"
           ]
@@ -706,7 +706,7 @@
           "scheme": "slh-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-020"
           ]
@@ -715,7 +715,7 @@
           "scheme": "ml-kem",
           "params": "",
           "purpose": "key exchange / transport",
-          "status": "live",
+          "status": "production",
           "refs": [
             "CU-020"
           ]

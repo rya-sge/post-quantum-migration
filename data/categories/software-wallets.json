@@ -18,7 +18,7 @@
       "kind": "browser extension and mobile wallet (EVM)",
       "layers": {
         "status": {
-          "level": "none",
+          "level": "research",
           "text": "No published post-quantum plan or release; only an experimental proof of concept, not intended for merging, opened on 7 Dec 2026 [[SW-001]] (searched 2026-12-09)",
           "refs": [
             "SW-001"
@@ -53,7 +53,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-12"
     },
     {
       "id": "phantom",
@@ -219,7 +219,7 @@
       "kind": "mobile and web wallet (Algorand, EVM)",
       "layers": {
         "status": {
-          "level": "live",
+          "level": "production",
           "text": "Quantum Accounts available today: Algorand accounts secured with FALCON-1024; users create one or rekey an existing account while keeping its address [[SW-008]] [[SW-009]].",
           "refs": [
             "SW-008",
@@ -236,7 +236,7 @@
           "scheme": "fn-dsa",
           "params": "FALCON-1024",
           "purpose": "transaction signing",
-          "status": "live",
+          "status": "production",
           "refs": [
             "SW-008",
             "SW-009"
@@ -264,7 +264,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-12"
     },
     {
       "id": "slush",

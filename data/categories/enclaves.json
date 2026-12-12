@@ -136,8 +136,8 @@
       "kind": "Microcontroller with Arm TrustZone",
       "layers": {
         "infrastructure": {
-          "level": "live",
-          "text": "STMicroelectronics' STM32 PQC cryptographic library for Cortex-M33 (V1.0.0) holds NIST CAVP validation A7125 (8 Jul 2025) for {{ml-dsa}} key generation, signing and verification and {{ml-kem}} key generation and encapsulation/decapsulation [[SE-004]]. ST's product page offers the X-CUBE-PQC package for download, with {{ml-kem}}, {{ml-dsa}} and LMS/XMSS verification for STM32H563 microcontrollers; ST marks it NRND (not recommended for new designs) and points to X-CUBE-CRYPTOLIB as its replacement [[SE-014]].",
+          "level": "production",
+          "text": "STMicroelectronics' STM32 PQC cryptographic library for Cortex-M33 (V1.0.0) holds NIST CAVP validation A7125 (8 Jul 2025) for {{ml-dsa}} key generation, signing and verification and {{ml-kem}} key generation and encapsulation/decapsulation [[SE-004]]. ST's product page offers the X-CUBE-PQC package for download, with {{ml-kem}}, {{ml-dsa}} and LMS/XMSS verification for STM32H563 microcontrollers; ST marks it NRND (not recommended for new designs) and points to X-CUBE-CRYPTOLIB as its replacement [[SE-014]]. Neither source states that the validated library is the one in the downloadable package.",
           "refs": [
             "SE-004",
             "SE-014"
@@ -159,7 +159,7 @@
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "SE-004",
             "SE-014"
@@ -169,7 +169,7 @@
           "scheme": "ml-kem",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "live",
+          "status": "production",
           "refs": [
             "SE-004",
             "SE-014"
@@ -191,7 +191,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "infineon",

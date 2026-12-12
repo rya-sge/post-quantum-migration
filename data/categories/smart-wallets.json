@@ -21,7 +21,7 @@
       "kind": "multisig smart account (Safe{Wallet}, Safe Smart Account), EVM chains",
       "layers": {
         "status": {
-          "level": "planned",
+          "level": "research",
           "text": "23 Apr 2026: the Safe Ecosystem Foundation lists \"Quantum Secure Safes\" among its priorities: Safe Research has seeded a proof of concept for quantum-resistant Safe accounts, adapting Safe's signing layer without breaking backward compatibility [[SA-006]]. No scheme, module or date published (searched 2026-12-11).",
           "refs": [
             "SA-006"
@@ -51,7 +51,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-12"
     },
     {
       "id": "crossmint",

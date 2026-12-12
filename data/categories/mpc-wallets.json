@@ -27,7 +27,7 @@
       "kind": "MPC custody and wallet infrastructure platform",
       "layers": {
         "infrastructure": {
-          "level": "partial",
+          "level": "planned",
           "text": "3 Dec 2026: building post-quantum signing (ML-DSA and hash-based schemes) and researching threshold post-quantum signatures [[CU-002]]; 9 Dec 2026: platform and wallet signing to move to post-quantum cryptography in phases through the end of 2027, first in {{hsm|HSMs}}, a trusted dealer or on-chain multisig, then post-quantum {{mpc}} [[CU-038]].",
           "refs": [
             "CU-002",
@@ -35,7 +35,7 @@
           ]
         },
         "chain-support": {
-          "level": "partial",
+          "level": "research",
           "text": "1 Oct 2026: rotated one funded NEAR mainnet account from {{eddsa|Ed25519}} to {{ml-dsa|ML-DSA-65}}, the key held in a software {{hsm}}, not in {{mpc}}; a demonstration, not customer custody [[CU-001]].",
           "refs": [
             "CU-001"
@@ -75,13 +75,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "uses": [
         {
           "scheme": "ml-dsa",
           "params": "ML-DSA-65",
           "purpose": "transaction signing",
-          "status": "partial",
+          "status": "research",
           "refs": [
             "CU-001"
           ]
@@ -123,7 +123,7 @@
           ]
         },
         "chain-support": {
-          "level": "partial",
+          "level": "research",
           "text": "A post-quantum transaction on testnet demonstrated with BitGo at an invite-only event [[CU-029]].",
           "refs": [
             "CU-029"
@@ -153,7 +153,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "uses": [
         {
           "scheme": "ml-dsa",
@@ -383,7 +383,7 @@
       ]
     },
     {
-      "text": "No vendor here has post-quantum chain support in production with customer assets; the 3 partial entries (Fireblocks, Silence Laboratories and Safeheron) are a single mainnet demonstration account (Fireblocks), a testnet transaction shown with BitGo at an invite-only event (Silence Laboratories) and a testnet pilot (Safeheron) [[CU-001]] [[CU-029]] [[CU-032]]; Blockdaemon, DFNS and Kaleido have published no post-quantum chain support (searched 2026-12-11).",
+      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 partial entry (Safeheron) is a testnet pilot with banks, and the 2 research entries (Fireblocks and Silence Laboratories) are a single mainnet demonstration account (Fireblocks) and a testnet transaction shown with BitGo at an invite-only event (Silence Laboratories) [[CU-001]] [[CU-029]] [[CU-032]]; Blockdaemon, DFNS and Kaleido have published no post-quantum chain support (searched 2026-12-11).",
       "refs": [
         "CU-001",
         "CU-029",
