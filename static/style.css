@@ -101,6 +101,9 @@ table.facts td { overflow-wrap: anywhere; }
 table.assumptions { min-width: 72rem; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .size-note { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+/* The sizes tables keep their notes readable on a phone: the table scrolls, the note column keeps a width. */
+table.sizes-compared { min-width: 52rem; }
+table.sizes-compared .size-note { display: inline-block; min-width: 15rem; }
 caption { text-align: left; padding: 0.5rem; font-weight: 600; }
 th, td { border-top: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
 thead th { background: var(--panel); position: sticky; top: 0; }
@@ -136,7 +139,8 @@ tbody th { font-weight: 600; min-width: 9rem; }
 .kind-media, .kind-x { border-color: var(--planned-fg); color: var(--planned-fg); }
 
 /* "?" term help: a native popover; where popover is unsupported, a plain link to the Terms page. */
-.term { white-space: nowrap; }
+/* A long term label may wrap on a phone (a nowrap label widened the timeline at 390 px). */
+.term { white-space: normal; }
 .help, .help-link {
   margin-left: 0.15rem;
   font: inherit;
