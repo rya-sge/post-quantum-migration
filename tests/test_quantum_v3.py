@@ -106,7 +106,7 @@ class RealQuantumDataTest(unittest.TestCase):
         for term_id in v3_terms:
             with self.subTest(term=term_id):
                 self.assertIn(term_id, terms)
-                self.assertTrue(terms[term_id]["short"].strip() and terms[term_id]["long"].strip())
+                self.assertTrue(terms[term_id]["short"].strip() and sitedata.is_prose(terms[term_id]["long"]))  # a string or paragraphs (D60)
                 self.assertTrue(terms[term_id]["refs"])
 
 
