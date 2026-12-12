@@ -405,53 +405,6 @@
         }
       ],
       "as_of": "2026-12-11"
-    },
-    {
-      "id": "cake-wallet",
-      "name": "Cake Wallet",
-      "url": "https://cakewallet.com",
-      "kind": "open-source, non-custodial multi-coin wallet (Monero, Bitcoin, Litecoin, Ethereum and more) for iOS, Android, macOS and Linux",
-      "layers": {
-        "status": {
-          "level": "none",
-          "text": "No post-quantum statement found from Cake Wallet: no mention of quantum in its blog (64 posts), its documentation, cakewallet.com, or the GitHub issues and pull requests of the cake-tech organisation; in its code \"quantum\" appears only as a seed-phrase word. X not searched (searched 2026-12-11)",
-          "refs": []
-        }
-      },
-      "schemes": [],
-      "today": [
-        "ecdsa-secp256k1"
-      ],
-      "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
-        "refs": []
-      },
-      "details": [
-        {
-          "text": "Cake Wallet describes itself as \"a free, open-source, non-custodial wallet for Monero, Bitcoin, Ethereum, Litecoin and more\", under the MIT licence; only the user holds the private keys and seed phrase [[SW-024]].",
-          "refs": [
-            "SW-024"
-          ]
-        },
-        {
-          "text": "Its code signs Bitcoin and Litecoin transactions with {{ecdsa|ECDSA}} on secp256k1 [[SW-025]], and its EVM wallets (Ethereum, Polygon, Arbitrum, Base, BNB Smart Chain) use secp256k1 keys [[SW-026]]. For the other chains it supports, such as Monero and Solana, the signing is done by libraries and Cake's own code names no scheme; see those chains' rows.",
-          "refs": [
-            "SW-025",
-            "SW-026"
-          ]
-        }
-      ],
-      "as_of": "2026-12-11",
-      "see_also": [
-        {
-          "category": "chains",
-          "id": "monero"
-        },
-        {
-          "category": "chains",
-          "id": "solana"
-        }
-      ]
     }
   ],
   "gaps": [

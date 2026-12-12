@@ -25,7 +25,7 @@ EXPECTED_ENTRY_COUNTS = {
     "bridges": 12,
     "hardware-wallets": 8,
     "stablecoins": 7,
-    "software-wallets": 13,
+    "software-wallets": 12,
     "custody": 7,  # pq-roadmap-site-v3#D47: split in three
     "mpc-wallets": 6,
     "hsm-kms": 10,
