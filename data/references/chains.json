@@ -1537,5 +1537,149 @@
     "url": "https://github.com/near/nearcore/releases/tag/2.15.0",
     "kind": "code",
     "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-250",
+    "title": "Celestia's Transition to Post-Quantum Cryptography",
+    "publisher": "Celestia Labs (Preston Evans)",
+    "date": "2026-12-04",
+    "url": "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-251",
+    "title": "Celestia node key (cel-key example: a secp256k1 account key)",
+    "publisher": "Celestia",
+    "date": "",
+    "url": "https://docs.celestia.org/operate/keys-wallets/celestia-node-key",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-252",
+    "title": "Celestia mainnet consensus parameters (validator pub_key_types), read 2026-12-12",
+    "publisher": "PublicNode (Allnodes) REST endpoint for Celestia",
+    "date": "2026-12-12",
+    "url": "https://celestia-rest.publicnode.com/cosmos/consensus/v1/params",
+    "kind": "third-party",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-253",
+    "title": "Quantum-resistant infrastructure is officially coming to $INJ (on X)",
+    "publisher": "Injective (@injective)",
+    "date": "2026-12-03",
+    "url": "https://x.com/injective/status/2128392151457579013",
+    "kind": "x",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-254",
+    "title": "Official statement from Injective on the post-quantum transition (X article)",
+    "publisher": "Injective (@injective)",
+    "date": "2026-12-04",
+    "url": "https://x.com/injective/status/2128854796216226150",
+    "kind": "x",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-255",
+    "title": "Injective: developing quantum-resistant signature scheme based on ML-DSA-65 (report of the official X statement)",
+    "publisher": "PANews",
+    "date": "2026-12-04",
+    "url": "https://panews.io/articles/01a24176-3931-7344-b764-6d688e10b573",
+    "kind": "media",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-256",
+    "title": "Accounts (Injective addresses and public keys)",
+    "publisher": "Injective",
+    "date": "2026-11-19",
+    "url": "https://docs.injective.network/defi/wallet/accounts",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-257",
+    "title": "The differences between Ethereum and Linea",
+    "publisher": "Linea",
+    "date": "2026-12-08",
+    "url": "https://docs.linea.build/network/overview/ethereum-differences",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-258",
+    "title": "EIP-7702 support on Linea",
+    "publisher": "Linea",
+    "date": "",
+    "url": "https://docs.linea.build/network/overview/eip-7702",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-259",
+    "title": "Key management (Lineth signer roles and custody)",
+    "publisher": "Lineth (Consensys)",
+    "date": "",
+    "url": "https://docs.lineth.io/deployment/key-management",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-260",
+    "title": "Multi-validator consensus (Maru, QBFT)",
+    "publisher": "Lineth (Consensys)",
+    "date": "",
+    "url": "https://docs.lineth.io/deployment/multi-validator-consensus",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-261",
+    "title": "Transaction finality on Linea",
+    "publisher": "Linea",
+    "date": "",
+    "url": "https://docs.linea.build/network/overview/transaction-finality",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-280",
+    "title": "Ink documentation home (index.mdx): an Ethereum OP Stack layer 2",
+    "publisher": "Ink (inkonchain/docs, GitHub)",
+    "date": "2026-12-04",
+    "url": "https://github.com/inkonchain/docs/blob/43c4b28f16323c8bbadc04556298f36021bbdc1c/src/pages/index.mdx#L14-L15",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-281",
+    "title": "The Superchain (the-superchain.mdx): Ink is an OP Chain in the Superchain",
+    "publisher": "Ink (inkonchain/docs, GitHub)",
+    "date": "2026-12-04",
+    "url": "https://github.com/inkonchain/docs/blob/43c4b28f16323c8bbadc04556298f36021bbdc1c/src/pages/useful-information/the-superchain.mdx#L21-L37",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-282",
+    "title": "RPC: subblocks and pre-confirmations (rpc.mdx)",
+    "publisher": "Ink (inkonchain/docs, GitHub)",
+    "date": "2026-12-04",
+    "url": "https://github.com/inkonchain/docs/blob/43c4b28f16323c8bbadc04556298f36021bbdc1c/src/pages/tools/rpc.mdx#L157-L172",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-283",
+    "title": "Contracts: L1 contracts on Ethereum mainnet (contracts.mdx)",
+    "publisher": "Ink (inkonchain/docs, GitHub)",
+    "date": "2026-12-04",
+    "url": "https://github.com/inkonchain/docs/blob/43c4b28f16323c8bbadc04556298f36021bbdc1c/src/pages/useful-information/contracts.mdx#L37-L53",
+    "kind": "official",
+    "accessed": "2026-12-12"
   }
 ]

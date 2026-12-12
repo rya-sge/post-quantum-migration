@@ -3240,11 +3240,276 @@
         }
       ],
       "as_of": "2026-12-12"
+    },
+    {
+      "id": "celestia",
+      "name": "Celestia",
+      "url": "https://celestia.org",
+      "channels": {
+        "blog": "https://blog.celestia.org"
+      },
+      "kind": "Cosmos SDK chain (data availability)",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "{{ml-dsa|ML-DSA-65}} planned for late Q1 2027, its activation for user accounts gated behind a governance proposal; v14 (Q3 2027) then stops new {{ecdsa|ECDSA}} accounts and adds the ability to freeze existing ones [[CH-250]]",
+          "refs": [
+            "CH-250"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "Celestia Labs plans to move \"Celestia's cryptography\" to ML-DSA-65, which Celestia Labs says CometBFT and the Cosmos SDK already support (late Q1 2027); validator keys are not named separately [[CH-250]]. Validator consensus keys are ed25519 today (read 12 Dec) [[CH-252]]",
+          "refs": [
+            "CH-250",
+            "CH-252"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519"
+      ],
+      "params": "ML-DSA-65",
+      "milestone": {
+        "text": "ML-DSA late Q1 2027; ECDSA phase-out from v14 in Q3 2027; recovery path planned for Q4 2027 [[CH-250]]",
+        "date": "2027-03",
+        "refs": [
+          "CH-250"
+        ]
+      },
+      "details": [
+        {
+          "text": "4 Dec 2026: Celestia Labs, which had long planned post-quantum cryptography by 2029, accelerates its roadmap after the NSA's guidance to drop 256-bit elliptic-curve cryptography; it knows of no practical threat to the protocol, and users need not act in the near term [[CH-250]]",
+          "refs": [
+            "CH-250"
+          ]
+        },
+        {
+          "text": "Circuit breakers that governance can activate to prevent transfers, in case of a practical compromise of {{ecdsa|ECDSA}}, are already deployed [[CH-250]]",
+          "refs": [
+            "CH-250"
+          ]
+        },
+        {
+          "text": "Phase-out: v14 (Q3 2027) prevents new ECDSA accounts and adds a freeze; a forced migration waits for guidance that it is necessary. Accounts unable to migrate before the transition are to get a recovery path in Q4 2027: the user submits a {{zero-knowledge}} proof of holding the seed phrase used to generate the account; recovery for frozen accounts is deferred until a freeze is imminent [[CH-250]]",
+          "refs": [
+            "CH-250"
+          ]
+        },
+        {
+          "text": "Celestia's key example shows a secp256k1 account key [[CH-251]]; the mainnet consensus parameters allow only ed25519 validator keys (app version 11, read 12 Dec 2026) [[CH-252]]",
+          "refs": [
+            "CH-251",
+            "CH-252"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12"
+    },
+    {
+      "id": "injective",
+      "name": "Injective",
+      "url": "https://injective.com",
+      "channels": {
+        "blog": "https://blog.injective.com"
+      },
+      "kind": "Cosmos SDK chain (native and EVM transactions)",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Developing post-quantum security with NIST-standardized, lattice-based cryptography [[CH-253]]; media report that the 4 Dec statement names {{ml-dsa|ML-DSA-65}}, with signature keys replaceable without changing account addresses, for native and EVM transactions; no date [[CH-255]]",
+          "refs": [
+            "CH-253",
+            "CH-255"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "Media report that the 4 Dec statement includes coordinated {{validator}} key rotation, without saying which validator keys [[CH-255]]; consensus-node keys are ed25519 today [[CH-256]]",
+          "refs": [
+            "CH-255",
+            "CH-256"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519"
+      ],
+      "params": "ML-DSA-65 (named in the 4 Dec statement as media report it)",
+      "milestone": {
+        "text": "No date; mainnet after testing, external audits and governance approval, with a full roadmap promised in the coming weeks (4 Dec, as media report it) [[CH-255]]",
+        "refs": [
+          "CH-255"
+        ]
+      },
+      "details": [
+        {
+          "text": "3 Dec 2026: \"Quantum-resistant infrastructure is officially coming to $INJ\"; Injective is developing post-quantum security using NIST-standardized, lattice-based cryptography [[CH-253]]",
+          "refs": [
+            "CH-253"
+          ]
+        },
+        {
+          "text": "4 Dec 2026 statement: there is no known imminent quantum threat to Injective, and no action is required from users, builders or institutions [[CH-254]]. Media report the rest of it: ML-DSA-65 in a crypto-agile design, coordinated validator key rotation, native and EVM transaction paths, mainnet after audits and governance approval [[CH-255]]",
+          "refs": [
+            "CH-254",
+            "CH-255"
+          ]
+        },
+        {
+          "text": "Accounts and validator-operator keys use Ethereum's {{ecdsa|ECDSA}} secp256k1 curve (eth_secp256k1); consensus-node keys use ed25519 [[CH-256]]",
+          "refs": [
+            "CH-256"
+          ]
+        }
+      ],
+      "as_of": "2026-12-12"
+    },
+    {
+      "id": "linea",
+      "name": "Linea",
+      "url": "https://linea.build",
+      "channels": {
+        "x": "@LineaBuild"
+      },
+      "kind": "L2 (zk rollup)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "No Linea post-quantum plan for accounts found; account and transaction signing are not on its docs' list of differences from Ethereum Mainnet, and it supports [[std:eip-7702]] delegation [[CH-257]] [[CH-258]] (searched 2026-12-12)",
+          "refs": [
+            "CH-257",
+            "CH-258"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Linea Mainnet runs a single, trusted Maru {{validator}} [[CH-260]]; a transaction reaches hard finality when the ZK proof of its batch is verified on Ethereum and that L1 block is finalized [[CH-261]]. No post-quantum plan for its validator or operator keys found (searched 2026-12-12)",
+          "refs": [
+            "CH-260",
+            "CH-261"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-12)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Linea's docs say functionality absent from their list of differences is identical to Ethereum Mainnet [[CH-257]]; [[std:eip-7702]] transactions carry a signed authorization list whose entries each authorize the {{eoa|EOA}} to delegate to a specific contract [[CH-258]]",
+          "refs": [
+            "CH-257",
+            "CH-258"
+          ]
+        },
+        {
+          "text": "The Lineth stack's operational signers (coordinator, Postman, sequencer liveness) sign as Ethereum addresses; the coordinator and Postman can load a hex-encoded secp256k1 private key, for development only, and the docs advise keeping production keys in an {{hsm}} or cloud KMS (the Postman's AWS KMS key must be secp256k1, ECC_SECG_P256K1) [[CH-259]]",
+          "refs": [
+            "CH-259"
+          ]
+        },
+        {
+          "text": "Linea Mainnet runs a single, trusted Maru validator; Maru implements QBFT consensus, and a Lineth deployment may run several validators [[CH-260]]",
+          "refs": [
+            "CH-260"
+          ]
+        },
+        {
+          "text": "A transaction reaches hard finality when the ZK proof of its batch is verified by the Linea rollup contract on Ethereum and that L1 block is finalized [[CH-261]]",
+          "refs": [
+            "CH-261"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "rollup-proofs",
+          "id": "linea"
+        }
+      ],
+      "as_of": "2026-12-12"
+    },
+    {
+      "id": "ink",
+      "name": "Ink",
+      "url": "https://inkonchain.com",
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Ink is an OP Chain in the Superchain [[CH-280]] [[CH-281]]; the Superchain roadmap is on the Optimism / Superchain row. No Ink or Kraken post-quantum plan for Ink accounts found (searched 2026-12-12)",
+          "refs": [
+            "CH-280",
+            "CH-281"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Ink's sequencer streams pre-confirmations that carry the sequencer's trust assumption, not the protocol's [[CH-282]]; its L1 contracts on Ethereum include DisputeGameFactory and DelayedWETHPermissionedGame [[CH-283]]. No Ink post-quantum plan for its sequencer or proofs found (searched 2026-12-12)",
+          "refs": [
+            "CH-282",
+            "CH-283"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-12)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Ink describes itself as \"an Ethereum OP Stack layer 2, built by the team that brought you Kraken\", with 1-second block times [[CH-280]]",
+          "refs": [
+            "CH-280"
+          ]
+        },
+        {
+          "text": "OP Labs' post-quantum roadmap plans to deprecate {{ecdsa}} externally-owned accounts across OP Mainnet and the Superchain by January 2036, subject to governance [[CH-085]]; Ink's docs say Ink is an OP Chain in the Superchain [[CH-281]]",
+          "refs": [
+            "CH-085",
+            "CH-281"
+          ]
+        },
+        {
+          "text": "Ink's docs list its L1 contracts on Ethereum, among them OptimismPortal, SystemConfig, DisputeGameFactory, AnchorStateRegistry and DelayedWETHPermissionedGame, but do not describe its proof system [[CH-283]]",
+          "refs": [
+            "CH-283"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "optimism"
+        },
+        {
+          "category": "rollup-proofs",
+          "id": "op-stack"
+        }
+      ],
+      "as_of": "2026-12-12"
     }
   ],
   "gaps": [
     {
-      "text": "No published post-quantum plan at all: Litecoin, Dogecoin, Internet Computer (ICP) and ZKsync Era (accounts); Monero has research only [[CH-106]] [[CH-100]] [[CH-091]]",
+      "text": "No published post-quantum plan at all: Litecoin, Dogecoin, Internet Computer (ICP), ZKsync Era (accounts) and Linea (both layers, searched 2026-12-12); Monero has research only [[CH-106]] [[CH-100]] [[CH-091]]",
       "refs": [
         "CH-106",
         "CH-100",
@@ -3273,7 +3538,7 @@
       ]
     },
     {
-      "text": "Dependent on Ethereum's migration for settlement, proofs or checkpoints: Arbitrum [[CH-093]], Optimism and the OP Stack chains including Base [[CH-085]], Aztec [[CH-086]], ZKsync Era [[CH-100]], Polygon PoS checkpoints [[CH-104]], Starknet phase 3 [[CH-038]], Hyperliquid's bridge via Arbitrum [[CH-103]]",
+      "text": "Dependent on Ethereum's migration for settlement, proofs or checkpoints: Arbitrum [[CH-093]], Optimism and the OP Stack chains including Base [[CH-085]], Aztec [[CH-086]], ZKsync Era [[CH-100]], Linea's hard finality [[CH-261]], Polygon PoS checkpoints [[CH-104]], Starknet phase 3 [[CH-038]], Hyperliquid's bridge via Arbitrum [[CH-103]]",
       "refs": [
         "CH-093",
         "CH-085",
@@ -3281,7 +3546,8 @@
         "CH-100",
         "CH-104",
         "CH-038",
-        "CH-103"
+        "CH-103",
+        "CH-261"
       ]
     },
     {

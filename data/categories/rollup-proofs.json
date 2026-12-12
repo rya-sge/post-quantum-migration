@@ -254,7 +254,13 @@
         "refs": [
           "RP-031"
         ]
-      }
+      },
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "linea"
+        }
+      ]
     },
     {
       "id": "taiko",

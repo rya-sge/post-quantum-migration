@@ -20,7 +20,7 @@ DATA_DIR = REPO_ROOT / "data"
 CONTENT_DIR = REPO_ROOT / "content"
 
 EXPECTED_ENTRY_COUNTS = {
-    "chains": 47,
+    "chains": 51,
     "oracles": 6,
     "bridges": 13,
     "hardware-wallets": 8,
@@ -34,6 +34,7 @@ EXPECTED_ENTRY_COUNTS = {
     "smart-wallets": 6,
     "privacy-protocols": 7,
     "enclaves": 13,
+    "staking": 3,  # N7 (review §7)
 }
 # The starter term ids fixed by plan §3.6.
 STARTER_TERM_IDS = (
