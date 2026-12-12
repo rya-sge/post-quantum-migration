@@ -45,15 +45,17 @@
 <h3>Notes on sizes</h3>
 <div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">public key</th><td>32 B</td></tr><tr><th scope="row">signature</th><td>64 B</td></tr></tbody></table></div>
 <h2>Who uses it</h2>
-<p>13 entries on this site use it today, from the status data.</p>
+<p>15 entries on this site use it today, from the status data.</p>
 <h3><a href="../chains.html">Blockchains</a></h3>
 <ul><li><a href="../chains.html#e-near">NEAR</a> <span class="params">ML-DSA-65</span></li><li><a href="../chains.html#e-bittensor">Bittensor</a> <span class="params">ML-DSA-65, Falcon-512, Falcon-1024</span></li><li><a href="../chains.html#e-algorand">Algorand</a> <span class="params">Falcon-1024</span></li><li><a href="../chains.html#e-solana">Solana</a> <span class="params">Falcon-512, ML-DSA-44 and SLH-DSA-128s in Solana&#x27;s scheme comparison (recovery keys under several post-quantum schemes); Ax (hash-based, XMSS-like) for votes and Falcon-512 for transactions, blocks and gossip in Anza&#x27;s prototype; ML-KEM for validator links</span></li><li><a href="../chains.html#e-sui">Sui</a> <span class="params">ML-DSA-65 (accounts), SLH-DSA-SHA2-128s (vaults), ML-DSA-44 (validator network keys, open PRs)</span></li><li><a href="../chains.html#e-cosmos">Cosmos (SDK stack / Cosmos Hub)</a> <span class="params">ML-DSA-65</span></li><li><a href="../chains.html#e-stellar">Stellar</a> <span class="params">ML-DSA-44, ML-DSA-65, ML-DSA-87</span></li><li><a href="../chains.html#e-hedera">Hedera</a> <span class="params">ML-DSA-87 (accounts, first); Falcon possibly later</span></li><li><a href="../chains.html#e-cardano">Cardano</a> <span class="params">ML-DSA and SLH-DSA (Plutus builtins, CIP-0206); ML-DSA-44 (KES leaf, proposed); Falcon (studied)</span></li><li><a href="../chains.html#e-ton">TON</a> <span class="params">Several post-quantum algorithms (details pending)</span></li></ul>
 <h3><a href="../oracles.html">Oracles and cross-chain messaging</a></h3>
 <ul><li><a href="../oracles.html#e-pyth">Pyth</a> <span class="params">Pyth Core (since 26 Aug 2026): five routers sign the price Merkle root with ECDSA (secp256k1), 3-of-5 quorum. Pyth Pro: routers sign EVM updates with ECDSA (secp256k1) and Solana, Aptos and Cardano updates with Ed25519. Publishers: Ed25519.</span></li></ul>
+<h3><a href="../bridges.html">Cross-chain bridges</a></h3>
+<ul><li><a href="../bridges.html#e-thorchain">THORChain</a> <span class="params">Proposed (open merge requests): ML-DSA-65 for THORChain validator consensus keys and accounts, through Cosmos SDK v0.55.1 / CometBFT v0.40.0; X25519MLKEM768 in TLS 1.3 for Bifrost P2P and, optionally, for the internal Bifrost to THORNode links. Vaults today: GG20 threshold ECDSA (secp256k1) and EdDSA (ed25519).</span></li></ul>
 <h3><a href="../hardware-wallets.html">Hardware wallets</a></h3>
 <ul><li><a href="../hardware-wallets.html#e-trezor">Trezor</a></li></ul>
 <h3><a href="../mpc-wallets.html">MPC &amp; wallet infrastructure</a></h3>
-<ul><li><a href="../mpc-wallets.html#e-blockdaemon">Blockdaemon</a></li></ul>
+<ul><li><a href="../mpc-wallets.html#e-blockdaemon">Blockdaemon</a></li><li><a href="../mpc-wallets.html#e-privy">Privy</a></li></ul>
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
@@ -66,7 +68,7 @@
 </section>
 </main>
 <footer class="site-footer">
-<p>Snapshot: <time datetime="2026-12-11">11 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Snapshot: <time datetime="2026-12-12">12 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
 <p class="contact-note">Something missing or wrong? Tell me on X: <a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">@ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
 <ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://github.com/rya-sge" target="_blank" rel="noopener noreferrer">GitHub<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>

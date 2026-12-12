@@ -7,10 +7,13 @@
   --link: #0b57d0;
   --border: #d6d9de;
   --panel: #f4f5f7;
+  --production-bg: #0f5223; --production-fg: #ffffff;
   --live-bg: #d7f0dd;   --live-fg: #0f5223;
   --partial-bg: #fff1c2; --partial-fg: #5c4600;
   /* planned blue, none vermillion (Okabe-Ito hues): apart from live and partial under deuteranopia (D14). */
   --planned-bg: #dcebf6; --planned-fg: #2b5fa8;
+  /* research: reddish purple (Okabe-Ito) text on the page background, told apart by its dashed border (D61). */
+  --research-bg: transparent; --research-fg: #8a2f66;
   --none-bg: #fbe3d3;    --none-fg: #a33a00;
   --not-covered-bg: #e6e7ea; --not-covered-fg: #3c4048;
   --na-bg: #eef0f3;      --na-fg: #4a4f57;
@@ -24,9 +27,11 @@
     --link: #8ab4ff;
     --border: #3a3f47;
     --panel: #1f2228;
+    --production-bg: #b5ecc3; --production-fg: #0b2914;
     --live-bg: #183d24;   --live-fg: #b5ecc3;
     --partial-bg: #3d3412; --partial-fg: #ffe28a;
     --planned-bg: #142d4a; --planned-fg: #a9cdf5;
+    --research-bg: transparent; --research-fg: #e8a6cf;
     --none-bg: #4a1f12;    --none-fg: #ffb08f;
     --not-covered-bg: #2c3037; --not-covered-fg: #c9ccd2;
     --na-bg: #262a30;      --na-fg: #b4b9c1;
@@ -120,9 +125,11 @@ tbody th { font-weight: 600; min-width: 9rem; }
   font-size: 0.85rem;
   font-weight: 600;
 }
+.status-production { background: var(--production-bg); color: var(--production-fg); border-width: 2px; }
 .status-live { background: var(--live-bg); color: var(--live-fg); }
 .status-partial { background: var(--partial-bg); color: var(--partial-fg); }
 .status-planned { background: var(--planned-bg); color: var(--planned-fg); }
+.status-research { background: var(--research-bg); color: var(--research-fg); border-style: dashed; }
 .status-none { background: var(--none-bg); color: var(--none-fg); }
 .status-not-covered { background: var(--not-covered-bg); color: var(--not-covered-fg); }
 .status-na { background: var(--na-bg); color: var(--na-fg); }
