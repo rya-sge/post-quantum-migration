@@ -108,7 +108,7 @@
     "links": [
       {"text": "DPO statement at the 2026 China Cybersecurity Week Hong Kong Sub-forum (17 Sep 2026): a governance framework for the post-quantum transition of government departments and public organisations; no framework document published [[GU-037]]", "refs": ["GU-037"]},
       {"text": "2026 Policy Address, paragraph 51(ii) (16 Sep 2026): \"cryptography will need to be upgraded\"; cites the HKMA Quantum Preparedness Index [[GU-038]]", "refs": ["GU-038"]},
-      {"text": "HKCERT (run by the Hong Kong Productivity Council), advice only: \"Hong Kong has yet to establish a specific schedule for PQC migration\"; as its own suggestion, not an official date, it proposes inventories in 2027, migration roadmaps between 2028 and 2030, and migration of higher-priority systems after 2030; it lists {{ml-kem}}, {{ml-dsa}} and {{slh-dsa}} and calls a hybrid approach a way to \"maintain compatibility\" (19 Aug 2026) [[GU-036]]", "refs": ["GU-036"]},
+      {"text": "HKCERT (managed by the Hong Kong Productivity Council [[GU-039]]), advice only: \"Hong Kong has yet to establish a specific schedule for PQC migration\"; as its own suggestion, not an official date, it proposes inventories in 2027, migration roadmaps between 2028 and 2030, and migration of higher-priority systems after 2030; it lists {{ml-kem}}, {{ml-dsa}} and {{slh-dsa}} and calls a hybrid approach a way to \"maintain compatibility\" (19 Aug 2026) [[GU-036]]", "refs": ["GU-039", "GU-036"]},
       {"text": "No post-quantum guidance found from the SFC, the Insurance Authority or GovCERT.HK (searched 2026-12-11).", "refs": []}
     ]
   }
