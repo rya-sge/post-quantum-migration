@@ -349,6 +349,14 @@
         "PR-042",
         "PR-043"
       ]
+    },
+    {
+      "text": "{{hndl|Harvest-now-decrypt-later}} on privacy chains: Aleo encrypts records with elliptic-curve keys [[CH-095]]. Digital Asset names store-and-decrypt-later as the key risk for Canton and says further work is required to update its encryption [[CH-046]]. Midnight ranks post-quantum note encryption (MPS-0050, accepted Nov 2026) as its top priority [[CH-119]].",
+      "refs": [
+        "CH-095",
+        "CH-046",
+        "CH-119"
+      ]
     }
   ]
 }

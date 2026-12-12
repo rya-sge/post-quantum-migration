@@ -3339,11 +3339,14 @@
       ]
     },
     {
-      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-037]], Bittensor (validator and session keys classical) [[CH-006]], Stacks (anchored to Bitcoin) [[CH-089]]",
+      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-037]], Bittensor (validator and session keys classical) [[CH-006]], Stacks (anchored to Bitcoin) [[CH-089]], Aptos (no consensus plan in Aptos sources; its CTO hopes to finish accounts and consensus by Q1, media) [[CH-169]], XRP Ledger (validators and consensus being assessed, no scheme or date) [[CH-027]], Avalanche (no consensus scheme or date) [[CH-096]]",
       "refs": [
         "CH-037",
         "CH-006",
-        "CH-089"
+        "CH-089",
+        "CH-169",
+        "CH-027",
+        "CH-096"
       ]
     },
     {
@@ -3390,6 +3393,26 @@
       "refs": [
         "CH-121",
         "CH-106"
+      ]
+    },
+    {
+      "text": "Coins at addresses with exposed public keys: their share of all bitcoin fell from 35.9% to 33% after the NSA's 2 Dec warning, Chainalysis reports (third party) [[CH-166]], and on 3 Dec 300 BTC of 2009-2010 mining rewards left P2PK outputs [[CH-075]]. The draft [[std:bip-361]] would first forbid sending coins to quantum-vulnerable outputs, then encumber ECDSA and Schnorr spends with a quantum-safe rescue protocol [[CH-074]]. On Bittensor, a core developer says governance could freeze affected accounts in an emergency (media) [[CH-006]].",
+      "refs": [
+        "CH-166",
+        "CH-075",
+        "CH-074",
+        "CH-006"
+      ]
+    },
+    {
+      "text": "Published contingencies if current cryptography breaks: TON would halt the chain, the last validator set would hard-fork, and wallets with registered post-quantum keys would migrate [[CH-109]]; XRP Ledger is fast-tracking a one-time-key contingency for accounts [[CH-027]]; Solana's registry would let wallets switch to registered post-quantum keys, and seed-derived Ed25519 keys keep a fallback proof of ownership [[CH-016]] [[CH-017]]; on Bittensor, governance could freeze affected accounts (media) [[CH-006]]. For Ethereum, a 2024 research post describes an emergency hard fork [[LE-007]].",
+      "refs": [
+        "CH-109",
+        "CH-027",
+        "CH-016",
+        "CH-017",
+        "CH-006",
+        "LE-007"
       ]
     }
   ],

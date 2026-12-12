@@ -1663,5 +1663,32 @@
     "url": "https://tempo.com/developers/docs/protocol/transactions/spec-tempo-transaction",
     "kind": "official",
     "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-230",
+    "title": "ERC-8499: Hash-Based Key Derivation from BIP-39 (Draft, created 2026-11-13)",
+    "publisher": "Ethereum (Johann Barbie)",
+    "date": "2026-11-13",
+    "url": "https://ercs.ethereum.org/ERCS/erc-8499",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-231",
+    "title": "ERC-8517: Post-Quantum Validator Seed Derivation (Draft, created 2026-11-24)",
+    "publisher": "Ethereum (Manu Nalepa)",
+    "date": "2026-11-24",
+    "url": "https://ercs.ethereum.org/ERCS/erc-8517",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-232",
+    "title": "ERC-8519: Post-Quantum Validator and Builder Keystore (Draft, created 2026-11-25)",
+    "publisher": "Ethereum (Manu Nalepa)",
+    "date": "2026-11-25",
+    "url": "https://ercs.ethereum.org/ERCS/erc-8519",
+    "kind": "official",
+    "accessed": "2026-12-12"
   }
 ]
