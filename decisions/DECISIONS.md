@@ -1,0 +1,820 @@
+# Decision log
+
+The important decisions and choices made for the Post-quantum migration tracker, and why. How to add an entry, and how the numbers work, is in [README.md](README.md).
+
+Each entry says who decided:
+
+- **the maintainer**: the maintainer chose it, often from a list of options;
+- **assistant default, accepted**: the assistant proposed it as a default and the maintainer approved it, usually when approving a plan;
+- **assistant, under delegated authority**: the assistant ruled on it during a build run, under the roles the maintainer had delegated.
+
+"First plan, Dn" points to the decision table of the first version of the project plan (2026-12-09). "Plan Dn" points to the later versions (from 2026-12-10), whose numbers this log keeps.
+
+<!-- toc -->
+
+- [Scope and audience](#scope-and-audience)
+  - [D64 — One view of who migrates what (2026-12-09)](#d64--one-view-of-who-migrates-what-2026-12-09)
+  - [D65 — Categories at launch (2026-12-09)](#d65--categories-at-launch-2026-12-09)
+  - [D66 — Reader sections: lessons, algorithm pages, gaps (2026-12-09)](#d66--reader-sections-lessons-algorithm-pages-gaps-2026-12-09)
+  - [D67 — English, written for a public audience (2026-12-09)](#d67--english-written-for-a-public-audience-2026-12-09)
+  - [D68 — Disclaimer on every page (2026-12-09)](#d68--disclaimer-on-every-page-2026-12-09)
+  - [D69 — An X-account graph, with an Accounts page (2026-12-09)](#d69--an-x-account-graph-with-an-accounts-page-2026-12-09)
+  - [D1 — Phase 2 built from the maintainer's feedback (2026-12-10)](#d1--phase-2-built-from-the-maintainers-feedback-2026-12-10)
+  - [D13 — Title "Post-quantum migration tracker" (2026-12-10)](#d13--title-post-quantum-migration-tracker-2026-12-10)
+  - [D15 — Corrections invited on X (2026-12-10)](#d15--corrections-invited-on-x-2026-12-10)
+  - [D51 — No Accounts page (2026-12-11)](#d51--no-accounts-page-2026-12-11)
+  - [D70 — Repository renamed post-quantum-migration (2026-12-11)](#d70--repository-renamed-post-quantum-migration-2026-12-11)
+- [Levels and criteria](#levels-and-criteria)
+  - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
+  - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
+  - [D56 — How levels are assigned (2026-12-11)](#d56--how-levels-are-assigned-2026-12-11)
+  - [D72 — No level changes without the maintainer (2026-12-11)](#d72--no-level-changes-without-the-maintainer-2026-12-11)
+  - [D73 — Row audit under the new criteria (2026-12-11)](#d73--row-audit-under-the-new-criteria-2026-12-11)
+  - [D74 — A component must be named more narrowly than the product (2026-12-11)](#d74--a-component-must-be-named-more-narrowly-than-the-product-2026-12-11)
+  - [D58 — Rollup stage beside the post-quantum levels (2026-12-11)](#d58--rollup-stage-beside-the-post-quantum-levels-2026-12-11)
+  - [D61 — Research level (2026-12-12)](#d61--research-level-2026-12-12)
+  - [D62 — In production versus live (announced) (2026-12-12)](#d62--in-production-versus-live-announced-2026-12-12)
+  - [D75 — First confirmation list for research and production (2026-12-12)](#d75--first-confirmation-list-for-research-and-production-2026-12-12)
+  - [D76 — Chains: released tools give live (announced) (2026-12-12)](#d76--chains-released-tools-give-live-announced-2026-12-12)
+  - [D77 — A custody arm takes its platform's levels (2026-12-12)](#d77--a-custody-arm-takes-its-platforms-levels-2026-12-12)
+  - [D78 — A "none" date is the date of the last search (2026-12-12)](#d78--a-none-date-is-the-date-of-the-last-search-2026-12-12)
+  - [D79 — Level answers to the first external review (2026-12-12)](#d79--level-answers-to-the-first-external-review-2026-12-12)
+  - [D80 — Partial split into Partly live and Testing (2026-12-13)](#d80--partial-split-into-partly-live-and-testing-2026-12-13)
+  - [D81 — Production needs real use; opt-in is enough (2026-12-13)](#d81--production-needs-real-use-opt-in-is-enough-2026-12-13)
+- [Sources and citations](#sources-and-citations)
+  - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
+  - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
+  - [D7 — Standards become links, never a citation (2026-12-10)](#d7--standards-become-links-never-a-citation-2026-12-10)
+  - [D10 — Contradictions fixed from primary sources (2026-12-10)](#d10--contradictions-fixed-from-primary-sources-2026-12-10)
+  - [D16 — Pages that forbid copying are cited live (2026-12-10)](#d16--pages-that-forbid-copying-are-cited-live-2026-12-10)
+  - [D27 — Sources only, no hypotheses of our own (2026-12-11)](#d27--sources-only-no-hypotheses-of-our-own-2026-12-11)
+  - [D39 — Uncited takeaways: one choice per item (2026-12-11)](#d39--uncited-takeaways-one-choice-per-item-2026-12-11)
+  - [D84 — Cite the best reference, with alternative links (2026-12-11)](#d84--cite-the-best-reference-with-alternative-links-2026-12-11)
+  - [D85 — X-post references name the handle (2026-12-11)](#d85--x-post-references-name-the-handle-2026-12-11)
+  - [D54 — Schemes and parameters follow each row's sources (2026-12-11)](#d54--schemes-and-parameters-follow-each-rows-sources-2026-12-11)
+  - [D57 — Other trackers listed, not used as sources (2026-12-11)](#d57--other-trackers-listed-not-used-as-sources-2026-12-11)
+  - [D59 — The current classical scheme is cited (2026-12-11)](#d59--the-current-classical-scheme-is-cited-2026-12-11)
+  - [D63 — Rows from the project's own sources, not aggregators (2026-12-12)](#d63--rows-from-the-projects-own-sources-not-aggregators-2026-12-12)
+- [Data and categories](#data-and-categories)
+  - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
+  - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
+  - [D9 — Security research on each algorithm page (2026-12-10)](#d9--security-research-on-each-algorithm-page-2026-12-10)
+  - [D11 — New entities from primary sources (2026-12-10)](#d11--new-entities-from-primary-sources-2026-12-10)
+  - [D11b — The top 50 chains (2026-12-10)](#d11b--the-top-50-chains-2026-12-10)
+  - [D12 — A Smart-contract wallets category (2026-12-10)](#d12--a-smart-contract-wallets-category-2026-12-10)
+  - [D24 — The ranking comes last (2026-12-10)](#d24--the-ranking-comes-last-2026-12-10)
+  - [D28 — The rank script lives outside the repository (2026-12-11)](#d28--the-rank-script-lives-outside-the-repository-2026-12-11)
+  - [D29 — A page on what the classical schemes rest on (2026-12-11)](#d29--a-page-on-what-the-classical-schemes-rest-on-2026-12-11)
+  - [D31 — A Privacy protocols category (2026-12-11)](#d31--a-privacy-protocols-category-2026-12-11)
+  - [D33 — Security firms: references, no page (2026-12-11)](#d33--security-firms-references-no-page-2026-12-11)
+  - [D34 — A Quantum computers page (2026-12-11)](#d34--a-quantum-computers-page-2026-12-11)
+  - [D36 — Timeline periods (2026-12-11)](#d36--timeline-periods-2026-12-11)
+  - [D37 — Signature sizes compared (2026-12-11)](#d37--signature-sizes-compared-2026-12-11)
+  - [D41 — Infrastructure and Chain support columns (2026-12-11)](#d41--infrastructure-and-chain-support-columns-2026-12-11)
+  - [D43 — A Centralised exchanges category (2026-12-11)](#d43--a-centralised-exchanges-category-2026-12-11)
+  - [D44 — Exchanges chosen from DefiLlama's CEX list (2026-12-11)](#d44--exchanges-chosen-from-defillamas-cex-list-2026-12-11)
+  - [D45 — Coinbase in both categories (2026-12-11)](#d45--coinbase-in-both-categories-2026-12-11)
+  - [D47 — Custody split into three categories (2026-12-11)](#d47--custody-split-into-three-categories-2026-12-11)
+  - [D48 — Secure enclaves and secure elements (2026-12-11)](#d48--secure-enclaves-and-secure-elements-2026-12-11)
+  - [D49 — Custody depends on post-quantum HSMs and MPC (2026-12-11)](#d49--custody-depends-on-post-quantum-hsms-and-mpc-2026-12-11)
+  - [D53 — What each algorithm is used for (2026-12-11)](#d53--what-each-algorithm-is-used-for-2026-12-11)
+  - [D86 — Hong Kong guidance (2026-12-11)](#d86--hong-kong-guidance-2026-12-11)
+  - [D87 — Entries added at the maintainer's request (2026-12-11)](#d87--entries-added-at-the-maintainers-request-2026-12-11)
+  - [D88 — TEE as a key technology (2026-12-12)](#d88--tee-as-a-key-technology-2026-12-12)
+  - [D89 — Permissioned ledgers; Canton stays on Blockchains (2026-12-12)](#d89--permissioned-ledgers-canton-stays-on-blockchains-2026-12-12)
+  - [D90 — Staking, new chains and gaps from the first external review (2026-12-12)](#d90--staking-new-chains-and-gaps-from-the-first-external-review-2026-12-12)
+  - [D91 — Second external review: data points (2026-12-13)](#d91--second-external-review-data-points-2026-12-13)
+  - [D108 — HSM, KMS and custodian rows from the second review (2026-12-13)](#d108--hsm-kms-and-custodian-rows-from-the-second-review-2026-12-13)
+  - [D109 — Two corrections found while checking the review's sources (2026-12-13)](#d109--two-corrections-found-while-checking-the-reviews-sources-2026-12-13)
+  - [D110 — RedJubjub and RedPallas join the closed list of algorithms (2026-12-13)](#d110--redjubjub-and-redpallas-join-the-closed-list-of-algorithms-2026-12-13)
+  - [D111 — A row with no checked channel leaves the field out (2026-12-13)](#d111--a-row-with-no-checked-channel-leaves-the-field-out-2026-12-13)
+- [Design, accessibility and theme](#design-accessibility-and-theme)
+  - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
+  - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
+  - [D94 — Author links as plain links (2026-12-09)](#d94--author-links-as-plain-links-2026-12-09)
+  - [D3 — A search page (2026-12-10)](#d3--a-search-page-2026-12-10)
+  - [D4 — Sortable tables (2026-12-10)](#d4--sortable-tables-2026-12-10)
+  - [D6 — Links to other sites open in a new tab (2026-12-10)](#d6--links-to-other-sites-open-in-a-new-tab-2026-12-10)
+  - [D14 — Plain layout, checked for colour blindness (2026-12-10)](#d14--plain-layout-checked-for-colour-blindness-2026-12-10)
+  - [D20 — Logo and favicon (2026-12-10)](#d20--logo-and-favicon-2026-12-10)
+  - [D42 — The footer links the author's GitHub profile (2026-12-11)](#d42--the-footer-links-the-authors-github-profile-2026-12-11)
+  - [D46 — Social links stay text, no logos (2026-12-11)](#d46--social-links-stay-text-no-logos-2026-12-11)
+  - [D55 — Diagrams as static SVG (2026-12-11)](#d55--diagrams-as-static-svg-2026-12-11)
+  - [D60 — Short paragraphs, everywhere (2026-12-11)](#d60--short-paragraphs-everywhere-2026-12-11)
+  - [D95 — An optional theme menu (2026-12-13)](#d95--an-optional-theme-menu-2026-12-13)
+- [Privacy and security of the site](#privacy-and-security-of-the-site)
+  - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
+  - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
+  - [D40 — No new request from new pages (2026-12-11)](#d40--no-new-request-from-new-pages-2026-12-11)
+- [Build, tests and publishing](#build-tests-and-publishing)
+  - [D97 — A Python standard-library generator, docs/ committed (2026-12-09)](#d97--a-python-standard-library-generator-docs-committed-2026-12-09)
+  - [D98 — Hosting, and outward actions confirmed one by one (2026-12-09)](#d98--hosting-and-outward-actions-confirmed-one-by-one-2026-12-09)
+  - [D99 — The data contract (2026-12-09)](#d99--the-data-contract-2026-12-09)
+  - [D100 — Freshness and how to update (2026-12-09)](#d100--freshness-and-how-to-update-2026-12-09)
+  - [D101 — How the site is tested (2026-12-09)](#d101--how-the-site-is-tested-2026-12-09)
+  - [D102 — Drafts stay out of git (2026-12-09)](#d102--drafts-stay-out-of-git-2026-12-09)
+  - [D19 — docs/ rebuilt as the last commit before a push (2026-12-10)](#d19--docs-rebuilt-as-the-last-commit-before-a-push-2026-12-10)
+  - [D103 — Ranks built locally, published only inside docs/ (2026-12-10)](#d103--ranks-built-locally-published-only-inside-docs-2026-12-10)
+  - [D104 — This decision log (2026-12-13)](#d104--this-decision-log-2026-12-13)
+- [Workflow and commits](#workflow-and-commits)
+  - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
+  - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
+  - [D18 — Commits: unsigned by the assistant, signed by the maintainer (2026-12-10)](#d18--commits-unsigned-by-the-assistant-signed-by-the-maintainer-2026-12-10)
+  - [D25 — Commit signing off for the whole repository (2026-12-11)](#d25--commit-signing-off-for-the-whole-repository-2026-12-11)
+  - [D26 — Test edits: counts and fixtures need no question (2026-12-11)](#d26--test-edits-counts-and-fixtures-need-no-question-2026-12-11)
+  - [D107 — Ship version 2 before version 3 (2026-12-11)](#d107--ship-version-2-before-version-3-2026-12-11)
+
+<!-- /toc -->
+
+## Scope and audience
+
+### D64 — One view of who migrates what (2026-12-09)
+
+- **Decision:** a public, privacy-respecting static site that tracks the post-quantum roadmap of blockchains and related infrastructure, with every claim traceable to its source and the concepts explained on the same site.
+- **Decided by:** the maintainer (initial request, then the restated intent confirmed: "Yes, that's it"). First plan, intent.
+- **Why:** since the NSA advisory of 2 December 2026, post-quantum news is spread across blogs, governance forums, GitHub and X. Nobody gave one view of who is migrating what, with which algorithm, by when, and what is still missing.
+- **Alternatives considered:** none recorded. The non-goals were set at the same time: no comment section, newsletter, analytics, server-side search, live X embed, price data or investment advice.
+
+### D65 — Categories at launch (2026-12-09)
+
+- **Decision:** Blockchains, Oracles, Cross-chain bridges and Hardware wallets, plus Guidance and regulation and a News timeline. Four categories were researched anew: Stablecoin issuers, Software wallets, Custody / MPC / HSM, and Rollup proof systems.
+- **Decided by:** the maintainer. The first four came with the initial request; the four extra ones were chosen from a multi-select list, all four taken. First plan, D3.
+- **Why:** the maintainer asked for these four "+ any other category you may found useful".
+- **Alternatives considered:** each extra category was offered on its own; all four were chosen.
+
+### D66 — Reader sections: lessons, algorithm pages, gaps (2026-12-09)
+
+- **Decision:** a Learn section of short lessons: the threat, what is exposed on chain, harvest-now-decrypt-later versus forgery, accounts versus consensus, hybrid signatures, bridges and oracles, how to read the site. One page per algorithm, grouped by family. A Gaps page that says per category what is missing, each gap citing its evidence.
+- **Decided by:** the maintainer asked for a learning section, a section on the algorithms and a gaps section; the form of each was an assistant default, accepted. First plan, D4, D5 and D8.
+- **Why:** a reader without a cryptography background should be able to follow, and the site should say what still has to improve (the maintainer's request).
+
+### D67 — English, written for a public audience (2026-12-09)
+
+- **Decision:** the site is in English. The starting drafts' "takeaways for custodians" became neutral "what holders and integrators should check".
+- **Decided by:** assistant default, accepted. First plan, D13.
+- **Why:** the site is public, while the drafts it started from were written for an internal audience.
+
+### D68 — Disclaimer on every page (2026-12-09)
+
+- **Decision:** every page states the snapshot date, that the site was prepared with Claude (Anthropic, a company discussed on the site), that it is not investment advice, that primary sources are preferred and media are marked.
+- **Decided by:** assistant default, accepted. First plan, D15.
+- **Why:** not recorded.
+- **Status:** the About page carries the full disclaimer; the footer and the legend carry the rest.
+
+### D69 — An X-account graph, with an Accounts page (2026-12-09)
+
+- **Decision:** a curated graph of X accounts, kept outside this repository, with an export shown on an Accounts page. It links topics, organisations, people and handles, each handle backed by evidence from the organisation's own site.
+- **Decided by:** the maintainer asked for a structure that finds the X profiles relevant to a topic and chose where it lives from three options. First plan, D10.
+- **Why:** a lot of post-quantum news is published on X, and the maintainer wanted to find who to follow for each topic.
+- **Status:** the Accounts page was removed by [D51](#d51--no-accounts-page-2026-12-11). The graph itself is kept outside the repository.
+
+### D1 — Phase 2 built from the maintainer's feedback (2026-12-10)
+
+- **Decision:** the second phase of the site is the maintainer's feedback of 2026-12-10: the requests, the table of 11 contradictions with primary sources, three unsourced claims, and the findings on ranking sources. A request not covered goes to the next plan.
+- **Decided by:** the maintainer ("update roadmap and plan the next phase with my feedback"). Plan D1.
+- **Why:** the site was live, and the maintainer's reading found errors and missing features.
+
+### D13 — Title "Post-quantum migration tracker" (2026-12-10)
+
+- **Decision:** the site is titled "Post-quantum migration tracker", with the subtitle "Blockchains, wallets, custody and infrastructure: what each project has published" under the title and in each page's description.
+- **Decided by:** the maintainer chose the title; the placement of the subtitle was an assistant default, accepted. Plan D13.
+- **Why:** the maintainer wanted the site to stay sober and factual, "without marketing", and asked whether the title could be improved.
+- **Alternatives considered:** "Post-quantum readiness tracker"; keeping "Post-quantum roadmap".
+
+### D15 — Corrections invited on X (2026-12-10)
+
+- **Decision:** every page's footer and the About page say "Something missing or wrong? Tell me on X", with a plain link to the author's X profile. No form.
+- **Decided by:** the maintainer. Plan D15.
+- **Why:** the maintainer asked for a note inviting readers to report errors; a form would break the no-form rule of [D96](#d96--privacy-by-construction-2026-12-09).
+
+### D51 — No Accounts page (2026-12-11)
+
+- **Decision:** the Accounts page, its data file and its tests are removed. An X account appears on the site only as the author of a cited reference, each such reference saying "(on X)".
+- **Decided by:** the maintainer. Plan D51.
+- **Why:** in the maintainer's words, "I would prefer to keep them internal … and only keep account used to reference when their post/blog have been used in the website".
+- **Status:** supersedes the Accounts page of [D69](#d69--an-x-account-graph-with-an-accounts-page-2026-12-09).
+
+### D70 — Repository renamed post-quantum-migration (2026-12-11)
+
+- **Decision:** the GitHub repository became `rya-sge/post-quantum-migration`, so the site moved to `rya-sge.github.io/post-quantum-migration/`.
+- **Decided by:** the maintainer.
+- **Why:** not recorded. The name matches the site's title ([D13](#d13--title-post-quantum-migration-tracker-2026-12-10)).
+
+## Levels and criteria
+
+### D71 — The first level scale, and a dated "none" (2026-12-09)
+
+- **Decision:** each status is one of live, partial, planned, none, not covered or n/a. A "none" cell ends with "(searched YYYY-MM-DD)", which the build checks.
+- **Decided by:** assistant default, accepted with the first plan (its hard rule and D17).
+- **Why:** a search that finds nothing is not a claim that no work exists, so the cell records when the search was made.
+- **Status:** the scale was later extended by [D61](#d61--research-level-2026-12-12), [D62](#d62--in-production-versus-live-announced-2026-12-12) and [D80](#d80--partial-split-into-partly-live-and-testing-2026-12-13).
+
+### D52 — Levels can be hard to tell apart (2026-12-11)
+
+- **Decision:** the About page says that a level is assigned from what the cited sources say and can be debated. Provider categories add that a provider may classify itself differently, and invite corrections with a source. Every category legend and the home overview link the note.
+- **Decided by:** the maintainer. Plan D52.
+- **Why:** the maintainer: the difference between the levels "can be difficult to assess and subject to interpretation", notably "for wallet providers, HSM, and so on who may have different opinions regarding how to classify themselves".
+
+### D56 — How levels are assigned (2026-12-11)
+
+- **Decision:** the About page gets explicit criteria. Live: in production or generally available, per a cited source. Partial: testnet, devnet, pilot, limited mainnet use or part of the layer. Planned: a commitment by the project, its core contributors or its governance naming at least one concrete element (scheme, component, date, or a formal proposal in its own improvement process). None: nothing of that, including intent with no scheme, component or date.
+- **Decided by:** the maintainer asked for the criteria; the wording was proposed by the assistant and reviewed. Plan D56.
+- **Why:** the maintainer asked to "explain what are the criteria, what is considered as a plan vs none".
+- **Status:** amended by [D74](#d74--a-component-must-be-named-more-narrowly-than-the-product-2026-12-11), [D61](#d61--research-level-2026-12-12), [D62](#d62--in-production-versus-live-announced-2026-12-12), [D80](#d80--partial-split-into-partly-live-and-testing-2026-12-13) and [D81](#d81--production-needs-real-use-opt-in-is-enough-2026-12-13).
+
+### D72 — No level changes without the maintainer (2026-12-11)
+
+- **Decision:** when a new rule or a review puts a cell's level in doubt, the cell goes on a confirmation list with its current and proposed level, a short quote and its source. No level changes silently; the maintainer decides.
+- **Decided by:** the maintainer, applied from the row audit of plan D56 and repeated for D61, D62 and every later batch.
+- **Why:** a level is a judgment that readers and projects may contest ([D52](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)).
+
+### D73 — Row audit under the new criteria (2026-12-11)
+
+- **Decision:** eight "planned" cells that only stated an intention moved to none, each quoting the intention with the search date: OKX, Kraken and Bitget infrastructure; Hyperliquid accounts and consensus; XRP Ledger consensus; Monad consensus; Midnight accounts. Nine borderline cells stayed planned, each saying what is and is not committed. ZKsync Era consensus stayed partial.
+- **Decided by:** the maintainer, from the audit list.
+- **Why:** under [D56](#d56--how-levels-are-assigned-2026-12-11), intent with no scheme, component or date is none.
+- **Status:** three of the nine borderline cells moved to none with [D74](#d74--a-component-must-be-named-more-narrowly-than-the-product-2026-12-11). Monad consensus moved back to planned with [D79](#d79--level-answers-to-the-first-external-review-2026-12-12).
+
+### D74 — A component must be named more narrowly than the product (2026-12-11)
+
+- **Decision:** in the Planned criterion, "component" means a specific component named more narrowly than the product as a whole (for example checkpoint signatures or firmware updates). The Arbitrum bridge, Avalanche consensus and Intel TDX moved from planned to none. In the same review: Apple Secure Enclave became none with a note on CryptoKit, BitBox none, MetaMask's proof of concept kept as a note on a none row, and a NIST algorithm certificate alone no longer counts as live for a chip.
+- **Decided by:** the maintainer, from the options of the cryptography review of version 3.
+- **Why:** the review found "component" undefined, which let a vague mention count as a plan.
+
+### D58 — Rollup stage beside the post-quantum levels (2026-12-11)
+
+- **Decision:** the levels stay the only post-quantum scale. The rollup-proofs page alone adds a "Rollup stage (ETHBEAT)" column (Stage 0, 1 or 2) with the note "Decentralisation stage, not post-quantum readiness."
+- **Decided by:** the maintainer. Plan D58.
+- **Why:** the maintainer found the levels clearer but asked whether rollup stages could also be shown. Stages rate whether users can exit if operators misbehave, not post-quantum readiness.
+- **Alternatives considered:** levels only; post-quantum stages of the site's own.
+
+### D61 — Research level (2026-12-12)
+
+- **Decision:** a "research" level between planned and none: the project itself built or published a proof of concept, experiment, benchmark, prototype or paper, but nothing users can use and no commitment. Partial was tightened to something users or customers can use. Outside work the project has not taken up stays none; a commitment plus a proof of concept is planned.
+- **Decided by:** the maintainer: the level, its position, a re-check of every row, and its timing. Plan D61.
+- **Why:** the maintainer found KuCoin's "partial" overstated: its blog post described "a test with TLS rather than support of a post-quantum blockchain".
+- **Alternatives considered:** placing the level between none and partial (the maintainer's first idea), then settled between planned and none.
+
+### D62 — In production versus live (announced) (2026-12-12)
+
+- **Decision:** live splits in two. "In production" needs at least one cited proof beyond the provider's own announcement: a named client or user, a checkable post-quantum transaction, account or key on mainnet, or a released product anyone can use now. "Live (announced)" is the provider's own statement without such proof. Only cited sources count, never tests of our own.
+- **Decided by:** the maintainer (names, evidence bar "any one verifiable proof", all categories, timing). The cryptography review added the precisions on certificates and on vendors versus custodians. Plan D62.
+- **Why:** the maintainer wanted proof of production use, "not just a press release". For a custodian, that means a live client and post-quantum transactions it supports.
+- **Status:** refined for chains by [D76](#d76--chains-released-tools-give-live-announced-2026-12-12) and [D81](#d81--production-needs-real-use-opt-in-is-enough-2026-12-13).
+
+### D75 — First confirmation list for research and production (2026-12-12)
+
+- **Decision:** the clear cases were accepted as listed. Item by item: Solana planned; Safe research; STM32 in production with the gap noted; Utimaco and Infineon live (announced) until a certificate or release notes are cited; THORChain research. Chains that are post-quantum by design with a running mainnet (QRL, Quantus, Cellframe, Abelian, Mochimo) are in production.
+- **Decided by:** the maintainer. The level definitions' wording was accepted at the same time.
+- **Why:** for THORChain, seven open, unmerged merge requests with every feature off by default, no statement and no date are the project's research, not a commitment ([D61](#d61--research-level-2026-12-12)). For post-quantum chains, the maintainer: "you can say it is production if the chain is running a mainnet".
+
+### D76 — Chains: released tools give live (announced) (2026-12-12)
+
+- **Decision:** for chains, a feature flag or released tools and SDKs give "live (announced)". "In production" needs real use by clients or users, or a running mainnet of a chain that is post-quantum by design. NEAR accounts became live (announced); Algorand stayed in production (a user wallet ships post-quantum accounts); Bittensor and Sui became live (announced).
+- **Decided by:** the maintainer.
+- **Why:** the maintainer: what counts is "if one of their client can use it in production or not"; tools and SDKs are extra proof that the chain supports the scheme, not proof of production use. The one NEAR mainnet use found was a demonstration.
+- **Status:** the production clause was reworded by [D81](#d81--production-needs-real-use-opt-in-is-enough-2026-12-13).
+
+### D77 — A custody arm takes its platform's levels (2026-12-12)
+
+- **Decision:** when a provider's custody arm publishes nothing of its own, its custody row takes the levels of the provider's platform, and the cells say the statements are platform-wide. Fireblocks Trust Company got a custody row on that basis. DFNS got no custody row, only a cited sentence in the custody intro.
+- **Decided by:** the maintainer, refining the Coinbase rule of [D45](#d45--coinbase-in-both-categories-2026-12-11).
+- **Why:** the maintainer: "the level should be the same as for the row in wallet as provider". DFNS says it is not a custodian under MiCA, and its custody registration lapsed.
+- **Alternatives considered:** a Fireblocks custody row at none (the maintainer's first answer).
+
+### D78 — A "none" date is the date of the last search (2026-12-12)
+
+- **Decision:** the About page states that a none cell's date is its last search, and that cells are re-checked when news arrives.
+- **Decided by:** the maintainer, from the options of the first external review.
+- **Why:** 51 of 135 none cells were last searched on 9 December; stating the rule was chosen over re-running every search.
+- **Alternatives considered:** re-running the 51 searches.
+
+### D79 — Level answers to the first external review (2026-12-12)
+
+- **Decision:** Monad consensus planned, from the Monad Foundation's post of 9 December. Hyperliquid stays none, with its cell reworded. Trezor's device integrity in production, from its shop page. Ink accounts stay none, the cell stating OP Labs' Superchain-wide plan. Besu accounts research. Lido stays planned. The home page counts blockchains per layer, accounts and consensus apart.
+- **Decided by:** the maintainer. For the other new levels of that batch, the maintainer raised no objection to the confirmation list.
+- **Why:** the review showed that counting each chain at its better layer overstated readiness. Besu's work is a pull request on a devnet, in no release.
+
+### D80 — Partial split into Partly live and Testing (2026-12-13)
+
+- **Decision:** partial is replaced, on every page, by "Partly live" (in real use on mainnet or in a shipped product, but limited) and "Testing" (testnet, devnet, pilot, or released but not enabled). On the Blockchains page a Testing cell carries a tag: testnet, devnet, or released, not enabled. Sui consensus moved to planned.
+- **Decided by:** the maintainer, after asking for research comparing a tag alone, a split alone and both. The assistant recommended both; the maintainer agreed.
+- **Why:** "Partial" hid very different situations, and readers ask first whether something is on mainnet. A tag alone cannot be counted or sorted, and a pure testnet/mainnet split did not fit the rollup provers, custody or MPC rows. Sui's only source was pull requests opened on 8 December.
+- **Alternatives considered:** a tag only (chosen first, then reopened by the maintainer); two levels without a tag; rewording the cells only.
+
+### D81 — Production needs real use; opt-in is enough (2026-12-13)
+
+- **Decision:** "In production" needs real use by users or customers, not one demonstration account. The clause "the chain's code makes the scheme mandatory" becomes "available on mainnet (opt-in is enough) with at least one checkable post-quantum account or transaction". NEAR accounts stay live (announced).
+- **Decided by:** the maintainer, accepting the assistant's recommendation on the second external review.
+- **Why:** the review found that NEAR's cell and the rule disagreed. Fixing the rule was preferred to promoting NEAR, since one demonstration account is not production. The "mandatory" clause could never be met by chains where the scheme is opt-in.
+
+## Sources and citations
+
+### D82 — Every status cites a source (2026-12-09)
+
+- **Decision:** each category has its own reference file; every status cell carries numbered markers; each page ends with its reference list, and a global References page groups sources by section and marks their kind (official, media, X post). Every live, partial or planned cell cites at least one reference; the build fails otherwise.
+- **Decided by:** the maintainer asked that the references be listed so it is easy to see which one backs each section; the format was an assistant default, accepted. First plan, D7 and its hard rule.
+- **Why:** every fact has to be traceable.
+
+### D83 — The primary-source rule is tested and kept (2026-12-10)
+
+- **Decision:** a test checks that cells rest on primary sources. When it found 13 cells citing only media or third parties, each owner found the primary source or lowered the level to what primary evidence supports, keeping the media report as a lead. The test was not relaxed.
+- **Decided by:** assistant, under delegated authority. First plan, D25.
+- **Why:** the site's sourcing rule puts primary sources first; relaxing the test would have hidden the 13 cells.
+
+### D7 — Standards become links, never a citation (2026-12-10)
+
+- **Decision:** every mention of a standard (FIPS, SP 800, RFC, EIP, ERC, BIP, SIMD and others) is a marker rendered as a link to its official page. A standard link never counts as a reference, and a test finds unmarked mentions.
+- **Decided by:** the maintainer asked for links to FIPS, RFC, ERC and other specs; the marker design was an assistant default, accepted. Plan D7.
+- **Why:** a review of the plan found that a standard marker could have been counted as the citation behind a live cell.
+
+### D10 — Contradictions fixed from primary sources (2026-12-10)
+
+- **Decision:** every row where the site disagreed with a primary source, and the three unsourced claims, are fixed from the primary source, or their level or wording is lowered to what it supports, keeping the media report as a detail.
+- **Decided by:** assistant default, accepted. Plan D10.
+- **Why:** the maintainer found Bittensor shown as live while its cited signature named no post-quantum algorithm, and a review of the sources found 10 other mismatches.
+
+### D16 — Pages that forbid copying are cited live (2026-12-10)
+
+- **Decision:** pages whose terms forbid automated copying are cited with the date they were read; no local copy is kept.
+- **Decided by:** the maintainer ("Cite the live pages only"). Plan D16.
+- **Why:** those sites' terms forbid copying.
+- **Alternatives considered:** the maintainer saves the pages and a copy is stored.
+
+### D27 — Sources only, no hypotheses of our own (2026-12-11)
+
+- **Decision:** every text on the site states only what a published source states: no "our reading", no inference, no computation of our own unless a source states it. "None found (searched date)" stays as the record of a search. Takeaways may turn cited facts into practical checks but make no prediction. The About page has a "What this site is" section.
+- **Decided by:** the maintainer. Plan D27, applied in plan D30, D32 and D39, with a wording test.
+- **Why:** the maintainer: the site gathers sources and does not create new assumptions or hypotheses.
+
+### D39 — Uncited takeaways: one choice per item (2026-12-11)
+
+- **Decision:** each uncited takeaway was cited, softened to what the cited facts show, or labelled as a practical check. The gap "Accounts move before consensus" had a typed, stale count: its counts are now computed from the data and its concluding sentence was dropped.
+- **Decided by:** the maintainer, choosing the per-item recommendations. Plan D39.
+- **Why:** these items broke [D27](#d27--sources-only-no-hypotheses-of-our-own-2026-12-11).
+- **Alternatives considered:** dropping every uncited item; keeping them as they were; deciding item by item.
+
+### D84 — Cite the best reference, with alternative links (2026-12-11)
+
+- **Decision:** a reference links the most trusted source for the reader: for a cryptography paper, the ePrint page with the peer-reviewed venue in the title. A DOI or an open copy on a legitimate archive (HAL, arXiv, the author's page) may be added as an alternative link, never as a replacement.
+- **Decided by:** the maintainer.
+- **Why:** the link is chosen for the visitor: the most trusted and maintained source comes first, whichever copy is easiest to read.
+- **Alternatives considered:** replacing two ePrint links with HAL copies (proposed by a research pass, rejected).
+
+### D85 — X-post references name the handle (2026-12-11)
+
+- **Decision:** every reference citing an X post shows its author as `Name (@handle)` in the publisher, with the handle taken from the URL, and a test checks it.
+- **Decided by:** the maintainer, from the recommended option.
+- **Why:** 32 of the 35 such references gave the author's name but put the handle only in the link.
+
+### D54 — Schemes and parameters follow each row's sources (2026-12-11)
+
+- **Decision:** every scheme a row lists must be named in the row's own text, with its source. A test checks it.
+- **Decided by:** assistant, under delegated authority, after the maintainer's remark on the Taurus row. Plan D54.
+- **Why:** the Taurus row claimed a hybrid X25519 + ML-KEM in production that its source did not state; an audit of every row found three more such cases.
+
+### D57 — Other trackers listed, not used as sources (2026-12-11)
+
+- **Decision:** the About page lists other tracking sites (DefiLlama's quantum-readiness page and CertiK's post-quantum migration page), one factual line each, with "They are not used as sources here."
+- **Decided by:** the maintainer asked to list them as alternatives. Plan D57.
+- **Why:** the maintainer wanted readers to see other trackers; [D27](#d27--sources-only-no-hypotheses-of-our-own-2026-12-11) keeps them out of the citations.
+
+### D59 — The current classical scheme is cited (2026-12-11)
+
+- **Decision:** each row's current classical scheme ("signatures today") is named in its text with a primary source, and the scheme test covers it.
+- **Decided by:** the maintainer ("Yes, cite each"). Plan D59.
+- **Why:** 14 chain rows named their current scheme with no reference.
+
+### D63 — Rows from the project's own sources, not aggregators (2026-12-12)
+
+- **Decision:** rows are built from the project's own code (pinned to a commit), docs, specifications, repositories or blog; media are fine as cited sources. Another tracker or aggregator may appear at most as one attributed detail, never as the basis of a level, scheme or parameter. A test enforces it.
+- **Decided by:** the maintainer. Plan D63.
+- **Why:** the privacy-protocol rows had been built mostly from one aggregator. The maintainer: "A media is OK/fine, but just don't dump all the information from another aggregator."
+
+## Data and categories
+
+### D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)
+
+- **Decision:** the Blockchains table is ordered by CoinMarketCap's market-cap rank, with the attribution "Data provided by CoinMarketCap.com". Only the rank is shown, no price, market cap or volume. The rank file is kept outside the repository; ranks reach the repository only inside the built `docs/`.
+- **Decided by:** the maintainer ("To rank the blockchain you can use coinmarketcap … we don't show the data directly (only the ranking)"). The storage rule was an assistant default, accepted. Plan D5.
+- **Why:** the maintainer asked to order chains by market cap. CoinMarketCap's terms allow this display for a non-commercial site, with attribution, and limit storage and redistribution of its data.
+- **Alternatives considered:** a CoinGecko snapshot (its terms require stored data to be refreshed every 24 hours); DefiLlama (its terms forbid republishing without permission; a TVL order was briefly chosen, then dropped); KyberSwap (no ranking); CoinPaprika (its terms forbid storing and republishing); no published rank (chosen for a few hours, then replaced by this).
+- **Status:** done on 2026-12-12 for the chains already on the site.
+
+### D8 — Algorithm families described (2026-12-10)
+
+- **Decision:** each of the eight algorithm families has a short description under its heading, from a data file, reviewed by a cryptography review.
+- **Decided by:** the maintainer asked for it; the data file was an assistant default, accepted. Plan D8.
+- **Why:** the maintainer: "a short description of each category algorithm (lattice based, hash based, …) under its section".
+
+### D9 — Security research on each algorithm page (2026-12-10)
+
+- **Decision:** each algorithm page has a "Security research" section: dated papers, advisories and news on its security, newest first, each with one sober sentence and references, or "No published security result found (searched date)".
+- **Decided by:** the maintainer asked for it; the format was an assistant default, accepted. Plan D9.
+- **Why:** the maintainer asked for "a section regarding paper, blog post and news about the security of these algorithms".
+
+### D11 — New entities from primary sources (2026-12-10)
+
+- **Decision:** Blockdaemon, Kaleido, Securosys and Plume are always listed, at none with the search date when they publish nothing on post-quantum. Others enter only with a primary source from the entity on post-quantum: at most six more custody, MPC or HSM providers, and the chains built for post-quantum security that were missing.
+- **Decided by:** the maintainer named the entities; the caps were an assistant default, accepted. Plan D11.
+- **Why:** the maintainer asked for these providers and chains, and for a check of other candidates.
+
+### D11b — The top 50 chains (2026-12-10)
+
+- **Decision:** the chain list covers every coin in CoinMarketCap's top 50 that is a chain's own currency. A token on another chain (a stablecoin, a wrapped asset, an exchange token) does not count.
+- **Decided by:** the maintainer ("Top 50 chains", then the CoinMarketCap source). Plan D11b.
+- **Why:** the maintainer asked to add more chains from a ranking source.
+- **Alternatives considered:** top 30; top 100.
+- **Status:** on 2026-12-12 the maintainer chose to do the rank column first ("only step one"); adding the missing top-50 chains is a later batch.
+
+### D12 — A Smart-contract wallets category (2026-12-10)
+
+- **Decision:** a new category "Smart-contract wallets": Safe always listed, plus at most seven other smart-contract or account-abstraction wallets with a primary source on post-quantum. Its intro says why their path differs: the contract can verify a post-quantum signature before the chain adds one.
+- **Decided by:** the maintainer ("New category"); the cap was an assistant default, accepted. Plan D12.
+- **Why:** the maintainer asked for Safe and other smart wallets.
+- **Alternatives considered:** a place inside Software wallets.
+
+### D24 — The ranking comes last (2026-12-10)
+
+- **Decision:** everything that needs CoinMarketCap data runs as the last phase, so the site could be built, checked and pushed unranked first.
+- **Decided by:** the maintainer. Plan D24.
+- **Why:** private reason, not recorded here.
+
+### D28 — The rank script lives outside the repository (2026-12-11)
+
+- **Decision:** the script that turns CoinMarketCap listings into the rank file left the repository, with its fixture and two tests. The repository keeps the rank-file format rule and the checks that no market data is committed.
+- **Decided by:** the maintainer, from the recommended option. Plan D28.
+- **Why:** private reason, not recorded here.
+
+### D29 — A page on what the classical schemes rest on (2026-12-11)
+
+- **Decision:** an "assumptions" page under the algorithms compares the classical schemes (ECDSA, RSA, BN254 and others): what each rests on, the designed level, the best published estimates, known pitfalls and what a break exposes. Columns that were our own judgments ("safe until", status flags) were dropped.
+- **Decided by:** the maintainer asked for the page and chose its own page over a section. Plan D29 and D30.
+- **Why:** the maintainer asked for a page on "the current state of weakness/supposition regarding current security algorithms: ecdsa, rsa, bn254".
+- **Alternatives considered:** a section of the algorithms index.
+
+### D31 — A Privacy protocols category (2026-12-11)
+
+- **Decision:** a "Privacy protocols" category with two layers, soundness and privacy (Tornado Cash, RAILGUN, Privacy Pools, Privacy Boost, Privacy Cash, Tacit, The Interfold). Privacy chains such as Aztec and Zama stay on Blockchains, cross-linked. Rows are chosen by usage and post-quantum relevance; usage figures only choose and are never shown. Umbra and stealth addresses get a gap line, no row.
+- **Decided by:** the maintainer asked for the category and chose placement, selection and the Umbra option. Plan D31 and D32.
+- **Why:** the maintainer asked to add privacy protocols, focusing on the most used ones.
+- **Alternatives considered:** moving privacy chains into the new category; a row for Umbra.
+
+### D33 — Security firms: references, no page (2026-12-11)
+
+- **Decision:** security firms appear only through their own post-quantum work (research, tool, audit, finding on post-quantum code, migration guidance), as timeline entries and references, with no page of their own. Explainers and service announcements do not count.
+- **Decided by:** the maintainer ("Own PQ work"). Plan D33.
+- **Why:** the maintainer: add them "only if they bring something".
+
+### D34 — A Quantum computers page (2026-12-11)
+
+- **Decision:** a top-level "Quantum computers" page in the navigation: hardware milestones, falling resource estimates for RSA-2048 and 256-bit elliptic curves, and expert surveys against official deadlines, in tables only. Each estimate keeps its paper's own error model; our own comparisons were dropped.
+- **Decided by:** the maintainer asked for the section and chose a top-level page with tables only. Plan D34.
+- **Why:** the maintainer asked for a section on the current state of quantum computers.
+- **Alternatives considered:** a Learn lesson; a static chart of qubit estimates by year.
+
+### D36 — Timeline periods (2026-12-11)
+
+- **Decision:** the timeline gets the periods "Before 2025" (relevant history only), "2025" and "January–June 2026", next to the existing month groups. Each drafted event was re-checked against its source.
+- **Decided by:** the maintainer asked for it; the rendering was an assistant default, accepted. Plan D36.
+- **Why:** the maintainer asked for sections for 2025, for January to June 2026, and for relevant events before 2025.
+
+### D37 — Signature sizes compared (2026-12-11)
+
+- **Decision:** one table on the algorithms index compares public key and signature sizes, from structured data shared with each algorithm page. Hash-based schemes show only the parameter sets the chains on the site use. Sizes not printed in a standard say so rather than show a figure of our own. A "Key exchange (KEM) sizes" table was added on 2026-12-12.
+- **Decided by:** the maintainer asked for the table and chose the parameter sets; the layout and the KEM table were the assistant's proposals, accepted. Plan D37.
+- **Why:** the maintainer asked for "a comparison table of the different signature size", then asked whether key sizes were covered.
+- **Alternatives considered:** every SP 800-208 parameter set.
+
+### D41 — Infrastructure and Chain support columns (2026-12-11)
+
+- **Decision:** provider categories get two layers. Infrastructure: the post-quantum cryptography the product itself offers or uses (HSM firmware, MPC protocols, key management, backups, TLS). Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions. A key-technology label (HSM, MPC, both, not disclosed) comes only from the provider's own source.
+- **Decided by:** the maintainer, from the recommended option; built in version 3 at the maintainer's choice. Plan D41.
+- **Why:** a single column could not tell a provider with a proof of concept from one that runs a post-quantum chain in production.
+- **Alternatives considered:** a stage tag on the single column; splitting only the partial level.
+
+### D43 — A Centralised exchanges category (2026-12-11)
+
+- **Decision:** a "Centralised exchanges" category with the same two columns as custody ([D41](#d41--infrastructure-and-chain-support-columns-2026-12-11)), built from the exchanges' own blogs and documentation first. The same renderer serves custody, MPC, HSM and KMS, enclaves and exchanges.
+- **Decided by:** the maintainer chose the two columns. Plan D43 and D50.
+- **Why:** not recorded.
+- **Alternatives considered:** a single status column.
+
+### D44 — Exchanges chosen from DefiLlama's CEX list (2026-12-11)
+
+- **Decision:** about 15 of the largest exchanges plus any exchange with published post-quantum work. The ranking only selects and is never shown; the selection record stays outside the site.
+- **Decided by:** the maintainer. Plan D44, amended the same day.
+- **Why:** CoinMarketCap's exchange ranking, the first choice, turned out not to be usable.
+- **Alternatives considered:** CoinMarketCap's exchange ranking (chosen first); CoinMarketCap's exchange map ordered by volume; a hand list; leaving exchanges out.
+
+### D45 — Coinbase in both categories (2026-12-11)
+
+- **Decision:** Coinbase gets a row on the exchanges page and Coinbase Custody keeps its custody row, each linking the other. A fact is stated in one row only.
+- **Decided by:** the maintainer, from the recommended option. Plan D45.
+- **Why:** Coinbase is both an exchange and a custodian.
+- **Alternatives considered:** Coinbase only in custody, with a gap line on the exchanges page.
+
+### D47 — Custody split into three categories (2026-12-11)
+
+- **Decision:** the custody page becomes Custody providers, MPC & wallet infrastructure, and HSMs & cloud KMS. Firms that fit two groups were assigned as proposed: Fireblocks to MPC & wallet infrastructure; BitGo and Taurus to Custody providers.
+- **Decided by:** the maintainer. Plan D47.
+- **Why:** the maintainer: custody providers "should have their own category".
+- **Alternatives considered:** Fireblocks and Taurus both in MPC; a row in each group for the three firms.
+
+### D48 — Secure enclaves and secure elements (2026-12-11)
+
+- **Decision:** a category for trusted execution environments and secure elements: those the site's other rows name, plus the major vendors, about 12 to 14 rows: Intel, AMD, Arm, AWS Nitro, Apple, Google Cloud and Azure; Infineon, NXP, STMicroelectronics and Microchip. One layer, Infrastructure; chain support n/a.
+- **Decided by:** the maintainer. Plan D48.
+- **Why:** the maintainer asked where secure enclave providers could go.
+- **Alternatives considered:** only the enclaves the site's rows name; a wider list of about 20.
+
+### D49 — Custody depends on post-quantum HSMs and MPC (2026-12-11)
+
+- **Decision:** the custody intro states, from sources that say it, that HSM signing needs a post-quantum signature in the HSM firmware and MPC signing needs a threshold protocol for each post-quantum signature family. It cites NIST's threshold call (IR 8214C). Gap lines give counts computed from the data.
+- **Decided by:** the maintainer raised the point; the wording was the assistant's, reviewed. Plan D49.
+- **Why:** the maintainer: custodians that rely on HSMs need HSMs that support post-quantum algorithms, and with MPC "you need to have a MPC protocol for post quantum algorithm".
+
+### D53 — What each algorithm is used for (2026-12-11)
+
+- **Decision:** in provider categories, a structured list says for each algorithm its purpose (transaction signing, key exchange, encryption of data or backups, key wrapping, firmware signing, attestation, key generation in an HSM, or "purpose not stated"), its status and its references. Chains keep their layers, which already say what each algorithm protects.
+- **Decided by:** the maintainer raised the problem; the fixed vocabulary was the assistant's proposal, accepted. Plan D53.
+- **Why:** the maintainer: for Taurus "it is not clear for what these algorithms are used, same confusion for other providers".
+
+### D86 — Hong Kong guidance (2026-12-11)
+
+- **Decision:** the guidance page adds the Hong Kong Monetary Authority (banks) and the Digital Policy Office (government). The 2030 HKMA date is a readiness target, not a migration deadline; HKCERT appears as advice only.
+- **Decided by:** the maintainer asked for Hong Kong.
+- **Why:** not recorded beyond the request ("could be nice to add Hong Kong").
+
+### D87 — Entries added at the maintainer's request (2026-12-11)
+
+- **Decision:** rows added on request are researched from primary sources like the others and may land at none with the search date. Added this way: Coinbase Smart Wallet, ZenGo, the PQ1 hardware wallet, Bitpanda (exchange and custody), THORChain, Privy, Tempo. Cake Wallet was researched and then deferred.
+- **Decided by:** the maintainer, for each row.
+- **Why:** each was the maintainer's request; for Cake Wallet, "Don't do cake wallet for the moment", with no reason recorded.
+
+### D88 — TEE as a key technology (2026-12-12)
+
+- **Decision:** the key-technology label gains "TEE (secure enclave)" and the combined "MPC + TEE". Privy uses TEE; Silence Laboratories, Crypto.com and Bybit use MPC + TEE, as their own sources state.
+- **Decided by:** the maintainer.
+- **Why:** Privy's keys are split and rebuilt only inside an enclave, which is neither MPC nor an HSM, and three other rows' sources say their MPC runs inside enclaves.
+
+### D89 — Permissioned ledgers; Canton stays on Blockchains (2026-12-12)
+
+- **Decision:** a "Permissioned ledgers" page holds Hyperledger Besu and Corda. Canton stays on Blockchains, and the new page links its row. Hyperledger Fabric and GoQuorum are listed as "not yet assessed", with no level.
+- **Decided by:** the maintainer chose the page and its name, then decided that Canton stays on Blockchains.
+- **Why:** the maintainer asked whether Besu and Corda were "private blockchains (not to confuse with privacy)"; "Permissioned" avoids the confusion. Canton Network calls itself a public layer 1.
+- **Alternatives considered:** moving Canton to the new page (chosen first); rows for Besu and Corda on Blockchains.
+
+### D90 — Staking, new chains and gaps from the first external review (2026-12-12)
+
+- **Decision:** a "Staking & restaking" category with Lido, EigenLayer and Babylon, and the chains Celestia, Injective and Linea; Ink was added in the same batch. Four new groups of gaps: exposed and dormant coins with harvest-now-decrypt-later privacy; stateful and non-NIST signatures versus HSMs; key derivation and enclave attestation; published contingencies and a regulator's deadline. The review's small fixes were applied.
+- **Decided by:** the maintainer, choosing among the review's proposals.
+- **Why:** the review proposed them, and the gaps were buildable from sources the site already cited.
+- **Alternatives considered:** the hardware-wallet backup gap was left out, since no search was done for it.
+
+### D91 — Second external review: data points (2026-12-13)
+
+- **Decision:** Hyperliquid stays none, with the reason in the cell (a stated priority with no scheme or component). Avalanche consensus stays none: the Warp messages whose BLS signatures would be replaced are not block consensus. New gaps are added only from primary sources. The admin-keys gap is skipped. The seven HSM or KMS vendors and fifteen custodians it suggests are researched in a separate run.
+- **Decided by:** the maintainer, accepting the assistant's recommendations ("good for all point").
+- **Why:** the admin-keys gap had only a homepage as its source. The vendor and custodian candidates came with no sources, so each needs its own research.
+
+### D108 — HSM, KMS and custodian rows from the second review (2026-12-13)
+
+- **Decision:** five rows join the HSMs and cloud KMS page and seven join Custody providers, each built from the vendor's own sources:
+  - Marvell LiquidSecurity, in production: a FIPS 140-3 certificate lists ML-DSA and ML-KEM;
+  - IBM Crypto Express, in production: public documentation for a released product;
+  - Alibaba Cloud KMS, testing: a beta module sold only in mainland China;
+  - HashiCorp Vault, in production: listed as key management software, not an HSM;
+  - Oracle OCI Vault: none;
+  - custodians: Ripple Custody (infrastructure none, chain support research), and Fidelity Digital Assets, Sygnum, BNY, AMINA, Zodia Custody and Komainu, all none.
+- **Decided by:** the maintainer approved researching the review's candidates; the levels are the assistant's reading of each vendor's sources under the site's rules, to be checked by the maintainer.
+- **Why:** the review named the candidates without sources, so each row needed its own research before it could appear.
+- **Alternatives considered:** not added yet:
+  - Eviden Trustway Proteccio and YubiHSM 2: the only detailed sources are brochures or release notes not read, and downloading them needs the maintainer's approval;
+  - Hex Trust, Cobo, Ceffu, Liminal, Utila and Cordial Systems: not researched within the page budget;
+  - Gemini and Kraken: already on the Exchanges page.
+
+### D109 — Two corrections found while checking the review's sources (2026-12-13)
+
+- **Decision:** the Monero row no longer says the roadmap calls Jamtis post-quantum. The Aztec detail now quotes Aztec's October post for its "by default" claim about harvest-now-decrypt-later.
+- **Decided by:** assistant, as a source correction.
+- **Why:** the live Monero roadmap lists "Seraphis codebase & Jamtis" as upcoming and never uses the words post-quantum; Jamtis's post-quantum privacy comes from its author's own specification. The Aztec wording came from a different post than the one cited.
+
+### D110 — RedJubjub and RedPallas join the closed list of algorithms (2026-12-13)
+
+- **Decision:** the two RedDSA signatures get algorithm pages and assumption rows, and Zcash's "signatures today" lists them next to ECDSA.
+- **Decided by:** the maintainer approved the review point; adding to the closed list is a plan change, recorded here.
+- **Why:** Zcash's shielded Sapling and Orchard spends are authorised with them, so a row that showed only ECDSA was incomplete.
+
+### D111 — A row with no checked channel leaves the field out (2026-12-13)
+
+- **Decision:** a new row gets an X handle or blog link only when one was checked; otherwise the `channels` field is left out, as for Bitpanda Enterprise.
+- **Decided by:** assistant default.
+- **Why:** a guessed handle could point readers to the wrong account.
+
+## Design, accessibility and theme
+
+### D92 — A status is a shape and a word, never colour alone (2026-12-09)
+
+- **Decision:** every status badge shows a shape and a word as well as a colour.
+- **Decided by:** assistant default, accepted. First plan, D17.
+- **Why:** a reader who cannot tell the colours apart must still read the status.
+
+### D93 — "?" help as a native popover (2026-12-09)
+
+- **Decision:** a "?" next to a term opens a one-sentence definition in a native HTML popover, on click, tap or Enter, and falls back to a link to the term's entry. No script is needed.
+- **Decided by:** the maintainer asked for "?" help; the mechanism was an assistant default, accepted. First plan, D6.
+- **Why:** it must work with the keyboard and without JavaScript.
+
+### D94 — Author links as plain links (2026-12-09)
+
+- **Decision:** the header or footer and the About page link the author's X and LinkedIn profiles as plain links, with no icon font and no embed.
+- **Decided by:** the maintainer asked for the links; the form was an assistant default, accepted. First plan, D9.
+- **Why:** an embed or an icon font would load content from another host ([D96](#d96--privacy-by-construction-2026-12-09)).
+- **Status:** the GitHub profile joined them with [D42](#d42--the-footer-links-the-authors-github-profile-2026-12-11).
+
+### D3 — A search page (2026-12-10)
+
+- **Decision:** a search page in the main navigation. Without JavaScript it lists every entry with its link; the local script filters that list in place. No index file, no fetch, no form.
+- **Decided by:** the maintainer asked for a search bar; the design was an assistant default, accepted. Plan D3.
+- **Why:** the page must work without the script and without any request ([D2](#d2--one-small-local-script-2026-12-10)).
+
+### D4 — Sortable tables (2026-12-10)
+
+- **Decision:** the chains table loads in rank order and every other status table by name. The rank, name, layer and next-milestone headings sort the table, showing the order with an arrow and a word. Rows carry ids so links can land on a row.
+- **Decided by:** the maintainer asked to order by market cap "with the possibility to order by name or any other field relevant"; the design was an assistant default, accepted. Plan D4.
+- **Why:** the maintainer's request; the arrow and the word follow [D92](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09).
+
+### D6 — Links to other sites open in a new tab (2026-12-10)
+
+- **Decision:** every link to another host opens in a new tab, with a visible "↗" and a hidden "(opens in a new tab)" for screen readers, and asks the browser to send no referrer.
+- **Decided by:** assistant default from the maintainer's request, accepted. Plan D6.
+- **Why:** the maintainer: "better if hypertext when clicked open a new tab".
+
+### D14 — Plain layout, checked for colour blindness (2026-12-10)
+
+- **Decision:** the plain layout stays. The status palette is checked in light and dark mode under deuteranopia, protanopia and tritanopia, keeping shape and word on every badge. Long intros become lists. Only readability fixes, each shown with a before and after screenshot.
+- **Decided by:** assistant default from the maintainer's request, accepted. Plan D14.
+- **Why:** the maintainer asked to keep the design sober and "suitable for daltonian too".
+- **Alternatives considered:** a new visual identity (a non-goal of the plan).
+
+### D20 — Logo and favicon (2026-12-10)
+
+- **Decision:** the author's logo, resized once and committed, is the favicon and appears small beside the title in the header, linking to the author's blog.
+- **Decided by:** the maintainer; the resizing tool and the placement were an assistant default, accepted. Plan D20.
+- **Why:** the maintainer asked for the logo to be shown small.
+
+### D42 — The footer links the author's GitHub profile (2026-12-11)
+
+- **Decision:** the footer and the About page link the author's GitHub profile, not the repository.
+- **Decided by:** the maintainer. Plan D42.
+- **Why:** the maintainer: "I would finally prefer to put the link toward my profile on github (and not the project)".
+- **Status:** supersedes the footer link to the repository added the same day.
+
+### D46 — Social links stay text, no logos (2026-12-11)
+
+- **Decision:** the X, LinkedIn and GitHub links stay text links with the new-tab arrow. No brand logo was downloaded or used.
+- **Decided by:** the maintainer, who first chose logos and then reversed it ("None: keep text links").
+- **Why:** not recorded. The brand toolkits bind whoever downloads them to their terms, and LinkedIn's guidelines restrict how its logo is combined with words.
+- **Alternatives considered:** logos in the footer, logo and text on About (chosen first).
+
+### D55 — Diagrams as static SVG (2026-12-11)
+
+- **Decision:** diagrams are written in PlantUML, rendered by hand to static SVG and committed; the build only copies them. Each has a caption, a text description and the references it restates, and is reviewed for its cryptography. Groups: algorithm structures, migration paths, chain-specific flows, and custody dependencies if relevant and readable.
+- **Decided by:** the maintainer (the diagrams, the four groups, timing after version 3). Plan D55.
+- **Why:** no JavaScript, no request to another host and an unchanged CSP. The switch from Mermaid to PlantUML: private reason, not recorded here.
+- **Alternatives considered:** Mermaid (chosen first, the same day).
+
+### D60 — Short paragraphs, everywhere (2026-12-11)
+
+- **Decision:** one idea per paragraph, at most about three sentences or 60 words; parallel items become a lead sentence and bullets. A test fails on any paragraph of the built site over 80 words. Rewrapping changes no wording, citation or level.
+- **Decided by:** the maintainer. Plan D60.
+- **Why:** the maintainer asked for shorter paragraphs in the first feedback; only the bridges intro had been changed, so the maintainer repeated the request with the oracles intro as the example.
+
+### D95 — An optional theme menu (2026-12-13)
+
+- **Decision:** a theme menu with Auto, Light and Dark. Auto follows the system setting, as before, and stores nothing. Light or Dark is kept in the browser under the single key `pq-theme`; choosing Auto again deletes it. The Privacy page says so.
+- **Decided by:** the maintainer ("1 but keep the automatically switching").
+- **Why:** the maintainer asked for an optional dark mode, and a choice that is not remembered would reset on every page.
+- **Alternatives considered:** not remembering the choice; keeping the automatic mode only.
+- **Status:** narrows the no-storage rule of [D96](#d96--privacy-by-construction-2026-12-09) to this one key.
+
+## Privacy and security of the site
+
+### D96 — Privacy by construction (2026-12-09)
+
+- **Decision:** no cookies, no browser storage, no analytics, no comment section, no form, system fonts only and no request to another host. A Content Security Policy in every page blocks anything else. A Privacy page says that GitHub Pages logs visitors' IP addresses for security.
+- **Decided by:** the maintainer asked for no cookies, GDPR compliance and no comment section; the technical rules were an assistant default, accepted. First plan, D2 and its hard rule.
+- **Why:** the maintainer's request.
+- **Status:** the CSP allows the site's own script since [D2](#d2--one-small-local-script-2026-12-10); browser storage allows one key since [D95](#d95--an-optional-theme-menu-2026-12-13). Dark mode, first automatic only, became a menu with [D95](#d95--an-optional-theme-menu-2026-12-13).
+
+### D2 — One small local script (2026-12-10)
+
+- **Decision:** one script served by the site does search and sorting. It makes no network request and stores nothing, every page works without it, and the CSP allows scripts from the site only.
+- **Decided by:** the maintainer ("One small local script"). Plan D2.
+- **Why:** search and sortable tables need JavaScript, and the site ran none before.
+- **Alternatives considered:** no JavaScript at all.
+
+### D40 — No new request from new pages (2026-12-11)
+
+- **Decision:** every page added in version 3 is static HTML from the site's own files, with the CSP unchanged and the static-site check passing.
+- **Decided by:** assistant default, accepted with the version 3 plan. Plan D40.
+- **Why:** the hard rule of [D96](#d96--privacy-by-construction-2026-12-09).
+
+## Build, tests and publishing
+
+### D97 — A Python standard-library generator, docs/ committed (2026-12-09)
+
+- **Decision:** `build.py`, using only the Python standard library, turns the JSON data into `docs/`, which is committed. GitHub Pages serves `docs/` from `main`. No Jekyll, no Node, no GitHub Actions.
+- **Decided by:** the maintainer. First plan, D1.
+- **Why:** not recorded beyond the choice. The plan's guide notes no framework and no build toolchain beyond the standard library.
+- **Alternatives considered:** Jekyll, as on the author's blog; a generator run by GitHub Actions.
+
+### D98 — Hosting, and outward actions confirmed one by one (2026-12-09)
+
+- **Decision:** a new GitHub repository, with Pages from `main` and the `/docs` folder. Creating the repository and each push are confirmed separately by the maintainer.
+- **Decided by:** assistant default, accepted. First plan, D14.
+- **Why:** creating a repository and pushing are outward actions.
+
+### D99 — The data contract (2026-12-09)
+
+- **Decision:** per-category data and reference files with id prefixes, a closed list of level values, `[[ref]]` and `{{term}}` markers in the text, and one loader that validates everything; pages never read the JSON themselves.
+- **Decided by:** assistant default, accepted. First plan, D17.
+- **Why:** one entry point to the data keeps every page consistent, and the build can refuse a broken reference.
+
+### D100 — Freshness and how to update (2026-12-09)
+
+- **Decision:** every entry has an "as of" date, the site shows its snapshot date, and the README has a "How to update" section, rewritten later with where each kind of project publishes.
+- **Decided by:** assistant default, accepted. First plan, D11; plan D17 for the rewrite.
+- **Why:** the maintainer edits one data file and rebuilds, and every page that shows it changes.
+
+### D101 — How the site is tested (2026-12-09)
+
+- **Decision:** `build.py --check`, a unit test suite, a headless check of every page at phone and desktop widths, and a walk of every page in a real browser (the "?" popovers, the keyboard, a phone width, no request to another host). External links are checked on demand only.
+- **Decided by:** the maintainer asked for local tests and a browser walk; the list was an assistant default, accepted. First plan, D12.
+- **Why:** the maintainer's request to test the site locally.
+
+### D102 — Drafts stay out of git (2026-12-09)
+
+- **Decision:** the `draft/` folder (internal drafts and working notes) is ignored by git.
+- **Decided by:** assistant default, accepted. First plan, D18.
+- **Why:** those drafts were written for an internal audience and are not meant for the public repository.
+
+### D19 — docs/ rebuilt as the last commit before a push (2026-12-10)
+
+- **Decision:** `docs/` is rebuilt as a single commit, the last one before each push the maintainer approves, not after each data fix.
+- **Decided by:** assistant default, accepted. Plan D19; first plan, D21 and D26.
+- **Why:** one rebuild per push keeps the published site in step with the data and avoids intermediate builds.
+
+### D103 — Ranks built locally, published only inside docs/ (2026-12-10)
+
+- **Decision:** the rank file is read locally at build time and the ranks are committed only inside the built `docs/`. The build stops rather than drop the ranks silently.
+- **Decided by:** the maintainer pointed out the constraint; the design followed it.
+- **Why:** the maintainer: "the result of the ranking should be present in the html /docs page before the build". GitHub Pages publishes the committed `docs/` and runs no build, so it cannot call any API.
+
+### D104 — This decision log (2026-12-13)
+
+- **Decision:** every important decision is recorded in `decisions/DECISIONS.md`, in the same change that applies it. The folder is committed but not published: GitHub Pages serves only `docs/`. The rule is in `CLAUDE.md` at the root of the repository.
+- **Decided by:** the maintainer.
+- **Why:** to keep every important decision or choice, and why, with the project.
+
+## Workflow and commits
+
+### D105 — Plan first, stop at each phase (2026-12-09)
+
+- **Decision:** each version starts from a written plan that the maintainer approves; the build starts only on the maintainer's explicit go. Work runs in phases with several builders in parallel, stops after each phase for the maintainer, and ends with a validator (up to three fix rounds), a browser walk and the maintainer's own check before any push.
+- **Decided by:** the maintainer, choosing the recommended options at each plan interview (first plan and plan v2).
+- **Why:** not recorded beyond the choice of options.
+- **Alternatives considered:** running through without stops; a validator after each phase.
+
+### D106 — A cryptography review before the tests (2026-12-10)
+
+- **Decision:** a cryptography review reads the site's crypto facts after each build phase. Wrong or misleading findings are fixed before the tests, in a short fix phase when they are more than a small fix.
+- **Decided by:** assistant default, accepted. First plan, D5 and D24; plan D22.
+- **Why:** the first review found 2 wrong and 5 misleading statements.
+
+### D18 — Commits: unsigned by the assistant, signed by the maintainer (2026-12-10)
+
+- **Decision:** the assistant makes small fixes directly and commits them unsigned, with no AI attribution line. The maintainer re-signs every commit and pushes. No push, merge to `main` or deploy without the maintainer's yes for that action.
+- **Decided by:** the maintainer ("you can commit yourself but at the end I will sign all commit myself"; "no claude" attribution). Plan D18; first plan, D28.
+- **Why:** dispatching each small fix to a builder cost more than the fix; the maintainer keeps control of what is published and signed.
+
+### D25 — Commit signing off for the whole repository (2026-12-11)
+
+- **Decision:** during a build run, unsigned commits are allowed in the whole repository, not only in the builders' own copies; the maintainer re-signs the branch at the close.
+- **Decided by:** the maintainer ("Whole repository"). Plan D25.
+- **Why:** the builders cannot sign commits.
+- **Alternatives considered:** unsigned commits only in the builders' own copies.
+
+### D26 — Test edits: counts and fixtures need no question (2026-12-11)
+
+- **Decision:** a test edit that only updates expected counts or fixtures to match the data or an approved decision needs no question. An edit that removes, skips or weakens an assertion goes to the maintainer with its diff and its reason.
+- **Decided by:** the maintainer ("Approve + standing rule"). Plan D26.
+- **Why:** five mechanical test edits in a row had each waited hours for an answer.
+
+### D107 — Ship version 2 before version 3 (2026-12-11)
+
+- **Decision:** version 2 was pushed first; version 3 started from the pushed branch, with its own plan, approval and checks.
+- **Decided by:** the maintainer ("Push v2 first, then v3").
+- **Why:** not recorded.
+- **Alternatives considered:** folding the new content into the version 2 run.
