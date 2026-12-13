@@ -10,6 +10,7 @@ from pathlib import Path
 
 import build
 from pqsite import checks
+from pqsite.render.sitemap import page_url
 
 CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{checks.SITE_CONTENT_SECURITY_POLICY}">'
 REFERRER_META = '<meta name="referrer" content="no-referrer">'
@@ -19,6 +20,9 @@ def page_html(body: str = "<p>clean</p>", head: str | None = None) -> str:
     """A minimal page that passes every check, with `body` inside and `head` replacing the default meta tags."""
     head = f"{CSP_META}\n{REFERRER_META}" if head is None else head
     return f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">{head}<title>t</title></head>\n<body>{body}</body></html>\n'
+
+
+SITEMAP_TEMPLATE = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{}</urlset>'
 
 
 class OutputChecksTest(unittest.TestCase):
@@ -55,6 +59,8 @@ class OutputChecksTest(unittest.TestCase):
         )
         self.write("index.html", page_html(body))
         self.write("style.css", "body { color: black; }\n")
+        self.write("sitemap.xml", SITEMAP_TEMPLATE.format("".join(
+            f"<url><loc>{page_url(page)}</loc></url>" for page in ("index.html", "other.html"))))
         self.assertEqual(checks.run(self.out_dir), [])
 
     # --- resources loaded from another host ---------------------------------------------------

@@ -119,6 +119,7 @@ Each entry says who decided:
   - [D19 — docs/ rebuilt as the last commit before a push (2026-12-10)](#d19--docs-rebuilt-as-the-last-commit-before-a-push-2026-12-10)
   - [D103 — Ranks built locally, published only inside docs/ (2026-12-10)](#d103--ranks-built-locally-published-only-inside-docs-2026-12-10)
   - [D104 — This decision log (2026-12-13)](#d104--this-decision-log-2026-12-13)
+  - [D115 — A sitemap for search engines, written by the build (2026-12-13)](#d115--a-sitemap-for-search-engines-written-by-the-build-2026-12-13)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -810,6 +811,18 @@ Each entry says who decided:
 - **Decision:** every important decision is recorded in `decisions/DECISIONS.md`, in the same change that applies it. The folder is committed but not published: GitHub Pages serves only `docs/`. The rule is in `CLAUDE.md` at the root of the repository.
 - **Decided by:** the maintainer.
 - **Why:** to keep every important decision or choice, and why, with the project.
+
+### D115 — A sitemap for search engines, written by the build (2026-12-13)
+
+- **Decision:** the build writes `docs/sitemap.xml`, with one entry per HTML page at its public address, `https://rya-sge.github.io/post-quantum-migration/`. The output checks fail when the sitemap misses a built page, lists one twice, or lists a page that was not built. `CLAUDE.md` tells contributors to rebuild when a page is added, removed or updated.
+- `<lastmod>` comes only from the data: a category page takes the newest `as_of` of the category and its rows. Pages without such a date get no `<lastmod>`, rather than the build date.
+- No `robots.txt` is shipped: search engines read it only at the root of a host, and this site is served from a folder of `rya-sge.github.io`. The sitemap has to be submitted to the search engines' webmaster tools instead.
+- **Decided by:** the maintainer asked for a sitemap for search engines and for the `CLAUDE.md` rule. Generating it in the build, the check, the `<lastmod>` rule and leaving out `robots.txt` are assistant defaults.
+- **Why:** a sitemap kept by hand drifts from the pages; one written by the build cannot. Search engines ignore `<lastmod>` once it proves unreliable, and a build date would change on every rebuild even when nothing on the page changed.
+- **Alternatives considered:**
+  - a hand-kept sitemap, checked by a test;
+  - `<lastmod>` from the build date, or from the last git commit that touched the page;
+  - a `robots.txt` in `docs/`, which search engines would not read there.
 
 ## Workflow and commits
 

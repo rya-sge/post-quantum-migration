@@ -225,7 +225,9 @@ python3 -I build.py
 ```
 
 This empties and rewrites `docs/`, then checks the result: internal links,
-the CSP meta tag, and no request to another host. To build elsewhere for a
+the CSP meta tag, no request to another host, and `docs/sitemap.xml`, which
+the build writes from the pages it built and which must list each of them
+once. To build elsewhere for a
 look, pass `--out <folder>`. To preview it locally:
 
 ```bash

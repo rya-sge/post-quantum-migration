@@ -116,6 +116,22 @@ def run(out_dir: Path) -> list[Problem]:
         problems += _check_page(relative, parsed, pages, out_dir)
     for path in sorted(out_dir.rglob("*")):
         problems += _check_shipped_file(path, out_dir)
+    problems += _check_sitemap(out_dir, set(pages))
+    return problems
+
+
+def _check_sitemap(out_dir: Path, pages: set[str]) -> list[Problem]:
+    """`sitemap.xml` lists every HTML page once and nothing else (D115)."""
+    from .render.sitemap import SITEMAP_NAME, page_url
+
+    sitemap = out_dir / SITEMAP_NAME
+    if not sitemap.is_file():
+        return [error(SITEMAP_NAME, "missing: the build writes it after the pages")]
+    listed = re.findall(r"<loc>([^<]*)</loc>", sitemap.read_text(encoding="utf-8"))
+    expected = {page_url(page) for page in pages}
+    problems = [error(SITEMAP_NAME, f"listed twice: {url}") for url in sorted({u for u in listed if listed.count(u) > 1})]
+    problems += [error(SITEMAP_NAME, f"page missing from the sitemap: {url}") for url in sorted(expected - set(listed))]
+    problems += [error(SITEMAP_NAME, f"lists a page that was not built: {url}") for url in sorted(set(listed) - expected)]
     return problems
 
 

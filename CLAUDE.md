@@ -1,5 +1,15 @@
 # Working on this repository
 
+## Sitemap: keep `docs/sitemap.xml` in step with the pages
+
+`docs/sitemap.xml` tells search engines which pages the site has (D115). `build.py` writes it from the pages it builds, so never edit it by hand.
+
+- **A page added or removed** (a category, an algorithm page, a lesson, a static page): rebuild `docs/` in the same change, so the sitemap gains or loses that URL. The build fails if the sitemap and the pages disagree.
+- **A page updated:** the sitemap's `<lastmod>` comes from the data, never from the build date. A category page takes the newest `as_of` of the category and its rows, so update `as_of` when you change a row. Other pages have no `<lastmod>`.
+- **A page that should not be indexed:** leave it out in `pqsite/render/sitemap.py` with a reason, and record the choice as a decision.
+- **The site moves** (another repository name or a custom domain): change `SITE_URL` in `pqsite/render/sitemap.py`.
+- After a rebuild, check that `docs/sitemap.xml` is in the commit with the pages.
+
 ## Decisions: record every important one
 
 Every important decision or choice made for this project goes into `decisions/DECISIONS.md`, in the same change that applies it. This covers decisions taken by the maintainer, choices made in a review, and defaults proposed by an assistant and accepted.
