@@ -60,8 +60,9 @@ A Content Security Policy in every page tells your browser to block anything els
 <p>The pages run two small scripts, served by this site. Neither makes a network request, and every page reads
 and works without them.</p>
 <ul>
-<li><code>site.js</code> filters the list on the search page and sorts the status tables when you click a
-heading. It stores nothing.</li>
+<li><code>site.js</code> filters the list on the search page, sorts the status tables when you click a
+heading, and shows one group of rows when you pick a "Show only" button. It stores nothing: a chosen group is
+kept only in the page address (<code>#show-privacy</code>, for example), so you can link to it.</li>
 <li><code>theme.js</code> adds the theme menu at the top of each page.</li>
 </ul>
 <h2 id="theme">The theme menu</h2>

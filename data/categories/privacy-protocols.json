@@ -38,6 +38,10 @@
       {
         "category": "chains",
         "entry": "aleo"
+      },
+      {
+        "category": "chains",
+        "entry": "abelian"
       }
     ]
   },

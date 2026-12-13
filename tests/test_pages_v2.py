@@ -25,7 +25,7 @@ FAVICON_FILES = ("favicon.ico", "favicon-48.png", "favicon-192.png")
 TITLE_TAG = re.compile(r"<title>(.*?)</title>", re.S)
 ID_ATTR = re.compile(r'\sid="([^"]+)"')
 SEARCH_LINK = re.compile(r'<li data-search="[^"]*"><a href="([^"]+)">')
-ROW_ID = re.compile(r'<tr id="row-([^"]+)">')
+ROW_ID = re.compile(r'<tr id="row-([^"]+)"[ >]')
 NAME_SORT = re.compile(r'<th scope="row" data-sort="([^"]*)">')
 ICON_HREF = re.compile(r'<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"')
 
@@ -39,7 +39,7 @@ def render_all(site: sitedata.Site) -> dict[str, str]:
 
 def chains_table(chains_html: str) -> str:
     """The status table of a category page (the first table on it)."""
-    start = chains_html.index('<table class="status-table">')
+    start = chains_html.index('<table class="status-table"')
     return chains_html[start:chains_html.index("</table>", start)]
 
 
