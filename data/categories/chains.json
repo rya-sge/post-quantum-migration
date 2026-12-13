@@ -971,7 +971,9 @@
         "hash-based-proofs"
       ],
       "today": [
-        "ecdsa-stark-curve"
+        "ecdsa-stark-curve",
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
       ],
       "params": "Falcon-512 (smart accounts, tested); hash-based Starknet L1 (proposed)",
       "milestone": {
@@ -983,7 +985,7 @@
       },
       "details": [
         {
-          "text": "StarkWare roadmap (30 Jun 2026): {{stark}} proofs are hash-based (already post-quantum); phase 1 replaces Pedersen hashing with BLAKE2 and adds post-quantum consensus signatures (e.g. {{fn-dsa|Falcon-512}}); phase 2 brings migration tools for existing contracts; phase 3 depends on Ethereum [[CH-038]]",
+          "text": "StarkWare roadmap (30 Jun 2026): {{stark}} proofs are hash-based; phase 1 adds post-quantum consensus signatures (e.g. {{fn-dsa|Falcon-512}}); phase 2 brings migration tools for existing contracts; phase 3 depends on Ethereum [[CH-038]]",
           "refs": [
             "CH-038"
           ]
@@ -1005,9 +1007,36 @@
           "refs": [
             "CH-147"
           ]
+        },
+        {
+          "text": "Hashes: v0.14.1 (Dec 2025) moved compiled class hashes from Poseidon to Blake2s, to make proving with S-two cheaper [[CH-630]]. The state tries are still hashed with Pedersen, an elliptic-curve hash on the STARK curve [[CH-631]]",
+          "refs": [
+            "CH-630",
+            "CH-631"
+          ]
+        },
+        {
+          "text": "Besides the STARK-curve {{ecdsa|ECDSA}} used by convention, accounts can verify secp256k1 and secp256r1 (P-256, since v0.12.3) signatures through syscalls [[CH-632]], for Ethereum-style keys or passkeys [[CH-636]]",
+          "refs": [
+            "CH-632",
+            "CH-636"
+          ]
+        },
+        {
+          "text": "A post-quantum account must fit its signature check in the limits of `__validate__`: at most 1,000,000 Cairo steps and 100,000,000 gas, with no calls to external contracts [[CH-633]]",
+          "refs": [
+            "CH-633"
+          ]
+        },
+        {
+          "text": "SNIP-32 (Draft, July 2025) proposes a syscall exposing the Keccak-f[1600] permutation, so that SHAKE, and with it Falcon and other NIST post-quantum signatures, becomes affordable in Cairo [[CH-634]]. It is the only SNIP that names post-quantum cryptography [[CH-635]]",
+          "refs": [
+            "CH-634",
+            "CH-635"
+          ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-13"
     },
     {
       "id": "tron",
@@ -4498,6 +4527,550 @@
         {
           "category": "chains",
           "id": "avalanche"
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "mantle",
+      "name": "Mantle",
+      "url": "https://www.mantle.xyz",
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "User accounts are Ethereum accounts ({{ecdsa}}, secp256k1) on an OP Stack adaptation [[CH-600]]. A media report describes a four-phase Mantle roadmap for its upgrade-signing keys and post-quantum signature tests on Mantle Sepolia [[CH-603]]; no Mantle post-quantum source found (searched 2026-12-13)",
+          "refs": [
+            "CH-600",
+            "CH-603"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "The sequencer, batcher and proposer sign with op-service signers; the AWS KMS signer accepts only a secp256k1 key [[CH-601]] [[CH-602]]. No Mantle post-quantum plan for these keys found (searched 2026-12-13)",
+          "refs": [
+            "CH-601",
+            "CH-602"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Mantle V2 adapts the OP Stack (forks Canyon through Jovian with the Arsia upgrade), uses EigenDA for data availability and MNT as its gas token [[CH-600]]",
+          "refs": [
+            "CH-600"
+          ]
+        },
+        {
+          "text": "Its operational signers can use a local key, a remote signer or an AWS KMS key; the KMS signer signs Ethereum digests with a secp256k1 key and refuses any other key spec (ECC_SECG_P256K1) [[CH-601]] [[CH-602]]",
+          "refs": [
+            "CH-601",
+            "CH-602"
+          ]
+        },
+        {
+          "text": "KuCoin reports (9 Dec 2026) a four-phase roadmap: key management and rotation, upgrade delays, hybrid classical and post-quantum signers, then post-quantum-only signers, with ML-DSA, SLH-DSA and FN-DSA tests on Mantle Sepolia. It links no Mantle announcement, and none was found, so this row does not count it as a plan [[CH-603]]",
+          "refs": [
+            "CH-603"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "world-chain",
+      "name": "World Chain",
+      "url": "https://world.org",
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "World Chain is built on the OP Stack [[CH-604]]; OP Labs' roadmap deprecates {{ecdsa}} {{eoa|EOAs}} across OP Mainnet and the Superchain by Jan 2036 [[CH-085]]. No World Chain post-quantum plan for accounts found (searched 2026-12-13)",
+          "refs": [
+            "CH-604",
+            "CH-085"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Its Nitro enclave signs proof results with an ephemeral secp256k1 key, and the proposer, challenger and defender sign on L1 with local or KMS keys [[CH-606]]. No post-quantum plan for these keys found (searched 2026-12-13)",
+          "refs": [
+            "CH-606"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "World Chain is \"a blockchain designed for humans\", built on the OP Stack and powered by reth [[CH-604]]",
+          "refs": [
+            "CH-604"
+          ]
+        },
+        {
+          "text": "Release supply chain only, not on-chain: releases can carry an {{ml-dsa|ML-DSA-65}} signature over the release checksums, made with an AWS KMS ML_DSA_65 key and checked with OpenSSL 3.5 [[CH-605]]",
+          "refs": [
+            "CH-605"
+          ]
+        },
+        {
+          "text": "Proofs: the on-chain NitroProofVerifier recovers the enclave's secp256k1 result signer; the SP1 guests commit their outputs without a service wallet [[CH-606]]",
+          "refs": [
+            "CH-606"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "optimism"
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "scroll",
+      "name": "Scroll",
+      "url": "https://scroll.io",
+      "kind": "L2 (zk rollup)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Accounts are the same as Ethereum's [[CH-637]], so {{eoa|EOAs}} sign with secp256k1 {{ecdsa}}; Scroll supports [[std:eip-7702]] and RIP-7212 (P-256 passkeys) since its Euclid upgrade [[CH-607]]. No Scroll post-quantum plan for accounts found (searched 2026-12-13)",
+          "refs": [
+            "CH-637",
+            "CH-607"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Scroll nodes read the authorized L2 block signer from a system config contract on L1 [[CH-607]], and batches are finalized by a PLONK verifier on Ethereum [[CH-608]]. No Scroll post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-607",
+            "CH-608"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The Euclid upgrade moved proving from halo2 circuits to an OpenVM prover and adopted [[std:eip-7702]] and RIP-7212, so users can sign authorizations with passkeys [[CH-607]]",
+          "refs": [
+            "CH-607"
+          ]
+        },
+        {
+          "text": "The finalize transaction sends the public input hash and the validity proof to the PLONK Solidity verifier on Ethereum, a {{snark}} that is not post-quantum [[CH-608]]",
+          "refs": [
+            "CH-608"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "rollup-proofs",
+          "id": "scroll"
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "unichain",
+      "name": "Unichain",
+      "url": "https://www.unichain.org",
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Planned by OP Labs for the whole Superchain: its roadmap deprecates {{ecdsa}} {{eoa|EOAs}} across OP Mainnet and the Superchain by Jan 2036, subject to governance [[CH-085]]; Unichain is an OP Stack L2 in the Superchain [[CH-609]]. No Uniswap post-quantum plan for Unichain accounts found (searched 2026-12-13)",
+          "refs": [
+            "CH-609",
+            "CH-085"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Unichain is a Stage 1 rollup with permissionless fault proofs [[CH-609]]; its L1 contracts include DisputeGameFactory, ProxyAdmin and SuperchainConfig [[CH-610]]. No post-quantum plan for its sequencer, proofs or upgrade keys found (searched 2026-12-13)",
+          "refs": [
+            "CH-609",
+            "CH-610"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Unichain is a DeFi-focused Ethereum L2 built on the OP Stack and part of the Superchain, with 1-second blocks and 200 ms Flashblocks preconfirmations [[CH-609]]",
+          "refs": [
+            "CH-609"
+          ]
+        },
+        {
+          "text": "Unichain's own contracts repository holds its fee distribution system (fee vaults, FeeSplitter, L1Splitter, NetFeeSplitter); it has no signature code and no post-quantum text [[CH-611]]",
+          "refs": [
+            "CH-611"
+          ]
+        },
+        {
+          "text": "The OP Labs roadmap would reach Unichain only through Superchain upgrades [[CH-085]]; Unichain's docs list its L1 contracts on Ethereum but name no proof or key upgrade [[CH-610]]",
+          "refs": [
+            "CH-085",
+            "CH-610"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "optimism"
+        },
+        {
+          "category": "rollup-proofs",
+          "id": "op-stack"
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "plasma",
+      "cmc_id": 36645,
+      "name": "Plasma",
+      "url": "https://www.plasma.org",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "An EVM chain with a Reth-based execution client: contracts and calls behave as on Ethereum mainnet [[CH-613]], so accounts are Ethereum-style secp256k1 {{ecdsa}} accounts (the docs do not name the scheme). No Plasma post-quantum plan for accounts found (searched 2026-12-13)",
+          "refs": [
+            "CH-613"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "PlasmaBFT, a pipelined Fast HotStuff; quorum certificates carry aggregated {{validator}} signatures, whose scheme the docs do not name [[CH-612]]. No post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-612"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Plasma's docs describe PlasmaBFT as \"a pipelined, Rust-based implementation of Fast HotStuff\"; validators vote on blocks and quorum certificates consist of aggregated validator signatures [[CH-612]]",
+          "refs": [
+            "CH-612"
+          ]
+        },
+        {
+          "text": "Execution is a Reth-based client; the docs' roadmap names \"protocol-native account features\" but no signature change [[CH-613]]",
+          "refs": [
+            "CH-613"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "stable",
+      "name": "Stable",
+      "url": "https://www.stable.xyz",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "An account is a standard Ethereum {{eoa|EOA}} (secp256k1 {{ecdsa}}) that can delegate to contract code with [[std:eip-7702]], keeping one address and one private key [[CH-615]]. No Stable post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-615"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "StableBFT, a customized proof-of-stake protocol built on CometBFT, with a planned move to Autobahn [[CH-614]]. The docs name no validator signature scheme and no post-quantum plan (searched 2026-12-13)",
+          "refs": [
+            "CH-614"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Stable's docs: \"StableBFT, a customized PoS consensus protocol built on CometBFT\"; a future StableBFT is to be built on Autobahn [[CH-614]]",
+          "refs": [
+            "CH-614"
+          ]
+        },
+        {
+          "text": "Accounts: [[std:eip-7702]] \"delegates code onto the existing EOA\", with no account migration to unlock smart contract features [[CH-615]]",
+          "refs": [
+            "CH-615"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "provenance",
+      "name": "Provenance Blockchain",
+      "url": "https://provenance.io",
+      "kind": "Cosmos SDK chain (financial services)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Runs a fork of Cosmos SDK v0.53, whose default account keys are secp256k1 [[CH-617]], before the opt-in {{ml-dsa|ML-DSA}} accounts of SDK v0.55 [[CH-029]]. A media report says Figure and Provenance published a phased ML-DSA migration plan [[CH-619]]; no Provenance or Figure source found (searched 2026-12-13)",
+          "refs": [
+            "CH-617",
+            "CH-029",
+            "CH-619"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "CometBFT v0.38 [[CH-616]] with ed25519 {{validator}} consensus keys [[CH-618]], before the ML-DSA validator keys of CometBFT v0.40 [[CH-031]]. No Provenance post-quantum source found (searched 2026-12-13)",
+          "refs": [
+            "CH-616",
+            "CH-618",
+            "CH-031"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Provenance pins CometBFT v0.38.26 [[CH-616]] and replaces the Cosmos SDK with its fork provenance-io/cosmos-sdk v0.53.9-pio-1 [[CH-617]]",
+          "refs": [
+            "CH-616",
+            "CH-617"
+          ]
+        },
+        {
+          "text": "An upgrade handler rotates validators' ed25519 consensus keys; its mainnet entries are still placeholders [[CH-618]]",
+          "refs": [
+            "CH-618"
+          ]
+        },
+        {
+          "text": "Crypto Briefing (9 Dec 2026, from posts by The Block and Cointelegraph) reports a phased plan to move Provenance's keys to {{ml-dsa|ML-DSA}}, needing two-thirds of validator voting power and governance approval; it links no Provenance or Figure document [[CH-619]]",
+          "refs": [
+            "CH-619"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "cosmos"
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "xdc",
+      "cmc_id": 2634,
+      "name": "XDC Network",
+      "url": "https://xinfin.org",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "An EVM chain on a go-ethereum-derived node, with secp256k1 {{ecdsa}} accounts. No post-quantum account change in the XDPoSChain code read (searched 2026-12-13)",
+          "refs": []
+        },
+        "consensus": {
+          "level": "research",
+          "text": "A proof-of-concept branch signs and verifies blocks, votes, quorum certificates and timeouts with {{fn-dsa|Falcon}}, with benchmarks (Jun-Aug 2025), not merged [[CH-622]]. Mainnet XDPoS v2 recovers block, vote and timeout signers with secp256k1 [[CH-620]] [[CH-621]]",
+          "refs": [
+            "CH-622",
+            "CH-620",
+            "CH-621"
+          ]
+        }
+      },
+      "schemes": [
+        "fn-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "Falcon for XDPoS block and vote signatures (proof-of-concept branch)",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "XDPoS v2 recovers each block's validator address from its signature with secp256k1 Ecrecover [[CH-620]], and checks vote and timeout signatures against the masternode list the same way [[CH-621]]",
+          "refs": [
+            "CH-620",
+            "CH-621"
+          ]
+        },
+        {
+          "text": "The poc_falcon branch of XDPoSChain adds a Falcon dependency, signs and verifies blocks with Falcon, and verifies votes, quorum certificates and timeouts with Falcon, with benchmarks against ECDSA; its last commit is from 9 Aug 2025 [[CH-622]]",
+          "refs": [
+            "CH-622"
+          ]
+        },
+        {
+          "text": "XDC's quantum pages on xdc.network were not read: the site's robots.txt disallows all agents (searched 2026-12-13)",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "mantra",
+      "name": "MANTRA",
+      "url": "https://www.mantrachain.io",
+      "kind": "Cosmos SDK chain (real-world assets, EVM)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Keys default to Ethereum-style secp256k1 (EthSecp256k1) [[CH-625]] on a fork of Cosmos SDK v0.53 [[CH-623]], before the opt-in {{ml-dsa|ML-DSA}} accounts of SDK v0.55 [[CH-029]]. No MANTRA post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-625",
+            "CH-623",
+            "CH-029"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "CometBFT v0.38 [[CH-624]], before the ML-DSA validator keys of CometBFT v0.40 [[CH-031]]. No MANTRA post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-624",
+            "CH-031"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "MANTRA replaces the Cosmos SDK with its fork MANTRA-Chain/cosmos-sdk v0.53.9-v8-mantra-1 [[CH-623]] and pins CometBFT v0.38.27 [[CH-624]]",
+          "refs": [
+            "CH-623",
+            "CH-624"
+          ]
+        },
+        {
+          "text": "The node's keyring uses the EthSecp256k1 option, so accounts sign Ethereum-style secp256k1 signatures [[CH-625]]",
+          "refs": [
+            "CH-625"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "cosmos"
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "vechain",
+      "cmc_id": 3077,
+      "name": "VeChain",
+      "url": "https://vechain.org",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "The transaction origin, and the fee delegator when there is one, are recovered from 65-byte secp256k1 signatures [[CH-626]]. No VeChain post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-626"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Block signers are recovered from secp256k1 signatures [[CH-627]] and proposers use an ECVRF over secp256k1 [[CH-628]], during the Hayabusa move from proof-of-authority to proof-of-stake [[CH-629]]. No post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-627",
+            "CH-628",
+            "CH-629"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "VeChainThor recovers a transaction's origin from the first 65 signature bytes and the fee delegator (VIP-191) from the next 65 [[CH-626]]",
+          "refs": [
+            "CH-626"
+          ]
+        },
+        {
+          "text": "The block header's signer is recovered from its signature [[CH-627]]; the VRF is ECVRF over secp256k1 with SHA-256, an elliptic-curve VRF that a quantum computer could break [[CH-628]]",
+          "refs": [
+            "CH-627",
+            "CH-628"
+          ]
+        },
+        {
+          "text": "The Hayabusa fork starts a transition period in which proof-of-authority stays active until two-thirds of the block producers have entered the proof-of-stake queue [[CH-629]]",
+          "refs": [
+            "CH-629"
+          ]
         }
       ],
       "as_of": "2026-12-13"

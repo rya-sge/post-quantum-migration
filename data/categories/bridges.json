@@ -131,15 +131,18 @@
       "channels": {"x": "@Starknet"},
       "kind": "STARK validity proofs (hash-based)",
       "layers": {
-        "status": {"level": "planned", "text": "A proposed hash-based Starknet L1 would take over settlement and the bridge (binding vote pending) [[BR-014]].", "refs": ["BR-014"]}
+        "status": {"level": "planned", "text": "A proposed hash-based Starknet L1 would take over settlement and the bridge (binding vote pending) [[BR-014]]. Today Ethereum verifies a {{stark}} made with Stone at the root of SHARP's recursion [[BR-100]], and StarkGate's L1 side is classical: upgradeable proxies with roles held by Ethereum ({{ecdsa}}, secp256k1) keys [[BR-102]] [[BR-106]].", "refs": ["BR-014", "BR-100", "BR-102", "BR-106"]}
       },
       "schemes": ["hash-based-proofs"],
-      "today": [],
+      "today": ["ecdsa-secp256k1"],
       "milestone": {"text": "Testnet ~mid-January 2027, mainnet Q1 2027 (vote pending)", "date": "2027-01", "refs": ["BR-014"]},
       "details": [
-        {"text": "Validity proofs are hash-based {{stark|STARKs}}; StarkWare proposes moving settlement to its own hash-based Starknet L1 (binding vote pending) [[BR-014]].", "refs": ["BR-014"]}
+        {"text": "Validity proofs are hash-based {{stark|STARKs}}, plausibly post-quantum; StarkWare proposes moving settlement to its own hash-based Starknet L1 (binding vote pending) [[BR-014]].", "refs": ["BR-014"]},
+        {"text": "SHARP proves with S-two and verifies those proofs recursively in Cairo; only the recursion root, proven with Stone, reaches the STARK verifier on Ethereum [[BR-100]], which is upgradeable through Proxy and CallProxy contracts [[BR-101]].", "refs": ["BR-100", "BR-101"]},
+        {"text": "StarkGate's L1 bridge is a proxy-upgradeable contract with role-based access [[BR-102]]; upgrades of Starknet's core contracts are vetted by a 12-member Security Council holding a multisig key, and SNIP-25 does not name StarkGate [[BR-106]].", "refs": ["BR-102", "BR-106"]},
+        {"text": "The L1 withdrawal limit is a per-token flag, off unless set: the security agent switches it on and only the security admin switches it off [[BR-103]] [[BR-104]]; once on, it allows 5% per day by default [[BR-105]].", "refs": ["BR-103", "BR-104", "BR-105"]}
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-13"
     },
     {
       "id": "wormhole",

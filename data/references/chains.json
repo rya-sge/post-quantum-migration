@@ -2347,5 +2347,347 @@
     "url": "https://github.com/ethereumclassic/ECIPs/blob/0c00ce195b3ef679cb03b2f9ca971b8bfc6de75a/_specs/ecip-1035.md#L18-L20",
     "kind": "official",
     "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-600",
+    "title": "Mantle V2 README: an OP Stack adaptation with EigenDA and MNT gas",
+    "publisher": "Mantle (mantle-xyz/mantle-v2, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/mantle-xyz/mantle-v2/blob/95c43e684c727366988a209ff614aa7225764842/README.md#L21-L37",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-601",
+    "title": "op-service AWS KMS signer: signs with a secp256k1 key and refuses any other key spec",
+    "publisher": "Mantle (mantle-xyz/mantle-v2, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/mantle-xyz/mantle-v2/blob/95c43e684c727366988a209ff614aa7225764842/op-service/hsm/aws_kms_signer.go#L79-L86",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-602",
+    "title": "op-service AWS KMS signer: key spec must be ECC_SECG_P256K1",
+    "publisher": "Mantle (mantle-xyz/mantle-v2, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/mantle-xyz/mantle-v2/blob/95c43e684c727366988a209ff614aa7225764842/op-service/hsm/aws_kms_signer.go#L385-L386",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-603",
+    "title": "Mantle unveils post-quantum security roadmap in four phases (report, no link to Mantle's announcement)",
+    "publisher": "KuCoin Blog",
+    "date": "2026-12-09",
+    "url": "https://www.kucoin.com/blog/ae-mantle-post-quantum-security-roadmap-bn254-smart-contracts",
+    "kind": "media",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-604",
+    "title": "World Chain README: built on the OP Stack and powered by reth",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/README.md#L27-L29",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-605",
+    "title": "Distribution build: post-quantum release signature (ML-DSA-65 over the release checksums, AWS KMS key)",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/docs/distribution-build.md#L556-L595",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-606",
+    "title": "Proof signing boundaries: the Nitro proof-result key is an ephemeral secp256k1 key; proposer, challenger and defender L1 wallets",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/docs/proof/signing-boundaries.md#L14-L20",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-607",
+    "title": "Euclid upgrade: OpenVM prover; the L2 block signer read from a system config contract on L1; EIP-7702 and RIP-7212",
+    "publisher": "Scroll (scroll-tech/scroll-documentation, GitHub)",
+    "date": "2026-06-09",
+    "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/overview/scroll-upgrades/euclid-upgrade.mdx#L38-L62",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-637",
+    "title": "Accounts and state: the same two account types as Ethereum (externally-owned and contract accounts)",
+    "publisher": "Scroll (scroll-tech/scroll-documentation, GitHub)",
+    "date": "2026-06-09",
+    "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/chain/accounts.mdx#L12",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-608",
+    "title": "Rollup process: the validity proof is sent to the PLONK Solidity verifier",
+    "publisher": "Scroll (scroll-tech/scroll-documentation, GitHub)",
+    "date": "2026-06-09",
+    "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/chain/rollup.mdx#L93-L111",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-609",
+    "title": "Unichain overview: an OP Stack L2 in the Superchain, Stage 1 with permissionless fault proofs",
+    "publisher": "Uniswap (Uniswap/docs, GitHub)",
+    "date": "2026-11-18",
+    "url": "https://github.com/Uniswap/docs/blob/d49ac3efc2ed8c8291aaf0e0194fd9c5b3c5d55a/content/unichain/index.mdx#L13-L15",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-610",
+    "title": "Unichain contract addresses: L1 contracts on Ethereum (OptimismPortal, DisputeGameFactory, ProxyAdmin, SuperchainConfig …)",
+    "publisher": "Uniswap (Uniswap/docs, GitHub)",
+    "date": "2026-11-18",
+    "url": "https://github.com/Uniswap/docs/blob/d49ac3efc2ed8c8291aaf0e0194fd9c5b3c5d55a/content/unichain/technical-information/contract-addresses.mdx#L78-L93",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-611",
+    "title": "Unichain contracts README: the fee distribution system",
+    "publisher": "Uniswap (Uniswap/unichain-contracts, GitHub)",
+    "date": "2026-03-23",
+    "url": "https://github.com/Uniswap/unichain-contracts/blob/d5557a763caf74451a70aaa47af6ce0b568848ae/README.md#L1-L25",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-612",
+    "title": "Consensus: PlasmaBFT, a pipelined Rust implementation of Fast HotStuff; QCs carry aggregated validator signatures",
+    "publisher": "Plasma documentation",
+    "date": "",
+    "url": "https://www.plasma.org/docs/plasma-chain/architecture/consensus",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-613",
+    "title": "System overview: a Reth-based EVM execution client",
+    "publisher": "Plasma documentation",
+    "date": "",
+    "url": "https://www.plasma.org/docs/plasma-chain/architecture/system-overview",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-614",
+    "title": "Consensus: StableBFT, a customized PoS protocol built on CometBFT",
+    "publisher": "Stable documentation",
+    "date": "",
+    "url": "https://docs.stable.xyz/en/explanation/consensus",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-615",
+    "title": "Accounts on Stable: a standard Ethereum EOA with optional EIP-7702 delegation",
+    "publisher": "Stable documentation",
+    "date": "",
+    "url": "https://docs.stable.xyz/en/explanation/accounts-overview",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-616",
+    "title": "Provenance go.mod: CometBFT v0.38.26 and Cosmos SDK v0.53",
+    "publisher": "Provenance (provenance-io/provenance, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/provenance-io/provenance/blob/0a048ccd3e94cbbe1c17644716b170afed507b60/go.mod#L22-L26",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-617",
+    "title": "Provenance go.mod: Cosmos SDK replaced by the fork provenance-io/cosmos-sdk v0.53.9-pio-1",
+    "publisher": "Provenance (provenance-io/provenance, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/provenance-io/provenance/blob/0a048ccd3e94cbbe1c17644716b170afed507b60/go.mod#L436",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-618",
+    "title": "Consensus-key rotation upgrade: ed25519 validator keys, mainnet entries still placeholders",
+    "publisher": "Provenance (provenance-io/provenance, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/provenance-io/provenance/blob/0a048ccd3e94cbbe1c17644716b170afed507b60/app/upgrades_cons_key_rotation.go#L27-L40",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-619",
+    "title": "Figure and Provenance publish post-quantum migration plan for layer 1 network (report)",
+    "publisher": "Crypto Briefing",
+    "date": "2026-12-09",
+    "url": "https://cryptobriefing.com/figure-and-provenance-publish-post-quantum-migration-plan-for-layer-1-network/",
+    "kind": "media",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-620",
+    "title": "XDPoS v2: the block's validator signature recovered with secp256k1 Ecrecover",
+    "publisher": "XDC Network (XinFinOrg/XDPoSChain, GitHub)",
+    "date": "2026-11-28",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/blob/03a7b9fcc2f12a28b7b15d706ae356be8091ca45/consensus/XDPoS/engines/engine_v2/utils.go#L55-L72",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-621",
+    "title": "XDPoS v2: vote and timeout signatures checked against the masternode list with Ecrecover",
+    "publisher": "XDC Network (XinFinOrg/XDPoSChain, GitHub)",
+    "date": "2026-11-28",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/blob/03a7b9fcc2f12a28b7b15d706ae356be8091ca45/consensus/XDPoS/engines/engine_v2/utils.go#L236-L243",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-622",
+    "title": "poc_falcon branch history: Falcon dependency, sign and verify blocks, verify vote, QC and timeout with Falcon, benchmarks (Jun-Aug 2025)",
+    "publisher": "XDC Network (XinFinOrg/XDPoSChain, GitHub)",
+    "date": "2025-08-09",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/commits/9b96a28a844f67bbc9d8ab6d892cca6439d2dead",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-623",
+    "title": "MANTRA go.mod: Cosmos SDK replaced by MANTRA-Chain/cosmos-sdk v0.53.9-v8-mantra-1",
+    "publisher": "MANTRA (MANTRA-Chain/mantrachain, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/MANTRA-Chain/mantrachain/blob/a4ba3c1151abbc65b1d6baab32df71c7a1b57852/go.mod#L33-L36",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-624",
+    "title": "MANTRA go.mod: CometBFT v0.38.27",
+    "publisher": "MANTRA (MANTRA-Chain/mantrachain, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/MANTRA-Chain/mantrachain/blob/a4ba3c1151abbc65b1d6baab32df71c7a1b57852/go.mod#L58",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-625",
+    "title": "mantrachaind root command: keyring with the EthSecp256k1 option",
+    "publisher": "MANTRA (MANTRA-Chain/mantrachain, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/MANTRA-Chain/mantrachain/blob/a4ba3c1151abbc65b1d6baab32df71c7a1b57852/cmd/mantrachaind/cmd/root.go#L58",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-626",
+    "title": "Transaction origin and fee delegator recovered from 65-byte secp256k1 signatures",
+    "publisher": "VeChain (vechain/thor, GitHub)",
+    "date": "2026-11-11",
+    "url": "https://github.com/vechain/thor/blob/0ebeb18990b14a3b0dd17e8e5648382c1c140061/tx/transaction.go#L349-L398",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-627",
+    "title": "Block header: the signer recovered from the block signature",
+    "publisher": "VeChain (vechain/thor, GitHub)",
+    "date": "2026-11-11",
+    "url": "https://github.com/vechain/thor/blob/0ebeb18990b14a3b0dd17e8e5648382c1c140061/block/header.go#L198-L207",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-628",
+    "title": "VRF: ECVRF over secp256k1 with SHA-256",
+    "publisher": "VeChain (vechain/thor, GitHub)",
+    "date": "2026-11-11",
+    "url": "https://github.com/vechain/thor/blob/0ebeb18990b14a3b0dd17e8e5648382c1c140061/vrf/vrf.go#L6-L27",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-629",
+    "title": "Fork config: the Hayabusa transition from proof-of-authority to proof-of-stake",
+    "publisher": "VeChain (vechain/thor, GitHub)",
+    "date": "2026-11-11",
+    "url": "https://github.com/vechain/thor/blob/0ebeb18990b14a3b0dd17e8e5648382c1c140061/thor/fork_config.go#L24",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-630",
+    "title": "Version notes, v0.14.1: compiled class hashes computed with Blake2s instead of Poseidon",
+    "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
+    "date": "2026-11-26",
+    "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/cheatsheets/version-notes.mdx#L9-L18",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-631",
+    "title": "State: the state commitment's Merkle-Patricia tries use the Pedersen hash",
+    "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
+    "date": "2026-11-26",
+    "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/state.mdx#L147-L149",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-632",
+    "title": "Version notes: secp256k1 and secp256r1 syscalls (secp256r1 since v0.12.3)",
+    "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
+    "date": "2026-11-26",
+    "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/cheatsheets/version-notes.mdx#L164-L176",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-633",
+    "title": "Accounts: limits on __validate__ (1,000,000 Cairo steps, 100,000,000 gas, no external calls)",
+    "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
+    "date": "2026-11-26",
+    "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/accounts.mdx#L89-L111",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-634",
+    "title": "SNIP-32 (Draft): expose the Keccak-f[1600] permutation as a syscall, for SHAKE and post-quantum signatures",
+    "publisher": "Starknet (starknet-io/SNIPs, GitHub)",
+    "date": "2025-07-13",
+    "url": "https://github.com/starknet-io/SNIPs/blob/1789f44ea9eb1e4a3c9247a519d730a5ed8f17f0/SNIPS/snip-32.md#L1-L31",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-635",
+    "title": "Starknet Improvement Proposals (all SNIPs at 1789f44)",
+    "publisher": "Starknet (starknet-io/SNIPs, GitHub)",
+    "date": "2026-05-19",
+    "url": "https://github.com/starknet-io/SNIPs/tree/1789f44ea9eb1e4a3c9247a519d730a5ed8f17f0/SNIPS",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-636",
+    "title": "Protocol introduction: native account abstraction allows multisig, session keys or passkeys",
+    "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
+    "date": "2026-11-26",
+    "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/intro.mdx#L10-L12",
+    "kind": "official",
+    "accessed": "2026-12-13"
   }
 ]

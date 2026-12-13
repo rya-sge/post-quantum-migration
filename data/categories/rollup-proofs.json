@@ -33,10 +33,12 @@
       "layers": {
         "status": {
           "level": "partly-live",
-          "text": "{{stark}} proofs rely on hash functions, not elliptic curves, and are verified by STARK verifier contracts on Ethereum without a {{snark}} wrapper [[RP-003]] [[RP-002]]. Its state commitments, however, still use the Pedersen hash over the STARK curve, which inherits elliptic-curve assumptions: its collision resistance rests on the elliptic-curve discrete logarithm, so a quantum computer could find collisions and forge state openings such as token balance proofs; StarkWare targets 2027 for replacing it with BLAKE2 [[RP-003]].",
+          "text": "{{stark}} proofs rely on hash functions, not elliptic curves, so they are plausibly post-quantum: SHARP proves with S-two, verifies those proofs recursively in Cairo, and sends only the recursion root, proven with Stone, to the STARK verifier on Ethereum, with no {{snark}} wrapper [[RP-035]] [[RP-002]]. Its state tries are still hashed with Pedersen over the STARK curve, whose collision resistance rests on the elliptic-curve discrete logarithm, so a quantum computer could find collisions and forge state openings such as token balance proofs [[RP-036]]. v0.14.1 moved only compiled class hashes, from Poseidon to Blake2s, to make proving cheaper [[RP-037]].",
           "refs": [
-            "RP-003",
-            "RP-002"
+            "RP-035",
+            "RP-002",
+            "RP-036",
+            "RP-037"
           ]
         }
       },
@@ -44,13 +46,12 @@
         "hash-based-proofs"
       ],
       "today": [],
-      "params": "STARK (S-two prover; Stone for recursive roots); BLAKE2 replacing Pedersen",
+      "params": "STARK (S-two prover; Stone for the recursion roots verified on Ethereum); state tries hashed with Pedersen",
       "milestone": {
-        "text": "Starknet L1 testnet announced for about mid-January 2027 (on X), Pedersen to BLAKE2 migration in 2027 [[RP-004]] [[RP-003]]",
+        "text": "Starknet L1 testnet announced for about mid-January 2027 (on X) [[RP-004]]",
         "date": "2027-01",
         "refs": [
-          "RP-004",
-          "RP-003"
+          "RP-004"
         ]
       },
       "details": [
@@ -59,9 +60,16 @@
           "refs": [
             "RP-004"
           ]
+        },
+        {
+          "text": "StarkWare's roadmap (30 Jun 2026) calls Starknet's STARK proofs hash-based [[RP-003]]; the on-chain verifier is upgradeable through Proxy and CallProxy contracts, so its upgrade keys matter as much as the proof [[RP-038]].",
+          "refs": [
+            "RP-003",
+            "RP-038"
+          ]
         }
       ],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-13",
       "rollup_stage": {
         "stage": 1,
         "label": "Limited training wheels",
