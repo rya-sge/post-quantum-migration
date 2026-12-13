@@ -396,6 +396,12 @@ Each entry says who decided:
 - **Decided by:** the maintainer. Plan D63.
 - **Why:** the privacy-protocol rows had been built mostly from one aggregator. The maintainer: "A media is OK/fine, but just don't dump all the information from another aggregator."
 
+### D120 — Code references point to a commit, with lines (2026-12-13)
+
+- **Decision:** a reference of kind "code" links the file at the commit that was read, never a branch, with a line range when lines support the claim. Official pages, papers and other kinds that live on a branch keep their branch link.
+- **Decided by:** the maintainer, after asking whether code used for a row is cited with its project and lines.
+- **Why:** a branch moves, so a link to it can stop showing what the row says; a commit link keeps the evidence fixed.
+
 ## Data and categories
 
 ### D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)
@@ -642,6 +648,28 @@ Each entry says who decided:
 - **Decided by:** assistant default.
 - **Why:** a guessed handle could point readers to the wrong account.
 
+### D117 — A Bitcoin layers page (2026-12-13)
+
+- **Decision:** a new page, "Bitcoin layers", sits right after Blockchains in the menu. It rates Lightning, Liquid, Rootstock and Stacks in two columns: who holds user funds, and who holds the peg to bitcoin. Lightning, Liquid and Rootstock also get rows on Blockchains, tagged "Bitcoin layer" so the Layer 2 filter shows them, and each row links to its twin on the other page.
+- **Decided by:** the maintainer, choosing "both" between a section of Blockchains and a page of its own.
+- **Why:** a Bitcoin layer has two separate exposures, the user's keys and the federation or signer set that holds the peg; one accounts cell cannot show both.
+- **Alternatives considered:** rows on Blockchains only; a page only; peg rows on Cross-chain bridges (left out: a peg is not a bridge between two chains).
+
+### D118 — Coverage from the second review: 24 chains, six custodians, the admin-keys gap (2026-12-13)
+
+- **Decision:** Blockchains gains 24 rows (the 21 chains the second review listed, plus Lightning, Liquid and Rootstock from D117), for 75 in all. A chain gets a CoinMarketCap id only when its own coin is in that day's top 200; the others carry none, as before.
+- Hex Trust, Cobo, Ceffu, Liminal, Utila and Cordial Systems join the two custody pages. A vendor that holds assets for its clients goes on Custody providers; one that sells MPC or wallet software and holds nothing goes on MPC & wallet infrastructure.
+- A new gap says that upgrade, pause and treasury keys of protocols and DAOs are classical multisig or single keys, which account migration does not cover. Eviden Proteccio and YubiHSM stay out until their documents are read.
+- **Decided by:** the maintainer, choosing all 24 chains and all six custodians in an interview; the custody-versus-MPC rule is an assistant default the maintainer accepted.
+- **Why:** these were the largest omissions the second review found, and the admin-key exposure was on no page.
+
+### D119 — Starknet rows corrected from its code and docs (2026-12-13)
+
+- **Decision:** the Starknet rows on Blockchains, Cross-chain bridges and Rollup proofs are corrected from Starknet's own repositories, cited at pinned commits. Version 0.14.1 moved compiled class hashes from Poseidon to Blake2s; the state is still committed with Pedersen hashes, so the row no longer says Pedersen was replaced.
+- The proof checked on Ethereum is a Stone proof at the root of the recursion, and StarkGate's Ethereum side is guarded by classical keys; its withdrawal limit is off unless switched on.
+- **Decided by:** the maintainer, after the resource review of Starknet's repositories.
+- **Why:** the earlier text went further than its source; the code settles it.
+
 ## Design, accessibility and theme
 
 ### D92 — A status is a shape and a word, never colour alone (2026-12-09)
@@ -833,6 +861,12 @@ Each entry says who decided:
   - a hand-kept sitemap, checked by a test;
   - `<lastmod>` from the build date, or from the last git commit that touched the page;
   - a `robots.txt` in `docs/`, which search engines would not read there.
+
+### D121 — The MPC gap test checks the gap's words, not the levels (2026-12-13)
+
+- **Decision:** the test of the MPC gap no longer asserts that no MPC row has its infrastructure cell at live or in production. It still checks the gap's count and that the gap names every MPC row.
+- **Decided by:** the maintainer, when Utila's and Liminal's rows made the old assertion fail.
+- **Why:** those two vendors have live post-quantum parts (key exchange on an API, a recovery kit), yet neither runs a post-quantum threshold protocol, which is what the gap says. The gap sentence now says what is live for each.
 
 ## Workflow and commits
 
