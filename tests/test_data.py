@@ -34,7 +34,7 @@ EXPECTED_ENTRY_COUNTS = {
     "exchanges": 19,
     "rollup-proofs": 11,
     "smart-wallets": 6,
-    "privacy-protocols": 7,
+    "privacy-protocols": 9,  # coverage plan: Seal, Starknet Privacy (D33)
     "enclaves": 13,
     "staking": 3,  # N7 (review §7)
     "bitcoin-layers": 4,  # D117

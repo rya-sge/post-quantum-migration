@@ -7,7 +7,7 @@
     "Privacy: can what a protocol published be read or linked later ({{hndl|harvest now, decrypt later}}). In this column, Live means the protocol's on-chain confidentiality already rests on post-quantum assumptions, as its own source says.",
     "Each row rests on the protocol's own code, docs or posts, plus the Ethereum Foundation's BN254 statement [[RP-001]]. Where a row cites ZKNOX, a cryptography research team, the claim is that team's analysis of the protocol, not the protocol's own statement [[PR-025]]; news reports are marked (media)."
   ],
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "layers": [
     "soundness",
     "privacy"
@@ -344,6 +344,97 @@
       },
       "details": [],
       "as_of": "2026-12-12"
+    },
+    {
+      "id": "seal",
+      "name": "Seal",
+      "url": "https://github.com/MystenLabs/seal",
+      "kind": "Decentralized secrets management on Sui: data encrypted to t-of-n key servers, decryption keys released under Move access policies",
+      "layers": {
+        "soundness": {
+          "level": "na",
+          "text": "Seal moves no funds and has no proofs to forge; who may decrypt is set by Move access policies on Sui, which the key servers evaluate [[PR-054]].",
+          "refs": [
+            "PR-054"
+          ]
+        },
+        "privacy": {
+          "level": "planned",
+          "text": "Seal encrypts with Boneh-Franklin identity-based encryption on the BLS12-381 curve, threshold-shared across key servers [[PR-055]] [[PR-054]]; the Move key-server type has this single key type [[PR-056]]. Seal says post-quantum primitives \"are planned to be added in the future\", with no scheme or date [[PR-055]]. Data stored today is exposed to {{hndl|harvest now, decrypt later}}, and it cannot be moved to other key servers without decrypting it [[PR-054]].",
+          "refs": [
+            "PR-055",
+            "PR-054",
+            "PR-056"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "bls12-381"
+      ],
+      "params": "Boneh-Franklin IBE / BLS12-381; AES-256-GCM or HMAC-SHA3-CTR data encryption",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Privacy holds while fewer than t of the key servers chosen at encryption are compromised, and liveness while at least t answer [[PR-054]].",
+          "refs": [
+            "PR-054"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "starknet-privacy",
+      "name": "Starknet Privacy (STRK20)",
+      "url": "https://www.starknet.io",
+      "kind": "Privacy pool for private transfers on Starknet, with a compliance auditor (live on mainnet)",
+      "layers": {
+        "soundness": {
+          "level": "none",
+          "text": "Transfers are proved client-side with Stwo, Starknet's STARK prover, and the sequencer verifies the proof [[PR-049]] [[PR-053]]; a spend also needs a valid signature of the user's Starknet account inside the proof [[PR-052]], so it is as quantum-safe as that account. No post-quantum plan published for the pool (searched 2026-12-13)",
+          "refs": [
+            "PR-049",
+            "PR-053",
+            "PR-052"
+          ]
+        },
+        "privacy": {
+          "level": "none",
+          "text": "Viewing keys are STARK-curve keys, channels open with ECDH on the STARK curve, and at registration each user's private viewing key is encrypted to the auditor's public key the same way and stored on chain [[PR-050]] [[PR-051]]. A quantum computer that breaks the STARK curve could recover those viewing keys from public data and read channels and note amounts afterwards ({{hndl|harvest now, decrypt later}}). No post-quantum plan published (searched 2026-12-13)",
+          "refs": [
+            "PR-050",
+            "PR-051"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-stark-curve"
+      ],
+      "params": "Stwo (STARK) proofs; STARK-curve viewing keys and ECDH",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "With a user's viewing key, the auditor can scan that user's incoming and outgoing channels, decrypt note amounts and trace withdrawals; other users' keys are not decrypted [[PR-051]].",
+          "refs": [
+            "PR-051"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "starknet"
+        }
+      ]
     }
   ],
   "gaps": [

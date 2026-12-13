@@ -2003,7 +2003,7 @@
     "publisher": "Offchain Labs",
     "date": "2026-01-27",
     "url": "https://github.com/OffchainLabs/arbitrum-docs/blob/bf972645c0a84f179e1a48900c0e25015dcaecd7/docs/launch-arbitrum-chain/04-maintain-your-chain/03-ownership-structure-access-control.mdx#L10-L42",
-    "kind": "code",
+    "kind": "official",
     "accessed": "2026-12-13"
   },
   {
@@ -2687,6 +2687,123 @@
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
     "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/intro.mdx#L10-L12",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-750",
+    "title": "Sui protocol config: protocol version 145 sets mldsa65_auth on every chain, mainnet included",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/crates/sui-protocol-config/src/lib.rs#L5264-L5266",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-751",
+    "title": "Sui protocol config: mldsa65_auth on devnet from protocol 139",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/crates/sui-protocol-config/src/lib.rs#L5164-L5167",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-752",
+    "title": "Sui protocol config: mldsa65_auth on testnet from protocol 143",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/crates/sui-protocol-config/src/lib.rs#L5217-L5227",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-753",
+    "title": "Sui protocol config: protocol 147 sets validator_pq_pubkeys on devnet only and enable_mldsa65_verify off mainnet",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/crates/sui-protocol-config/src/lib.rs#L5284-L5289",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-754",
+    "title": "Sui protocol config: tls_pq_auth and tls_pq_auth_only flags (ML-DSA-44 validator certificates), set by no protocol version",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/crates/sui-protocol-config/src/lib.rs#L1476-L1496",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-755",
+    "title": "Sui consensus config: the block-signing protocol key is Ed25519",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/consensus/config/src/crypto.rs#L104-L107",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-756",
+    "title": "Sui checkpoints: post-quantum (ML-DSA-65) certified checkpoint summary type",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/crates/sui-types/src/messages_checkpoint.rs#L577-L587",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-757",
+    "title": "Sui Move framework: sui::mldsa, ML-DSA-65 verification, \"only available on devnet and testnet\"",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/crates/sui-framework/packages/sui-framework/sources/crypto/mldsa.move#L4-L6",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-758",
+    "title": "Sui validator TLS: X25519MLKEM768 offered first, then X25519, P-256 and P-384",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/crates/sui-tls/src/lib.rs#L84-L96",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-759",
+    "title": "Sui docs: ML-DSA-65 in a multisig, and an address is post-quantum only once no classical key is in its alias set",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-10",
+    "url": "https://github.com/MystenLabs/sui-docs/blob/64f3e39d1c1dc4f5bbf7ed31a940b1e468bc8d11/content/sui/develop/transactions/transaction-auth/post-quantum-signatures.mdx#L137-L176",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-760",
+    "title": "Sui docs: limitations of ML-DSA-65 on Sui (zkLogin, validator keys, Ledger and YubiKey)",
+    "publisher": "Mysten Labs",
+    "date": "2026-12-10",
+    "url": "https://github.com/MystenLabs/sui-docs/blob/64f3e39d1c1dc4f5bbf7ed31a940b1e468bc8d11/content/sui/develop/transactions/transaction-auth/post-quantum-signatures.mdx#L253-L260",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-761",
+    "title": "Sui: Leading the way in post-quantum security (post-quantum roadmap page, copy of 2026-12-13)",
+    "publisher": "Sui",
+    "date": "2026-12-09",
+    "url": "https://www.sui.io/post-quantum",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-762",
+    "title": "Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ, Ver. 2.2 (backup flows, p. 12)",
+    "publisher": "NSA",
+    "date": "2026-10",
+    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
     "kind": "official",
     "accessed": "2026-12-13"
   }

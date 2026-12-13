@@ -896,8 +896,8 @@
       "kind": "custodian and wallet infrastructure platform (MPC and multisig wallets; hybrid MPC and HSM cold custody)",
       "layers": {
         "infrastructure": {
-          "level": "live",
-          "text": "5 Oct 2026: Liminal says its recovery kit is \"PQC-ready today\" and that quantum-resistant protection is already in place there; it names no algorithm, and describes no post-quantum {{mpc}} or HSM signing [[CU-106]].",
+          "level": "none",
+          "text": "5 Oct 2026: Liminal says its recovery kit is \"PQC-ready today\" with \"quantum-resistant protection … already in place\", but names no algorithm or mechanism, so this row cannot count a post-quantum algorithm in use [[CU-106]] (searched 2026-12-13)",
           "refs": [
             "CU-106"
           ]
@@ -932,22 +932,12 @@
         }
       ],
       "as_of": "2026-12-13",
-      "uses": [
-        {
-          "scheme": "not named",
-          "params": "",
-          "purpose": "other: recovery kit",
-          "status": "live",
-          "refs": [
-            "CU-106"
-          ]
-        }
-      ]
+      "uses": []
     }
   ],
   "gaps": [
     {
-      "text": "None of the 5 custody providers here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: BitGo has run a transaction simulation and Coinbase describes a plan [[CU-003]] [[CU-006]]; Liminal's post-quantum protection covers its recovery kit, not signing [[CU-106]], and Ceffu and Cobo have published none (searched 2026-12-13).",
+      "text": "None of the 5 custody providers here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: BitGo has run a transaction simulation and Coinbase describes a plan [[CU-003]] [[CU-006]]; Liminal's claimed quantum-resistant protection names no algorithm and covers its recovery kit, not signing [[CU-106]], and Ceffu and Cobo have published none (searched 2026-12-13).",
       "refs": [
         "CU-003",
         "CU-006",

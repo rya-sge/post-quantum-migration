@@ -276,21 +276,27 @@
       "kind": "browser extension and mobile wallet (Sui)",
       "layers": {
         "status": {
-          "level": "none",
-          "text": "No post-quantum plan published by Slush (searched 2026-12-09)",
-          "refs": []
+          "level": "planned",
+          "text": "Sui's post-quantum page says Slush will let users upgrade to post-quantum addresses in developer mode in December 2026, with a broader release in January 2027 [[CH-761]].",
+          "refs": [
+            "CH-761"
+          ]
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
-        "refs": []
+        "text": "Public release of post-quantum addresses, January 2027 [[CH-761]]",
+        "date": "2027-01",
+        "refs": [
+          "CH-761"
+        ]
       },
       "details": [
         {
-          "text": "Chain context: {{ml-dsa|ML-DSA-65}} accounts are live on Sui testnet since 26 Nov 2026 and enabled for mainnet from protocol version 145; Sui says wallet, SDK and CLI support will arrive alongside [[SW-012]] [[SW-011]].",
+          "text": "Chain context: {{ml-dsa|ML-DSA-65}} accounts are on for Sui mainnet from protocol version 145 [[CH-750]]; Sui said wallet, SDK and CLI support would arrive alongside [[SW-012]] [[SW-011]].",
           "refs": [
+            "CH-750",
             "SW-012",
             "SW-011"
           ]
@@ -302,7 +308,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-13"
     },
     {
       "id": "electrum",
@@ -449,9 +455,9 @@
       ]
     },
     {
-      "text": "Sui enables {{ml-dsa|ML-DSA-65}} accounts on mainnet, but Slush has published nothing and the Sui Ledger app cannot sign with ML-DSA-65 yet [[SW-012]] [[SW-013]].",
+      "text": "Sui enables {{ml-dsa|ML-DSA-65}} accounts on mainnet, but Slush's post-quantum addresses are only planned (developer mode December 2026, public January 2027) and the Sui Ledger app cannot sign with ML-DSA-65 yet [[CH-761]] [[SW-013]].",
       "refs": [
-        "SW-012",
+        "CH-761",
         "SW-013"
       ]
     },

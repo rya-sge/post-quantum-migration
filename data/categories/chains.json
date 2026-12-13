@@ -524,21 +524,26 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "{{ml-dsa|ML-DSA-65}} account signatures enabled on mainnet from protocol version 145 (PR #28830, merged 3 Dec [[CH-020]]; shipped in mainnet-v1.85.3, 7 Dec [[CH-114]]; mainnet ran protocol 145 with mldsa65_auth = true on 9 Dec [[CH-178]]), ahead of the Sui blog's \"Mainnet in Q1 2027\" target [[CH-021]]; {{slh-dsa}} vaults targeted H1 2027 [[CH-021]]; no wallet supports it yet: Slush has published nothing and the Sui Ledger app cannot sign with ML-DSA-65 [[SW-012]] [[SW-013]]",
+          "text": "{{ml-dsa|ML-DSA-65}} account signatures are on for every chain, mainnet included, from protocol version 145 [[CH-750]], after devnet (139) and testnet (143) [[CH-751]] [[CH-752]]; the release shipped on 7 Dec [[CH-114]], mainnet ran protocol 145 on 9 Dec [[CH-178]], and Sui's page says \"Launched Dec 9, 2026\" [[CH-761]]. Sui's page puts Slush's post-quantum addresses in developer mode in December 2026 and a public release in January 2027, and the Sui Ledger app and YubiKey signer cannot sign with ML-DSA-65 yet [[CH-761]] [[CH-760]].",
           "refs": [
-            "CH-020",
+            "CH-750",
+            "CH-751",
+            "CH-752",
             "CH-114",
             "CH-178",
-            "CH-021",
-            "SW-012",
-            "SW-013"
+            "CH-761",
+            "CH-760"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Pull requests opened 8 Dec for post-quantum validator network keys and a post-quantum signature over consensus blocks and checkpoints [[CH-020]]",
+          "text": "Sui's page plans {{ml-dsa|ML-DSA-44}} signatures on Mysticeti blocks and on checkpoints for Feb 2027 [[CH-761]]. In the code, consensus blocks are still signed with {{eddsa|Ed25519}} [[CH-755]]; validators can register ML-DSA-65 post-quantum keys on devnet only [[CH-753]], and an ML-DSA-65 checkpoint certificate type exists [[CH-756]] but is not used to certify checkpoints yet. ML-DSA-44 certificates for validator TLS are merged behind flags that no protocol version sets [[CH-754]].",
           "refs": [
-            "CH-020"
+            "CH-761",
+            "CH-755",
+            "CH-753",
+            "CH-756",
+            "CH-754"
           ]
         }
       },
@@ -550,41 +555,59 @@
         "eddsa-ed25519",
         "ml-dsa"
       ],
-      "params": "ML-DSA-65 (accounts), SLH-DSA-SHA2-128s (vaults), ML-DSA-44 (validator network keys, open PRs)",
+      "params": "ML-DSA-65 (accounts, live; validator keys, devnet); ML-DSA-44 (blocks and checkpoints, planned; validator TLS, flag not set); SLH-DSA-SHA2-128s (vaults, blog)",
       "milestone": {
-        "text": "SLH-DSA vaults H1 2027 [[CH-021]]",
-        "date": "2027-06",
+        "text": "ML-DSA-44 for Mysticeti blocks and checkpoints, Feb 2027 [[CH-761]]; SLH-DSA vaults H1 2027 [[CH-021]]",
+        "date": "2027-02",
         "refs": [
+          "CH-761",
           "CH-021"
         ]
       },
       "details": [
         {
-          "text": "Sui adds ML-DSA-65 as a native account scheme and SLH-DSA-SHA2-128s for high-value vaults implemented in Move contracts (two different maths families) [[CH-021]]",
+          "text": "Sui adds ML-DSA-65 as a native account scheme; its blog also plans SLH-DSA-SHA2-128s for high-value vaults implemented in Move contracts [[CH-021]], which the newer post-quantum page no longer lists [[CH-761]].",
           "refs": [
-            "CH-021"
+            "CH-021",
+            "CH-761"
           ]
         },
         {
-          "text": "ML-DSA-65 shipped in the devnet and testnet release notes (Oct 2026) [[CH-022]]; the Sui blog says native ML-DSA-65 accounts are \"available now on Testnet\", with \"native account authentication on Mainnet in Q1 2027\" and quantum-safe vaults targeted for mainnet in H1 2027 [[CH-021]]",
+          "text": "History: ML-DSA-65 shipped in the devnet and testnet release notes (Oct 2026) [[CH-022]]; pull request #28830, merged 3 Dec, enabled it on mainnet [[CH-020]]; a query of Sui's public mainnet GraphQL service [[CH-179]] on 9 Dec returned protocol version 145 with mldsa65_auth = true [[CH-178]].",
           "refs": [
             "CH-022",
-            "CH-021"
-          ]
-        },
-        {
-          "text": "Existing addresses and recovery phrases are kept (address aliases); hybrid {{eddsa|Ed25519}} + ML-DSA multisig will be supported [[CH-021]]",
-          "refs": [
-            "CH-021"
-          ]
-        },
-        {
-          "text": "Update 3-9 Dec: ML-DSA-65 account signatures were enabled on mainnet in protocol version 145 (PR #28830, merged 3 Dec 2026) [[CH-020]], shipped in the mainnet-v1.85.3 release of 7 Dec [[CH-114]]; a query of Sui's public mainnet GraphQL service [[CH-179]] on 9 Dec returned protocol version 145 with mldsa65_auth = true (epoch 1336) [[CH-178]]. Open PRs (8 Dec) add ML-DSA-44 network keys for validators and a post-quantum signature over consensus blocks and checkpoints [[CH-020]]",
-          "refs": [
             "CH-020",
-            "CH-114",
             "CH-179",
             "CH-178"
+          ]
+        },
+        {
+          "text": "Existing addresses are kept through address aliases: an address is post-quantum only once no classical key remains in its alias set, and a hybrid 2-of-2 multisig of {{eddsa|Ed25519}} and ML-DSA-65 needs both signatures [[CH-759]].",
+          "refs": [
+            "CH-759"
+          ]
+        },
+        {
+          "text": "A Move function to verify ML-DSA-65 signatures in contracts exists on devnet and testnet only [[CH-757]] [[CH-753]]; zkLogin addresses stay classical [[CH-760]].",
+          "refs": [
+            "CH-757",
+            "CH-753",
+            "CH-760"
+          ]
+        },
+        {
+          "text": "Sui's page names ML-DSA-44 for blocks and checkpoints, while the code's validator and checkpoint post-quantum keys are ML-DSA-65 and ML-DSA-44 appears only for validator TLS [[CH-761]] [[CH-753]] [[CH-756]] [[CH-754]].",
+          "refs": [
+            "CH-761",
+            "CH-753",
+            "CH-756",
+            "CH-754"
+          ]
+        },
+        {
+          "text": "Validator TLS already offers the hybrid key exchange X25519MLKEM768 first [[CH-758]]; it protects traffic against harvest-now-decrypt-later where both peers support it, while authentication stays Ed25519.",
+          "refs": [
+            "CH-758"
           ]
         },
         {
@@ -592,7 +615,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-13"
     },
     {
       "id": "aptos",

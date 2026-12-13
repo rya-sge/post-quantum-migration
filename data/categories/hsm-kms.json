@@ -6,11 +6,11 @@
   "legend_note": [
     "Two columns.",
     [
-      "Infrastructure: the post-quantum algorithms the {{hsm}} or key-management service offers, preceded by a key-technology label taken from the vendor's own source; live (announced) means the vendor says a shipped product offers it, and in production that dated release notes, public documentation or a download show it, validated or not.",
+      "Infrastructure: the post-quantum algorithms the {{hsm}} or key-management service offers, preceded by a key-technology label taken from the vendor's own source; live (announced) means the vendor says a shipped product offers it, and in production that dated release notes, public documentation or a download show it, validated or not. A CAVP validation shows that the algorithm implementation passed NIST's algorithm tests; it does not show that a [[std:fips-140-3]] validated module offers the algorithm in its approved mode.",
       "Chain support is n/a: these vendors sell key-protection products and neither custody assets nor run wallet signing."
     ]
   ],
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-13",
   "layers": [
     "infrastructure",
     "chain-support"
@@ -133,8 +133,21 @@
           "CU-014"
         ]
       },
-      "details": [],
-      "as_of": "2026-12-09",
+      "details": [
+        {
+          "text": "Utimaco's [[std:fips-140-3]] certificate #5223 for the u.trust Anchor (1 Apr 2026) lists no post-quantum algorithm [[CU-110]].",
+          "refs": [
+            "CU-110"
+          ]
+        },
+        {
+          "text": "Keyfactor's EJBCA documentation lists the u.trust Anchor among HSMs it supports for {{ml-dsa}} keys [[CU-111]].",
+          "refs": [
+            "CU-111"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
       "uses": [
         {
           "scheme": "ml-kem",
@@ -469,8 +482,16 @@
           "CU-035"
         ]
       },
-      "details": [],
-      "as_of": "2026-12-11",
+      "details": [
+        {
+          "text": "Futurex's statement does not say that the PCI HSM evaluation covered the post-quantum functions [[CU-035]]; no CMVP certificate under the vendor name Futurex was found [[CU-112]] (searched 2026-12-13).",
+          "refs": [
+            "CU-035",
+            "CU-112"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
       "uses": [
         {
           "scheme": "ml-dsa",
@@ -664,7 +685,7 @@
       "layers": {
         "infrastructure": {
           "level": "production",
-          "text": "Quantum-safe signatures ({{ml-dsa}}, {{slh-dsa}}) and {{kem|key encapsulation}} ({{ml-kem}}) generally available since 29 Jul 2026 [[CU-020]], at the software protection level [[CU-021]].",
+          "text": "Quantum-safe signatures ({{ml-dsa}}, {{slh-dsa}}) and {{kem|key encapsulation}} ({{ml-kem}}, and X-Wing, which combines ML-KEM-768 with X25519) generally available since 29 Jul 2026 [[CU-020]]. Google's algorithm list offers them only at the software protection level, not at the HSM, single-tenant HSM or external levels [[CU-021]].",
           "refs": [
             "CU-020",
             "CU-021"
@@ -691,33 +712,36 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-13",
       "uses": [
         {
           "scheme": "ml-dsa",
-          "params": "",
+          "params": "ML-DSA-44/65/87, pure and external-mu",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
-            "CU-020"
+            "CU-020",
+            "CU-021"
           ]
         },
         {
           "scheme": "slh-dsa",
-          "params": "",
+          "params": "SLH-DSA-SHA2-128s, pure and pre-hash (SHA-256)",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
-            "CU-020"
+            "CU-020",
+            "CU-021"
           ]
         },
         {
           "scheme": "ml-kem",
-          "params": "",
+          "params": "ML-KEM-768/1024; X-Wing (ML-KEM-768 + X25519)",
           "purpose": "key exchange / transport",
           "status": "production",
           "refs": [
-            "CU-020"
+            "CU-020",
+            "CU-021"
           ]
         }
       ]
@@ -733,7 +757,7 @@
       "layers": {
         "infrastructure": {
           "level": "planned",
-          "text": "Microsoft's company-wide roadmap includes key and secret management [[CU-023]] and targets post-quantum cryptography by 2029 [[CU-024]]; nothing specific to Key Vault is published, and its documentation lists RSA, EC and AES keys only [[CU-022]].",
+          "text": "Microsoft's company-wide roadmap names \"key and secret management\" among its core services [[CU-023]] and targets post-quantum cryptography by 2029 [[CU-024]]; nothing specific to Key Vault is published, and its documentation lists RSA, EC and AES keys only [[CU-022]].",
           "refs": [
             "CU-023",
             "CU-024",
@@ -756,8 +780,15 @@
           "CU-024"
         ]
       },
-      "details": [],
-      "as_of": "2026-12-09",
+      "details": [
+        {
+          "text": "Azure Cloud HSM, a single-tenant service, runs on Marvell LiquidSecurity HSMs [[CU-113]]; Microsoft names no post-quantum algorithm for it (searched 2026-12-13).",
+          "refs": [
+            "CU-113"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
       "uses": []
     },
     {
@@ -885,7 +916,7 @@
         },
         {
           "scheme": "ml-dsa",
-          "params": "pure and pre-hash",
+          "params": "ML-DSA, pure and pre-hash",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -936,6 +967,12 @@
           "refs": [
             "CU-067"
           ]
+        },
+        {
+          "text": "The beta page names ML-KEM ([[std:fips-203]]), ML-DSA ([[std:fips-204]]), SLH-DSA ([[std:fips-205]]), LMS ([[std:rfc-8554]]) and XMSS ([[std:rfc-8391]]); it names no Chinese post-quantum algorithm [[CU-066]].",
+          "refs": [
+            "CU-066"
+          ]
         }
       ],
       "as_of": "2026-12-13",
@@ -960,6 +997,24 @@
         },
         {
           "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "testing",
+          "refs": [
+            "CU-066"
+          ]
+        },
+        {
+          "scheme": "lms",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "testing",
+          "refs": [
+            "CU-066"
+          ]
+        },
+        {
+          "scheme": "xmss",
           "params": "",
           "purpose": "purpose not stated",
           "status": "testing",
@@ -1027,7 +1082,7 @@
     }
   ],
   "see_also": {
-    "text": "Key-management software without an HSM of its own is on the Software key management & PKI page.",
+    "text": "Key-management software without an HSM of its own is on the Software key management & PKI page; {{mpc}} and threshold-signing vendors, several of which plan to hold post-quantum keys in HSMs first, are on the MPC & wallet infrastructure page.",
     "links": [
       {
         "category": "software-kms",
@@ -1036,6 +1091,14 @@
       {
         "category": "software-kms",
         "entry": "openbao"
+      },
+      {
+        "category": "mpc-wallets",
+        "entry": "dfns"
+      },
+      {
+        "category": "mpc-wallets",
+        "entry": "fireblocks"
       }
     ]
   }
