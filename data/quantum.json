@@ -454,7 +454,7 @@
       "toffoli": "≤ 90 million (or ≤ 70 million)",
       "physical_qubits": "fewer than 500,000",
       "runtime": "minutes (about 9 minutes per key from a primed state)",
-      "error_model": "0.1% error, planar superconducting; circuits withheld, attested by a zero-knowledge proof",
+      "error_model": "0.1% error, planar superconducting; circuits withheld; a zero-knowledge proof attests that a secret point-addition circuit gives correct results on 9,024 pseudo-random inputs, and the paper derives the full cost from it",
       "refs": [
         "AL-022"
       ]

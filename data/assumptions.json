@@ -12,7 +12,7 @@
     "A quantum computer is a different case. {{shor-algorithm|Shor's algorithm}} solves factoring and discrete logarithms in polynomial time on a quantum computer [[AL-021]]; solving them breaks every scheme on this page. A larger curve raises its cost only a little: Babbush et al. call the increase with the modulus and group order \"modest (merely polylogarithmic)\" [[AL-022]].",
     "NIST deprecates ECDSA, EdDSA and RSA after 2030 and disallows them after 2035, at every security strength it lists [[AL-024]].",
     "In December 2026, statements without technical detail added doubt. OpenAI and Anthropic said unreleased models \"found weaknesses in some of the cryptography that protects the internet\", without naming an algorithm [[TL-034]]. The Ethereum Foundation said BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" [[AL-032]].",
-    "The NSA's advisory of December 2026 asks organisations to record which algorithms each system uses, checking in particular for algorithms not approved in CNSA 2.0 or CNSA 1.0, such as \"elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA\" [[AL-112]].",
+    "The NSA's advisory of December 2026 asks organisations to record which algorithms each system uses, checking in particular for algorithms not approved in CNSA 2.0 or CNSA 1.0, such as \"elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA\" [[GU-040]].",
     "Filippo Valsorda read the advisory as saying that \"256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought\"; that is his reading [[TL-015]]. None of these statements publishes a new estimate: the table gives the published ones."
   ],
   "rows": [
