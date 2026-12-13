@@ -1996,5 +1996,50 @@
     "url": "https://github.com/aptos-foundation/mainnet-proposals/tree/b18393c2ce3534fa1d720a186ca452f3a0e2aa56/sources",
     "kind": "code",
     "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-700",
+    "title": "Arbitrum docs: Ownership structure and access control (chain owner, Upgrade Executor, Security Council)",
+    "publisher": "Offchain Labs",
+    "date": "2026-01-27",
+    "url": "https://github.com/OffchainLabs/arbitrum-docs/blob/bf972645c0a84f179e1a48900c0e25015dcaecd7/docs/launch-arbitrum-chain/04-maintain-your-chain/03-ownership-structure-access-control.mdx#L10-L42",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-701",
+    "title": "Aave permissions book, Ethereum V3: pool pause and freeze held by Executor_lvl1 and the Aave Protocol Guardian",
+    "publisher": "Aave DAO",
+    "date": "2026-11-27",
+    "url": "https://github.com/aave-dao/aave-permissions-book/blob/f3d4dbab6f3a63987ba147d753de22079ecf5b3b/out/ETHEREUM-V3.md#L84-L85",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-702",
+    "title": "Aave permissions book, Ethereum V3: the Aave Governance Guardian can cancel proposals and payloads",
+    "publisher": "Aave DAO",
+    "date": "2026-11-27",
+    "url": "https://github.com/aave-dao/aave-permissions-book/blob/f3d4dbab6f3a63987ba147d753de22079ecf5b3b/out/ETHEREUM-V3.md#L139-L142",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-703",
+    "title": "Aave permissions book, Ethereum V3: guardian Safes and their thresholds (4/7, 5/9)",
+    "publisher": "Aave DAO",
+    "date": "2026-11-27",
+    "url": "https://github.com/aave-dao/aave-permissions-book/blob/f3d4dbab6f3a63987ba147d753de22079ecf5b3b/out/ETHEREUM-V3.md#L200-L210",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-704",
+    "title": "Safe smart account: checkNSignatures (owner signatures checked with ecrecover)",
+    "publisher": "Safe",
+    "date": "",
+    "url": "https://github.com/safe-global/safe-smart-account/blob/c2a6146a0e61ad998bb9564b38ecae968e944756/contracts/Safe.sol#L329-L361",
+    "kind": "code",
+    "accessed": "2026-12-13"
   }
 ]

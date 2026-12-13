@@ -19,7 +19,7 @@
       "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement."
     ]
   ],
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-13",
   "layers": [
     "infrastructure",
     "chain-support"
@@ -765,14 +765,193 @@
       "details": [],
       "as_of": "2026-12-13",
       "uses": []
+    },
+    {
+      "id": "hex-trust",
+      "name": "Hex Trust",
+      "url": "https://www.hextrust.com",
+      "kind": "licensed custodian (Hong Kong trust company; Dubai VARA; Singapore MPI), HSM-based",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Private keys sit in FIPS 140-3 Level 3 Securosys Primus {{hsm|HSMs}} in an air-gapped environment [[CU-101]]; Hex Trust's custody and Trust Center pages describe no post-quantum cryptography [[CU-100]] [[CU-101]] (searched 2026-12-13)",
+          "refs": [
+            "CU-100",
+            "CU-101"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Hex Trust describes no custody on post-quantum chains or post-quantum transaction signing [[CU-100]] (searched 2026-12-13)",
+          "refs": [
+            "CU-100"
+          ]
+        }
+      },
+      "key_tech": "HSM",
+      "hsm_vendors": [
+        "securosys"
+      ],
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Hex Trust holds the keys for its clients in segregated cold storage, and says client assets are legally separate from its own [[CU-100]].",
+          "refs": [
+            "CU-100"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": []
+    },
+    {
+      "id": "cobo",
+      "name": "Cobo",
+      "url": "https://www.cobo.com",
+      "kind": "custodian (Cobo Custodial Wallets) that also sells MPC wallets; HSM and MPC",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Custodial wallets keep 95% of assets in cold wallets, with keys in FIPS 140-2 {{hsm|HSMs}}, beside an {{mpc}} wallet product [[CU-102]]; Cobo's custody page describes no post-quantum cryptography [[CU-102]] (searched 2026-12-13)",
+          "refs": [
+            "CU-102"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Cobo describes no custody on post-quantum chains or post-quantum transaction signing [[CU-102]] (searched 2026-12-13)",
+          "refs": [
+            "CU-102"
+          ]
+        }
+      },
+      "key_tech": "both",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Cobo's custodial wallets let clients hold assets without managing private keys; Cobo says it is licensed in three jurisdictions, which the page does not name [[CU-102]].",
+          "refs": [
+            "CU-102"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": []
+    },
+    {
+      "id": "ceffu",
+      "name": "Ceffu",
+      "url": "https://www.ceffu.com",
+      "kind": "institutional custodian (Qualified Wallet, MPC-backed cold storage)",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Key shares of its {{mpc}} wallets sit on air-gapped FIPS 140-3 devices, and M of N shares must sign [[CU-104]]; Ceffu's pages describe no post-quantum cryptography [[CU-103]] [[CU-104]] (searched 2026-12-13)",
+          "refs": [
+            "CU-103",
+            "CU-104"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Ceffu describes no custody on post-quantum chains or post-quantum transaction signing [[CU-103]] (searched 2026-12-13)",
+          "refs": [
+            "CU-103"
+          ]
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Ceffu says it powers custody for hundreds of institutions, with segregated on-chain cold wallets for each client [[CU-103]] [[CU-104]].",
+          "refs": [
+            "CU-103",
+            "CU-104"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": []
+    },
+    {
+      "id": "liminal",
+      "name": "Liminal Custody",
+      "url": "https://www.liminalcustody.com",
+      "kind": "custodian and wallet infrastructure platform (MPC and multisig wallets; hybrid MPC and HSM cold custody)",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "5 Oct 2026: Liminal says its recovery kit is \"PQC-ready today\" and that quantum-resistant protection is already in place there; it names no algorithm, and describes no post-quantum {{mpc}} or HSM signing [[CU-106]].",
+          "refs": [
+            "CU-106"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Liminal says blockchains must adopt quantum-safe signatures before a custodian can sign on-chain with them, and that it tracks proposals such as Bitcoin's BIP 360 [[CU-106]]; it describes no post-quantum chain support (searched 2026-12-13)",
+          "refs": [
+            "CU-106"
+          ]
+        }
+      },
+      "key_tech": "both",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Liminal calls itself a secure, compliant and insured custodian, and also sells {{mpc}} and multisig wallet infrastructure and a hybrid MPC and HSM vault for banks [[CU-105]].",
+          "refs": [
+            "CU-105"
+          ]
+        },
+        {
+          "text": "It says it is building its post-quantum roadmap around what the industry converges on, tracking NIST's standardised algorithms [[CU-106]].",
+          "refs": [
+            "CU-106"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "not named",
+          "params": "",
+          "purpose": "other: recovery kit",
+          "status": "live",
+          "refs": [
+            "CU-106"
+          ]
+        }
+      ]
     }
   ],
   "gaps": [
     {
-      "text": "None of the 2 custody providers here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: BitGo has run a transaction simulation and Coinbase describes a plan [[CU-003]] [[CU-006]].",
+      "text": "None of the 5 custody providers here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: BitGo has run a transaction simulation and Coinbase describes a plan [[CU-003]] [[CU-006]]; Liminal's post-quantum protection covers its recovery kit, not signing [[CU-106]], and Ceffu and Cobo have published none (searched 2026-12-13).",
       "refs": [
         "CU-003",
-        "CU-006"
+        "CU-006",
+        "CU-106"
       ]
     },
     {
@@ -784,7 +963,7 @@
       ]
     },
     {
-      "text": "The 13 other custody providers here (AMINA Bank, Anchorage Digital, Bitpanda Enterprise Custody, BNY, Coinbase Custody / Prime, Copper, Crypto Finance, Fidelity Digital Assets, Komainu, Ledger Enterprise, Sygnum Bank, Taurus and Zodia Custody) have published no post-quantum chain support (each row gives its search date), and Ledger's plan is not specific to Ledger Enterprise [[CU-010]].",
+      "text": "The 17 other custody providers here (AMINA Bank, Anchorage Digital, Bitpanda Enterprise Custody, BNY, Ceffu, Cobo, Coinbase Custody / Prime, Copper, Crypto Finance, Fidelity Digital Assets, Hex Trust, Komainu, Ledger Enterprise, Liminal Custody, Sygnum Bank, Taurus and Zodia Custody) have published no post-quantum chain support (each row gives its search date), and Ledger's plan is not specific to Ledger Enterprise [[CU-010]].",
       "refs": [
         "CU-010"
       ]

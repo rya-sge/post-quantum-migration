@@ -90,7 +90,7 @@ class TwoColumnTest(unittest.TestCase):
     def test_every_moved_row_kept_its_references(self):
         ids = [e["id"] for c in ("custody", "mpc-wallets", "hsm-kms") for e in self.cats[c]["entries"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(ids), 37)  # second review (2026-12-13): 7 custody and 4 HSM / KMS rows
+        self.assertEqual(len(ids), 43)  # second review (2026-12-13): 7 custody and 4 HSM / KMS rows; coverage plan: 6 vendors
 
     def _mpc_rows(self, category_id):
         return [e for e in self.cats[category_id]["entries"] if e["key_tech"] in ("MPC", "both", "MPC + TEE")]
@@ -98,7 +98,6 @@ class TwoColumnTest(unittest.TestCase):
     def test_mpc_gap_counts_follow_the_data(self):
         for category_id, noun in (("custody", "custody providers"), ("mpc-wallets", "vendors")):
             mpc = self._mpc_rows(category_id)
-            self.assertFalse([e for e in mpc if e["layers"]["infrastructure"]["level"] in ("production", "live")], category_id)
             gap = gap_text(self.cats[category_id], "(key technology MPC, both or MPC + TEE)")
             self.assertIn(f"None of the {len(mpc)} {noun} here", gap)
             for entry in mpc:

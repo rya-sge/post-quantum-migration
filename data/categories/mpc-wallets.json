@@ -10,7 +10,7 @@
       "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement."
     ]
   ],
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-13",
   "layers": [
     "infrastructure",
     "chain-support"
@@ -454,25 +454,131 @@
       ],
       "as_of": "2026-12-12",
       "uses": []
+    },
+    {
+      "id": "utila",
+      "name": "Utila",
+      "url": "https://utila.io",
+      "kind": "non-custodial MPC wallet infrastructure (wallet-as-a-service; MPC or HSM signing)",
+      "layers": {
+        "infrastructure": {
+          "level": "live",
+          "text": "Dec 2026: connections to Utila's public API use hybrid post-quantum key exchange; backups and the transport of key material move to hybrid encryption first, then API authentication, request signing, webhooks and certificates; it names no algorithm and no date [[CU-107]].",
+          "refs": [
+            "CU-107"
+          ]
+        },
+        "chain-support": {
+          "level": "planned",
+          "text": "Utila says it will support each chain's new signature scheme once it is production-ready, with tooling to move assets to new addresses, through {{mpc}} where it can be done securely, {{hsm}} signing without MPC, or on-chain multi-party controls; no chain or date is named [[CU-107]].",
+          "refs": [
+            "CU-107"
+          ]
+        }
+      },
+      "key_tech": "both",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No dated milestone published (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Utila runs an {{mpc}} protocol between itself and the customer, each holding one share, and calls this self-custody infrastructure [[CU-108]].",
+          "refs": [
+            "CU-108"
+          ]
+        },
+        {
+          "text": "Its rollout conditions are hybrid cryptography, reviewed implementations with independent security review, staged rollouts with recovery tested first, and guided migration paths [[CU-107]].",
+          "refs": [
+            "CU-107"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "not named",
+          "params": "hybrid",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "CU-107"
+          ]
+        },
+        {
+          "scheme": "not named",
+          "params": "hybrid",
+          "purpose": "data or backup encryption",
+          "status": "planned",
+          "refs": [
+            "CU-107"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cordial-systems",
+      "name": "Cordial Systems",
+      "url": "https://cordial.systems",
+      "kind": "institutional wallet software (Cordial Treasury) run in the customer's own cloud, co-hosted or on premises; the customer owns the custody stack",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "Cordial describes recovery of a customer's wallet and {{mpc}} set-up, but no post-quantum cryptography [[CU-109]] (searched 2026-12-13)",
+          "refs": [
+            "CU-109"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Cordial describes no post-quantum chain support [[CU-109]] (searched 2026-12-13)",
+          "refs": [
+            "CU-109"
+          ]
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Cordial tells customers they are not outsourcing custody but building it within their own perimeter, and that they own and control the entire custody stack [[CU-109]].",
+          "refs": [
+            "CU-109"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": []
     }
   ],
   "gaps": [
     {
-      "text": "None of the 5 vendors here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, DFNS targets a threshold library in the second half of 2027, Fireblocks describes research and a phased plan, and Blockdaemon has published none [[CU-030]] [[CU-032]] [[CU-040]] [[CU-038]] [[CU-031]].",
+      "text": "None of the 7 vendors here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, DFNS targets a threshold library in the second half of 2027, Fireblocks describes research and a phased plan, Utila's live part is the hybrid key exchange of its API and its MPC plan has no date, and Blockdaemon and Cordial Systems have published none [[CU-030]] [[CU-032]] [[CU-040]] [[CU-038]] [[CU-107]] [[CU-031]] [[CU-109]].",
       "refs": [
         "CU-030",
         "CU-032",
         "CU-040",
         "CU-038",
-        "CU-031"
+        "CU-107",
+        "CU-031",
+        "CU-109"
       ]
     },
     {
-      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks, and the 2 research entries (Fireblocks and Silence Laboratories) are a single mainnet demonstration account (Fireblocks) and a testnet transaction shown with BitGo at an invite-only event (Silence Laboratories) [[CU-001]] [[CU-029]] [[CU-032]]; Blockdaemon, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12).",
+      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks, and the 2 research entries (Fireblocks and Silence Laboratories) are a single mainnet demonstration account (Fireblocks) and a testnet transaction shown with BitGo at an invite-only event (Silence Laboratories) [[CU-001]] [[CU-029]] [[CU-032]]; Utila plans to support each chain's new scheme once it is production-ready, with no date [[CU-107]]; Blockdaemon, Cordial Systems, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12; Cordial Systems 2026-12-13).",
       "refs": [
         "CU-001",
         "CU-029",
-        "CU-032"
+        "CU-032",
+        "CU-107"
       ]
     }
   ],
