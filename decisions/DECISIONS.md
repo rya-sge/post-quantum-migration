@@ -86,6 +86,7 @@ Each entry says who decided:
   - [D91 — Second external review: data points (2026-12-13)](#d91--second-external-review-data-points-2026-12-13)
   - [D108 — HSM, KMS and custodian rows from the second review (2026-12-13)](#d108--hsm-kms-and-custodian-rows-from-the-second-review-2026-12-13)
   - [D112 — The HSM page lists only providers of an HSM (2026-12-13)](#d112--the-hsm-page-lists-only-providers-of-an-hsm-2026-12-13)
+  - [D113 — A page for software key management and PKI (2026-12-13)](#d113--a-page-for-software-key-management-and-pki-2026-12-13)
   - [D109 — Two corrections found while checking the review's sources (2026-12-13)](#d109--two-corrections-found-while-checking-the-reviews-sources-2026-12-13)
   - [D110 — RedJubjub and RedPallas join the closed list of algorithms (2026-12-13)](#d110--redjubjub-and-redpallas-join-the-closed-list-of-algorithms-2026-12-13)
   - [D111 — A row with no checked channel leaves the field out (2026-12-13)](#d111--a-row-with-no-checked-channel-leaves-the-field-out-2026-12-13)
@@ -601,6 +602,15 @@ Each entry says who decided:
 - **Decided by:** the maintainer.
 - **Why:** a vendor that does not provide an HSM does not belong on a page about HSMs.
 - **Status:** replaces the HashiCorp Vault row of D108.
+
+### D113 — A page for software key management and PKI (2026-12-13)
+
+- **Decision:** a new page, "Software key management & PKI", lists secrets managers, encryption-as-a-service and certificate authorities. It has three columns: keys for signing and encryption, certificates, and the TLS transport. Whether keys can sit in an external HSM goes in each row's details. The first rows are HashiCorp Vault and OpenBao; EJBCA and smallstep come next, then the others the pre-analysis names. Only the repositories of products that get a row are stored locally.
+- **Decided by:** the maintainer, choosing among options in an interview, after a pre-analysis of the candidates.
+- **Why:** the HSM page lists only HSM providers (D112), yet software such as Vault ships post-quantum keys and certificates and often sits in front of an HSM. Three columns keep the table readable on phones.
+- **Alternatives considered:** a row with a "software" tag on the HSM page; five columns (signing, encryption, PKI, TLS, HSM-held keys); two columns; all nine open-source products at once; storing all ten repositories now.
+- **Levels of the first rows (assistant default, for the maintainer to confirm):** both "keys" cells are partly live, because each product ships post-quantum signing keys but no ML-KEM encryption key. Vault's are also Enterprise-only and were released as experimental. Judged on signing alone, both cells would be in production.
+- The HSM page links to the two rows, so a reader looking for Vault there finds it.
 
 ### D109 — Two corrections found while checking the review's sources (2026-12-13)
 
