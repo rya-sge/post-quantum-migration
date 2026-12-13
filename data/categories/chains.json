@@ -3895,6 +3895,612 @@
         }
       ],
       "as_of": "2026-12-13"
+    },
+    {
+      "id": "kaspa",
+      "cmc_id": 20396,
+      "name": "Kaspa",
+      "url": "https://kaspa.org",
+      "layers": {
+        "accounts": {
+          "level": "research",
+          "text": "A rusty-kaspa core developer's experimental prototype (KOC) authorises native KAS payments with a 2,080-byte one-time {{hash-based-signature|hash-based signature}}, measured in local runs of Rusty Kaspa's script VM and not yet audited [[CH-501]]. No KIP for post-quantum signatures found",
+          "refs": [
+            "CH-501"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: proof-of-work (BlockDAG)",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "hash-based-other"
+      ],
+      "today": [
+        "schnorr-secp256k1",
+        "ecdsa-secp256k1"
+      ],
+      "params": "One-time hash-chain signature over BLAKE3, 2,080 bytes (prototype)",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Today: Kaspa scripts check {{schnorr}} signatures over secp256k1 (OpCheckSig) and also accept {{ecdsa}} (OpCheckSigECDSA, OpCheckMultiSigECDSA) [[CH-500]]",
+          "refs": [
+            "CH-500"
+          ]
+        },
+        {
+          "text": "The KOC prototype signs with 64 hash-chain values and a 32-byte salt, verified with BLAKE3; its README says the covenant scripts and the wallet's one-time-use enforcement still need an independent audit, and it states no plan to ship [[CH-501]]",
+          "refs": [
+            "CH-501"
+          ]
+        },
+        {
+          "text": "KIP-16's ZK verification opcode marks its {{groth16|Groth16}} verifier over BN254 \"not quantum safe\" and RISC Zero STARK receipts \"quantum-resistant\" [[CH-502]]",
+          "refs": [
+            "CH-502"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "iota",
+      "cmc_id": 1720,
+      "name": "IOTA",
+      "url": "https://www.iota.org",
+      "channels": {
+        "blog": "https://blog.iota.org"
+      },
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "An IOTA member says native Move verification of {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA-SHA2-128s}} is \"on the short-term roadmap\", with no date (11 Dec 2026) [[CH-506]]. Move authenticators ({{account-abstraction|account abstraction}}) can already run post-quantum verification in Move [[CH-505]]",
+          "refs": [
+            "CH-506",
+            "CH-505"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Validators (authorities) sign with {{bls|BLS12-381}} and aggregate their signatures [[CH-504]]. No post-quantum plan for validator signatures found (searched 2026-12-13)",
+          "refs": [
+            "CH-504"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519",
+        "ecdsa-secp256k1",
+        "ecdsa-p256",
+        "bls12-381"
+      ],
+      "params": "ML-DSA-65, SLH-DSA-SHA2-128s (proposed Move natives)",
+      "milestone": {
+        "text": "Native verification functions \"on the short-term roadmap\", no date [[CH-506]]",
+        "refs": [
+          "CH-506"
+        ]
+      },
+      "details": [
+        {
+          "text": "Today: a transaction carries a simple signature ({{eddsa|Ed25519}}, secp256k1 or secp256r1), a multisig, a passkey or a Move authenticator [[CH-503]] [[CH-505]]",
+          "refs": [
+            "CH-503",
+            "CH-505"
+          ]
+        },
+        {
+          "text": "Issue #14027 (10 Dec 2026) asks for native ML-DSA-65 and SLH-DSA-SHA2-128s verify functions behind a protocol feature flag. It reports that SLH-DSA verified in pure Move costs about 1.07 IOTA and exceeds the devnet's 0.001 IOTA authenticator gas cap [[CH-506]]",
+          "refs": [
+            "CH-506"
+          ]
+        },
+        {
+          "text": "Off chain, IOTA Identity v1.7 issues and verifies credentials signed with ML-DSA (44, 65, 87), SLH-DSA and Falcon (512, 1024); this does not cover account or validator signatures [[CH-507]]",
+          "refs": [
+            "CH-507"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "ethereum-classic",
+      "cmc_id": 1321,
+      "name": "Ethereum Classic",
+      "url": "https://ethereumclassic.org",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Two draft proposals in the ECIP process, neither merged nor dated: ECIP-1122 adds an {{ml-dsa|ML-DSA}} verification {{precompile|precompile}} [[CH-508]]; a second draft adopts [[std:eip-8141]] frame transactions so accounts can move to a post-quantum signature path [[CH-509]]",
+          "refs": [
+            "CH-508",
+            "CH-509"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: proof-of-work",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "ML-DSA (ECIP-1122 draft)",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Today: accounts sign with {{ecdsa}} as on Ethereum; ECIP-1035 defines an account private key as a standard elliptic-curve key on secp256k1 [[CH-533]]",
+          "refs": [
+            "CH-533"
+          ]
+        },
+        {
+          "text": "ECIP-1122 was opened as a draft pull request on 26 Jan 2026 with draft client changes; no review is recorded [[CH-508]]",
+          "refs": [
+            "CH-508"
+          ]
+        },
+        {
+          "text": "Pull request #592 (3 Dec 2026) proposes two ECIPs: a zero base fee fork, then [[std:eip-8141]] frame transactions timed with Ethereum's Hegotá fork; changes were requested on 10 Dec 2026 [[CH-509]]",
+          "refs": [
+            "CH-509"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "filecoin",
+      "cmc_id": 2280,
+      "name": "Filecoin",
+      "url": "https://filecoin.io",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Messages are signed with secp256k1 (f1), {{bls|BLS12-381}} (f3) or Ethereum-style delegated signatures (f4) [[CH-510]]. No post-quantum plan or FIP found (searched 2026-12-13)",
+          "refs": [
+            "CH-510"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Fast finality (F3) signs and aggregates votes with BLS; each participant signs with its storage provider's worker key, always a BLS key [[CH-511]]. No post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-511"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "bls12-381"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Lotus, the reference node, has signature code for secp256k1, BLS and delegated (Ethereum account) signatures [[CH-510]]",
+          "refs": [
+            "CH-510"
+          ]
+        },
+        {
+          "text": "F3 assumes aggregatable signatures such as BLS [[CH-511]]; there is no standardised post-quantum aggregate signature to swap in",
+          "refs": [
+            "CH-511"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "sei",
+      "cmc_id": 23149,
+      "name": "Sei",
+      "url": "https://www.sei.io",
+      "channels": {
+        "blog": "https://blog.sei.io"
+      },
+      "kind": "Cosmos SDK chain (native and EVM transactions)",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "SIP-5 (Draft, 27 Jul 2026) lets an EVM address register an {{ml-dsa|ML-DSA-44}} key and keep its address and balances; a later cutoff height set by governance disables classical {{eoa|EOA}} signatures [[CH-513]] [[CH-512]]",
+          "refs": [
+            "CH-513",
+            "CH-512"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "SIP-5 leaves consensus keys out of scope [[CH-514]]; validators sign with {{eddsa|Ed25519}} [[CH-515]]. No post-quantum plan for consensus found (searched 2026-12-13)",
+          "refs": [
+            "CH-514",
+            "CH-515"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519"
+      ],
+      "params": "ML-DSA-44",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Sei Labs presents SIP-5 as a proposal for the ecosystem to discuss; accounts that never add a post-quantum key could still receive funds after the cutoff but not send [[CH-512]]",
+          "refs": [
+            "CH-512"
+          ]
+        },
+        {
+          "text": "SIP-5 notes that ML-DSA-44 adds 2,420 signature bytes per transaction, so signatures alone would need about 484 MB per second at 200,000 transactions per second [[CH-513]]",
+          "refs": [
+            "CH-513"
+          ]
+        },
+        {
+          "text": "Today: the validator key generator accepts only Ed25519 keys [[CH-515]]",
+          "refs": [
+            "CH-515"
+          ]
+        },
+        {
+          "text": "Today: the EVM ante handler recovers each transaction's sender and public key from its {{ecdsa}} signature and stores the key as a secp256k1 key [[CH-532]]",
+          "refs": [
+            "CH-532"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "sonic",
+      "cmc_id": 32684,
+      "name": "Sonic",
+      "url": "https://www.soniclabs.com",
+      "channels": {
+        "blog": "https://www.soniclabs.com/blog"
+      },
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "A later upgrade, with no date, is to let users turn an existing account into a {{smart-account|smart account}} that accepts post-quantum signatures, keep the address and revoke the original key [[CH-516]]",
+          "refs": [
+            "CH-516"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "Post-quantum {{validator|validator}} keys in a network upgrade targeted for Q1 2027, with a grace period that accepts both signatures; a benchmark testnet is also targeted for Q1 2027 [[CH-516]]",
+          "refs": [
+            "CH-516"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "Validator keys and benchmark testnet targeted for Q1 2027 [[CH-516]]",
+        "date": "2027-03",
+        "refs": [
+          "CH-516"
+        ]
+      },
+      "details": [
+        {
+          "text": "10 Dec 2026: Sonic Labs' roadmap names no scheme; it says Sonic will support several, including a fallback from a different cryptographic family. No account migration is required today [[CH-516]]",
+          "refs": [
+            "CH-516"
+          ]
+        },
+        {
+          "text": "Validators keep their registration and stake when they switch keys; after the grace period old signatures no longer count for consensus [[CH-516]]",
+          "refs": [
+            "CH-516"
+          ]
+        },
+        {
+          "text": "Apr 2026: Sonic Labs wrote that its consensus produces no aggregate certificate, so migrating means replacing per-event and transaction signatures with a NIST-standardised scheme such as Dilithium or Falcon [[CH-517]]",
+          "refs": [
+            "CH-517"
+          ]
+        },
+        {
+          "text": "Today: validator public keys are typed, and the only type is secp256k1 [[CH-518]]",
+          "refs": [
+            "CH-518"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "multiversx",
+      "cmc_id": 6892,
+      "name": "MultiversX",
+      "url": "https://multiversx.com",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "A discussion draft on multiversx.com (27 Oct 2026) describes key registration with {{ml-dsa|ML-DSA-44}} first, prototypes running and devnet steps next, but calls itself \"not an official MultiversX publication\" [[CH-519]]. No official MultiversX post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-519"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Validators hold {{bls|BLS}} keys for consensus [[CH-521]]. The draft lists validator consensus only as a separate track, without detail [[CH-519]]. No post-quantum plan for consensus found (searched 2026-12-13)",
+          "refs": [
+            "CH-521",
+            "CH-519"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "eddsa-ed25519"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Today: transactions are signed with {{eddsa|Ed25519}} [[CH-520]]",
+          "refs": [
+            "CH-520"
+          ]
+        },
+        {
+          "text": "The draft names ML-DSA-44 as the first candidate and Falcon-512 as under evaluation. Its planned order: devnet key registration, a devnet post-quantum signature, then a {{zero-knowledge}} seed-proof route for late owners, independent review and production activation [[CH-519]]",
+          "refs": [
+            "CH-519"
+          ]
+        },
+        {
+          "text": "At activation Ed25519 would stop authorising spending on all accounts at once; activation is gated on a reviewed seed-proof route or a revised onboarding policy [[CH-519]]",
+          "refs": [
+            "CH-519"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "ronin",
+      "name": "Ronin",
+      "url": "https://roninchain.com",
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Ronin is now an Ethereum L2 on the OP Stack [[CH-522]]. No Ronin post-quantum plan for accounts found (searched 2026-12-13)",
+          "refs": [
+            "CH-522"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Ronin's L2 infrastructure is operated by Conduit with the standard op-node and reth [[CH-522]]. No Ronin post-quantum plan for its sequencer or proofs found (searched 2026-12-13)",
+          "refs": [
+            "CH-522"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "see_also": [
+        {
+          "category": "rollup-proofs",
+          "id": "op-stack"
+        }
+      ],
+      "details": [
+        {
+          "text": "Ronin's docs say there is no longer a separate Ronin node binary: nodes run the standard OP Stack software [[CH-522]]",
+          "refs": [
+            "CH-522"
+          ]
+        },
+        {
+          "text": "Accounts are Ethereum-style {{eoa|EOAs}} signing with {{ecdsa}} on secp256k1; OP Labs' roadmap plans to retire such EOAs across OP Mainnet and its Superchain [[CH-085]], and Ronin's docs do not say whether Ronin is part of the Superchain [[CH-522]]",
+          "refs": [
+            "CH-085",
+            "CH-522"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "cronos",
+      "cmc_id": 3635,
+      "name": "Cronos",
+      "url": "https://cronos.org",
+      "kind": "Cosmos SDK chain (native and EVM transactions)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Accounts use Ethereum-style secp256k1 keys (EthSecp256k1) [[CH-525]]. No post-quantum plan found (searched 2026-12-13)",
+          "refs": [
+            "CH-525"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Cronos runs on Crypto.org's forks of the Cosmos SDK and CometBFT. No post-quantum plan for validator signatures found (searched 2026-12-13)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The e2ee module lets users register encryption keys on chain and receive encrypted messages [[CH-523]], built on the age library (X25519) [[CH-524]]. Ciphertexts stored on chain are exposed to {{hndl|harvest now, decrypt later}}",
+          "refs": [
+            "CH-523",
+            "CH-524"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "kaia",
+      "cmc_id": 32880,
+      "name": "Kaia",
+      "url": "https://www.kaia.io",
+      "channels": {
+        "blog": "https://blog.kaia.io"
+      },
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Post-quantum account key types ({{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}}) live on mainnet by the end of Q1 2027; holders keep their address [[CH-526]]",
+          "refs": [
+            "CH-526"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "The consensus transition is to be specified by the end of Q1 2027 and is targeted for mainnet by the end of 2027; no scheme named [[CH-526]]",
+          "refs": [
+            "CH-526"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "bls12-381"
+      ],
+      "params": "ML-DSA, SLH-DSA (parameter sets not named)",
+      "milestone": {
+        "text": "Post-quantum account keys on mainnet by the end of Q1 2027; consensus by the end of 2027 [[CH-526]]",
+        "date": "2027-03",
+        "refs": [
+          "CH-526"
+        ]
+      },
+      "details": [
+        {
+          "text": "10 Dec 2026: Kaia's roadmap adds the new key types to its account-update transaction; specifications, testnet dates and integration guides are to follow, and no action is needed today [[CH-526]]",
+          "refs": [
+            "CH-526"
+          ]
+        },
+        {
+          "text": "Today: validators seal and finalise blocks with {{ecdsa}} on secp256k1 and sign RANDAO randomness with a separate {{bls|BLS12-381}} key [[CH-526]]",
+          "refs": [
+            "CH-526"
+          ]
+        },
+        {
+          "text": "Accounts can already carry legacy, public, weighted multisig or role-based keys [[CH-527]]",
+          "refs": [
+            "CH-527"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "flare",
+      "cmc_id": 7950,
+      "name": "Flare",
+      "url": "https://flare.network",
+      "layers": {
+        "accounts": {
+          "level": "research",
+          "text": "Flare's 2022 whitepaper proposes a hybrid EVM transaction type carrying an {{ecdsa}} and a CRYSTALS-Dilithium signature [[CH-528]]. No commitment to ship it found",
+          "refs": [
+            "CH-528"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Validators hold {{bls|BLS12-381}} keys, as in avalanchego [[CH-531]]. No post-quantum plan for consensus found (searched 2026-12-13)",
+          "refs": [
+            "CH-531"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "bls12-381"
+      ],
+      "params": "CRYSTALS-Dilithium Level 2, deterministic (2022 whitepaper, before FIPS 204)",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "go-flare is a modified avalanchego v1.15.3 [[CH-529]]; P-chain and X-chain outputs are authorised with secp256k1 signatures [[CH-530]]",
+          "refs": [
+            "CH-529",
+            "CH-530"
+          ]
+        },
+        {
+          "text": "The whitepaper (5 Jul 2022) is listed on Flare's Developer Hub [[CH-528]]; the PDF itself was not read",
+          "refs": [
+            "CH-528"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "avalanche"
+        }
+      ],
+      "as_of": "2026-12-13"
     }
   ],
   "gaps": [

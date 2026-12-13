@@ -2041,5 +2041,311 @@
     "url": "https://github.com/safe-global/safe-smart-account/blob/c2a6146a0e61ad998bb9564b38ecae968e944756/contracts/Safe.sol#L329-L361",
     "kind": "code",
     "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-500",
+    "title": "crypto/txscript/src/opcodes/mod.rs: signature opcodes (rusty-kaspa)",
+    "publisher": "Kaspa (GitHub)",
+    "date": "",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/eb30fc43b56c33662c45cd3d1ee69c35fc652690/crypto/txscript/src/opcodes/mod.rs#L806-L876",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-501",
+    "title": "Kaspa One-Time Signature Chain (KOC): README",
+    "publisher": "Michael Sutton, rusty-kaspa core developer (GitHub)",
+    "date": "",
+    "url": "https://github.com/michaelsutton/kaspa-ots-chain/blob/d04d0fd9e954c4d781154c7406402d7db5a502c3/README.md",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-502",
+    "title": "KIP-16: ZK verification opcode",
+    "publisher": "Kaspa Improvement Proposals (GitHub)",
+    "date": "",
+    "url": "https://github.com/kaspanet/kips/blob/d832dbd89347dcb16d3d83bf6755b081714cbcb2/kip-0016.md#L99-L103",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-503",
+    "title": "crates/iota-types/src/signature.rs: UserSignature variants",
+    "publisher": "IOTA Foundation (GitHub)",
+    "date": "",
+    "url": "https://github.com/iotaledger/iota/blob/5423ae4b332ef60478378291f0517164cde762b3/crates/iota-types/src/signature.rs#L115-L123",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-504",
+    "title": "crates/iota-types/src/crypto.rs: authority (validator) key and signature types",
+    "publisher": "IOTA Foundation (GitHub)",
+    "date": "",
+    "url": "https://github.com/iotaledger/iota/blob/5423ae4b332ef60478378291f0517164cde762b3/crates/iota-types/src/crypto.rs#L84-L89",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-505",
+    "title": "Authenticate an Account with a Public Key (account abstraction docs, source)",
+    "publisher": "IOTA documentation (GitHub)",
+    "date": "",
+    "url": "https://github.com/iotaledger/iota/blob/5423ae4b332ef60478378291f0517164cde762b3/docs/content/developer/move/how-tos/account-abstraction/authenticator/create-public-key-authentication.mdx#L20-L26",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-506",
+    "title": "Native post-quantum signature verification in the Move framework (ML-DSA-65, SLH-DSA-SHA2-128s), issue #14027, with an IOTA member's reply of 11 Dec 2026",
+    "publisher": "iotaledger/iota (GitHub)",
+    "date": "2026-12-10",
+    "url": "https://github.com/iotaledger/iota/issues/14027",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-507",
+    "title": "IOTA Identity: Post-Quantum Cryptography (docs source)",
+    "publisher": "IOTA documentation (GitHub)",
+    "date": "",
+    "url": "https://github.com/iotaledger/iota/blob/5423ae4b332ef60478378291f0517164cde762b3/docs/content/developer/iota-identity/how-tos/post-quantum.mdx#L24-L42",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-508",
+    "title": "ECIP-1122 (draft pull request #557): Quantum-resistance for Ethereum Classic: ML-DSA verification precompile",
+    "publisher": "ethereumclassic/ECIPs (GitHub)",
+    "date": "2026-01-26",
+    "url": "https://github.com/ethereumclassic/ECIPs/pull/557",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-509",
+    "title": "ECIP drafts (pull request #592): A post-quantum path for ETC",
+    "publisher": "ethereumclassic/ECIPs (GitHub)",
+    "date": "2026-12-03",
+    "url": "https://github.com/ethereumclassic/ECIPs/pull/592",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-510",
+    "title": "lib/sigs: signature types (secp256k1, BLS, delegated) in Lotus",
+    "publisher": "Filecoin Project (GitHub)",
+    "date": "",
+    "url": "https://github.com/filecoin-project/lotus/tree/65dd2a4c6c363167a1dd1d5e2b0a2ef0ede318ca/lib/sigs",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-511",
+    "title": "FIP-0086: Fast Finality in Filecoin (F3)",
+    "publisher": "Filecoin Improvement Proposals (GitHub)",
+    "date": "",
+    "url": "https://github.com/filecoin-project/FIPs/blob/a0f3dc9fdf17d4253298d6e7727828e47076cf06/FIPS/fip-0086.md#L109",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-512",
+    "title": "Keeping the Sei Network safe from quantum computers",
+    "publisher": "Sei Labs",
+    "date": "2026-07-28",
+    "url": "https://blog.sei.io/keeping-the-sei-network-safe-from-quantum-computers/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-513",
+    "title": "SIP-5: Post-Quantum Authorization for EVM Accounts (Draft)",
+    "publisher": "Sei Improvement Proposals (GitHub)",
+    "date": "2026-07-27",
+    "url": "https://github.com/sei-protocol/sips/blob/4879fdbd0498447977c93f3312ba6531d1c60fda/sips/sip-5.md#L18-L23",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-514",
+    "title": "SIP-5: scope (consensus keys out of scope)",
+    "publisher": "Sei Improvement Proposals (GitHub)",
+    "date": "2026-07-27",
+    "url": "https://github.com/sei-protocol/sips/blob/4879fdbd0498447977c93f3312ba6531d1c60fda/sips/sip-5.md#L52-L54",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-515",
+    "title": "sei-tendermint/privval/file.go: validator key generation",
+    "publisher": "Sei Labs (GitHub)",
+    "date": "",
+    "url": "https://github.com/sei-protocol/sei-chain/blob/879173b49847227f6f35a3031b3ee270c011e8e6/sei-tendermint/privval/file.go#L220-L228",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-516",
+    "title": "Sonic's Post-Quantum Roadmap: What Changes and When",
+    "publisher": "Sonic Labs",
+    "date": "2026-12-10",
+    "url": "https://www.soniclabs.com/blog/sonics-post-quantum-roadmap-what-changes-and-when/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-517",
+    "title": "Sonic's Road to Quantum Resistance",
+    "publisher": "Sonic Labs",
+    "date": "2026-04-20",
+    "url": "https://www.soniclabs.com/blog/sonics-road-to-quantum-resistance/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-518",
+    "title": "inter/validatorpk/pubkey.go: validator public key types",
+    "publisher": "Sonic Labs (GitHub)",
+    "date": "",
+    "url": "https://github.com/0xsoniclabs/sonic/blob/9e29e4082a7400acec9effc3e3e3d4bca7b3fb3d/inter/validatorpk/pubkey.go#L28-L37",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-519",
+    "title": "Making MultiversX Quantum-Proof (discussion draft and prototype checkpoint, 27 Oct 2026; says it is not an official MultiversX publication)",
+    "publisher": "multiversx.com",
+    "date": "2026-10-27",
+    "url": "https://multiversx.com/quantum-proof",
+    "kind": "third-party",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-520",
+    "title": "Signing transactions (docs source)",
+    "publisher": "MultiversX documentation (GitHub)",
+    "date": "",
+    "url": "https://github.com/multiversx/mx-docs/blob/3ab3137422069c94a281687ff8a4dcd5e66c5e76/docs/developers/signing-transactions/signing-transactions.md#L11",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-521",
+    "title": "Multikey nodes: validator BLS keys (docs source)",
+    "publisher": "MultiversX documentation (GitHub)",
+    "date": "",
+    "url": "https://github.com/multiversx/mx-docs/blob/3ab3137422069c94a281687ff8a4dcd5e66c5e76/docs/validators/key-management/multikey-nodes.md#L57-L60",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-522",
+    "title": "Set up a node",
+    "publisher": "Ronin documentation",
+    "date": "",
+    "url": "https://docs.roninchain.com/developers/nodes",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-523",
+    "title": "x/e2ee/README.md: end-to-end encrypted messaging module",
+    "publisher": "Cronos (GitHub)",
+    "date": "",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/x/e2ee/README.md#L1-L2",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-524",
+    "title": "go.mod: dependencies (filippo.io/age) and forks",
+    "publisher": "Cronos (GitHub)",
+    "date": "",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/go.mod#L12",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-525",
+    "title": "cmd/cronosd/cmd/root.go: keyring with EthSecp256k1",
+    "publisher": "Cronos (GitHub)",
+    "date": "",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/cmd/cronosd/cmd/root.go#L75",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-526",
+    "title": "How Kaia Becomes Post-Quantum Ready by Q1 2027",
+    "publisher": "Kaia (Kaia Blog)",
+    "date": "2026-12-10",
+    "url": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-527",
+    "title": "blockchain/types/accountkey/account_key.go: account key types",
+    "publisher": "Kaia (GitHub)",
+    "date": "",
+    "url": "https://github.com/kaiachain/kaia/blob/446f5935892e0090f17adc86ee02ad69251d7ed4/blockchain/types/accountkey/account_key.go#L29-L38",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-528",
+    "title": "Whitepapers: A hybrid post-quantum digital signature scheme for the EVM (5 Jul 2022)",
+    "publisher": "Flare Developer Hub",
+    "date": "2022-07-05",
+    "url": "https://dev.flare.network/support/whitepapers",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-529",
+    "title": "go-flare README",
+    "publisher": "Flare (GitHub)",
+    "date": "",
+    "url": "https://github.com/flare-foundation/go-flare/blob/15e870a4629bd24263981d5685822bba5df3eced/README.md#L7",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-530",
+    "title": "avalanchego/vms/secp256k1fx/credential.go: secp256k1 credentials",
+    "publisher": "Flare (GitHub)",
+    "date": "",
+    "url": "https://github.com/flare-foundation/go-flare/blob/15e870a4629bd24263981d5685822bba5df3eced/avalanchego/vms/secp256k1fx/credential.go#L11-L18",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-531",
+    "title": "avalanchego/utils/crypto/bls/public.go: BLS public keys (blst)",
+    "publisher": "Flare (GitHub)",
+    "date": "",
+    "url": "https://github.com/flare-foundation/go-flare/blob/15e870a4629bd24263981d5685822bba5df3eced/avalanchego/utils/crypto/bls/public.go#L9-L22",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-532",
+    "title": "x/evm/ante/preprocess.go: recovering the sender of an EVM transaction",
+    "publisher": "Sei Labs (GitHub)",
+    "date": "",
+    "url": "https://github.com/sei-protocol/sei-chain/blob/879173b49847227f6f35a3031b3ee270c011e8e6/x/evm/ante/preprocess.go#L241-L263",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-533",
+    "title": "ECIP-1035: Ethereum Classic Privacy Enhanced Stealth Address Schema (definitions)",
+    "publisher": "Ethereum Classic Improvement Proposals (GitHub)",
+    "date": "",
+    "url": "https://github.com/ethereumclassic/ECIPs/blob/0c00ce195b3ef679cb03b2f9ca971b8bfc6de75a/_specs/ecip-1035.md#L18-L20",
+    "kind": "official",
+    "accessed": "2026-12-13"
   }
 ]
