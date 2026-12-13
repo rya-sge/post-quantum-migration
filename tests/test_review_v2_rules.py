@@ -62,6 +62,12 @@ class ReviewV2DataTest(unittest.TestCase):
             data = json.loads((REPO_DIR / "data" / "categories" / f"{category}.json").read_text(encoding="utf-8"))
             self.assertTrue(ids <= {entry["id"] for entry in data["entries"]}, category)
 
+    def test_the_hsm_page_lists_only_hsm_providers(self):
+        # The person's rule (2026-12-13): key-management software without an HSM of its own is not on the page.
+        data = json.loads((REPO_DIR / "data" / "categories" / "hsm-kms.json").read_text(encoding="utf-8"))
+        self.assertNotIn("hashicorp-vault", {entry["id"] for entry in data["entries"]})
+        self.assertIn("not key-management software without one", data["intro"])
+
 
 if __name__ == "__main__":
     unittest.main()

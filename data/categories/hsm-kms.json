@@ -2,7 +2,7 @@
   "id": "hsm-kms",
   "title": "HSMs & cloud KMS",
   "provider": true,
-  "intro": "This page lists hardware security modules ({{hsm|HSMs}}) and cloud key-management services. Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware version [[CU-009]]; the rows below find no listed HSM offering FN-DSA (Falcon), whose standard is not final. Whether a given HSM or service offers the exact signature a chain uses, and whether that support is validated, is listed row by row.",
+  "intro": "This page lists hardware security modules ({{hsm|HSMs}}) and cloud key services that an HSM protects, not key-management software without one. Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware [[CU-009]]; no listed HSM offers FN-DSA (Falcon), whose standard is not final. Whether an HSM or service offers the exact signature a chain uses, and whether it is validated, is listed row by row.",
   "legend_note": [
     "Two columns.",
     [
@@ -970,61 +970,6 @@
       ]
     },
     {
-      "id": "hashicorp-vault",
-      "name": "HashiCorp Vault (Enterprise)",
-      "url": "https://developer.hashicorp.com/vault/docs/secrets/transit",
-      "kind": "key management software (transit secrets engine); not an HSM",
-      "layers": {
-        "infrastructure": {
-          "level": "production",
-          "text": "Vault Enterprise's transit secrets engine offers {{ml-dsa}} and {{slh-dsa}} signing keys and {{hybrid-signature|hybrid signature}} keys; since Vault Enterprise 2.2.0 a key can be rotated to a new algorithm, for example from ECDSA P-256 to ML-DSA [[CU-068]].",
-          "refs": [
-            "CU-068"
-          ]
-        },
-        "chain-support": {
-          "level": "na",
-          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
-          "refs": []
-        }
-      },
-      "key_tech": "not disclosed",
-      "schemes": [
-        "ml-dsa",
-        "slh-dsa"
-      ],
-      "today": [],
-      "details": [
-        {
-          "text": "No {{ml-kem}} key type is documented, and the post-quantum key types are Enterprise only [[CU-068]].",
-          "refs": [
-            "CU-068"
-          ]
-        }
-      ],
-      "as_of": "2026-12-13",
-      "uses": [
-        {
-          "scheme": "ml-dsa",
-          "params": "",
-          "purpose": "purpose not stated",
-          "status": "production",
-          "refs": [
-            "CU-068"
-          ]
-        },
-        {
-          "scheme": "slh-dsa",
-          "params": "",
-          "purpose": "purpose not stated",
-          "status": "production",
-          "refs": [
-            "CU-068"
-          ]
-        }
-      ]
-    },
-    {
       "id": "oci-vault",
       "name": "Oracle OCI Vault",
       "url": "https://www.oracle.com/security/cloud-security/key-management/",
@@ -1053,15 +998,14 @@
   ],
   "gaps": [
     {
-      "text": "No {{hsm}} or cloud KMS listed here offers {{fn-dsa}} (Falcon), which several chains use or plan; {{slh-dsa}} is offered by Entrust, Securosys, Fortanix, Crypto4A, Google Cloud KMS (software level), Alibaba Cloud (in beta) and HashiCorp Vault (software) [[CU-016]] [[CU-025]] [[CU-034]] [[CU-036]] [[CU-021]] [[CU-066]] [[CU-068]].",
+      "text": "No {{hsm}} or cloud KMS listed here offers {{fn-dsa}} (Falcon), which several chains use or plan; {{slh-dsa}} is offered by Entrust, Securosys, Fortanix, Crypto4A, Google Cloud KMS (software level) and Alibaba Cloud (in beta) [[CU-016]] [[CU-025]] [[CU-034]] [[CU-036]] [[CU-021]] [[CU-066]].",
       "refs": [
         "CU-016",
         "CU-025",
         "CU-034",
         "CU-036",
         "CU-021",
-        "CU-066",
-        "CU-068"
+        "CU-066"
       ]
     },
     {

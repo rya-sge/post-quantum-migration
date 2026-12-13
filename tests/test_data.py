@@ -29,7 +29,7 @@ EXPECTED_ENTRY_COUNTS = {
     "software-wallets": 12,
     "custody": 16,  # second review (2026-12-13): vendor rows from their own sources
     "mpc-wallets": 7,
-    "hsm-kms": 15,  # second review (2026-12-13): vendor rows from their own sources
+    "hsm-kms": 14,  # second review (2026-12-13), less HashiCorp Vault (not an HSM, the person, 2026-12-13)
     "exchanges": 19,
     "rollup-proofs": 11,
     "smart-wallets": 6,

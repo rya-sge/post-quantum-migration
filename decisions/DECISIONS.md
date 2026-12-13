@@ -85,6 +85,7 @@ Each entry says who decided:
   - [D90 — Staking, new chains and gaps from the first external review (2026-12-12)](#d90--staking-new-chains-and-gaps-from-the-first-external-review-2026-12-12)
   - [D91 — Second external review: data points (2026-12-13)](#d91--second-external-review-data-points-2026-12-13)
   - [D108 — HSM, KMS and custodian rows from the second review (2026-12-13)](#d108--hsm-kms-and-custodian-rows-from-the-second-review-2026-12-13)
+  - [D112 — The HSM page lists only providers of an HSM (2026-12-13)](#d112--the-hsm-page-lists-only-providers-of-an-hsm-2026-12-13)
   - [D109 — Two corrections found while checking the review's sources (2026-12-13)](#d109--two-corrections-found-while-checking-the-reviews-sources-2026-12-13)
   - [D110 — RedJubjub and RedPallas join the closed list of algorithms (2026-12-13)](#d110--redjubjub-and-redpallas-join-the-closed-list-of-algorithms-2026-12-13)
   - [D111 — A row with no checked channel leaves the field out (2026-12-13)](#d111--a-row-with-no-checked-channel-leaves-the-field-out-2026-12-13)
@@ -584,7 +585,7 @@ Each entry says who decided:
   - Marvell LiquidSecurity, in production: a FIPS 140-3 certificate lists ML-DSA and ML-KEM;
   - IBM Crypto Express, in production: public documentation for a released product;
   - Alibaba Cloud KMS, testing: a beta module sold only in mainland China;
-  - HashiCorp Vault, in production: listed as key management software, not an HSM;
+  - HashiCorp Vault, in production: listed as key management software, not an HSM (removed, see D112);
   - Oracle OCI Vault: none;
   - custodians: Ripple Custody (infrastructure none, chain support research), and Fidelity Digital Assets, Sygnum, BNY, AMINA, Zodia Custody and Komainu, all none.
 - **Decided by:** the maintainer approved researching the review's candidates; the levels are the assistant's reading of each vendor's sources under the site's rules, to be checked by the maintainer.
@@ -593,6 +594,13 @@ Each entry says who decided:
   - Eviden Trustway Proteccio and YubiHSM 2: the only detailed sources are brochures or release notes not read, and downloading them needs the maintainer's approval;
   - Hex Trust, Cobo, Ceffu, Liminal, Utila and Cordial Systems: not researched within the page budget;
   - Gemini and Kraken: already on the Exchanges page.
+
+### D112 — The HSM page lists only providers of an HSM (2026-12-13)
+
+- **Decision:** the HSMs and cloud KMS page lists only vendors that provide an HSM, or a cloud key service whose keys an HSM protects. HashiCorp Vault, key-management software with no HSM of its own, is removed, and the page intro states the rule.
+- **Decided by:** the maintainer.
+- **Why:** a vendor that does not provide an HSM does not belong on a page about HSMs.
+- **Status:** replaces the HashiCorp Vault row of D108.
 
 ### D109 — Two corrections found while checking the review's sources (2026-12-13)
 
