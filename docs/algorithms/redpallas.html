@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Blockchains, wallets, custody and infrastructure: what each project has published">
+<title>RedPallas · Post-quantum migration tracker</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../favicon-192.png">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="brand-line">
+<a class="logo-link" href="https://rya-sge.github.io/access-denied/" target="_blank" rel="noopener noreferrer"><img class="logo" src="../logo-64.png" alt="" width="32" height="32"><span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden">The author's blog, access-denied (opens in a new tab)</span></a>
+<div class="brand-text">
+<a class="brand" href="../index.html">Post-quantum migration tracker</a>
+<p class="subtitle">Blockchains, wallets, custody and infrastructure: what each project has published</p>
+</div>
+</div>
+<nav class="main-nav" aria-label="Sections"><ul><li><a href="../index.html">Status</a></li><li><a href="../learn/index.html">Learn</a></li><li><a href="../quantum.html">Quantum computers</a></li><li><a href="../algorithms/index.html">Algorithms</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../gaps.html">Gaps</a></li><li><a href="../references.html">References</a></li><li><a href="../search.html">Search</a></li><li><a href="../about.html">About</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="../chains.html">Blockchains</a></li><li><a href="../permissioned-ledgers.html">Permissioned ledgers</a></li><li><a href="../oracles.html">Oracles</a></li><li><a href="../bridges.html">Cross-chain bridges</a></li><li><a href="../staking.html">Staking &amp; restaking</a></li><li><a href="../hardware-wallets.html">Hardware wallets</a></li><li><a href="../stablecoins.html">Stablecoin issuers</a></li><li><a href="../software-wallets.html">Software wallets</a></li><li><a href="../smart-wallets.html">Smart-contract wallets</a></li><li><a href="../custody.html">Custody providers</a></li><li><a href="../mpc-wallets.html">MPC &amp; wallet infrastructure</a></li><li><a href="../hsm-kms.html">HSMs &amp; cloud KMS</a></li><li><a href="../exchanges.html">Centralised exchanges</a></li><li><a href="../rollup-proofs.html">Rollup proof systems</a></li><li><a href="../privacy-protocols.html">Privacy protocols</a></li><li><a href="../enclaves.html">Secure enclaves &amp; secure elements</a></li><li><a href="../guidance.html">Guidance</a></li><li><a href="../timeline.html">Timeline</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>RedPallas</h1>
+<p class="kind-of">Classical scheme being replaced: Elliptic-curve signatures. <a href="../algorithms/index.html">All algorithms</a></p>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Also known as</th><td>RedDSA over Pallas</td></tr><tr><th scope="row">Standard</th><td>no formal standard (Zcash Protocol Specification, §5.4.7 RedDSA, RedJubjub and RedPallas)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature (Zcash Orchard and Ironwood spend authorization and binding)</td></tr></tbody></table></div>
+<p class="see-also"><a href="../algorithms/assumptions.html#a-redpallas">What it rests on, compared with the other classical schemes</a></p>
+<h2 id="security-research">Security research</h2>
+<p>No published security result found (searched 2026-12-13).</p>
+<h2>In short</h2>
+<p>RedPallas is RedDSA over the Pallas curve; Zcash&#x27;s Orchard shielded protocol, which the Ironwood pool also uses, signs spend authorizations and binding signatures with it <sup class="ref"><a href="#ref-AL-103" aria-label="Reference 2">[2]</a></sup> <sup class="ref"><a href="#ref-AL-105" aria-label="Reference 3">[3]</a></sup> <sup class="ref"><a href="#ref-AL-106" aria-label="Reference 4">[4]</a></sup>.</p>
+<p>An attacker who can compute discrete logarithms, for example with Shor&#x27;s algorithm <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 5">[5]</a></sup>, can forge RedPallas spend authorization signatures in the Orchard and Ironwood pools <sup class="ref"><a href="#ref-AL-106" aria-label="Reference 4">[4]</a></sup>. Ironwood&#x27;s quantum recoverability does not make the Orchard protocol itself secure against quantum attacks <sup class="ref"><a href="#ref-AL-106" aria-label="Reference 4">[4]</a></sup>.<sup class="ref"><a href="#ref-AL-104" aria-label="Reference 1">[1]</a></sup></p>
+<h2 id="sizes">Sizes</h2>
+<div class="table-scroll"><table class="sizes-compared"><thead><tr><th scope="col">Parameter set</th><th scope="col">Security level</th><th scope="col">Public key (bytes)</th><th scope="col">Signature (bytes)</th><th scope="col">Signature vs ECDSA (64 B)</th><th scope="col">Stateful (signatures per key)</th></tr></thead><tbody><tr><th scope="row">RedPallas (Orchard)<br><span class="size-note">The reddsa crate encodes every RedDSA verification key in 32 bytes and a signature in 64 <sup class="ref"><a href="#ref-AL-103" aria-label="Reference 2">[2]</a></sup>; in the version 5 transaction format each Orchard action carries a 32-byte randomized validating key and a 64-byte spend authorization signature <sup class="ref"><a href="#ref-AL-104" aria-label="Reference 1">[1]</a></sup>.</span></th><td><span class="muted">none published (searched <time datetime="2026-12-13">13 December 2026</time>)</span></td><td class="num">32</td><td class="num">64</td><td class="num">×1</td><td>No</td></tr></tbody></table></div>
+<p>See also <a href="../algorithms/index.html#signature-sizes">all schemes compared</a>.</p>
+<h3>Notes on sizes</h3>
+<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">public key</th><td>32 B</td></tr><tr><th scope="row">signature</th><td>64 B</td></tr></tbody></table></div>
+<h2>Who uses it</h2>
+<p>1 entry on this site use it today, from the status data.</p>
+<h3><a href="../chains.html">Blockchains</a></h3>
+<ul><li><a href="../chains.html#e-zcash">Zcash</a> <span class="params">Bonsai (hash-based, ZIP 274); ZIP 2005 quantum recoverability</span></li></ul>
+<section class="references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-AL-104"><a href="https://zips.z.cash/zip-0225" target="_blank" rel="noopener noreferrer">ZIP 225: Version 5 Transaction Format<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Zcash (zips.z.cash), 2021-02-28, <span class="kind kind-official">official</span>, accessed 2026-12-13 <span class="ref-id">AL-104</span></li>
+<li id="ref-AL-103"><a href="https://github.com/ZcashFoundation/reddsa/blob/4ab3f7f8d7ae39a16ee516ca5be8b2d59d5501d2/README.md" target="_blank" rel="noopener noreferrer">reddsa: a minimal RedDSA implementation for use in Zcash (README, commit 4ab3f7f)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Zcash Foundation (ZcashFoundation/reddsa, GitHub), 2026-11-13, <span class="kind kind-code">code</span>, accessed 2026-12-13 <span class="ref-id">AL-103</span></li>
+<li id="ref-AL-105"><a href="https://zips.z.cash/zip-0312" target="_blank" rel="noopener noreferrer">ZIP 312: FROST for Spend Authorization Multisignatures (Draft)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Zcash (zips.z.cash), <span class="kind kind-official">official</span>, accessed 2026-12-13 <span class="ref-id">AL-105</span></li>
+<li id="ref-AL-106"><a href="https://zips.z.cash/zip-2005" target="_blank" rel="noopener noreferrer">ZIP 2005: Ironwood Quantum Recoverability<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Zcash (zips.z.cash), 2025-03-31, <span class="kind kind-official">official</span>, accessed 2026-12-13 <span class="ref-id">AL-106</span></li>
+<li id="ref-AL-021"><a href="https://arxiv.org/abs/quant-ph/9508027" target="_blank" rel="noopener noreferrer">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (Shor)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, arXiv, 1995, <span class="kind kind-paper">paper</span>, accessed 2026-12-09 <span class="ref-id">AL-021</span></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<p>Snapshot: <time datetime="2026-12-13">13 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
+<p class="contact-note">Something missing or wrong? Tell me on X: <a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">@ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+<ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://github.com/rya-sge" target="_blank" rel="noopener noreferrer">GitHub<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+</footer>
+</body>
+</html>
