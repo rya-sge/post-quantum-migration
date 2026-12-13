@@ -131,7 +131,7 @@
       "channels": {"x": "@Starknet"},
       "kind": "STARK validity proofs (hash-based)",
       "layers": {
-        "status": {"level": "planned", "text": "A proposed hash-based Starknet L1 would take over settlement and the bridge (binding vote pending) [[BR-014]]. Today Ethereum verifies a {{stark}} made with Stone at the root of SHARP's recursion [[BR-100]], and StarkGate's L1 side is classical: upgradeable proxies with roles held by Ethereum ({{ecdsa}}, secp256k1) keys [[BR-102]] [[BR-106]].", "refs": ["BR-014", "BR-100", "BR-102", "BR-106"]}
+        "status": {"level": "planned", "text": "A proposed hash-based Starknet L1 would take over settlement and the bridge (binding vote pending) [[BR-014]]. Today Ethereum verifies a {{stark}} made with Stone at the root of SHARP's recursion [[BR-100]]. StarkGate's L1 side is an upgradeable proxy with role-based access [[BR-102]]; neither its code nor SNIP-25 says who holds the roles [[BR-106]]. StarkWare's roadmap says the secp256k1/r1 syscalls behind L1-to-L2 messaging and the Ethereum bridge are quantum-vulnerable and stay until Ethereum migrates [[BR-107]].", "refs": ["BR-014", "BR-100", "BR-102", "BR-106", "BR-107"]}
       },
       "schemes": ["hash-based-proofs"],
       "today": ["ecdsa-secp256k1"],
@@ -139,8 +139,8 @@
       "details": [
         {"text": "Validity proofs are hash-based {{stark|STARKs}}, plausibly post-quantum; StarkWare proposes moving settlement to its own hash-based Starknet L1 (binding vote pending) [[BR-014]].", "refs": ["BR-014"]},
         {"text": "SHARP proves with S-two and verifies those proofs recursively in Cairo; only the recursion root, proven with Stone, reaches the STARK verifier on Ethereum [[BR-100]], which is upgradeable through Proxy and CallProxy contracts [[BR-101]].", "refs": ["BR-100", "BR-101"]},
-        {"text": "StarkGate's L1 bridge is a proxy-upgradeable contract with role-based access [[BR-102]]; upgrades of Starknet's core contracts are vetted by a 12-member Security Council holding a multisig key, and SNIP-25 does not name StarkGate [[BR-106]].", "refs": ["BR-102", "BR-106"]},
-        {"text": "The L1 withdrawal limit is a per-token flag, off unless set: the security agent switches it on and only the security admin switches it off [[BR-103]] [[BR-104]]; once on, it allows 5% per day by default [[BR-105]].", "refs": ["BR-103", "BR-104", "BR-105"]}
+        {"text": "StarkGate's L1 bridge is a proxy-upgradeable contract with role-based access [[BR-102]]; upgrades of Starknet's core contracts are vetted by a 12-member Security Council holding a multisig key (SNIP-25, in Review), and SNIP-25 does not name StarkGate [[BR-106]] [[BR-108]].", "refs": ["BR-102", "BR-106", "BR-108"]},
+        {"text": "The L1 withdrawal limit is a per-token flag, off unless set: the security agent switches it on and only the security admin switches it off [[BR-103]] [[BR-104]]; once on, withdrawals per UTC day are capped at 5% of the bridge's balance of that token by default [[BR-105]].", "refs": ["BR-103", "BR-104", "BR-105"]}
       ],
       "as_of": "2026-12-13"
     },

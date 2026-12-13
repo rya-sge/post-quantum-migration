@@ -150,7 +150,7 @@
         },
         {
           "scheme": "slh-dsa",
-          "params": "all 12 FIPS 205 sets (SHA2/SHAKE, 128/192/256, s/f); also the PQC half of hybrid keys",
+          "params": "SLH-DSA, all 12 FIPS 205 sets (SHA2/SHAKE, 128/192/256, s/f); also the PQC half of hybrid keys",
           "purpose": "other: signing service (Transit)",
           "status": "partly-live",
           "refs": [
@@ -305,12 +305,187 @@
         },
         {
           "scheme": "ml-kem",
-          "params": "Transit encryption (RFC accepted)",
+          "params": "ML-KEM for Transit encryption (RFC accepted)",
           "purpose": "data or backup encryption",
           "status": "planned",
           "refs": [
             "KM-017",
             "KM-018"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ejbca",
+      "name": "EJBCA (Keyfactor)",
+      "url": "https://docs.keyfactor.com/ejbca/",
+      "kind": "certificate authority (Community and Enterprise editions)",
+      "layers": {
+        "keys": {
+          "level": "na",
+          "text": "A certificate authority, not a signing or encryption service for application keys; its post-quantum keys are CA and certificate keys [[KM-027]]",
+          "refs": [
+            "KM-027"
+          ]
+        },
+        "certificates": {
+          "level": "live",
+          "text": "Keyfactor's EJBCA 9.6 docs list CA signatures with {{ml-dsa}} (ML-DSA-44, -65 and -87, from 9.1), {{slh-dsa}} (SHA2 and SHAKE sets, from 9.3), LMS/HSS, and {{fn-dsa|Falcon}}-512 and -1024 (from 8.1), the last \"only valid for non-production use\"; XMSS is named without parameter sets [[KM-027]]. Composite keys pair RSA, {{ecdsa}} or EdDSA with ML-DSA, and client certificates can carry ML-KEM-512 or ML-KEM-1024 keys [[KM-027]].",
+          "refs": [
+            "KM-027"
+          ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "Keyfactor's post-quantum page covers no post-quantum key exchange or server authentication for EJBCA's own TLS listeners (searched 2026-12-13)",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa",
+        "lms",
+        "xmss",
+        "fn-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Versions: Falcon arrived in EJBCA 8.1; ML-DSA and ML-KEM replaced Dilithium and Kyber in 9.1; SLH-DSA followed in 9.3 [[KM-027]].",
+          "refs": [
+            "KM-027"
+          ]
+        },
+        {
+          "text": "Editions: the page marks its HSM and standards section as Enterprise and does not say which post-quantum features the Community edition has [[KM-027]].",
+          "refs": [
+            "KM-027"
+          ]
+        },
+        {
+          "text": "External {{hsm}}: support is vendor-specific; Keyfactor lists HSMs with ML-DSA and composite support, among them AWS KMS, Entrust nShield Connect 5c, Fortanix DSM and Thales Luna 7. It notes LMS/HSS in PKCS#11 v3.1 and expects ML-DSA, SLH-DSA and ML-KEM in v3.2 [[KM-027]].",
+          "refs": [
+            "KM-027"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44/65/87, pure or in composite keys with RSA, ECDSA or EdDSA",
+          "purpose": "other: X.509 certificate issuance",
+          "status": "live",
+          "refs": [
+            "KM-027"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "SLH-DSA, SHA2 and SHAKE sets",
+          "purpose": "other: X.509 certificate issuance",
+          "status": "live",
+          "refs": [
+            "KM-027"
+          ]
+        },
+        {
+          "scheme": "lms",
+          "params": "LMS/HSS (RFC 8554)",
+          "purpose": "other: X.509 certificate issuance",
+          "status": "live",
+          "refs": [
+            "KM-027"
+          ]
+        },
+        {
+          "scheme": "fn-dsa",
+          "params": "Falcon-512/1024 (round 3), non-production use only",
+          "purpose": "other: X.509 certificate issuance",
+          "status": "testing",
+          "refs": [
+            "KM-027"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "ML-KEM-512/1024 keys in client certificates",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "KM-027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smallstep",
+      "name": "smallstep step-ca",
+      "url": "https://smallstep.com",
+      "kind": "open-source certificate authority (step-ca)",
+      "layers": {
+        "keys": {
+          "level": "na",
+          "text": "A certificate authority, not a signing or encryption service for application keys",
+          "refs": []
+        },
+        "certificates": {
+          "level": "planned",
+          "text": "The main branch adds {{ml-dsa}} (FIPS 204) keys when step-ca is built with Go 1.27 or newer; JWK, JWS and JWT flows do not support them yet [[KM-028]] [[KM-029]]. No release includes it: the latest is v0.30.2 (22 Mar 2026) [[KM-028]].",
+          "refs": [
+            "KM-028",
+            "KM-029"
+          ]
+        },
+        "transport": {
+          "level": "testing",
+          "text": "smallstep says step-ca releases after v0.28.3 can use the hybrid X25519MLKEM768 key exchange ({{ml-kem}} with X25519) in TLS 1.3, but not by default: it needs GODEBUG=tlsmlkem=1 (post of 1 Apr 2025) [[KM-030]]. This protects session confidentiality; server authentication still rests on the certificate.",
+          "refs": [
+            "KM-030"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "No release date for ML-DSA support published (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "smallstep's April 2025 post said post-quantum certificates were stalled because ML-DSA signatures and keys were too large and slow, and that it would add more once NIST introduces smaller, faster signatures [[KM-030]].",
+          "refs": [
+            "KM-030"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA keys (main branch, Go 1.27 or newer)",
+          "purpose": "other: X.509 certificate issuance",
+          "status": "planned",
+          "refs": [
+            "KM-028",
+            "KM-029"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768 (hybrid), opt-in with GODEBUG",
+          "purpose": "key exchange / transport",
+          "status": "testing",
+          "refs": [
+            "KM-030"
           ]
         }
       ]

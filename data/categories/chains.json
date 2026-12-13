@@ -1008,7 +1008,7 @@
       },
       "details": [
         {
-          "text": "StarkWare roadmap (30 Jun 2026): {{stark}} proofs are hash-based; phase 1 adds post-quantum consensus signatures (e.g. {{fn-dsa|Falcon-512}}); phase 2 brings migration tools for existing contracts; phase 3 depends on Ethereum [[CH-038]]",
+          "text": "StarkWare roadmap (30 Jun 2026): {{stark}} proofs are hash-based; phase 1 replaces Pedersen hashing with BLAKE2 (OS config hash done in v0.14.3; state tries and addresses planned for 2027) and adds post-quantum consensus signatures (e.g. {{fn-dsa|Falcon-512}}); phase 2 brings migration tools for existing contracts; phase 3 depends on Ethereum [[CH-038]]",
           "refs": [
             "CH-038"
           ]
@@ -1032,10 +1032,11 @@
           ]
         },
         {
-          "text": "Hashes: v0.14.1 (Dec 2025) moved compiled class hashes from Poseidon to Blake2s, to make proving with S-two cheaper [[CH-630]]. The state tries are still hashed with Pedersen, an elliptic-curve hash on the STARK curve [[CH-631]]",
+          "text": "Hashes: v0.14.1 (Dec 2025) moved compiled class hashes from Poseidon to Blake2s, which the version notes call a first step toward an S-two-friendly hash [[CH-630]]. The state tries are still hashed with Pedersen, an elliptic-curve hash on the STARK curve [[CH-631]]; StarkWare plans to replace it with BLAKE2 in the state tries and in address derivation, targeting 2027 [[CH-038]]",
           "refs": [
             "CH-630",
-            "CH-631"
+            "CH-631",
+            "CH-038"
           ]
         },
         {
@@ -4604,6 +4605,13 @@
           ]
         },
         {
+          "text": "Mantle lists OP Succinct among its core components [[CH-639]]; its README calls Mantle an optimistic and ZK rollup [[CH-600]]",
+          "refs": [
+            "CH-639",
+            "CH-600"
+          ]
+        },
+        {
           "text": "Its operational signers can use a local key, a remote signer or an AWS KMS key; the KMS signer signs Ethereum digests with a secp256k1 key and refuses any other key spec (ECC_SECG_P256K1) [[CH-601]] [[CH-602]]",
           "refs": [
             "CH-601",
@@ -4635,7 +4643,7 @@
         },
         "consensus": {
           "level": "none",
-          "text": "Its Nitro enclave signs proof results with an ephemeral secp256k1 key, and the proposer, challenger and defender sign on L1 with local or KMS keys [[CH-606]]. No post-quantum plan for these keys found (searched 2026-12-13)",
+          "text": "World Chain's proof code has its Nitro enclave sign results with an ephemeral secp256k1 key that the on-chain NitroProofVerifier recovers, and proposer, challenger and defender wallets on L1 [[CH-606]]; the same document says to check separately which signing backend runs on each network. No post-quantum plan for these keys found (searched 2026-12-13)",
           "refs": [
             "CH-606"
           ]
@@ -4667,6 +4675,14 @@
           "refs": [
             "CH-606"
           ]
+        },
+        {
+          "text": "The enclave's AWS Nitro attestation is checked on chain with {{ecdsa|ECDSA}} over P-384 [[CH-640]] [[CH-641]], and its proof results are signed with an ephemeral secp256k1 key [[CH-606]]; both are elliptic-curve, so not post-quantum",
+          "refs": [
+            "CH-640",
+            "CH-641",
+            "CH-606"
+          ]
         }
       ],
       "see_also": [
@@ -4685,7 +4701,7 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Accounts are the same as Ethereum's [[CH-637]], so {{eoa|EOAs}} sign with secp256k1 {{ecdsa}}; Scroll supports [[std:eip-7702]] and RIP-7212 (P-256 passkeys) since its Euclid upgrade [[CH-607]]. No Scroll post-quantum plan for accounts found (searched 2026-12-13)",
+          "text": "Accounts are the same as Ethereum's [[CH-637]], so {{eoa|EOAs}} sign with secp256k1 {{ecdsa}}. Since its Euclid upgrade Scroll supports [[std:eip-7702]] and RIP-7212, so an EOA can delegate to smart-account code that checks passkey (P-256) signatures; the 7702 authorization itself is signed with the account's secp256k1 key, which stays valid [[CH-607]]. No Scroll post-quantum plan for accounts found (searched 2026-12-13)",
           "refs": [
             "CH-637",
             "CH-607"
@@ -4693,7 +4709,7 @@
         },
         "consensus": {
           "level": "none",
-          "text": "Scroll nodes read the authorized L2 block signer from a system config contract on L1 [[CH-607]], and batches are finalized by a PLONK verifier on Ethereum [[CH-608]]. No Scroll post-quantum plan found (searched 2026-12-13)",
+          "text": "Scroll nodes read the authorized L2 block signer from a system config contract on L1 [[CH-607]], and batches are finalized by a {{snark}} verifier on Ethereum (PLONK in Scroll's rollup page, which still shows the pre-Euclid finalize call) [[CH-608]]. No Scroll post-quantum plan found (searched 2026-12-13)",
           "refs": [
             "CH-607",
             "CH-608"
@@ -4711,13 +4727,13 @@
       },
       "details": [
         {
-          "text": "The Euclid upgrade moved proving from halo2 circuits to an OpenVM prover and adopted [[std:eip-7702]] and RIP-7212, so users can sign authorizations with passkeys [[CH-607]]",
+          "text": "The Euclid upgrade moved proving from halo2 circuits to an OpenVM prover and adopted [[std:eip-7702]] and RIP-7212, so an EOA can delegate to smart-account code that verifies passkey (P-256) signatures [[CH-607]]",
           "refs": [
             "CH-607"
           ]
         },
         {
-          "text": "The finalize transaction sends the public input hash and the validity proof to the PLONK Solidity verifier on Ethereum, a {{snark}} that is not post-quantum [[CH-608]]",
+          "text": "Scroll's rollup page shows the pre-Euclid finalize call, which sends the public input hash and the validity proof to the PLONK Solidity verifier on Ethereum [[CH-608]]; PLONK verifiers of this kind rest on pairing-friendly elliptic curves, so the proof is not post-quantum (the page predates Euclid's OpenVM prover)",
           "refs": [
             "CH-608"
           ]
@@ -4892,7 +4908,7 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Runs a fork of Cosmos SDK v0.53, whose default account keys are secp256k1 [[CH-617]], before the opt-in {{ml-dsa|ML-DSA}} accounts of SDK v0.55 [[CH-029]]. A media report says Figure and Provenance published a phased ML-DSA migration plan [[CH-619]]; no Provenance or Figure source found (searched 2026-12-13)",
+          "text": "Runs a fork of Cosmos SDK v0.53, whose default account key type is secp256k1 [[CH-617]], before the opt-in {{ml-dsa|ML-DSA}} accounts of SDK v0.55 [[CH-029]]. A media report says Figure and Provenance published a phased ML-DSA migration plan [[CH-619]]; no Provenance or Figure source found (searched 2026-12-13)",
           "refs": [
             "CH-617",
             "CH-029",
@@ -4955,8 +4971,10 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "An EVM chain on a go-ethereum-derived node, with secp256k1 {{ecdsa}} accounts. No post-quantum account change in the XDPoSChain code read (searched 2026-12-13)",
-          "refs": []
+          "text": "An EVM chain on a go-ethereum-derived node: transaction senders are recovered from secp256k1 {{ecdsa}} signatures [[CH-638]]. No post-quantum account change in the XDPoSChain code read (searched 2026-12-13)",
+          "refs": [
+            "CH-638"
+          ]
         },
         "consensus": {
           "level": "research",

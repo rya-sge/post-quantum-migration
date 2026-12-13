@@ -2404,10 +2404,10 @@
   },
   {
     "id": "CH-606",
-    "title": "Proof signing boundaries: the Nitro proof-result key is an ephemeral secp256k1 key; proposer, challenger and defender L1 wallets",
+    "title": "Proof signing boundaries: the Nitro proof-result key is an ephemeral secp256k1 key; proposer, challenger and defender L1 wallets; backends to be checked per network",
     "publisher": "World (worldcoin/world-chain, GitHub)",
     "date": "2026-12-08",
-    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/docs/proof/signing-boundaries.md#L14-L20",
+    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/docs/proof/signing-boundaries.md#L3-L31",
     "kind": "official",
     "accessed": "2026-12-13"
   },
@@ -2427,6 +2427,42 @@
     "date": "2026-06-09",
     "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/chain/accounts.mdx#L12",
     "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-638",
+    "title": "core/types/transaction_signing.go: Sender recovers the address from a secp256k1 signature",
+    "publisher": "XDC Network (XDPoSChain, GitHub)",
+    "date": "",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/blob/03a7b9fcc2f12a28b7b15d706ae356be8091ca45/core/types/transaction_signing.go#L126-L133",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-639",
+    "title": "Mantle core component versions (VERSION.md): op-succinct among the core components",
+    "publisher": "Mantle (mantle-v2, GitHub)",
+    "date": "",
+    "url": "https://github.com/mantle-xyz/mantle-v2/blob/95c43e684c727366988a209ff614aa7225764842/VERSION.md#L5-L14",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-640",
+    "title": "Nitro enclave proof crate: P-384 hints for on-chain hinted ECDSA384 verification",
+    "publisher": "World Chain (worldcoin/world-chain, GitHub)",
+    "date": "",
+    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/proofs/measured/nitro-enclave/src/lib.rs#L46-L48",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-641",
+    "title": "Proof signing boundaries: P-384 attestation verification and the enclave's proof-result signing key",
+    "publisher": "World Chain (worldcoin/world-chain, GitHub)",
+    "date": "",
+    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/docs/proof/signing-boundaries.md#L50",
+    "kind": "code",
     "accessed": "2026-12-13"
   },
   {

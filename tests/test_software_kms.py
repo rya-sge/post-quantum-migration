@@ -31,8 +31,9 @@ class SoftwareKmsTest(unittest.TestCase):
         for label in ("Keys (signing &amp; encryption)", "Certificates (PKI)", "TLS transport"):
             self.assertIn(label, self.page)
 
-    def test_first_rows_are_vault_and_openbao(self):
-        self.assertEqual({entry["id"] for entry in self.category["entries"]}, {"hashicorp-vault", "openbao"})
+    def test_rows_are_the_decided_products(self):
+        # D113: Vault and OpenBao first, then EJBCA and smallstep (coverage plan P2)
+        self.assertEqual({entry["id"] for entry in self.category["entries"]}, {"hashicorp-vault", "openbao", "ejbca", "smallstep"})
 
     def test_rows_cite_only_km_references(self):
         known = {ref["id"] for ref in load("data/references/software-kms.json")}
