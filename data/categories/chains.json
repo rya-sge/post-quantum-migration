@@ -7,6 +7,7 @@
     "accounts",
     "consensus"
   ],
+  "legend_note": "Partly live means the post-quantum signatures run on mainnet, but limited: only some accounts, an optional or experimental feature, or one part of the layer. Testing says where they run instead: on a testnet, on a devnet, or in released software that no network has switched on yet.",
   "entries": [
     {
       "id": "near",
@@ -196,7 +197,7 @@
           ]
         },
         "consensus": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "Falcon-signed State Proofs since 2022; block consensus (VRF, participation keys) still classical, research paper expected early 2027 [[CH-008]]",
           "refs": [
             "CH-008"
@@ -321,7 +322,7 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "Arc mainnet verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures on-chain, for applications to use alongside standard signatures; native post-quantum transaction signing is \"next\" [[CH-113]]. Transactions are still signed with {{ecdsa}}, and no final post-quantum transaction signature has been selected (Aug 2026) [[CH-013]]",
           "refs": [
             "CH-113",
@@ -527,7 +528,7 @@
           ]
         },
         "consensus": {
-          "level": "partial",
+          "level": "planned",
           "text": "Pull requests opened 8 Dec for post-quantum validator network keys and a post-quantum signature over consensus blocks and checkpoints [[CH-020]]",
           "refs": [
             "CH-020"
@@ -596,7 +597,8 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "testing",
+          "where": "testnet",
           "text": "AIP-137 enabled on testnet, not on mainnet (on-chain feature flag 107, read 12 Dec 2026) [[CH-167]] [[CH-168]]; a one-week governance vote announced, mainnet possibly before end-2026 (media) [[CH-024]]",
           "refs": [
             "CH-167",
@@ -686,7 +688,8 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "testing",
+          "where": "testnet",
           "text": "Post-quantum signatures on a test network; key rotation keeps the address; one-time-key contingency [[CH-026]] [[CH-027]]",
           "refs": [
             "CH-026",
@@ -777,7 +780,8 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "testing",
+          "where": "released-off",
           "text": "Stack: {{ml-dsa|ML-DSA-65}} accounts in Cosmos SDK v0.55, opt-in per chain (new account and transfer, no in-place migration) [[CH-029]]. Cosmos Hub: not enabled (SDK v0.53.8) [[CH-030]]",
           "refs": [
             "CH-029",
@@ -785,7 +789,8 @@
           ]
         },
         "consensus": {
-          "level": "partial",
+          "level": "testing",
+          "where": "released-off",
           "text": "Stack: ML-DSA-65 validator keys in CometBFT v0.40, rotation without {{hard-fork|hard fork}} [[CH-031]], not yet for chains that use IBC [[CH-029]]. Cosmos Hub: ed25519 only (checked on-chain 3 Dec) [[CH-030]]",
           "refs": [
             "CH-031",
@@ -871,7 +876,7 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "{{ml-dsa}} verification in Soroban {{smart-account|smart accounts}} live on mainnet (Protocol 30, verified 3 Dec); classic accounts still {{eddsa|Ed25519}} [[CH-036]]",
           "refs": [
             "CH-036"
@@ -931,7 +936,7 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "Post-quantum {{smart-account|smart accounts}} possible today (experimental) [[CH-038]]",
           "refs": [
             "CH-038"
@@ -998,7 +1003,8 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "testing",
+          "where": "testnet",
           "text": "{{fn-dsa|Falcon-512}} and {{ml-dsa|ML-DSA-44}} on the Nile testnet [[CH-040]]; Justin Sun targets a complete solution in Q1 2027 (media) [[CH-041]]",
           "refs": [
             "CH-040",
@@ -1006,7 +1012,8 @@
           ]
         },
         "consensus": {
-          "level": "partial",
+          "level": "testing",
+          "where": "testnet",
           "text": "Post-quantum block signatures on testnet [[CH-040]]",
           "refs": [
             "CH-040"
@@ -1078,7 +1085,8 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "testing",
+          "where": "testnet",
           "text": "{{ml-dsa|ML-DSA-44}} tz5 accounts in the protocol (Ushuaia, Jun 2026) but disabled on mainnet; enabled on Quantumnet [[CH-043]] [[CH-044]]",
           "refs": [
             "CH-043",
@@ -1086,7 +1094,8 @@
           ]
         },
         "consensus": {
-          "level": "partial",
+          "level": "testing",
+          "where": "testnet",
           "text": "Quantumnet replaces {{bls|BLS}} attestations with {{xmss}} + {{stark}} aggregation (experimental) [[CH-044]]",
           "refs": [
             "CH-044"
@@ -1141,14 +1150,16 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "testing",
+          "where": "released-off",
           "text": "{{ml-dsa}} signing available behind an experimental flag [[CH-046]]",
           "refs": [
             "CH-046"
           ]
         },
         "consensus": {
-          "level": "partial",
+          "level": "testing",
+          "where": "released-off",
           "text": "The same signing framework covers synchronizer and participant keys (experimental) [[CH-046]]",
           "refs": [
             "CH-046"
@@ -1227,7 +1238,8 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "testing",
+          "where": "testnet",
           "text": "Ironwood recoverable pool live [[CH-050]]; NU8 (ZIP 280) activated on Testnet, adding post-quantum transparent addresses secured by the hash-based Bonsai signature scheme; the Mainnet activation height is not set, and the Zcash Foundation targets Mainnet activation for the following week [[CH-163]] [[CH-164]] [[CH-165]]",
           "refs": [
             "CH-050",
@@ -1318,7 +1330,8 @@
           ]
         },
         "consensus": {
-          "level": "partial",
+          "level": "testing",
+          "where": "devnet",
           "text": "pq-devnets ({{xmss}} + leanVM); a consensus-layer path for Q1 2027 being explored [[CH-055]] [[CH-054]]; [[std:eip-8530]] (Draft, 3 Dec) specifies the switch from BLS to leanXMSS, with STARK proofs in place of aggregate signatures [[CH-138]]; validator key registration ([[std:eip-8483]]) scheduled for Hegotá on 10 Dec [[CH-141]]; Ethlabs' pq-orbit proposal (10 Dec), which the EF lists as an Ecosystem item, targets a post-quantum consensus layer in Q1 2027 without leanVM aggregation, with a capped, rotating attester set [[CH-161]] [[CH-141]]",
           "refs": [
             "CH-055",
@@ -2645,7 +2658,7 @@
           ]
         },
         "consensus": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "Airbender prover described as post-quantum by Matter Labs; settlement and sequencer depend on Ethereum, no plan [[CH-100]]",
           "refs": [
             "CH-100"
@@ -2769,7 +2782,8 @@
       },
       "layers": {
         "accounts": {
-          "level": "partial",
+          "level": "testing",
+          "where": "devnet",
           "text": "{{ml-dsa|ML-DSA-65}} verification live on devnet (3 Dec) for smart contracts and {{smart-account|smart accounts}}; {{slh-dsa|SLH-DSA-SHA2-128s}} follows; Amoy testnet and mainnet next ({{hard-fork|hard fork}}) [[CH-104]]",
           "refs": [
             "CH-104"

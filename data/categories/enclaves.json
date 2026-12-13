@@ -379,7 +379,7 @@
       "kind": "Embedded controller, root of trust",
       "layers": {
         "infrastructure": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "MEC175xB: {{ml-dsa}}, LMS verification and {{ml-kem}} in immutable hardware; secure boot and firmware update configurable for CNSA 1.0, CNSA 2.0 or hybrid signature verification; attestation uses ML-DSA for signing and key generation; available through Microchip's early adopter program (15 May 2025) [[SE-007]].",
           "refs": [
             "SE-007"
@@ -402,7 +402,7 @@
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "attestation",
-          "status": "partial",
+          "status": "partly-live",
           "refs": [
             "SE-007"
           ]
@@ -411,7 +411,7 @@
           "scheme": "lms",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "partial",
+          "status": "partly-live",
           "refs": [
             "SE-007"
           ]
@@ -420,7 +420,7 @@
           "scheme": "ml-kem",
           "params": "",
           "purpose": "purpose not stated",
-          "status": "partial",
+          "status": "partly-live",
           "refs": [
             "SE-007"
           ]

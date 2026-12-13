@@ -11,7 +11,7 @@ from pqsite.render.category import LAYER_LABELS, render
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
-CITED_LEVELS = ("production", "live", "partial", "planned", "research")
+CITED_LEVELS = ("production", "live", "partly-live", "testing", "planned", "research")
 PRIMARY_KINDS = ("official", "code", "x")
 
 

@@ -130,9 +130,13 @@ counts only together with a released product. For a vendor (HSM, cloud KMS, chip
 anyone; for a custodian or an exchange, used in its own operations.</li>
 <li><strong>Live (announced)</strong>: the provider itself says it is available now, and no such proof was found. Only
 cited sources count, never our own tests.</li>
-<li><strong>Partial</strong>: something users or customers can actually use: a public testnet or devnet, a pilot with
-customers, a limited mainnet use, a release behind an experimental flag, or only some of the layer&rsquo;s keys or
-signing paths migrated. A proof of concept or a benchmark alone is not enough.</li>
+<li><strong>Partly live</strong>: in real use on mainnet or in a shipped product, but limited: an optional or
+experimental feature, only some accounts, or only some of the layer&rsquo;s keys or signing paths migrated (one part
+still classical).</li>
+<li><strong>Testing</strong>: something users or customers can try, but not in real use yet: a public testnet or
+devnet, a pilot with chosen customers, or released software behind an experimental flag or not yet switched on by any
+network. On the Blockchains page a tag says which: testnet, devnet, or released, not enabled. A proof of concept or a
+benchmark alone is not enough.</li>
 <li><strong>Planned</strong>: a commitment published by the project, its core contributors or its governance that names at
 least one concrete element: a scheme, a specific component named more narrowly than the product as a whole (for example checkpoint signatures or firmware updates), a date or milestone, or a formal proposal submitted to the project&rsquo;s own improvement
 process (an EIP, BIP, SIMD, CIP or similar), even while it is a draft.</li>
@@ -160,7 +164,7 @@ of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
 <p id="providers-note">For providers (wallets, custodians, MPC, HSM, enclave and exchange providers), both the level
 and the category a provider is placed in are assigned from its published material.</p>
 <p>A provider may describe its own
-products differently: a &ldquo;production&rdquo; feature in its words may be partial here, or it may see itself in
+products differently: a &ldquo;production&rdquo; feature in its words may be partly live or testing here, or it may see itself in
 another category. Providers are welcome to send corrections with a source; see <a href="#contact">Corrections</a>.</p>
 <h2>Sources</h2>
 <ul>

@@ -27,8 +27,8 @@
       "schemes": ["ml-kem", "ml-dsa"],
       "today": [],
       "uses": [
-        {"scheme": "ml-kem", "params": "ML-KEM, experimental SDK API", "purpose": "purpose not stated", "status": "partial", "refs": ["HW-001"]},
-        {"scheme": "ml-dsa", "params": "ML-DSA, experimental SDK API", "purpose": "purpose not stated", "status": "partial", "refs": ["HW-001"]},
+        {"scheme": "ml-kem", "params": "ML-KEM, experimental SDK API", "purpose": "purpose not stated", "status": "testing", "refs": ["HW-001"]},
+        {"scheme": "ml-dsa", "params": "ML-DSA, experimental SDK API", "purpose": "purpose not stated", "status": "testing", "refs": ["HW-001"]},
         {"scheme": "not named", "params": "Hybrid Secure Channel: algorithm not named", "purpose": "key exchange / transport", "status": "planned", "refs": ["HW-001"]},
         {"scheme": "not named", "params": "Signed updates: algorithm not named", "purpose": "firmware or code signing", "status": "planned", "refs": ["HW-001"]},
         {"scheme": "not named", "params": "Genuine Check: algorithm not named", "purpose": "attestation", "status": "planned", "refs": ["HW-001"]}

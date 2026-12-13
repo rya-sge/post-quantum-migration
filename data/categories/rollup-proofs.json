@@ -32,7 +32,7 @@
       "kind": "zk-rollup, STARK prover (S-two)",
       "layers": {
         "status": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "{{stark}} proofs rely on hash functions, not elliptic curves, and are verified by STARK verifier contracts on Ethereum without a {{snark}} wrapper [[RP-003]] [[RP-002]]. Its state commitments, however, still use the Pedersen hash over the STARK curve, which inherits elliptic-curve assumptions: its collision resistance rests on the elliptic-curve discrete logarithm, so a quantum computer could find collisions and forge state openings such as token balance proofs; StarkWare targets 2027 for replacing it with BLAKE2 [[RP-003]].",
           "refs": [
             "RP-003",
@@ -83,7 +83,7 @@
       "kind": "zk-rollup stack, RISC-V zkVM prover",
       "layers": {
         "status": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "Airbender's proving is hash-based, described by Matter Labs as \"100% post-quantum proof\" [[RP-005]], but the final FRI proof is wrapped into an FFLONK/PLONK proof over {{bn254}} for verification on Ethereum [[RP-006]] [[RP-007]] [[RP-008]].",
           "refs": [
             "RP-005",
@@ -137,7 +137,7 @@
       "kind": "zk-rollup (sunset) and Plonky proving toolkits",
       "layers": {
         "status": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "Polygon says its proving is hash-based (Plonky3, behind SP1, which proves for Agglayer) with an outer elliptic-curve wrapper so Ethereum can check each proof cheaply [[RP-010]]; the zkEVM verifier uses {{bn254}} [[RP-012]].",
           "refs": [
             "RP-010",
@@ -358,7 +358,7 @@
       "kind": "zkVM",
       "layers": {
         "status": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "RISC Zero's docs say its {{stark}} provers are quantum-safe, while the STARK-to-{{snark}} step (Groth16 over {{bn254}}) used for on-chain verification is vulnerable to {{quantum-computer|quantum computers}} [[RP-021]].",
           "refs": [
             "RP-021"

@@ -143,7 +143,7 @@
       "kind": "open-source ERC-4337 account in the Foundation's Kohaku wallet toolkit (with ZKNOX verifiers)",
       "layers": {
         "status": {
-          "level": "partial",
+          "level": "testing",
           "text": "An [[std:erc-4337]] account that checks two signatures, one classical ({{ecdsa}} on secp256k1 or P-256) and one post-quantum ({{ml-dsa}}, {{fn-dsa|Falcon}} or their Ethereum-friendly variants); verifier contracts deployed on Ethereum Sepolia and Arbitrum Sepolia [[SA-004]].",
           "refs": [
             "SA-004"
@@ -163,7 +163,7 @@
           "scheme": "ml-dsa",
           "params": "ML-DSA or MLDSAETH, with ECDSA (hybrid)",
           "purpose": "transaction signing",
-          "status": "partial",
+          "status": "testing",
           "refs": [
             "SA-004"
           ]
@@ -172,7 +172,7 @@
           "scheme": "fn-dsa",
           "params": "Falcon or ETHFALCON, with ECDSA (hybrid)",
           "purpose": "transaction signing",
-          "status": "partial",
+          "status": "testing",
           "refs": [
             "SA-004"
           ]
@@ -205,7 +205,7 @@
       "kind": "experimental Starknet account contracts with post-quantum verifiers",
       "layers": {
         "status": {
-          "level": "partial",
+          "level": "testing",
           "text": "Deployable Starknet account contracts that verify {{fn-dsa|Falcon-512}} signatures in five variants, with a walkthrough for deploying to Sepolia; marked \"experimental and unaudited\" [[SA-005]].",
           "refs": [
             "SA-005"
@@ -223,7 +223,7 @@
           "scheme": "fn-dsa",
           "params": "Falcon-512 (five variants)",
           "purpose": "transaction signing",
-          "status": "partial",
+          "status": "testing",
           "refs": [
             "SA-005"
           ]

@@ -7,7 +7,7 @@
     "Two columns.",
     [
       "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, MPC + TEE, or not disclosed) taken from the provider's own source; there, live (announced) and in production mean a post-quantum algorithm is in use somewhere in the product, which may be key exchange or backups rather than signing.",
-      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, partial a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement."
+      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement."
     ]
   ],
   "as_of": "2026-12-11",
@@ -122,7 +122,7 @@
       "kind": "MPC wallet technology vendor (Post Quantum MPC)",
       "layers": {
         "infrastructure": {
-          "level": "partial",
+          "level": "testing",
           "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-030]].",
           "refs": [
             "CU-030"
@@ -165,7 +165,7 @@
           "scheme": "ml-dsa",
           "params": "",
           "purpose": "transaction signing",
-          "status": "partial",
+          "status": "testing",
           "refs": [
             "CU-030",
             "CU-029"
@@ -183,14 +183,14 @@
       "kind": "MPC wallet and self-custody infrastructure provider",
       "layers": {
         "infrastructure": {
-          "level": "partial",
+          "level": "testing",
           "text": "24 Aug 2026: pilot of an {{mpc}} protocol supporting {{ml-dsa|ML-DSA-65}}, with the Responsible Fintech Institute [[CU-032]].",
           "refs": [
             "CU-032"
           ]
         },
         "chain-support": {
-          "level": "partial",
+          "level": "testing",
           "text": "The pilot's banks test wallet generation and on-chain transfers on the quantum-resistant NEAR testnet, with regulators as observers [[CU-032]].",
           "refs": [
             "CU-032"
@@ -216,7 +216,7 @@
           "scheme": "ml-dsa",
           "params": "ML-DSA-65",
           "purpose": "transaction signing",
-          "status": "partial",
+          "status": "testing",
           "refs": [
             "CU-032"
           ]
@@ -468,7 +468,7 @@
       ]
     },
     {
-      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 partial entry (Safeheron) is a testnet pilot with banks, and the 2 research entries (Fireblocks and Silence Laboratories) are a single mainnet demonstration account (Fireblocks) and a testnet transaction shown with BitGo at an invite-only event (Silence Laboratories) [[CU-001]] [[CU-029]] [[CU-032]]; Blockdaemon, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12).",
+      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks, and the 2 research entries (Fireblocks and Silence Laboratories) are a single mainnet demonstration account (Fireblocks) and a testnet transaction shown with BitGo at an invite-only event (Silence Laboratories) [[CU-001]] [[CU-029]] [[CU-032]]; Blockdaemon, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12).",
       "refs": [
         "CU-001",
         "CU-029",

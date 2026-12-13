@@ -101,7 +101,9 @@ LEGEND: dict[str, Level] = {
     # pq-roadmap-site-v2#D62: "in production" needs cited proof of use beyond the provider's own announcement.
     "production": Level("In production", "■", "in use, with proof beyond the provider's own announcement"),
     "live": Level("Live (announced)", "●", "available now by the provider's own statement"),
-    "partial": Level("Partial", "◐", "usable on a public testnet or devnet, in a pilot, or partly live"),
+    # Partial split in two (the person's choice, 2026-12-13): is it in real use, or only on a test network?
+    "partly-live": Level("Partly live", "◕", "in real use, but limited: optional or experimental, some accounts only, or one part still classical"),
+    "testing": Level("Testing", "◐", "usable on a public testnet or devnet, in a pilot, or in released software not yet switched on"),
     "planned": Level("Planned", "◇", "on a roadmap or in a proposal"),
     # pq-roadmap-site-v2#D61: the project's own proof of concept, benchmark, prototype or paper, nothing usable.
     "research": Level("Research", "△", "a proof of concept, benchmark or paper only"),
@@ -109,6 +111,15 @@ LEGEND: dict[str, Level] = {
     "not-covered": Level("Not covered", "○", "outside the published plan"),
     "na": Level("n/a", "–", "not applicable"),
 }
+
+# Where a testing cell's post-quantum signatures run (the person's choice, 2026-12-13): the tag shown next to the
+# badge. Required on the Blockchains page; allowed on a testing cell only.
+TESTING_WHERE: dict[str, str] = {
+    "testnet": "testnet",
+    "devnet": "devnet",
+    "released-off": "released, not enabled",
+}
+TESTING_WHERE_REQUIRED = frozenset({"chains"})
 
 # The key technology of a two-column row (pq-roadmap-site-v3#D41), only as the provider's own source states it.
 KEY_TECH_VALUES = ("HSM", "MPC", "both", "TEE", "MPC + TEE", "not disclosed")
@@ -124,12 +135,12 @@ USE_PURPOSES = (
     "firmware or code signing", "attestation", "key generation in an HSM", "purpose not stated",
 )
 USE_OTHER = re.compile(r"^other: \S.*$")
-USE_STATUSES = ("production", "live", "partial", "planned", "research")
+USE_STATUSES = ("production", "live", "partly-live", "testing", "planned", "research")
 # The scheme of a use whose source names no algorithm (Taurus's quantum-safe backups, for example).
 USE_SCHEME_NOT_NAMED = "not named"
 
 # A cell at one of these levels must cite at least one reference.
-LEVELS_NEEDING_REFS = frozenset({"production", "live", "partial", "planned", "research"})
+LEVELS_NEEDING_REFS = frozenset({"production", "live", "partly-live", "testing", "planned", "research"})
 
 # A standard marker `[[std:<id>]]` links a standard and is never a reference (pq-roadmap-site-v2#D7).
 STD_MARKER = re.compile(r"\[\[std:([a-z0-9-]+)\]\]")
@@ -313,9 +324,9 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
 
 
 # Counts written into a gap's text at build time, so they follow the data (v3 D39): `{chains}` is the number of
-# chain rows, `{accounts_before_consensus}` the chains whose accounts layer is in production, live or partial
+# chain rows, `{accounts_before_consensus}` the chains whose accounts layer is in production, live, partly live or testing
 # while consensus is planned, research, none, not covered or n/a.
-ACCOUNTS_AHEAD = frozenset({"production", "live", "partial"})
+ACCOUNTS_AHEAD = frozenset({"production", "live", "partly-live", "testing"})
 CONSENSUS_BEHIND = frozenset({"planned", "research", "none", "not-covered", "na"})
 
 
@@ -572,6 +583,7 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
         if layer not in layers:
             problems.append(warning(where, f"layer {layer!r} is not one of the category's layers; not shown"))
         problems += _check_cell(cell, f"{where} layer {layer}")
+        problems += _check_testing_where(cell, f"{where} layer {layer}", where.split("/")[-1].split(".json")[0])
     for layer in layers:
         if layer not in (entry.get("layers") or {}):
             problems.append(warning(where, f"no cell for layer {layer!r}"))
@@ -694,6 +706,20 @@ def _check_cell(cell: dict, where: str) -> list[Problem]:
         return [error(where, f"a {level!r} cell must cite at least one reference")]
     if level == "none" and not SEARCHED_SUFFIX.search(cell_text):
         return [error(where, "a 'none' cell's text must end with \"(searched YYYY-MM-DD)\"")]
+    return []
+
+
+def _check_testing_where(cell: dict, where: str, category_id: str) -> list[Problem]:
+    """A `where` tag only on a testing cell and from TESTING_WHERE; required on the Blockchains page."""
+    tag = cell.get("where")
+    if tag is None:
+        if cell.get("level") == "testing" and category_id in TESTING_WHERE_REQUIRED:
+            return [error(where, f"a testing cell needs where: one of {', '.join(TESTING_WHERE)}")]
+        return []
+    if cell.get("level") != "testing":
+        return [error(where, "where is only for a testing cell")]
+    if tag not in TESTING_WHERE:
+        return [error(where, f"where {tag!r} is not one of {', '.join(TESTING_WHERE)}")]
     return []
 
 

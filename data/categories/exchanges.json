@@ -7,7 +7,7 @@
     "Two columns.",
     [
       "Infrastructure: the post-quantum cryptography the exchange's own systems use or plan (TLS, key management, wallets, {{hsm}} or {{mpc}}), preceded by a key-technology label (HSM, MPC, both, TEE, MPC + TEE) only where the exchange's own source states one.",
-      "Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, partial means a pilot or a public test, live (announced) that the exchange says deposits and withdrawals are open, and in production that this is shown beyond its own announcement."
+      "Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types; there, testing means a pilot or a public test, live (announced) that the exchange says deposits and withdrawals are open, and in production that this is shown beyond its own announcement."
     ]
   ],
   "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements) and Bitpanda (added at the person's request, 2026-12-12); Bithumb left out: no statement on its own site, X or blog could be retrieved, only media. The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",

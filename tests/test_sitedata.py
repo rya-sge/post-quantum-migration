@@ -23,7 +23,7 @@ def minimal_data_files() -> dict[str, object]:
         "id": "alpha", "name": "Alpha", "url": "https://alpha.example/", "kind": "L1",
         "layers": {
             "accounts": {"level": "live", "text": "ML-DSA accounts {{ml-dsa}}", "refs": ["CH-001"]},
-            "consensus": {"level": "partial", "text": "testnet [[CH-002]]", "refs": []},
+            "consensus": {"level": "testing", "where": "testnet", "text": "testnet [[CH-002]]", "refs": []},
         },
         "schemes": ["ml-dsa"], "today": ["ecdsa-secp256k1"], "params": "ML-DSA-65",
         "milestone": {"text": "Mainnet fork", "date": "2027-03", "refs": ["CH-002"]},
@@ -163,9 +163,28 @@ class MissingFileTest(SiteDataCase):
 class LevelTest(SiteDataCase):
     def test_every_legend_level_passes(self):
         levels = {cell["level"] for e in self.files["categories/chains.json"]["entries"] for cell in e["layers"].values()}
-        # The fixture holds the six original levels; D61 and D62 add research and in production, checked below.
-        self.assertEqual(levels | {"production", "research"}, set(sitedata.LEGEND))
+        # The fixture holds six levels; D61, D62 and the 2026-12-13 split add research, in production and partly live.
+        self.assertEqual(levels | {"production", "research", "partly-live"}, set(sitedata.LEGEND))
         self.assertNoErrors()
+
+    def test_partial_is_split_into_partly_live_and_testing(self):
+        """The person's choice of 2026-12-13: partly live ranks above testing, both below live and above planned."""
+        order = list(sitedata.LEGEND)
+        self.assertNotIn("partial", order)
+        self.assertEqual(order[:5], ["production", "live", "partly-live", "testing", "planned"])
+        self.cell("alpha", "consensus")["level"] = "partly-live"
+        self.cell("alpha", "consensus").pop("where")
+        self.assertNoErrors()
+
+    def test_a_testing_chain_cell_needs_a_known_where(self):
+        self.cell("alpha", "consensus").pop("where")
+        self.assertError("a testing cell needs where")
+        self.cell("alpha", "consensus")["where"] = "mainnet-limited"
+        self.assertError("where 'mainnet-limited' is not one of testnet, devnet, released-off")
+
+    def test_where_only_on_a_testing_cell(self):
+        self.cell("alpha", "accounts")["where"] = "testnet"
+        self.assertError("where is only for a testing cell")
 
     def test_production_and_research_levels_pass_and_need_a_reference(self):
         self.cell("alpha", "accounts")["level"] = "production"
@@ -186,7 +205,7 @@ class RefsRequiredTest(SiteDataCase):
         self.assertNoErrors()
 
     def test_live_partial_planned_without_reference_are_errors(self):
-        for entry_id, layer, level in (("alpha", "accounts", "live"), ("alpha", "consensus", "partial"), ("beta", "accounts", "planned")):
+        for entry_id, layer, level in (("alpha", "accounts", "live"), ("alpha", "consensus", "testing"), ("beta", "accounts", "planned")):
             with self.subTest(level=level):
                 self.setUp()
                 cell = self.cell(entry_id, layer)

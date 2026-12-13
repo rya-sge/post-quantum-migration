@@ -251,7 +251,7 @@
           ]
         },
         "privacy": {
-          "level": "partial",
+          "level": "partly-live",
           "text": "Tacit's documentation says that with a post-quantum root, on by default as a sign-in step in tacit.wei, a note's memo, keys, nullifier and owner \"cannot then be worked out without also breaking {{ml-kem|ML-KEM-768}} or knowing the root\", for payees whose address names an ML-KEM-768 key [[PR-044]]. The limits Tacit itself states are in the details.",
           "refs": [
             "PR-044"

@@ -51,7 +51,7 @@ class TwoColumnTest(unittest.TestCase):
         for category in self.cats.values():
             for entry in category["entries"]:
                 cell = entry["layers"]["chain-support"]
-                if cell["level"] in ("production", "live", "partial", "planned", "research"):
+                if cell["level"] in ("production", "live", "partly-live", "testing", "planned", "research"):
                     self.assertTrue(cell.get("refs"), entry["id"])
                     self.assertRegex(cell["text"], r"\[\[[A-Z]{2}-\d+\]\]")
 
@@ -109,8 +109,8 @@ class TwoColumnTest(unittest.TestCase):
             entries = self.cats[category_id]["entries"]
             self.assertFalse([e for e in entries if e["layers"]["chain-support"]["level"] in ("production", "live")])
             gap = gap_text(self.cats[category_id], "chain support in production with customer assets")
-            # D61: research entries (demonstrations, simulations) are named and counted like the partial ones.
-            for level in ("partial", "research"):
+            # D61: research entries (demonstrations, simulations) are named and counted like the partly-live and testing ones.
+            for level in ("partly-live", "testing", "research"):
                 rows = [e for e in entries if e["layers"]["chain-support"]["level"] == level]
                 if not rows:
                     self.assertNotIn(f" {level} entr", gap)
@@ -135,7 +135,7 @@ class TwoColumnTest(unittest.TestCase):
     def test_exchange_gap_counts_follow_the_data(self):
         entries = self.cats["exchanges"]["entries"]
         for layer, needle in (("infrastructure", "infrastructure gap"), ("chain-support", "chain-support gap")):
-            counted = [e for e in entries if e["layers"][layer]["level"] in ("production", "live", "partial", "planned", "research")]
+            counted = [e for e in entries if e["layers"][layer]["level"] in ("production", "live", "partly-live", "testing", "planned", "research")]
             gap = next(item for item in self.cats["exchanges"]["gaps"] if item.get("check") == needle)
             match = re.search(r"\b(\d+) of the (\d+) exchanges", gap["text"])
             self.assertIsNotNone(match, needle)

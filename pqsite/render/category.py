@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import calendar
 
-from ..sitedata import CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
+from ..sitedata import CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
 from .base import (
     PageContext, esc, external_link, legend_line, page, prose, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
 )
@@ -215,7 +215,10 @@ def _layer_cell(cell: dict | None, site: Site, ctx: PageContext, prefix: str = "
     if not cell:
         return f'<td data-sort="">{prefix}<span class="muted">not recorded</span></td>'
     level_sort = LEVEL_SORT.get(cell.get("level", ""), "")
-    return f'<td data-sort="{level_sort}">{prefix}{status_badge(cell.get("level", ""))}<br>{text_with_refs(cell, site, ctx)}</td>'
+    tag = TESTING_WHERE.get(cell.get("where", ""))
+    where = f' <span class="where">({esc(tag)})</span>' if tag else ""
+    return (f'<td data-sort="{level_sort}">{prefix}{status_badge(cell.get("level", ""))}{where}<br>'
+            f'{text_with_refs(cell, site, ctx)}</td>')
 
 
 def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: PageContext) -> str:
@@ -227,7 +230,7 @@ def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: Page
 
 
 def _uses(uses: list[dict], site: Site, ctx: PageContext) -> str:
-    """One short line per use: "ML-DSA-65: transaction signing, partial", then its references (#D53)."""
+    """One short line per use: "ML-DSA-65: transaction signing, testing", then its references (#D53)."""
     if not uses:
         return '<span class="muted">none published</span>'
     lines = []
@@ -249,7 +252,7 @@ def _uses_legend(category: dict) -> str:
         return ""
     purposes = "; ".join(esc(purpose) for purpose in USE_PURPOSES)
     return (f'<p class="legend-note">PQ schemes column: each line is an algorithm (or its parameter set), what the source '
-            f'says it is used for, and its status (in production, live, partial, planned or research). Purposes: {purposes}; or other, with a word.</p>')
+            f'says it is used for, and its status (in production, live, partly live, testing, planned or research). Purposes: {purposes}; or other, with a word.</p>')
 
 
 def _params(entry: dict) -> str:

@@ -91,8 +91,8 @@ class PrivacySourcesTest(unittest.TestCase):
         refs["XX-ETHBEAT"] = {"id": "XX-ETHBEAT", "publisher": "ETHBEAT (formerly L2BEAT)", "kind": "third-party"}
         category = copy.deepcopy(self.category)
         cell = category["entries"][0]["layers"]["privacy"]
-        cell["level"], cell["refs"] = "partial", ["XX-ETHBEAT"]
-        self.assertTrue(any("level partial without a primary ref" in p for p in problems(category, refs)))
+        cell["level"], cell["refs"] = "testing", ["XX-ETHBEAT"]
+        self.assertTrue(any("level testing without a primary ref" in p for p in problems(category, refs)))
 
 
 if __name__ == "__main__":

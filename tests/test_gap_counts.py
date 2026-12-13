@@ -19,7 +19,7 @@ class GapCountsTest(unittest.TestCase):
         chains = json.loads((ROOT / "data" / "categories" / "chains.json").read_text(encoding="utf-8"))["entries"]
         ahead = [
             entry for entry in chains
-            if entry["layers"].get("accounts", {}).get("level") in ("production", "live", "partial")
+            if entry["layers"].get("accounts", {}).get("level") in ("production", "live", "partly-live", "testing")
             and entry["layers"].get("consensus", {}).get("level") in ("planned", "research", "none", "not-covered", "na")
         ]
         gap = next(item["text"] for item in self.site.gaps if item["text"].startswith("Accounts move before"))
