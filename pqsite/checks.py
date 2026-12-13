@@ -2,7 +2,8 @@
 
 Every page carries the CSP and referrer meta tags; internal links and their #fragments resolve; nothing is
 loaded from another host (only a plain `<a href>` may point there, with rel="noopener noreferrer"); no
-inline script, style or event handler; no cookie or browser-storage call in any shipped file; the one script,
+inline script, style or event handler; no cookie or browser-storage call in any shipped file, except the theme
+choice that theme.js keeps under one localStorage key; the main script,
 `site.js`, makes no network request and writes no HTML (pq-roadmap-site-v2 §3.1, #D2).
 """
 
@@ -20,6 +21,10 @@ from .sitedata import Problem, error
 URL_ATTRIBUTES = frozenset({"href", "src", "srcset", "action", "formaction", "poster", "data", "cite", "background", "manifest"})
 TEXT_SUFFIXES = frozenset({".html", ".css", ".js", ".json", ".txt", ".svg", ".xml", ".webmanifest"})
 STORAGE_CALL = re.compile(r"document\.cookie|localStorage|sessionStorage")
+# The one exception (the person's choice, 2026-12-13): theme.js may read, write and delete the single localStorage key
+# "pq-theme", which holds the theme picked in the menu. Any other storage call, in it or any other file, is refused.
+THEME_SCRIPT = "theme.js"
+THEME_STORAGE_CALL = re.compile(r'localStorage\.(?:getItem|setItem|removeItem)\("pq-theme"[,)]')
 # What a shipped script must never call (pq-roadmap-site-v2 §3.1): network, indexedDB, code from strings, HTML writes;
 # cookies and the other storage are refused in every shipped file by STORAGE_CALL.
 SCRIPT_FORBIDDEN_CALL = re.compile(
@@ -198,7 +203,8 @@ def _check_shipped_file(path: Path, out_dir: Path) -> list[Problem]:
         return []
     relative = path.relative_to(out_dir).as_posix()
     content = path.read_text(encoding="utf-8", errors="replace")
-    problems = [error(relative, f"browser storage or cookie call: {match}") for match in sorted(set(STORAGE_CALL.findall(content)))]
+    scanned = THEME_STORAGE_CALL.sub("", content) if relative == THEME_SCRIPT else content
+    problems = [error(relative, f"browser storage or cookie call: {match}") for match in sorted(set(STORAGE_CALL.findall(scanned)))]
     if path.suffix.lower() == ".css" and CSS_REMOTE.search(content):
         problems.append(error(relative, "CSS url() to another host, or an @import"))
     if path.suffix.lower() == ".svg":
