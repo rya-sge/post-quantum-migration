@@ -94,7 +94,7 @@
       "who": "USTC",
       "modality": "superconducting",
       "kind": "paper",
-      "finding": "Zuchongzhi 3.2 (the chip's name as reported by the press) runs a distance-7 {{surface-code|surface code}} below threshold, the logical error cut by a factor of 1.40 as the code distance grows, using microwave pulses to suppress leakage (Physical Review Letters).",
+      "finding": "Zuchongzhi 3.2 (the chip's name as reported by the press) runs a distance-7 {{surface-code|surface code}} below threshold, the logical error cut by a factor of 1.40 each time the code distance grows by two, using microwave pulses to suppress leakage (Physical Review Letters).",
       "refs": [
         "QC-042",
         "QC-027"

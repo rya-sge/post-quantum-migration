@@ -771,7 +771,7 @@
     },
     "summary": [
       "This group collects hash-based signatures that are not XMSS, LMS, SLH-DSA or SHRINCS: one-time schemes such as Lamport and Winternitz (WOTS+), and chain-specific variants such as Zcash's Bonsai [[AL-076]], Ethereum's leanSPHINCS and leanXMSS [[AL-041]], and Solana's Ax, modelled on XMSS [[AL-042]]. The one-time building blocks are surveyed in [[AL-014]].",
-      "Hash-based signatures rest only on properties of the hash function, which resist quantum computers apart from Grover's quadratic speed-up [[AL-014]]. A one-time key must never sign twice, so one-time schemes serve as building blocks of larger trees [[AL-011]]. The parameters of each variant are on the chain's own page."
+      "Hash-based signatures rest only on properties of the hash function; quantum computers attack those only through generic search, which gives a polynomial speed-up (Grover's square root for preimages) and is offset by a larger output [[AL-014]]. A one-time key must never sign twice, so one-time schemes serve as building blocks of larger trees [[AL-011]]. The parameters of each variant are on the chain's own page."
     ],
     "refs": [
       "AL-076",

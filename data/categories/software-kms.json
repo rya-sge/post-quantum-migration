@@ -444,7 +444,7 @@
         },
         "transport": {
           "level": "testing",
-          "text": "smallstep says step-ca releases after v0.28.3 can use the hybrid X25519MLKEM768 key exchange ({{ml-kem}} with X25519) in TLS 1.3, but not by default: it needs GODEBUG=tlsmlkem=1 (post of 1 Apr 2025) [[KM-030]]. This protects session confidentiality; server authentication still rests on the certificate.",
+          "text": "smallstep said in April 2025 that step-ca releases after v0.28.3 can use the hybrid X25519MLKEM768 key exchange ({{ml-kem}} with X25519) in TLS 1.3, at first only with GODEBUG=tlsmlkem=1 until step-ca moved to Go 1.24, planned for August 2025 [[KM-030]]. This protects session confidentiality; server authentication still rests on the certificate.",
           "refs": [
             "KM-030"
           ]

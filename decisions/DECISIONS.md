@@ -245,6 +245,7 @@ Each entry says who decided:
 - **Decision:** in the Planned criterion, "component" means a specific component named more narrowly than the product as a whole (for example checkpoint signatures or firmware updates). The Arbitrum bridge, Avalanche consensus and Intel TDX moved from planned to none. In the same review: Apple Secure Enclave became none with a note on CryptoKit, BitBox none, MetaMask's proof of concept kept as a note on a none row, and a NIST algorithm certificate alone no longer counts as live for a chip.
 - **Decided by:** the maintainer, from the options of the cryptography review of version 3.
 - **Why:** the review found "component" undefined, which let a vague mention count as a plan.
+- **Status:** the Apple Secure Enclave part is superseded by [D122](#d122--four-levels-settled-after-the-expert-review-2026-12-13): Apple's cell is live (announced) since CryptoKit offers ML-KEM and ML-DSA keys for the Secure Enclave.
 
 ### D58 — Rollup stage beside the post-quantum levels (2026-12-11)
 
@@ -336,6 +337,9 @@ Each entry says who decided:
 - Azure Key Vault lowered from planned: its cell names a component and a date, which D56 and D74 require; the Intel row has neither.
 - SoftHSMv2 on the HSM page: it is software, which D112 keeps off that page.
 - "Non-public hybrid formats mean lock-in": our own analysis (D27).
+- The Secure enclaves chain-support column stays: its n/a value was decided in D41 and D48, and each row's "uses" list already says what the chip is used for.
+- "Blockchain-relevant curves" in place of chain support on HSMs & cloud KMS: classical curve support is outside the site's post-quantum scope (D41) and would need a source per vendor.
+- Two optional extras of the Algorithms review are left out: RFC 10073's security sentence, not read in the RFC itself, and the NSA FAQ's FN-DSA "implementation errors" item, since algorithm pages cite only algorithm references and the FAQ is already a guidance reference.
 - **Decided by:** the maintainer accepted the triages, which give these reasons.
 - **Why:** each point is either already covered or would put our own analysis in place of a source.
 

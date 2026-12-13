@@ -2834,15 +2834,7 @@
     "kind": "official",
     "accessed": "2026-12-13"
   },
-  {
-    "id": "CH-762",
-    "title": "Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ, Ver. 2.2 (backup flows, p. 12)",
-    "publisher": "NSA",
-    "date": "2026-10",
-    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
-    "kind": "official",
-    "accessed": "2026-12-13"
-  },
+
   {
     "id": "CH-534",
     "title": "avalanchego/staking/tls.go: new staking certificates use ECDSA P-256",

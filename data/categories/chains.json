@@ -2,7 +2,7 @@
   "id": "chains",
   "title": "Blockchains",
   "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-13",
   "layers": [
     "accounts",
     "consensus"

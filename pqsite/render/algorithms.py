@@ -38,14 +38,29 @@ def _index_page(site: Site) -> str:
         "<p>The post-quantum schemes the projects on this site use or plan to use, grouped by the mathematics "
         "their security rests on, then the classical schemes they replace. Each page gives the standard, the sizes, "
         "what a quantum computer does to the scheme, and which projects use it, taken from the status data.</p>",
+        prose(
+            "NIST's nine additional signature candidates (round 3, about two years of analysis) are on the timeline "
+            "[[TL-107]]; no project on this site uses one. What the agencies tell organisations to use is on the "
+            "guidance page.",
+            site,
+            ctx,
+        ),
         _assumptions_link(site, ctx, "What each classical scheme rests on, with its published security levels"),
         _sizes_compared(site, ctx),
         _kem_sizes_compared(site, ctx),
         "<h2>Post-quantum</h2>",
         _family_groups(post_quantum, site, ctx),
         '<h2 id="classical">Classical schemes being replaced</h2>',
-        "<p>These rest on factoring or on discrete logarithms, which Shor's algorithm solves on a large enough "
-        "quantum computer.</p>",
+        prose(
+            [
+                "These rest on factoring or on discrete logarithms, which Shor's algorithm solves on a large enough "
+                "quantum computer.",
+                "In December 2026, OpenAI and Anthropic said they had found weaknesses in some deployed cryptography "
+                "without naming the algorithms [[TL-034]].",
+            ],
+            site,
+            ctx,
+        ),
         _assumptions_link(site, ctx, "Their assumptions and security levels compared"),
         _family_groups(classical, site, ctx),
         ref_list(site, ctx),

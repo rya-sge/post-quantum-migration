@@ -64,10 +64,11 @@
           ]
         },
         {
-          "text": "Node identities are secp256k1 public keys, and the transport between nodes is the Noise_XK handshake over secp256k1 with ChaCha20-Poly1305 [[BL-002]]. Channel announcements carry node and bitcoin signatures [[BL-004]].",
+          "text": "Node identities are secp256k1 public keys, and the transport between nodes is the Noise_XK handshake over secp256k1 with ChaCha20-Poly1305 [[BL-002]]. Channel announcements carry node and bitcoin signatures [[BL-004]]. Public channels announce both funding keys in gossip [[BL-004]], and taproot channels put the output key on chain, so a quantum attacker would not need to wait for a channel to close ([[std:bip-360]] lists P2TR as exposed [[CH-073]]).",
           "refs": [
             "BL-002",
-            "BL-004"
+            "BL-004",
+            "CH-073"
           ]
         },
         {
@@ -103,7 +104,7 @@
         },
         "peg": {
           "level": "none",
-          "text": "The BTC behind L-BTC sits in a P2WSH multisig of secp256k1 keys on Bitcoin: 11 of the federation's 15 keys, or 2 of 3 emergency keys once a peg output is 4,032 blocks (about four weeks) old. The launch script in Elements' LiquidV1 parameters has this shape [[BL-009]], as does the script in force from January 2023 under dynamic federations, with one federation key replaced [[BL-024]]. Blockstream Research says it \"continues work on\" quantum-resistant peg mechanisms, with no scheme or date [[BL-007]]; no plan for post-quantum peg keys found (searched 2026-12-13)",
+          "text": "The BTC behind L-BTC sits in a multisig of secp256k1 keys on Bitcoin (P2SH-wrapped P2WSH at launch, P2WSH under dynamic federations): 11 of the federation's 15 keys, or 2 of 3 emergency keys once a peg output is 4,032 blocks (about four weeks) old. The launch script in Elements' LiquidV1 parameters has this shape [[BL-009]], as does the script proposed in a January 2023 block under dynamic federations, with one federation key replaced [[BL-024]]. Blockstream Research says it \"continues work on\" quantum-resistant peg mechanisms, with no scheme or date [[BL-007]]; no plan for post-quantum peg keys found (searched 2026-12-13)",
           "refs": [
             "BL-009",
             "BL-024",
