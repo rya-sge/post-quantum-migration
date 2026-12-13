@@ -20,7 +20,7 @@ DATA_DIR = REPO_ROOT / "data"
 CONTENT_DIR = REPO_ROOT / "content"
 
 EXPECTED_ENTRY_COUNTS = {
-    "chains": 51,  # Canton back on Blockchains (the person, 12 Dec); N7: Celestia, Injective, Linea, Ink
+    "chains": 54,  # Canton back on Blockchains (the person, 12 Dec); N7: Celestia, Injective, Linea, Ink; D117: Lightning, Liquid, Rootstock
     "permissioned-ledgers": 2,
     "oracles": 6,
     "bridges": 13,
@@ -37,6 +37,7 @@ EXPECTED_ENTRY_COUNTS = {
     "privacy-protocols": 7,
     "enclaves": 13,
     "staking": 3,  # N7 (review §7)
+    "bitcoin-layers": 4,  # D117
 }
 # The starter term ids fixed by plan §3.6.
 STARTER_TERM_IDS = (

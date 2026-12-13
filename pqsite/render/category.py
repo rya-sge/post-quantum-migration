@@ -24,6 +24,8 @@ LAYER_LABELS = {
     "transport": "TLS transport",
     "protocol": "Protocol keys & contracts",  # staking (N7)
     "staked": "Staked validators & coins",
+    "user-funds": "User funds",  # D117
+    "peg": "Peg",
 }
 
 # The key technology is shown at the start of this layer's cell (#D41).

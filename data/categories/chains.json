@@ -2346,7 +2346,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-10"
+      "as_of": "2026-12-13",
+      "see_also": [
+        {
+          "category": "bitcoin-layers",
+          "id": "stacks"
+        }
+      ]
     },
     {
       "id": "zama",
@@ -3696,6 +3702,199 @@
         }
       ],
       "as_of": "2026-12-12"
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning Network",
+      "url": "https://github.com/lightning/bolts",
+      "kind": "Bitcoin layer",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Channel funds sit in Bitcoin outputs signed with secp256k1 keys: a 2-of-2 multisig [[BL-001]] or a MuSig2 ({{schnorr|Schnorr}}) key [[BL-003]]. Blockstream Research says its post-quantum signing will extend to Lightning channels, through a channel commitment upgrade that needs BOLT-spec coordination; no date [[BL-006]]. No BOLT proposal found (searched 2026-12-13)",
+          "refs": [
+            "BL-001",
+            "BL-003",
+            "BL-006"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: no chain or consensus of its own; channels settle on Bitcoin [[BL-001]]",
+          "refs": [
+            "BL-001"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "schnorr-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A post-quantum channel first needs a post-quantum output type on Bitcoin, such as [[std:bip-360]] [[CH-073]]; until then a channel's funding output is a secp256k1 multisig or MuSig2 key [[BL-001]] [[BL-003]]",
+          "refs": [
+            "CH-073",
+            "BL-001",
+            "BL-003"
+          ]
+        },
+        {
+          "text": "Node identities are secp256k1 keys, and the transport is a Noise_XK handshake over secp256k1 [[BL-002]]; a May 2026 design analysis on Delving Bitcoin proposes {{ml-dsa|ML-DSA-44}} for gossip and a {{kem}}-based Noise handshake, with no code [[BL-005]]",
+          "refs": [
+            "BL-002",
+            "BL-005"
+          ]
+        },
+        {
+          "text": "Who holds the funds and the peg: on the Bitcoin layers page",
+          "refs": []
+        }
+      ],
+      "see_also": [
+        {
+          "category": "bitcoin-layers",
+          "id": "lightning"
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "liquid",
+      "name": "Liquid Network",
+      "url": "https://liquid.net",
+      "kind": "Bitcoin layer",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Opt-in today: a Simplicity contract on Liquid mainnet checks a SHRINCS ({{hash-based-signature|hash-based}}) signature, shown in two mainnet transactions by Blockstream Research on 3 Mar 2026; the code still needs an audit and no wallet supports it [[BL-007]]. Next: a BIP for hash-based signature verification, then a contract implementing it [[BL-006]]",
+          "refs": [
+            "BL-007",
+            "BL-006"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "Blocks are signed by the federation: in the LiquidV1 parameters, 11 of 15 secp256k1 keys [[BL-008]]. Blockstream lists quantum-resistant consensus as planned work, with no date; block signing stays classical today [[BL-007]]",
+          "refs": [
+            "BL-008",
+            "BL-007"
+          ]
+        }
+      },
+      "schemes": [
+        "shrincs"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "schnorr-secp256k1"
+      ],
+      "params": "SHRINCS: 324-byte signatures in stateful mode, a 3-8 KB stateless fallback",
+      "milestone": {
+        "text": "A BIP for hash-based signature verification is the next step; no date [[BL-006]]",
+        "refs": [
+          "BL-006"
+        ]
+      },
+      "details": [
+        {
+          "text": "3 Mar 2026: Blockstream Research broadcast two Liquid mainnet transactions spent with a SHRINCS variant through a Simplicity verifier that needs no consensus change; Blockstream says it \"does not make Liquid fully quantum-resistant\" [[BL-007]]",
+          "refs": [
+            "BL-007"
+          ]
+        },
+        {
+          "text": "Blockstream's planned work also names quantum-resistant peg mechanisms and post-quantum Confidential Assets [[BL-007]]",
+          "refs": [
+            "BL-007"
+          ]
+        },
+        {
+          "text": "Liquid also has {{taproot}}, with {{schnorr|Schnorr}} signatures (BIPs 340-342), deployed in the LiquidV1 parameters from November 2021 [[BL-022]]",
+          "refs": [
+            "BL-022"
+          ]
+        },
+        {
+          "text": "Who holds the peg: on the Bitcoin layers page",
+          "refs": []
+        }
+      ],
+      "see_also": [
+        {
+          "category": "bitcoin-layers",
+          "id": "liquid"
+        }
+      ],
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "rootstock",
+      "name": "Rootstock",
+      "url": "https://rootstock.io",
+      "kind": "Bitcoin layer",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Accounts sign with {{ecdsa}} on secp256k1 [[BL-017]]. Rootstock's roadmap: an RSKIP and precompiles for {{ml-dsa|Dilithium}} and {{slh-dsa|SPHINCS+}} in 2026, both on mainnet through a network upgrade in 2027, and assisted migration of existing accounts in 2028 [[BL-012]]",
+          "refs": [
+            "BL-017",
+            "BL-012"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: merge-mined proof-of-work with Bitcoin [[BL-019]]",
+          "refs": [
+            "BL-019"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "Dilithium and SPHINCS+, named by Rootstock without a parameter set; a hybrid ECDSA + Dilithium smart account planned for 2027",
+      "milestone": {
+        "text": "Both post-quantum signature schemes on mainnet through a network upgrade in 2027 [[BL-012]]",
+        "date": "2027",
+        "refs": [
+          "BL-012"
+        ]
+      },
+      "details": [
+        {
+          "text": "No RSKIP for a post-quantum scheme found in the RSKIPs repository at its 2 Dec 2026 commit; a 2017 draft already suggested a second, quantum-resistant signature standard such as Merkle-Winternitz [[BL-018]]",
+          "refs": [
+            "BL-018"
+          ]
+        },
+        {
+          "text": "Oct 2025: a RootstockLabs researcher wrote that Rootstock was in the research phase and was exploring a post-quantum checkpoint, a block height beyond which history is final [[BL-019]]",
+          "refs": [
+            "BL-019"
+          ]
+        },
+        {
+          "text": "Who holds the peg (the PowPeg): on the Bitcoin layers page",
+          "refs": []
+        }
+      ],
+      "see_also": [
+        {
+          "category": "bitcoin-layers",
+          "id": "rootstock"
+        }
+      ],
+      "as_of": "2026-12-13"
     }
   ],
   "gaps": [

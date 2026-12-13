@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 # The category pages, in display order, with the title used when a category file is missing.
 CATEGORY_TITLES: dict[str, str] = {
     "chains": "Blockchains",
+    "bitcoin-layers": "Bitcoin layers",  # D117
     # N7 seat E, the person's choice of name (not "private", to avoid confusion with privacy): listed after
     # Blockchains, the other ledgers; Canton moved here from chains.json and keeps citing its CH- references
     "permissioned-ledgers": "Permissioned ledgers",
@@ -41,6 +42,7 @@ CATEGORY_TITLES: dict[str, str] = {
 # Reference file name -> the id prefix its entries carry.
 REFERENCE_PREFIXES: dict[str, str] = {
     "chains": "CH",
+    "bitcoin-layers": "BL",  # D117
     "permissioned": "PL",  # N7 seat E: Permissioned ledgers
     "oracles": "OR",
     "bridges": "BR",
