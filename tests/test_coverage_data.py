@@ -1,0 +1,173 @@
+"""Coverage-plan data tests (plan pq-tracker-coverage §10, P3 row; D13, D18, D19, log D120).
+
+They pin the coverage counts and fail on a duplicate market id, a reference in the wrong file, or a code link that
+follows a branch. Each rule returns (number of things checked, violations), as in `test_data.py`, so a failure names
+every offending id at once.
+
+Already asserted elsewhere, and reused rather than repeated here:
+- every category's entry count: `test_data.EXPECTED_ENTRY_COUNTS` (this file checks that it still pins the coverage
+  figures and adds the custody + MPC total and the gaps count);
+- a reference id defined in two files: `test_data.test_no_reference_id_defined_twice` (and a build error);
+- the smart-wallets prefix: `test_data_v2.SmartWalletsTest` (this file extends the prefix rule to every file).
+"""
+
+from __future__ import annotations
+
+import copy
+import re
+import unittest
+
+from pqsite import sitedata
+
+from .test_data import EXPECTED_ENTRY_COUNTS, category_files, read_json, reference_files
+
+# The coverage figures of the plan (US2-US4): chains, custody and MPC wallets, Bitcoin layers, and the gaps page.
+COVERAGE_COUNTS = {"chains": 75, "custody": 20, "mpc-wallets": 9, "bitcoin-layers": 4}
+CUSTODY_AND_MPC = 29
+GAPS = 16
+
+# A GitHub file or folder link: github.com/<owner>/<repo>/(blob|tree)/<ref>/...
+GITHUB_LINK = re.compile(r"^https://github\.com/[^/]+/[^/]+/(?:blob|tree)/([^/?#]+)")
+COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
+
+Violations = list[str]
+
+
+# --- rules -------------------------------------------------------------------------------------
+
+
+def cmc_ids(categories: dict[str, dict]) -> tuple[int, Violations]:
+    """Every `cmc_id` on a category row is an int (not a bool, not a string), and no two rows share one."""
+    checked, bad, seen = 0, [], {}
+    for category_id, category in categories.items():
+        for entry in category.get("entries", []):
+            if "cmc_id" not in entry:
+                continue
+            checked += 1
+            where = f"{category_id}.json#{entry.get('id', '?')}"
+            value = entry["cmc_id"]
+            if not isinstance(value, int) or isinstance(value, bool):
+                bad.append(f"{where}: cmc_id {value!r} is not an integer")
+                continue
+            if value in seen:
+                bad.append(f"{where}: cmc_id {value} already used by {seen[value]}")
+            else:
+                seen[value] = where
+    return checked, bad
+
+
+def reference_prefixes(files: dict[str, list[dict]]) -> tuple[int, Violations]:
+    """Every reference file has a prefix in `sitedata.REFERENCE_PREFIXES`, and each of its ids carries that prefix.
+
+    The map's exceptions are about citing, not defining: MPC-wallet rows that moved from custody keep citing their
+    CU- references, which stay defined in `custody.json`; so a file is checked against its own prefix only."""
+    checked, bad = 0, []
+    for name, refs in files.items():
+        prefix = sitedata.REFERENCE_PREFIXES.get(name)
+        if prefix is None:
+            bad.append(f"references/{name}.json: no prefix in sitedata.REFERENCE_PREFIXES")
+            continue
+        for ref in refs:
+            checked += 1
+            if not str(ref.get("id", "")).startswith(prefix + "-"):
+                bad.append(f"references/{name}.json#{ref.get('id', '?')}: id lacks the file's prefix {prefix}-")
+    return checked, bad
+
+
+def pinned_code_links(files: dict[str, list[dict]]) -> tuple[int, Violations]:
+    """D19: a `code` reference that links a GitHub file or folder names a commit (7 to 40 hex digits), never a
+    branch such as main, master, dev, develop, HEAD or a release branch. A tag is refused too: D18 asks for the
+    pinned commit that was read, and a tag can be moved."""
+    checked, bad = 0, []
+    for name, refs in files.items():
+        for ref in refs:
+            match = GITHUB_LINK.match(ref.get("url", ""))
+            if ref.get("kind") != "code" or not match:
+                continue
+            checked += 1
+            if not COMMIT.match(match.group(1)):
+                bad.append(f"references/{name}.json#{ref.get('id', '?')}: {ref['url']} is on {match.group(1)!r}, not a commit")
+    return checked, bad
+
+
+# --- tests -------------------------------------------------------------------------------------
+
+
+class RuleCase(unittest.TestCase):
+    def assertRuleHolds(self, result) -> None:
+        checked, violations = result
+        self.assertGreater(checked, 0, "the rule checked nothing")
+        self.assertEqual(violations, [], f"{len(violations)} of {checked} break it:\n" + "\n".join(violations))
+
+    def assertRuleFails(self, result, fragment: str) -> None:
+        _, violations = result
+        self.assertTrue(any(fragment in violation for violation in violations), f"{fragment!r} not in {violations}")
+
+
+class CoverageCountsTest(unittest.TestCase):
+    def test_expected_counts_pin_the_coverage_figures(self):
+        pinned = {category_id: EXPECTED_ENTRY_COUNTS.get(category_id) for category_id in COVERAGE_COUNTS}
+        self.assertEqual(pinned, COVERAGE_COUNTS)
+
+    def test_custody_and_mpc_wallets_hold_29_rows(self):
+        categories = category_files()
+        total = sum(len(categories[category_id]["entries"]) for category_id in ("custody", "mpc-wallets"))
+        self.assertEqual(total, CUSTODY_AND_MPC)
+
+    def test_gaps_page_holds_16_gaps(self):
+        self.assertEqual(len(read_json("gaps.json")), GAPS)
+
+
+class CmcIdTest(RuleCase):
+    def test_cmc_ids_are_integers_and_unique(self):
+        self.assertRuleHolds(cmc_ids(category_files()))
+
+    def test_rule_catches_a_string_a_bool_and_a_repeat(self):
+        categories = {"chains": {"entries": [{"id": "a", "cmc_id": 1}, {"id": "b", "cmc_id": "2"},
+                                             {"id": "c", "cmc_id": True}]},
+                      "custody": {"entries": [{"id": "d", "cmc_id": 1}, {"id": "e"}]}}
+        result = cmc_ids(categories)
+        self.assertRuleFails(result, "chains.json#b: cmc_id '2' is not an integer")
+        self.assertRuleFails(result, "chains.json#c: cmc_id True is not an integer")
+        self.assertRuleFails(result, "custody.json#d: cmc_id 1 already used by chains.json#a")
+        self.assertEqual(result[0], 4)
+
+
+class ReferencePrefixTest(RuleCase):
+    def test_every_reference_carries_its_file_prefix(self):
+        self.assertRuleHolds(reference_prefixes(reference_files()))
+
+    def test_rule_catches_a_wrong_prefix_and_an_unmapped_file(self):
+        files = copy.deepcopy(reference_files())
+        files["custody"].append({"id": "CH-9999", "url": "https://example.org/", "kind": "official"})
+        files["not-a-category"] = [{"id": "XX-001"}]
+        result = reference_prefixes(files)
+        self.assertRuleFails(result, "references/custody.json#CH-9999: id lacks the file's prefix CU-")
+        self.assertRuleFails(result, "references/not-a-category.json: no prefix")
+
+
+class PinnedCodeLinkTest(RuleCase):
+    def test_every_github_code_link_names_a_commit(self):
+        self.assertRuleHolds(pinned_code_links(reference_files()))
+
+    def test_rule_lists_every_branch_link(self):
+        files = {"chains": [
+            {"id": "CH-1", "kind": "code", "url": "https://github.com/o/r/blob/main/README.md"},
+            {"id": "CH-2", "kind": "code", "url": "https://github.com/o/r/tree/master/src"},
+            {"id": "CH-3", "kind": "code", "url": "https://github.com/o/r/blob/release-os-4.3/docs/a.rst"},
+            {"id": "CH-4", "kind": "code", "url": "https://github.com/o/r/blob/v1.2.0/a.go#L1"},
+            {"id": "CH-5", "kind": "code", "url": "https://github.com/o/r/blob/HEAD/a.go"},
+            {"id": "CH-6", "kind": "code", "url": "https://github.com/o/r/blob/0123abc/a.go#L1-L2"},
+            {"id": "CH-7", "kind": "code", "url": "https://github.com/o/r/blob/" + "a" * 40 + "/a.go"},
+            {"id": "CH-8", "kind": "official", "url": "https://github.com/o/r/blob/master/BIP.md"},
+            {"id": "CH-9", "kind": "code", "url": "https://gitlab.com/o/r/-/blob/main/a.go"},
+        ]}
+        checked, violations = pinned_code_links(files)
+        self.assertEqual(checked, 7)
+        flagged = sorted(violation.split(":")[0].split("#")[1] for violation in violations)
+        self.assertEqual(flagged, ["CH-1", "CH-2", "CH-3", "CH-4", "CH-5"])
+        self.assertRuleFails((checked, violations), "https://github.com/o/r/blob/main/README.md is on 'main'")
+
+
+if __name__ == "__main__":
+    unittest.main()
