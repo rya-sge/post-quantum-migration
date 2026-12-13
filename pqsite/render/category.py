@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import calendar
 
-from ..sitedata import CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
+from ..sitedata import TABLE_FILTERS, CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
 from .base import (
     PageContext, esc, external_link, legend_line, page, prose, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
 )
@@ -111,11 +111,66 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     head += _sortable_heading("Next milestone")
     if show_stage:
         head += _sortable_heading(STAGE_HEADING)
-    rows = "\n".join(_status_row(entry, layers, show_today, market_rank, site, ctx, show_stage) for entry in entries)
+    groups = {entry.get("id", ""): _filter_groups(entry, category.get("filters", []), market_rank, site) for entry in entries}
+    rows = "\n".join(
+        _status_row(entry, layers, show_today, market_rank, site, ctx, show_stage, groups[entry.get("id", "")]) for entry in entries
+    )
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
     return (
-        f'<div class="table-scroll"><table class="status-table">\n<caption>{caption}</caption>\n'
+        _filter_bar(category_id, category.get("filters", []), groups, len(entries))
+        + f'<div class="table-scroll"><table class="status-table" id="table-{esc(category_id)}">\n<caption>{caption}</caption>\n'
         f"<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table></div>"
+    )
+
+
+# The groups of the filter bar (the person's request, 2026-12-13), each computed from data the page already shows.
+FILTER_LABELS = {
+    "pq-production": "Post-quantum accounts in production",
+    "privacy": "Privacy chains",
+    "layer2": "Layer 2s and Bitcoin layers",
+    "pow": "Proof-of-work",
+    "top10": "In the market-cap top 10",
+}
+assert set(FILTER_LABELS) == set(TABLE_FILTERS)
+
+
+def _privacy_chain_ids(site: Site) -> set[str]:
+    """The chains the Privacy protocols page names as privacy chains tracked here (its `see_also`)."""
+    see_also = (site.categories.get("privacy-protocols") or {}).get("see_also") or {}
+    return {link.get("entry", "") for link in see_also.get("links", []) if link.get("category") == "chains"}
+
+
+def _filter_groups(entry: dict, filters: list[str], market_rank: MarketRank | None, site: Site) -> list[str]:
+    layers = entry.get("layers") or {}
+    kind = entry.get("kind") or ""
+    consensus = layers.get("consensus") or {}
+    rank = market_rank.by_entry.get(entry.get("id", "")) if market_rank else None
+    tests = {
+        "pq-production": lambda: (layers.get("accounts") or {}).get("level") == "production",
+        "privacy": lambda: entry.get("id") in _privacy_chain_ids(site),
+        "layer2": lambda: kind.startswith("L2") or kind == "Bitcoin layer",
+        "pow": lambda: consensus.get("level") == "na" and "proof-of-work" in consensus.get("text", ""),
+        "top10": lambda: rank is not None and rank <= 10,
+    }
+    return [filter_id for filter_id in filters if tests[filter_id]()]
+
+
+def _filter_bar(category_id: str, filters: list[str], groups: dict[str, list[str]], total: int) -> str:
+    """Buttons that show one group of rows (site.js); hidden without the script, when every row shows."""
+    counts = {filter_id: sum(filter_id in found for found in groups.values()) for filter_id in filters}
+    shown = [filter_id for filter_id in filters if counts[filter_id]]
+    if not shown:
+        return ""
+    buttons = [f'<button type="button" data-filter="" aria-pressed="true">All ({total})</button>']
+    buttons += [
+        f'<button type="button" data-filter="{esc(filter_id)}" aria-pressed="false">{esc(FILTER_LABELS[filter_id])} ({counts[filter_id]})</button>'
+        for filter_id in shown
+    ]
+    return (
+        f'<div class="table-filter" data-filter-table="table-{esc(category_id)}" hidden>'
+        f'<p class="table-filter-label" id="filter-label-{esc(category_id)}">Show only:</p>'
+        f'<div role="group" aria-labelledby="filter-label-{esc(category_id)}">{"".join(buttons)}</div>'
+        f'<p class="table-filter-count" aria-live="polite"></p></div>\n'
     )
 
 
@@ -128,7 +183,7 @@ def _rank_attribution(category_id: str, site: Site, ctx: PageContext) -> str:
 
 def _status_row(
     entry: dict, layers: list[str], show_today: bool, market_rank: MarketRank | None, site: Site, ctx: PageContext,
-    show_stage: bool = False,
+    show_stage: bool = False, groups: list[str] | None = None,
 ) -> str:
     cells = []
     if market_rank:
@@ -151,7 +206,8 @@ def _status_row(
     cells.append(f'<td data-sort="{esc(_milestone_sort(milestone))}">{_milestone(milestone, site, ctx)}</td>')
     if show_stage:
         cells.append(_stage_cell(entry.get("rollup_stage") or {}, site, ctx))
-    return f'<tr id="row-{esc(entry.get("id", ""))}">' + "".join(cells) + "</tr>"
+    data_groups = f' data-groups="{esc(" ".join(groups))}"' if groups else ""
+    return f'<tr id="row-{esc(entry.get("id", ""))}"{data_groups}>' + "".join(cells) + "</tr>"
 
 
 def _name_cell(entry: dict, site: Site, ctx: PageContext) -> str:

@@ -103,6 +103,7 @@ Each entry says who decided:
   - [D55 — Diagrams as static SVG (2026-12-11)](#d55--diagrams-as-static-svg-2026-12-11)
   - [D60 — Short paragraphs, everywhere (2026-12-11)](#d60--short-paragraphs-everywhere-2026-12-11)
   - [D95 — An optional theme menu (2026-12-13)](#d95--an-optional-theme-menu-2026-12-13)
+  - [D114 — "Show only" buttons above the Blockchains table (2026-12-13)](#d114--show-only-buttons-above-the-blockchains-table-2026-12-13)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -706,6 +707,20 @@ Each entry says who decided:
 - **Why:** the maintainer asked for an optional dark mode, and a choice that is not remembered would reset on every page.
 - **Alternatives considered:** not remembering the choice; keeping the automatic mode only.
 - **Status:** narrows the no-storage rule of [D96](#d96--privacy-by-construction-2026-12-09) to this one key.
+
+### D114 — "Show only" buttons above the Blockchains table (2026-12-13)
+
+- **Decision:** the Blockchains page gets a row of "Show only" buttons above its table. They show one group of rows at a time: post-quantum accounts in production, privacy chains, layer 2s and Bitcoin layers, proof-of-work chains, and the chains in the market-cap top 10.
+- Each group is computed at build time from data the page already shows, never kept as a separate list: the accounts level, the row's kind, the consensus cell, the rank column, and, for privacy chains, the chains that the Privacy protocols page links to.
+- Abelian is added to the Privacy protocols page's chain links, since its row describes it as a privacy chain built on a lattice-based ring signature.
+- `site.js` hides the other rows and keeps the chosen group only in the page address (`#show-privacy`), so a filtered view can be linked. It stores nothing; without the script the buttons stay hidden and every row shows. The Privacy page says so.
+- A category lists the groups it offers in `filters`; the build rejects an unknown group.
+- **Decided by:** the maintainer asked for a way to show only some kinds of chain, naming post-quantum chains in production and privacy chains. The other three groups and the rules for each are an assistant default.
+- **Why:** with 51 rows, a reader looking for one kind of chain had to scan the whole table. Computing the groups from the shown data keeps a group from drifting away from the rows.
+- **Alternatives considered:**
+  - separate pages per group, which would duplicate rows;
+  - a hand-kept `groups` field on each row, which can drift from the levels;
+  - a "no plan found" group, left out for now.
 
 ## Privacy and security of the site
 

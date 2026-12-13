@@ -63,6 +63,10 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "quantum": "QC",  # pq-roadmap-site-v3#D34
 }
 
+# Groups a reader can show on their own above a status table (the person's request, 2026-12-13): a category lists
+# the ids it offers in `filters`; membership is computed by the renderer from the data (see render/category.py).
+TABLE_FILTERS = ("pq-production", "privacy", "layer2", "pow", "top10")
+
 REFERENCE_KINDS = ("official", "media", "x", "paper", "code", "third-party")
 # Labels of a reference's optional alternative links, `also` (v2.1, the person's request 2026-12-11): the main
 # url stays the best reference for the reader; these are other legitimate copies.
@@ -517,6 +521,9 @@ def _check_categories(site: Site) -> list[Problem]:
             problems += _check_entry(entry, layers, entry_where, site)
         problems += _check_see_also(category.get("see_also"), where, site)
         problems += _check_rollup_stages(category, where)
+        for filter_id in category.get("filters", []):
+            if filter_id not in TABLE_FILTERS:
+                problems.append(error(where, f"filter {filter_id!r} is not one of {', '.join(TABLE_FILTERS)}"))
     return problems
 
 

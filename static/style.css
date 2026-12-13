@@ -251,3 +251,12 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 
 /* Where a testing status runs (testnet, devnet, or released, not enabled): next to the badge. */
 .where { font-size: 0.85em; color: var(--muted); white-space: nowrap; }
+
+/* Group filter above a status table (site.js; hidden without the script, when every row shows). */
+.table-filter { margin: 1rem 0 0.5rem; }
+.table-filter-label { margin: 0 0 0.3rem; font-weight: 600; }
+.table-filter [role="group"] { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.table-filter button { font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 1rem; padding: 0.25rem 0.75rem; cursor: pointer; }
+.table-filter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.table-filter button:focus-visible { outline: 3px solid var(--link, currentColor); outline-offset: 2px; }
+.table-filter-count { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--muted); }

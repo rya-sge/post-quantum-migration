@@ -9,7 +9,7 @@ from pqsite import sitedata
 from pqsite.render.category import render
 
 REPO_DIR = Path(__file__).resolve().parents[1]
-CROSS_LINKED_CHAINS = ("aztec", "zama", "zcash", "monero", "midnight", "aleo")
+CROSS_LINKED_CHAINS = ("aztec", "zama", "zcash", "monero", "midnight", "aleo", "abelian")
 
 
 def real_site() -> sitedata.Site:
@@ -33,7 +33,7 @@ class PrivacyCategoryTest(unittest.TestCase):
         page = render(self.site)["privacy-protocols.html"]
         for chain_id in CROSS_LINKED_CHAINS:
             self.assertIn(f'href="chains.html#row-{chain_id}"', page)
-            self.assertIn(f'<tr id="row-{chain_id}">', render(self.site)["chains.html"])
+            self.assertRegex(render(self.site)["chains.html"], f'<tr id="row-{chain_id}"[ >]')
 
     def test_no_privacy_text_states_our_own_reading(self):
         for _, value in sitedata._walk(self.privacy):

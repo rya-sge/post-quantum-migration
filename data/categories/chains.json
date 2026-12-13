@@ -7,6 +7,13 @@
     "accounts",
     "consensus"
   ],
+  "filters": [
+    "pq-production",
+    "privacy",
+    "layer2",
+    "pow",
+    "top10"
+  ],
   "legend_note": "Partly live means the post-quantum signatures run on mainnet, but limited: only some accounts, an optional or experimental feature, or one part of the layer. Testing says where they run instead: on a testnet, on a devnet, or in released software that no network has switched on yet.",
   "entries": [
     {
