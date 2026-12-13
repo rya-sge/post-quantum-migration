@@ -19,7 +19,7 @@ CATEGORY_TITLES: dict[str, str] = {
     "chains": "Blockchains",
     "bitcoin-layers": "Bitcoin layers",  # D117
     # N7 seat E, the person's choice of name (not "private", to avoid confusion with privacy): listed after
-    # Blockchains, the other ledgers; Canton moved here from chains.json and keeps citing its CH- references
+    # Blockchains and Bitcoin layers (D117), the other ledgers; Canton moved here from chains.json and keeps citing its CH- references
     "permissioned-ledgers": "Permissioned ledgers",
     "oracles": "Oracles",
     "bridges": "Cross-chain bridges",
