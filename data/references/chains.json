@@ -1906,5 +1906,95 @@
     "url": "https://zips.z.cash/zip-0333",
     "kind": "official",
     "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-292",
+    "title": "PQRingCT library: commit of 17 Apr 2022",
+    "publisher": "Abelian Foundation",
+    "date": "2022-04-17",
+    "url": "https://github.com/pqabelian/pqringct/tree/abd82b34539bb2509acd91711797ec5f6ab9bc81",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-293",
+    "title": "PQRingCTX README: created from PQRingCT v0.11.11",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/README.md?plain=1#L3",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-294",
+    "title": "PQRingCTX library: first commit",
+    "publisher": "Abelian Foundation",
+    "date": "2023-11-17",
+    "url": "https://github.com/pqabelian/pqringctx/commit/7261c5f536d26179f5b052a07a64a25236618ca3",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-295",
+    "title": "PQRingCTX: TransferTxMLPVerify, ring and pseudonym inputs (mlptransaction.go)",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/mlptransaction.go#L898-L958",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-296",
+    "title": "PQRingCTX: public parameters, KEM set to liboqs Kyber768 (param.go)",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/param.go#L645-L650",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-297",
+    "title": "abec node: go.mod requires pqringct and pqringctx",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://github.com/pqabelian/abec/blob/main/go.mod#L15-L16",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-298",
+    "title": "AIP-137 at commit 1b07e99: signature size and feature flag",
+    "publisher": "Aptos Foundation",
+    "date": "",
+    "url": "https://github.com/aptos-foundation/AIPs/blob/1b07e9943b91b960a1b95b4f6440a7650b5da19c/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md?plain=1#L104-L212",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-299",
+    "title": "AIP-55: address and authentication key derivation",
+    "publisher": "Aptos Foundation",
+    "date": "",
+    "url": "https://github.com/aptos-foundation/AIPs/blob/1b07e9943b91b960a1b95b4f6440a7650b5da19c/aips/aip-055-multikey-accounts.md?plain=1#L88-L93",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-300",
+    "title": "Aptos mainnet proposal v1.41.0: gas schedule adds txn.slh_dsa_sha2_128s.base",
+    "publisher": "Aptos Foundation",
+    "date": "2026-02-20",
+    "url": "https://github.com/aptos-foundation/mainnet-proposals/blob/c47804f90b254ff4a2b0e0af503cec0c133f46e3/sources/v1.41.0/proposal_1_upgrade_framework/0-gas-schedule.move#L7-L10",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-301",
+    "title": "Aptos mainnet proposals, all sources up to 1 Dec 2026",
+    "publisher": "Aptos Foundation",
+    "date": "2026-12-01",
+    "url": "https://github.com/aptos-foundation/mainnet-proposals/tree/b18393c2ce3534fa1d720a186ca452f3a0e2aa56/sources",
+    "kind": "code",
+    "accessed": "2026-12-13"
   }
 ]

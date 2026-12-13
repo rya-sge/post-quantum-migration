@@ -88,6 +88,7 @@ Each entry says who decided:
   - [D112 — The HSM page lists only providers of an HSM (2026-12-13)](#d112--the-hsm-page-lists-only-providers-of-an-hsm-2026-12-13)
   - [D113 — A page for software key management and PKI (2026-12-13)](#d113--a-page-for-software-key-management-and-pki-2026-12-13)
   - [D109 — Two corrections found while checking the review's sources (2026-12-13)](#d109--two-corrections-found-while-checking-the-reviews-sources-2026-12-13)
+  - [D116 — Abelian and Aptos rows corrected from their code and proposals (2026-12-13)](#d116--abelian-and-aptos-rows-corrected-from-their-code-and-proposals-2026-12-13)
   - [D110 — RedJubjub and RedPallas join the closed list of algorithms (2026-12-13)](#d110--redjubjub-and-redpallas-join-the-closed-list-of-algorithms-2026-12-13)
   - [D111 — A row with no checked channel leaves the field out (2026-12-13)](#d111--a-row-with-no-checked-channel-leaves-the-field-out-2026-12-13)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
@@ -619,6 +620,15 @@ Each entry says who decided:
 - **Decision:** the Monero row no longer says the roadmap calls Jamtis post-quantum. The Aztec detail now quotes Aztec's October post for its "by default" claim about harvest-now-decrypt-later.
 - **Decided by:** assistant, as a source correction.
 - **Why:** the live Monero roadmap lists "Seraphis codebase & Jamtis" as upcoming and never uses the words post-quantum; Jamtis's post-quantum privacy comes from its author's own specification. The Aztec wording came from a different post than the one cited.
+
+### D116 — Abelian and Aptos rows corrected from their code and proposals (2026-12-13)
+
+- **Decision:** the Abelian and Aptos rows are corrected from the projects' own repositories, cited at pinned commits.
+- Abelian: the PQRingCT library has a commit on the genesis date, PQRingCTX was created from it in November 2023, and today's node requires both, so the row no longer says PQRingCTX has run since genesis. Spends from pseudonym addresses use a plain lattice signature that shows the coin, its key and its amount, so the ring signature covers full-privacy addresses only. Amounts are encrypted with Kyber768 round 3 through liboqs, not with ML-KEM.
+- Aptos: the signature size is 7,856 bytes; AIP-137 does not yet name its feature flag; mainnet has priced SLH-DSA signatures since v1.41, but no mainnet proposal up to 1 December 2026 switches the accounts on. The address and rotation claim now cites AIP-55, and "hybrid MultiKey accounts" is removed, since no AIP states it. The milestone says the vote rests on X and media sources.
+- The levels do not change: Abelian accounts stay in production, Aptos accounts stay in testing.
+- **Decided by:** the maintainer, after the resource reviews of the two projects' repositories found the differences.
+- **Why:** the earlier texts went further than their cited sources; the code and proposals are primary sources and settle these points.
 
 ### D110 — RedJubjub and RedPallas join the closed list of algorithms (2026-12-13)
 

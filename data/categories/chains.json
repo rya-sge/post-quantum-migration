@@ -631,18 +631,20 @@
       ],
       "params": "SLH-DSA-SHA2-128s",
       "milestone": {
-        "text": "Governance vote Dec 2026 [[CH-117]] [[CH-024]]",
+        "text": "Governance vote Dec 2026, announced on X and in media [[CH-117]] [[CH-024]]; no such proposal in Aptos's mainnet proposals as of 1 Dec [[CH-301]]",
         "date": "2026-12",
         "refs": [
           "CH-117",
-          "CH-024"
+          "CH-024",
+          "CH-301"
         ]
       },
       "details": [
         {
-          "text": "AIP-137 (status Accepted) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-256 security [[CH-023]]",
+          "text": "AIP-137 (status Accepted) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-256 security [[CH-023]]; the AIP does not yet name its feature flag [[CH-298]]",
           "refs": [
-            "CH-023"
+            "CH-023",
+            "CH-298"
           ]
         },
         {
@@ -654,15 +656,22 @@
           ]
         },
         {
-          "text": "Accounts can rotate to post-quantum keys without changing address; hybrid MultiKey accounts are possible [[CH-023]]",
+          "text": "Mainnet's gas schedule has priced these signatures since the v1.41 upgrade (Feb 2026), but no mainnet proposal up to 1 Dec 2026 switches the accounts on [[CH-300]] [[CH-301]]",
           "refs": [
-            "CH-023"
+            "CH-300",
+            "CH-301"
           ]
         },
         {
-          "text": "Trade-off: signatures of about 7.8 KB [[CH-023]]",
+          "text": "Aptos derives an account's address from its first authentication key and keeps the two apart, so an account can rotate to a new key without changing address [[CH-299]]",
           "refs": [
-            "CH-023"
+            "CH-299"
+          ]
+        },
+        {
+          "text": "Trade-off: signatures of 7,856 bytes [[CH-298]]",
+          "refs": [
+            "CH-298"
           ]
         },
         {
@@ -683,7 +692,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-13"
     },
     {
       "id": "xrp-ledger",
@@ -3268,10 +3277,13 @@
       "layers": {
         "accounts": {
           "level": "production",
-          "text": "Lattice-based ring confidential transactions (PQRingCTX, a custom lattice-based scheme, not ML-DSA) since genesis (17 Apr 2022) [[CH-129]] [[CH-128]]",
+          "text": "Lattice-based ring confidential transactions since genesis (17 Apr 2022), a custom scheme, not ML-DSA [[CH-129]] [[CH-128]]. The PQRingCT library has a commit on that date; PQRingCTX was created from it in Nov 2023, and today's node requires both [[CH-292]] [[CH-294]] [[CH-297]]",
           "refs": [
             "CH-129",
-            "CH-128"
+            "CH-128",
+            "CH-292",
+            "CH-294",
+            "CH-297"
           ]
         },
         "consensus": {
@@ -3282,16 +3294,35 @@
       },
       "schemes": [],
       "today": [],
-      "params": "PQRingCTX (custom lattice-based linkable ring signature); no NIST parameter set",
+      "params": "PQRingCT and PQRingCTX (custom lattice-based linkable ring signature); no NIST parameter set",
       "milestone": {
         "text": "No milestone published",
         "refs": []
       },
       "details": [
         {
-          "text": "A privacy chain built for post-quantum security: spends are authorised by a lattice-based linkable ring signature from the PQRingCTX library; it is a custom scheme, not a NIST standard [[CH-129]]",
+          "text": "A privacy chain built for post-quantum security: spends from its full-privacy addresses are authorised by a lattice-based linkable ring signature; it is a custom scheme, not a NIST standard [[CH-129]] [[CH-295]]",
           "refs": [
-            "CH-129"
+            "CH-129",
+            "CH-295"
+          ]
+        },
+        {
+          "text": "Not every spend is a ring spend: a coin at a pseudonym address is spent with a plain lattice signature, and the spend shows which coin it is, its public key and its amount [[CH-295]]",
+          "refs": [
+            "CH-295"
+          ]
+        },
+        {
+          "text": "Amounts are encrypted with Kyber768 (round 3) through the liboqs library, not with the standard {{ml-kem|ML-KEM}} [[CH-296]]",
+          "refs": [
+            "CH-296"
+          ]
+        },
+        {
+          "text": "PQRingCTX says it was created from PQRingCT v0.11.11 [[CH-293]]",
+          "refs": [
+            "CH-293"
           ]
         },
         {
@@ -3301,7 +3332,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-13"
     },
     {
       "id": "mochimo",
