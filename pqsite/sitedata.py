@@ -30,6 +30,7 @@ CATEGORY_TITLES: dict[str, str] = {
     "custody": "Custody providers",  # pq-roadmap-site-v3#D47: today's custody page split in three
     "mpc-wallets": "MPC & wallet infrastructure",
     "hsm-kms": "HSMs & cloud KMS",
+    "software-kms": "Software key management & PKI",  # D113
     "exchanges": "Centralised exchanges",  # pq-roadmap-site-v3#D43
     "rollup-proofs": "Rollup proof systems",
     # pq-roadmap-site-v3#D31; not "privacy", whose page privacy.html is the site's privacy statement
@@ -50,6 +51,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "custody": "CU",
     "mpc-wallets": "MW",  # pq-roadmap-site-v3#D47; rows that moved keep citing their CU- references
     "hsm-kms": "HK",
+    "software-kms": "KM",  # D113
     "exchanges": "EX",  # pq-roadmap-site-v3#D43
     "rollup-proofs": "RP",
     "privacy": "PR",  # pq-roadmap-site-v3#D31

@@ -1025,5 +1025,18 @@
         "CU-021"
       ]
     }
-  ]
+  ],
+  "see_also": {
+    "text": "Key-management software without an HSM of its own is on the Software key management & PKI page.",
+    "links": [
+      {
+        "category": "software-kms",
+        "entry": "hashicorp-vault"
+      },
+      {
+        "category": "software-kms",
+        "entry": "openbao"
+      }
+    ]
+  }
 }

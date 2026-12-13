@@ -1,0 +1,319 @@
+{
+  "id": "software-kms",
+  "title": "Software key management & PKI",
+  "provider": true,
+  "intro": "This page lists key-management software that runs without an {{hsm}} of its own: secrets managers, signing and encryption services, and certificate authorities. It often sits in front of an HSM or a cloud KMS, which have their own page. Each row says which post-quantum keys the product offers, whether it issues post-quantum certificates, and whether its own TLS connections use a post-quantum key exchange.",
+  "legend_note": [
+    "Three columns.",
+    [
+      "Keys: the post-quantum signing and encryption keys the product's key service offers (for example a transit or signing engine); partly live means some of them ship, or only in one edition or as experimental.",
+      "Certificates: whether its certificate authority issues post-quantum X.509 certificates.",
+      "TLS transport: whether its own listeners use a post-quantum key exchange. That protects confidentiality only; the server is still authenticated by its certificate.",
+      "Whether keys can be held in an external HSM or cloud KMS is given in each row's details."
+    ]
+  ],
+  "as_of": "2026-12-13",
+  "layers": [
+    "keys",
+    "certificates",
+    "transport"
+  ],
+  "gaps": [
+    {
+      "text": "Neither product listed offers an {{ml-kem}} key for encryption as a service: Vault's Transit has none, and OpenBao's request to add one is accepted but not released [[KM-004]] [[KM-017]] [[KM-018]].",
+      "refs": [
+        "KM-004",
+        "KM-017",
+        "KM-018"
+      ]
+    },
+    {
+      "text": "HashiCorp has not said when Transit's {{ml-dsa}} and {{slh-dsa}} keys stopped being experimental; its current docs simply drop the label [[KM-005]] [[KM-003]].",
+      "refs": [
+        "KM-005",
+        "KM-003"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "A post-quantum TLS key exchange protects traffic recorded today; post-quantum signing keys and certificates are separate steps, so check each column [[KM-010]] [[KM-014]].",
+      "refs": [
+        "KM-010",
+        "KM-014"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "hashicorp-vault",
+      "name": "HashiCorp Vault",
+      "url": "https://developer.hashicorp.com/vault",
+      "channels": {
+        "blog": "https://www.hashicorp.com/en/blog"
+      },
+      "kind": "secrets manager, encryption service and CA (Enterprise and Community editions)",
+      "layers": {
+        "keys": {
+          "level": "partly-live",
+          "text": "Vault Enterprise offers {{ml-dsa}} (44, 65, 87) and {{slh-dsa}} (all 12 FIPS 205 sets) signing keys in Transit, plus hybrid keys pairing ML-DSA or SLH-DSA with {{ecdsa}} or Ed25519 (format not public) [[KM-004]] [[KM-001]]. The public Community code rejects these key types as Enterprise-only [[KM-002]]. ML-DSA shipped as experimental in 1.19 (March 2025), and Transit has no ML-{{kem}} key [[KM-005]] [[KM-004]].",
+          "refs": [
+            "KM-004",
+            "KM-001",
+            "KM-002",
+            "KM-005"
+          ]
+        },
+        "certificates": {
+          "level": "production",
+          "text": "Since Vault 2.2.0 (15 Oct 2026), the PKI engine issues pure ML-DSA-44, -65 and -87 X.509 certificates, not composite ones [[KM-008]] [[KM-006]]. Root, intermediate and key generation accept key_type ml-dsa [[KM-009]] [[KM-012]].",
+          "refs": [
+            "KM-008",
+            "KM-006",
+            "KM-009",
+            "KM-012"
+          ]
+        },
+        "transport": {
+          "level": "production",
+          "text": "TLS 1.3 listeners use the hybrid X25519MLKEM768 key exchange ([[std:draft-ietf-tls-ecdhe-mlkem]]) when the client supports it, otherwise a classical group; no configuration is needed [[KM-010]]. The changelog records it from 1.19.4 and 1.20.0 (May and June 2025) [[KM-001]]. This protects session confidentiality against {{hndl|harvest now, decrypt later}}; server authentication still rests on the listener certificate.",
+          "refs": [
+            "KM-010",
+            "KM-001"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "ML-DSA X.509 certificates in PKI, Vault 2.2.0, 15 Oct 2026 [[KM-008]]",
+        "date": "2026-10-15",
+        "refs": [
+          "KM-008"
+        ]
+      },
+      "details": [
+        {
+          "text": "Edition split: Transit's ML-DSA, SLH-DSA and hybrid keys are Enterprise-only in the public source, which answers \"only available in enterprise versions of Vault\" [[KM-002]]. The 2.2.0 release notes list PKI ML-DSA under the Enterprise features [[KM-008]]. Yet the public Community source and the PKI API docs accept ml-dsa without an Enterprise label [[KM-012]] [[KM-009]].",
+          "refs": [
+            "KM-002",
+            "KM-008",
+            "KM-012",
+            "KM-009"
+          ]
+        },
+        {
+          "text": "Status: HashiCorp called Transit ML-DSA \"experimental\" in 1.19 and SLH-DSA in 1.20.1 and 1.21.0 [[KM-005]] [[KM-001]]. The current Transit docs list both as Enterprise key types with no experimental label [[KM-003]]. No notice moving them out of experimental status was found.",
+          "refs": [
+            "KM-005",
+            "KM-001",
+            "KM-003"
+          ]
+        },
+        {
+          "text": "{{crypto-agility|Crypto-agility}}: Vault Enterprise 2.2.0 lets a Transit key gain a new version with another algorithm, for example ECDSA P-256 to ML-DSA [[KM-003]] [[KM-007]].",
+          "refs": [
+            "KM-003",
+            "KM-007"
+          ]
+        },
+        {
+          "text": "External {{hsm}} or KMS: Enterprise managed keys let PKI and Transit use keys in a PKCS#11 HSM, AWS KMS, Azure Key Vault or Google Cloud KMS [[KM-011]]. That page names no post-quantum algorithm [[KM-011]].",
+          "refs": [
+            "KM-011"
+          ]
+        },
+        {
+          "text": "Outside TLS, ML-KEM appears only as a pure ML-KEM-768 or -1024 wrapping key for exporting a PKI CA private key (Enterprise, 2.2.0) [[KM-001]] [[KM-009]]. Issue #27239 (post-quantum PKI) is still open; its status table is a community comment of June 2026, before 2.2.0 [[KM-013]].",
+          "refs": [
+            "KM-001",
+            "KM-009",
+            "KM-013"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44/65/87; also the PQC half of hybrid keys with ECDSA P-256/P-384/P-521 or Ed25519",
+          "purpose": "other: signing service (Transit)",
+          "status": "partly-live",
+          "refs": [
+            "KM-004",
+            "KM-002"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "all 12 FIPS 205 sets (SHA2/SHAKE, 128/192/256, s/f); also the PQC half of hybrid keys",
+          "purpose": "other: signing service (Transit)",
+          "status": "partly-live",
+          "refs": [
+            "KM-004",
+            "KM-001"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44/65/87",
+          "purpose": "other: X.509 certificate issuance",
+          "status": "production",
+          "refs": [
+            "KM-008",
+            "KM-009"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768 (hybrid)",
+          "purpose": "key exchange / transport",
+          "status": "production",
+          "refs": [
+            "KM-010",
+            "KM-001"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "ML-KEM-768/1024 + HKDF-SHA256 + AES-256-GCM",
+          "purpose": "key wrapping or storage",
+          "status": "production",
+          "refs": [
+            "KM-009",
+            "KM-001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openbao",
+      "name": "OpenBao",
+      "url": "https://openbao.org",
+      "channels": {
+        "blog": "https://openbao.org/blog"
+      },
+      "kind": "secrets manager, encryption service and CA (open-source fork of Vault, MPL-2.0)",
+      "layers": {
+        "keys": {
+          "level": "partly-live",
+          "text": "OpenBao 2.7.0 (23 Sep 2026) adds {{ml-dsa}}-44, -65 and -87 keys to Transit, with key import, export and pure ML-DSA signing, including external-mu (pre-hashed) signing [[KM-014]] [[KM-022]] [[KM-026]]. Transit has no ML-{{kem}} encryption: the RFC \"ML-KEM for Transit\" is accepted but not landed [[KM-017]] [[KM-018]].",
+          "refs": [
+            "KM-014",
+            "KM-022",
+            "KM-026",
+            "KM-017",
+            "KM-018"
+          ]
+        },
+        "certificates": {
+          "level": "production",
+          "text": "OpenBao 2.7.0 supports pure ML-DSA for all PKI CA, CSR and leaf certificate actions [[KM-014]]. Certificate authentication accepts ML-DSA CA and leaf certificates [[KM-016]] [[KM-015]]. OCSP does not work for ML-DSA issuers, because Go's OCSP code does not support ML-DSA [[KM-014]].",
+          "refs": [
+            "KM-014",
+            "KM-016",
+            "KM-015"
+          ]
+        },
+        "transport": {
+          "level": "production",
+          "text": "Since 2.7.0, tls_key_exchange_preferences lets operators restrict listeners to post-quantum groups: the hybrids X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 ([[std:draft-ietf-tls-ecdhe-mlkem]]) and pure MLKEM1024 [[KM-014]] [[KM-024]]. The docs say Go prefers these groups when both sides support them [[KM-019]]. Listeners also accept ML-DSA certificates, so authentication can be post-quantum too [[KM-014]].",
+          "refs": [
+            "KM-014",
+            "KM-024",
+            "KM-019"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "ML-KEM for Transit: RFC accepted, no release named [[KM-017]] [[KM-018]]",
+        "refs": [
+          "KM-017",
+          "KM-018"
+        ]
+      },
+      "details": [
+        {
+          "text": "One open-source edition, MPL-2.0, with no Enterprise split [[KM-025]]. Versions: 2.7.0 beta on 9 Sep 2026, 2.7.0 on 23 Sep 2026, 2.7.3 on 19 Nov 2026 [[KM-014]].",
+          "refs": [
+            "KM-025",
+            "KM-014"
+          ]
+        },
+        {
+          "text": "External {{hsm}} or KMS: External Keys (2.7.0) let PKI and Transit sign, verify, encrypt and decrypt with keys held in an HSM or KMS through KMS plugins [[KM-014]] [[KM-020]]. The PKCS#11 plugin, installed from openbao-plugins, lists the CKM_ML_DSA mechanism [[KM-021]]. A Securosys plugin also exists; its docs name no post-quantum algorithm [[KM-021]].",
+          "refs": [
+            "KM-014",
+            "KM-020",
+            "KM-021"
+          ]
+        },
+        {
+          "text": "OpenBao's migration RFC marks TLS listeners, PKI and cert auth as landed in 2.7 [[KM-016]]. Transit is \"partially complete\" and \"needs ML-KEM\"; SSH CA, JWT, auto-unseal and plugin TLS are still open [[KM-016]].",
+          "refs": [
+            "KM-016"
+          ]
+        },
+        {
+          "text": "InfoQ reported ML-DSA and ML-KEM in listeners, cert auth, PKI and Transit (media) [[KM-023]]. OpenBao's own announcement puts ML-KEM only in TLS, and ML-DSA in PKI and Transit [[KM-015]].",
+          "refs": [
+            "KM-023",
+            "KM-015"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44/65/87, pure (empty context), external-mu supported",
+          "purpose": "other: signing service (Transit)",
+          "status": "partly-live",
+          "refs": [
+            "KM-014",
+            "KM-022",
+            "KM-026"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44/65/87",
+          "purpose": "other: X.509 certificate issuance",
+          "status": "production",
+          "refs": [
+            "KM-014"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "hybrid X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024; pure MLKEM1024",
+          "purpose": "key exchange / transport",
+          "status": "production",
+          "refs": [
+            "KM-014",
+            "KM-019"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "Transit encryption (RFC accepted)",
+          "purpose": "data or backup encryption",
+          "status": "planned",
+          "refs": [
+            "KM-017",
+            "KM-018"
+          ]
+        }
+      ]
+    }
+  ]
+}

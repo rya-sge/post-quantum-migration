@@ -19,6 +19,9 @@ LAYER_LABELS = {
     "coin-keys": "Coin keys (PQ signing)",
     "infrastructure": "Infrastructure",  # pq-roadmap-site-v3#D41, #D50
     "chain-support": "Chain support",
+    "keys": "Keys (signing & encryption)",  # D113
+    "certificates": "Certificates (PKI)",
+    "transport": "TLS transport",
     "protocol": "Protocol keys & contracts",  # staking (N7)
     "staked": "Staked validators & coins",
 }
