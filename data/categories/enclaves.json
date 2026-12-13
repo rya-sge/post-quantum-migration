@@ -16,11 +16,12 @@
   ],
   "gaps": [
     {
-      "text": "Attestation: Google's Confidential Space token reference lists RSA (PSS and PKCS #1 v1.5) and ECDSA P-256 for signed container images and no post-quantum algorithm [[SE-001]]. Microchip's MEC175xB signs attestation with {{ml-dsa}}, through an early-adopter programme [[SE-007]]. Intel names post-quantum cryptography and enhanced attestation for TDX without an algorithm or date [[SE-008]]; for AWS Nitro Enclaves, Arm CCA realm attestation and Azure Attestation, nothing is published on post-quantum algorithms (searched 2026-12-11).",
+      "text": "Attestation: Google's Confidential Space token reference lists RSA (PSS and PKCS #1 v1.5) and ECDSA P-256 for signed container images and no post-quantum algorithm [[SE-001]]. Microchip's MEC175xB signs attestation with {{ml-dsa}}, through an early-adopter programme [[SE-007]]. Intel names post-quantum cryptography and enhanced attestation for TDX without an algorithm or date [[SE-008]]; AWS signs Nitro Enclaves attestation documents with ECDSA (COSE ES384) [[SE-018]]. For Nitro Enclaves, Arm CCA realm attestation and Azure Attestation, nothing is published on post-quantum algorithms (searched 2026-12-11).",
       "refs": [
         "SE-001",
         "SE-007",
-        "SE-008"
+        "SE-008",
+        "SE-018"
       ]
     }
   ],
@@ -631,9 +632,15 @@
           "refs": [
             "SE-011"
           ]
+        },
+        {
+          "text": "AWS signs Nitro attestation documents as COSE_Sign1 with ECDSA (COSE algorithm −35, ES384) [[SE-018]].",
+          "refs": [
+            "SE-018"
+          ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-13"
     },
     {
       "id": "apple-secure-enclave",
@@ -642,10 +649,11 @@
       "kind": "Secure enclave (SoC)",
       "layers": {
         "infrastructure": {
-          "level": "none",
-          "text": "Apple's platform guide (28 Jan 2026) lists {{ml-kem}} (ML-KEM-768, ML-KEM-1024) and {{ml-dsa}} (ML-DSA-65, ML-DSA-87) in the CryptoKit framework from iOS 26, iPadOS 26, macOS 26, tvOS 26 and watchOS 26; it does not say these run in the Secure Enclave [[SE-012]]. Nothing published on post-quantum algorithms inside the Secure Enclave itself (searched 2026-12-11)",
+          "level": "live",
+          "text": "CryptoKit's SecureEnclave API offers ML-KEM-768, ML-KEM-1024, ML-DSA-65 and ML-DSA-87 private-key types from iOS, iPadOS, macOS, tvOS, visionOS and watchOS 26 [[SE-016]]. Apple says both algorithms have Secure Enclave support, for hardware-isolated execution [[SE-017]]",
           "refs": [
-            "SE-012"
+            "SE-016",
+            "SE-017"
           ]
         },
         "chain-support": {
@@ -659,7 +667,28 @@
         "ml-dsa"
       ],
       "today": [],
-      "uses": [],
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "ML-KEM-768, ML-KEM-1024",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "SE-016",
+            "SE-017"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65, ML-DSA-87",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "SE-016",
+            "SE-017"
+          ]
+        }
+      ],
       "params": "CryptoKit: ML-KEM-768, ML-KEM-1024, ML-DSA-65, ML-DSA-87.",
       "details": [
         {
@@ -667,9 +696,15 @@
           "refs": [
             "SE-012"
           ]
+        },
+        {
+          "text": "Apple's platform guide (28 Jan 2026) lists {{ml-kem}} and {{ml-dsa}} in the CryptoKit framework from iOS 26, iPadOS 26, macOS 26, tvOS 26 and watchOS 26 [[SE-012]].",
+          "refs": [
+            "SE-012"
+          ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-13"
     },
     {
       "id": "azure-confidential-computing",
