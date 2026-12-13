@@ -344,7 +344,7 @@ Each entry says who decided:
 - **Decision:** smallstep's certificates cell is planned: ML-DSA keys are merged on its main branch, in no release yet. Its TLS cell is testing: hybrid key exchange works in released versions only when switched on.
 - Slush moves from none to planned: Sui's post-quantum page dates its post-quantum addresses to December 2026 (developer mode) and January 2027.
 - Liquid's consensus cell goes to none with its peg (D122).
-- **Decided by:** assistant defaults from the seats' reading of the sources, reported to the maintainer at the phase stop; open to change.
+- **Decided by:** assistant defaults from the seats' reading of the sources, confirmed by the maintainer at the phase stop (2026-12-13).
 - **Why:** merged but unreleased code is not released code, so it cannot be testing; an opt-in in released software is testing (D80).
 
 ## Sources and citations
