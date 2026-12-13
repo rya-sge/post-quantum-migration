@@ -316,5 +316,11 @@
     "name": "EIP-8365",
     "url": "https://eips.ethereum.org/EIPS/eip-8365",
     "body": "Ethereum"
+  },
+  {
+    "id": "rfc-10073",
+    "name": "RFC 10073",
+    "url": "https://www.rfc-editor.org/rfc/rfc10073",
+    "body": "IETF"
   }
 ]

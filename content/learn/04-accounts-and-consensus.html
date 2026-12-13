@@ -1,8 +1,8 @@
 <h1>Accounts and consensus: two migrations, not one</h1>
 
-<p>A blockchain uses signatures in two different places. Users sign transactions with the keys of their accounts.
-Validators sign blocks and votes with their own keys to run {{consensus|consensus}}. Both kinds of key fall to the same quantum
-attack, but they are replaced in very different ways, by different people, on different schedules.</p>
+<p>A blockchain uses signatures in two places: users sign transactions with their account keys, and validators sign
+blocks and votes with their own keys to run {{consensus|consensus}}. Both kinds of key fall to the same quantum attack,
+but they are replaced in very different ways, by different people, on different schedules.</p>
 
 <p>That is why the
 <a href="../chains.html">blockchains page</a> rates every chain twice: an accounts column and a consensus column.</p>
@@ -44,9 +44,12 @@ eventually enforced by switching the old scheme off.</p>
 aggregation;</li>
 <li>Ethereum researchers therefore work on hash-based signatures whose many copies are compressed with a proof, and on
 freezing their parameters (leanSPHINCS and leanXMSS), while the Ethereum Foundation favours bringing a post-quantum
-execution layer first, with Hegotá in the first quarter of 2027 [[TL-040]];</li>
+execution layer first, with Hegotá in the first quarter of 2027 [[TL-040]]; a first consensus step, the
+registration of validators' post-quantum keys ([[std:eip-8483]]), was scheduled for Hegotá on 10 December 2026
+[[TL-069]];</li>
 <li>a transition step is a hybrid: validators keep their classical key and add a post-quantum one. NEAR, for example,
-plans hybrid consensus with an extra ML-DSA validator key in the first quarter of 2027 [[TL-043]].</li>
+plans hybrid consensus with an extra ML-DSA validator key, in the first quarter of 2027 according to a media
+report of its post on X [[TL-043]].</li>
 </ul>
 
 <h2>Why the two columns move apart</h2>

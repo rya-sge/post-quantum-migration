@@ -202,12 +202,18 @@
   },
   {
     "id": "AL-022",
-    "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (Babbush et al.), arXiv 2603.28846 (v1 30 Mar 2026; v2 15 Apr 2026)",
+    "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (Babbush et al.), arXiv 2603.28846 (v1 30 Mar 2026; v2 15 Apr 2026); zero-knowledge proof and code on Zenodo",
     "publisher": "Google Quantum AI et al.",
     "date": "2026-03-30",
     "url": "https://arxiv.org/abs/2603.28846",
     "kind": "paper",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-09",
+    "also": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.5281/zenodo.19597130"
+      }
+    ]
   },
   {
     "id": "AL-023",
@@ -410,9 +416,9 @@
     "title": "Scribe: Schnorr signature scheme specification (docs/Schnorr.md)",
     "publisher": "Chronicle Protocol",
     "date": "",
-    "url": "https://github.com/chronicleprotocol/scribe/blob/main/docs/Schnorr.md",
+    "url": "https://github.com/chronicleprotocol/scribe/blob/8479efff8877292978f9f8f5daee554f8a72ca66/docs/Schnorr.md#L3-L8",
     "kind": "code",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-13"
   },
   {
     "id": "AL-044",
@@ -447,9 +453,9 @@
     "title": "Loopring 3.6 design and circuit audit report, Issue A: the BN254 curve provides insufficient security",
     "publisher": "Least Authority",
     "date": "",
-    "url": "https://github.com/nullity00/zk-security-reviews/blob/main/Loopring/LeastAuthority_Loopring_3.6_Design_Implementation_Circuit_Final_Audit_Report.pdf",
+    "url": "https://leastauthority.com/static/publications/LeastAuthority_Loopring_3.6_Design_Implementation_Circuit_Final_Audit_Report.pdf",
     "kind": "third-party",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-13"
   },
   {
     "id": "AL-047",
@@ -964,6 +970,60 @@
     "publisher": "Zcash (zips.z.cash)",
     "date": "2025-03-31",
     "url": "https://zips.z.cash/zip-2005",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-107",
+    "title": "solana-winternitz README: versions 0.2 and later are a new scheme; 0.1.x has no checksum and must not be used",
+    "publisher": "Blueshift (GitHub)",
+    "date": "",
+    "url": "https://github.com/blueshift-gg/solana-winternitz/blob/9f55ff194e4bf568cc7075d4eeceefe35ae2e0bc/README.md#L113-L116",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-108",
+    "title": "Zcash Protocol Specification, version v2026.9.1-67-g242ed3 [NU7], §5.4.7 RedDSA, RedJubjub, and RedPallas",
+    "publisher": "Electric Coin Company and Zcash Foundation",
+    "date": "2026-12-01",
+    "url": "https://zips.z.cash/protocol/protocol.pdf",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-109",
+    "title": "Octez documentation: the baker, support for tz4 (BLS) keys",
+    "publisher": "Tezos (Octez)",
+    "date": "",
+    "url": "https://octez.tezos.com/docs/shell/baker.html",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-110",
+    "title": "BIP-137: Signatures of Messages using Private Keys (public keys, compressed and uncompressed)",
+    "publisher": "Bitcoin Improvement Proposals",
+    "date": "",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0137.mediawiki",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-111",
+    "title": "BIP-66: Strict DER signatures",
+    "publisher": "Bitcoin Improvement Proposals",
+    "date": "",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0066.mediawiki",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-112",
+    "title": "Cybersecurity Advisory: Immediate Actions to Push Toward Post-Quantum (PP-26-4956, Ver. 1.0)",
+    "publisher": "NSA",
+    "date": "2026-12",
+    "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
     "kind": "official",
     "accessed": "2026-12-13"
   }

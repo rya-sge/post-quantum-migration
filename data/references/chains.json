@@ -2842,5 +2842,41 @@
     "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
     "kind": "official",
     "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-534",
+    "title": "avalanchego/staking/tls.go: new staking certificates use ECDSA P-256",
+    "publisher": "Flare (GitHub)",
+    "date": "",
+    "url": "https://github.com/flare-foundation/go-flare/blob/15e870a4629bd24263981d5685822bba5df3eced/avalanchego/staking/tls.go#L96-L100",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-535",
+    "title": "avalanchego/staking/verify.go: staking signatures checked with RSA or ECDSA",
+    "publisher": "Flare (GitHub)",
+    "date": "",
+    "url": "https://github.com/flare-foundation/go-flare/blob/15e870a4629bd24263981d5685822bba5df3eced/avalanchego/staking/verify.go#L31-L38",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-536",
+    "title": "x/e2ee/types/msg.go: registered keys must be age X25519 recipients",
+    "publisher": "Cronos (GitHub)",
+    "date": "",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/x/e2ee/types/msg.go#L21-L24",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-537",
+    "title": "app/proposal.go: the block list is decrypted with the node's age identity",
+    "publisher": "Cronos (GitHub)",
+    "date": "",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/app/proposal.go#L209-L230",
+    "kind": "code",
+    "accessed": "2026-12-13"
   }
 ]

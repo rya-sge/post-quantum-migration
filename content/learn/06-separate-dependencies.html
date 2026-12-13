@@ -45,7 +45,8 @@ pages.</p>
 
 <p>Institutional custody often splits keys between several parties with {{mpc}} or a {{tss}}, so that no single machine
 holds a whole key. Those protocols were designed for ECDSA and EdDSA; post-quantum threshold signing is a new research
-and engineering field, and early results are simulations [[CU-003]].</p>
+and engineering field, and the first results are a simulation by a regulated custodian [[CU-003]] and an offer
+to select design partners [[CU-030]].</p>
 
 <p>Custody also relies on {{hsm}} devices, which
 need firmware that supports the new algorithms. See the <a href="../custody.html">custody providers</a>,
@@ -62,7 +63,8 @@ attackers", and that "rollups, bridges and applications using BN254 proofs, on a
 defence in depth" [[BR-001]].</p>
 
 <p>A {{stark}} relies on hash
-functions instead and is considered post-quantum. See the <a href="../rollup-proofs.html">rollup proofs page</a>.</p>
+functions instead and is considered post-quantum, but only if the chain verifies the STARK itself: many provers wrap
+the final proof in a BN254 SNARK for Ethereum [[RP-005]]. See the <a href="../rollup-proofs.html">rollup proofs page</a>.</p>
 
 <h2>Reading across categories</h2>
 

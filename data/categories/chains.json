@@ -3986,7 +3986,7 @@
         "schnorr-secp256k1",
         "ecdsa-secp256k1"
       ],
-      "params": "One-time hash-chain signature over BLAKE3, 2,080 bytes (prototype)",
+      "params": "One-time Winternitz-style hash-chain signature (base 16, fixed digit sum), BLAKE3, 2,080 bytes (prototype)",
       "milestone": {
         "text": "No published milestone found (searched 2026-12-13)",
         "refs": []
@@ -4024,7 +4024,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "An IOTA member says native Move verification of {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA-SHA2-128s}} is \"on the short-term roadmap\", with no date (11 Dec 2026) [[CH-506]]. Move authenticators ({{account-abstraction|account abstraction}}) can already run post-quantum verification in Move [[CH-505]]",
+          "text": "An IOTA member says native Move verification of {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA-SHA2-128s}} is \"on the short-term roadmap\", with no date (11 Dec 2026) [[CH-506]]. Move authenticators ({{account-abstraction|account abstraction}}) accept custom verification code, which the docs say may include post-quantum algorithms [[CH-505]]; the issue reports that SLH-DSA in pure Move far exceeds the authenticator gas cap [[CH-506]]",
           "refs": [
             "CH-506",
             "CH-505"
@@ -4169,9 +4169,10 @@
           ]
         },
         {
-          "text": "F3 assumes aggregatable signatures such as BLS [[CH-511]]; there is no standardised post-quantum aggregate signature to swap in",
+          "text": "F3 assumes aggregatable signatures such as BLS [[CH-511]]. No NIST post-quantum scheme aggregates like BLS; the route other chains explore is aggregating hash-based signatures with a succinct proof, as in Ethereum's leanXMSS plan [[CH-138]]",
           "refs": [
-            "CH-511"
+            "CH-511",
+            "CH-138"
           ]
         }
       ],
@@ -4293,7 +4294,7 @@
           ]
         },
         {
-          "text": "Apr 2026: Sonic Labs wrote that its consensus produces no aggregate certificate, so migrating means replacing per-event and transaction signatures with a NIST-standardised scheme such as Dilithium or Falcon [[CH-517]]",
+          "text": "Apr 2026: Sonic Labs wrote that its consensus produces no aggregate certificate, so migrating means replacing per-event and transaction signatures with a NIST-selected scheme such as Dilithium (ML-DSA, [[std:fips-204]]) or Falcon (FN-DSA, whose [[std:fips-206]] is not yet published) [[CH-517]]",
           "refs": [
             "CH-517"
           ]
@@ -4374,7 +4375,7 @@
         },
         "consensus": {
           "level": "none",
-          "text": "Ronin's L2 infrastructure is operated by Conduit with the standard op-node and reth [[CH-522]]. No Ronin post-quantum plan for its sequencer or proofs found (searched 2026-12-13)",
+          "text": "Ronin's L2 infrastructure is operated by Conduit with the standard op-node and reth [[CH-522]]. No Ronin post-quantum plan for its sequencer, proof system (none named in its docs) or upgrade keys found (searched 2026-12-13)",
           "refs": [
             "CH-522"
           ]
@@ -4441,10 +4442,12 @@
       },
       "details": [
         {
-          "text": "The e2ee module lets users register encryption keys on chain and receive encrypted messages [[CH-523]], built on the age library (X25519) [[CH-524]]. Ciphertexts stored on chain are exposed to {{hndl|harvest now, decrypt later}}",
+          "text": "The e2ee module lets users register encryption keys on chain and receive encrypted messages, built on age with X25519 keys only [[CH-523]] [[CH-524]] [[CH-536]]. Ciphertexts posted on chain, such as the block list encrypted to validators [[CH-537]], can be recorded now and decrypted once X25519 falls ({{hndl|harvest now, decrypt later}})",
           "refs": [
             "CH-523",
-            "CH-524"
+            "CH-524",
+            "CH-536",
+            "CH-537"
           ]
         }
       ],
@@ -4527,9 +4530,11 @@
         },
         "consensus": {
           "level": "none",
-          "text": "Validators hold {{bls|BLS12-381}} keys, as in avalanchego [[CH-531]]. No post-quantum plan for consensus found (searched 2026-12-13)",
+          "text": "Validators hold {{bls|BLS12-381}} keys and are identified by TLS staking certificates, as in avalanchego [[CH-531]]: new certificates use {{ecdsa}} on P-256 [[CH-534]], and verification also accepts RSA certificates [[CH-535]]. No post-quantum plan for consensus found (searched 2026-12-13)",
           "refs": [
-            "CH-531"
+            "CH-531",
+            "CH-534",
+            "CH-535"
           ]
         }
       },
@@ -4538,7 +4543,7 @@
         "ecdsa-secp256k1",
         "bls12-381"
       ],
-      "params": "CRYSTALS-Dilithium Level 2, deterministic (2022 whitepaper, before FIPS 204)",
+      "params": "CRYSTALS-Dilithium with ECDSA (2022 whitepaper, before FIPS 204; parameter set not checked)",
       "milestone": {
         "text": "No published milestone found (searched 2026-12-13)",
         "refs": []

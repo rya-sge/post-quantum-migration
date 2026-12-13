@@ -31,9 +31,9 @@ price. A quantum attacker who derives a private key from its public key can sign
 
 <p>Unlike decryption,
 forgery cannot be prepared by recording traffic today and acting decades later on old messages: a forged signature is
-only useful while the key still controls something, such as coins, a validator seat, a bridge or an admin role.</p>
+mostly useful while the key still controls something, such as coins, a validator seat, a bridge or an admin role.</p>
 
-<p>Proof-of-stake chains also guard against old validator keys being used to rewrite history: a node that syncs from
+<p>One exception concerns proof-of-stake chains: they guard against old validator keys being used to rewrite history: a node that syncs from
 scratch without a recent trusted checkpoint could be shown a fake history signed with keys that no longer hold any
 stake (a long-range attack), so Ethereum's specifications let a syncing node start from a trusted weak-subjectivity checkpoint
 [[LE-012]].</p>
