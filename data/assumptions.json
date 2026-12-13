@@ -384,6 +384,64 @@
       "exposes": {
         "none_searched": "2026-12-11"
       }
+    },
+    {
+      "algorithm": "redjubjub",
+      "rests_on": {
+        "text": "RedDSA, a Schnorr-style signature, over the Jubjub curve: the elliptic-curve discrete logarithm problem on that curve [[AL-103]] [[AL-105]].",
+        "refs": [
+          "AL-103",
+          "AL-105"
+        ]
+      },
+      "designed": {
+        "none_searched": "2026-12-13"
+      },
+      "classical": {
+        "none_searched": "2026-12-13"
+      },
+      "pitfall": {
+        "none_searched": "2026-12-13"
+      },
+      "quantum": {
+        "text": "Shor's algorithm computes discrete logarithms [[AL-021]]; ZIP 2005 says such an attacker can forge RedJubjub or RedPallas spend authorization signatures [[AL-106]].",
+        "refs": [
+          "AL-021",
+          "AL-106"
+        ]
+      },
+      "exposes": {
+        "none_searched": "2026-12-13"
+      }
+    },
+    {
+      "algorithm": "redpallas",
+      "rests_on": {
+        "text": "RedDSA, a Schnorr-style signature, over the Pallas curve: the elliptic-curve discrete logarithm problem on that curve [[AL-103]] [[AL-105]].",
+        "refs": [
+          "AL-103",
+          "AL-105"
+        ]
+      },
+      "designed": {
+        "none_searched": "2026-12-13"
+      },
+      "classical": {
+        "none_searched": "2026-12-13"
+      },
+      "pitfall": {
+        "none_searched": "2026-12-13"
+      },
+      "quantum": {
+        "text": "Shor's algorithm computes discrete logarithms [[AL-021]]; ZIP 2005 says such an attacker can forge RedJubjub or RedPallas spend authorization signatures [[AL-106]].",
+        "refs": [
+          "AL-021",
+          "AL-106"
+        ]
+      },
+      "exposes": {
+        "none_searched": "2026-12-13"
+      }
     }
   ]
 }

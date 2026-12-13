@@ -124,12 +124,16 @@ release: a named client or user confirming production use; a post-quantum transa
 anyone can check (an explorer link, a dated on-chain read, or the chain&rsquo;s own data or code); or public
 documentation, an API or SDK, or a released product that anyone can use now (dated release notes or a download
 page). On mainnet, the chain must check the account&rsquo;s or transaction&rsquo;s authorisation with a post-quantum
-signature; a chain&rsquo;s own code counts when it is the released mainnet node and makes the scheme mandatory. A
+signature. Opt-in is enough: the scheme must be available on mainnet to anyone, and at least one post-quantum
+account or transaction there must be checkable; a chain&rsquo;s own code counts when it is the released mainnet node
+with the scheme switched on. The use must also be real: users or customers relying on it, not a single demonstration
+account made by the project or a vendor. A
 FIPS 140-3 (CMVP) certificate listing the algorithms counts for a vendor&rsquo;s module; a CAVP algorithm validation
 counts only together with a released product. For a vendor (HSM, cloud KMS, chip), the level means available to
 anyone; for a custodian or an exchange, used in its own operations.</li>
-<li><strong>Live (announced)</strong>: the provider itself says it is available now, and no such proof was found. Only
-cited sources count, never our own tests.</li>
+<li><strong>Live (announced)</strong>: the provider itself says it is available now, or its released code has it
+switched on, but no proof of real use was found: for example a chain where post-quantum accounts can be opened on
+mainnet but the only one found is a demonstration. Only cited sources count, never our own tests.</li>
 <li><strong>Partly live</strong>: in real use on mainnet or in a shipped product, but limited: an optional or
 experimental feature, only some accounts, or only some of the layer&rsquo;s keys or signing paths migrated (one part
 still classical).</li>

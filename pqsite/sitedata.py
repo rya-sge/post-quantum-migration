@@ -79,6 +79,7 @@ ALGORITHM_IDS = (
     "ecdsa-secp256k1", "ecdsa-p256", "eddsa-ed25519", "schnorr-secp256k1",
     "bls12-381", "bn254", "rsa",
     "sr25519", "bls12-377", "ecdsa-stark-curve",  # pq-roadmap-site#D20
+    "redjubjub", "redpallas",  # second review, 2026-12-13: Zcash's shielded spend signatures
 )
 # Each of these algorithm pages carries at least one "Security research" entry (pq-roadmap-site-v2 §3.2, D9);
 # every other algorithm has entries or the date it was searched (`security_searched`).
@@ -100,7 +101,7 @@ class Level:
 LEGEND: dict[str, Level] = {
     # pq-roadmap-site-v2#D62: "in production" needs cited proof of use beyond the provider's own announcement.
     "production": Level("In production", "■", "in use, with proof beyond the provider's own announcement"),
-    "live": Level("Live (announced)", "●", "available now by the provider's own statement"),
+    "live": Level("Live (announced)", "●", "available now by the provider's own statement or code; no real use found yet"),
     # Partial split in two (the person's choice, 2026-12-13): is it in real use, or only on a test network?
     "partly-live": Level("Partly live", "◕", "in real use, but limited: optional or experimental, some accounts only, or one part still classical"),
     "testing": Level("Testing", "◐", "usable on a public testnet or devnet, in a pilot, or in released software not yet switched on"),

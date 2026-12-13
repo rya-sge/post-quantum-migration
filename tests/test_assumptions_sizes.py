@@ -19,7 +19,7 @@ from tests.test_sitedata import SiteDataCase
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO_ROOT / "data"
 US12_ROWS = {"bn254", "rsa", "ecdsa-secp256k1", "ecdsa-p256", "eddsa-ed25519", "schnorr-secp256k1", "sr25519",
-             "bls12-381", "bls12-377", "ecdsa-stark-curve"}
+             "bls12-381", "bls12-377", "ecdsa-stark-curve", "redjubjub", "redpallas"}
 # (public key, signature) in bytes as the standards print them: FIPS 204 Table 2, FIPS 205 Table 2,
 # Falcon specification v1.2 Table 3.3 (padded length), RFC 8391 Table 3 (signatures only).
 STANDARD_SIZES = {

@@ -816,7 +816,7 @@
     "date": "",
     "url": "https://www.getmonero.org/resources/roadmap/",
     "kind": "official",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-13"
   },
   {
     "id": "CH-092",
@@ -1834,5 +1834,77 @@
     "url": "https://github.com/inkonchain/docs/blob/43c4b28f16323c8bbadc04556298f36021bbdc1c/src/pages/useful-information/contracts.mdx#L37-L53",
     "kind": "official",
     "accessed": "2026-12-12"
+  },
+  {
+    "id": "CH-284",
+    "title": "ZIP 212: Allow Recipient to Derive Ephemeral Secret from Note Plaintext",
+    "publisher": "Zcash (zips.z.cash)",
+    "date": "2019-03-31",
+    "url": "https://zips.z.cash/zip-0212",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-285",
+    "title": "src/crypto/crypto.cpp: generate_key_derivation (commit a1948d9)",
+    "publisher": "Monero Project (monero-project/monero, GitHub)",
+    "date": "2026-12-12",
+    "url": "https://github.com/monero-project/monero/blob/a1948d95ebcf6fb1c87320bcf4f439b3862a8c98/src/crypto/crypto.cpp#L255-L268",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-286",
+    "title": "src/ringct/rctOps.cpp: ecdhEncode (commit a1948d9)",
+    "publisher": "Monero Project (monero-project/monero, GitHub)",
+    "date": "2026-12-12",
+    "url": "https://github.com/monero-project/monero/blob/a1948d95ebcf6fb1c87320bcf4f439b3862a8c98/src/ringct/rctOps.cpp#L695-L733",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-287",
+    "title": "Carrot: addressing protocol for Monero's FCMP++ upgrade (carrot.md, commit c4c30e8)",
+    "publisher": "jeffro256 (jeffro256/carrot, GitHub)",
+    "date": "2026-12-02",
+    "url": "https://github.com/jeffro256/carrot/blob/c4c30e8b4720556c23e932586d64e396e341d0ff/carrot.md",
+    "kind": "third-party",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-288",
+    "title": "Jamtis (jamtis-pq.md)",
+    "publisher": "tevador (GitHub gist)",
+    "date": "2026-06-07",
+    "url": "https://gist.github.com/tevador/639d083c994c1ef9401832c08e2b7832/95c54debcd1142420cc502b6160a9aa66221e286",
+    "kind": "third-party",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-289",
+    "title": "Fully post-quantum Monero (research-lab issue #167)",
+    "publisher": "Monero Research Lab (tevador, GitHub)",
+    "date": "2026-12-05",
+    "url": "https://github.com/monero-project/research-lab/issues/167",
+    "kind": "third-party",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-290",
+    "title": "crates/sui-keys/src/key_derive.rs: derivation paths (commit f8cbed2)",
+    "publisher": "Mysten Labs (MystenLabs/sui, GitHub)",
+    "date": "2026-12-12",
+    "url": "https://github.com/MystenLabs/sui/blob/f8cbed2f72f2e88f6da8e871a8f4c775735be6a5/crates/sui-keys/src/key_derive.rs#L23-L34",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-291",
+    "title": "ZIP 333: Post-Quantum Transparent Key and Address Derivation (Draft)",
+    "publisher": "Zcash (zips.z.cash)",
+    "date": "2026-12-06",
+    "url": "https://zips.z.cash/zip-0333",
+    "kind": "official",
+    "accessed": "2026-12-13"
   }
 ]

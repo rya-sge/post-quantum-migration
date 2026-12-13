@@ -27,9 +27,9 @@ EXPECTED_ENTRY_COUNTS = {
     "hardware-wallets": 8,
     "stablecoins": 7,
     "software-wallets": 12,
-    "custody": 9,  # pq-roadmap-site-v3#D47: split in three
+    "custody": 16,  # second review (2026-12-13): vendor rows from their own sources
     "mpc-wallets": 7,
-    "hsm-kms": 10,
+    "hsm-kms": 15,  # second review (2026-12-13): vendor rows from their own sources
     "exchanges": 19,
     "rollup-proofs": 11,
     "smart-wallets": 6,

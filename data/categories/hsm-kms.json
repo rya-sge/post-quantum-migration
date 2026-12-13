@@ -759,24 +759,317 @@
       "details": [],
       "as_of": "2026-12-09",
       "uses": []
+    },
+    {
+      "id": "marvell-liquidsecurity",
+      "name": "Marvell LiquidSecurity HSM",
+      "url": "https://www.marvell.com/products/hardware-security-modules.html",
+      "kind": "HSM maker (LiquidSecurity HSM adapters, used by cloud providers)",
+      "layers": {
+        "infrastructure": {
+          "level": "production",
+          "text": "{{ml-dsa}} and {{ml-kem}} are listed on [[std:fips-140-3]] Level 3 certificate #5588 of the LS2 HSM Family module (16 Nov 2026) [[CU-058]], under algorithm validation A6877 (LS2-OQS-Crypto firmware, first validated 1 May 2025) [[CU-059]].",
+          "refs": [
+            "CU-058",
+            "CU-059"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "[[std:fips-140-3]] certificate #5588, 16 Nov 2026 [[CU-058]]",
+        "date": "2026-11-16",
+        "refs": [
+          "CU-058"
+        ]
+      },
+      "details": [
+        {
+          "text": "No {{slh-dsa}} or LMS on the certificate [[CU-058]]. Marvell's product page names no post-quantum algorithm [[CU-060]].",
+          "refs": [
+            "CU-058",
+            "CU-060"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "production",
+          "refs": [
+            "CU-058"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "key exchange / transport",
+          "status": "production",
+          "refs": [
+            "CU-058"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-crypto-express",
+      "name": "IBM Crypto Express / PCIe Cryptographic Coprocessor",
+      "url": "https://www.ibm.com/z/quantum-safe",
+      "kind": "HSM (Crypto Express adapters for IBM Z and LinuxONE; PCIe coprocessors 4770/4769)",
+      "layers": {
+        "infrastructure": {
+          "level": "production",
+          "text": "Crypto Express 8S offers {{ml-kem}} and {{ml-dsa}} [[CU-061]]; IBM's CCA documentation lists ML-KEM and pure and pre-hash ML-DSA key types [[CU-062]], shipped in CCA 8.4 for the CEX8S on z17 and z16 [[CU-063]].",
+          "refs": [
+            "CU-061",
+            "CU-062",
+            "CU-063"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-kem",
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "ML-DSA and ML-KEM in CCA 8.4 for the CEX8S, 6 Nov 2025 [[CU-063]]",
+        "date": "2025-11-06",
+        "refs": [
+          "CU-063"
+        ]
+      },
+      "details": [
+        {
+          "text": "The IBM 4770 PCIe coprocessor offers Dilithium (the pre-standard name of ML-DSA) acceleration [[CU-064]].",
+          "refs": [
+            "CU-064"
+          ]
+        },
+        {
+          "text": "IBM Cloud Hyper Protect Crypto Services names no post-quantum algorithm on its product page [[CU-065]] (searched 2026-12-13).",
+          "refs": [
+            "CU-065"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "key exchange / transport",
+          "status": "production",
+          "refs": [
+            "CU-062"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "pure and pre-hash",
+          "purpose": "purpose not stated",
+          "status": "production",
+          "refs": [
+            "CU-062"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alibaba-cloud-kms",
+      "name": "Alibaba Cloud KMS / Cloud HSM",
+      "url": "https://www.alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta",
+      "kind": "cloud KMS and cloud HSM",
+      "layers": {
+        "infrastructure": {
+          "level": "testing",
+          "text": "A beta post-quantum module for its Cloud {{hsm}} (GVSM PQC version), sold only in the Chinese mainland, lists {{ml-kem}}, {{ml-dsa}}, {{slh-dsa}}, LMS and {{xmss}} [[CU-066]]; KMS documents ML-DSA-44/65/87 keys, which require this post-quantum module [[CU-067]].",
+          "refs": [
+            "CU-066",
+            "CU-067"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [
+        "ml-kem",
+        "ml-dsa",
+        "slh-dsa",
+        "lms",
+        "xmss"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "GVSM PQC beta, page updated 15 Sep 2026 [[CU-066]]",
+        "date": "2026-09-15",
+        "refs": [
+          "CU-066"
+        ]
+      },
+      "details": [
+        {
+          "text": "Hardware-protected ML-DSA keys also need Alibaba Cloud engineers to upgrade the instance image and HSM firmware [[CU-067]].",
+          "refs": [
+            "CU-067"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44/65/87",
+          "purpose": "purpose not stated",
+          "status": "testing",
+          "refs": [
+            "CU-067"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "",
+          "purpose": "key exchange / transport",
+          "status": "testing",
+          "refs": [
+            "CU-066"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "testing",
+          "refs": [
+            "CU-066"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hashicorp-vault",
+      "name": "HashiCorp Vault (Enterprise)",
+      "url": "https://developer.hashicorp.com/vault/docs/secrets/transit",
+      "kind": "key management software (transit secrets engine); not an HSM",
+      "layers": {
+        "infrastructure": {
+          "level": "production",
+          "text": "Vault Enterprise's transit secrets engine offers {{ml-dsa}} and {{slh-dsa}} signing keys and {{hybrid-signature|hybrid signature}} keys; since Vault Enterprise 2.2.0 a key can be rotated to a new algorithm, for example from ECDSA P-256 to ML-DSA [[CU-068]].",
+          "refs": [
+            "CU-068"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "not disclosed",
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [],
+      "details": [
+        {
+          "text": "No {{ml-kem}} key type is documented, and the post-quantum key types are Enterprise only [[CU-068]].",
+          "refs": [
+            "CU-068"
+          ]
+        }
+      ],
+      "as_of": "2026-12-13",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "production",
+          "refs": [
+            "CU-068"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "production",
+          "refs": [
+            "CU-068"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oci-vault",
+      "name": "Oracle OCI Vault",
+      "url": "https://www.oracle.com/security/cloud-security/key-management/",
+      "kind": "cloud KMS and HSM",
+      "layers": {
+        "infrastructure": {
+          "level": "none",
+          "text": "OCI Vault documentation lists AES, RSA and ECDSA keys only [[CU-069]] (searched 2026-12-13)",
+          "refs": [
+            "CU-069"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-13",
+      "uses": []
     }
   ],
   "gaps": [
     {
-      "text": "No {{hsm}} or cloud KMS listed here offers {{fn-dsa}} (Falcon), which several chains use or plan; {{slh-dsa}} is offered by Entrust, Securosys, Fortanix, Crypto4A and Google Cloud KMS (software level) [[CU-016]] [[CU-025]] [[CU-034]] [[CU-036]] [[CU-021]].",
+      "text": "No {{hsm}} or cloud KMS listed here offers {{fn-dsa}} (Falcon), which several chains use or plan; {{slh-dsa}} is offered by Entrust, Securosys, Fortanix, Crypto4A, Google Cloud KMS (software level), Alibaba Cloud (in beta) and HashiCorp Vault (software) [[CU-016]] [[CU-025]] [[CU-034]] [[CU-036]] [[CU-021]] [[CU-066]] [[CU-068]].",
       "refs": [
         "CU-016",
         "CU-025",
         "CU-034",
         "CU-036",
-        "CU-021"
+        "CU-021",
+        "CU-066",
+        "CU-068"
       ]
     },
     {
-      "text": "Among the {{hsm|HSMs}} listed, only Thales (certificate #5450) and Crypto4A (#5497) have a [[std:fips-140-3]] certificate that lists post-quantum algorithms; the others' post-quantum support rests on their own statements [[CU-013]] [[CU-036]].",
+      "text": "Among the {{hsm|HSMs}} listed, only Thales (certificate #5450), Crypto4A (#5497) and Marvell (#5588) have a [[std:fips-140-3]] certificate that lists post-quantum algorithms; the others' post-quantum support rests on their own statements [[CU-013]] [[CU-036]] [[CU-058]].",
       "refs": [
         "CU-013",
-        "CU-036"
+        "CU-036",
+        "CU-058"
       ]
     }
   ],

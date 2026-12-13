@@ -930,5 +930,41 @@
     "url": "https://www.rfc-editor.org/rfc/rfc7748",
     "kind": "official",
     "accessed": "2026-12-12"
+  },
+  {
+    "id": "AL-103",
+    "title": "reddsa: a minimal RedDSA implementation for use in Zcash (README, commit 4ab3f7f)",
+    "publisher": "Zcash Foundation (ZcashFoundation/reddsa, GitHub)",
+    "date": "2026-11-13",
+    "url": "https://github.com/ZcashFoundation/reddsa/blob/4ab3f7f8d7ae39a16ee516ca5be8b2d59d5501d2/README.md",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-104",
+    "title": "ZIP 225: Version 5 Transaction Format",
+    "publisher": "Zcash (zips.z.cash)",
+    "date": "2021-02-28",
+    "url": "https://zips.z.cash/zip-0225",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-105",
+    "title": "ZIP 312: FROST for Spend Authorization Multisignatures (Draft)",
+    "publisher": "Zcash (zips.z.cash)",
+    "date": "",
+    "url": "https://zips.z.cash/zip-0312",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-106",
+    "title": "ZIP 2005: Ironwood Quantum Recoverability",
+    "publisher": "Zcash (zips.z.cash)",
+    "date": "2025-03-31",
+    "url": "https://zips.z.cash/zip-2005",
+    "kind": "official",
+    "accessed": "2026-12-13"
   }
 ]

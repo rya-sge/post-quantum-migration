@@ -21,7 +21,7 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "{{ml-dsa|ML-DSA-65}} keys live on mainnet, opt-in (Jul 2026) [[CH-001]] [[CH-003]], stabilised in nearcore 2.13.0 [[CH-172]]. The only mainnet use found is a demonstration: Fireblocks rotated one funded NEAR mainnet account from Ed25519 to ML-DSA-65, a demonstration, not customer custody [[CU-001]]",
+          "text": "{{ml-dsa|ML-DSA-65}} keys live on mainnet, opt-in (Jul 2026) [[CH-001]] [[CH-003]], stabilised in nearcore 2.13.0 [[CH-172]]. The only mainnet use found is one funded account that Fireblocks rotated from Ed25519 to ML-DSA-65 as a demonstration [[CU-001]]; no users or customers relying on these keys were found, so the level stays Live",
           "refs": [
             "CH-001",
             "CH-003",
@@ -1258,7 +1258,9 @@
         "hash-based-other"
       ],
       "today": [
-        "ecdsa-secp256k1"
+        "ecdsa-secp256k1",
+        "redjubjub",
+        "redpallas"
       ],
       "params": "Bonsai (hash-based, ZIP 274); ZIP 2005 quantum recoverability",
       "milestone": {
@@ -2224,9 +2226,10 @@
           ]
         },
         {
-          "text": "Already done: Aztec's design protects historical state and encrypted logs against {{hndl|harvest-now-decrypt-later}}; an internal version with a post-quantum rollup side is running [[CH-086]]",
+          "text": "Already done: Aztec says it is already resistant to {{hndl|harvest-now-decrypt-later}} [[CH-086]]; its October post says that by default historical state, including encrypted logs, is not exposed to it, because most public keys are hashed [[CH-087]]. An internal version with a post-quantum rollup side is running [[CH-086]]",
           "refs": [
-            "CH-086"
+            "CH-086",
+            "CH-087"
           ]
         },
         {
@@ -2395,9 +2398,11 @@
       "layers": {
         "accounts": {
           "level": "research",
-          "text": "Research: the Monero Project's roadmap lists Jamtis post-quantum addressing as in progress; it announces no change to how spends are signed [[CH-091]]",
+          "text": "Research: the Monero roadmap lists Full-Chain Membership Proofs as ongoing and \"Seraphis codebase & Jamtis\" as upcoming, without calling either post-quantum [[CH-091]]; Jamtis, an addressing protocol proposed by a Monero researcher, would add post-quantum privacy after FCMP++ and Carrot, which are classical [[CH-288]] [[CH-289]]",
           "refs": [
-            "CH-091"
+            "CH-091",
+            "CH-288",
+            "CH-289"
           ]
         },
         "consensus": {
@@ -2415,9 +2420,10 @@
       },
       "details": [
         {
-          "text": "Monero's official roadmap lists Jamtis, described there as post-quantum addressing, as in progress; FCMP++ is still being prepared and is not a post-quantum migration [[CH-091]]",
+          "text": "Monero's roadmap lists Full-Chain Membership Proofs (FCMP++) as ongoing and Seraphis and Jamtis as upcoming; it does not use the words post-quantum [[CH-091]]. A Monero Research Lab issue sets out the order: FCMP++ and Carrot first, both classical, then Jamtis with post-quantum privacy, then a fully post-quantum protocol [[CH-289]]",
           "refs": [
-            "CH-091"
+            "CH-091",
+            "CH-289"
           ]
         },
         {
@@ -2587,7 +2593,7 @@
         },
         "consensus": {
           "level": "none",
-          "text": "Post-Quantum Working Group: Avalanche could upgrade its cryptography without redesigning consensus (validator keys BLS12-381 today) [[CH-096]] [[CH-097]]; a possibility, with no consensus scheme or date named (searched 2026-12-11)",
+          "text": "Post-Quantum Working Group: Avalanche could upgrade its cryptography without redesigning consensus (validator keys BLS12-381 today) [[CH-096]] [[CH-097]]. Sirer's article adds that nodes already talk over TLS 1.3 and that Avalanche Warp Messaging's aggregated {{bls|BLS}} signatures will be replaced; Warp carries cross-chain messages, not block consensus, and no consensus scheme or date is named [[CH-096]] (searched 2026-12-11)",
           "refs": [
             "CH-096",
             "CH-097"
@@ -2716,7 +2722,7 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Announced 4 Dec: post-quantum migration is a top priority; users and validators sign with secp256k1 {{ecdsa}} today [[CH-101]] [[CH-102]]. No scheme or delivery date named; a technical proposal is expected in Q1 2027 [[CH-101]] (searched 2026-12-11)",
+          "text": "Announced 4 Dec: post-quantum migration is a top priority; users and validators sign with secp256k1 {{ecdsa}} today [[CH-101]] [[CH-102]]. A stated priority that names no scheme, component or delivery date is not yet a plan under this site's rules; a technical proposal is expected in Q1 2027, and the level will be revisited when it is published [[CH-101]] (searched 2026-12-11)",
           "refs": [
             "CH-101",
             "CH-102"
@@ -3728,6 +3734,16 @@
         "CH-075",
         "CH-074",
         "CH-006"
+      ]
+    },
+    {
+      "text": "Coins whose owners cannot act, such as lost keys and early P2PK outputs: the authors of the draft [[std:bip-361]] say no rescue protocol is believed possible for P2PK coins, since the owner knows nothing an attacker would not, and back a separate Hourglass proposal for them [[CH-074]]; Bitcoin's output-type proposals leave freezing or burning aside [[CH-073]] [[HW-006]]. Celestia plans to be able to freeze ECDSA accounts, with recovery by a {{zero-knowledge}} proof of the seed phrase deferred until a freeze is imminent [[CH-250]]. Zcash's ZIP 2005 expects funds left in the Sprout, Sapling and Orchard pools to become permanently unspendable once those protocols are switched off [[CH-050]].",
+      "refs": [
+        "CH-074",
+        "CH-073",
+        "HW-006",
+        "CH-250",
+        "CH-050"
       ]
     },
     {

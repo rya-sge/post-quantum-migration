@@ -1335,6 +1335,89 @@
     "security_searched": "2026-12-11"
   },
   {
+    "id": "redjubjub",
+    "name": "RedJubjub",
+    "aka": "RedDSA over Jubjub",
+    "standard": "no formal standard (Zcash Protocol Specification, §5.4.7 RedDSA, RedJubjub and RedPallas)",
+    "status": "classical; quantum-vulnerable",
+    "family": "classical-ecc",
+    "use": "signature (Zcash Sapling spend authorization and binding)",
+    "sizes": {
+      "public key": "32 B",
+      "signature": "64 B"
+    },
+    "signature_sizes": [
+      {
+        "set": "RedJubjub (Sapling)",
+        "category": null,
+        "level_searched": "2026-12-13",
+        "public_key": 32,
+        "signature": 64,
+        "note": "The Zcash Foundation's reddsa crate encodes every RedDSA verification key in 32 bytes and a signature in 64 [[AL-103]]; in the version 5 transaction format each Sapling spend carries a 32-byte randomized validating key and a 64-byte spend authorization signature [[AL-104]].",
+        "refs": [
+          "AL-103",
+          "AL-104"
+        ]
+      }
+    ],
+    "summary": [
+      "RedJubjub is RedDSA, a Schnorr-style signature, over the Jubjub curve; Zcash's Sapling shielded protocol uses it for spend authorization and binding signatures [[AL-103]] [[AL-105]].",
+      "Each spend is signed with a re-randomized key, so the signature does not reveal which address is spending [[AL-105]] [[AL-106]].",
+      "An attacker who can compute discrete logarithms, for example with Shor's algorithm [[AL-021]], can forge RedJubjub spend authorization signatures and steal Sapling funds [[AL-106]]."
+    ],
+    "refs": [
+      "AL-103",
+      "AL-104",
+      "AL-105",
+      "AL-106",
+      "AL-021"
+    ],
+    "classical": true,
+    "security": [],
+    "security_searched": "2026-12-13"
+  },
+  {
+    "id": "redpallas",
+    "name": "RedPallas",
+    "aka": "RedDSA over Pallas",
+    "standard": "no formal standard (Zcash Protocol Specification, §5.4.7 RedDSA, RedJubjub and RedPallas)",
+    "status": "classical; quantum-vulnerable",
+    "family": "classical-ecc",
+    "use": "signature (Zcash Orchard and Ironwood spend authorization and binding)",
+    "sizes": {
+      "public key": "32 B",
+      "signature": "64 B"
+    },
+    "signature_sizes": [
+      {
+        "set": "RedPallas (Orchard)",
+        "category": null,
+        "level_searched": "2026-12-13",
+        "public_key": 32,
+        "signature": 64,
+        "note": "The reddsa crate encodes every RedDSA verification key in 32 bytes and a signature in 64 [[AL-103]]; in the version 5 transaction format each Orchard action carries a 32-byte randomized validating key and a 64-byte spend authorization signature [[AL-104]].",
+        "refs": [
+          "AL-103",
+          "AL-104"
+        ]
+      }
+    ],
+    "summary": [
+      "RedPallas is RedDSA over the Pallas curve; Zcash's Orchard shielded protocol, which the Ironwood pool also uses, signs spend authorizations and binding signatures with it [[AL-103]] [[AL-105]] [[AL-106]].",
+      "An attacker who can compute discrete logarithms, for example with Shor's algorithm [[AL-021]], can forge RedPallas spend authorization signatures in the Orchard and Ironwood pools [[AL-106]]. Ironwood's quantum recoverability does not make the Orchard protocol itself secure against quantum attacks [[AL-106]]."
+    ],
+    "refs": [
+      "AL-103",
+      "AL-104",
+      "AL-105",
+      "AL-106",
+      "AL-021"
+    ],
+    "classical": true,
+    "security": [],
+    "security_searched": "2026-12-13"
+  },
+  {
     "id": "bls12-377",
     "name": "BLS12-377",
     "aka": "",

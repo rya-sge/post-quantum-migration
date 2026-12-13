@@ -357,6 +357,30 @@
         "CH-046",
         "CH-119"
       ]
+    },
+    {
+      "text": "Zcash's shielded notes are encrypted to their recipients with an elliptic-curve Diffie-Hellman key agreement [[CH-284]]. ZIP 2005 says this note encryption, in every shielded pool including the quantum-recoverable Ironwood pool, is open to {{hndl|harvest-now-decrypt-later}} by anyone who holds the on-chain ciphertext and the receiver's address; Ironwood's recoverability protects funds, not privacy [[CH-050]].",
+      "refs": [
+        "CH-284",
+        "CH-050"
+      ]
+    },
+    {
+      "text": "Monero derives each output's shared secret from an elliptic-curve key agreement and encrypts the amount with it [[CH-285]] [[CH-286]]. Carrot, the addressing protocol planned with FCMP++, hides sender, receiver and amount from a quantum attacker only while the receiver's address stays unknown [[CH-287]]. Post-quantum privacy would come later with Jamtis, whose author says all past and present Monero transactions are exposed to {{hndl|harvest-now-decrypt-later}} [[CH-288]] [[CH-289]].",
+      "refs": [
+        "CH-285",
+        "CH-286",
+        "CH-287",
+        "CH-288",
+        "CH-289"
+      ]
+    },
+    {
+      "text": "Aztec, by contrast, says it is already resistant to {{hndl|harvest-now-decrypt-later}} [[CH-086]]. The reason it gives is design, not post-quantum encryption: by default most public keys are hashed, and apps choose how to encrypt and deliver notes; Aztec plans to choose a post-quantum encryption scheme in July 2027 [[CH-087]].",
+      "refs": [
+        "CH-086",
+        "CH-087"
+      ]
     }
   ]
 }
