@@ -313,6 +313,40 @@ Each entry says who decided:
 - **Decided by:** the maintainer, accepting the assistant's recommendation on the second external review.
 - **Why:** the review found that NEAR's cell and the rule disagreed. Fixing the rule was preferred to promoting NEAR, since one demonstration account is not production. The "mandatory" clause could never be met by chains where the scheme is opt-in.
 
+### D122 — Four levels settled after the expert review (2026-12-13)
+
+- **Decision:** Liminal's infrastructure cell goes to none, since "PQC-ready" names no mechanism. Liquid's peg and consensus cells go to none, since Blockstream says only that it continues work on quantum-resistant pegs and consensus, with no scheme or date.
+- Apple's Secure Enclave cell goes to live (announced): CryptoKit offers ML-KEM and ML-DSA key types for the Secure Enclave from the version-26 releases. This replaces the Apple part of D74.
+- Utila's infrastructure cell stays live, because a hybrid post-quantum key exchange necessarily uses a post-quantum KEM.
+- **Decided by:** the maintainer, choosing the experts' view; the Liquid consensus cell follows by the same reason (assistant, on the same source).
+- **Why:** a level rests on a named mechanism or a dated, concrete plan (D56, D74); a word such as "ready" or "work on" is neither.
+
+### D123 — How "Dilithium" maps to ML-DSA (2026-12-13)
+
+- **Decision:** a plan dated after August 2024 that names Dilithium is listed under ML-DSA. A design written before FIPS 204, or one that names the round-3 Dilithium, lists no standard scheme; its parameters say what it uses.
+- **Decided by:** assistant default from the cryptography review, accepted by the maintainer with the review's fixes.
+- **Why:** Rootstock's and Flare's rows used the two readings; one rule keeps them and the Cellframe and Arbitrum rows consistent.
+
+### D124 — Review points not applied (2026-12-13)
+
+- **Decision:** these points of the two outside reviews are not applied.
+- A gap indicator comparing the largest logical-qubit count with what Shor needs: it would be our own comparison (D27, D34), and the two counts measure different things.
+- "Quantum-safe: yes" for SHRINCS, stateful-key risk and Falcon side channels: already on the site.
+- A "what to use now" section: the Guidance page and the issuers' own guidance already serve it; the site does not advise.
+- Azure Key Vault lowered from planned: its cell names a component and a date, which D56 and D74 require; the Intel row has neither.
+- SoftHSMv2 on the HSM page: it is software, which D112 keeps off that page.
+- "Non-public hybrid formats mean lock-in": our own analysis (D27).
+- **Decided by:** the maintainer accepted the triages, which give these reasons.
+- **Why:** each point is either already covered or would put our own analysis in place of a source.
+
+### D126 — Levels for smallstep, Slush and Liquid consensus (2026-12-13)
+
+- **Decision:** smallstep's certificates cell is planned: ML-DSA keys are merged on its main branch, in no release yet. Its TLS cell is testing: hybrid key exchange works in released versions only when switched on.
+- Slush moves from none to planned: Sui's post-quantum page dates its post-quantum addresses to December 2026 (developer mode) and January 2027.
+- Liquid's consensus cell goes to none with its peg (D122).
+- **Decided by:** assistant defaults from the seats' reading of the sources, reported to the maintainer at the phase stop; open to change.
+- **Why:** merged but unreleased code is not released code, so it cannot be testing; an opt-in in released software is testing (D80).
+
 ## Sources and citations
 
 ### D82 — Every status cites a source (2026-12-09)
@@ -667,8 +701,15 @@ Each entry says who decided:
 
 - **Decision:** the Starknet rows on Blockchains, Cross-chain bridges and Rollup proofs are corrected from Starknet's own repositories, cited at pinned commits. Version 0.14.1 moved compiled class hashes from Poseidon to Blake2s; the state is still committed with Pedersen hashes, so the row no longer says Pedersen was replaced.
 - The proof checked on Ethereum is a Stone proof at the root of the recursion, and StarkGate's Ethereum side is guarded by classical keys; its withdrawal limit is off unless switched on.
+- StarkWare's roadmap plans to move the state commitment to BLAKE2 in 2027; the rows keep that plan beside the Pedersen finding (P2 correction).
 - **Decided by:** the maintainer, after the resource review of Starknet's repositories.
 - **Why:** the earlier text went further than its source; the code settles it.
+
+### D125 — Two rows on Privacy protocols: Seal and the STRK20 pool (2026-12-13)
+
+- **Decision:** Privacy protocols gains Mysten's Seal and Starknet's STRK20 privacy pool, each from its own code and docs.
+- **Decided by:** the maintainer.
+- **Why:** both keep data encrypted on chain with classical keys, so a later quantum computer could read what is stored today.
 
 ## Design, accessibility and theme
 
