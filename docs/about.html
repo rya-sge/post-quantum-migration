@@ -45,7 +45,7 @@ its reference.</p>
 <p>Each status is shown by a shape and a word as well as a colour.</p>
 <div class="table-scroll"><table class="legend-table">
 <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
-<tbody><tr><td><span class="status status-production" title="in use, with proof beyond the provider&#x27;s own announcement"><span class="shape" aria-hidden="true">■</span> In production</span></td><td>in use, with proof beyond the provider&#x27;s own announcement</td></tr><tr><td><span class="status status-live" title="available now by the provider&#x27;s own statement"><span class="shape" aria-hidden="true">●</span> Live (announced)</span></td><td>available now by the provider&#x27;s own statement</td></tr><tr><td><span class="status status-partial" title="usable on a public testnet or devnet, in a pilot, or partly live"><span class="shape" aria-hidden="true">◐</span> Partial</span></td><td>usable on a public testnet or devnet, in a pilot, or partly live</td></tr><tr><td><span class="status status-planned" title="on a roadmap or in a proposal"><span class="shape" aria-hidden="true">◇</span> Planned</span></td><td>on a roadmap or in a proposal</td></tr><tr><td><span class="status status-research" title="a proof of concept, benchmark or paper only"><span class="shape" aria-hidden="true">△</span> Research</span></td><td>a proof of concept, benchmark or paper only</td></tr><tr><td><span class="status status-none" title="no published plan found"><span class="shape" aria-hidden="true">✕</span> None</span></td><td>no published plan found</td></tr><tr><td><span class="status status-not-covered" title="outside the published plan"><span class="shape" aria-hidden="true">○</span> Not covered</span></td><td>outside the published plan</td></tr><tr><td><span class="status status-na" title="not applicable"><span class="shape" aria-hidden="true">–</span> n/a</span></td><td>not applicable</td></tr></tbody>
+<tbody><tr><td><span class="status status-production" title="in use, with proof beyond the provider&#x27;s own announcement"><span class="shape" aria-hidden="true">■</span> In production</span></td><td>in use, with proof beyond the provider&#x27;s own announcement</td></tr><tr><td><span class="status status-live" title="available now by the provider&#x27;s own statement"><span class="shape" aria-hidden="true">●</span> Live (announced)</span></td><td>available now by the provider&#x27;s own statement</td></tr><tr><td><span class="status status-partly-live" title="in real use, but limited: optional or experimental, some accounts only, or one part still classical"><span class="shape" aria-hidden="true">◕</span> Partly live</span></td><td>in real use, but limited: optional or experimental, some accounts only, or one part still classical</td></tr><tr><td><span class="status status-testing" title="usable on a public testnet or devnet, in a pilot, or in released software not yet switched on"><span class="shape" aria-hidden="true">◐</span> Testing</span></td><td>usable on a public testnet or devnet, in a pilot, or in released software not yet switched on</td></tr><tr><td><span class="status status-planned" title="on a roadmap or in a proposal"><span class="shape" aria-hidden="true">◇</span> Planned</span></td><td>on a roadmap or in a proposal</td></tr><tr><td><span class="status status-research" title="a proof of concept, benchmark or paper only"><span class="shape" aria-hidden="true">△</span> Research</span></td><td>a proof of concept, benchmark or paper only</td></tr><tr><td><span class="status status-none" title="no published plan found"><span class="shape" aria-hidden="true">✕</span> None</span></td><td>no published plan found</td></tr><tr><td><span class="status status-not-covered" title="outside the published plan"><span class="shape" aria-hidden="true">○</span> Not covered</span></td><td>outside the published plan</td></tr><tr><td><span class="status status-na" title="not applicable"><span class="shape" aria-hidden="true">–</span> n/a</span></td><td>not applicable</td></tr></tbody>
 </table></div>
 <p id="levels-note">The line between two levels is not always sharp. A pilot with real funds, a testnet that is
 &ldquo;partly live&rdquo;, or an announcement with a date can each sit near a boundary.</p>
@@ -67,9 +67,13 @@ counts only together with a released product. For a vendor (HSM, cloud KMS, chip
 anyone; for a custodian or an exchange, used in its own operations.</li>
 <li><strong>Live (announced)</strong>: the provider itself says it is available now, and no such proof was found. Only
 cited sources count, never our own tests.</li>
-<li><strong>Partial</strong>: something users or customers can actually use: a public testnet or devnet, a pilot with
-customers, a limited mainnet use, a release behind an experimental flag, or only some of the layer&rsquo;s keys or
-signing paths migrated. A proof of concept or a benchmark alone is not enough.</li>
+<li><strong>Partly live</strong>: in real use on mainnet or in a shipped product, but limited: an optional or
+experimental feature, only some accounts, or only some of the layer&rsquo;s keys or signing paths migrated (one part
+still classical).</li>
+<li><strong>Testing</strong>: something users or customers can try, but not in real use yet: a public testnet or
+devnet, a pilot with chosen customers, or released software behind an experimental flag or not yet switched on by any
+network. On the Blockchains page a tag says which: testnet, devnet, or released, not enabled. A proof of concept or a
+benchmark alone is not enough.</li>
 <li><strong>Planned</strong>: a commitment published by the project, its core contributors or its governance that names at
 least one concrete element: a scheme, a specific component named more narrowly than the product as a whole (for example checkpoint signatures or firmware updates), a date or milestone, or a formal proposal submitted to the project&rsquo;s own improvement
 process (an EIP, BIP, SIMD, CIP or similar), even while it is a draft.</li>
@@ -97,7 +101,7 @@ of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
 <p id="providers-note">For providers (wallets, custodians, MPC, HSM, enclave and exchange providers), both the level
 and the category a provider is placed in are assigned from its published material.</p>
 <p>A provider may describe its own
-products differently: a &ldquo;production&rdquo; feature in its words may be partial here, or it may see itself in
+products differently: a &ldquo;production&rdquo; feature in its words may be partly live or testing here, or it may see itself in
 another category. Providers are welcome to send corrections with a source; see <a href="#contact">Corrections</a>.</p>
 <h2>Sources</h2>
 <ul>
