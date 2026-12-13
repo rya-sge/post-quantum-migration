@@ -27,7 +27,7 @@
 </div>
 </div>
 <nav class="main-nav" aria-label="Sections"><ul><li><a href="index.html">Status</a></li><li><a href="learn/index.html">Learn</a></li><li><a href="quantum.html">Quantum computers</a></li><li><a href="algorithms/index.html">Algorithms</a></li><li><a href="terms.html">Terms</a></li><li><a href="gaps.html">Gaps</a></li><li><a href="references.html">References</a></li><li><a href="search.html">Search</a></li><li><a href="about.html">About</a></li></ul></nav>
-<nav class="status-nav" aria-label="Status pages"><ul><li><a href="chains.html">Blockchains</a></li><li><a href="permissioned-ledgers.html">Permissioned ledgers</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="staking.html">Staking &amp; restaking</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="smart-wallets.html">Smart-contract wallets</a></li><li><a href="custody.html">Custody providers</a></li><li><a href="mpc-wallets.html">MPC &amp; wallet infrastructure</a></li><li><a href="hsm-kms.html">HSMs &amp; cloud KMS</a></li><li><a href="exchanges.html">Centralised exchanges</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li><li><a href="privacy-protocols.html">Privacy protocols</a></li><li><a href="enclaves.html">Secure enclaves &amp; secure elements</a></li><li><a href="guidance.html">Guidance</a></li><li><a href="timeline.html">Timeline</a></li></ul></nav>
+<nav class="status-nav" aria-label="Status pages"><ul><li><a href="chains.html">Blockchains</a></li><li><a href="permissioned-ledgers.html">Permissioned ledgers</a></li><li><a href="oracles.html">Oracles</a></li><li><a href="bridges.html">Cross-chain bridges</a></li><li><a href="staking.html">Staking &amp; restaking</a></li><li><a href="hardware-wallets.html">Hardware wallets</a></li><li><a href="stablecoins.html">Stablecoin issuers</a></li><li><a href="software-wallets.html">Software wallets</a></li><li><a href="smart-wallets.html">Smart-contract wallets</a></li><li><a href="custody.html">Custody providers</a></li><li><a href="mpc-wallets.html">MPC &amp; wallet infrastructure</a></li><li><a href="hsm-kms.html">HSMs &amp; cloud KMS</a></li><li><a href="software-kms.html">Software key management &amp; PKI</a></li><li><a href="exchanges.html">Centralised exchanges</a></li><li><a href="rollup-proofs.html">Rollup proof systems</a></li><li><a href="privacy-protocols.html">Privacy protocols</a></li><li><a href="enclaves.html">Secure enclaves &amp; secure elements</a></li><li><a href="guidance.html">Guidance</a></li><li><a href="timeline.html">Timeline</a></li></ul></nav>
 </header>
 <main id="main">
 <h1>Privacy</h1>
@@ -45,8 +45,9 @@ A Content Security Policy in every page tells your browser to block anything els
 <p>The pages run two small scripts, served by this site. Neither makes a network request, and every page reads
 and works without them.</p>
 <ul>
-<li><code>site.js</code> filters the list on the search page and sorts the status tables when you click a
-heading. It stores nothing.</li>
+<li><code>site.js</code> filters the list on the search page, sorts the status tables when you click a
+heading, and shows one group of rows when you pick a "Show only" button. It stores nothing: a chosen group is
+kept only in the page address (<code>#show-privacy</code>, for example), so you can link to it.</li>
 <li><code>theme.js</code> adds the theme menu at the top of each page.</li>
 </ul>
 <h2 id="theme">The theme menu</h2>

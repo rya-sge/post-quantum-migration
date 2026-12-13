@@ -1,6 +1,7 @@
-/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, sorting on status tables.
+/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, sorting and group filters on status tables.
  * It makes no network request, stores nothing, and writes text and attributes only.
- * It reads only the data-search and data-sort attributes the build writes, never page text.
+ * It reads only the data-search, data-sort, data-filter and data-groups attributes the build writes, never page text.
+ * A chosen group is kept only in the address (#show-<group>), so a filtered view can be linked; nothing is stored.
  * Without it, every page still reads: the full search list shows and tables keep the server order. */
 (function () {
   "use strict";
@@ -86,6 +87,42 @@
     });
   }
 
+  function setUpFilters() {
+    Array.prototype.forEach.call(document.querySelectorAll("div.table-filter[data-filter-table]"), function (bar) {
+      var table = document.getElementById(bar.getAttribute("data-filter-table"));
+      if (!table || !table.tBodies[0]) { return; }
+      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      var buttons = Array.prototype.slice.call(bar.querySelectorAll("button[data-filter]"));
+      var count = bar.querySelector(".table-filter-count");
+
+      function show(group, keepAddress) {
+        var shown = 0;
+        rows.forEach(function (row) {
+          var groups = (row.getAttribute("data-groups") || "").split(" ");
+          var match = group === "" || groups.indexOf(group) !== -1;
+          row.hidden = !match;
+          if (match) { shown += 1; }
+        });
+        buttons.forEach(function (button) {
+          button.setAttribute("aria-pressed", button.getAttribute("data-filter") === group ? "true" : "false");
+        });
+        count.textContent = shown + " of " + rows.length + " rows shown";
+        if (!keepAddress && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", group === "" ? window.location.pathname : "#show-" + group);
+        }
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () { show(button.getAttribute("data-filter"), false); });
+      });
+      var wanted = window.location.hash.indexOf("#show-") === 0 ? window.location.hash.slice(6) : "";
+      var known = buttons.some(function (button) { return button.getAttribute("data-filter") === wanted; });
+      show(known ? wanted : "", true);
+      bar.hidden = false;
+    });
+  }
+
   setUpSearch();
   setUpSorting();
+  setUpFilters();
 }());
