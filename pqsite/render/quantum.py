@@ -7,7 +7,7 @@ classification of its own (D27): each row carries the kind of source it rests on
 from __future__ import annotations
 
 from ..sitedata import Site
-from .base import PageContext, esc, page, ref_list, text, text_with_refs, time_tag
+from .base import PageContext, esc, page, prose, ref_list, text, text_with_refs, time_tag
 
 PAGE_PATH = "quantum.html"
 TITLE = "Quantum computers: where they stand"
@@ -33,9 +33,10 @@ def render(site: Site) -> dict[str, str]:
     checked = quantum.get("checked", "")
     sections = [
         _intro(checked, site, ctx),
+        _scope_notes(quantum.get("notes", []), site, ctx),
         _hardware(quantum.get("hardware", []), site, ctx),
         _targets(quantum.get("targets", []), site, ctx),
-        _estimates(quantum.get("estimates", []), site, ctx),
+        _estimates(quantum.get("estimates", []), quantum.get("estimate_notes") or {}, site, ctx),
         _survey(quantum.get("survey") or {}, site, ctx),
         _deadlines(quantum.get("deadlines", []), site, ctx),
         f'<p class="as-of" id="checked">Page last checked: {time_tag(checked)}.</p>' if checked else "",
@@ -67,6 +68,18 @@ def _intro(checked: str, site: Site, ctx: PageContext) -> str:
         f"{kind_label('media')} press coverage, where no primary source is cited.</p>"
     )
     return f"<p>{lead}{when}</p>\n{kinds}"
+
+
+def _scope_notes(notes: list[str], site: Site, ctx: PageContext) -> str:
+    """What the page leaves out (the 2026-12-13 review triage, §2.2 #1 and #7): its `notes` paragraphs after the intro."""
+    if not notes:
+        return ""
+    assumptions = ctx.link("algorithms/assumptions.html")
+    return (
+        prose(notes, site, ctx)
+        + f'\n<p>What each classical scheme rests on, with its published classical security levels, is on the '
+        f'<a href="{assumptions}">assumptions page</a>.</p>'
+    )
 
 
 def _table(head: tuple[str, ...], rows: list[str], css_class: str) -> str:
@@ -119,7 +132,7 @@ def _targets(rows: list[dict], site: Site, ctx: PageContext) -> str:
     )
 
 
-def _estimates(rows: list[dict], site: Site, ctx: PageContext) -> str:
+def _estimates(rows: list[dict], notes_by_target: dict, site: Site, ctx: PageContext) -> str:
     intro = text(
         "What a {{crqc}} would need, as each paper estimates it: {{logical-qubit|logical qubits}}, "
         "{{toffoli-gate|Toffoli gates}}, {{physical-qubit|physical qubits}} and runtime. Each estimate holds only under the "
@@ -138,6 +151,8 @@ def _estimates(rows: list[dict], site: Site, ctx: PageContext) -> str:
             lines.append(f'<tr><td>{time_tag(str(row.get("date", "")))}</td><th scope="row">{paper}</th>{cells}</tr>')
         parts.append(f'<h3 id="{anchor}">{esc(heading)}</h3>')
         parts.append(_table(("Date", "Paper", *(label for _key, label in ESTIMATE_COLUMNS)), lines, "quantum-table"))
+        if notes_by_target.get(target):
+            parts.append(prose(notes_by_target[target], site, ctx))
     return "\n".join(parts)
 
 

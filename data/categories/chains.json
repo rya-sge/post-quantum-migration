@@ -3763,11 +3763,13 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Channel funds sit in Bitcoin outputs signed with secp256k1 keys: a 2-of-2 multisig [[BL-001]] or a MuSig2 ({{schnorr|Schnorr}}) key [[BL-003]]. Blockstream Research says its post-quantum signing will extend to Lightning channels, through a channel commitment upgrade that needs BOLT-spec coordination; no date [[BL-006]]. No BOLT proposal found (searched 2026-12-13)",
+          "text": "Channel funds sit in Bitcoin outputs signed with secp256k1 keys: a 2-of-2 multisig [[BL-001]] or a MuSig2 ({{schnorr|Schnorr}}) key [[BL-003]]. Blockstream, whose products include the Core Lightning implementation [[HW-003]], says its post-quantum signing will extend to Lightning channels through a channel commitment upgrade that needs BOLT-spec coordination; no date [[BL-006]]. This is one implementer's plan, not a BOLT, and it first needs a post-quantum output type on Bitcoin [[CH-073]]; no BOLT proposal found (searched 2026-12-13)",
           "refs": [
             "BL-001",
             "BL-003",
-            "BL-006"
+            "HW-003",
+            "BL-006",
+            "CH-073"
           ]
         },
         "consensus": {
@@ -3824,15 +3826,17 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Opt-in today: a Simplicity contract on Liquid mainnet checks a SHRINCS ({{hash-based-signature|hash-based}}) signature, shown in two mainnet transactions by Blockstream Research on 3 Mar 2026; the code still needs an audit and no wallet supports it [[BL-007]]. Next: a BIP for hash-based signature verification, then a contract implementing it [[BL-006]]",
+          "text": "Opt-in today: a Simplicity contract on Liquid mainnet checks a SHRINCS ({{hash-based-signature|hash-based}}) signature, shown in two mainnet transactions by Blockstream Research on 3 Mar 2026; the code still needs an audit and no wallet supports it [[BL-007]]. Next: a BIP for hash-based signature verification, then a contract implementing it [[BL-006]]. The contract is a taproot script leaf [[BL-023]], so its coins keep a taproot key path that a quantum computer could still spend; protecting them needs an output without a key path, such as [[std:bip-360]] [[CH-073]]",
           "refs": [
             "BL-007",
-            "BL-006"
+            "BL-006",
+            "BL-023",
+            "CH-073"
           ]
         },
         "consensus": {
-          "level": "planned",
-          "text": "Blocks are signed by the federation: in the LiquidV1 parameters, 11 of 15 secp256k1 keys [[BL-008]]. Blockstream lists quantum-resistant consensus as planned work, with no date; block signing stays classical today [[BL-007]]",
+          "level": "none",
+          "text": "Blocks are signed by the federation: in the LiquidV1 parameters, 11 of 15 secp256k1 keys [[BL-008]]. Blockstream Research says it \"continues work on\" quantum-resistant consensus protocols, with no scheme or date [[BL-007]]; no plan for post-quantum block signing found (searched 2026-12-13)",
           "refs": [
             "BL-008",
             "BL-007"
@@ -3846,7 +3850,7 @@
         "ecdsa-secp256k1",
         "schnorr-secp256k1"
       ],
-      "params": "SHRINCS: 324-byte signatures in stateful mode, a 3-8 KB stateless fallback",
+      "params": "SHRINCS. The Mar 2026 demonstration used an earlier design (324-byte stateful signatures); the current design gives signatures as small as 548 bytes (stateful) and up to 5,777 bytes (stateless)",
       "milestone": {
         "text": "A BIP for hash-based signature verification is the next step; no date [[BL-006]]",
         "refs": [
@@ -3861,13 +3865,20 @@
           ]
         },
         {
-          "text": "Blockstream's planned work also names quantum-resistant peg mechanisms and post-quantum Confidential Assets [[BL-007]]",
+          "text": "The Mar 2026 demonstration used an earlier SHRINCS design, with 324-byte signatures [[HW-003]]; the Dec 2026 design gives signatures as small as 548 bytes for signers that keep state, and up to 5,777 bytes otherwise [[CH-071]]",
+          "refs": [
+            "HW-003",
+            "CH-071"
+          ]
+        },
+        {
+          "text": "Blockstream Research also says it \"continues work on\" quantum-resistant peg mechanisms and post-quantum Confidential Assets, with no scheme or date [[BL-007]]",
           "refs": [
             "BL-007"
           ]
         },
         {
-          "text": "Liquid also has {{taproot}}, with {{schnorr|Schnorr}} signatures (BIPs 340-342), deployed in the LiquidV1 parameters from November 2021 [[BL-022]]",
+          "text": "Liquid also has {{taproot}}, with {{schnorr|Schnorr}} signatures (BIPs 340-342), with signalling to activate it starting in November 2021 [[BL-022]]",
           "refs": [
             "BL-022"
           ]
@@ -3914,7 +3925,7 @@
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "Dilithium and SPHINCS+, named by Rootstock without a parameter set; a hybrid ECDSA + Dilithium smart account planned for 2027",
+      "params": "Rootstock names \"Dilithium\" and \"SPHINCS+\" without a parameter set; mapped here to their FIPS 204/205 standards (ML-DSA, SLH-DSA), as the plan dates from after August 2024; a hybrid ECDSA + Dilithium smart account planned for 2027",
       "milestone": {
         "text": "Both post-quantum signature schemes on mainnet through a network upgrade in 2027 [[BL-012]]",
         "date": "2027",

@@ -1144,12 +1144,12 @@
   },
   {
     "id": "CH-128",
-    "title": "abec node: genesis block (chaincfg/genesis.go)",
+    "title": "abec node: genesis block dated 17 Apr 2022 (chaincfg/genesis.go, commit 35799be)",
     "publisher": "Abelian Foundation",
     "date": "",
-    "url": "https://github.com/pqabelian/abec/blob/HEAD/chaincfg/genesis.go",
+    "url": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/chaincfg/genesis.go#L5096-L5105",
     "kind": "code",
-    "accessed": "2026-12-11"
+    "accessed": "2026-12-13"
   },
   {
     "id": "CH-129",
@@ -1378,21 +1378,21 @@
   },
   {
     "id": "CH-153",
-    "title": "DefaultAccount.sol (era-contracts system contracts)",
+    "title": "DefaultAccount.sol (era-contracts system contracts, commit 00da8a9): default bytecode L24-L25, ecrecover check L196-L230",
     "publisher": "Matter Labs (GitHub)",
     "date": "",
-    "url": "https://github.com/matter-labs/era-contracts/blob/main/system-contracts/contracts/DefaultAccount.sol",
+    "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/system-contracts/contracts/DefaultAccount.sol#L24-L25",
     "kind": "code",
-    "accessed": "2026-12-11"
+    "accessed": "2026-12-13"
   },
   {
     "id": "CH-154",
-    "title": "src/pubkey.h (Litecoin Core)",
+    "title": "src/pubkey.h (Litecoin Core, commit 9fe73a4): secp256k1 key sizes L35-L40, DER verification and validity check L170-L198",
     "publisher": "Litecoin Project (GitHub)",
     "date": "",
-    "url": "https://github.com/litecoin-project/litecoin/blob/master/src/pubkey.h",
+    "url": "https://github.com/litecoin-project/litecoin/blob/9fe73a4bd1433f9b90ee0ea5fc6e985b6702d343/src/pubkey.h#L35-L40",
     "kind": "code",
-    "accessed": "2026-12-11"
+    "accessed": "2026-12-13"
   },
   {
     "id": "CH-161",
@@ -1954,10 +1954,10 @@
   },
   {
     "id": "CH-297",
-    "title": "abec node: go.mod requires pqringct and pqringctx",
+    "title": "abec node: go.mod requires pqringct and pqringctx (commit 35799be)",
     "publisher": "Abelian Foundation",
     "date": "",
-    "url": "https://github.com/pqabelian/abec/blob/main/go.mod#L15-L16",
+    "url": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/go.mod#L15-L16",
     "kind": "code",
     "accessed": "2026-12-13"
   },

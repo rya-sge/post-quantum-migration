@@ -958,6 +958,15 @@ def _check_quantum(site: Site) -> list[Problem]:
     for index, item in enumerate(quantum.get("deadlines", [])):
         if not (isinstance(item, dict) and item.get("refs")):
             problems.append(error(f"quantum.json deadlines[{index}]", "cites no reference"))
+    # Free-text notes (the 2026-12-13 review triage): paragraphs after the intro, and under an estimate table.
+    notes = quantum.get("notes", [])
+    if not (isinstance(notes, list) and all(isinstance(item, str) and item for item in notes)):
+        problems.append(error("quantum.json notes", "must be a list of non-empty paragraphs"))
+    for target, paragraphs in (quantum.get("estimate_notes") or {}).items():
+        if target not in QUANTUM_TARGETS:
+            problems.append(error(f"quantum.json estimate_notes.{target}", f"not one of {', '.join(QUANTUM_TARGETS)}"))
+        if not (isinstance(paragraphs, list) and paragraphs and all(isinstance(item, str) and item for item in paragraphs)):
+            problems.append(error(f"quantum.json estimate_notes.{target}", "must be a non-empty list of paragraphs"))
     return problems
 
 

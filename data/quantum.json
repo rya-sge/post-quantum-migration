@@ -1,5 +1,10 @@
 {
-  "checked": "2026-12-11",
+  "checked": "2026-12-13",
+  "notes": [
+    "This page covers quantum attacks only. In December 2026, OpenAI and Anthropic said their models had found weaknesses in some deployed cryptography, without naming the algorithms, and stated that the NIST post-quantum standards are not affected [[TL-034]].",
+    "The Ethereum Foundation said the pairing curve BN254 should be treated as insecure even against classical attackers [[AL-032]].",
+    "The estimates below concern Shor's algorithm. {{grover-algorithm|Grover's algorithm}} speeds up a brute-force search, such as for a hash preimage, only quadratically. Babbush et al. judge Grover-based attacks on Bitcoin mining not practically relevant: error-correction overheads all but consume the speed-up, and the algorithm does not parallelise well [[AL-022]]."
+  ],
   "hardware": [
     {
       "date": "2024-12-09",
@@ -88,9 +93,10 @@
       "date": "2025-12-22",
       "who": "USTC",
       "modality": "superconducting",
-      "kind": "media",
-      "finding": "Zuchongzhi 3.2 runs a distance-7 surface code below threshold, the error cut by a factor of 1.40, as reported by the press; the primary paper is not cited here.",
+      "kind": "paper",
+      "finding": "Zuchongzhi 3.2 (the chip's name as reported by the press) runs a distance-7 {{surface-code|surface code}} below threshold, the logical error cut by a factor of 1.40 as the code distance grows, using microwave pulses to suppress leakage (Physical Review Letters).",
       "refs": [
+        "QC-042",
         "QC-027"
       ]
     },
@@ -247,11 +253,12 @@
     },
     {
       "who": "IBM",
-      "year": "no year given",
+      "year": "2033+",
       "kind": "target",
       "target": "Blue Jay: 1 billion quantum operations over 2,000 logical qubits.",
       "refs": [
-        "QC-007"
+        "QC-007",
+        "QC-043"
       ]
     }
   ],
@@ -518,7 +525,7 @@
         ]
       }
     ],
-    "framing": "These are averages of expert opinions, not measurements.",
+    "framing": "These are averages of expert opinions, not measurements. The same report frames the risk with {{mosca-inequality|Mosca's inequality}}.",
     "refs": [
       "QC-039"
     ]
@@ -526,9 +533,10 @@
   "deadlines": [
     {
       "who": "NIST (United States)",
-      "text": "Quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035.",
+      "text": "Quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. On 3 Dec 2026 NIST said it will soon release a revised, more aggressive deprecation timeline; it was not published when this page was last checked [[GU-001]].",
       "refs": [
-        "GU-002"
+        "GU-002",
+        "GU-001"
       ]
     },
     {
@@ -538,5 +546,11 @@
         "QC-041"
       ]
     }
-  ]
+  ],
+  "estimate_notes": {
+    "ECC-256": [
+      "Babbush et al. say their estimates are sensitive to curve parameters and do not apply unchanged to all elliptic curves used in blockchain cryptography; they expect the cost on many curves over finite fields with a 256-bit modulus and 256-bit group order to be of the same order of magnitude [[AL-022]].",
+      "No estimate for Ed25519 or Curve25519 specifically was found (searched 2026-12-13)."
+    ]
+  }
 }
