@@ -54,16 +54,17 @@
     "id": "anssi",
     "authority": "ANSSI",
     "country": "FR",
-    "latest": {"text": "G7 call to action on the post-quantum transition, led by ANSSI (3 Sep 2026) [[GU-022]]; first security visas with post-quantum cryptography (Jun 2026). No ANSSI reaction to the December 2026 disclosures found yet (searched 2026-12-09).", "date": "2026-09-03", "refs": ["GU-022"]},
+    "latest": {"text": "Opinion on recent publications about AI-enabled advances and their impact on cryptography (4 Dec 2026): as far as is known, the results have no immediate practical implication, but they are a reason to continue the post-quantum migration, with hybridisation and {{crypto-agility|crypto-agility}}; ANSSI largely shares the CIRG's technical conclusions [[GU-059]]. Earlier: the G7 call to action on the post-quantum transition, led by ANSSI (3 Sep 2026) [[GU-022]], and the first security visas with post-quantum cryptography (Jun 2026).", "date": "2026-12-04", "refs": ["GU-059", "GU-022"]},
     "algorithms": "NIST and others",
     "hybrid": "Required (optional for hash-based signatures)",
-    "deadlines": "Post-quantum cryptography in product qualification from 2027; no non-PQC purchases after 2030",
+    "deadlines": "The quantum threat is imposed in ANSSI's qualification requirements from 2027 for the most critical products and from 2028 for other products. Recommended: all sensitive systems migrated by end 2030, deploying no system or product without post-quantum cryptography after that date [[GU-059]]",
     "links": [
       {"text": "ANSSI post-quantum hub (positions, publications, news; also the IPsec and SSHv2 guides and ANSSI's views on {{crypto-agility|crypto-agility}}, 19 Jan 2026) [[GU-018]]", "refs": ["GU-018"]},
       {"text": "FAQ on post-quantum cryptography (Oct 2025): hybridisation essential in the short and medium term [[GU-019]]", "refs": ["GU-019"]},
       {"text": "ANSSI position on post-quantum migration (2022, follow-up 2023) [[GU-020]]", "refs": ["GU-020"]},
       {"text": "Technical guide (2 Feb 2026): post-quantum transition of TLS 1.3 [[GU-021]]", "refs": ["GU-021"]},
-      {"text": "G7 call to action on the post-quantum transition, ANSSI-led (3 Sep 2026) [[GU-022]]", "refs": ["GU-022"]}
+      {"text": "G7 call to action on the post-quantum transition, ANSSI-led (3 Sep 2026) [[GU-022]]", "refs": ["GU-022"]},
+      {"text": "Opinion on recent publications about AI-enabled advances and their impact on cryptography (4 Dec 2026, in French): the 2027 and 2028 qualification dates and the end-2030 target for sensitive systems [[GU-059]]", "refs": ["GU-059"]}
     ]
   },
   {
@@ -138,6 +139,65 @@
       {"text": "2026 Policy Address, paragraph 51(ii) (16 Sep 2026): \"cryptography will need to be upgraded\"; cites the HKMA Quantum Preparedness Index [[GU-038]]", "refs": ["GU-038"]},
       {"text": "HKCERT (managed by the Hong Kong Productivity Council [[GU-039]]), advice only: \"Hong Kong has yet to establish a specific schedule for PQC migration\"; as its own suggestion, not an official date, it proposes inventories in 2027, migration roadmaps between 2028 and 2030, and migration of higher-priority systems after 2030; it lists {{ml-kem}}, {{ml-dsa}} and {{slh-dsa}} and calls a hybrid approach a way to \"maintain compatibility\" (19 Aug 2026) [[GU-036]]", "refs": ["GU-039", "GU-036"]},
       {"text": "No post-quantum guidance found from the SFC, the Insurance Authority or GovCERT.HK (searched 2026-12-11).", "refs": []}
+    ]
+  },
+  {
+    "id": "us-federal",
+    "authority": "The White House / OMB (federal agencies)",
+    "country": "US",
+    "latest": {"text": "Executive Order 14412 (22 Jun 2026) makes it US policy to move federal information systems to NIST's post-quantum FIPS [[TL-212]]. OMB Memorandum M-26-15 (24 Jun 2026) implements it: agencies must execute a prioritised migration with the objective of mitigating as much quantum risk as feasible by 31 Dec 2030, and submit a migration plan to OMB and ONCD within 120 days [[TL-213]].", "date": "2026-06-24", "refs": ["TL-212", "TL-213"]},
+    "algorithms": "NIST's post-quantum FIPS: {{ml-kem}} ([[std:fips-203]]), {{ml-dsa}} ([[std:fips-204]]), {{slh-dsa}} ([[std:fips-205]]) (M-26-15, Appendix A) [[TL-213]]",
+    "hybrid": "Optional: agencies \"may choose to implement hybrid architectures based on their own risk assessments and technical requirements\"; M-26-15 calls hybrid \"an intricate and resource-intensive stopgap\" [[TL-213]]",
+    "deadlines": "For federal agencies (national security systems excluded), required: EO 14412 orders OMB guidance requiring agencies to transition all high value assets and high impact systems to post-quantum cryptography for key establishment by 31 Dec 2030 and for digital signatures by 31 Dec 2031 [[TL-212]]. M-26-15 requires a prioritised migration with the objective of mitigating as much quantum risk as feasible by 31 Dec 2030, and support for TLS 1.3 by 2 Jan 2030. Its plan phases (agencies \"should\"): discovery 2026–2027, pilots 2027–2028, prioritised key establishment 2028–2030, signatures 2031, full migration 2035 [[TL-213]]",
+    "links": [
+      {"text": "Executive Order 14412 (22 Jun 2026): a post-quantum migration lead in each agency within 30 days; the 2030 and 2031 dates for high value assets and high impact systems; a proposed FAR rule ordered to require covered contractors to comply with NIST's FIPS, post-quantum ones included, by 31 Dec 2030 [[TL-212]]", "refs": ["TL-212"]},
+      {"text": "OMB Memorandum M-26-15 (24 Jun 2026): the five migration phases and the 120-day migration plan [[TL-213]]", "refs": ["TL-213"]},
+      {"text": "National security systems: see the NSA row (CNSA 2.0).", "refs": []}
+    ]
+  },
+  {
+    "id": "international",
+    "authority": "G7 (Cyber Expert Group; Cybersecurity Working Group)",
+    "country": "International",
+    "latest": {"text": "Call to action \"Preparing for the Post-Quantum Era\" (Sep 2026) by the G7 Cybersecurity Working Group, with the European Commission and ENISA. Organisations should begin planning their transition now and aim to complete it within their national authorities' timelines; it sets no dates of its own [[GU-022]] [[GU-057]].", "date": "2026-09-03", "refs": ["GU-022", "GU-057"]},
+    "algorithms": "None named; the Cybersecurity Working Group's statement refers to the algorithms chosen by NIST [[GU-058]]",
+    "hybrid": "No position. The Cyber Expert Group cites hybrid key exchange in web infrastructure as an example of early adoption it does not intend to discourage [[GU-017]]; the Cybersecurity Working Group's statement says hybrid approaches must be carefully assessed [[GU-058]]",
+    "deadlines": "No binding date; encouraged: the G7 Cyber Expert Group (Jan 2026) gives the financial sector 2035 as an overall target it calls \"non-authoritative\", with the most critical systems addressed, for example, in 2030–2032 [[GU-017]]. The call to action (Sep 2026) sets no dates: organisations should aim to complete their transition within their national authorities' timelines [[GU-057]]. The Cybersecurity Working Group's 2025 statement expects migration in the private sector to be completed \"during the 2030s\" [[GU-058]]",
+    "links": [
+      {"text": "G7 Cyber Expert Group statement on a coordinated roadmap for the transition to post-quantum cryptography in the financial sector (13 Jan 2026): it \"does not set guidance or regulatory expectations\" [[GU-017]]", "refs": ["GU-017"]},
+      {"text": "G7 call to action on the post-quantum transition, announced by ANSSI (3 Sep 2026) [[GU-022]]", "refs": ["GU-022"]},
+      {"text": "Preparing for the Post-Quantum Era: A Call to Action (G7 Cybersecurity Working Group, Sep 2026) [[GU-057]]", "refs": ["GU-057"]},
+      {"text": "G7 Cybersecurity Working Group statement on preparing for a post-quantum cryptography migration (2025, negotiated under Canada's leadership): practical advice for medium-to-large organisations, which does not supersede national guidance [[GU-058]] [[GU-022]]", "refs": ["GU-058", "GU-022"]}
+    ]
+  },
+  {
+    "id": "csa",
+    "authority": "CSA (Cyber Security Agency)",
+    "country": "SG",
+    "latest": {"text": "Advisory AD-2026-020 (4 Dec 2026): after recent post-quantum research findings and the 2 Dec US disclosures, CSA's quantum-safe migration recommendations and timelines remain unchanged. Organisations should continue migrating to the recommended post-quantum standards, including {{ml-kem}} and {{ml-dsa}}, prioritise by risk and build {{crypto-agility|crypto-agility}} [[GU-045]].", "date": "2026-12-04", "refs": ["GU-045"]},
+    "algorithms": "{{ml-kem}} and {{ml-dsa}} named (\"the recommended PQC standards, including ML-KEM and ML-DSA\"); CSA's Quantum-Safe Handbook lists the recommended algorithms [[GU-045]] [[GU-046]]",
+    "hybrid": "Not stated in CSA's advisories (searched 2026-12-13)",
+    "deadlines": "CII owners: required to complete migration of their CII systems by end-2031. Other organisations: encouraged to complete migration by 2035, and should aim to have a migration plan in place by end 2027 [[GU-045]] [[GU-046]]. CSA asks organisations to complete their migration ahead of these timelines where feasible [[GU-045]]",
+    "links": [
+      {"text": "Advisory AD-2026-020, \"Recent Post-Quantum Cryptography Research Findings Emphasise Need to Accelerate Quantum-Safe Migration\" (4 Dec 2026) [[GU-045]]", "refs": ["GU-045"]},
+      {"text": "Advisory on Quantum-Safe Migration for Organisations (14 Oct 2026): 2031 for CII owners, 2035 for other organisations, a migration plan by end 2027 [[GU-046]]", "refs": ["GU-046"]},
+      {"text": "Quantum-Safe Migration Handbook V1 (Jul 2026) and Quantum Readiness Index V1.1 (Dec 2026), by CSA, GovTech and IMDA, updated after a public consultation [[GU-047]]", "refs": ["GU-047"]}
+    ]
+  },
+  {
+    "id": "cn-sca",
+    "authority": "SCA and ICCS (commercial cryptography)",
+    "country": "CN",
+    "latest": {"text": "NGCC first round (20 Sep 2026): ICCS listed 84 public-key candidates (34 digital signature, 41 key encapsulation and 9 key exchange algorithms) and 35 hash candidates. The first-round evaluation is expected to be completed by June 2027 [[GU-051]] [[GU-052]].", "date": "2026-09-20", "refs": ["GU-051", "GU-052"]},
+    "algorithms": "Current commercial algorithm system (ICCS): ZUC, SM4, SM2, SM3, SM9 [[GU-054]]. Own next-generation program (NGCC: public-key, hash and block cipher algorithms), launched \"in response to the threat of quantum computing\" [[GU-053]]; its public-key and hash candidates are in round 1, to June 2027 [[GU-051]]",
+    "hybrid": "Not stated (searched 2026-12-13)",
+    "deadlines": "No migration deadline: none published (searched 2026-12-13) in ICCS's NGCC notices or in the State Cryptography Administration's announcements of 2025–2026",
+    "links": [
+      {"text": "Announcement on launching the Next-generation Commercial Cryptographic Algorithms Program (NGCC), ICCS (5 Feb 2025) [[GU-053]]", "refs": ["GU-053"]},
+      {"text": "NGCC round-1 candidates (20 Sep 2026): public-key [[GU-051]] and hash [[GU-052]] algorithms", "refs": ["GU-051", "GU-052"]},
+      {"text": "ICCS presentation of NGCC at IETF 125 (Mar 2026): the current commercial algorithms and the submission period, 9 Oct 2025 to 30 Jun 2026 [[GU-054]]", "refs": ["GU-054"]},
+      {"text": "State Cryptography Administration, Announcement No. 55 (30 Jan 2026, in Chinese): the second-batch National Cryptography Science Fund guidelines name quantum-resistant cryptography as the first general-project research direction [[GU-055]]", "refs": ["GU-055"]},
+      {"text": "Saarinen, \"Chinese NGCC Algorithms: The First Week of AI Cryptanalysis\" (preprint, 29 Sep 2026): several candidates broken at the design level within a week (practical key recovery or forgery); the author counts 191 findings on 89 of the 119 candidates, 78 of them rated Critical under the author's own ruleset [[GU-056]]", "refs": ["GU-056"]}
     ]
   }
 ]
