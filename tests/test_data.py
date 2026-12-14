@@ -27,7 +27,7 @@ EXPECTED_ENTRY_COUNTS = {
     "hardware-wallets": 16,
     "stablecoins": 7,
     "wrapped-assets": 5,  # D56
-    "software-wallets": 12,
+    "software-wallets": 13,
     "custody": 20,  # second review (2026-12-13): vendor rows from their own sources; coverage plan: 4 vendors (D3)
     "mpc-wallets": 9,  # coverage plan: Utila, Cordial Systems (D3)
     "hsm-kms": 14,  # second review (2026-12-13), less HashiCorp Vault (not an HSM, the person, 2026-12-13)
