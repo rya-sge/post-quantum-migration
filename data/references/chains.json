@@ -2897,5 +2897,23 @@
     "url": "https://github.com/XDCIndia/XDC-PQ-devnet/blob/d7ef4edd185889d0268db267ebd9450e4855e93f/README.md#L155-L161",
     "kind": "code",
     "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-820",
+    "title": "Accelerating Canton Network's Post-Quantum Roadmap: ML-DSA Activation in December 2026",
+    "publisher": "Canton Foundation",
+    "date": "2026-12-08",
+    "url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-821",
+    "title": "Canton 3.7.7 release notes: ML-DSA-65 generally available",
+    "publisher": "Digital Asset (Canton documentation)",
+    "date": "2026-12-08",
+    "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
+    "kind": "official",
+    "accessed": "2026-12-14"
   }
 ]

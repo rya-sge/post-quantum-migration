@@ -1221,33 +1221,37 @@
         "accounts": {
           "level": "testing",
           "where": "released-off",
-          "text": "{{ml-dsa}} signing available behind an experimental flag [[CH-046]]",
+          "text": "{{ml-dsa|ML-DSA-65}} generally available since Canton 3.7.7 (8 Dec 2026), not the default; external parties can sign with it [[CH-821]]. Activation on the Global Synchronizer by a network upgrade: DevNet 14 Dec, TestNet 15 Dec, MainNet 19 Dec 2026 [[CH-820]]",
           "refs": [
-            "CH-046"
+            "CH-821",
+            "CH-820"
           ]
         },
         "consensus": {
           "level": "testing",
           "where": "released-off",
-          "text": "The same signing framework covers synchronizer and participant keys (experimental) [[CH-046]]",
+          "text": "Node signing keys can be rotated to {{ml-dsa|ML-DSA-65}} (not yet the namespace root key), and new synchronizers require ML-DSA-65 support [[CH-821]]; Global Synchronizer activation on the same dates as accounts [[CH-820]]",
           "refs": [
-            "CH-046"
+            "CH-821",
+            "CH-820"
           ]
         }
       },
       "schemes": [
-        "ml-dsa"
+        "ml-dsa",
+        "slh-dsa"
       ],
       "today": [
         "eddsa-ed25519",
         "ecdsa-p256",
         "ecdsa-secp256k1"
       ],
-      "params": "ML-DSA (more schemes planned)",
+      "params": "ML-DSA-65 (ML-DSA-87 and SLH-DSA-SHA2-128s planned)",
       "milestone": {
-        "text": "Digital Asset: post-quantum cryptography implemented within 6-12 months of Aug 2026 [[CH-046]]",
+        "text": "19 Dec 2026: MainNet activation of ML-DSA-65 by a Logical Synchronizer Upgrade (Splice 0.10.6) [[CH-820]]",
+        "date": "2026-12-19",
         "refs": [
-          "CH-046"
+          "CH-820"
         ]
       },
       "details": [
@@ -1289,13 +1293,13 @@
           ]
         },
         {
-          "text": "No network-wide activation date on the Global Synchronizer [[CH-046]]",
+          "text": "Plan after activation (Canton Foundation, 8 Dec 2026): ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing (hybrid) and {{ml-kem|ML-KEM-1024}} for encryption, and AES-256, through Q1 and Q2 2027, with full MainNet algorithm support by July 2027. Nodes not upgraded to Splice 0.10.6 halt at the December upgrade [[CH-820]]",
           "refs": [
             "CH-046"
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-14"
     },
     {
       "id": "zcash",
