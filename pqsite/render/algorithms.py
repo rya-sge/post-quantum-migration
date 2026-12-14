@@ -6,6 +6,8 @@ their order and descriptions come from `data/families.json` (pq-roadmap-site-v2#
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from ..sitedata import CATEGORY_TITLES, Site
 from . import assumptions
 from .base import PageContext, esc, human_date, page, prose, ref_list, text, text_with_refs
@@ -46,6 +48,7 @@ def _index_page(site: Site) -> str:
             ctx,
         ),
         _assumptions_link(site, ctx, "What each classical scheme rests on, with its published security levels"),
+        _chart_patterns(),
         _sizes_compared(site, ctx),
         _kem_sizes_compared(site, ctx),
         "<h2>Post-quantum</h2>",
@@ -94,9 +97,7 @@ SIZES_INTRO = [  # paragraphs (#D60)
 
 def _sizes_compared(site: Site, ctx: PageContext) -> str:
     """The "Signature sizes compared" table: classical schemes first, then post-quantum, in data order."""
-    ordered = sorted(site.algorithms.items(), key=lambda item: not item[1].get("classical"))
-    rows = [(algo_id, algorithm, row) for algo_id, algorithm in ordered
-            for row in algorithm.get("signature_sizes") or [] if isinstance(row, dict)]
+    rows = signature_rows(site)
     if not rows:
         return ""
     head = "".join(f'<th scope="col">{label}</th>' for label in (
@@ -107,8 +108,17 @@ def _sizes_compared(site: Site, ctx: PageContext) -> str:
         '<h2 id="signature-sizes">Signature sizes compared</h2>\n'
         + prose(SIZES_INTRO, site, ctx)
         + '\n<div class="table-scroll"><table class="sizes-compared">'
-        f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+        f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>\n"
+        + _size_chart(SIGNATURE_CHART, [_signature_bar(algo_id, algorithm, row, "signature") for algo_id, algorithm, row in rows])
+        + _size_chart(SIGNATURE_KEY_CHART, [_signature_bar(algo_id, algorithm, row, "public_key") for algo_id, algorithm, row in rows])
     )
+
+
+def signature_rows(site: Site) -> list[tuple[str, dict, dict]]:
+    """Every `signature_sizes` row as (algorithm id, algorithm, row): classical schemes first, then post-quantum."""
+    ordered = sorted(site.algorithms.items(), key=lambda item: not item[1].get("classical"))
+    return [(algo_id, algorithm, row) for algo_id, algorithm in ordered
+            for row in algorithm.get("signature_sizes") or [] if isinstance(row, dict)]
 
 
 # --- key-exchange (KEM) sizes (the person's "key sizes for the different algorithms", 2026-12-12) ----------
@@ -145,7 +155,133 @@ def _kem_sizes_compared(site: Site, ctx: PageContext) -> str:
         '<h2 id="kem-sizes">Key exchange (KEM) sizes</h2>\n'
         + prose(KEM_INTRO, site, ctx)
         + '\n<div class="table-scroll"><table class="sizes-compared">'
-        f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+        f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>\n"
+        + _size_chart(KEM_KEY_CHART, [_kem_bar(algo_id, algorithm, row) for algo_id, algorithm, row in rows])
+    )
+
+
+def kem_key_ratio(public_key: object) -> str:
+    """An encapsulation key over X25519's 32 bytes, one decimal at most: the table's ratio column and the chart's."""
+    if not isinstance(public_key, int) or isinstance(public_key, bool):
+        return ""
+    shown = f"{public_key / X25519_PUBLIC_KEY_BYTES:,.1f}"
+    return "×" + (shown.rstrip("0").rstrip(".") if "." in shown else shown)
+
+
+# --- size charts (pq-readability-hw-staking#D51–D54) -----------------------------------------------
+# One figure per chart: HTML rows (label, kind, bar, value), each bar an inline SVG of 600 user units for the chart's
+# largest value, to linear scale. No script, no `style`: theme colours come from classes in style.css, and each kind
+# also has its own fill pattern, defined once per page (never colour alone, log D92, D14).
+
+CHART_WIDTH = 600  # user units of each bar's viewBox for the chart's largest value (#D52, #D53)
+CHART_BAR_HEIGHT = 12
+CHART_MIN_BAR = 2  # a bar too short to see is drawn this wide (#D52)
+CHART_KINDS = ("classical", "post-quantum", "hybrid")
+
+
+@dataclass(frozen=True)
+class SizeChart:
+    chart_id: str
+    caption: str
+    with_ratio: bool
+
+
+@dataclass(frozen=True)
+class ChartBar:
+    """One row of a size chart; `value` is the table's byte count, or the reason it is not charted."""
+
+    label: str
+    kind: str
+    value: object
+    ratio: str = ""
+
+
+SIGNATURE_CHART = SizeChart(
+    "chart-sig",
+    f"Signature sizes in bytes, linear scale, with each signature compared with ECDSA's {ECDSA_SIGNATURE_BYTES} bytes.",
+    with_ratio=True,
+)
+SIGNATURE_KEY_CHART = SizeChart("chart-sig-pk", "Signature public-key sizes in bytes, linear scale.", with_ratio=False)
+KEM_KEY_CHART = SizeChart(
+    "chart-kem",
+    f"Encapsulation (public) key sizes in bytes, linear scale, with each key compared with X25519's {X25519_PUBLIC_KEY_BYTES} bytes.",
+    with_ratio=True,
+)
+TABLE_HOLDS_SOURCES = "The table above gives the same figures with their sources."
+
+
+def _chart_patterns() -> str:
+    """The fill patterns of the three kinds, once per page; the bars point at them with `fill="url(#…)"`."""
+    return (
+        '<svg class="chart-defs" aria-hidden="true" focusable="false"><defs>'
+        '<pattern id="fill-pattern-classical" width="8" height="12" patternUnits="userSpaceOnUse">'
+        '<rect class="fill-classical" width="8" height="12"/></pattern>'
+        '<pattern id="fill-pattern-post-quantum" width="8" height="12" patternUnits="userSpaceOnUse">'
+        '<rect class="fill-post-quantum" width="8" height="12"/><rect class="fill-stripe" y="5" width="8" height="2"/></pattern>'
+        '<pattern id="fill-pattern-hybrid" width="8" height="12" patternUnits="userSpaceOnUse">'
+        '<rect class="fill-hybrid" width="8" height="12"/><rect class="fill-stripe" x="5" width="3" height="12"/></pattern>'
+        "</defs></svg>"
+    )
+
+
+def _signature_bar(algo_id: str, algorithm: dict, row: dict, size_key: str) -> ChartBar:
+    kind = "classical" if algorithm.get("classical") else "post-quantum"
+    value = row.get(size_key)
+    ratio = signature_ratio(value) if size_key == "signature" else ""
+    return ChartBar(f'{algorithm.get("name", algo_id)}, {row.get("set", "")}', kind, value, ratio)
+
+
+def _kem_bar(algo_id: str, algorithm: dict, row: dict) -> ChartBar:
+    kind = row.get("kind", "post-quantum")
+    scheme = row.get("scheme") or algorithm.get("name", algo_id)
+    value = row.get("public_key")
+    return ChartBar(f'{scheme}, {row.get("set", "")}', kind, value, kem_key_ratio(value))
+
+
+def _is_size(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def bar_width(value: int, largest: int) -> float:
+    """A bar's width in user units: to linear scale against the chart's largest value, at least CHART_MIN_BAR."""
+    return max(CHART_MIN_BAR, round(value * CHART_WIDTH / largest, 2))
+
+
+def _size_chart(chart: SizeChart, bars: list[ChartBar]) -> str:
+    charted = [bar for bar in bars if _is_size(bar.value)]
+    if not charted:
+        return ""
+    largest = max(bar.value for bar in charted)
+    rows = "".join(_chart_row(bar, largest, chart.with_ratio) for bar in charted)
+    left_out = [bar for bar in bars if not _is_size(bar.value)]
+    not_charted = ""
+    if left_out:
+        names = "; ".join(esc(bar.label) for bar in left_out)
+        not_charted = (f'<p class="chart-not-charted">Not charted, as the standard prints no number for this size '
+                       f"(the table's note gives the formula): {names}.</p>")
+    return (
+        f'<figure class="size-chart" id="{chart.chart_id}"><figcaption>{esc(chart.caption)} Each bar is to scale with the '
+        f'largest, {chart_bytes(largest)}. {TABLE_HOLDS_SOURCES}</figcaption>'
+        f'<ul class="chart-rows">{rows}</ul>{not_charted}</figure>\n'
+    )
+
+
+def chart_bytes(value: int) -> str:
+    return f"{value:,} bytes"
+
+
+def _chart_row(bar: ChartBar, largest: int, with_ratio: bool) -> str:
+    kind = bar.kind if bar.kind in CHART_KINDS else "post-quantum"
+    width = bar_width(bar.value, largest)
+    svg = (
+        f'<svg class="chart-bar" viewBox="0 0 {CHART_WIDTH} {CHART_BAR_HEIGHT}" preserveAspectRatio="none" '
+        f'aria-hidden="true" focusable="false"><rect width="{width:g}" height="{CHART_BAR_HEIGHT}" '
+        f'fill="url(#fill-pattern-{kind})" data-bytes="{bar.value}"/></svg>'
+    )
+    ratio = f" {esc(bar.ratio)}" if with_ratio and bar.ratio else ""
+    return (
+        f'<li class="chart-row"><span class="chart-label">{esc(bar.label)} <span class="chart-kind">({esc(kind)})</span></span>'
+        f'{svg}<span class="chart-value">{chart_bytes(bar.value)}{ratio}</span></li>'
     )
 
 
@@ -162,16 +298,12 @@ def _kem_row(algo_id: str, algorithm: dict, row: dict, site: Site, ctx: PageCont
     else:
         cells.append(f'<th scope="row">{_set_cell(row, site, ctx)}</th>')
     public_key = row.get("public_key")
-    ratio = ""
-    if isinstance(public_key, int) and not isinstance(public_key, bool):
-        shown = f"{public_key / X25519_PUBLIC_KEY_BYTES:,.1f}"
-        ratio = "×" + (shown.rstrip("0").rstrip(".") if "." in shown else shown)
     cells += [
         f"<td>{level_text(row)}</td>",
         f'<td class="num">{_bytes(public_key)}</td>',
         f'<td class="num">{_bytes(row.get("ciphertext"))}</td>',
         f'<td class="num">{_bytes(row.get("shared_secret"))}</td>',
-        f'<td class="num">{ratio}</td>',
+        f'<td class="num">{kem_key_ratio(public_key)}</td>',
     ]
     if scheme_column:
         cells.append(f'<td>{KEM_QUANTUM_SAFE.get(row.get("kind", "post-quantum"), "")}</td>')

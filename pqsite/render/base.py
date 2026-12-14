@@ -15,7 +15,7 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ..sitedata import CATEGORY_TITLES, FIG_MARKER, LEGEND, REF_MARKER, STD_MARKER, TERM_MARKER, Site, plain_join
+from ..sitedata import CATEGORY_TITLES, FIG_MARKER, LEGEND, LEVEL_BANDS, REF_MARKER, STD_MARKER, TERM_MARKER, Site, plain_join
 
 SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
 SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
@@ -276,10 +276,16 @@ def status_badge(level: str) -> str:
 def legend_line(ctx: PageContext, provider: bool = False) -> str:
     """The legend, a link to the note that levels can be hard to tell apart and, on a provider category
     (`"provider": true` in its JSON), the note that levels and placement may differ from the provider's own view."""
-    badges = " ".join(status_badge(level) for level in LEGEND)
+    # The nine levels in four colour bands, each level keeping its shape and word (pq-readability-hw-staking#D6).
+    bands = "".join(
+        f'<li class="band band-{esc(band.band_id)}"><span class="band-name">{esc(band.name)}:</span> '
+        + " ".join(status_badge(level) for level in band.levels) + "</li>"
+        for band in LEVEL_BANDS
+    )
     line = (
-        f'<p class="legend">Legend: {badges} <a href="{ctx.link("about.html#legend")}">what they mean</a>. '
-        f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p>'
+        f'<div class="legend"><p class="legend-title">Legend, in four colour bands:</p><ul class="legend-bands">{bands}</ul>'
+        f'<p class="legend-links"><a href="{ctx.link("about.html#legend")}">What they mean</a>. '
+        f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p></div>'
     )
     if provider:
         line += (

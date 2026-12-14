@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import calendar
 
-from ..sitedata import TABLE_FILTERS, CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
+from ..sitedata import (
+    TABLE_FILTERS, CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank,
+    Site,
+)
 from .base import (
-    PageContext, esc, external_link, item_html, legend_line, page, prose, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
+    PageContext, esc, external_link, item_html, legend_line, page, plain_text, prose, ref_list, ref_marker, status_badge, text, text_with_refs,
+    time_tag,
 )
 from .figures import figures_at
 
@@ -57,6 +61,7 @@ def _category_page(category_id: str, site: Site) -> str:
         f'<p class="as-of">Data as of {time_tag(category.get("as_of", ""))}.</p>',
         legend_line(ctx, provider=bool(category.get("provider"))),
         _legend_note(category, site, ctx),
+        _level_summary(category, ctx),
         _status_table(category_id, category, site, ctx),
         _stage_note(category, site, ctx),
         _rank_attribution(category_id, site, ctx),
@@ -97,8 +102,37 @@ def _ordered_entries(entries: list[dict], market_rank: MarketRank | None) -> lis
     return sorted(entries, key=lambda entry: (market_rank.by_entry.get(entry.get("id", ""), unranked), by_name(entry)))
 
 
+def _layer_label(layer: str) -> str:
+    return LAYER_LABELS.get(layer, layer.replace("-", " ").capitalize())
+
+
 def _sortable_heading(label: str) -> str:
     return f'<th scope="col" data-sortable>{label}</th>'
+
+
+def _level_summary(category: dict, ctx: PageContext) -> str:
+    """One line per layer: how many rows sit at each level present, each with its shape and word
+    (pq-readability-hw-staking#D5, #D43), counted from the same rows as the table."""
+    entries = category.get("entries", [])
+    lines = []
+    for layer in category.get("layers", []):
+        levels = [((entry.get("layers") or {}).get(layer) or {}).get("level") for entry in entries]
+        counts = [(level, levels.count(level)) for level in LEGEND if level in levels]
+        if not counts:
+            continue
+        badges = " · ".join(_counted_badge(level, count) for level, count in counts)
+        lines.append(f"<li><strong>{esc(_layer_label(layer))}:</strong> {badges}</li>")
+    if not lines:
+        return ""
+    return (f'<div class="level-summary"><p class="level-summary-title">Rows per level '
+            f'(<a href="{ctx.link("about.html#summary-line")}">about this line</a>):</p><ul>{"".join(lines)}</ul></div>')
+
+
+def _counted_badge(level: str, count: int) -> str:
+    """A level's badge with its count: "■ 3 In production"."""
+    entry = LEGEND[level]
+    return (f'<span class="status status-{esc(level)}" title="{esc(entry.meaning)}">'
+            f'<span class="shape" aria-hidden="true">{entry.shape}</span> {count} {esc(entry.word)}</span>')
 
 
 def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext) -> str:
@@ -109,9 +143,9 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     show_stage = "stage_note" in category
     head = ""
     if market_rank:
-        head += _sortable_heading(f"Market-cap rank, {esc(market_rank.source)}, {time_tag(market_rank.as_of)}")
+        head += _sortable_heading(RANK_HEADING)
     head += _sortable_heading("Name")
-    head += "".join(_sortable_heading(esc(LAYER_LABELS.get(layer, layer.replace("-", " ").capitalize()))) for layer in layers)
+    head += "".join(_sortable_heading(esc(_layer_label(layer))) for layer in layers)
     head += '<th scope="col">PQ schemes</th>' + ('<th scope="col">Signatures today</th>' if show_today else "")
     head += _sortable_heading("Next milestone")
     if show_stage:
@@ -122,9 +156,34 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     )
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
     return (
-        _filter_bar(category_id, category.get("filters", []), groups, len(entries))
+        _rank_source(market_rank)
+        + _filter_bar(category_id, category.get("filters", []), groups, len(entries))
+        + _row_filter_box(category_id, ctx)
         + f'<div class="table-scroll"><table class="status-table" id="table-{esc(category_id)}">\n<caption>{caption}</caption>\n'
         f"<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table></div>"
+    )
+
+
+RANK_HEADING = "Rank"  # pq-readability-hw-staking#D8: the source and date sit in a line above the table
+
+
+def _rank_source(market_rank: MarketRank | None) -> str:
+    if market_rank is None:
+        return ""
+    return f'<p class="rank-source">Rank: by market cap, {esc(market_rank.source)}, {time_tag(market_rank.as_of)}.</p>\n'
+
+
+def _row_filter_box(category_id: str, ctx: PageContext) -> str:
+    """A "Filter rows" box (site.js; hidden without the script, like the filter bar): it matches the text a row shows,
+    and the Search page indexes the full texts (pq-readability-hw-staking#D12, #D43)."""
+    box_id = f"row-filter-{esc(category_id)}"
+    return (
+        f'<div class="row-filter" data-row-filter-table="table-{esc(category_id)}" hidden>'
+        f'<label for="{box_id}">Filter rows</label>'
+        f'<input type="search" id="{box_id}" autocomplete="off" aria-describedby="{box_id}-hint" aria-controls="table-{esc(category_id)}">'
+        f'<p class="row-filter-hint" id="{box_id}-hint">Shows the rows whose text in the table holds every word typed. '
+        f'The full texts are on the <a href="{ctx.link("search.html")}">Search page</a>.</p>'
+        f'<p class="row-filter-count" aria-live="polite"></p></div>\n'
     )
 
 
@@ -194,33 +253,56 @@ def _status_row(
     if market_rank:
         rank = market_rank.by_entry.get(entry.get("id", ""))
         shown = str(rank) if rank is not None else '<span class="muted">unranked</span>'
-        cells.append(f'<td data-sort="{rank if rank is not None else ""}">{shown}</td>')
-    cells.append(_name_cell(entry, site, ctx))
+        cells.append(f'<td data-label="{RANK_HEADING}" data-sort="{rank if rank is not None else ""}">{shown}</td>')
+    cells.append(_name_cell(entry, site, ctx, filter_text=_row_filter_text(entry, layers, market_rank, site)))
+    entry_id = entry.get("id", "")
     cells += [
-        _layer_cell((entry.get("layers") or {}).get(layer), site, ctx, _key_tech(entry, site, ctx) if layer == KEY_TECH_LAYER else "")
+        _layer_cell((entry.get("layers") or {}).get(layer), site, ctx, _key_tech(entry, site, ctx) if layer == KEY_TECH_LAYER else "",
+                    more_href=f"#e-{entry_id}-{layer}", label=_layer_label(layer), row_name=entry.get("name", entry_id))
         for layer in layers
     ]
     if "uses" in entry:
-        cells.append(f"<td>{_uses(entry['uses'], site, ctx)}</td>")
+        cells.append(f'<td data-label="PQ schemes">{_uses(entry["uses"], site, ctx)}</td>')
     else:
-        cells.append(f"<td>{_algorithm_links(entry.get('schemes', []), 'none', site, ctx)}{_params(entry)}</td>")
+        cells.append(f'<td data-label="PQ schemes">{_algorithm_links(entry.get("schemes", []), "none", site, ctx)}{_params(entry)}</td>')
     if show_today:
         # An empty `today` means the source does not say, not that the entry uses no signature.
-        cells.append(f"<td>{_algorithm_links(entry.get('today', []), 'not stated', site, ctx)}</td>")
+        cells.append(f'<td data-label="Signatures today">{_algorithm_links(entry.get("today", []), "not stated", site, ctx)}</td>')
     milestone = entry.get("milestone")
-    cells.append(f'<td data-sort="{esc(_milestone_sort(milestone))}">{_milestone(milestone, site, ctx)}</td>')
+    cells.append(f'<td data-label="Next milestone" data-sort="{esc(_milestone_sort(milestone))}">{_milestone(milestone, site, ctx)}</td>')
     if show_stage:
         cells.append(_stage_cell(entry.get("rollup_stage") or {}, site, ctx))
     data_groups = f' data-groups="{esc(" ".join(groups))}"' if groups else ""
-    return f'<tr id="row-{esc(entry.get("id", ""))}"{data_groups}>' + "".join(cells) + "</tr>"
+    return f'<tr id="row-{esc(entry_id)}"{data_groups}>' + "".join(cells) + "</tr>"
 
 
-def _name_cell(entry: dict, site: Site, ctx: PageContext) -> str:
+def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | None, site: Site) -> str:
+    """The words a row shows, lower case, for the "Filter rows" box (#D43): never the full texts behind a short line."""
+    words = [entry.get("name", ""), entry.get("kind", "")]
+    if market_rank and market_rank.by_entry.get(entry.get("id", "")) is not None:
+        words.append(str(market_rank.by_entry[entry.get("id", "")]))
+    for layer in layers:
+        cell = (entry.get("layers") or {}).get(layer) or {}
+        level = LEGEND.get(cell.get("level", ""))
+        words += [level.word if level else "", TESTING_WHERE.get(cell.get("where", ""), ""), plain_text(cell.get("short") or cell.get("text", ""), site)]
+    for use in entry.get("uses", []):
+        words += [use.get("params") or site.algorithms.get(use.get("scheme", ""), {}).get("name", use.get("scheme", "")), use.get("purpose", "")]
+    for key in ("schemes", "today"):
+        words += [site.algorithms.get(algo_id, {}).get("name", algo_id) for algo_id in entry.get(key, [])]
+    words.append(entry.get("params", ""))
+    milestone = entry.get("milestone") or {}
+    words += [plain_text(milestone.get("text", ""), site), str(milestone.get("date", ""))]
+    return " ".join(" ".join(words).split()).casefold()
+
+
+def _name_cell(entry: dict, site: Site, ctx: PageContext, filter_text: str = "") -> str:
+    """The row heading: name, kind, details link; it also carries the words the "Filter rows" box matches (#D43)."""
     name_text = entry.get("name", entry.get("id", ""))
     name = external_link(entry.get("url", ""), esc(name_text))
     kind = f'<br><span class="kind-of">{esc(entry["kind"])}</span>' if entry.get("kind") else ""
     details = f' <a class="to-details" href="#e-{esc(entry.get("id", ""))}">details</a>'
-    return f'<th scope="row" data-sort="{esc(name_text.casefold())}">{name}{kind}{details}{_row_see_also(entry, site, ctx)}</th>'
+    words = f' data-filter-text="{esc(filter_text)}"' if filter_text else ""
+    return f'<th scope="row" data-sort="{esc(name_text.casefold())}"{words}>{name}{kind}{details}{_row_see_also(entry, site, ctx)}</th>'
 
 
 def _row_link(category_id: str, row_id: str, site: Site, ctx: PageContext) -> str:
@@ -242,11 +324,12 @@ def _row_see_also(entry: dict, site: Site, ctx: PageContext) -> str:
 
 def _stage_cell(stage: dict, site: Site, ctx: PageContext) -> str:
     """A rollup's ETHBEAT stage, or "not listed (checked date)" (see README, "Rollup stage")."""
+    label = f'data-label="{esc(STAGE_HEADING)}"'
     if "stage" not in stage:
-        return f'<td data-sort=""><span class="muted">not listed (checked {time_tag(stage.get("not_listed", ""))})</span></td>'
+        return f'<td {label} data-sort=""><span class="muted">not listed (checked {time_tag(stage.get("not_listed", ""))})</span></td>'
     refs = "".join(ref_marker(ref_id, site, ctx) for ref_id in stage.get("refs", []))
     listed = f'<br><span class="kind-of">as {esc(stage.get("project", ""))}, {time_tag(stage.get("as_of", ""))}</span>'
-    return f'<td data-sort="{esc(str(stage["stage"]))}">Stage {esc(str(stage["stage"]))}: {esc(stage.get("label", ""))}{refs}{listed}</td>'
+    return f'<td {label} data-sort="{esc(str(stage["stage"]))}">Stage {esc(str(stage["stage"]))}: {esc(stage.get("label", ""))}{refs}{listed}</td>'
 
 
 def _stage_note(category: dict, site: Site, ctx: PageContext) -> str:
@@ -272,14 +355,24 @@ def _key_tech(entry: dict, site: Site, ctx: PageContext) -> str:
     return f'<span class="key-tech">Key technology: {esc(KEY_TECH_LABELS.get(entry["key_tech"], entry["key_tech"]))}{named}</span><br>'
 
 
-def _layer_cell(cell: dict | None, site: Site, ctx: PageContext, prefix: str = "") -> str:
+def _layer_cell(
+    cell: dict | None, site: Site, ctx: PageContext, prefix: str = "", *, more_href: str, label: str, row_name: str,
+) -> str:
+    """The badge, the `where` tag, then the cell's text with its references; or, when the cell has a `short` line,
+    that line and a "more" link to the full text in the row's details (pq-readability-hw-staking#D2)."""
+    data_label = f'data-label="{esc(label)}"'
     if not cell:
-        return f'<td data-sort="">{prefix}<span class="muted">not recorded</span></td>'
+        return f'<td {data_label} data-sort="">{prefix}<span class="muted">not recorded</span></td>'
     level_sort = LEVEL_SORT.get(cell.get("level", ""), "")
     tag = TESTING_WHERE.get(cell.get("where", ""))
     where = f' <span class="where">({esc(tag)})</span>' if tag else ""
-    return (f'<td data-sort="{level_sort}">{prefix}{status_badge(cell.get("level", ""))}{where}<br>'
-            f'{text_with_refs(cell, site, ctx)}</td>')
+    if cell.get("short"):
+        more = (f'<a class="more" href="{esc(more_href)}">more'
+                f'<span class="visually-hidden">: {esc(row_name)}, {esc(label)}</span></a>')
+        shown = f'<span class="short">{text(cell["short"], site, ctx)}</span> {more}'
+    else:
+        shown = text_with_refs(cell, site, ctx)
+    return f'<td {data_label} data-sort="{level_sort}">{prefix}{status_badge(cell.get("level", ""))}{where}<br>{shown}</td>'
 
 
 def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: PageContext) -> str:
@@ -356,18 +449,30 @@ def _see_also(see_also: dict | None, site: Site, ctx: PageContext) -> str:
 
 
 def _details(category: dict, site: Site, ctx: PageContext) -> str:
-    sections = [_entry_details(entry, site, ctx) for entry in category.get("entries", [])]
+    layers = category.get("layers", [])
+    sections = [_entry_details(entry, site, ctx, layers) for entry in category.get("entries", [])]
     return "<h2>Details</h2>\n" + "\n".join(sections) if sections else ""
 
 
-def _entry_details(entry: dict, site: Site, ctx: PageContext) -> str:
-    items = "".join(f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", []))
+def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None) -> str:
+    """The row's details: first the full text of each layer the table shows as a short line (#D2), in the page's
+    layer order (the row's own when not given), then the details, then a link back to the row (#D10)."""
+    entry_id = entry.get("id", "")
+    cells = entry.get("layers") or {}
+    layers = list(cells) if layers is None else layers
+    full_texts = "".join(
+        f'<li id="e-{esc(entry_id)}-{esc(layer)}"><strong>{esc(_layer_label(layer))}:</strong> {text_with_refs(cells[layer], site, ctx)}</li>'
+        for layer in layers if (cells.get(layer) or {}).get("short")
+    )
+    items = full_texts + "".join(f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", []))
     listing = f"<ul>{items}</ul>" if items else ""
-    figures = figures_at(ctx.path, f"entry:{entry.get('id', '')}", site, ctx)
+    figures = figures_at(ctx.path, f"entry:{entry_id}", site, ctx)
+    back = (f'<p class="back-to-table"><a href="#row-{esc(entry_id)}">Back to the table'
+            f'<span class="visually-hidden">: {esc(entry.get("name", entry_id))}</span></a></p>')
     return (
-        f'<section class="entry" id="e-{esc(entry.get("id", ""))}">'
+        f'<section class="entry" id="e-{esc(entry_id)}">'
         f'<h3>{esc(entry.get("name", ""))}</h3>'
-        f'<p class="as-of">As of {time_tag(entry.get("as_of", ""))}.</p>{_channels(entry)}{listing}{figures}</section>'
+        f'<p class="as-of">As of {time_tag(entry.get("as_of", ""))}.</p>{_channels(entry)}{listing}{figures}{back}</section>'
     )
 
 

@@ -122,6 +122,30 @@ LEGEND: dict[str, Level] = {
     "na": Level("n/a", "–", "not applicable"),
 }
 
+
+@dataclass(frozen=True)
+class Band:
+    """A colour band (pq-readability-hw-staking#D6): levels that share one colour, each keeping its shape and word."""
+
+    band_id: str
+    name: str
+    levels: tuple[str, ...]
+
+
+LEVEL_BANDS: tuple[Band, ...] = (
+    Band("in-use", "In use", ("production", "live", "partly-live")),
+    Band("testing", "Testing", ("testing",)),
+    Band("planned", "Planned or research", ("planned", "research")),
+    Band("no-plan", "No plan", ("none", "not-covered", "na")),
+)
+assert [level for band in LEVEL_BANDS for level in band.levels] == list(LEGEND)
+
+# A long layer cell gets a `short` line (pq-readability-hw-staking#D2–D4, #D30, #D42).
+SHORT_NEEDED_OVER_WORDS = 25
+SHORT_MAX_WORDS = 20
+ANY_MARKER = re.compile(r"\[\[[^\[\]]*\]\]")
+NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+
 # Where a testing cell's post-quantum signatures run (the person's choice, 2026-12-13): the tag shown next to the
 # badge. Required on the Blockchains page; allowed on a testing cell only.
 TESTING_WHERE: dict[str, str] = {
@@ -717,6 +741,15 @@ def _is_intro(intro: object) -> bool:
     return isinstance(intro, list) and bool(intro) and (all(isinstance(item, str) for item in intro) or is_prose(intro))
 
 
+def visible_words(cell_text: str) -> int:
+    """The words a reader sees in a data string (pq-readability-hw-staking#D42): `[[ref]]` and `[[fig:…]]` markers
+    dropped, a `[[std:…]]` one word, a labelled term its label's words, a bare `{{id}}` one word."""
+    with_standards = STD_MARKER.sub(" standard ", cell_text or "")
+    without_markers = ANY_MARKER.sub(" ", with_standards)
+    with_terms = TERM_MARKER.sub(lambda match: f" {match.group(2) if match.group(2) is not None else 'term'} ", without_markers)
+    return len(with_terms.split())
+
+
 def _check_cell(cell: dict, where: str) -> list[Problem]:
     level, cell_text = cell.get("level"), cell.get("text", "")
     if level not in LEGEND:
@@ -726,7 +759,30 @@ def _check_cell(cell: dict, where: str) -> list[Problem]:
         return [error(where, f"a {level!r} cell must cite at least one reference")]
     if level == "none" and not SEARCHED_SUFFIX.search(cell_text):
         return [error(where, "a 'none' cell's text must end with \"(searched YYYY-MM-DD)\"")]
-    return []
+    return _check_short(cell, where)
+
+
+def _check_short(cell: dict, where: str) -> list[Problem]:
+    """A cell over 25 visible words needs a `short` line, which adds no fact (pq-readability-hw-staking#D3, #D4, #D30:
+    warnings until the tests take over in P3); a marker in it is an error, since the cell would cite nothing there."""
+    cell_text = cell.get("text", "")
+    if "short" not in cell:
+        if visible_words(cell_text) > SHORT_NEEDED_OVER_WORDS:
+            return [warning(where, f"{visible_words(cell_text)} visible words and no short line (over {SHORT_NEEDED_OVER_WORDS} needs one)")]
+        return []
+    short = cell["short"]
+    if not isinstance(short, str) or not short.strip():
+        return [error(where, "short is not a non-empty string")]
+    if ANY_MARKER.search(short):
+        return [error(where, "short holds a [[…]] marker; name a standard in words and leave references to the text")]
+    problems = []
+    if visible_words(short) > SHORT_MAX_WORDS:
+        problems.append(warning(where, f"short has {visible_words(short)} visible words (at most {SHORT_MAX_WORDS})"))
+    in_text = set(NUMBER.findall(cell_text))
+    missing = [number for number in NUMBER.findall(short) if number not in in_text]
+    if missing:
+        problems.append(warning(where, f"short holds {', '.join(missing)}, not in the cell's text"))
+    return problems
 
 
 def _check_testing_where(cell: dict, where: str, category_id: str) -> list[Problem]:

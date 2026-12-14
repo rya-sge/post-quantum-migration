@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ..sitedata import CATEGORY_TITLES, LEGEND, Site
+from ..sitedata import CATEGORY_TITLES, LEGEND, LEVEL_BANDS, Site
 from .base import AUTHOR_LINKS, LOGO_LINK, PageContext, contact_note, esc, external_link, page, status_badge, time_tag
 
 # The author's other projects, on About only; the footer is unchanged.
@@ -61,8 +61,9 @@ A Content Security Policy in every page tells your browser to block anything els
 and works without them.</p>
 <ul>
 <li><code>site.js</code> filters the list on the search page, sorts the status tables when you click a
-heading, and shows one group of rows when you pick a "Show only" button. It stores nothing: a chosen group is
-kept only in the page address (<code>#show-privacy</code>, for example), so you can link to it.</li>
+heading, shows one group of rows when you pick a "Show only" button, and hides the rows that lack the words you type
+in a "Filter rows" box. It stores nothing: a chosen group is kept only in the page address
+(<code>#show-privacy</code>, for example), so you can link to it, and typed words are kept nowhere.</li>
 <li><code>theme.js</code> adds the theme menu at the top of each page.</li>
 </ul>
 <h2 id="theme">The theme menu</h2>
@@ -92,7 +93,8 @@ def _about(site: Site) -> str:
         for category_id, title in CATEGORY_TITLES.items()
     )
     legend_rows = "".join(
-        f"<tr><td>{status_badge(level)}</td><td>{esc(entry.meaning)}</td></tr>" for level, entry in LEGEND.items()
+        f"<tr><td>{esc(band.name)}</td><td>{status_badge(level)}</td><td>{esc(LEGEND[level].meaning)}</td></tr>"
+        for band in LEVEL_BANDS for level in band.levels
     )
     snapshot = f"The data is a snapshot as of {time_tag(site.snapshot)}; " if site.snapshot else ""
     body = f"""<p>This site tracks who is moving to post-quantum cryptography, with which algorithm, and by when,
@@ -107,10 +109,20 @@ cited sources say, and takeaways turn them into practical checks; when sources d
 its reference.</p>
 <h2 id="legend">Status legend</h2>
 <p>Each status is shown by a shape and a word as well as a colour.</p>
+<p id="bands">The nine levels share four colour bands: green for in use (in production, live, partly live), yellow for
+testing, blue for planned or research, and grey for no plan (none, not covered, n/a). Inside a band, the shape, the word
+and the border tell the levels apart.</p>
 <div class="table-scroll"><table class="legend-table">
-<thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+<thead><tr><th scope="col">Colour band</th><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
 <tbody>{legend_rows}</tbody>
 </table></div>
+<h3 id="reading-tables">Reading a category table</h3>
+<p id="summary-line">Above each table, a line per layer counts the rows at each level, from the same data as the table.
+It gives the overview before the rows; it is a count, not a verdict on any row.</p>
+<p id="short-lines">A long cell shows its level and one short line. The &ldquo;more&rdquo; link opens the cell&rsquo;s
+full text in the row&rsquo;s details, with its sources.</p>
+<p>A short line restates that text in fewer words: it adds no fact, no number and no source of its own. A cell short
+enough to read at a glance shows its full text and sources in the table.</p>
 <p id="levels-note">The line between two levels is not always sharp. A pilot with real funds, a testnet that is
 &ldquo;partly live&rdquo;, or an announcement with a date can each sit near a boundary.</p>
 <p>A level is assigned from what
@@ -190,7 +202,8 @@ They are not used as sources here.</p>
 reference and turns the data into these static pages, which GitHub Pages serves.</p>
 <p>The pages use no web fonts and
 nothing from another host; the &ldquo;?&rdquo; help next to a term is a native browser popover. One small local
-script filters the search page and sorts the tables; it sends and stores nothing, and the pages work without it.
+script filters the search page and sorts and filters the tables; it sends and stores nothing, and the pages work
+without it.
 See the <a href="{ctx.link("privacy.html")}">privacy page</a>.</p>
 <h2 id="contact">Corrections</h2>
 {contact_note(ctx)}

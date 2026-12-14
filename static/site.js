@@ -1,8 +1,10 @@
-/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, sorting and group filters on status tables.
+/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, sorting, group filters and the "Filter rows"
+ * box on status tables (pq-readability-hw-staking#D12).
  * It makes no network request, stores nothing, and writes text and attributes only.
- * It reads only the data-search, data-sort, data-filter and data-groups attributes the build writes, never page text.
- * A chosen group is kept only in the address (#show-<group>), so a filtered view can be linked; nothing is stored.
- * Without it, every page still reads: the full search list shows and tables keep the server order. */
+ * It reads only the data-search, data-sort, data-filter, data-groups and data-filter-text (on a row's heading)
+ * attributes the build writes, and the words typed in a box, never page text.
+ * A chosen group is kept only in the address (#show-<group>), so a filtered view can be linked; typed words are kept
+ * nowhere. Without it, every page still reads: the full search list shows and tables keep the server order. */
 (function () {
   "use strict";
 
@@ -87,26 +89,44 @@
     });
   }
 
+  /* A row shows when it is in the chosen group and holds every typed word: the bar and the box filter together. */
+  var tableViews = {};
+
+  function tableView(table) {
+    if (!tableViews[table.id]) {
+      tableViews[table.id] = { rows: Array.prototype.slice.call(table.tBodies[0].rows), group: "", words: [], counts: [] };
+    }
+    return tableViews[table.id];
+  }
+
+  function refresh(view) {
+    var shown = 0;
+    view.rows.forEach(function (row) {
+      var groups = (row.getAttribute("data-groups") || "").split(" ");
+      var heading = row.querySelector("th[scope=row]");
+      var haystack = heading ? (heading.getAttribute("data-filter-text") || "") : "";
+      var match = (view.group === "" || groups.indexOf(view.group) !== -1) &&
+        view.words.every(function (word) { return haystack.indexOf(word) !== -1; });
+      row.hidden = !match;
+      if (match) { shown += 1; }
+    });
+    view.counts.forEach(function (count) { count.textContent = shown + " of " + view.rows.length + " rows"; });
+  }
+
   function setUpFilters() {
     Array.prototype.forEach.call(document.querySelectorAll("div.table-filter[data-filter-table]"), function (bar) {
       var table = document.getElementById(bar.getAttribute("data-filter-table"));
       if (!table || !table.tBodies[0]) { return; }
-      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      var view = tableView(table);
       var buttons = Array.prototype.slice.call(bar.querySelectorAll("button[data-filter]"));
-      var count = bar.querySelector(".table-filter-count");
+      view.counts.push(bar.querySelector(".table-filter-count"));
 
       function show(group, keepAddress) {
-        var shown = 0;
-        rows.forEach(function (row) {
-          var groups = (row.getAttribute("data-groups") || "").split(" ");
-          var match = group === "" || groups.indexOf(group) !== -1;
-          row.hidden = !match;
-          if (match) { shown += 1; }
-        });
+        view.group = group;
         buttons.forEach(function (button) {
           button.setAttribute("aria-pressed", button.getAttribute("data-filter") === group ? "true" : "false");
         });
-        count.textContent = shown + " of " + rows.length + " rows shown";
+        refresh(view);
         if (!keepAddress && window.history && window.history.replaceState) {
           window.history.replaceState(null, "", group === "" ? window.location.pathname : "#show-" + group);
         }
@@ -122,7 +142,24 @@
     });
   }
 
+  function setUpRowFilter() {
+    Array.prototype.forEach.call(document.querySelectorAll("div.row-filter[data-row-filter-table]"), function (box) {
+      var table = document.getElementById(box.getAttribute("data-row-filter-table"));
+      var input = box.querySelector("input");
+      if (!table || !table.tBodies[0] || !input) { return; }
+      var view = tableView(table);
+      view.counts.push(box.querySelector(".row-filter-count"));
+      input.addEventListener("input", function () {
+        view.words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        refresh(view);
+      });
+      refresh(view);
+      box.hidden = false;
+    });
+  }
+
   setUpSearch();
   setUpSorting();
   setUpFilters();
+  setUpRowFilter();
 }());
