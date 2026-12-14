@@ -28,6 +28,7 @@
         "accounts": {
           "level": "research",
           "text": "Besu's hegota-devnet-0 branch follows [[std:eip-8141]]'s leanSPHINCS verifier (pull request merged 11 Dec 2026, \"a devnet-only EIP change\") [[PL-004]]; the latest release is 26.11.3 (27 Nov 2026) [[PL-006]]. Today keys are secp256k1, or secp256r1 on a private network configured for it [[PL-002]]",
+          "short": "A devnet-only branch follows Ethereum's leanSPHINCS verifier proposal; today keys are secp256k1 or secp256r1.",
           "refs": [
             "PL-004",
             "PL-006",
@@ -37,6 +38,7 @@
         "consensus": {
           "level": "none",
           "text": "QBFT {{validator|validators}} sign each block with their node key [[PL-003]], on the network's curve, secp256k1 or secp256r1 [[PL-002]]. Besu's code for Ethereum's post-quantum key registration of validators and builders ([[std:eip-8483]]) keeps the no-op request coordinator on proof-of-authority chains without the system contract addresses [[PL-005]]. No post-quantum plan for QBFT or IBFT 2.0 found (searched 2026-12-12)",
+          "short": "QBFT validators sign blocks with secp256k1 or secp256r1 node keys; no post-quantum plan for QBFT or IBFT 2.0.",
           "refs": [
             "PL-003",
             "PL-002",
@@ -88,6 +90,7 @@
         "accounts": {
           "level": "none",
           "text": "Open-source Corda 4.15 supports four signature schemes, RSA, {{ecdsa|ECDSA}} on secp256k1 and on P-256, and Ed25519 (the default), plus composite keys built from them [[PL-007]]; SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-009]], was removed in April 2024, from Corda 4.12 on [[PL-008]]. No post-quantum signing plan found (searched 2026-12-12)",
+          "short": "Corda 4.15 signs with RSA, ECDSA or Ed25519; experimental SPHINCS-256 removed from 4.12 on; no post-quantum plan.",
           "refs": [
             "PL-007",
             "PL-009",
@@ -97,6 +100,7 @@
         "consensus": {
           "level": "none",
           "text": "Corda's Crypto object lists every signature scheme Corda supports: RSA, {{ecdsa|ECDSA}} on secp256k1 and P-256, Ed25519, and composite keys [[PL-007]]; the post-quantum algorithms were removed in April 2024 [[PL-008]]. No post-quantum plan for notary signatures found (searched 2026-12-12)",
+          "short": "Notaries use RSA, ECDSA or Ed25519; post-quantum algorithms removed in April 2024; no post-quantum plan.",
           "refs": [
             "PL-007",
             "PL-008"

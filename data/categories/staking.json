@@ -44,6 +44,7 @@
         "protocol": {
           "level": "planned",
           "text": "Lido contributors are preparing all required onchain protocol updates to support post-quantum validators; adapting quickly to new post-quantum standards is one of the main goals of the proposed DAO direction for 2027. No scheme or date named for Lido's own contracts [[SK-001]].",
+          "short": "Lido contributors are preparing the onchain protocol updates for post-quantum validators; no scheme or date for Lido's contracts.",
           "refs": [
             "SK-001"
           ]
@@ -51,6 +52,7 @@
         "staked": {
           "level": "planned",
           "text": "Lido contributors are preparing to transition Lido validators to post-quantum signatures as soon as possible, and give node operators support and guidance; Lido's validators are being consolidated, curated ones fully by Q1 2027, which offsets much of the overhead of larger post-quantum signatures [[SK-001]]. Validator signing keys are {{bls|BLS12-381}} keys today [[SK-002]].",
+          "short": "Preparing to move validators to post-quantum signatures as soon as possible; curated validators consolidated by Q1 2027.",
           "refs": [
             "SK-001",
             "SK-002"
@@ -63,7 +65,7 @@
       ],
       "params": "No scheme of its own named; Lido contributors say Ethereum's choice of hash-based signatures for the consensus layer was the right one.",
       "milestone": {
-        "text": "Consolidation of curated validators fully completed in Q1 2027, which offsets much of the overhead of larger post-quantum signatures; no date for post-quantum keys [[SK-001]]",
+        "text": "Q1 2027: consolidation of curated validators fully completed, which offsets much of the overhead of larger post-quantum signatures; no date for post-quantum keys [[SK-001]]",
         "date": "2027-03",
         "refs": [
           "SK-001"
@@ -83,7 +85,7 @@
           ]
         },
         {
-          "text": "Distributed validator technology (DVT) with post-quantum signatures is still an open research problem; Lido contributors are researching it with the Ethereum Foundation's post-quantum team and DVT providers [[SK-001]]. Lido's Simple DVT module is a second Node Operators Registry [[SK-018]] whose validators are run by distributed-validator clusters (see the SSV and Obol rows).",
+          "text": "Distributed validator technology (DVT) with post-quantum signatures is still an open research problem; Lido contributors are researching it with the Ethereum Foundation's post-quantum team and DVT providers [[SK-001]]. Lido's Simple DVT module is a second Node Operators Registry [[SK-018]]; distributed validators are described on the SSV and Obol rows.",
           "refs": [
             "SK-001",
             "SK-018"
@@ -96,10 +98,18 @@
           ]
         },
         {
-          "text": "stETH's permit accepts a secp256k1 signature or an [[std:erc-1271]] smart-account signature [[SK-019]]. Because the deposit security module checks guardians through [[std:erc-1271]] [[SK-020]], each guardian could move to a contract that verifies another scheme without a change to the module; today every guardian signs with an ECDSA key.",
+          "text": "stETH's permit takes a fixed 65-byte (v, r, s) signature: {{ecdsa}} for an ordinary account, or the same 65 bytes passed to a {{smart-account|smart account}}'s [[std:erc-1271]] check [[SK-077]] [[SK-019]]. That is too short for a post-quantum signature, so a post-quantum account could only approve on-chain first, which a permit is meant to avoid.",
           "refs": [
-            "SK-019",
-            "SK-020"
+            "SK-077",
+            "SK-019"
+          ]
+        },
+        {
+          "text": "The deposit security module checks guardians through [[std:erc-1271]] [[SK-020]], with signatures of any length; one guardian's signature can pause deposits or unvet keys, while a deposit needs a quorum of guardians [[SK-080]]. Lido's deployment manifest lists delegation contracts for its guardian operators, each with an owner, a delegate address and a cooldown of 172,800 seconds (2 days) [[SK-079]]. Each guardian could move to a contract that verifies a post-quantum scheme without a change to the module, but its check would run in every deposit: about 1.2 million gas plus about 0.5 million of calldata for {{ml-dsa|ML-DSA}}-65 with a Solidity verifier, against 17,000 gas with the precompile of the draft [[std:eip-8051]].",
+          "refs": [
+            "SK-020",
+            "SK-080",
+            "SK-079"
           ]
         }
       ],
@@ -126,7 +136,8 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "Each service (AVS) picks ECDSA or {{bn254}} keys for an operator set [[SK-015]]; EigenLayer's contracts verify either secp256k1 ECDSA certificates or aggregate {{bls|BLS}} certificates on BN254 [[SK-013]] [[SK-014]], and its middleware checks BN254 aggregate signatures [[SK-003]]. No EigenLayer post-quantum plan found (searched 2026-12-14)",
+          "text": "Each service (AVS) picks ECDSA or {{bn254}} keys for an operator set, once and for good [[SK-015]]; EigenLayer's contracts verify either secp256k1 ECDSA certificates or aggregate {{bls|BLS}} certificates on BN254 [[SK-013]] [[SK-014]], and its middleware checks BN254 aggregate signatures [[SK-003]]. No EigenLayer post-quantum plan found (searched 2026-12-14)",
+          "short": "Services choose ECDSA or {{bn254}} keys per operator set; contracts verify ECDSA and BN254 certificates; no post-quantum plan.",
           "refs": [
             "SK-015",
             "SK-013",
@@ -159,16 +170,21 @@
           ]
         },
         {
-          "text": "An operator set's certificates are 65-byte secp256k1 {{ecdsa}} signatures, recovered with ecrecover; the verifier does not accept smart-contract signatures [[SK-013]]. ECDSA operator sets still rely on operator tables that are accepted only under a root signed with {{bn254}} by EigenLayer's Generator operator set [[SK-017]], so they inherit the BN254 dependency.",
+          "text": "An operator set's certificates are 65-byte secp256k1 {{ecdsa}} signatures, recovered with ecrecover; the verifier does not accept smart-contract signatures [[SK-013]]. ECDSA certificates checked by EigenLayer's own verifier rely on operator tables accepted only under a root that EigenLayer's Generator operator set signs with {{bn254}} [[SK-017]], so they inherit the BN254 dependency, a curve the Ethereum Foundation says should be treated as insecure even against classical attackers [[BR-001]]. The updater's owner can replace the Generator, and only its pauser can disable a root [[SK-081]]; a service can instead check ECDSA operators in its own contracts, as the unaudited ECDSAStakeRegistry of EigenLayer's middleware does [[SK-084]].",
           "refs": [
             "SK-013",
-            "SK-017"
+            "SK-017",
+            "BR-001",
+            "SK-081",
+            "SK-084"
           ]
         },
         {
-          "text": "Signatures on EigenLayer's core actions (registering to a service, depositing by signature, approving a delegation) are checked with OpenZeppelin's SignatureChecker: secp256k1 ECDSA for a plain account, [[std:erc-1271]] for a {{smart-account|smart account}}, so a smart account could carry a post-quantum signature there; operator-set certificates have no such path [[SK-016]] [[SK-013]].",
+          "text": "Signatures on EigenLayer's core actions (the legacy registration to a service, depositing by signature, approving a delegation, registering an ECDSA signing key) are checked with OpenZeppelin's SignatureChecker: secp256k1 ECDSA for a plain account, [[std:erc-1271]] for a {{smart-account|smart account}}, so a smart account could carry a post-quantum signature there; operator-set certificates have no such path [[SK-016]] [[SK-082]] [[SK-083]] [[SK-013]].",
           "refs": [
             "SK-016",
+            "SK-082",
+            "SK-083",
             "SK-013"
           ]
         },
@@ -196,6 +212,7 @@
         "protocol": {
           "level": "none",
           "text": "Finality providers vote with extractable one-time signatures (EOTS), a {{schnorr}} variant on secp256k1 [[SK-007]] [[SK-012]] [[SK-011]]; Babylon Genesis validators sign each epoch's last block with {{bls|BLS12-381}} signatures, aggregated into checkpoints [[SK-008]] [[SK-009]]. No Babylon post-quantum plan found (searched 2026-12-12)",
+          "short": "Finality providers sign with EOTS, a {{schnorr}} variant; validators sign checkpoints with {{bls|BLS12-381}}; no post-quantum plan.",
           "refs": [
             "SK-007",
             "SK-012",
@@ -207,6 +224,7 @@
         "staked": {
           "level": "none",
           "text": "Staked bitcoin sits in Taproot outputs spent only through scripts: a timelock path with the staker's {{schnorr}} signature, or unbonding and slashing paths that also need a quorum of covenant-committee signatures and, for slashing, the finality provider's [[SK-006]]. No Babylon plan for post-quantum staking scripts found (searched 2026-12-12)",
+          "short": "Staked bitcoin sits in Taproot scripts needing the staker's {{schnorr}} signature or covenant-committee signatures; no post-quantum plan.",
           "refs": [
             "SK-006"
           ]
@@ -218,10 +236,11 @@
         "bls12-381"
       ],
       "milestone": {
-        "text": "No post-quantum milestone found (searched 2026-12-14); a forum proposal (17 Nov 2026) suggests sunsetting Bitcoin staking by the end of 2026 [[SK-010]], and Babylon's code holds an unreleased v5 upgrade that turns finality off and blocks new stakes, while existing stakes can still unbond [[SK-022]] (read 14 Dec 2026)",
+        "text": "No post-quantum milestone found (searched 2026-12-14); a forum proposal (17 Nov 2026) suggests sunsetting Bitcoin staking by the end of 2026 [[SK-010]], and Babylon's code holds an unreleased v5 upgrade that turns finality off and blocks new stakes, while existing stakes can still unbond [[SK-022]] [[SK-095]] (read 14 Dec 2026)",
         "refs": [
           "SK-010",
-          "SK-022"
+          "SK-022",
+          "SK-095"
         ]
       },
       "details": [
@@ -261,9 +280,10 @@
           ]
         },
         {
-          "text": "On 14 Dec 2026 Babylon's staking API reported about 4,070 BTC in active stakes [[SK-021]]. Media reported a fall in active stakes from about 41,600 BTC on 25 Nov to 5,401 BTC on 3 Dec 2026 [[SK-038]].",
+          "text": "On 14 Dec 2026 Babylon's staking API reported about 4,070 BTC in active stakes [[SK-021]]. Media reported a fall in active stakes from about 41,600 BTC on 25 Nov to 6,081 BTC at midnight UTC on 3 Dec 2026, and about 5,400 BTC later that day [[SK-096]] [[SK-038]].",
           "refs": [
             "SK-021",
+            "SK-096",
             "SK-038"
           ]
         }
@@ -279,6 +299,7 @@
         "protocol": {
           "level": "none",
           "text": "Operators register RSA-2048 public keys; each validator's key shares are encrypted to them [[SK-024]] and published in the network contract's registration events [[SK-023]]. No SSV post-quantum plan found (searched 2026-12-14)",
+          "short": "Validator key shares are published on-chain, encrypted to operators' RSA-2048 keys; no post-quantum plan.",
           "refs": [
             "SK-024",
             "SK-023"
@@ -287,6 +308,7 @@
         "staked": {
           "level": "none",
           "text": "A validator's {{bls|BLS12-381}} key is split into shares held by a cluster of operators, who sign by threshold [[SK-025]]. No SSV plan for post-quantum validator keys found (searched 2026-12-14)",
+          "short": "Each {{bls|BLS12-381}} validator key is split into shares that operators sign with by threshold; no post-quantum plan.",
           "refs": [
             "SK-025"
           ]
@@ -303,9 +325,15 @@
       },
       "details": [
         {
-          "text": "SSV publishes each validator's key shares on-chain, encrypted to its operators' RSA-2048 keys with PKCS#1 v1.5 padding [[SK-023]] [[SK-024]]. For today's BLS keys this adds no exposure, since a quantum computer could derive each key from its public key anyway; post-quantum keys shared the same way would need post-quantum encryption first, or they could be recorded now and decrypted later ({{hndl}}).",
+          "text": "SSV publishes each validator's key shares on-chain, encrypted to its operators' RSA-2048 keys with PKCS#1 v1.5 padding, all of a validator's shares in one event [[SK-023]] [[SK-024]]. For today's BLS keys this adds no exposure, since a quantum computer could derive each key from its public key anyway; post-quantum key material distributed the same way would need post-quantum encryption first, or they could be recorded now and decrypted later ({{hndl}}).",
           "refs": [
             "SK-023",
+            "SK-024"
+          ]
+        },
+        {
+          "text": "The RSA keys listed with today's signatures are the operators' encryption keys for key shares [[SK-024]]; whether SSV nodes also sign messages with them was not read.",
+          "refs": [
             "SK-024"
           ]
         }
@@ -326,16 +354,19 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "Cluster operators identify with secp256k1 keys [[SK-027]] and sign the cluster definition with EIP-712 signatures [[SK-028]]; validator keys are created by a FROST distributed key generation [[SK-029]]. No Obol post-quantum plan for these keys found (searched 2026-12-14)",
+          "text": "Cluster operators identify with secp256k1 keys [[SK-027]] and sign the cluster definition with EIP-712 signatures [[SK-028]]; validator keys are created by a distributed key generation, FROST by default [[SK-029]] [[SK-097]]. No Obol post-quantum plan for these keys found (searched 2026-12-14)",
+          "short": "Operators use secp256k1 keys and EIP-712 signatures; validator keys come from a distributed key generation; no post-quantum plan.",
           "refs": [
             "SK-027",
             "SK-028",
-            "SK-029"
+            "SK-029",
+            "SK-097"
           ]
         },
         "staked": {
           "level": "research",
           "text": "Validators' {{bls|BLS12-381}} keys are split into threshold shares [[SK-026]]. Obol researches distributed validators for post-quantum Ethereum: k-of-n multisignatures in which each operator keeps its own {{xmss}} key, checked inside the planned signature-aggregation proofs; Obol calls it its most promising work, with aggregation still open [[SK-030]] [[SK-031]].",
+          "short": "Threshold BLS today; Obol researches k-of-n {{xmss}} multisignatures checked in Ethereum's planned aggregation proofs.",
           "refs": [
             "SK-026",
             "SK-030",
@@ -392,9 +423,11 @@
         },
         "staked": {
           "level": "none",
-          "text": "Node operators run the validators; each validator's withdrawal credentials point to the operator's megapool contract (0x01) [[SK-032]]. No Rocket Pool plan for post-quantum validator keys found (searched 2026-12-14)",
+          "text": "Node operators run the validators; their withdrawal credentials (0x01) point to the operator's megapool contract for new validators [[SK-032]] and to the validator's own minipool contract for older ones [[SK-087]]. No Rocket Pool plan for post-quantum validator keys found (searched 2026-12-14)",
+          "short": "Withdrawal credentials point to a megapool or, for older validators, a minipool contract; no post-quantum plan.",
           "refs": [
-            "SK-032"
+            "SK-032",
+            "SK-087"
           ]
         }
       },
@@ -423,8 +456,10 @@
         },
         "staked": {
           "level": "none",
-          "text": "Validators' withdrawal credentials (0x02) point to the node's EigenLayer EigenPod, or to the ether.fi node contract when it has none [[SK-036]] (see EigenLayer's row). No ether.fi plan for post-quantum validator keys found (searched 2026-12-14)",
+          "text": "New validators' withdrawal credentials (0x02) point to the node's EigenLayer EigenPod, or to the ether.fi node contract when it has none [[SK-089]] [[SK-036]]; validators created before the 0x02 format use 0x01 (see EigenLayer's row). No ether.fi plan for post-quantum validator keys found (searched 2026-12-14)",
+          "short": "New validators' 0x02 credentials point to an EigenPod or the ether.fi node; older ones use 0x01; no plan.",
           "refs": [
+            "SK-089",
             "SK-036"
           ]
         }
@@ -461,7 +496,8 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "cbETH's permit and transfer authorizations accept only secp256k1 {{ecdsa|ECDSA}} signatures [[SK-063]]; an oracle account sets the exchange rate [[SK-060]], and Coinbase controls every role of the token [[SK-062]]. No Coinbase post-quantum plan for cbETH found (searched 2026-12-14)",
+          "text": "cbETH's permit and transfer authorizations accept only secp256k1 {{ecdsa|ECDSA}} signatures [[SK-063]]; an oracle account sets the exchange rate [[SK-060]], and Coinbase's 2023 design document says Coinbase controls all of the token's roles [[SK-062]]. No Coinbase post-quantum plan for cbETH found (searched 2026-12-14)",
+          "short": "Permits accept only {{ecdsa|ECDSA}}; an oracle sets the rate; Coinbase's design document gives it all roles; no plan.",
           "refs": [
             "SK-063",
             "SK-060",
@@ -471,6 +507,7 @@
         "staked": {
           "level": "none",
           "text": "cbETH wraps ETH staked through Coinbase, at an exchange rate set off-chain [[SK-061]]; the validators are Coinbase's. No Coinbase plan for post-quantum validator keys found (searched 2026-12-14)",
+          "short": "ETH staked through Coinbase at an exchange rate set off-chain, on Coinbase's validators; no post-quantum plan.",
           "refs": [
             "SK-061"
           ]
@@ -486,7 +523,7 @@
       },
       "details": [
         {
-          "text": "cbETH is built on Centre's FiatToken contract: its permit and transfer authorizations recover the signer with ecrecover, so a smart account cannot sign them [[SK-063]] [[SK-061]].",
+          "text": "cbETH is built on Centre's FiatToken contract, version 2.1, which has no [[std:erc-1271]] path: its permit and transfer authorizations recover the signer with ecrecover, so a smart account cannot sign them [[SK-063]] [[SK-061]].",
           "refs": [
             "SK-063",
             "SK-061"
@@ -503,7 +540,8 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "wBETH runs on the same FiatToken base as cbETH: its permit accepts only secp256k1 {{ecdsa|ECDSA}} signatures; an oracle account sets the exchange rate and an operator account moves the deposited ETH [[SK-064]]. No Binance post-quantum plan for wBETH found (searched 2026-12-14)",
+          "text": "wBETH runs on the same FiatToken 2.1 base as cbETH: its permit accepts only secp256k1 {{ecdsa|ECDSA}} signatures; an oracle account sets the exchange rate and an operator account moves the deposited ETH [[SK-064]]. No Binance post-quantum plan for wBETH found (searched 2026-12-14)",
+          "short": "FiatToken 2.1 base: permits accept only {{ecdsa|ECDSA}}; oracle and operator accounts run it; no post-quantum plan.",
           "refs": [
             "SK-064"
           ]
@@ -511,6 +549,7 @@
         "staked": {
           "level": "none",
           "text": "The operator account moves deposited ETH to a staking address that the token's owner sets [[SK-064]]; the validators are Binance's. No Binance plan for post-quantum validator keys found (searched 2026-12-14)",
+          "short": "An operator account moves deposited ETH to a staking address the owner sets; Binance's validators; no plan.",
           "refs": [
             "SK-064"
           ]
@@ -536,6 +575,7 @@
         "protocol": {
           "level": "none",
           "text": "JitoSOL runs Solana's SPL Stake Pool program, whose upgrade keys a committee of Solana staking participants holds [[SK-065]]; the pool's manager and staker must sign their changes [[SK-066]] [[SK-067]]. No Jito post-quantum plan found (searched 2026-12-14)",
+          "short": "SPL Stake Pool program, upgraded by a committee; the pool's manager and staker sign changes; no post-quantum plan.",
           "refs": [
             "SK-065",
             "SK-066",
@@ -545,6 +585,7 @@
         "staked": {
           "level": "none",
           "text": "The pool delegates SOL to validators through stake accounts; the stake accounts and validator vote keys follow Solana's own migration (see Solana on the Blockchains page). No Jito plan found [[SK-065]] (searched 2026-12-14)",
+          "short": "Stake accounts and vote keys follow Solana's own migration; no Jito plan.",
           "refs": [
             "SK-065"
           ]
@@ -577,16 +618,19 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "Marinade's program is run by an admin, a validator-manager and a pause authority, all Solana addresses with Ed25519 signers [[SK-068]] [[SK-069]]. No Marinade post-quantum plan found [[SK-070]] (searched 2026-12-14)",
+          "text": "Marinade's program is run by an admin, a validator-manager and a pause authority, all Solana addresses with Ed25519 signers [[SK-068]] [[SK-069]], and upgraded by a multisig [[SK-092]]. No Marinade post-quantum plan found [[SK-070]] (searched 2026-12-14)",
+          "short": "Admin, validator-manager and pause authorities with Ed25519 signers, upgraded by a multisig; no post-quantum plan.",
           "refs": [
             "SK-068",
             "SK-069",
+            "SK-092",
             "SK-070"
           ]
         },
         "staked": {
           "level": "none",
           "text": "Marinade delegates SOL to validators through stake accounts; the stake accounts and validator vote keys follow Solana's own migration (see Solana on the Blockchains page). No Marinade plan found [[SK-070]] (searched 2026-12-14)",
+          "short": "Stake accounts and vote keys follow Solana's own migration; no Marinade plan.",
           "refs": [
             "SK-070"
           ]
@@ -606,6 +650,12 @@
           "refs": [
             "SK-068"
           ]
+        },
+        {
+          "text": "The program's upgrade authority is a multisig program-derived address, so nobody holds a key that can upgrade it alone; the multisig can replace every rule of the program [[SK-092]].",
+          "refs": [
+            "SK-092"
+          ]
         }
       ],
       "as_of": "2026-12-14"
@@ -618,9 +668,12 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "Operators' signed opt-ins to networks and vaults are checked as secp256k1 {{ecdsa|ECDSA}} or [[std:erc-1271]] signatures [[SK-071]]; each network checks its operators' work in its own middleware, outside the core contracts. No Symbiotic post-quantum plan found (searched 2026-12-14)",
+          "text": "Operators' signed opt-ins to networks and vaults are checked as secp256k1 {{ecdsa|ECDSA}} or [[std:erc-1271]] signatures [[SK-071]]; each network registers its own middleware contract, which alone can slash its operators, and the core contracts leave the checking of their work to it [[SK-090]] [[SK-091]]. No Symbiotic post-quantum plan found (searched 2026-12-14)",
+          "short": "Opt-ins checked as {{ecdsa|ECDSA}} or smart-account signatures; each network's own middleware checks operators; no post-quantum plan.",
           "refs": [
-            "SK-071"
+            "SK-071",
+            "SK-090",
+            "SK-091"
           ]
         },
         "staked": {
@@ -650,16 +703,19 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "LBTC is minted against deposits notarized by Lombard's Security Consortium: the contract accepts weighted secp256k1 {{ecdsa|ECDSA}} signatures of its validators [[SK-073]], and a new validator set needs the current one's signatures [[SK-074]]; LBTC's permit is OpenZeppelin's (ECDSA) [[SK-075]]. No Lombard post-quantum plan found (searched 2026-12-14)",
+          "text": "LBTC is minted against deposits notarized by Lombard's Security Consortium: the contract accepts weighted secp256k1 {{ecdsa|ECDSA}} signatures of its validators [[SK-073]], and a new validator set needs the current one's signatures [[SK-074]], but the owner sets the first set and the contract is upgradeable [[SK-093]]; LBTC's permit is OpenZeppelin's (ECDSA) [[SK-075]]. No Lombard post-quantum plan found (searched 2026-12-14)",
+          "short": "Weighted {{ecdsa|ECDSA}} signatures of consortium validators mint LBTC in an upgradeable contract; ECDSA permit; no post-quantum plan.",
           "refs": [
             "SK-073",
             "SK-074",
+            "SK-093",
             "SK-075"
           ]
         },
         "staked": {
           "level": "none",
           "text": "The bitcoin backing LBTC is held partly in the Security Consortium's custody and partly at Anchorage Digital Bank and Kraken Institutional for a covered-call strategy [[SK-076]]. No Lombard plan for post-quantum Bitcoin custody found (searched 2026-12-14)",
+          "short": "LBTC's bitcoin sits with the Security Consortium and partly at Anchorage and Kraken; no post-quantum plan.",
           "refs": [
             "SK-076"
           ]
@@ -673,19 +729,29 @@
         "text": "No published milestone found (searched 2026-12-14)",
         "refs": []
       },
-      "details": [],
+      "details": [
+        {
+          "text": "The validator-set check does not reject a key listed twice, which would then count twice [[SK-094]]; only the current set, or the owner for the first set, can install a set, so this is a trust point rather than an outside attack [[SK-074]] [[SK-093]].",
+          "refs": [
+            "SK-094",
+            "SK-074",
+            "SK-093"
+          ]
+        }
+      ],
       "as_of": "2026-12-14"
     }
   ],
   "gaps": [
     {
-      "text": "None of the 3 staking and restaking protocols here uses post-quantum keys yet. Lido describes protocol and validator preparation without a date for post-quantum keys [[SK-001]]; no EigenLayer or Babylon plan was found (searched 2026-12-12).",
+      "text": "None of the 13 staking and restaking protocols here uses post-quantum keys yet. Lido describes protocol and validator preparation without a date for post-quantum keys [[SK-001]], and Obol is researching post-quantum distributed validators [[SK-030]]; no plan was found for the other 11 (searched 2026-12-14).",
       "refs": [
-        "SK-001"
+        "SK-001",
+        "SK-030"
       ]
     },
     {
-      "text": "EigenLayer's middleware checks operators' aggregate {{bls|BLS}} signatures on {{bn254}} [[SK-003]], and its multichain operator tables are accepted only under a root confirmed by a BN254 certificate [[SK-017]], a curve the Ethereum Foundation says \"should now be treated as insecure, including against classical, non-quantum attackers\" [[BR-001]]. No EigenLayer statement on BN254 was found (searched 2026-12-14).",
+      "text": "EigenLayer's middleware checks operators' aggregate {{bls|BLS}} signatures on {{bn254}} [[SK-003]], and the operator tables behind the certificates its own verifiers check are accepted only under a root confirmed by a BN254 certificate [[SK-017]], a curve the Ethereum Foundation says \"should now be treated as insecure, including against classical, non-quantum attackers\" [[BR-001]]. No EigenLayer statement on BN254 was found (searched 2026-12-14).",
       "refs": [
         "SK-003",
         "SK-017",
@@ -693,39 +759,50 @@
       ]
     },
     {
-      "text": "Distributed validators split each validator's {{bls|BLS12-381}} key into shares held by several operators and combine their partial signatures, which relies on a property of BLS signatures (linearity) that hash-based signatures lack; no post-quantum threshold signature has been standardised yet [[SK-026]] [[SK-001]]. Obol is researching k-of-n multisignatures in which each operator keeps its own {{xmss}} key and the group is checked inside Ethereum's planned signature-aggregation proofs, which Ethereum would have to accept [[SK-030]] [[SK-031]]. Bridges whose signers share one threshold key face a similar gap (see the Cross-chain bridges page).",
+      "text": "Distributed validators split each validator's {{bls|BLS12-381}} key into shares held by several operators and combine their partial signatures, which relies on a property of BLS signatures (linearity) that hash-based signatures lack [[SK-026]]. No post-quantum threshold signature has been standardised yet: NIST's call for threshold schemes, published in January 2026, plans an initial report around 2027 [[CU-043]] [[CU-044]]. Obol is researching k-of-n multisignatures in which each operator keeps its own {{xmss}} key and the group is checked inside Ethereum's planned signature-aggregation proofs, which Ethereum would have to accept [[SK-030]] [[SK-031]]; bridges whose signers share one threshold key face a similar gap (see the Cross-chain bridges page).",
       "refs": [
         "SK-026",
-        "SK-001",
+        "CU-043",
+        "CU-044",
         "SK-030",
         "SK-031"
       ]
     },
     {
-      "text": "Ethereum validator keys cannot be changed in place. Under Ethereum's draft migration plan (see Ethereum's row), each validator's withdrawal address registers a post-quantum key before the switch, so a staking protocol's withdrawal contracts must be able to send that registration [[CH-138]]. Validators that do not register are exited at the switch.",
+      "text": "Ethereum validator keys cannot be changed in place. Under Ethereum's draft migration plan, each validator's withdrawal address must send a post-quantum key registration, with a proof that it holds that key, before the switch (described on Ethereum's row); validators that do not register are exited at the switch [[CH-138]]. None of the withdrawal contracts on this page can send it without an upgrade: Lido's withdrawal vault and EigenLayer's EigenPods send only withdrawal and consolidation requests [[SK-085]] [[SK-086]], Rocket Pool's megapools and minipools have no such call [[SK-032]] [[SK-087]], and ether.fi's nodes pay fees only for withdrawal and consolidation requests and forward other calls without ETH [[SK-088]].",
       "refs": [
-        "CH-138"
+        "CH-138",
+        "SK-085",
+        "SK-086",
+        "SK-032",
+        "SK-087",
+        "SK-088"
       ]
     },
     {
-      "text": "SSV publishes each validator's key shares on-chain, encrypted to its operators' RSA-2048 keys [[SK-023]] [[SK-024]]; a quantum computer able to break RSA could decrypt shares recorded today, so SSV would need post-quantum encryption before it distributes post-quantum keys this way.",
+      "text": "SSV publishes each validator's key shares on-chain, all in one event, encrypted to its operators' RSA-2048 keys [[SK-023]] [[SK-024]]; a quantum computer able to break RSA could decrypt shares recorded today, so SSV would need post-quantum encryption before it distributes post-quantum key material this way.",
       "refs": [
         "SK-023",
         "SK-024"
       ]
     },
     {
-      "text": "Validator keys can sit in remote signers such as Web3Signer and Dirk. With Ethereum's planned {{xmss}} keys, a key run on several machines or restored without its slashing-protection history can sign two messages at one leaf, which lets anyone forge signatures at that leaf (see Ethereum's row) [[CH-138]]. No post-quantum support was found in Web3Signer or Dirk (searched 2026-12-14).",
+      "text": "Validator keys can sit in remote signers such as Web3Signer and Dirk. With Ethereum's planned {{xmss}} keys, a key run on several machines or restored without its slashing-protection history can sign two messages at one leaf, which breaks that one-time key: others can then forge signatures at that leaf on further messages, possibly ones they choose (see Ethereum's row) [[CH-138]]. No post-quantum support was found in Web3Signer or Dirk (searched 2026-12-14).",
       "refs": [
         "CH-138"
       ]
     },
     {
-      "text": "Liquid staking tokens with a permit accept off-chain approvals signed with secp256k1 {{ecdsa}}: stETH also accepts [[std:erc-1271]] smart-account signatures [[SK-019]], while ether.fi's eETH and weETH check ECDSA only [[SK-034]] [[SK-035]].",
+      "text": "Liquid staking tokens with a permit accept off-chain approvals signed with secp256k1 {{ecdsa}} only: wstETH [[SK-078]], ether.fi's eETH and weETH [[SK-034]] [[SK-035]], cbETH and wBETH, whose FiatToken 2.1 base has no [[std:erc-1271]] path [[SK-063]] [[SK-064]], and LBTC [[SK-075]]. stETH passes its fixed 65-byte (v, r, s) signature to a smart account's [[std:erc-1271]] check [[SK-077]] [[SK-019]], too short for a post-quantum signature, so a post-quantum account would have to approve the digest on-chain beforehand.",
       "refs": [
-        "SK-019",
+        "SK-078",
         "SK-034",
-        "SK-035"
+        "SK-035",
+        "SK-063",
+        "SK-064",
+        "SK-075",
+        "SK-077",
+        "SK-019"
       ]
     }
   ],

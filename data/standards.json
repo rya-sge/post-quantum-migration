@@ -322,5 +322,11 @@
     "name": "RFC 10073",
     "url": "https://www.rfc-editor.org/rfc/rfc10073",
     "body": "IETF"
+  },
+  {
+    "id": "eip-8051",
+    "name": "EIP-8051",
+    "url": "https://eips.ethereum.org/EIPS/eip-8051",
+    "body": "Ethereum"
   }
 ]

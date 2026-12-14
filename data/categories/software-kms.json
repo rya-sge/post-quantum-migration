@@ -57,6 +57,7 @@
         "keys": {
           "level": "partly-live",
           "text": "Vault Enterprise offers {{ml-dsa}} (44, 65, 87) and {{slh-dsa}} (all 12 FIPS 205 sets) signing keys in Transit, plus hybrid keys pairing ML-DSA or SLH-DSA with {{ecdsa}} or Ed25519 (format not public) [[KM-004]] [[KM-001]]. The public Community code rejects these key types as Enterprise-only [[KM-002]]. ML-DSA shipped as experimental in 1.19 (March 2025), and Transit has no ML-{{kem}} key [[KM-005]] [[KM-004]].",
+          "short": "Vault Enterprise Transit offers {{ml-dsa}}, {{slh-dsa}} and hybrid signing keys; the Community code rejects them; no ML-KEM key.",
           "refs": [
             "KM-004",
             "KM-001",
@@ -67,6 +68,7 @@
         "certificates": {
           "level": "production",
           "text": "Since Vault 2.2.0 (15 Oct 2026), the PKI engine issues pure ML-DSA-44, -65 and -87 X.509 certificates, not composite ones [[KM-008]] [[KM-006]]. Root, intermediate and key generation accept key_type ml-dsa [[KM-009]] [[KM-012]].",
+          "short": "Since Vault 2.2.0 (15 Oct 2026), PKI issues pure ML-DSA-44, -65 and -87 X.509 certificates.",
           "refs": [
             "KM-008",
             "KM-006",
@@ -77,6 +79,7 @@
         "transport": {
           "level": "production",
           "text": "TLS 1.3 listeners use the hybrid X25519MLKEM768 key exchange ([[std:draft-ietf-tls-ecdhe-mlkem]]) when the client supports it, otherwise a classical group; no configuration is needed [[KM-010]]. The changelog records it from 1.19.4 and 1.20.0 (May and June 2025) [[KM-001]]. This protects session confidentiality against {{hndl|harvest now, decrypt later}}; server authentication still rests on the listener certificate.",
+          "short": "TLS 1.3 listeners use hybrid X25519MLKEM768 when the client supports it; authentication still rests on the certificate.",
           "refs": [
             "KM-010",
             "KM-001"
@@ -90,7 +93,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "ML-DSA X.509 certificates in PKI, Vault 2.2.0, 15 Oct 2026 [[KM-008]]",
+        "text": "15 Oct 2026: ML-DSA X.509 certificates in PKI, Vault 2.2.0 [[KM-008]]",
         "date": "2026-10-15",
         "refs": [
           "KM-008"
@@ -202,6 +205,7 @@
         "keys": {
           "level": "partly-live",
           "text": "OpenBao 2.7.0 (23 Sep 2026) adds {{ml-dsa}}-44, -65 and -87 keys to Transit, with key import, export and pure ML-DSA signing, including external-mu (pre-hashed) signing [[KM-014]] [[KM-022]] [[KM-026]]. Transit has no ML-{{kem}} encryption: the RFC \"ML-KEM for Transit\" is accepted but not landed [[KM-017]] [[KM-018]].",
+          "short": "OpenBao 2.7.0 adds {{ml-dsa}}-44, -65 and -87 Transit keys; no ML-KEM encryption yet.",
           "refs": [
             "KM-014",
             "KM-022",
@@ -213,6 +217,7 @@
         "certificates": {
           "level": "production",
           "text": "OpenBao 2.7.0 supports pure ML-DSA for all PKI CA, CSR and leaf certificate actions [[KM-014]]. Certificate authentication accepts ML-DSA CA and leaf certificates [[KM-016]] [[KM-015]]. OCSP does not work for ML-DSA issuers, because Go's OCSP code does not support ML-DSA [[KM-014]].",
+          "short": "OpenBao 2.7.0 supports pure ML-DSA for all PKI certificate actions; OCSP does not work for ML-DSA issuers.",
           "refs": [
             "KM-014",
             "KM-016",
@@ -222,6 +227,7 @@
         "transport": {
           "level": "production",
           "text": "Since 2.7.0, tls_key_exchange_preferences lets operators restrict listeners to post-quantum groups: the hybrids X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 ([[std:draft-ietf-tls-ecdhe-mlkem]]) and pure MLKEM1024 [[KM-014]] [[KM-024]]. The docs say Go prefers these groups when both sides support them [[KM-019]]. Listeners also accept ML-DSA certificates, so authentication can be post-quantum too [[KM-014]].",
+          "short": "Since 2.7.0, listeners can be limited to post-quantum groups, hybrid or pure ML-KEM, and accept ML-DSA certificates.",
           "refs": [
             "KM-014",
             "KM-024",
@@ -331,6 +337,7 @@
         "certificates": {
           "level": "live",
           "text": "Keyfactor's EJBCA 9.6 docs list CA signatures with {{ml-dsa}} (ML-DSA-44, -65 and -87, from 9.1), {{slh-dsa}} (SHA2 and SHAKE sets, from 9.3), LMS/HSS, and {{fn-dsa|Falcon}}-512 and -1024 (from 8.1), the last \"only valid for non-production use\"; XMSS is named without parameter sets [[KM-027]]. Composite keys pair RSA, {{ecdsa}} or EdDSA with ML-DSA, and client certificates can carry ML-KEM-512 or ML-KEM-1024 keys [[KM-027]].",
+          "short": "EJBCA 9.6 lists CA signatures with {{ml-dsa}}, {{slh-dsa}}, LMS/HSS and {{fn-dsa|Falcon}} (non-production), plus composite keys.",
           "refs": [
             "KM-027"
           ]
@@ -437,6 +444,7 @@
         "certificates": {
           "level": "planned",
           "text": "The main branch adds {{ml-dsa}} (FIPS 204) keys when step-ca is built with Go 1.27 or newer; JWK, JWS and JWT flows do not support them yet [[KM-028]] [[KM-029]]. No release includes it: the latest is v0.30.2 (22 Mar 2026) [[KM-028]].",
+          "short": "The main branch adds {{ml-dsa}} keys with Go 1.27 or newer; no release includes it yet.",
           "refs": [
             "KM-028",
             "KM-029"
@@ -445,6 +453,7 @@
         "transport": {
           "level": "testing",
           "text": "smallstep said in April 2025 that step-ca releases after v0.28.3 can use the hybrid X25519MLKEM768 key exchange ({{ml-kem}} with X25519) in TLS 1.3, at first only with GODEBUG=tlsmlkem=1 until step-ca moved to Go 1.24, planned for August 2025 [[KM-030]]. This protects session confidentiality; server authentication still rests on the certificate.",
+          "short": "Since April 2025, step-ca can use hybrid X25519MLKEM768 in TLS 1.3, at first behind a GODEBUG setting.",
           "refs": [
             "KM-030"
           ]

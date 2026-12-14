@@ -29,6 +29,7 @@
         "infrastructure": {
           "level": "production",
           "text": "{{ml-kem}} and {{ml-dsa}} integrated in Luna firmware since v7.9 (Jul 2025) [[CU-011]]; [[std:fips-140-3]] Level 3 certificate #5450 (Luna T7, 29 Jul 2026) lists ML-DSA, ML-{{kem}} and LMS [[CU-013]] [[CU-012]].",
+          "short": "{{ml-kem}} and {{ml-dsa}} in Luna firmware since v7.9; FIPS 140-3 Level 3 certificate #5450.",
           "refs": [
             "CU-011",
             "CU-013",
@@ -49,7 +50,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "[[std:fips-140-3]] certificate #5450, 29 Jul 2026 [[CU-013]]",
+        "text": "29 Jul 2026: [[std:fips-140-3]] certificate #5450 [[CU-013]]",
         "date": "2026-07-29",
         "refs": [
           "CU-013"
@@ -107,6 +108,7 @@
         "infrastructure": {
           "level": "live",
           "text": "Quantum Protect firmware for the u.trust GP {{hsm}} Se-Series supports {{ml-kem}}, {{ml-dsa}}, LMS/HSS and {{xmss}}/XMSS-MT; {{slh-dsa}} is in progress [[CU-014]]. LMS, ML-{{kem}} and ML-DSA passed {{nist}} algorithm testing on 14 Oct 2025 [[CU-015]].",
+          "short": "Quantum Protect firmware supports {{ml-kem}}, {{ml-dsa}}, LMS/HSS and {{xmss}}; {{slh-dsa}} in progress.",
           "refs": [
             "CU-014",
             "CU-015"
@@ -275,6 +277,7 @@
         "infrastructure": {
           "level": "production",
           "text": "Primus {{hsm|HSMs}} offer {{ml-kem}}, {{ml-dsa}} and {{slh-dsa}}, plus the stateful hash-based HSS-LMS and {{xmss}}; Securosys says its certified firmware from v3.x supports post-quantum cryptography under Common Criteria or FIPS [[CU-025]]. ML-DSA-44, -65 and -87 keys can be used through OpenSSL's PKCS#11 provider [[CU-027]].",
+          "short": "Primus {{hsm|HSMs}} offer {{ml-kem}}, {{ml-dsa}}, {{slh-dsa}}, HSS-LMS and {{xmss}}, in certified firmware from v3.x.",
           "refs": [
             "CU-025",
             "CU-027"
@@ -296,7 +299,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "Primus HSM CyberVault series launched 19 Mar 2025 with support for the NIST-selected post-quantum algorithms [[CU-026]]",
+        "text": "19 Mar 2025: Primus HSM CyberVault series launched with support for the NIST-selected post-quantum algorithms [[CU-026]]",
         "date": "2025-03-19",
         "refs": [
           "CU-026"
@@ -369,6 +372,7 @@
         "infrastructure": {
           "level": "production",
           "text": "28 Mar 2025: Fortanix DSM 4.37 added the standard {{ml-dsa}} and {{ml-kem}} key types, replacing the earlier beta ones, and an {{xmss}} key type (SaaS first) [[CU-033]]. Its algorithm list also covers {{slh-dsa}} and LMS [[CU-034]].",
+          "short": "28 Mar 2025: DSM 4.37 added standard {{ml-dsa}} and {{ml-kem}} keys and {{xmss}}; {{slh-dsa}} and LMS also listed.",
           "refs": [
             "CU-033",
             "CU-034"
@@ -390,7 +394,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "DSM 4.37, 28 Mar 2025 [[CU-033]]",
+        "text": "28 Mar 2025: DSM 4.37 [[CU-033]]",
         "date": "2025-03-28",
         "refs": [
           "CU-033"
@@ -458,6 +462,7 @@
         "infrastructure": {
           "level": "live",
           "text": "11 Jun 2025: Futurex said its HSMs implement {{ml-dsa}} and {{ml-kem}}, with {{slh-dsa}} \"on the horizon\", and that its post-quantum-capable HSMs are PCI HSM validated; post-quantum functions can be enabled by an upgrade [[CU-035]].",
+          "short": "11 Jun 2025: its HSMs implement {{ml-dsa}} and {{ml-kem}}, enabled by an upgrade; {{slh-dsa}} \"on the horizon\".",
           "refs": [
             "CU-035"
           ]
@@ -476,7 +481,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "Announced 11 Jun 2025; SLH-DSA not dated [[CU-035]]",
+        "text": "11 Jun 2025: announced; SLH-DSA not dated [[CU-035]]",
         "date": "2025-06-11",
         "refs": [
           "CU-035"
@@ -531,6 +536,7 @@
         "infrastructure": {
           "level": "production",
           "text": "Crypto4A sells its QxHSM as a quantum-safe {{hsm}} built on its QASM module [[CU-037]]; NIST certificate #5497 ([[std:fips-140-3]] Level 3, active) for the QASM Cryptographic Module lists {{ml-dsa}}, {{ml-kem}}, {{slh-dsa}} and LMS [[CU-036]].",
+          "short": "QxHSM on the QASM module: FIPS 140-3 Level 3 certificate #5497 lists {{ml-dsa}}, {{ml-kem}}, {{slh-dsa}} and LMS.",
           "refs": [
             "CU-037",
             "CU-036"
@@ -609,6 +615,7 @@
         "infrastructure": {
           "level": "production",
           "text": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, held in [[std:fips-140-3]] Level 3 validated {{hsm|HSMs}} [[CU-017]]; {{ml-kem}} keys and CloudHSM ML-DSA support are documented [[CU-018]] [[CU-019]].",
+          "short": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, in FIPS 140-3 Level 3 HSMs.",
           "refs": [
             "CU-017",
             "CU-018",
@@ -628,7 +635,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "ML-DSA generally available, 13 Jun 2025 [[CU-017]]",
+        "text": "13 Jun 2025: ML-DSA generally available [[CU-017]]",
         "date": "2025-06-13",
         "refs": [
           "CU-017"
@@ -686,6 +693,7 @@
         "infrastructure": {
           "level": "production",
           "text": "Quantum-safe signatures ({{ml-dsa}}, {{slh-dsa}}) and {{kem|key encapsulation}} ({{ml-kem}}, and X-Wing, which combines ML-KEM-768 with X25519) generally available since 29 Jul 2026 [[CU-020]]. Google's algorithm list offers them only at the software protection level, not at the HSM, single-tenant HSM or external levels [[CU-021]].",
+          "short": "{{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and X-Wing generally available since 29 Jul 2026, at the software protection level only.",
           "refs": [
             "CU-020",
             "CU-021"
@@ -705,7 +713,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "Generally available, 29 Jul 2026 [[CU-020]]",
+        "text": "29 Jul 2026: generally available [[CU-020]]",
         "date": "2026-07-29",
         "refs": [
           "CU-020"
@@ -758,6 +766,7 @@
         "infrastructure": {
           "level": "planned",
           "text": "Microsoft's company-wide roadmap names \"key and secret management\" among its core services [[CU-023]] and targets post-quantum cryptography by 2029 [[CU-024]]; nothing specific to Key Vault is published, and its documentation lists RSA, EC and AES keys only [[CU-022]].",
+          "short": "Microsoft targets post-quantum cryptography by 2029; nothing specific to Key Vault, which lists RSA, EC and AES keys.",
           "refs": [
             "CU-023",
             "CU-024",
@@ -774,7 +783,7 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "Microsoft-wide post-quantum target: 2029 [[CU-024]]",
+        "text": "2029: Microsoft-wide post-quantum target [[CU-024]]",
         "date": "2029",
         "refs": [
           "CU-024"
@@ -800,6 +809,7 @@
         "infrastructure": {
           "level": "production",
           "text": "{{ml-dsa}} and {{ml-kem}} are listed on [[std:fips-140-3]] Level 3 certificate #5588 of the LS2 HSM Family module (16 Nov 2026) [[CU-058]], under algorithm validation A6877 (LS2-OQS-Crypto firmware, first validated 1 May 2025) [[CU-059]].",
+          "short": "{{ml-dsa}} and {{ml-kem}} on FIPS 140-3 Level 3 certificate #5588 of the LS2 HSM module (16 Nov 2026).",
           "refs": [
             "CU-058",
             "CU-059"
@@ -818,7 +828,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "[[std:fips-140-3]] certificate #5588, 16 Nov 2026 [[CU-058]]",
+        "text": "16 Nov 2026: [[std:fips-140-3]] certificate #5588 [[CU-058]]",
         "date": "2026-11-16",
         "refs": [
           "CU-058"
@@ -864,6 +874,7 @@
         "infrastructure": {
           "level": "production",
           "text": "Crypto Express 8S offers {{ml-kem}} and {{ml-dsa}} [[CU-061]]; IBM's CCA documentation lists ML-KEM and pure and pre-hash ML-DSA key types [[CU-062]], shipped in CCA 8.4 for the CEX8S on z17 and z16 [[CU-063]].",
+          "short": "Crypto Express 8S offers {{ml-kem}} and {{ml-dsa}}, shipped in CCA 8.4 on z17 and z16.",
           "refs": [
             "CU-061",
             "CU-062",
@@ -883,7 +894,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "ML-DSA and ML-KEM in CCA 8.4 for the CEX8S, 6 Nov 2025 [[CU-063]]",
+        "text": "6 Nov 2025: ML-DSA and ML-KEM in CCA 8.4 for the CEX8S [[CU-063]]",
         "date": "2025-11-06",
         "refs": [
           "CU-063"
@@ -934,6 +945,7 @@
         "infrastructure": {
           "level": "testing",
           "text": "A beta post-quantum module for its Cloud {{hsm}} (GVSM PQC version), sold only in the Chinese mainland, lists {{ml-kem}}, {{ml-dsa}}, {{slh-dsa}}, LMS and {{xmss}} [[CU-066]]; KMS documents ML-DSA-44/65/87 keys, which require this post-quantum module [[CU-067]].",
+          "short": "A beta post-quantum Cloud {{hsm}} module, Chinese mainland only, lists {{ml-kem}}, {{ml-dsa}}, {{slh-dsa}}, LMS and {{xmss}}.",
           "refs": [
             "CU-066",
             "CU-067"
@@ -955,7 +967,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "GVSM PQC beta, page updated 15 Sep 2026 [[CU-066]]",
+        "text": "15 Sep 2026: page updated; GVSM PQC beta [[CU-066]]",
         "date": "2026-09-15",
         "refs": [
           "CU-066"
