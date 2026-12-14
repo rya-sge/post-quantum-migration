@@ -252,6 +252,154 @@
         {"text": "Security relies on validator and relayer signatures and settlement contracts that are classical today.", "refs": []}
       ],
       "as_of": "2026-12-09"
+    },
+    {
+      "id": "tbtc",
+      "name": "tBTC (Threshold Network)",
+      "url": "https://www.threshold.network",
+      "kind": "Threshold-signature wallets: bitcoin held by threshold ECDSA wallets; SPV proofs on Ethereum",
+      "layers": {
+        "status": {"level": "none", "text": "The bitcoin is held by wallets whose keys are threshold {{ecdsa}} keys on secp256k1 [[BR-200]] [[BR-214]]; nothing in the tBTC v2 repository or on Threshold's site names a post-quantum scheme, component or date. No published plan found (searched 2026-12-14)", "refs": ["BR-200", "BR-214"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "params": "Wallet keys: threshold ECDSA on secp256k1, from a distributed key generation among operators; wallet outputs P2PKH or P2WPKH.",
+      "milestone": {"text": "None published (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "Deposits go to an off-chain {{ecdsa|ECDSA}} wallet that sweeps them on Bitcoin [[BR-200]]. Each wallet key comes from a distributed key generation with tss-lib among operators drawn from a sortition pool, so it is a {{tss|threshold}} key [[BR-214]].", "refs": ["BR-200", "BR-214"]},
+        {"text": "Wallet outputs are P2PKH or P2WPKH [[BR-212]], so Bitcoin checks the wallet's secp256k1 ECDSA signature whenever the bitcoin moves. That key is the bridge's custody key, which is why secp256k1 ECDSA is listed under \"today\".", "refs": ["BR-212"]},
+        {"text": "On Ethereum, the Bridge checks Bitcoin transactions with SPV proofs, not signatures; it checks a wallet's ECDSA signature only in a fraud challenge [[BR-201]].", "refs": ["BR-201"]},
+        {"text": "The wallet registry hands each new wallet's full public key to the Bridge on Ethereum when the wallet is created [[BR-213]], so the key is public from the start, not only after a Bitcoin spend ({{public-key-exposure}}).", "refs": ["BR-213"]},
+        {"text": "Optimistic minting: tBTC can be minted before the sweep is proven, after a delay of 3 hours by default [[BR-215]], during which guardians can cancel the mint [[BR-216]].", "refs": ["BR-215", "BR-216"]}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "wbtc",
+      "name": "Wrapped Bitcoin (WBTC)",
+      "url": "https://wbtc.network",
+      "kind": "Custodial: licensed custodians hold the bitcoin in multi-signature cold storage; a custodian confirms each mint",
+      "layers": {
+        "status": {"level": "none", "text": "WBTC's update of 5 Dec 2026 plans, for Q1 2027 or earlier, to move reserve bitcoin off addresses whose public keys are visible on-chain and to retire those addresses [[BR-221]]. That reduces {{public-key-exposure|exposed keys}}; it is not a move to post-quantum signatures. No post-quantum scheme for the reserves or the minting keys found (searched 2026-12-14)", "refs": ["BR-221"]}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "Reserve-address measures scheduled for Q1 2027 or earlier; no post-quantum scheme [[BR-221]]", "date": "2027-03", "refs": ["BR-221"]},
+      "details": [
+        {"text": "The verifier checks no signature: a merchant requests a mint and a custodian confirms it, which mints WBTC, both as role checks on the caller's address [[BR-205]]. The bitcoin sits with licensed custodians in cold storage \"protected by multi-sig\" [[BR-206]]; WBTC names no key scheme for it, so none is listed.", "refs": ["BR-205", "BR-206"]},
+        {"text": "The reserve update (5 Dec 2026): when bitcoin is spent from a reserve address, its remaining outputs and any change go to newly generated addresses, and addresses whose public keys have been revealed leave routine use. The rollout starts with test transactions, then a phased migration [[BR-221]].", "refs": ["BR-221"]},
+        {"text": "The Controller's owner can pause the token and replace both the minting contract and the list of merchants and custodians [[BR-220]].", "refs": ["BR-220"]}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "cbbtc",
+      "name": "Coinbase Wrapped BTC (cbBTC)",
+      "url": "https://www.coinbase.com/cbbtc",
+      "kind": "Custodial: Coinbase holds the bitcoin and issues the token",
+      "layers": {
+        "status": {"level": "none", "text": "The cbBTC page says nothing about post-quantum security [[BR-207]]. Coinbase's post-quantum work on its custody key system is shown on the Custody providers page; Coinbase does not tie it to cbBTC's reserves. No published plan found (searched 2026-12-14)", "refs": ["BR-207"]}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "Coinbase issues the token as custodian: its wrapped assets are \"backed 1:1 and held in custody by Coinbase\", and bitcoin sent from a Coinbase account to Base or Ethereum is converted 1:1 [[BR-207]]. Coinbase names no key scheme for the reserves, so none is listed; the token contract's mint roles were not read.", "refs": ["BR-207"]},
+        {"text": "cbBTC runs on Base, Ethereum, Arbitrum and Solana. The reserves are spread over a public list of dedicated Proof of Reserves addresses, which Coinbase says lowers the risk of total loss or compromise [[BR-207]].", "refs": ["BR-207"]}
+      ],
+      "see_also": [
+        {"category": "custody", "id": "coinbase-custody"}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "avalanche-bridge",
+      "name": "Avalanche Bridge",
+      "url": "https://www.avax.network",
+      "kind": "Enclave-held key: an Intel SGX enclave signs once 6 of 8 Bridge Nodes agree",
+      "layers": {
+        "status": {"level": "none", "text": "No post-quantum plan for the bridge found; Avalanche's plan for its own chains is on the Blockchains page. No published plan found (searched 2026-12-14)", "refs": []}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "No public verifier code: the bridge's keys sit in an Intel SGX enclave, which signs a transfer once 6 of 8 Bridge Nodes run by outside parties submit the same transaction [[BR-208]] [[BR-222]]. The enclave holds the private keys of the Ethereum address that holds the bridged funds and of the Avalanche address that mints the wrapped tokens [[BR-208]].", "refs": ["BR-208", "BR-222"]},
+        {"text": "All these keys derive from one master secret generated in the enclave and split with Shamir secret sharing among the 8 Bridge Nodes; 6 shares rebuild it after a restart [[BR-208]]. Ava Labs' pages name no signature scheme, so none is listed.", "refs": ["BR-208"]},
+        {"text": "BTC.b, the bridge's bitcoin token, moved in Q4 2025 from the SGX enclave and its Warden network to Lombard's architecture: a consortium of 15 institutions signing through Cubist's hardware ({{hsm|HSMs}} and Nitro Enclaves) [[BR-223]].", "refs": ["BR-223"]}
+      ],
+      "see_also": [
+        {"category": "chains", "id": "avalanche"}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "ronin-bridge",
+      "name": "Ronin Bridge",
+      "url": "https://app.roninchain.com/bridge",
+      "kind": "Chainlink CCIP since April 2025; the earlier bridge-operator multisig bridge is deprecated",
+      "layers": {
+        "status": {"level": "none", "text": "Since April 2025, transfers between Ethereum and Ronin go through Chainlink CCIP [[BR-224]] [[BR-225]], so the bridge depends on CCIP's plan (see the Chainlink CCIP row). No Ronin post-quantum plan for the bridge found (searched 2026-12-14)", "refs": ["BR-224", "BR-225"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "params": "CCIP commit reports: F+1 signatures from the registered signers, each recovered with ecrecover (ECDSA on secp256k1).",
+      "milestone": {"text": "None published (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "Ronin's validators voted in October 2024 to adopt CCIP as Ronin's canonical cross-chain infrastructure. The legacy Ronin Bridge became inactive on 21 April 2025, and by 25 April CCIP had taken over all its functions and the estimated $450M of tokens it held [[BR-224]] [[BR-225]].", "refs": ["BR-224", "BR-225"]},
+        {"text": "CCIP's OffRamp accepts a commit report only with F+1 signatures from its registered signers, each recovered with ecrecover, that is {{ecdsa}} on secp256k1 [[BR-226]]; signature checking cannot be switched off for commit reports [[BR-227]]. The code read is smartcontractkit/ccip at 171f9f0 (March 2025); the CCIP version deployed on the Ronin lane was not checked.", "refs": ["BR-226", "BR-227"]},
+        {"text": "Legacy, deprecated in April 2025: the operator bridge's MainchainGatewayV3 on Ethereum recovered each bridge operator's ECDSA signature and summed operator weights to a minimum vote weight, under a daily limit, and locked large withdrawals until a separate unlock [[BR-209]].", "refs": ["BR-209"]}
+      ],
+      "see_also": [
+        {"category": "chains", "id": "ronin"}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "hyperliquid-bridge",
+      "name": "Hyperliquid bridge (Bridge2)",
+      "url": "https://hyperliquid.xyz",
+      "kind": "Validator committee: hot and cold validator sets sign USDC withdrawals on Arbitrum (ECDSA on secp256k1)",
+      "layers": {
+        "status": {"level": "none", "text": "On 4 Dec 2026 Hyperliquid called its move to post-quantum cryptography a top priority, with a technical proposal expected in Q1 2027 [[CH-101]]. The opening of that post does not name the bridge, and no bridge scheme, component or date was found. No published plan found (searched 2026-12-14)", "refs": ["CH-101"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "params": "More than two-thirds of the validator power; hot set for withdrawals and set updates, cold set for parameter changes and unlocking; ECDSA on secp256k1.",
+      "milestone": {"text": "No bridge milestone; chain-wide technical proposal expected in Q1 2027 [[CH-101]]", "refs": ["CH-101"]},
+      "details": [
+        {"text": "Withdrawals and validator-set updates need signatures from more than two-thirds of the hot validator set's power; the contract recovers each signer with ecrecover, that is {{ecdsa}} on secp256k1 [[BR-202]] [[BR-203]].", "refs": ["BR-202", "BR-203"]},
+        {"text": "Each withdrawal then waits a dispute period, counted in time and in blocks, and is paid out by a finalizer [[BR-217]]. Lockers can freeze the bridge in that period once lockerThreshold of them have voted [[BR-218]]; while it is frozen, the cold set can install a new validator set at once [[BR-219]].", "refs": ["BR-217", "BR-218", "BR-219"]},
+        {"text": "The cold set, which also signs with ECDSA, can change the dispute period, the block duration and the locker threshold, and invalidate withdrawals; the code sets no lower bound, so the dispute period can be set to zero [[BR-204]].", "refs": ["BR-204"]},
+        {"text": "The code read is the public hyperliquid-dex/contracts repository at its last commit (28 Nov 2023); the contract deployed on Arbitrum was not compared with it.", "refs": []}
+      ],
+      "see_also": [
+        {"category": "chains", "id": "hyperliquid"}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "near-omni-bridge",
+      "name": "NEAR Omni Bridge",
+      "url": "https://docs.near.org/chain-abstraction/omnibridge/overview",
+      "kind": "MPC threshold signature (NEAR Chain Signatures) checked on destination chains; light clients or Wormhole inbound to NEAR",
+      "layers": {
+        "status": {"level": "planned", "text": "NEAR's roadmap (24 Aug 2026) names the bridge: NEAR will need new host functions to verify other chains' post-quantum consensus signatures through NEAR Intents and Omni Bridge, \"an ongoing process in 2027\" as those chains migrate [[CH-121]]. The outbound side, which destination chains check, has no timeline: the {{mpc}} network signs with threshold ECDSA and EdDSA, and NEAR calls post-quantum threshold signing \"nowhere near mature\" [[CH-121]].", "refs": ["CH-121"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "params": "One MPC signature per transfer; the EVM and Solana contracts recover a secp256k1 ECDSA signer and compare it with the NEAR-derived bridge address.",
+      "milestone": {"text": "Inbound verification on NEAR: 2027, as other chains migrate; outbound MPC signing: no timeline [[CH-121]]", "date": "2027", "refs": ["CH-121"]},
+      "details": [
+        {"text": "On EVM chains, finTransfer accepts a transfer only if ECDSA.recover over the encoded payload returns nearBridgeDerivedAddress, the address derived from NEAR's MPC key [[BR-210]]; the Solana program does the same with secp256k1_recover [[BR-228]].", "refs": ["BR-210", "BR-228"]},
+        {"text": "NEAR's docs: the MPC service is a network of nodes that sign jointly without rebuilding the private key, so a destination chain verifies one signature, \"typically ECDSA for EVM chains\" [[BR-211]]. Transfers back to NEAR use light clients, or Wormhole for newer chains, so those routes also rely on Wormhole's Guardians (see the Wormhole row) [[BR-211]].", "refs": ["BR-211"]},
+        {"text": "The MPC network will need to sign with whatever post-quantum scheme each destination chain adopts; NEAR's roadmap found no candidate threshold solution yet [[CH-121]].", "refs": ["CH-121"]},
+        {"text": "An admin role can replace the trusted MPC-derived address and authorise contract upgrades [[BR-229]].", "refs": ["BR-229"]}
+      ],
+      "see_also": [
+        {"category": "chains", "id": "near"}
+      ],
+      "as_of": "2026-12-14"
     }
   ],
   "gaps": [
