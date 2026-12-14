@@ -113,7 +113,7 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/hardware-wallets.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/hsm-kms.html</loc>
@@ -188,7 +188,7 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/software-wallets.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/stablecoins.html</loc>
@@ -196,12 +196,16 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/staking.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/terms.html</loc>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/timeline.html</loc>
+  </url>
+  <url>
+    <loc>https://rya-sge.github.io/post-quantum-migration/wrapped-assets.html</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

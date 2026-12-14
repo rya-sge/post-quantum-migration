@@ -8,18 +8,27 @@
   --link: #0b57d0;
   --border: #d6d9de;
   --panel: #f4f5f7;
-  --production-bg: #0f5223; --production-fg: #ffffff;
-  --live-bg: #d7f0dd;   --live-fg: #0f5223;
-  --partly-live-bg: #fff1c2; --partly-live-fg: #5c4600;
-  /* testing: paler yellow with a dashed border, apart from partly live by shape (◐ vs ◕), word and border. */
-  --testing-bg: #fffaeb; --testing-fg: #6b5200;
-  /* planned blue, none vermillion (Okabe-Ito hues): apart from live and partly live under deuteranopia (D14). */
-  --planned-bg: #dcebf6; --planned-fg: #2b5fa8;
-  /* research: reddish purple (Okabe-Ito) text on the page background, told apart by its dashed border (D61). */
-  --research-bg: transparent; --research-fg: #8a2f66;
-  --none-bg: #fbe3d3;    --none-fg: #a33a00;
-  --not-covered-bg: #e6e7ea; --not-covered-fg: #3c4048;
-  --na-bg: #eef0f3;      --na-fg: #4a4f57;
+  /* Four colour bands (pq-readability-hw-staking#D6): green in use, yellow testing, blue planned or research, grey no
+     plan. Inside a band the levels share the colour and differ by shape, word and border (production 2px; testing and
+     research dashed). Hues as before (D14: told apart under deuteranopia), except that the light planned band leans
+     violet so that it and the in-use band stay apart under tritanopia too (pq-readability-hw-staking, the O-review
+     pick: delta E 13.9, was 8.0); text at least 4.5:1 on its band. */
+  --band-in-use-bg: #bde5c6;   --band-in-use-fg: #0f5223;
+  --band-testing-bg: #ffe9a3;  --band-testing-fg: #5c4600;
+  --band-planned-bg: #d2cffa;  --band-planned-fg: #24518f;
+  --band-no-plan-bg: #f7f7f7;  --band-no-plan-fg: #3c4048;
+  /* Each level reads its band; the dark blocks below set only the bands. */
+  --production-bg: var(--band-in-use-bg); --production-fg: var(--band-in-use-fg);
+  --live-bg: var(--band-in-use-bg);   --live-fg: var(--band-in-use-fg);
+  --partly-live-bg: var(--band-in-use-bg); --partly-live-fg: var(--band-in-use-fg);
+  --testing-bg: var(--band-testing-bg); --testing-fg: var(--band-testing-fg);
+  --planned-bg: var(--band-planned-bg); --planned-fg: var(--band-planned-fg);
+  --research-bg: var(--band-planned-bg); --research-fg: var(--band-planned-fg);
+  --none-bg: var(--band-no-plan-bg);    --none-fg: var(--band-no-plan-fg);
+  --not-covered-bg: var(--band-no-plan-bg); --not-covered-fg: var(--band-no-plan-fg);
+  --na-bg: var(--band-no-plan-bg);      --na-fg: var(--band-no-plan-fg);
+  /* Size-chart bars (#D53): classical grey, post-quantum blue, hybrid vermillion, each also with its own fill pattern. */
+  --chart-classical: #5b616b; --chart-post-quantum: #0b57d0; --chart-hybrid: #b3541e; --chart-stripe: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,15 +40,11 @@
     --link: #8ab4ff;
     --border: #3a3f47;
     --panel: #1f2228;
-    --production-bg: #b5ecc3; --production-fg: #0b2914;
-    --live-bg: #183d24;   --live-fg: #b5ecc3;
-    --partly-live-bg: #3d3412; --partly-live-fg: #ffe28a;
-    --testing-bg: #262312; --testing-fg: #f2d675;
-    --planned-bg: #142d4a; --planned-fg: #a9cdf5;
-    --research-bg: transparent; --research-fg: #e8a6cf;
-    --none-bg: #4a1f12;    --none-fg: #ffb08f;
-    --not-covered-bg: #2c3037; --not-covered-fg: #c9ccd2;
-    --na-bg: #262a30;      --na-fg: #b4b9c1;
+    --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
+    --band-testing-bg: #4d3f0a;  --band-testing-fg: #ffe28a;
+    --band-planned-bg: #173d6b;  --band-planned-fg: #a9cdf5;
+    --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
+    --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
   }
 }
 
@@ -52,15 +57,11 @@
   --link: #8ab4ff;
   --border: #3a3f47;
   --panel: #1f2228;
-  --production-bg: #b5ecc3; --production-fg: #0b2914;
-  --live-bg: #183d24;   --live-fg: #b5ecc3;
-  --partly-live-bg: #3d3412; --partly-live-fg: #ffe28a;
-  --testing-bg: #262312; --testing-fg: #f2d675;
-  --planned-bg: #142d4a; --planned-fg: #a9cdf5;
-  --research-bg: transparent; --research-fg: #e8a6cf;
-  --none-bg: #4a1f12;    --none-fg: #ffb08f;
-  --not-covered-bg: #2c3037; --not-covered-fg: #c9ccd2;
-  --na-bg: #262a30;      --na-fg: #b4b9c1;
+  --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
+  --band-testing-bg: #4d3f0a;  --band-testing-fg: #ffe28a;
+  --band-planned-bg: #173d6b;  --band-planned-fg: #a9cdf5;
+  --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
+  --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
 }
 :root[data-theme="light"] { color-scheme: light; }
 
@@ -141,7 +142,8 @@ table.sizes-compared { min-width: 52rem; }
 table.sizes-compared .size-note { display: inline-block; min-width: 15rem; }
 caption { text-align: left; padding: 0.5rem; font-weight: 600; }
 th, td { border-top: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
-thead th { background: var(--panel); position: sticky; top: 0; }
+/* No sticky header: inside the sideways scroll box it never stuck (pq-readability-hw-staking#D11, checked at 1280 px). */
+thead th { background: var(--panel); }
 tbody th { font-weight: 600; min-width: 9rem; }
 .to-details { font-size: 0.8rem; font-weight: 400; }
 
@@ -260,3 +262,59 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 .table-filter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .table-filter button:focus-visible { outline: 3px solid var(--link, currentColor); outline-offset: 2px; }
 .table-filter-count { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* The legend in four colour bands (pq-readability-hw-staking#D6) and the rows-per-level summary (#D5). */
+.legend-title, .level-summary-title { margin: 0.75rem 0 0.3rem; font-weight: 600; }
+.legend-bands, .level-summary ul { list-style: none; margin: 0; padding: 0; }
+.legend-bands li, .level-summary li { margin: 0.25rem 0; }
+.legend-bands .status, .level-summary .status { margin: 0.1rem 0.15rem; }
+.band-name { font-weight: 600; }
+.legend-links { margin: 0.3rem 0 0.75rem; font-size: 0.9rem; }
+.level-summary { margin: 1rem 0; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--panel); }
+.rank-source { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0; }
+
+/* "Filter rows" box above a status table (site.js; hidden without the script, #D12). */
+.row-filter { margin: 0.5rem 0; }
+.row-filter label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.row-filter input { font: inherit; width: min(100%, 24rem); padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg); color: var(--fg); }
+.row-filter-hint, .row-filter-count { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* A short line and its "more" link (#D2); the link back from a row's details (#D10). */
+.more { font-size: 0.9rem; white-space: nowrap; }
+.back-to-table { font-size: 0.9rem; margin: 0.4rem 0 0; }
+.entry li:target { background: var(--band-testing-bg); }
+
+/* Under 40rem a status table shows each row as a card: every cell under its column's name (data-label), the
+   headings left as a wrapped bar of sort buttons (#D7, #D41). */
+@media (max-width: 40rem) {
+  table.status-table { min-width: 0; }
+  table.status-table, table.status-table tbody, table.status-table tr, table.status-table td, table.status-table tbody th { display: block; width: 100%; }
+  table.status-table caption { display: block; }
+  table.status-table thead tr { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; padding: 0.4rem 0.5rem; background: var(--panel); }
+  table.status-table thead th { border: 0; padding: 0; background: none; }
+  table.status-table thead th:not([data-sortable]) { display: none; }
+  table.status-table tbody tr { border-top: 2px solid var(--border); padding: 0.25rem 0; }
+  table.status-table tbody th { min-width: 0; border-top: 0; }
+  table.status-table td { border-top: 0; padding: 0.25rem 0.5rem; overflow-wrap: anywhere; }
+  table.status-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+}
+
+/* Size charts on the Algorithms page (#D51–D54): HTML rows, each with one inline SVG bar to linear scale. */
+.chart-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+figure.size-chart { margin: 1rem 0 1.5rem; padding-right: 0.75rem; }
+figure.size-chart figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; max-width: 48rem; }
+.chart-rows { list-style: none; margin: 0; padding: 0; }
+.chart-row { display: grid; grid-template-columns: minmax(8rem, 18rem) minmax(0, 1fr) max-content; gap: 0.15rem 0.75rem; align-items: center; padding: 0.2rem 0; border-top: 1px solid var(--border); }
+.chart-label { font-size: 0.9rem; }
+.chart-kind { color: var(--muted); font-size: 0.85rem; }
+.chart-bar { display: block; width: 100%; height: 0.85rem; }
+.chart-value { font-size: 0.85rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chart-not-charted { font-size: 0.85rem; color: var(--muted); }
+.fill-classical { fill: var(--chart-classical); }
+.fill-post-quantum { fill: var(--chart-post-quantum); }
+.fill-hybrid { fill: var(--chart-hybrid); }
+.fill-stripe { fill: var(--chart-stripe); }
+@media (max-width: 40rem) {
+  .chart-row { grid-template-columns: minmax(0, 1fr) max-content; }
+  .chart-label { grid-column: 1 / -1; }
+}
