@@ -23,7 +23,7 @@ EXPECTED_ENTRY_COUNTS = {
     "chains": 75,  # Canton back on Blockchains (the person, 12 Dec); N7: Celestia, Injective, Linea, Ink; D117: Lightning, Liquid, Rootstock; seat2: eleven L1 rows; plan pq-tracker-coverage seat3: 10 rows
     "permissioned-ledgers": 2,
     "oracles": 6,
-    "bridges": 23,
+    "bridges": 25,
     "hardware-wallets": 8,
     "stablecoins": 7,
     "software-wallets": 12,

@@ -314,6 +314,47 @@
       "as_of": "2026-12-14"
     },
     {
+      "id": "cbbtc",
+      "name": "Coinbase Wrapped BTC (cbBTC)",
+      "url": "https://www.coinbase.com/cbbtc",
+      "kind": "Custodial: Coinbase holds the bitcoin and issues the token",
+      "layers": {
+        "status": {"level": "none", "text": "The cbBTC page says nothing about post-quantum security [[BR-207]]. Coinbase's post-quantum work on its custody key system is shown on the Custody providers page; Coinbase does not tie it to cbBTC's reserves. No published plan found (searched 2026-12-14)", "refs": ["BR-207"]}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "Coinbase issues the token as custodian: its wrapped assets are \"backed 1:1 and held in custody by Coinbase\", and bitcoin sent from a Coinbase account to Base or Ethereum is converted 1:1 [[BR-207]]. Coinbase names no key scheme for the reserves, so none is listed; the token contract's mint roles were not read.", "refs": ["BR-207"]},
+        {"text": "cbBTC runs on Base, Ethereum, Arbitrum and Solana. The reserves are spread over a public list of dedicated Proof of Reserves addresses, which Coinbase says lowers the risk of total loss or compromise [[BR-207]].", "refs": ["BR-207"]}
+      ],
+      "see_also": [
+        {"category": "custody", "id": "coinbase-custody"}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "avalanche-bridge",
+      "name": "Avalanche Bridge",
+      "url": "https://www.avax.network",
+      "kind": "Enclave-held key: an Intel SGX enclave signs once 6 of 8 Bridge Nodes agree",
+      "layers": {
+        "status": {"level": "none", "text": "No post-quantum plan for the bridge found; Avalanche's plan for its own chains is on the Blockchains page. No published plan found (searched 2026-12-14)", "refs": []}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "No public verifier code: the bridge's keys sit in an Intel SGX enclave, which signs a transfer once 6 of 8 Bridge Nodes run by outside parties submit the same transaction [[BR-208]] [[BR-222]]. The enclave holds the private keys of the Ethereum address that holds the bridged funds and of the Avalanche address that mints the wrapped tokens [[BR-208]].", "refs": ["BR-208", "BR-222"]},
+        {"text": "All these keys derive from one master secret generated in the enclave and split with Shamir secret sharing among the 8 Bridge Nodes; 6 shares rebuild it after a restart [[BR-208]]. Ava Labs' pages name no signature scheme, so none is listed.", "refs": ["BR-208"]},
+        {"text": "BTC.b, the bridge's bitcoin token, moved in Q4 2025 from the SGX enclave and its Warden network to Lombard's architecture: a consortium of 15 institutions signing through Cubist's hardware ({{hsm|HSMs}} and Nitro Enclaves) [[BR-223]].", "refs": ["BR-223"]}
+      ],
+      "see_also": [
+        {"category": "chains", "id": "avalanche"}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
       "id": "ronin-bridge",
       "name": "Ronin Bridge",
       "url": "https://app.roninchain.com/bridge",
