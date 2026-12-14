@@ -27,19 +27,10 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-004",
-    "title": "Bittensor protocol changes: quantum-resistant wallets (runtime 488)",
-    "publisher": "Taostats",
-    "date": "2026-12-01",
-    "url": "https://taostats.io/docs/concepts/protocol-changes/quantum-wallets",
-    "kind": "third-party",
-    "accessed": "2026-12-09"
-  },
-  {
     "id": "CH-005",
     "title": "Opentensor on Anthropic's lattice results and Bittensor's PQ wallets (on X)",
     "publisher": "Opentensor Foundation (@opentensor)",
-    "date": "2026-12",
+    "date": "2026-12-01",
     "url": "https://x.com/opentensor/status/2127817185670070572",
     "kind": "x",
     "accessed": "2026-12-09"
@@ -2825,7 +2816,6 @@
     "kind": "official",
     "accessed": "2026-12-13"
   },
-
   {
     "id": "CH-534",
     "title": "avalanchego/staking/tls.go: new staking certificates use ECDSA P-256",
@@ -2932,6 +2922,240 @@
     "date": "2026-12-12",
     "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12",
     "kind": "third-party",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-824",
+    "title": "NEAR mainnet protocol version by block (EXPERIMENTAL_protocol_config): 84 at block 207,700,000, 86 at block 207,850,000, read 14 Dec 2026",
+    "publisher": "NEAR (archival RPC)",
+    "date": "2026-12-14",
+    "url": "https://archival-rpc.mainnet.near.org",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-825",
+    "title": "nearcore 2.14.0 release notes",
+    "publisher": "NEAR (near/nearcore, GitHub)",
+    "date": "2026-10-26",
+    "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-826",
+    "title": "Sui Releases Post-Quantum Plans and Signature Support on Sui Mainnet",
+    "publisher": "Sui Foundation",
+    "date": "2026-12-09",
+    "url": "https://www.sui.io/blog/post-quantum-signatures-mainnet",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-827",
+    "title": "Subtensor PR #3220: Add quantum-resistant wallets and key rotation (ML-DSA-65, Falcon-512, Falcon-1024)",
+    "publisher": "RaoFoundation subtensor (GitHub)",
+    "date": "2026-10-27",
+    "url": "https://github.com/RaoFoundation/subtensor/pull/3220",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-828",
+    "title": "Bittensor mainnet storage AdminUtils.HashedAccountsEnabled = 0x01 (runtime 502, block 9,720,545), read 14 Dec 2026",
+    "publisher": "Opentensor public RPC",
+    "date": "2026-12-14",
+    "url": "https://entrypoint-finney.opentensor.ai",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-829",
+    "title": "Draft BIP: Post-Quantum Signature Commitments (libdogecoin, branch 0.1.5-dev, commit b416f55)",
+    "publisher": "Dogecoin Foundation (dogecoinfoundation/libdogecoin, GitHub)",
+    "date": "2026-02-18",
+    "url": "https://github.com/dogecoinfoundation/libdogecoin/blob/b416f5547162c7d96d5f5aa0d3b54f94ec6db811/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-830",
+    "title": "Cronos PR #2263: upgrade to cosmos-sdk v0.55 and add the v1.9 upgrade handler (merged 2026-12-09)",
+    "publisher": "Cronos (crypto-org-chain/cronos, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/crypto-org-chain/cronos/pull/2263",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-831",
+    "title": "docs/migrations/v1.8-to-v1.9.md: ML-DSA-65 consensus keys need governance, then IBC support",
+    "publisher": "Cronos (crypto-org-chain/cronos, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8/docs/migrations/v1.8-to-v1.9.md#L199-L212",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-832",
+    "title": "docs/migrations/v1.8-to-v1.9.md: block size reserved for ML-DSA-65 commits",
+    "publisher": "Cronos (crypto-org-chain/cronos, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8/docs/migrations/v1.8-to-v1.9.md#L47-L49",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-833",
+    "title": "cmd/cronosd/cmd/root.go at the v1.9 merge: keyring with EthSecp256k1",
+    "publisher": "Cronos (crypto-org-chain/cronos, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8/cmd/cronosd/cmd/root.go#L75",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-834",
+    "title": "Preparing Polkadot for the Post-Quantum Era",
+    "publisher": "Parity Technologies",
+    "date": "2026-12-09",
+    "url": "https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-835",
+    "title": "ethereum/lean-sphincs README: under audit, do not use in production",
+    "publisher": "Ethereum Foundation (ethereum/lean-sphincs, GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/ethereum/lean-sphincs/blob/e0ba56ae5e2c2688ad429adcb950169286317530/README.md#L5-L6",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-836",
+    "title": "Add EIP: Proof frames for leanSPHINCS signatures (EIP-8504, draft, pull request #12672)",
+    "publisher": "ethereum/EIPs (GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/ethereum/EIPs/pull/12672",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-837",
+    "title": "rs-dpp key_type.rs: identity key types of protocol version 16",
+    "publisher": "Dash Core Group (dashpay/platform, GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/dashpay/platform/blob/1a7d0afc25e610e50caa6e37139e0b327225c710/packages/rs-dpp/src/identity/identity_public_key/key_type.rs#L65-L123",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-838",
+    "title": "feat(platform)!: add ML-DSA-65 identity keys (PV16), PR #6354 (merged 2026-12-02 to v5.2-dev)",
+    "publisher": "Dash Core Group (dashpay/platform, GitHub)",
+    "date": "2026-12-02",
+    "url": "https://github.com/dashpay/platform/pull/6354",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-839",
+    "title": "Wallet and mobile support for ML_DSA_65 identity keys, issue #6394",
+    "publisher": "Dash Core Group (dashpay/platform, GitHub)",
+    "date": "2026-11-30",
+    "url": "https://github.com/dashpay/platform/issues/6394",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-840",
+    "title": "About Robinhood Chain",
+    "publisher": "Robinhood (docs)",
+    "date": "",
+    "url": "https://docs.robinhood.com/chain/",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-841",
+    "title": "Connecting to Robinhood Chain",
+    "publisher": "Robinhood (docs)",
+    "date": "",
+    "url": "https://docs.robinhood.com/chain/connecting/",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-842",
+    "title": "Aster Chain will introduce NIST-standardized post-quantum signatures for user transactions (on X)",
+    "publisher": "Aster (@Aster_DEX)",
+    "date": "2026-12-04",
+    "url": "https://x.com/Aster_DEX/status/2128855599861649656",
+    "kind": "x",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-843",
+    "title": "Aster Chain overview",
+    "publisher": "Aster (docs)",
+    "date": "",
+    "url": "https://docs.asterdexcorp.com/aster-chain/overview",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-844",
+    "title": "Bitcoin Core src/primitives/block.cpp: CBlockHeader::GetHash (commit 0e38ad2)",
+    "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
+    "date": "2026-11-04",
+    "url": "https://github.com/bitcoin/bitcoin/blob/0e38ad26af922abdc0fc36c9379e17efd2a72b80/src/primitives/block.cpp#L14-L16",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-845",
+    "title": "Bitcoin Core src/hash.h: HashWriter::GetHash, double SHA-256 (commit 0e38ad2)",
+    "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
+    "date": "2026-11-04",
+    "url": "https://github.com/bitcoin/bitcoin/blob/0e38ad26af922abdc0fc36c9379e17efd2a72b80/src/hash.h#L119-L128",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-846",
+    "title": "Bitcoin Core src/pow.cpp: CheckProofOfWorkImpl (commit 0e38ad2)",
+    "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
+    "date": "2026-11-04",
+    "url": "https://github.com/bitcoin/bitcoin/blob/0e38ad26af922abdc0fc36c9379e17efd2a72b80/src/pow.cpp#L161-L171",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-847",
+    "title": "Bitcoin Core src/chain.h: nChainWork, the total work of the chain up to a block (commit 0e38ad2)",
+    "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
+    "date": "2026-11-04",
+    "url": "https://github.com/bitcoin/bitcoin/blob/0e38ad26af922abdc0fc36c9379e17efd2a72b80/src/chain.h#L117-L118",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-848",
+    "title": "Bitcoin Core src/node/blockstorage.cpp: CBlockIndexWorkComparator, most total work first (commit 0e38ad2)",
+    "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
+    "date": "2026-11-04",
+    "url": "https://github.com/bitcoin/bitcoin/blob/0e38ad26af922abdc0fc36c9379e17efd2a72b80/src/node/blockstorage.cpp#L174-L178",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-849",
+    "title": "Q-Proof README (commit a87198d)",
+    "publisher": "Q-Proof (timechainimmortality/q-proof, GitHub)",
+    "date": "2026-12-13",
+    "url": "https://github.com/timechainimmortality/q-proof/blob/a87198d203ce30a7cd6c1361e1fa200554266688/README.md#L11-L21",
+    "kind": "code",
     "accessed": "2026-12-14"
   }
 ]
