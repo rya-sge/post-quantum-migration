@@ -100,7 +100,7 @@
         "consensus": {
           "level": "none",
           "text": "Corda's Crypto object lists every signature scheme Corda supports: RSA, {{ecdsa|ECDSA}} on secp256k1 and P-256, Ed25519, and composite keys [[PL-007]]; the post-quantum algorithms were removed in April 2024 [[PL-008]]. No post-quantum plan for notary signatures found (searched 2026-12-12)",
-          "short": "Notaries use RSA, ECDSA or Ed25519; post-quantum algorithms removed in April 2024; no post-quantum plan.",
+          "short": "Corda supports RSA, ECDSA and Ed25519; post-quantum algorithms removed in April 2024; no post-quantum plan.",
           "refs": [
             "PL-007",
             "PL-008"

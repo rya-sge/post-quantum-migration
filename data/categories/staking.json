@@ -28,6 +28,10 @@
       {
         "category": "chains",
         "entry": "bitcoin"
+      },
+      {
+        "category": "chains",
+        "entry": "solana"
       }
     ]
   },
