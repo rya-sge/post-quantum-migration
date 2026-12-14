@@ -420,6 +420,44 @@
       ],
       "see_also": [{"category": "rollup-proofs", "id": "zksync"}],
       "as_of": "2026-12-14"
+    },
+    {
+      "id": "scroll",
+      "name": "Scroll canonical bridge",
+      "url": "https://scroll.io",
+      "kind": "Canonical zk-rollup bridge: validity proofs on Ethereum",
+      "layers": {
+        "status": {"level": "none", "text": "No post-quantum plan published by Scroll, for the bridge or the chain; its proofs are verified on Ethereum over {{bn254}} (see Rollup proofs) [[RP-013]]. No bridge plan found (searched 2026-12-14)", "refs": ["RP-013"]}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published", "refs": []},
+      "details": [
+        {"text": "The bridge contract checks no signature: a withdrawal is relayed on Ethereum only from a finalised batch, with a Merkle proof against that batch's withdraw root [[BR-277]]. The proof that finalises the batch, and its curve, are on the Scroll row of Rollup proofs.", "refs": ["BR-277"]},
+        {"text": "The owner can pause the messenger [[BR-278]]. Upgrades go through an L1 multisig and a two-week timelock, and control was transferred to a Security Council of 12 members (a 9/12 multisig) [[BR-279]] [[BR-280]].", "refs": ["BR-278", "BR-279", "BR-280"]}
+      ],
+      "see_also": [{"category": "rollup-proofs", "id": "scroll"}],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "polygon-zkevm",
+      "name": "Polygon zkEVM / Agglayer unified bridge",
+      "url": "https://polygon.technology",
+      "channels": {"x": "@0xPolygon", "blog": "https://polygon.technology/blog"},
+      "kind": "Unified bridge for the chains connected to Agglayer: exit roots settled by proofs on Ethereum",
+      "layers": {
+        "status": {"level": "none", "text": "Polygon's post-quantum post names the PoS bridge, not the Agglayer bridge; it says the SP1 proofs Agglayer sends to Ethereum use an elliptic-curve wrapper, and promises a roadmap with dates for each Polygon product in early 2027 [[BR-012]]. No plan for the Agglayer bridge found (searched 2026-12-14)", "refs": ["BR-012"]}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "Polygon promises a per-product post-quantum roadmap in early 2027 [[BR-012]]", "refs": ["BR-012"]},
+      "details": [
+        {"text": "The bridge contract checks no signature: a claim must match a global exit root already recorded on Ethereum, through Merkle proofs of the exit [[BR-270]]. Those roots are settled with validity or pessimistic proofs, whose curve is on the Polygon zkEVM row of Rollup proofs.", "refs": ["BR-270"]},
+        {"text": "The rollup manager can put the bridge in an emergency state: its emergency council at any time, anyone after a halt timeout without aggregation, and only the stop-emergency role lifts it [[BR-272]] [[BR-271]].", "refs": ["BR-272", "BR-271"]},
+        {"text": "The Ethereum bridge is an upgradeable proxy whose ProxyAdmin is owned by a timelock with a 3-day delay (read at block 26627064), and that delay drops to zero in an emergency state [[BR-276]] [[BR-274]] [[BR-275]] [[BR-273]].", "refs": ["BR-276", "BR-274", "BR-275", "BR-273"]}
+      ],
+      "see_also": [{"category": "rollup-proofs", "id": "polygon-zkevm"}],
+      "as_of": "2026-12-14"
     }
   ],
   "gaps": [
