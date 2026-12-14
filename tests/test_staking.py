@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 CITED_LEVELS = ("production", "live", "partly-live", "testing", "planned", "research")
 PRIMARY_KINDS = ("official", "code", "x")
+# Ethereum's validator-key EIPs and their references stay on Ethereum's chain row (log D45; plan #69 D20).
+D20_MARKERS = ("eip-8483", "eip-8365", "CH-141", "CH-142")
 
 
 def read_json(relative: str):
@@ -48,8 +50,20 @@ class StakingTest(unittest.TestCase):
         links = {(link["category"], link["entry"]) for link in self.category["see_also"]["links"]}
         self.assertLessEqual({("chains", "ethereum"), ("chains", "bitcoin")}, links)
         text = json.dumps(self.category)
-        for marker in ("eip-8483", "eip-8365", "CH-141", "CH-142"):
+        for marker in D20_MARKERS:
             self.assertNotIn(marker, text)
+
+    def test_the_rendered_page_never_cites_the_validator_key_eips(self):
+        """pq-readability-hw-staking#D20: the staking page, with the rows and gaps of plan #69, cites none of them in
+        any case (`EIP-8483` as prose too), nor do the staking references."""
+        site = sitedata.load(DATA_DIR, ROOT / "content", rank_file=ROOT / "no-rank-file.json")
+        page = render(site)["staking.html"].lower()
+        refs_text = json.dumps(read_json("references/staking.json")).lower()
+        for marker in D20_MARKERS:
+            with self.subTest(marker=marker):
+                self.assertNotIn(marker.lower(), page)
+                self.assertNotIn(marker.lower(), refs_text)
+                self.assertNotIn(marker.lower(), json.dumps(self.category).lower())
 
     def test_the_page_renders_the_linked_rows(self):
         site = sitedata.load(DATA_DIR, ROOT / "content", rank_file=ROOT / "no-rank-file.json")
