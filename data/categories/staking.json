@@ -217,6 +217,102 @@
         }
       ],
       "as_of": "2026-12-12"
+    },
+    {
+      "id": "cbeth",
+      "name": "Coinbase Wrapped Staked ETH (cbETH)",
+      "url": "https://www.coinbase.com/cbeth",
+      "kind": "Liquid staking token (Ethereum), custodial: Coinbase stakes the ETH",
+      "layers": {
+        "protocol": {"level": "none", "text": "cbETH's permit and transfer authorizations accept only secp256k1 {{ecdsa|ECDSA}} signatures [[SK-063]]; an oracle account sets the exchange rate [[SK-060]], and Coinbase controls every role of the token [[SK-062]]. No Coinbase post-quantum plan for cbETH found (searched 2026-12-14)", "refs": ["SK-063", "SK-060", "SK-062"]},
+        "staked": {"level": "none", "text": "cbETH wraps ETH staked through Coinbase, at an exchange rate set off-chain [[SK-061]]; the validators are Coinbase's. No Coinbase plan for post-quantum validator keys found (searched 2026-12-14)", "refs": ["SK-061"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "milestone": {"text": "No published milestone found (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "cbETH is built on Centre's FiatToken contract: its permit and transfer authorizations recover the signer with ecrecover, so a smart account cannot sign them [[SK-063]] [[SK-061]].", "refs": ["SK-063", "SK-061"]}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "wbeth",
+      "name": "Wrapped Beacon ETH (wBETH, Binance)",
+      "url": "https://www.binance.com/en/wbeth",
+      "kind": "Liquid staking token (Ethereum), custodial: Binance stakes the ETH",
+      "layers": {
+        "protocol": {"level": "none", "text": "wBETH runs on the same FiatToken base as cbETH: its permit accepts only secp256k1 {{ecdsa|ECDSA}} signatures; an oracle account sets the exchange rate and an operator account moves the deposited ETH [[SK-064]]. No Binance post-quantum plan for wBETH found (searched 2026-12-14)", "refs": ["SK-064"]},
+        "staked": {"level": "none", "text": "The operator account moves deposited ETH to a staking address that the token's owner sets [[SK-064]]; the validators are Binance's. No Binance plan for post-quantum validator keys found (searched 2026-12-14)", "refs": ["SK-064"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "milestone": {"text": "No published milestone found (searched 2026-12-14)", "refs": []},
+      "details": [],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "jito",
+      "name": "Jito (JitoSOL)",
+      "url": "https://www.jito.network",
+      "kind": "Liquid staking (Solana), SPL Stake Pool program",
+      "layers": {
+        "protocol": {"level": "none", "text": "JitoSOL runs Solana's SPL Stake Pool program, whose upgrade keys a committee of Solana staking participants holds [[SK-065]]; the pool's manager and staker must sign their changes [[SK-066]] [[SK-067]]. No Jito post-quantum plan found (searched 2026-12-14)", "refs": ["SK-065", "SK-066", "SK-067"]},
+        "staked": {"level": "none", "text": "The pool delegates SOL to validators through stake accounts; the stake accounts and validator vote keys follow Solana's own migration (see Solana on the Blockchains page). No Jito plan found [[SK-065]] (searched 2026-12-14)", "refs": ["SK-065"]}
+      },
+      "schemes": [],
+      "today": ["eddsa-ed25519"],
+      "milestone": {"text": "No published milestone found (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "The manager and staker are Solana addresses: Ed25519 keys, or program-controlled accounts (program-derived addresses, multisigs) whose signers are in turn Ed25519 keys; the code alone does not say which [[SK-066]]. The stored source is the program's latest code, not necessarily the deployed build [[SK-065]].", "refs": ["SK-066", "SK-065"]}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "marinade",
+      "name": "Marinade (mSOL)",
+      "url": "https://marinade.finance",
+      "kind": "Liquid staking (Solana)",
+      "layers": {
+        "protocol": {"level": "none", "text": "Marinade's program is run by an admin, a validator-manager and a pause authority, all Solana addresses with Ed25519 signers [[SK-068]] [[SK-069]]. No Marinade post-quantum plan found [[SK-070]] (searched 2026-12-14)", "refs": ["SK-068", "SK-069", "SK-070"]},
+        "staked": {"level": "none", "text": "Marinade delegates SOL to validators through stake accounts; the stake accounts and validator vote keys follow Solana's own migration (see Solana on the Blockchains page). No Marinade plan found [[SK-070]] (searched 2026-12-14)", "refs": ["SK-070"]}
+      },
+      "schemes": [],
+      "today": ["eddsa-ed25519"],
+      "milestone": {"text": "No published milestone found (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "Each authority is an Ed25519 key, or a program-controlled account (program-derived address, multisig) whose signers are in turn Ed25519 keys; the code alone does not say which. Code cited from the mainnet branch, the deployed version [[SK-068]].", "refs": ["SK-068"]}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "symbiotic",
+      "name": "Symbiotic",
+      "url": "https://symbiotic.fi",
+      "kind": "Restaking and collateral (Ethereum): vaults back networks' operators",
+      "layers": {
+        "protocol": {"level": "none", "text": "Operators' signed opt-ins to networks and vaults are checked as secp256k1 {{ecdsa|ECDSA}} or [[std:erc-1271]] signatures [[SK-071]]; each network checks its operators' work in its own middleware, outside the core contracts. No Symbiotic post-quantum plan found (searched 2026-12-14)", "refs": ["SK-071"]},
+        "staked": {"level": "none", "text": "Vaults hold collateral tokens, not validators: Symbiotic calls itself a collateral markets platform [[SK-072]]. No Symbiotic post-quantum plan found (searched 2026-12-14)", "refs": ["SK-072"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "milestone": {"text": "No published milestone found (searched 2026-12-14)", "refs": []},
+      "details": [],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "lombard",
+      "name": "Lombard (LBTC)",
+      "url": "https://www.lombard.finance",
+      "kind": "Bitcoin liquid token (LBTC), custody by a security consortium",
+      "layers": {
+        "protocol": {"level": "none", "text": "LBTC is minted against deposits notarized by Lombard's Security Consortium: the contract accepts weighted secp256k1 {{ecdsa|ECDSA}} signatures of its validators [[SK-073]], and a new validator set needs the current one's signatures [[SK-074]]; LBTC's permit is OpenZeppelin's (ECDSA) [[SK-075]]. No Lombard post-quantum plan found (searched 2026-12-14)", "refs": ["SK-073", "SK-074", "SK-075"]},
+        "staked": {"level": "none", "text": "The bitcoin backing LBTC is held partly in the Security Consortium's custody and partly at Anchorage Digital Bank and Kraken Institutional for a covered-call strategy [[SK-076]]. No Lombard plan for post-quantum Bitcoin custody found (searched 2026-12-14)", "refs": ["SK-076"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "milestone": {"text": "No published milestone found (searched 2026-12-14)", "refs": []},
+      "details": [],
+      "as_of": "2026-12-14"
     }
   ],
   "gaps": [

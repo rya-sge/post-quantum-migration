@@ -189,6 +189,76 @@
         {"text": "SPHINCS+ C10: about 4-KB signatures, SHA-256, 128-bit post-quantum security, according to the whitepaper; not a parameter set size of [[std:fips-205]], whose smallest approved signature is 7,856 B [[HW-008]].", "refs": ["HW-008"]}
       ],
       "as_of": "2026-12-11"
+    },
+    {
+      "id": "gridplus",
+      "name": "GridPlus Lattice1",
+      "url": "https://gridplus.io",
+      "kind": "hardware wallet with a touch screen, connected to the internet; firmware not public",
+      "layers": {
+        "coin-keys": {"level": "none", "text": "Classical signing: GridPlus's client SDK requests signatures on secp256k1 ({{ecdsa|ECDSA}}), Ed25519 and BLS12-381 [[HW-050]]. No post-quantum signing published [[HW-053]] (searched 2026-12-14)", "refs": ["HW-050", "HW-053"]},
+        "integrity": {"level": "none", "text": "The Lattice1 firmware and how its updates are checked are not public; nothing post-quantum published [[HW-053]] (searched 2026-12-14)", "refs": ["HW-053"]},
+        "channel": {"level": "none", "text": "Applications encrypt their requests with AES-256 under a key agreed by elliptic-curve Diffie-Hellman on P-256, the device sending a new ephemeral key with each answer [[HW-051]] [[HW-052]]. No post-quantum key exchange published (searched 2026-12-14)", "refs": ["HW-051", "HW-052"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1", "eddsa-ed25519", "bls12-381"],
+      "uses": [],
+      "milestone": {"text": "No official roadmap found (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "Only the client side is public: the signing curves above are those GridPlus's TypeScript SDK can request; what the device firmware does internally cannot be read [[HW-050]].", "refs": ["HW-050"]}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "ngrave",
+      "name": "NGRAVE",
+      "url": "https://www.ngrave.io",
+      "kind": "air-gapped hardware wallet",
+      "layers": {
+        "coin-keys": {"level": "none", "text": "Classical signing; no post-quantum plan published on NGRAVE's site [[HW-054]] (searched 2026-12-14)", "refs": ["HW-054"]},
+        "integrity": {"level": "none", "text": "Nothing post-quantum published on NGRAVE's site [[HW-054]] (searched 2026-12-14)", "refs": ["HW-054"]},
+        "channel": {"level": "none", "text": "Nothing post-quantum published on NGRAVE's site [[HW-054]] (searched 2026-12-14)", "refs": ["HW-054"]}
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [],
+      "milestone": {"text": "No official roadmap found (searched 2026-12-14)", "refs": []},
+      "details": [],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "safepal",
+      "name": "SafePal",
+      "url": "https://www.safepal.com",
+      "kind": "hardware wallets, air-gapped (S1) and Bluetooth (X1)",
+      "layers": {
+        "coin-keys": {"level": "none", "text": "Classical signing; no post-quantum plan published on SafePal's site [[HW-055]] (searched 2026-12-14)", "refs": ["HW-055"]},
+        "integrity": {"level": "none", "text": "Nothing post-quantum published on SafePal's site [[HW-055]] (searched 2026-12-14)", "refs": ["HW-055"]},
+        "channel": {"level": "none", "text": "Nothing post-quantum published on SafePal's site [[HW-055]] (searched 2026-12-14)", "refs": ["HW-055"]}
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [],
+      "milestone": {"text": "No official roadmap found (searched 2026-12-14)", "refs": []},
+      "details": [],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "ellipal",
+      "name": "ELLIPAL",
+      "url": "https://www.ellipal.com",
+      "kind": "air-gapped hardware wallet",
+      "layers": {
+        "coin-keys": {"level": "none", "text": "Classical signing; no post-quantum plan published on ELLIPAL's site [[HW-056]] (searched 2026-12-14)", "refs": ["HW-056"]},
+        "integrity": {"level": "none", "text": "Nothing post-quantum published on ELLIPAL's site [[HW-056]] (searched 2026-12-14)", "refs": ["HW-056"]},
+        "channel": {"level": "none", "text": "Nothing post-quantum published on ELLIPAL's site [[HW-056]] (searched 2026-12-14)", "refs": ["HW-056"]}
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [],
+      "milestone": {"text": "No official roadmap found (searched 2026-12-14)", "refs": []},
+      "details": [],
+      "as_of": "2026-12-14"
     }
   ],
   "gaps": [

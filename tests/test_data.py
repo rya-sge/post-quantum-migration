@@ -24,7 +24,7 @@ EXPECTED_ENTRY_COUNTS = {
     "permissioned-ledgers": 2,
     "oracles": 6,
     "bridges": 25,
-    "hardware-wallets": 8,
+    "hardware-wallets": 12,
     "stablecoins": 7,
     "software-wallets": 12,
     "custody": 20,  # second review (2026-12-13): vendor rows from their own sources; coverage plan: 4 vendors (D3)
@@ -36,7 +36,7 @@ EXPECTED_ENTRY_COUNTS = {
     "smart-wallets": 6,
     "privacy-protocols": 9,  # coverage plan: Seal, Starknet Privacy (D33)
     "enclaves": 13,
-    "staking": 3,  # N7 (review §7)
+    "staking": 9,  # N7 (review §7)
     "bitcoin-layers": 4,  # D117
 }
 # The starter term ids fixed by plan §3.6.
