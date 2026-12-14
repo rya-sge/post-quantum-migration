@@ -1576,7 +1576,7 @@
           ]
         },
         {
-          "text": "A technical specification (schemes, migration design, gas and size trade-offs, testnet schedule) is promised \"in the coming weeks\"; users need not act now. Base is an OP Stack chain, so see also Optimism [[CH-058]]",
+          "text": "A technical specification (schemes, migration design, gas and size trade-offs, testnet schedule) is promised \"in the coming weeks\"; users need not act now. Base is built on the OP Stack, so see also Optimism [[CH-058]]",
           "refs": [
             "CH-058"
           ]
@@ -1586,9 +1586,18 @@
           "refs": [
             "CH-148"
           ]
+        },
+        {
+          "text": "Proofs: since its Azul upgrade (mainnet 28 May 2026), Base no longer uses the OP Stack fault-proof game. Withdrawals to Ethereum rest on Base's own checkpoint games, accepted with a TEE proof (a secp256k1 {{ecdsa|ECDSA}} signature from an AWS Nitro enclave key) or an SP1 zero-knowledge proof checked on {{bn254}}; see the Base row on Cross-chain bridges [[BR-183]] [[BR-175]] [[BR-155]] [[BR-186]].",
+          "refs": [
+            "BR-183",
+            "BR-175",
+            "BR-155",
+            "BR-186"
+          ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-14"
     },
     {
       "id": "monad",

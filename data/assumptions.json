@@ -188,6 +188,45 @@
       }
     },
     {
+      "algorithm": "ecdsa-p384",
+      "rests_on": {
+        "text": "The elliptic-curve discrete logarithm problem on P-384 (secp384r1) [[AL-019]] [[AL-023]]; the same remark on ECDSA's proofs as for secp256k1 applies [[AL-026]].",
+        "refs": [
+          "AL-019",
+          "AL-023",
+          "AL-026"
+        ]
+      },
+      "designed": {
+        "text": "192 bits [[AL-019]].",
+        "refs": [
+          "AL-019"
+        ]
+      },
+      "classical": {
+        "none_searched": "2026-12-14"
+      },
+      "pitfall": {
+        "text": "Biased or repeated nonces, which the same lattice attacks exploited in HTTPS and SSH keys [[AL-091]].",
+        "refs": [
+          "AL-091"
+        ]
+      },
+      "quantum": {
+        "text": "Roetteler et al. (2017) bound Shor's algorithm on P-384 at 3,484 logical qubits and about 4.5 × 10^11 Toffoli gates [[AL-048]].",
+        "refs": [
+          "AL-048"
+        ]
+      },
+      "exposes": {
+        "text": "Shor's algorithm derives the private key from the public key [[AL-021]]. AWS Nitro Enclaves sign their attestation documents with P-384 ECDSA, and Base checks one on Ethereum before it registers an enclave key [[BR-180]].",
+        "refs": [
+          "AL-021",
+          "BR-180"
+        ]
+      }
+    },
+    {
       "algorithm": "eddsa-ed25519",
       "rests_on": {
         "text": "The discrete logarithm problem on the Edwards form of Curve25519, whose difficulty \"is the same as for Curve25519\" [[AL-025]].",

@@ -1027,6 +1027,40 @@
     ]
   },
   {
+    "id": "ecdsa-p384",
+    "name": "ECDSA (P-384)",
+    "aka": "secp384r1",
+    "standard": "[[std:fips-186-5]]; [[std:sp-800-186]]",
+    "status": "classical; NIST deprecates it after 2030 and disallows it after 2035",
+    "family": "classical-ecc",
+    "use": "signature",
+    "sizes": {
+      "public key": "49 B compressed, 97 B uncompressed (SEC 1)",
+      "signature": "96 B (r, s)"
+    },
+    "summary": [
+      "ECDSA over NIST's P-384 curve is the elliptic-curve signature standardised by NIST on its 384-bit prime curve [[AL-020]] [[AL-023]]. Its security rests on the elliptic-curve discrete logarithm problem.",
+      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. NIST plans to deprecate quantum-vulnerable signatures such as this one after 2030 and disallow them after 2035 [[AL-024]]."
+    ],
+    "refs": [
+      "AL-020",
+      "AL-023",
+      "AL-021",
+      "AL-024"
+    ],
+    "classical": true,
+    "security": [
+      {
+        "date": "2017-06-21",
+        "kind": "paper",
+        "finding": "Resource estimates for Shor's algorithm on the NIST prime curves bound the attack on P-384 at 3,484 logical qubits and about 4.5 × 10^11 Toffoli gates, against 2,330 logical qubits and about 1.3 × 10^11 Toffoli gates for P-256.",
+        "refs": [
+          "AL-048"
+        ]
+      }
+    ]
+  },
+  {
     "id": "eddsa-ed25519",
     "name": "EdDSA (Ed25519)",
     "aka": "",

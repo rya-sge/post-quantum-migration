@@ -519,7 +519,7 @@
       ],
       "params": "Today: fault-proof steps checked on Ethereum by a hash-based VM; blob data read through the KZG point-evaluation precompile.",
       "milestone": {
-        "text": "ECDSA {{eoa|EOAs}} deprecated by January 2036; Base (OP Stack) targets H1 2027 for proving and settlement [[RP-027]] [[RP-030]]",
+        "text": "ECDSA {{eoa|EOAs}} deprecated by January 2036; Base (built on the OP Stack, with its own proof system since May 2026) targets H1 2027 for proving and settlement [[RP-027]] [[RP-030]]",
         "date": "2036-01",
         "refs": [
           "RP-027",
@@ -535,9 +535,11 @@
           ]
         },
         {
-          "text": "Base targets H1 2027 to upgrade its core protocol, proving, networking and settlement layers [[RP-030]].",
+          "text": "Base targets H1 2027 to upgrade its core protocol, proving, networking and settlement layers [[RP-030]]. Base no longer runs the OP Stack fault-proof game: since its Azul upgrade (mainnet 28 May 2026), its withdrawals rest on its own checkpoint games, which Ethereum accepts with a TEE signature or an SP1 zero-knowledge proof (see the Base row on Cross-chain bridges) [[BR-183]] [[BR-175]].",
           "refs": [
-            "RP-030"
+            "RP-030",
+            "BR-183",
+            "BR-175"
           ]
         },
         {
@@ -547,7 +549,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-14",
       "rollup_stage": {
         "stage": 1,
         "label": "Limited training wheels",
