@@ -24,7 +24,7 @@ EXPECTED_ENTRY_COUNTS = {
     "permissioned-ledgers": 2,
     "oracles": 6,
     "bridges": 25,
-    "hardware-wallets": 12,
+    "hardware-wallets": 16,
     "stablecoins": 7,
     "software-wallets": 12,
     "custody": 20,  # second review (2026-12-13): vendor rows from their own sources; coverage plan: 4 vendors (D3)

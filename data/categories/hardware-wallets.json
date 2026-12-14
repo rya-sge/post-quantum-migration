@@ -3,16 +3,16 @@
   "title": "Hardware wallets",
   "provider": true,
   "intro": [
+    "Coin keys (signing transactions), the first column: it tells whether the funds themselves are protected; the other two protect the device and its link to an app.",
     "\"Post-quantum support\" in a hardware wallet mixes up three different things, and post-quantum signing of coins is only useful once each chain accepts it.",
     "Device integrity (secure boot, firmware signing, attestation): proves the device runs genuine firmware; long-lived devices need post-quantum roots of trust before Q-Day.",
     "The channel (the key exchange between the device and its app or server): protects the confidentiality of communication, against {{hndl|harvest-now-decrypt-later}}.",
-    "Coin keys (signing transactions): protect the funds themselves.",
     "Constraints: post-quantum signatures are 1–8 KB (against 64 B), keys are larger, and current {{secure-element|secure elements}} have no post-quantum accelerators, so signing is slow (seconds to tens of seconds for hash-based schemes).",
     "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: those chains do not accept them yet.",
     "Chain-side limits are already visible: the Cosmos documentation states that Ledger devices sign with secp256k1 only, so Cosmos {{ml-dsa}} accounts cannot use a hardware wallet [[HW-005]]; Bittensor's post-quantum wallets are software-only for now."
   ],
-  "as_of": "2026-12-11",
-  "layers": ["integrity", "channel", "coin-keys"],
+  "as_of": "2026-12-14",
+  "layers": ["coin-keys", "integrity", "channel"],
   "entries": [
     {
       "id": "ledger",
@@ -22,13 +22,13 @@
       "layers": {
         "integrity": {"level": "planned", "text": "The signed-update process and Genuine Check will migrate to quantum-resistant algorithms, on Ledger OS and Ledger {{hsm|HSMs}}; no algorithm or date named [[HW-001]].", "refs": ["HW-001"]},
         "channel": {"level": "planned", "text": "2027: a hybrid Secure Channel \"with post-quantum algorithms built in\" (the encrypted communication between Ledger products and Ledger HSMs); no algorithm named [[HW-001]].", "refs": ["HW-001"]},
-        "coin-keys": {"level": "planned", "text": "{{ml-kem}} and {{ml-dsa}} experimental APIs in the Ledger SDK (June 2026); a hardened SDK version and post-quantum accelerators in Ledger Atom in 2027 [[HW-001]].", "refs": ["HW-001"]}
+        "coin-keys": {"level": "planned", "text": "{{ml-kem}} and {{ml-dsa}} experimental APIs in the Ledger SDK (June 2026) [[HW-001]] [[HW-012]] [[HW-013]]; a hardened SDK version and post-quantum accelerators in Ledger Atom in 2027 [[HW-001]].", "refs": ["HW-001", "HW-012", "HW-013"]}
       },
       "schemes": ["ml-kem", "ml-dsa"],
       "today": [],
       "uses": [
-        {"scheme": "ml-kem", "params": "ML-KEM, experimental SDK API", "purpose": "purpose not stated", "status": "testing", "refs": ["HW-001"]},
-        {"scheme": "ml-dsa", "params": "ML-DSA, experimental SDK API", "purpose": "purpose not stated", "status": "testing", "refs": ["HW-001"]},
+        {"scheme": "ml-kem", "params": "ML-KEM-512, -768 and -1024, experimental SDK API", "purpose": "purpose not stated", "status": "testing", "refs": ["HW-001", "HW-013"]},
+        {"scheme": "ml-dsa", "params": "ML-DSA-44 and ML-DSA-65 (ML-DSA-87 behind a build flag), experimental SDK API", "purpose": "purpose not stated", "status": "testing", "refs": ["HW-001", "HW-012"]},
         {"scheme": "not named", "params": "Hybrid Secure Channel: algorithm not named", "purpose": "key exchange / transport", "status": "planned", "refs": ["HW-001"]},
         {"scheme": "not named", "params": "Signed updates: algorithm not named", "purpose": "firmware or code signing", "status": "planned", "refs": ["HW-001"]},
         {"scheme": "not named", "params": "Genuine Check: algorithm not named", "purpose": "attestation", "status": "planned", "refs": ["HW-001"]}
@@ -36,12 +36,13 @@
       "milestone": {"text": "2027: secure-element post-quantum accelerators in Ledger Atom, a hybrid Secure Channel and a hardened SDK [[HW-001]]", "date": "2027", "refs": ["HW-001"]},
       "details": [
         {"text": "Official post (3 Dec 2026): ML-KEM and ML-DSA were added to the Ledger SDK as experimental tools in June 2026, with the mid-range security settings recommended as the default (not named); Ledger OS can receive new algorithms through signed updates [[HW-001]].", "refs": ["HW-001"]},
+        {"text": "The Ledger Secure SDK's crypto library declares ML-DSA ([[std:fips-204]]) and ML-KEM ([[std:fips-203]]) functions for device apps [[HW-012]] [[HW-013]]; no Ledger app that signs coins with them was found.", "refs": ["HW-012", "HW-013"]},
         {"text": "Current {{secure-element|secure elements}} have no post-quantum accelerator, so support starts in software. 2027: first secure-element post-quantum hardware accelerators in Ledger Atom, and a hybrid Secure Channel \"with post-quantum algorithms built in\" between Ledger products and Ledger's {{hsm|HSMs}}; the signed-update process and Genuine Check will migrate to quantum-resistant algorithms, with no date given. The post names no algorithm for any of these [[HW-001]].", "refs": ["HW-001"]},
         {"text": "The first SDK version has no side-channel countermeasures, which is why its ML-KEM and ML-DSA are experimental; in April 2026 Ledger's Donjon team recovered key material from an open-source ML-KEM implementation through electromagnetic emissions in under a minute [[HW-001]].", "refs": ["HW-001"]},
         {"text": "Ledger says users need not move funds or buy a new device now, and should keep Ledger OS and apps updated [[HW-001]].", "refs": ["HW-001"]},
         {"text": "Benchmark: two Ledger devices were among those on which Blockstream Research produced {{hash-based-signature|hash-based post-quantum signatures}} (Q3 2026) [[HW-003]].", "refs": ["HW-003"]}
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-14"
     },
     {
       "id": "trezor",
@@ -49,24 +50,25 @@
       "url": "https://trezor.io",
       "channels": {"x": "@trezor"},
       "layers": {
-        "integrity": {"level": "production", "text": "Safe 7 sold on Trezor's shop (product page, 12 Dec 2026); Trezor states that {{slh-dsa|SLH-DSA-128}} verifies the bootloader and firmware every time the device powers on [[HW-010]]; {{ml-dsa|ML-DSA-44}} attestation [[HW-002]].", "refs": ["HW-010", "HW-002"]},
+        "integrity": {"level": "partly-live", "text": "Safe 7 sold on Trezor's shop (12 Dec 2026) [[HW-010]]; its boardloader checks the bootloader with both {{slh-dsa|SLH-DSA}} (SHA2-128s) and {{eddsa|Ed25519}} signatures [[HW-018]] [[HW-019]]; the firmware and the secure monitor are still checked with Ed25519 only [[HW-020]] [[HW-023]]; {{ml-dsa|ML-DSA-44}} attestation [[HW-002]] [[HW-021]].", "refs": ["HW-010", "HW-018", "HW-019", "HW-020", "HW-023", "HW-002", "HW-021"]},
         "channel": {"level": "none", "text": "nothing published (searched 2026-12-09)", "refs": []},
         "coin-keys": {"level": "none", "text": "Classical signing; \"quantum-ready\" for future firmware; nothing published on post-quantum coin keys (searched 2026-12-09)", "refs": []}
       },
       "schemes": ["slh-dsa", "ml-dsa"],
       "today": ["ecdsa-secp256k1", "schnorr-secp256k1", "eddsa-ed25519"],
       "uses": [
-        {"scheme": "slh-dsa", "params": "SLH-DSA-128 (Trezor's name; the FIPS 205 parameter set, SHA2 or SHAKE and s or f, is not stated)", "purpose": "firmware or code signing", "status": "production", "refs": ["HW-010", "HW-002"]},
-        {"scheme": "ml-dsa", "params": "ML-DSA-44", "purpose": "attestation", "status": "live", "refs": ["HW-002"]}
+        {"scheme": "slh-dsa", "params": "SLH-DSA-SHA2-128s (SPHINCS+-SHA2-128s-simple at its FIPS 205 revision; Trezor calls the internal verify function on a 32-byte Merkle root, without FIPS 205's context prefix), alongside Ed25519; the bootloader only", "purpose": "firmware or code signing", "status": "partly-live", "refs": ["HW-018", "HW-019", "HW-002"]},
+        {"scheme": "ml-dsa", "params": "ML-DSA-44", "purpose": "attestation", "status": "live", "refs": ["HW-002", "HW-021"]}
       ],
       "milestone": {"text": "Safe 7 sold on Trezor's shop (12 Dec 2026) [[HW-010]]", "refs": ["HW-010"]},
       "details": [
-        {"text": "Trezor Safe 7: boot, firmware updates and device authentication already use post-quantum cryptography: SLH-DSA-128 for firmware signatures, ML-DSA-44 for the attestation certificate [[HW-002]].", "refs": ["HW-002"]},
+        {"text": "Trezor Safe 7: Trezor describes boot, firmware updates and device authentication as post-quantum, with SLH-DSA-128 verifying firmware signatures and ML-DSA-44 for the attestation certificate [[HW-002]]. In the code, the post-quantum check covers the boardloader-to-bootloader step [[HW-018]]; the boot header carries an authenticated firmware root that is not yet checked, and the firmware is checked with Ed25519 only [[HW-020]].", "refs": ["HW-002", "HW-018", "HW-020"]},
         {"text": "Coin keys still sign with {{ecdsa}}, {{schnorr|Schnorr}} and {{eddsa}}; post-quantum signing would come by firmware update once chains support it. No December statement found.", "refs": []},
         {"text": "Benchmark: Trezor Safe 3, 5 and 7 could all produce {{hash-based-signature|hash-based post-quantum signatures}} in Blockstream Research's tests (Q3 2026) [[HW-003]].", "refs": ["HW-003"]},
-        {"text": "The crypto library in Trezor's firmware repository lists {{ecdsa|ECDSA}} signing and verifying on secp256k1 and nist256p1, [[std:bip-340]] {{schnorr|Schnorr}} signing and verifying, and {{eddsa|Ed25519}} signing and verifying [[HW-009]].", "refs": ["HW-009"]}
+        {"text": "The crypto library in Trezor's firmware repository lists {{ecdsa|ECDSA}} signing and verifying on secp256k1 and nist256p1, [[std:bip-340]] {{schnorr|Schnorr}} signing and verifying, and {{eddsa|Ed25519}} signing and verifying [[HW-009]].", "refs": ["HW-009"]},
+        {"text": "The firmware repository also verifies signed app packages with two {{ml-dsa|ML-DSA-44}} signatures; no release note names it [[HW-022]].", "refs": ["HW-022"]}
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-14"
     },
     {
       "id": "blockstream-jade",
@@ -142,9 +144,9 @@
       "today": [],
       "milestone": {"text": "No official roadmap found (searched 2026-12-09)", "refs": []},
       "details": [
-        {"text": "No post-quantum signing implemented; Tangem's own post-quantum guide says Tangem \"can only do what the underlying blockchain allows\" and that no major consumer hardware wallet signs Bitcoin or Ethereum transactions with post-quantum algorithms yet [[HW-004]]. The guide says nothing on whether existing cards could gain post-quantum signing.", "refs": ["HW-004"]}
+        {"text": "No post-quantum signing implemented; Tangem's own post-quantum guide says Tangem \"can only do what the underlying blockchain allows\" and that no major consumer hardware wallet signs Bitcoin or Ethereum transactions with post-quantum algorithms yet [[HW-004]]. Tangem states that a card's firmware is installed at the factory and cannot be updated later [[HW-011]], so a card already sold could only sign with a post-quantum scheme if its firmware already contained one.", "refs": ["HW-004", "HW-011"]}
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-14"
     },
     {
       "id": "keystone",
@@ -173,7 +175,7 @@
       "layers": {
         "integrity": {"level": "planned", "text": "Open firmware with reproducible builds; the bootloader verifies firmware signatures against on-die root keys at every power-up. The whitepaper says there is \"one signature primitive in the wallet and one in the firmware-update path; no ECDSA, no hybrid fallback, no 'just in case' classical signer\", without naming the firmware one. Shipping in Q4 2026 [[HW-008]].", "refs": ["HW-008"]},
         "channel": {"level": "none", "text": "No post-quantum channel described; the launch page calls the device air-gapped [[HW-007]] (searched 2026-12-11)", "refs": ["HW-007"]},
-        "coin-keys": {"level": "planned", "text": "Is to sign every transaction with SPHINCS+, the scheme from which NIST derived {{slh-dsa}} ([[std:fips-205]]), in a compressed parameter set the whitepaper calls C10 (about 4-KB signatures; the smallest FIPS 205 signature is 7,856 B). Signing goes through an [[std:erc-4337]] v0.6 smart account whose validateUserOp calls an on-chain SPHINCS+-C10 verifier; no {{ecdsa}} fallback. Pre-orders open, shipping in Q4 2026 [[HW-008]] [[HW-007]].", "refs": ["HW-008", "HW-007"]}
+        "coin-keys": {"level": "planned", "text": "Is to sign every transaction with SPHINCS+, the scheme from which NIST derived {{slh-dsa}} ([[std:fips-205]]), in a compressed parameter set the whitepaper calls C10 (about 4-KB signatures; the smallest FIPS 205 signature is 7,856 B). Signing goes through an [[std:erc-4337]] v0.6 smart account whose validateUserOp calls an on-chain SPHINCS+-C10 verifier; no {{ecdsa}} fallback. Pre-orders open, shipping in Q4 2026, not shipped by 14 Dec 2026 [[HW-008]] [[HW-007]] [[HW-014]]; the smart account takes calls only from the v0.6 EntryPoint [[HW-016]].", "refs": ["HW-008", "HW-007", "HW-014", "HW-016"]}
       },
       "schemes": ["hash-based-other"],
       "today": [],
@@ -186,9 +188,86 @@
       "details": [
         {"text": "The seed entropy is XOR-split across two secure elements, an Infineon OPTIGA Trust M V3 and an NXP SE050, which store the seed halves and check the PIN; the SPHINCS+ computation itself runs in the TrustZone secure side of an STM32U585 microcontroller [[HW-008]].", "refs": ["HW-008"]},
         {"text": "Ethereum validators do not verify SPHINCS+ signatures natively, so PQ1 accounts are [[std:erc-4337]] smart accounts; the same recovery words give the same wallet address on every EVM chain with the v0.6 EntryPoint, according to the whitepaper [[HW-008]].", "refs": ["HW-008"]},
-        {"text": "SPHINCS+ C10: about 4-KB signatures, SHA-256, 128-bit post-quantum security, according to the whitepaper; not a parameter set size of [[std:fips-205]], whose smallest approved signature is 7,856 B [[HW-008]].", "refs": ["HW-008"]}
+        {"text": "SPHINCS+ C10: about 4-KB signatures, SHA-256, 128-bit post-quantum security, according to the whitepaper; not a parameter set size of [[std:fips-205]], whose smallest approved signature is 7,856 B [[HW-008]].", "refs": ["HW-008"]},
+        {"text": "C10 is sized for 2^18 signing positions, against 2^64 for [[std:fips-205]]: it is bounded-use, its security relying on a firmware counter, capped at 65,536 signatures per key slot, staying below that design limit; the owner can move to a fresh key slot [[HW-015]].", "refs": ["HW-015"]},
+        {"text": "The smart-account contracts' deployment records name Ethereum mainnet and Base (Oct 2026) [[HW-017]]; Freedom Factory gives no Bitcoin support, as Bitcoin has no post-quantum accounts yet [[HW-014]].", "refs": ["HW-017", "HW-014"]}
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "passport",
+      "name": "Passport (Foundation)",
+      "url": "https://foundation.xyz",
+      "kind": "Bitcoin-only hardware wallet (Passport Core, Passport Prime)",
+      "layers": {
+        "coin-keys": {"level": "none", "text": "Bitcoin-only; Passport Core signs with {{ecdsa|ECDSA}} or {{schnorr|Schnorr}} (Taproot) on secp256k1 [[HW-026]]; no post-quantum signing published (searched 2026-12-14)", "refs": ["HW-026"]},
+        "integrity": {"level": "none", "text": "Passport Core's bootloader checks firmware with ECDSA signatures on secp256k1 [[HW-027]]; nothing post-quantum published for Passport Prime's firmware (searched 2026-12-14)", "refs": ["HW-027"]},
+        "channel": {"level": "live", "text": "Passport Prime's QuantumLink, the Bluetooth link to the Envoy app, uses CRYSTALS-Kyber, the pre-standard form of {{ml-kem}}, for its key exchange instead of elliptic-curve cryptography, by Foundation's own documentation [[HW-028]]; Passport Core has no wireless link (QR codes).", "refs": ["HW-028"]}
+      },
+      "schemes": ["ml-kem"],
+      "today": ["ecdsa-secp256k1", "schnorr-secp256k1"],
+      "uses": [
+        {"scheme": "ml-kem", "params": "CRYSTALS-Kyber, the pre-standard form of ML-KEM (Foundation's docs); parameter set not stated; not hybrid by Foundation's text", "purpose": "key exchange / transport", "status": "live", "refs": ["HW-028"]}
+      ],
+      "milestone": {"text": "No post-quantum roadmap for coin keys found (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "The code read is Passport Core's; Passport Prime's operating system (KeyOS) was not read, so the QuantumLink entry rests on Foundation's documentation only [[HW-028]].", "refs": ["HW-028"]}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "seedsigner",
+      "name": "SeedSigner",
+      "url": "https://seedsigner.com",
+      "kind": "open-source, do-it-yourself Bitcoin signing device, stateless and air-gapped",
+      "layers": {
+        "coin-keys": {"level": "none", "text": "Bitcoin-only; signs PSBTs with {{ecdsa|ECDSA}} or {{schnorr|Schnorr}} (Taproot) on secp256k1 through the embit library, single-sig or multisig [[HW-029]]; no post-quantum signing in its code or roadmap [[HW-031]] (searched 2026-12-14)", "refs": ["HW-029", "HW-031"]},
+        "integrity": {"level": "none", "text": "No signed firmware on the device: users check the release images against a manifest signed with the project's PGP key [[HW-030]] (searched 2026-12-14)", "refs": ["HW-030"]},
+        "channel": {"level": "none", "text": "QR codes only (air-gapped), no key exchange (searched 2026-12-14)", "refs": []}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1", "schnorr-secp256k1"],
+      "milestone": {"text": "No post-quantum roadmap found (searched 2026-12-14)", "refs": []},
+      "details": [],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "onekey",
+      "name": "OneKey",
+      "url": "https://onekey.so",
+      "kind": "hardware wallet (OneKey Pro)",
+      "layers": {
+        "coin-keys": {"level": "none", "text": "Classical signing: {{ecdsa|ECDSA}} on secp256k1 and nist256p1, [[std:bip-340]] {{schnorr|Schnorr}} and {{eddsa|Ed25519}} [[HW-032]]; OneKey says it is preparing to migrate signatures to {{ml-dsa}} without naming coin signing or a date (Nov 2025) [[HW-034]] (searched 2026-12-14)", "refs": ["HW-032", "HW-034"]},
+        "integrity": {"level": "none", "text": "Firmware and vendor headers checked with {{eddsa|Ed25519}} [[HW-033]] (searched 2026-12-14)", "refs": ["HW-033"]},
+        "channel": {"level": "planned", "text": "OneKey says it is preparing to adopt {{ml-kem}} for key agreement, with no date or product named (Nov 2025) [[HW-034]].", "refs": ["HW-034"]}
+      },
+      "schemes": ["ml-kem", "ml-dsa"],
+      "today": ["ecdsa-secp256k1", "ecdsa-p256", "schnorr-secp256k1", "eddsa-ed25519"],
+      "uses": [
+        {"scheme": "ml-kem", "params": "ML-KEM, parameter set not named", "purpose": "key exchange / transport", "status": "planned", "refs": ["HW-034"]},
+        {"scheme": "ml-dsa", "params": "ML-DSA, parameter set and use not named", "purpose": "purpose not stated", "status": "planned", "refs": ["HW-034"]}
+      ],
+      "milestone": {"text": "No dated post-quantum roadmap found (searched 2026-12-14)", "refs": []},
+      "details": [
+        {"text": "OneKey's firmware crypto library is Trezor's (trezor-crypto), with the same classical signing list [[HW-032]] [[HW-009]].", "refs": ["HW-032", "HW-009"]}
+      ],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "bitkey",
+      "name": "Bitkey (Block)",
+      "url": "https://bitkey.world",
+      "kind": "Bitcoin-only hardware wallet in a 2-of-3 multisig with a phone and Block's server",
+      "layers": {
+        "coin-keys": {"level": "none", "text": "Classical signing: {{ecdsa|ECDSA}} on secp256k1 [[HW-035]]; Block is evaluating the Bitcoin developers' upgrade design for wallets, hardware and recovery, Bitkey included, with no algorithm or date (11 Dec 2026) [[HW-039]] (searched 2026-12-14)", "refs": ["HW-035", "HW-039"]},
+        "integrity": {"level": "none", "text": "The bootloader checks the application's signature with ECDSA on P-256 [[HW-036]] (searched 2026-12-14)", "refs": ["HW-036"]},
+        "channel": {"level": "none", "text": "The phone-to-device NFC secure channel uses X25519 [[HW-037]] and the app's Noise channel P-256 [[HW-038]]; Block puts its mobile apps and outbound traffic first against {{hndl|harvest-now-decrypt-later}}, without naming Bitkey's channel [[HW-039]] (searched 2026-12-14)", "refs": ["HW-037", "HW-038", "HW-039"]}
+      },
+      "schemes": [],
+      "today": ["ecdsa-secp256k1"],
+      "milestone": {"text": "No dated post-quantum roadmap found (searched 2026-12-14)", "refs": []},
+      "details": [],
+      "as_of": "2026-12-14"
     },
     {
       "id": "gridplus",
@@ -262,10 +341,12 @@
     }
   ],
   "gaps": [
-    {"text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: Ledger's ML-DSA is experimental in its SDK [[HW-001]] and Trezor Safe 7 uses post-quantum cryptography only for firmware and attestation [[HW-002]]. PQ1 (Freedom Factory), announced to ship in Q4 2026, is designed to sign [[std:erc-4337]] user operations with SPHINCS+ in a compressed parameter set, verified by the smart account's own contract [[HW-008]]. Neither chain accepts post-quantum signatures natively yet: Bitcoin's upgrade is a design under discussion [[HW-006]], and the Ethereum Foundation's PQAI #2 (8 Dec 2026) favours the Hegotá upgrade, in Q1 2027 [[BR-002]].", "refs": ["HW-001", "HW-002", "HW-008", "HW-006", "BR-002"]},
-    {"text": "Chains that already offer post-quantum accounts cannot always use hardware wallets: Cosmos {{ml-dsa}} accounts cannot, as Ledger devices sign with secp256k1 only [[HW-005]].", "refs": ["HW-005"]},
+    {"text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: Ledger's ML-DSA is experimental in its SDK [[HW-001]] and Trezor Safe 7 uses post-quantum cryptography only to check its bootloader and for attestation [[HW-002]] [[HW-018]]. PQ1 (Freedom Factory), announced to ship in Q4 2026, is designed to sign [[std:erc-4337]] user operations with SPHINCS+ in a compressed parameter set, verified by the smart account's own contract [[HW-008]]. Neither chain accepts post-quantum signatures natively yet: Bitcoin's upgrade is a design under discussion [[HW-006]], and the Ethereum Foundation's PQAI #2 (8 Dec 2026) favours the Hegotá upgrade, in Q1 2027 [[BR-002]].", "refs": ["HW-001", "HW-002", "HW-018", "HW-008", "HW-006", "BR-002"]},
+    {"text": "Chains that already offer post-quantum accounts cannot always use hardware wallets: Cosmos {{ml-dsa}} accounts cannot, as Ledger devices sign with secp256k1 only [[HW-005]]. Several chains already offer post-quantum accounts on mainnet, such as Algorand ({{fn-dsa|Falcon-1024}}) [[CH-007]], NEAR [[CH-003]], Sui [[CH-750]] and Bittensor [[CH-116]] ({{ml-dsa|ML-DSA}}), and Stellar {{smart-account|smart accounts}} [[CH-036]]; no hardware wallet on this page signs for them yet.", "refs": ["HW-005", "CH-007", "CH-003", "CH-750", "CH-116", "CH-036"]},
     {"text": "Current {{secure-element|secure elements}} have no post-quantum accelerators; Ledger's first ones arrive with Ledger Atom in 2027 [[HW-001]].", "refs": ["HW-001"]},
-        {"text": "BitBox, Coldcard, Tangem and Keystone have no official post-quantum roadmap (searched 2026-12-11). BitBox02 Nova only took part in Blockstream's hash-based signing benchmark [[HW-003]], Coldcard has published nothing while Bitcoin's own design is under discussion [[HW-006]], and Tangem's guide says protection depends on chains upgrading [[HW-004]].", "refs": ["HW-003", "HW-006", "HW-004"]}
+        {"text": "BitBox, Coldcard, Tangem and Keystone have no official post-quantum roadmap (searched 2026-12-11). BitBox02 Nova only took part in Blockstream's hash-based signing benchmark [[HW-003]], Coldcard has published nothing while Bitcoin's own design is under discussion [[HW-006]], and Tangem's guide says protection depends on chains upgrading [[HW-004]].", "refs": ["HW-003", "HW-006", "HW-004"]},
+    {"text": "Stateful {{hash-based-signature|hash-based}} keys ({{xmss}}, LMS, SHRINCS's stateful path) are broken if one index signs twice, which can happen when a seed or key is restored on a second device or from a backup; [[std:sp-800-208]] therefore forbids exporting such keys. Counter-bounded schemes lose margin the same way: each restored copy counts from zero, as PQ1's per-slot signature counter would [[HW-015]].", "refs": ["HW-015"]},
+    {"text": "No adopted standard derives {{ml-dsa}} or {{slh-dsa}} keys from a seed phrase: an ML-DSA extension to SLIP-0010 is only a proposal [[HW-024]], and chains such as Sui and Aptos each define their own hardened-only path [[HW-024]] [[HW-025]]. The public (non-hardened) derivation of today's HD wallets has no post-quantum equivalent.", "refs": ["HW-024", "HW-025"]}
   ],
   "takeaways": [
     {"text": "Keep the device's firmware and apps updated: post-quantum support arrives by firmware update, and only once each chain accepts post-quantum signatures [[HW-001]].", "refs": ["HW-001"]},
