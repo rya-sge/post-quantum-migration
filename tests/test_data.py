@@ -211,7 +211,7 @@ def gaps_cite_a_reference() -> tuple[int, Violations]:
     gaps += [(f"gaps.json [{i}]", gap) for i, gap in enumerate(read_json("gaps.json"))]
     bad = []
     for where, gap in gaps:
-        markers = sitedata.REF_MARKER.findall(gap.get("text", ""))
+        markers = sitedata.REF_MARKER.findall(sitedata.plain_join(gap.get("text", "")))  # a string or a prose list (D57)
         if not markers:
             bad.append(f"{where}: no [[REF]] marker in its text")
         if not gap.get("refs"):

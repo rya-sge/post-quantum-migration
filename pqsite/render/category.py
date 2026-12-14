@@ -6,7 +6,7 @@ import calendar
 
 from ..sitedata import TABLE_FILTERS, CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site
 from .base import (
-    PageContext, esc, external_link, legend_line, page, prose, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
+    PageContext, esc, external_link, item_html, legend_line, page, prose, ref_list, ref_marker, status_badge, text, text_with_refs, time_tag,
 )
 from .figures import figures_at
 
@@ -386,5 +386,5 @@ def _channels(entry: dict) -> str:
 def _item_list(heading: str, anchor: str, items: list[dict], site: Site, ctx: PageContext) -> str:
     if not items:
         return ""
-    listing = "".join(f"<li>{text_with_refs(item, site, ctx)}</li>" for item in items)
+    listing = "".join(f"<li>{item_html(item, site, ctx)}</li>" for item in items)
     return f'<h2 id="{anchor}">{esc(heading)}</h2>\n<ul>{listing}</ul>'

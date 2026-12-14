@@ -246,6 +246,7 @@ class Site:
         problems = list(self.load_problems)
         problems += _check_reference_entries(self)
         problems += _check_categories(self)
+        problems += _check_gap_texts(self)
         problems += _check_timeline(self)
         problems += _check_citations(self)
         problems += _check_algorithms(self)
@@ -355,12 +356,18 @@ def _fill_counts(gaps: list, categories: dict) -> list:
     filled = []
     for gap in gaps:
         if isinstance(gap, dict) and gap.get("counts"):
-            text = gap.get("text", "")
-            for name, value in counts.items():
-                text = text.replace("{" + name + "}", str(value))
-            gap = {**gap, "text": text}
+            gap = {**gap, "text": _fill_prose(gap.get("text", ""), counts)}
         filled.append(gap)
     return filled
+
+
+def _fill_prose(value: str | list, counts: dict) -> str | list:
+    """A gap's `text`, a string or a prose list (pq-guidance-bridges#D57), with each `{name}` replaced by its count."""
+    if isinstance(value, list):
+        return [_fill_prose(block, counts) for block in value]
+    for name, count in counts.items():
+        value = value.replace("{" + name + "}", str(count))
+    return value
 
 
 def _load_market_rank(chains: dict | None, rank_file: Path) -> tuple[MarketRank | None, list[Problem]]:
@@ -806,6 +813,15 @@ def _check_citations(site: Site) -> list[Problem]:
         if ref_id not in cited:
             problems.append(warning(f"references/{site.ref_files[ref_id]}.json#{ref_id}", "reference never cited"))
     return problems
+
+
+def _check_gap_texts(site: Site) -> list[Problem]:
+    """A gap's `text` is a non-empty string or a prose list: paragraphs and bulleted lists (pq-guidance-bridges#D57)."""
+    places = [(f"categories/{category_id}.json#gaps[{index}]", gap)
+              for category_id, category in site.categories.items() for index, gap in enumerate(category.get("gaps", []))]
+    places += [(f"gaps.json#{index}", gap) for index, gap in enumerate(site.gaps)]
+    return [error(where, "gap text must be a non-empty string or a list of paragraphs and bullet lists")
+            for where, gap in places if not (isinstance(gap, dict) and is_prose(gap.get("text")))]
 
 
 def _check_timeline(site: Site) -> list[Problem]:

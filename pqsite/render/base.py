@@ -173,6 +173,16 @@ def prose(
     return "\n".join(parts)
 
 
+
+def item_html(item: dict, site: Site, ctx: PageContext) -> str:
+    """A gap or takeaway (an item with `text` and `refs`) as the HTML inside its `<li>`. A string `text` stays one
+    run of text, as before; a prose list (pq-guidance-bridges#D57) becomes a lead paragraph and bulleted lists, with
+    the refs not cited inline after the last block."""
+    item_text = item.get("text", "")
+    if isinstance(item_text, str):
+        return text_with_refs(item, site, ctx)
+    return prose(item_text, site, ctx, refs=item.get("refs", []))
+
 def ref_marker(ref_id: str, site: Site, ctx: PageContext) -> str:
     ref_id = ref_id.strip()
     if ref_id not in site.refs:

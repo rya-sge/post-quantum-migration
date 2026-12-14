@@ -1,13 +1,14 @@
 """The Gaps page, `gaps.html`: what each category still lacks, then the gaps that cut across categories (pq-roadmap-site#D8).
 
 One section per category, in the site's category order, from its file's `gaps`; then the cross-category gaps of
-`data/gaps.json`. Each gap shows its references; each category section links back to the category page.
+`data/gaps.json`. Each gap shows its references; each category section links back to the category page. A gap's
+`text` is a string, or a prose list: a lead paragraph and bullets (pq-guidance-bridges#D57).
 """
 
 from __future__ import annotations
 
 from ..sitedata import CATEGORY_TITLES, Site
-from .base import PageContext, esc, page, ref_list, text_with_refs
+from .base import PageContext, esc, item_html, page, ref_list
 
 TITLE = "Gaps"
 CROSS_CATEGORY_ANCHOR = "cross-category"
@@ -51,4 +52,4 @@ def _cross_category_section(site: Site, ctx: PageContext) -> str:
 def _gap_list(gaps: list[dict], site: Site, ctx: PageContext) -> str:
     if not gaps:
         return '<p class="muted">No gap recorded yet.</p>'
-    return "<ul>" + "".join(f"<li>{text_with_refs(gap, site, ctx)}</li>" for gap in gaps) + "</ul>"
+    return "<ul>" + "".join(f"<li>{item_html(gap, site, ctx)}</li>" for gap in gaps) + "</ul>"
