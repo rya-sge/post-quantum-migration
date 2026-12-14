@@ -241,6 +241,7 @@ Each entry says who decided:
 - NEAR's row is the Omni Bridge, the bridge in use, not Rainbow.
 - **Decided by:** the maintainer, from the Bridges review's triage (plan D5–D8, D35, D49); the link rule is an assistant default the maintainer accepted with the plan.
 - **Why:** the Bridges review listed these as the largest omissions.
+- **Status:** partly superseded by [D156](#d156--a-wrapped-assets-page-2026-12-14): WBTC and cbBTC moved to Wrapped assets.
 
 ## Levels and criteria
 
@@ -562,6 +563,24 @@ Each entry says who decided:
 - **Why:** it shows the classical state of the elliptic-curve problem with fresh public evidence, next to the published estimates in the table.
 - **Alternatives considered:** a row in a category table (it is not a project migrating), or leaving it out.
 
+### D159 — Contract code on Sourcify, values read from a node (2026-12-14)
+- **Decision:** smart-contract source code is linked on Sourcify; where Sourcify does not hold a contract, on a Blockscout explorer page; an Etherscan explorer only where no other explorer covers the chain.
+- On-chain values are read by a direct call on a public node at a stated block, and the reference names the block.
+- The About page names these sources. No value on the site comes from Etherscan's API, so no "Powered by Etherscan" line is needed.
+- **Decided by:** the maintainer ("could we use sourcify to read the code", "Sourcify, link it too", "Name blockscout in the website, check their terms", "Add also etherscan if used but try to use sourcify instead").
+- **Why:** Sourcify holds verified sources openly; Blockscout's terms ask no attribution for links; Etherscan's API terms require one.
+
+### D160 — Review findings partly applied or left out (2026-12-14)
+- **Decision:** from the two expert reviews of this run, all agreed findings were applied, except:
+  - the EIP-8483 citation on the staking page is applied as a link to Ethereum's row, under D20;
+  - Lido's Simple DVT cluster clause is dropped, since Lido's docs have no page for it;
+  - "four post-quantum guardian checks cannot fit in one transaction" is not written: the draft precompile's own Solidity figure (about 1.7 million gas for ML-DSA-65) would fit, so the page states that figure;
+  - the HD-wallet gap omits "only research designs exist", which no source on the site supports;
+  - two optional additions (a root-share figure, LBTC's fee approval) are left out to keep rows short.
+- The triage's leave-out list stays out.
+- **Decided by:** the maintainer ("Apply all agreed"); the partial applications are the seats' readings of the sources, accepted by the maintainer.
+- **Why:** each left-out item lacked a source on the site or was optional.
+
 ## Data and categories
 
 ### D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)
@@ -865,6 +884,44 @@ Each entry says who decided:
 - **Decided by:** the maintainer ("Bridge cross-cutting gaps", plan D9); their placement is an assistant default (plan D32).
 - **Why:** the Bridges review listed them as cross-cutting risks.
 
+### D153 — Milestones start with their date (2026-12-14)
+- **Decision:** a milestone with a date starts with it, in the text's own words: a time phrase already in the text moves to the front; otherwise the date is written as "2027", "Apr 2027" or "12 Dec 2026", never more precise than the text.
+- A reorder adds no fact and does not change `as_of`.
+- **Decided by:** assistant default accepted by the maintainer (plan #69 D9, D44).
+- **Why:** readers look for the date first.
+
+### D154 — Hardware wallets: coin keys first, eight new devices (2026-12-14)
+- **Decision:** the hardware page's first column is now coin keys (what protects the funds), then integrity and channel; `today` lists what the coin keys sign with, and integrity-only post-quantum code is cited in the integrity column.
+- New rows: Passport, SeedSigner, OneKey, Bitkey, GridPlus Lattice1, NGRAVE, SafePal and ELLIPAL. A device with no post-quantum statement still gets its row, each layer "none (searched <date>)".
+- **Decided by:** the maintainer ("Column first + intro line", and the device groups picked; plan #69 D14, D16); the "searched" rule and the `today` rule are assistant defaults the maintainer accepted (D35, D38).
+- **Why:** the coin-key column is the one that tells whether funds are protected.
+
+### D155 — Staking: ten new protocols (2026-12-14)
+- **Decision:** the staking page gains SSV, Obol, Rocket Pool, ether.fi, cbETH, wBETH, Jito, Marinade, Symbiotic and Lombard, each layer cited or "none (searched <date>)", with the page's existing layer meanings.
+- Lombard stays in Staking and never names Babylon; Obol's staked layer is research; Babylon shows both the API figure and the media figures of its fall.
+- **Decided by:** the maintainer (all four groups, the triage picks and "Both readings"; plan #69 D19); the layer rules are assistant defaults the maintainer accepted (D35, D36).
+- **Why:** the staking review listed these as the main omissions.
+
+### D156 — A Wrapped assets page (2026-12-14)
+- **Decision:** a new category, Wrapped assets (reference prefix `WA`, one layer): the keys that hold the reserves and that mint and redeem the token.
+- WBTC and cbBTC move there from Cross-chain bridges with their references; BTCB, kBTC and FBTC are added.
+- The issuer site of FBTC is never linked or fetched; its row cites its verified contract source on Sourcify. Why: private reason, not recorded here.
+- **Decided by:** the maintainer (plan #69 D56).
+- **Why:** a wrapped token's risk is its custodian's keys, not a bridge's verification.
+
+### D157 — Chain rows: Dash, Robinhood Chain and Aster; Dogecoin at research (2026-12-14)
+- **Decision:** new rows Dash (accounts planned for Platform identity keys only), Robinhood Chain (no plan, linked to Arbitrum) and Aster (accounts planned, cited to its own X post).
+- Dogecoin's accounts move to research (a draft proposal); Cronos consensus moves to planned; Polkadot gets a dated target; NEAR, Sui and Bittensor get cell and reference fixes with no level change.
+- **Decided by:** the maintainer ("Add Dash", "Add Robinhood Chain", the Aster post given, "Research", "Apply all as proposed"; plan #69 D55).
+- **Why:** the chain checks found published plans or drafts for these chains.
+
+### D158 — Q-Proof and the Bitcoin consensus wording (2026-12-14)
+- **Decision:** Software wallets gains a research row for David Chaum's Q-Proof, a wallet overlay that timestamps a commitment to a hash-based shadow key; the Bitcoin row links it.
+- The row says that a spend without the shadow signature still confirms, that its standing is a convention among those who check, and that checking a receipt reveals the coin's public key.
+- Bitcoin's consensus cell now says that Nakamoto consensus (proof of work, the most-work chain) uses no signatures, only SHA-256; its level stays n/a.
+- **Decided by:** the maintainer ("this wallet seems highly experimental"; the consensus wording asked in conversation; plan #69 D57, D58).
+- **Why:** Q-Proof is the first published tool for Bitcoin holders; "proof of work" alone hid the fork-choice rule.
+
 ## Design, accessibility and theme
 
 ### D92 — A status is a shape and a word, never colour alone (2026-12-09)
@@ -972,6 +1029,45 @@ Each entry says who decided:
 - Items of a page's reference list wrap anywhere, so long file paths and contract addresses no longer push the bridges page sideways on a phone.
 - **Decided by:** the maintainer for the bullets ("Bullets, in P3", plan D57); the wrapping rule is an assistant fix from the final check, under delegated authority.
 - **Why:** the admin-keys gap had grown to four long sentences, against the short-paragraph rule; the final check found the bridges page 150 px wider than a 390 px screen.
+
+### D147 — Short lines on long cells (2026-12-14)
+- **Decision:** a layer cell whose visible text is over 25 words gets a `short` line of at most 20 visible words, shown in the table with a "more" link to the full text in the row's details.
+- A short line adds no fact and no reference, holds no `[[…]]` marker, keeps the cell's key qualifier ("testnet", "opt-in", "proposed", "draft"), and every number and date in it occurs in the cell.
+- `visible_words` in `pqsite/sitedata.py` counts the words; a long cell without a short line is a build warning, not an error.
+- A short line does not change a row's `as_of`, so no `<lastmod>` moves.
+- **Decided by:** the maintainer ("Do 2 if you think it is improved the website quality"); the word limits, the warning and the `as_of` rule are assistant defaults the maintainer accepted (plan #69 D2–D4, D30, D42, D44).
+- **Why:** long cells made the tables hard to scan; the full text stays one click away.
+
+### D148 — Level summary and four colour bands (2026-12-14)
+- **Decision:** each category page with layers shows, under its intro, one line per layer counting the rows at each level, with shape and word.
+- The nine levels share four colour bands: in use, testing, planned or research, no plan. Shape, word and border still tell the levels apart; text contrast stays at 4.5:1 or more in both themes.
+- The light-mode planned band moved to a blue-violet so that it and the in-use band pass the tritanopia check; the About page calls it blue-violet.
+- **Decided by:** assistant defaults from the readability review, accepted by the maintainer (plan #69 D5, D6, D43); the tritan fix by the maintainer ("Both", after the review).
+- **Why:** nine colours were too many to tell apart, and the summary gives the picture before the table.
+
+### D149 — Phone cards, a filter box and links back to the table (2026-12-14)
+- **Decision:** under 40rem a status table shows each row as a card, CSS only, each value labelled with its column heading.
+- A "Filter rows" box above every status table hides rows whose visible text lacks a typed word, works with "Show only", announces "N of M rows" and stores nothing; it is absent without the script.
+- Each details section ends with "Back to the table", and the rank column is headed "Rank".
+- **Decided by:** assistant defaults accepted by the maintainer (plan #69 D7, D8, D10, D12, D41).
+- **Why:** wide tables scrolled sideways on phones, and long pages needed a way back and a way to narrow the rows.
+
+### D150 — No sticky table header (2026-12-14)
+- **Decision:** the dead `position: sticky` rule on table headings is removed; no nested vertical scroll box is added.
+- **Decided by:** the maintainer accepted the outcome of the check (plan #69 D11, "Both" in the second pick).
+- **Why:** the heading cannot stick inside `.table-scroll`, which scrolls sideways; the summary line and the "Back to the table" links cover navigation.
+
+### D151 — Size charts on the Algorithms page (2026-12-14)
+- **Decision:** the Algorithms page gains three charts built at build time from the size tables: signature sizes, signature public keys and encapsulation keys.
+- Each is HTML rows with one inline SVG bar, patterns defined once per page, no style attribute and no script, so the CSP is unchanged. They differ from the hand-drawn diagrams of D55, which the build only copies.
+- The public-key chart notes that the two ECDSA keys use different encodings (secp256k1 at 33 B compressed, P-256 at 64 B raw), after the cryptography review.
+- **Decided by:** assistant defaults accepted by the maintainer (plan #69 D51–D54); the encoding note from the cryptography review, applied in full by the maintainer's pick.
+- **Why:** sizes are easier to compare as bars than as numbers.
+
+### D152 — Readability items left out (2026-12-14)
+- **Decision:** not done from the readability review: a "For holders" column, "?" on first occurrence only, a collapsible how-to-read, a jargon rewrite, and status filter buttons.
+- **Decided by:** the maintainer (plan #69 D13).
+- **Why:** a holder column would be advice (D27); the others were left for later.
 
 ## Privacy and security of the site
 
@@ -1128,3 +1224,8 @@ Each entry says who decided:
 - Seats change tests only for counts and fixtures before the test phase. The assistant writes the decision log and rebuilds `docs/` at the end, in its own commit.
 - **Decided by:** the maintainer ("Same as last run", plan D20); the rest are assistant defaults the maintainer accepted (plan D21–D23).
 - **Why:** the maintainer re-signs everything at once.
+
+### D161 — Later phases run on fresh seats (2026-12-14)
+- **Decision:** a phase that builds on merged work runs on new seats whose worktrees are cut after those merges, rather than on the earlier seats' worktrees.
+- **Decided by:** assistant default accepted by the maintainer ("Yes start P2").
+- **Why:** a seat's worktree is cut at its join, and rebasing it is not part of the allowed workflow.
