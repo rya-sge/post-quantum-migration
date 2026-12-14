@@ -409,7 +409,7 @@ Each entry says who decided:
 - Base lists `bn254` too. Its live route is SP1 PLONK, ending in a BN254 pairing check; the Groth16 route is frozen.
 - IBC lists `bn254` for IBC Eureka's SP1 light clients on Ethereum, and `bls12-381` for the Cosmos Hub's light client of Ethereum's sync committee.
 - **Status:** extends D130 to Base, a canonical rollup bridge whose own contracts check a ZK proof (contract review F12).
-- **Decided by:** the maintainer ("BN254 after chain reads", plan D45). The IBC `bls12-381` entry is an assistant default from a seat's chain read, open to the maintainer's change.
+- **Decided by:** the maintainer ("BN254 after chain reads", plan D45). The IBC `bls12-381` entry comes from a seat's chain read; the maintainer chose to keep it ("Keep bls12-381", plan D58).
 - **Why:** the verifier behind a gateway can change, so only the deployed route shows the curve checked.
 
 ### D132 — Levels of the new bridge rows (2026-12-14)
