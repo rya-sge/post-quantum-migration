@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Iterator
+from typing import Callable, Iterator
 from urllib.parse import urlsplit
 
 # The category pages, in display order, with the title used when a category file is missing.
@@ -745,11 +745,38 @@ def _is_intro(intro: object) -> bool:
 
 def visible_words(cell_text: str) -> int:
     """The words a reader sees in a data string (pq-readability-hw-staking#D42): `[[ref]]` and `[[fig:…]]` markers
-    dropped, a `[[std:…]]` one word, a labelled term its label's words, a bare `{{id}}` one word."""
-    with_standards = STD_MARKER.sub(" standard ", cell_text or "")
-    without_markers = ANY_MARKER.sub(" ", with_standards)
-    with_terms = TERM_MARKER.sub(lambda match: f" {match.group(2) if match.group(2) is not None else 'term'} ", without_markers)
-    return len(with_terms.split())
+    dropped, a `[[std:…]]` one word, a labelled term its label's words, a bare `{{id}}` one word.
+
+    Punctuation stuck to a marker joins its word, as the reader sees it: `({{ml-dsa}})` is one word, and so is
+    `accounts [[CH-001]].`, where the full stop follows a dropped reference. A marker touching a letter or a digit
+    stays a word of its own, so two words never merge."""
+    shown = _shown_in_place(STD_MARKER, lambda match: "standard", cell_text or "")
+    shown = _shown_in_place(ANY_MARKER, lambda match: DROPPED_MARKER, shown)
+    shown = _shown_in_place(TERM_MARKER, lambda match: match.group(2) if match.group(2) is not None else "term", shown)
+    return sum(1 for token in shown.split() if _is_visible_word(token))
+
+
+# Where a `[[ref]]` or `[[fig:…]]` marker stood: no word of its own, but punctuation stuck to it is not one either.
+DROPPED_MARKER = ""
+
+
+def _shown_in_place(marker: re.Pattern, shown_as: Callable[[re.Match], str], data_text: str) -> str:
+    """Each `marker` replaced by what the reader sees, one at a time so a marker next to another sees its words;
+    a space is added only on a side that touches a letter or a digit."""
+    while match := marker.search(data_text):
+        before, after = data_text[:match.start()], data_text[match.end():]
+        left = " " if before[-1:].isalnum() else ""
+        right = " " if after[:1].isalnum() else ""
+        data_text = f"{before}{left}{shown_as(match)}{right}{after}"
+    return data_text
+
+
+def _is_visible_word(token: str) -> bool:
+    """A whitespace-separated token is a word unless it is only dropped markers and the punctuation stuck to them."""
+    seen = token.replace(DROPPED_MARKER, "")
+    if DROPPED_MARKER in token:
+        return any(character.isalnum() for character in seen)
+    return bool(seen)
 
 
 def _check_cell(cell: dict, where: str) -> list[Problem]:
