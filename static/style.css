@@ -10,10 +10,12 @@
   --panel: #f4f5f7;
   /* Four colour bands (pq-readability-hw-staking#D6): green in use, yellow testing, blue planned or research, grey no
      plan. Inside a band the levels share the colour and differ by shape, word and border (production 2px; testing and
-     research dashed). Hues as before (D14: told apart under deuteranopia); text at least 4.5:1 on its band. */
+     research dashed). Hues as before (D14: told apart under deuteranopia), except that the light planned band leans
+     violet so that it and the in-use band stay apart under tritanopia too (pq-readability-hw-staking, the O-review
+     pick: delta E 13.9, was 8.0); text at least 4.5:1 on its band. */
   --band-in-use-bg: #bde5c6;   --band-in-use-fg: #0f5223;
   --band-testing-bg: #ffe9a3;  --band-testing-fg: #5c4600;
-  --band-planned-bg: #d3e2f8;  --band-planned-fg: #24518f;
+  --band-planned-bg: #d2cffa;  --band-planned-fg: #24518f;
   --band-no-plan-bg: #f7f7f7;  --band-no-plan-fg: #3c4048;
   /* Each level reads its band; the dark blocks below set only the bands. */
   --production-bg: var(--band-in-use-bg); --production-fg: var(--band-in-use-fg);
