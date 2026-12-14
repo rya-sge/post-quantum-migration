@@ -47,6 +47,7 @@ Each entry says who decided:
   - [D130 — What a bridge's "today" column lists (2026-12-14)](#d130--what-a-bridges-today-column-lists-2026-12-14)
   - [D131 — BN254 only after the verifier is read on chain (2026-12-14)](#d131--bn254-only-after-the-verifier-is-read-on-chain-2026-12-14)
   - [D132 — Levels of the new bridge rows (2026-12-14)](#d132--levels-of-the-new-bridge-rows-2026-12-14)
+  - [D145 — Taurus's infrastructure cell goes from partly live to planned (2026-12-14)](#d145--tauruss-infrastructure-cell-goes-from-partly-live-to-planned-2026-12-14)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -420,6 +421,14 @@ Each entry says who decided:
 - The Avalanche Bridge has an empty `today`, since Ava Labs names no scheme; cbBTC links to Coinbase's custody row.
 - **Decided by:** assistant defaults from the seats' reading; the NEAR level confirmed by the maintainer ("Planned", plan D53).
 - **Why:** a level rests on a named mechanism or a dated plan (D56, D74).
+
+### D145 — Taurus's infrastructure cell goes from partly live to planned (2026-12-14)
+
+- **Decision:** Taurus's custody Infrastructure cell moves from partly live to planned.
+- Its source says Taurus-PROTECT runs on quantum-ready HSMs, that its policy defines ML-DSA, SLH-DSA, ML-KEM and hybrid modes, and that its HSM signing supports every post-quantum family. None of these says a post-quantum algorithm is in use. Its "quantum-safe" backups name no algorithm, and symmetric encryption alone would qualify.
+- Planned rests on the algorithms the policy names (D74); Taurus's public SDK has no post-quantum code.
+- **Decided by:** the maintainer, who found the level overstated, choosing the assistant's recommendation.
+- **Why:** partly live needs real use in a shipped product (D80); capability and policy statements are not use.
 
 ## Sources and citations
 

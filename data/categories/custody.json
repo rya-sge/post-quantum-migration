@@ -19,7 +19,7 @@
       "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement."
     ]
   ],
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "layers": [
     "infrastructure",
     "chain-support"
@@ -250,8 +250,8 @@
       "kind": "custody technology vendor (Taurus-PROTECT) and regulated bank",
       "layers": {
         "infrastructure": {
-          "level": "partly-live",
-          "text": "Taurus-PROTECT is \"built on quantum-ready {{hsm|HSMs}}\". Long-term backups, including databases and digital asset keys, \"rely only on quantum-safe cryptography\" (the algorithm is not named); {{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and hybrid modes are defined in its key management and cryptography policy; Taurus says its HSM-based signing supports every post-quantum signature family [[CU-009]]. Partial: the backups' algorithm is not named, and quantum-safe backups need not use a post-quantum algorithm.",
+          "level": "planned",
+          "text": "Taurus-PROTECT is \"built on quantum-ready {{hsm|HSMs}}\"; its key management and cryptography policy defines {{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and hybrid modes, and Taurus says its HSM-based signing supports every post-quantum signature family, but it does not say a post-quantum algorithm is in use [[CU-009]]. Long-term backups, including databases and digital asset keys, \"rely only on quantum-safe cryptography\"; the algorithm is not named, and quantum-safe backups need not use a post-quantum algorithm [[CU-009]].",
           "refs": [
             "CU-009"
           ]
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "uses": [
         {
           "scheme": "not named",
