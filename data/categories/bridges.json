@@ -474,7 +474,8 @@
       "details": [
         {"text": "The bridge contract checks no signature: a withdrawal is claimed on Ethereum with a Merkle proof against an L2 message root, and those roots are anchored only when blocks are finalised with a validity proof [[BR-281]] [[BR-282]]. The proof and its curve are on the Linea row of Rollup proofs.", "refs": ["BR-281", "BR-282"]},
         {"text": "Withdrawals are rate-limited per period [[BR-283]]. Pause roles can pause the message service by type after a cooldown; the Security Council can pause without limit, and only it lifts its own pauses [[BR-284]].", "refs": ["BR-283", "BR-284"]},
-        {"text": "The Security Council's multisig signers schedule and execute upgrades of the rollup, the message service and the token bridge through a timelock [[BR-285]].", "refs": ["BR-285"]}
+        {"text": "The Security Council's multisig signers schedule and execute upgrades of the rollup, the message service and the token bridge through a timelock [[BR-285]].", "refs": ["BR-285"]},
+        {"text": "Linea's code is now published as Lineth in LFDT-Lineth/lineth-monorepo, the former Consensys/linea-monorepo; its README says Lineth is the technology powering Linea Mainnet [[BR-286]].", "refs": ["BR-286"]}
       ],
       "see_also": [{"category": "rollup-proofs", "id": "linea"}],
       "as_of": "2026-12-14"
