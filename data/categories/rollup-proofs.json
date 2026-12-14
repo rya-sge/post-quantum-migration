@@ -34,6 +34,7 @@
         "status": {
           "level": "partly-live",
           "text": "{{stark}} proofs rely on hash functions, not elliptic curves, so they are plausibly post-quantum: SHARP proves with S-two, verifies those proofs recursively in Cairo, and sends only the recursion root, proven with Stone, to the STARK verifier on Ethereum, with no {{snark}} wrapper [[RP-035]] [[RP-002]]. Its state tries are still hashed with Pedersen over the STARK curve [[RP-036]]. Pedersen's security rests on discrete logarithms between fixed points, so a quantum computer could find collisions and second preimages once, for every user, and forge state openings such as balance proofs. v0.14.1 moved compiled class hashes from Poseidon to Blake2s [[RP-037]], and StarkWare says v0.14.3 (8 Jul 2026) moved the OS config hash from Pedersen to BLAKE2; replacing Pedersen in the state tries and address derivation is planned for 2027 [[RP-003]].",
+          "short": "{{stark}} proofs reach Ethereum without a {{snark}} wrapper, but state tries still use quantum-breakable Pedersen hashes; replacement planned for 2027.",
           "refs": [
             "RP-035",
             "RP-002",
@@ -49,7 +50,7 @@
       "today": [],
       "params": "STARK (S-two prover; Stone for the recursion roots verified on Ethereum); state tries hashed with Pedersen (BLAKE2 planned)",
       "milestone": {
-        "text": "Pedersen to BLAKE2 for state commitment and address derivation, targeting 2027 [[RP-003]]",
+        "text": "Targeting 2027: Pedersen to BLAKE2 for state commitment and address derivation [[RP-003]]",
         "date": "2027",
         "refs": [
           "RP-003"
@@ -94,6 +95,7 @@
         "status": {
           "level": "partly-live",
           "text": "Airbender's proving is hash-based, described by Matter Labs as \"100% post-quantum proof\" [[RP-005]], but the final FRI proof is wrapped into an FFLONK/PLONK proof over {{bn254}} for verification on Ethereum [[RP-006]] [[RP-007]] [[RP-008]].",
+          "short": "Airbender proving is hash-based, but the final proof is wrapped in a {{bn254}} FFLONK/PLONK proof for Ethereum.",
           "refs": [
             "RP-005",
             "RP-006",
@@ -109,7 +111,7 @@
         "bn254"
       ],
       "milestone": {
-        "text": "Airbender Prime, a second, fully hash-based proof required on every batch: built and proposed by the end of 2026, available to chains that upgrade [[RP-008]] [[RP-009]]",
+        "text": "By the end of 2026: Airbender Prime, a second, fully hash-based proof required on every batch, built and proposed, available to chains that upgrade [[RP-008]] [[RP-009]]",
         "date": "2026-12",
         "refs": [
           "RP-008",
@@ -154,6 +156,7 @@
         "status": {
           "level": "partly-live",
           "text": "Polygon says its proving is hash-based (Plonky3, behind SP1, which proves for Agglayer) with an outer elliptic-curve wrapper so Ethereum can check each proof cheaply [[RP-010]]; the zkEVM verifier uses {{bn254}} [[RP-012]].",
+          "short": "Polygon says: hash-based proving (Plonky3, behind SP1) with an elliptic-curve wrapper for Ethereum; the zkEVM verifier uses {{bn254}}.",
           "refs": [
             "RP-010",
             "RP-012"
@@ -167,7 +170,7 @@
         "bn254"
       ],
       "milestone": {
-        "text": "Post-quantum roadmap for all Polygon products due early 2027 [[RP-010]]",
+        "text": "Early 2027: post-quantum roadmap for all Polygon products due [[RP-010]]",
         "date": "2027",
         "refs": [
           "RP-010"
@@ -312,6 +315,7 @@
         "status": {
           "level": "none",
           "text": "No post-quantum plan published by Taiko. Its mainnet verifier accepts two sub-proofs, the second a ZK proof (RISC Zero or SP1), and no TEE-only pair [[RP-018]]; Taiko says each mainnet block today carries an SGX proof and an SP1 proof, and only the SP1 proof's final on-chain step uses {{bn254}} [[RP-034]] (searched 2026-12-12)",
+          "short": "No post-quantum plan; mainnet blocks carry SGX and SP1 proofs, only SP1's final on-chain step using {{bn254}} (searched 2026-12-12)",
           "refs": [
             "RP-018",
             "RP-034"
@@ -398,6 +402,7 @@
         "status": {
           "level": "partly-live",
           "text": "RISC Zero's docs say its {{stark}} provers are quantum-safe, while the STARK-to-{{snark}} step (Groth16 over {{bn254}}) used for on-chain verification is vulnerable to {{quantum-computer|quantum computers}} [[RP-021]].",
+          "short": "RISC Zero says its {{stark}} provers are quantum-safe, but the Groth16-over-BN254 step for on-chain verification is vulnerable.",
           "refs": [
             "RP-021"
           ]
@@ -432,6 +437,7 @@
         "status": {
           "level": "planned",
           "text": "Full post-quantum security targeted by end 2027 (was 2030) [[RP-023]]; an internal version where the proof that settles on Ethereum is post-quantum is running, while the public rollup's Honk verifier uses {{bn254}} [[RP-024]].",
+          "short": "Full post-quantum security targeted by end 2027 (was 2030); public rollup's verifier still uses {{bn254}}; internal post-quantum version running.",
           "refs": [
             "RP-023",
             "RP-024"
@@ -443,7 +449,7 @@
         "bn254"
       ],
       "milestone": {
-        "text": "Choose a post-quantum signature (Mar 2027), encryption (Jul 2027) and proving system (Nov 2027); fully post-quantum by end 2027 [[RP-022]] [[RP-023]]",
+        "text": "By end 2027: fully post-quantum, after choosing a post-quantum signature (Mar 2027), encryption (Jul 2027) and proving system (Nov 2027) [[RP-022]] [[RP-023]]",
         "date": "2027-12",
         "refs": [
           "RP-022",
@@ -481,6 +487,7 @@
         "status": {
           "level": "planned",
           "text": "Offchain Labs says Arbitrum is built mostly on hash functions; the leading candidate for post-quantum signatures is a hash-based scheme from the SPHINCS family, and it will publish a proposed roadmap aligned with Ethereum's [[RP-025]].",
+          "short": "Offchain Labs: Arbitrum is mostly hash-based; a SPHINCS-family scheme leads for signatures; a proposed roadmap aligned with Ethereum's to come.",
           "refs": [
             "RP-025"
           ]
@@ -537,6 +544,7 @@
         "status": {
           "level": "planned",
           "text": "OP Labs' Superchain roadmap deprecates {{ecdsa}} externally-owned accounts by January 2036 and moves the sequencer and batch submitter to post-quantum signatures, scheme not decided; it does not cover the fault-proof system itself [[RP-027]].",
+          "short": "Superchain roadmap: {{ecdsa}} EOAs deprecated by January 2036, sequencer and batch submitter to post-quantum signatures; fault proofs not covered.",
           "refs": [
             "RP-027"
           ]
@@ -548,7 +556,7 @@
       ],
       "params": "Today: fault-proof steps checked on Ethereum by a hash-based VM; blob data read through the KZG point-evaluation precompile.",
       "milestone": {
-        "text": "ECDSA {{eoa|EOAs}} deprecated by January 2036; Base (built on the OP Stack, with its own proof system since May 2026) targets H1 2027 for proving and settlement [[RP-027]] [[RP-030]]",
+        "text": "By January 2036: ECDSA {{eoa|EOAs}} deprecated; Base (built on the OP Stack, with its own proof system since May 2026) targets H1 2027 for proving and settlement [[RP-027]] [[RP-030]]",
         "date": "2036-01",
         "refs": [
           "RP-027",
