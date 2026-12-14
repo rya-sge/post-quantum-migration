@@ -360,15 +360,16 @@
       "url": "https://app.roninchain.com/bridge",
       "kind": "Chainlink CCIP since April 2025; the earlier bridge-operator multisig bridge is deprecated",
       "layers": {
-        "status": {"level": "none", "text": "Since April 2025, transfers between Ethereum and Ronin go through Chainlink CCIP [[BR-224]] [[BR-225]], so the bridge depends on CCIP's plan (see the Chainlink CCIP row). No Ronin post-quantum plan for the bridge found (searched 2026-12-14)", "refs": ["BR-224", "BR-225"]}
+        "status": {"level": "none", "text": "Since April 2025, transfers between Ethereum and Ronin go through Chainlink CCIP [[BR-224]] [[BR-225]]; on 14 Dec 2026 the lane from Ronin to Ethereum runs on CCIP 2.0 [[BR-230]] [[BR-231]]. So the bridge depends on CCIP's plan (see the Chainlink CCIP row). No Ronin post-quantum plan for the bridge found (searched 2026-12-14)", "refs": ["BR-224", "BR-225", "BR-230", "BR-231"]}
       },
       "schemes": [],
       "today": ["ecdsa-secp256k1"],
-      "params": "CCIP commit reports: F+1 signatures from the registered signers, each recovered with ecrecover (ECDSA on secp256k1).",
+      "params": "CCIP 2.0 lane from Ronin to Ethereum: CommitteeVerifier, 9 of 15 signers, each recovered with ecrecover (ECDSA on secp256k1).",
       "milestone": {"text": "None published (searched 2026-12-14)", "refs": []},
       "details": [
         {"text": "Ronin's validators voted in October 2024 to adopt CCIP as Ronin's canonical cross-chain infrastructure. The legacy Ronin Bridge became inactive on 21 April 2025, and by 25 April CCIP had taken over all its functions and the estimated $450M of tokens it held [[BR-224]] [[BR-225]].", "refs": ["BR-224", "BR-225"]},
-        {"text": "CCIP's OffRamp accepts a commit report only with F+1 signatures from its registered signers, each recovered with ecrecover, that is {{ecdsa}} on secp256k1 [[BR-226]]; signature checking cannot be switched off for commit reports [[BR-227]]. The code read is smartcontractkit/ccip at 171f9f0 (March 2025); the CCIP version deployed on the Ronin lane was not checked.", "refs": ["BR-226", "BR-227"]},
+        {"text": "On Ethereum, messages from Ronin go to CCIP's OffRamp 2.0.0, whose default verifier resolves to the CommitteeVerifier 2.0.0; for Ronin it requires 9 of 15 registered signers [[BR-230]], each recovered with ecrecover, that is {{ecdsa}} on secp256k1 [[BR-153]]. Ronin's router sends to Ethereum through OnRamp 2.0.0; the CCIP 1.5 lane is still registered on Ethereum, and every message sent on it has been committed [[BR-231]].", "refs": ["BR-230", "BR-153", "BR-231"]},
+        {"text": "The Risk Management Network acts on this lane only as a curse switch: the 2.0 OffRamp refuses messages from a cursed source chain and checks no RMN blessing [[BR-232]]; its RMN contract is the ARMProxy 1.0.0 [[BR-230]].", "refs": ["BR-232", "BR-230"]},
         {"text": "Legacy, deprecated in April 2025: the operator bridge's MainchainGatewayV3 on Ethereum recovered each bridge operator's ECDSA signature and summed operator weights to a minimum vote weight, under a daily limit, and locked large withdrawals until a separate unlock [[BR-209]].", "refs": ["BR-209"]}
       ],
       "see_also": [
@@ -409,10 +410,10 @@
       },
       "schemes": [],
       "today": ["ecdsa-secp256k1"],
-      "params": "One MPC signature per transfer; the EVM and Solana contracts recover a secp256k1 ECDSA signer and compare it with the NEAR-derived bridge address.",
+      "params": "One MPC signature per transfer; the EVM and Solana contracts recover a secp256k1 ECDSA signer and compare it with the NEAR-derived bridge address (EVM) or public key (Solana).",
       "milestone": {"text": "Inbound verification on NEAR: 2027, as other chains migrate; outbound MPC signing: no timeline [[CH-121]]", "date": "2027", "refs": ["CH-121"]},
       "details": [
-        {"text": "On EVM chains, finTransfer accepts a transfer only if ECDSA.recover over the encoded payload returns nearBridgeDerivedAddress, the address derived from NEAR's MPC key [[BR-210]]; the Solana program does the same with secp256k1_recover [[BR-228]].", "refs": ["BR-210", "BR-228"]},
+        {"text": "On EVM chains, finTransfer accepts a transfer only if ECDSA.recover over the encoded payload returns nearBridgeDerivedAddress, the address derived from NEAR's MPC key [[BR-210]]; the Solana program does the same with secp256k1_recover, comparing the recovered public key with the NEAR-derived one [[BR-228]].", "refs": ["BR-210", "BR-228"]},
         {"text": "NEAR's docs: the MPC service is a network of nodes that sign jointly without rebuilding the private key, so a destination chain verifies one signature, \"typically ECDSA for EVM chains\" [[BR-211]]. Transfers back to NEAR use light clients, or Wormhole for newer chains, so those routes also rely on Wormhole's Guardians (see the Wormhole row) [[BR-211]].", "refs": ["BR-211"]},
         {"text": "The MPC network will need to sign with whatever post-quantum scheme each destination chain adopts; NEAR's roadmap found no candidate threshold solution yet [[CH-121]].", "refs": ["CH-121"]},
         {"text": "An admin role can replace the trusted MPC-derived address and authorise contract upgrades [[BR-229]].", "refs": ["BR-229"]}
