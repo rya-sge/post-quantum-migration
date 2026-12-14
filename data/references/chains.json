@@ -951,16 +951,7 @@
     "date": "2026-12-03",
     "url": "https://forum.dfinity.org/t/post-quantum-cryptography-on-icp-where-do-we-stand-after-the-joint-industry-statement-and-how-do-we-get-this-on-the-roadmap/76737",
     "kind": "third-party",
-    "accessed": "2026-12-09"
-  },
-  {
-    "id": "CH-107",
-    "title": "Concern about quantum resistance and the longevity of the ICP protocol (DFINITY reply)",
-    "publisher": "DFINITY forum",
-    "date": "2025-01",
-    "url": "https://forum.dfinity.org/t/concern-about-quantum-resistance-and-the-longevity-of-the-icp-protocol/38826",
-    "kind": "official",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-14"
   },
   {
     "id": "CH-108",

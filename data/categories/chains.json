@@ -2,7 +2,7 @@
   "id": "chains",
   "title": "Blockchains",
   "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "layers": [
     "accounts",
     "consensus"
@@ -3035,14 +3035,14 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "No published plan; the community asked for a roadmap on 3 Dec (no DFINITY reply yet) [[CH-106]] (searched 2026-12-09)",
+          "text": "No published plan; the community asked for a roadmap on 3 Dec (no DFINITY reply yet) [[CH-106]] (searched 2026-12-14)",
           "refs": [
             "CH-106"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "No published plan; threshold {{bls|BLS}}, chain-key and vetKeys need post-quantum threshold schemes [[CH-106]] (searched 2026-12-09)",
+          "text": "No published plan; threshold {{bls|BLS}}, chain-key and vetKeys need post-quantum threshold schemes [[CH-106]] (searched 2026-12-14)",
           "refs": [
             "CH-106"
           ]
@@ -3062,13 +3062,7 @@
       },
       "details": [
         {
-          "text": "DFINITY states (forum, Jan 2025) that ICP is not quantum-resistant today but is designed to swap algorithms when needed; no post-quantum item on the official roadmap has been published [[CH-107]]",
-          "refs": [
-            "CH-107"
-          ]
-        },
-        {
-          "text": "3 Dec 2026: a community thread asks DFINITY for a post-quantum roadmap after the joint industry statement and how to put it to an NNS vote; as of 4 Dec no DFINITY reply in the thread [[CH-106]]. An earlier question on threshold BLS migration (Aug 2026) also lists the gaps [[CH-108]]",
+          "text": "3 Dec 2026: a community thread asks DFINITY for a post-quantum roadmap after the joint industry statement and how to put it to an NNS vote; as of 14 Dec (10 posts, the last on 3 Dec) no DFINITY reply in the thread [[CH-106]]. An earlier question on threshold BLS migration (Aug 2026) also lists the gaps [[CH-108]]",
           "refs": [
             "CH-106",
             "CH-108"
@@ -3094,7 +3088,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-14"
     },
     {
       "id": "ton",
