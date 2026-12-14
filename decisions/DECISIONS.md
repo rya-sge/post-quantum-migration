@@ -226,7 +226,7 @@ Each entry says who decided:
 
 - **Decision:** Guidance gains five rows: `csa` (CSA, Singapore), `mas` (MAS, Singapore), `cn-sca` (China's commercial cryptography authority), `us-federal` (EO 14412 and OMB M-26-15) and `international` (the G7 Cyber Expert Group roadmap and the G7 call to action).
 - The ANSSI and NCSC rows keep the G7 call to action as their latest item; the `international` row cites the same references.
-- The same run fixed TL-212's sentence (it belongs to OMB M-26-15) and GU-017's publisher and day, and added Timeline TL-214 (CSA AD-2026-020) and TL-215 (NGCC round 1).
+- The same run moved OMB M-26-15's sentence off the Timeline event citing TL-212 (it stays on the TL-213 event), fixed GU-017's publisher and day, and added two Timeline events: CSA's advisory AD-2026-020 (citing GU-045) and NGCC round 1 (citing GU-051 and GU-052).
 - **Decided by:** the maintainer, from the Guidance review's triage (plan D1, D28, D40).
 - **Why:** the second Guidance review found Singapore, China, the US federal orders and the G7 work missing.
 
