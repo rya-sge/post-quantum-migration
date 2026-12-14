@@ -244,7 +244,7 @@
         }
       ],
       "milestone": {
-        "text": "Live (help article updated 4 Dec 2026) [[SW-009]]",
+        "text": "Dec 2026: live (help article updated 4 Dec 2026) [[SW-009]]",
         "date": "2026-12",
         "refs": [
           "SW-009"
@@ -278,6 +278,7 @@
         "status": {
           "level": "planned",
           "text": "Sui's post-quantum page says Slush will let users upgrade to post-quantum addresses in developer mode in December 2026, with a broader release in January 2027 [[CH-761]].",
+          "short": "Planned: post-quantum address upgrades in developer mode December 2026, broader release January 2027, per Sui's page.",
           "refs": [
             "CH-761"
           ]
@@ -286,7 +287,7 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "Public release of post-quantum addresses, January 2027 [[CH-761]]",
+        "text": "January 2027: public release of post-quantum addresses [[CH-761]]",
         "date": "2027-01",
         "refs": [
           "CH-761"
@@ -348,6 +349,7 @@
         "status": {
           "level": "none",
           "text": "No post-quantum plan published; the maintainer states that real post-quantum protection requires a Bitcoin soft fork, which a wallet cannot add on its own [[SW-015]] (searched 2026-12-09)",
+          "short": "No post-quantum plan; the maintainer says real protection needs a Bitcoin soft fork, which a wallet cannot add.",
           "refs": [
             "SW-015"
           ]
@@ -411,6 +413,7 @@
         "status": {
           "level": "none",
           "text": "No post-quantum plan published: Zengo's posts and pages (site search and its WordPress API, 237 posts), its help center, its research page and the names and descriptions of the ZenGo-X GitHub repositories have no mention of \"quantum\" or \"post-quantum\" (searched 2026-12-11)",
+          "short": "No post-quantum plan published: no mention of \"quantum\" in Zengo's posts, help center, research page or GitHub repository names.",
           "refs": []
         }
       },

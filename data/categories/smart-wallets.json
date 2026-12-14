@@ -23,6 +23,7 @@
         "status": {
           "level": "research",
           "text": "23 Apr 2026: the Safe Ecosystem Foundation lists \"Quantum Secure Safes\" among its priorities: Safe Research has seeded a proof of concept for quantum-resistant Safe accounts, adapting Safe's signing layer without breaking backward compatibility [[SA-006]]. No scheme, module or date published (searched 2026-12-11).",
+          "short": "23 Apr 2026: Safe Research seeded a proof of concept for quantum-resistant Safe accounts; no scheme, module or date published.",
           "refs": [
             "SA-006"
           ]
@@ -62,6 +63,7 @@
         "status": {
           "level": "planned",
           "text": "8 Dec 2026: post-quantum signers to roll out chain by chain, Stellar in December 2026, EVM chains and Solana in January 2027; the wallet address stays the same, as signers are separate from it [[SA-007]].",
+          "short": "8 Dec 2026: post-quantum signers to roll out: Stellar December 2026, EVM chains and Solana January 2027; address unchanged.",
           "refs": [
             "SA-007"
           ]
@@ -81,7 +83,7 @@
         }
       ],
       "milestone": {
-        "text": "Stellar December 2026, EVM chains and Solana January 2027; \"timelines are directional\" [[SA-007]]",
+        "text": "December 2026 for Stellar, January 2027 for EVM chains and Solana; \"timelines are directional\" [[SA-007]]",
         "date": "2026-12",
         "refs": [
           "SA-007"
@@ -121,6 +123,7 @@
         "status": {
           "level": "planned",
           "text": "30 Oct 2026: Ambire Ice is \"prepared for a future integration of post-quantum signing through an additional Safe owner, as soon as chains support it\", without changing the account address [[SA-008]]. Committed: the mechanism (an additional Safe owner); not a scheme or a date.",
+          "short": "30 Oct 2026: Ambire Ice prepared for future post-quantum signing via an additional Safe owner; no scheme or date.",
           "refs": [
             "SA-008"
           ]
@@ -145,6 +148,7 @@
         "status": {
           "level": "testing",
           "text": "An [[std:erc-4337]] account that checks two signatures, one classical ({{ecdsa}} on secp256k1 or P-256) and one post-quantum ({{ml-dsa}}, {{fn-dsa|Falcon}} or their Ethereum-friendly variants); verifier contracts deployed on Ethereum Sepolia and Arbitrum Sepolia [[SA-004]].",
+          "short": "ERC-4337 account checking a classical and a post-quantum signature, {{ml-dsa}} or {{fn-dsa|Falcon}}; verifiers on Ethereum Sepolia and Arbitrum Sepolia.",
           "refs": [
             "SA-004"
           ]
@@ -264,6 +268,7 @@
         "status": {
           "level": "none",
           "text": "No post-quantum plan published for the Coinbase Smart Wallet or Base Account; Base's post-quantum roadmap covers signature support and account migration on the chain and names no wallet (searched 2026-12-11)",
+          "short": "No post-quantum plan for the Coinbase Smart Wallet or Base Account; Base's chain roadmap names no wallet.",
           "refs": []
         }
       },

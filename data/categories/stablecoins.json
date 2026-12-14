@@ -51,6 +51,7 @@
         "status": {
           "level": "planned",
           "text": "4 Dec 2026: Circle's post-quantum program includes USDC and CCTP; its upgradeable contracts, USDC among them, will initially accept classical and post-quantum signatures together, one chain at a time across 30+ chains [[ST-001]]. Arc mainnet already verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures on chain [[ST-001]].",
+          "short": "4 Dec 2026: USDC contracts to initially accept classical and post-quantum signatures together; Arc mainnet already verifies {{slh-dsa|SLH-DSA-SHA2-128s}}.",
           "refs": [
             "ST-001"
           ]
@@ -62,7 +63,7 @@
       "today": [],
       "params": "SLH-DSA-SHA2-128s (on-chain verification on Arc mainnet); no scheme named yet for USDC or CCTP. Today: CCTP attestations in ECDSA signature format, Arc transactions in ECDSA (curve not named by Circle).",
       "milestone": {
-        "text": "Most core post-quantum transition work frontloaded into early 2027; no date for the USDC contracts or CCTP attestations [[ST-001]]",
+        "text": "Early 2027: most core post-quantum transition work frontloaded; no date for the USDC contracts or CCTP attestations [[ST-001]]",
         "date": "2027",
         "refs": [
           "ST-001"

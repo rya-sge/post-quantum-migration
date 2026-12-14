@@ -17,12 +17,12 @@
       "channels": {"x": "@chainlink", "blog": "https://chain.link/blog"},
       "kind": "Decentralized oracle networks (DONs): node and DON signatures",
       "layers": {
-        "status": {"level": "planned", "text": "7 Dec 2026: implementation under way and a top priority since Q4 2026; {{hybrid-signature|hybrid}} classical + post-quantum cryptography, building on {{nist}} standards, planned for the platform, rollout set for 2027. No algorithm named [[OR-001]].", "refs": ["OR-001"]}
+        "status": {"level": "planned", "text": "7 Dec 2026: implementation under way and a top priority since Q4 2026; {{hybrid-signature|hybrid}} classical + post-quantum cryptography, building on {{nist}} standards, planned for the platform, rollout set for 2027. No algorithm named [[OR-001]].", "short": "7 Dec 2026: implementation of {{hybrid-signature|hybrid}} classical + post-quantum cryptography under way; rollout set for 2027; no algorithm named.", "refs": ["OR-001"]}
       },
       "schemes": [],
       "today": [],
       "params": "Today: node / DON signatures (incl. BLS). Target: hybrid classical + post-quantum, built on NIST standards and blockchain-ecosystem standards; no algorithm or parameter set named by Chainlink.",
-      "milestone": {"text": "Rollout set for 2027; exact timelines subject to change [[OR-001]]", "date": "2027", "refs": ["OR-001"]},
+      "milestone": {"text": "2027: rollout; exact timelines subject to change [[OR-001]]", "date": "2027", "refs": ["OR-001"]},
       "details": [
         {"text": "7–8 Dec 2026: Chainlink published \"Chainlink's Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats\" and said on X that it is implementing post-quantum cryptography across its platform [[OR-001]] [[OR-002]].", "refs": ["OR-001", "OR-002"]},
         {"text": "Approach: hybrid cryptography, combining established classical algorithms with post-quantum schemes, secure as long as either holds; implementations build on NIST standards and blockchain-ecosystem standards; crypto-agile design so components can be replaced without redesigning the protocol; new Chainlink Runtime Environment (CRE) capabilities to manage post-quantum risk [[OR-001]].", "refs": ["OR-001"]},
@@ -38,7 +38,7 @@
       "channels": {"x": "@LayerZero_Core", "blog": "https://layerzero.network/blog"},
       "kind": "Configurable verifier networks (DVNs) for messaging; Zero guardians",
       "layers": {
-        "status": {"level": "research", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report {{ml-dsa}} guardian signatures and a 5 Feb 2027 date (see details); no LayerZero primary source for either found (searched 2026-12-11).", "refs": ["OR-018"]}
+        "status": {"level": "research", "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-018]]. Media report {{ml-dsa}} guardian signatures and a 5 Feb 2027 date (see details); no LayerZero primary source for either found (searched 2026-12-11).", "short": "Post-quantum proving for Zero in development; {{ml-dsa}} guardian signatures and a 5 Feb 2027 date are media reports only.", "refs": ["OR-018"]}
       },
       "schemes": ["hash-based-proofs"],
       "today": [],

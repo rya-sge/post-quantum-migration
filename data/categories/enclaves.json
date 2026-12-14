@@ -149,6 +149,7 @@
         "infrastructure": {
           "level": "production",
           "text": "STMicroelectronics' STM32 PQC cryptographic library for Cortex-M33 (V1.0.0) holds NIST CAVP validation A7125 (8 Jul 2025) for {{ml-dsa}} key generation, signing and verification and {{ml-kem}} key generation and encapsulation/decapsulation [[SE-004]]. ST's product page offers the X-CUBE-PQC package for download, with {{ml-kem}}, {{ml-dsa}} and LMS/XMSS verification for STM32H563 microcontrollers; ST marks it NRND (not recommended for new designs) and points to X-CUBE-CRYPTOLIB as its replacement [[SE-014]]. Neither source states that the validated library is the one in the downloadable package.",
+          "short": "ST's {{ml-dsa}} and {{ml-kem}} library holds CAVP validation A7125 (8 Jul 2025); its X-CUBE-PQC package is marked NRND.",
           "refs": [
             "SE-004",
             "SE-014"
@@ -213,6 +214,7 @@
         "infrastructure": {
           "level": "production",
           "text": "OPTIGA TPM SLB 9672 and SLB 9673 use {{xmss}} for firmware updates; the TEGRION SLC27 security controller includes a cryptographic library with {{ml-kem}} and {{ml-dsa}} [[SE-002]]. Its Common Criteria certificate from BSI (EAL6+, 1 Oct 2025) added ML-KEM and ML-DSA to the certified scope [[SE-015]]; no certificate naming the TPMs' XMSS was found. Next: OPTIGA TPM SLB 9678, \"designed to be fully PQC-ready\", in 2027 [[SE-002]].",
+          "short": "TPMs: {{xmss}} for firmware updates; TEGRION SLC27: ML-KEM and ML-DSA certified (EAL6+, 1 Oct 2025); next, SLB 9678 in 2027.",
           "refs": [
             "SE-002",
             "SE-015"
@@ -281,7 +283,7 @@
       ],
       "params": "XMSS (TPM firmware updates); ML-KEM and ML-DSA in the SLC27 library; parameter sets not named.",
       "milestone": {
-        "text": "OPTIGA TPM SLB 9678, designed to be fully PQC-ready [[SE-002]]",
+        "text": "2027: OPTIGA TPM SLB 9678, designed to be fully PQC-ready [[SE-002]]",
         "date": "2027",
         "refs": [
           "SE-002"
@@ -321,6 +323,7 @@
         "infrastructure": {
           "level": "planned",
           "text": "NXP will introduce post-quantum support into nearly all new products, starting with the i.MX 94 and i.MX 95; next-generation {{secure-element|secure elements}} will have dedicated post-quantum hardware; pre-provisioned public keys compatible with {{ml-dsa}} ([[std:fips-204]]), with the option of LMS ([[std:sp-800-208]]), for secure boot [[SE-003]].",
+          "short": "Post-quantum support coming to nearly all new products, from i.MX 94 and 95; {{ml-dsa}} keys for secure boot.",
           "refs": [
             "SE-003"
           ]
@@ -382,6 +385,7 @@
         "infrastructure": {
           "level": "partly-live",
           "text": "MEC175xB: {{ml-dsa}}, LMS verification and {{ml-kem}} in immutable hardware; secure boot and firmware update configurable for CNSA 1.0, CNSA 2.0 or hybrid signature verification; attestation uses ML-DSA for signing and key generation; available through Microchip's early adopter program (15 May 2025) [[SE-007]].",
+          "short": "MEC175xB: {{ml-dsa}}, LMS verification and {{ml-kem}} in immutable hardware, through the early adopter program (15 May 2025).",
           "refs": [
             "SE-007"
           ]
@@ -450,6 +454,7 @@
         "infrastructure": {
           "level": "none",
           "text": "Intel continues to invest in TDX enhancements \"including trusted I/O with Intel TDX Connect, post-quantum cryptography and enhanced attestation\" [[SE-008]]: an intention naming no algorithm, component or date (searched 2026-12-11)",
+          "short": "An intention only: post-quantum cryptography among Intel's TDX enhancements; no algorithm, component or date named.",
           "refs": [
             "SE-008"
           ]
@@ -528,6 +533,7 @@
         "infrastructure": {
           "level": "planned",
           "text": "A Beta extension of the PSA Certified Crypto API defines post-quantum algorithms for Arm-based platforms: LMS, HSS, {{xmss}}, XMSS^MT, {{ml-dsa}}, {{slh-dsa}} and {{ml-kem}}; once Final it is to be integrated into a future version of the API [[SE-010]].",
+          "short": "Beta PSA Certified Crypto API extension: LMS, HSS, {{xmss}}, XMSS^MT, {{ml-dsa}}, {{slh-dsa}} and {{ml-kem}}; not yet Final.",
           "refs": [
             "SE-010"
           ]
@@ -651,6 +657,7 @@
         "infrastructure": {
           "level": "live",
           "text": "CryptoKit's SecureEnclave API offers ML-KEM-768, ML-KEM-1024, ML-DSA-65 and ML-DSA-87 private-key types from iOS, iPadOS, macOS, tvOS, visionOS and watchOS 26 [[SE-016]]. Apple says both algorithms have Secure Enclave support, for hardware-isolated execution [[SE-017]]",
+          "short": "CryptoKit offers Secure Enclave keys for ML-KEM-768, ML-KEM-1024, ML-DSA-65 and ML-DSA-87, from the version 26 operating systems.",
           "refs": [
             "SE-016",
             "SE-017"

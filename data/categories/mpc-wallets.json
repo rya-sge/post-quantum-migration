@@ -29,6 +29,7 @@
         "infrastructure": {
           "level": "planned",
           "text": "3 Dec 2026: building post-quantum signing (ML-DSA and hash-based schemes) and researching threshold post-quantum signatures [[CU-002]]; 9 Dec 2026: platform and wallet signing to move to post-quantum cryptography in phases through the end of 2027, first in {{hsm|HSMs}}, a trusted dealer or on-chain multisig, then post-quantum {{mpc}} [[CU-038]].",
+          "short": "Post-quantum signing in phases through end-2027: first {{hsm|HSMs}}, a trusted dealer or on-chain multisig, then post-quantum {{mpc}}.",
           "refs": [
             "CU-002",
             "CU-038"
@@ -37,6 +38,7 @@
         "chain-support": {
           "level": "research",
           "text": "1 Oct 2026: rotated one funded NEAR mainnet account from {{eddsa|Ed25519}} to {{ml-dsa|ML-DSA-65}}, the key held in a software {{hsm}}, not in {{mpc}}; a demonstration, not customer custody [[CU-001]].",
+          "short": "1 Oct 2026 demonstration: one NEAR mainnet account rotated to {{ml-dsa|ML-DSA-65}}, key in a software {{hsm}}, not MPC.",
           "refs": [
             "CU-001"
           ]
@@ -124,6 +126,7 @@
         "infrastructure": {
           "level": "testing",
           "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-030]].",
+          "short": "14 May 2026: post-quantum {{mpc}} wallet infrastructure ({{ml-dsa}} with MPC), available to select design partners.",
           "refs": [
             "CU-030"
           ]
@@ -203,7 +206,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "Pilot launched 24 Aug 2026; the infrastructure is to be open-sourced \"eventually\", no date [[CU-032]]",
+        "text": "24 Aug 2026: pilot launched; the infrastructure is to be open-sourced \"eventually\", no date [[CU-032]]",
         "date": "2026-08-24",
         "refs": [
           "CU-032"
@@ -236,6 +239,7 @@
         "infrastructure": {
           "level": "planned",
           "text": "Keys can be stored in {{mpc}}, {{hsm|HSMs}} or offline [[CU-039]]. Roadmap: hybrid post-quantum key exchange on all DFNS systems by 31 Mar 2027; from Q2 2027, a signing architecture that runs any post-quantum scheme inside secure hardware and enclaves; in the second half of 2027, a production library for post-quantum MPC and threshold signatures [[CU-040]].",
+          "short": "Roadmap: hybrid post-quantum key exchange by 31 Mar 2027, post-quantum signing in secure hardware from Q2 2027, then post-quantum MPC.",
           "refs": [
             "CU-039",
             "CU-040"
@@ -253,7 +257,7 @@
       ],
       "today": [],
       "milestone": {
-        "text": "Hybrid post-quantum key exchange on all DFNS systems [[CU-040]]",
+        "text": "Mar 2027: hybrid post-quantum key exchange on all DFNS systems [[CU-040]]",
         "date": "2027-03",
         "refs": [
           "CU-040"
@@ -389,6 +393,7 @@
         "infrastructure": {
           "level": "none",
           "text": "Wallet keys are split into two encrypted Shamir shares and rebuilt only inside AWS Nitro Enclaves [[CU-050]]. Privy is a founding partner of Tempo's Post-Quantum Readiness Group [[CU-048]], but names no post-quantum scheme, component or date for its own product (searched 2026-12-12)",
+          "short": "Keys split into two Shamir shares, rebuilt only in AWS Nitro Enclaves; no post-quantum scheme, component or date named.",
           "refs": [
             "CU-050",
             "CU-048"
@@ -464,6 +469,7 @@
         "infrastructure": {
           "level": "live",
           "text": "Dec 2026: connections to Utila's public API use hybrid post-quantum key exchange; backups and the transport of key material move to hybrid encryption first, then API authentication, request signing, webhooks and certificates; it names no algorithm and no date [[CU-107]].",
+          "short": "Dec 2026: hybrid post-quantum key exchange on the public API; backups and key transport next; no algorithm or date named.",
           "refs": [
             "CU-107"
           ]
@@ -471,6 +477,7 @@
         "chain-support": {
           "level": "planned",
           "text": "Utila says it will support each chain's new signature scheme once it is production-ready, with tooling to move assets to new addresses, through {{mpc}} where it can be done securely, {{hsm}} signing without MPC, or on-chain multi-party controls; no chain or date is named [[CU-107]].",
+          "short": "Plans to support each chain's new signature scheme once production-ready, with tooling to move assets; no chain or date named.",
           "refs": [
             "CU-107"
           ]
