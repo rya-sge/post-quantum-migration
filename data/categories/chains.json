@@ -2112,6 +2112,12 @@
           ]
         }
       ],
+      "see_also": [
+        {
+          "category": "software-wallets",
+          "id": "q-proof"
+        }
+      ],
       "as_of": "2026-12-14"
     },
     {
