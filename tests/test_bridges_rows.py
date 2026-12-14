@@ -32,10 +32,12 @@ INSTEAD = (
 )
 
 # A `today` id named only in a detail that cites documentation, while the pinned verifier code sits in another
-# detail of the same row. Remove an entry once the detail naming the scheme cites the code itself.
+# detail of the same row. The IBC light client checks whatever key type the counterparty chain uses (BR-287 is
+# key-type agnostic), so the scheme rests on the Cosmos docs and the Cosmos row; citing BR-287 beside "Ed25519"
+# would not show it. Remove the entry only when code that fixes the Hub's key type is cited in that detail.
 TODAY_CODE_ELSEWHERE = {
-    ("ibc", "eddsa-ed25519"): "Ed25519 is named beside the Cosmos docs (BR-251); the light-client check (BR-287) "
-                              "is cited in the detail before it",
+    ("ibc", "eddsa-ed25519"): "Ed25519 is named beside the Cosmos docs (BR-251) and the Cosmos row (CH-030); the "
+                              "key-type-agnostic light-client check (BR-287) is cited in the detail before it",
 }
 
 ZK_ROLLUP_BRIDGES = ("linea", "scroll", "zksync", "polygon-zkevm")
