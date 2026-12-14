@@ -432,13 +432,16 @@
         "status": {"level": "none", "text": "The Cosmos SDK docs say not to enable {{ml-dsa|ML-DSA}} {{validator|validator}} keys on chains that use IBC [[BR-251]]. Once one validator signs with ML-DSA, relayers such as Hermes cannot relay, existing light clients may not verify, and IBC Eureka connections to Ethereum stop; full IBC support is due \"in a later release\" [[BR-251]]. No IBC migration plan or date published (searched 2026-12-14)", "refs": ["BR-251"]}
       },
       "schemes": [],
-      "today": ["eddsa-ed25519", "bn254"],
+      "today": ["eddsa-ed25519", "bn254", "bls12-381"],
       "milestone": {"text": "None published: the Cosmos docs promise ML-DSA support for IBC in a later release, with no date [[BR-251]]", "refs": ["BR-251"]},
       "details": [
-        {"text": "The Tendermint light client (07-tendermint) checks the counterparty chain's validator signatures itself: a trust-level share of the trusted validator set must have signed the new header [[BR-250]]. So the scheme is the counterparty's: most Cosmos chains, including the Cosmos Hub, use {{eddsa|Ed25519}} validator keys [[CH-030]].", "refs": ["BR-250", "CH-030"]},
-        {"text": "IBC Eureka connects Cosmos chains to Ethereum through SP1ICS07Tendermint, a Tendermint light client whose updates are SP1 proofs checked by a fixed verifier [[BR-252]]. On Ethereum, the light clients the Cosmos docs list (cosmoshub-0 among them) point to Succinct's SP1 {{groth16|Groth16}} gateway, whose live route goes to the v6.1.0 Groth16 verifier (read at block 26627024) [[BR-253]] [[BR-254]] [[BR-269]] [[BR-255]]. That verifier checks a {{bn254}} pairing (precompile 0x08), and the gateway's owner can add or freeze routes [[BR-256]] [[BR-257]].", "refs": ["BR-252", "BR-253", "BR-254", "BR-269", "BR-255", "BR-256", "BR-257"]},
-        {"text": "ibc-go also ships an attestations light client that trusts a fixed set of attestors: each update or packet needs a quorum of secp256k1 {{ecdsa}} signatures from known attestor addresses [[BR-258]]. The package is marked experimental and not yet stable [[BR-259]].", "refs": ["BR-258", "BR-259"]},
-        {"text": "On Ethereum, IBC Eureka's router and ICS-20 transfer contracts are UUPS proxies upgraded by admins [[BR-260]]. The Cosmos docs list a timelock admin for the router, pausers for the transfer contract, and an Ops Council and a Security Council as Gnosis Safes [[BR-253]].", "refs": ["BR-260", "BR-253"]}
+        {"text": "The Tendermint light client (07-tendermint) checks the counterparty chain's validator signatures itself. Validators with more than two-thirds of the new header's voting power must have signed it, and, when headers are skipped, also a trust-level share of the trusted set [[BR-250]] [[BR-287]].", "refs": ["BR-250", "BR-287"]},
+        {"text": "So the scheme is the counterparty's. Cosmos validators' consensus keys are {{eddsa|Ed25519}}, or secp256k1 on Cosmos EVM chains, unless a chain has enabled ML-DSA [[BR-251]]. The Cosmos Hub allows only Ed25519 (see the Cosmos row) [[CH-030]].", "refs": ["BR-251", "CH-030"]},
+        {"text": "IBC Eureka connects Cosmos chains to Ethereum through SP1ICS07Tendermint, a Tendermint light client whose updates are SP1 proofs checked by a fixed verifier [[BR-252]]. On Ethereum, the light clients the Cosmos docs list (cosmoshub-0 among them) point to Succinct's SP1 {{groth16|Groth16}} gateway; of the five routes it has added, only the v6.1.0 Groth16 route is not frozen (read at block 26627024) [[BR-253]] [[BR-254]] [[BR-269]] [[BR-255]]. That verifier checks a {{bn254}} pairing (precompile 0x08), and the gateway's owner can add or freeze routes [[BR-166]] [[BR-257]].", "refs": ["BR-252", "BR-253", "BR-254", "BR-269", "BR-255", "BR-166", "BR-257"]},
+        {"text": "Each of these light clients fixes its program keys and verifier at deployment, and the three listed clients run the same code with the same keys [[BR-291]]. The router can still point a client id to another light client (migrateClient) or be upgraded. On chain, both calls belong to the admin role of its access manager, held only by a timelock with a 3-day delay whose proposer is the IBC Eureka Security Council, a 4-of-7 Safe (read at block 26627298) [[BR-292]].", "refs": ["BR-291", "BR-292"]},
+        {"text": "On Ethereum, IBC Eureka's router and ICS-20 transfer contracts are UUPS proxies upgraded by admins [[BR-260]]. The Cosmos docs list a timelock admin for the router, pausers for the transfer contract, and an Ops Council and a Security Council as Gnosis Safes [[BR-253]].", "refs": ["BR-260", "BR-253"]},
+        {"text": "For packets from Ethereum, the Cosmos Hub runs an Ethereum light client (08-wasm-1369, the counterparty of Ethereum's cosmoshub-0) that accepts an update once at least 171 of the 512 sync-committee members have signed it, a {{bls|BLS}} aggregate signature on BLS12-381 (read at Hub height 34323287) [[BR-288]] [[BR-289]]. The stored code's README says this client is \"not ready for use\", and the deployed code was not matched to a commit [[BR-290]].", "refs": ["BR-288", "BR-289", "BR-290"]},
+        {"text": "ibc-go also ships an attestations light client that trusts a fixed set of attestors: each update or packet needs a quorum of secp256k1 {{ecdsa}} signatures from known attestor addresses [[BR-258]]. The package is marked experimental and not yet stable [[BR-259]].", "refs": ["BR-258", "BR-259"]}
       ],
       "see_also": [{"category": "chains", "id": "cosmos"}],
       "as_of": "2026-12-14"
@@ -457,7 +460,7 @@
       "milestone": {"text": "None published for the bridge", "refs": []},
       "details": [
         {"text": "The bridge contract checks no signature: a withdrawal is finalised on Ethereum by proving the L2 message's inclusion in a batch root that a validity proof settled [[BR-261]]. The proof and its curve are on the ZKsync row of Rollup proofs.", "refs": ["BR-261"]},
-        {"text": "A chain can also require a threshold of validator signatures ({{ecdsa}}, or [[std:erc-1271]] contract signatures) before a batch is committed, through MultisigCommitter [[BR-262]] [[BR-263]]. This adds to the proof and does not replace it.", "refs": ["BR-262", "BR-263"]},
+        {"text": "A chain can also require a threshold of validator signatures ({{ecdsa}}, or [[std:erc-1271]] contract signatures) before a batch is committed, through MultisigCommitter [[BR-262]] [[BR-263]]. This adds to the proof and does not replace it. ZKsync Era's commits do not go through it: Era's only active validator is a validator timelock that runs the plain ValidatorTimelock code (read at block 26627307) [[BR-293]].", "refs": ["BR-262", "BR-263", "BR-293"]},
         {"text": "The L1 bridge contracts are proxies administered by a ProxyAdmin, and the owner can pause the asset router and the withdrawal finalisation (L1Nullifier) [[BR-264]] [[BR-265]] [[BR-266]]. On the public ZKsync ecosystems that owner is the ProtocolUpgradeHandler, which executes proposals approved by the Security Council and Guardians, or through an emergency upgrade board [[BR-267]] [[BR-268]].", "refs": ["BR-264", "BR-265", "BR-266", "BR-267", "BR-268"]}
       ],
       "see_also": [{"category": "rollup-proofs", "id": "zksync"}],
@@ -476,7 +479,7 @@
       "milestone": {"text": "None published", "refs": []},
       "details": [
         {"text": "The bridge contract checks no signature: a withdrawal is relayed on Ethereum only from a finalised batch, with a Merkle proof against that batch's withdraw root [[BR-277]]. The proof that finalises the batch, and its curve, are on the Scroll row of Rollup proofs.", "refs": ["BR-277"]},
-        {"text": "The owner can pause the messenger [[BR-278]]. Upgrades go through an L1 multisig and a two-week timelock, and control was transferred to a Security Council of 12 members (a 9/12 multisig) [[BR-279]] [[BR-280]].", "refs": ["BR-278", "BR-279", "BR-280"]}
+        {"text": "The owner can pause the messenger [[BR-278]]. Scroll's docs say upgrades go through an L1 multisig and a two-week timelock, and that control passed to a Security Council of 12 members (a 9/12 multisig) [[BR-279]] [[BR-280]].", "refs": ["BR-278", "BR-279", "BR-280"]}
       ],
       "see_also": [{"category": "rollup-proofs", "id": "scroll"}],
       "as_of": "2026-12-14"
@@ -517,7 +520,7 @@
         {"text": "The bridge contract checks no signature: a withdrawal is claimed on Ethereum with a Merkle proof against an L2 message root, and those roots are anchored only when blocks are finalised with a validity proof [[BR-281]] [[BR-282]]. The proof and its curve are on the Linea row of Rollup proofs.", "refs": ["BR-281", "BR-282"]},
         {"text": "Withdrawals are rate-limited per period [[BR-283]]. Pause roles can pause the message service by type after a cooldown; the Security Council can pause without limit, and only it lifts its own pauses [[BR-284]].", "refs": ["BR-283", "BR-284"]},
         {"text": "The Security Council's multisig signers schedule and execute upgrades of the rollup, the message service and the token bridge through a timelock [[BR-285]].", "refs": ["BR-285"]},
-        {"text": "Linea's code is now published as Lineth in LFDT-Lineth/lineth-monorepo, the former Consensys/linea-monorepo; its README says Lineth is the technology powering Linea Mainnet [[BR-286]].", "refs": ["BR-286"]}
+        {"text": "Linea's code is now published as Lineth in LFDT-Lineth/lineth-monorepo (GitHub redirects Consensys/linea-monorepo there); its README says Lineth is the technology powering Linea Mainnet [[BR-286]].", "refs": ["BR-286"]}
       ],
       "see_also": [{"category": "rollup-proofs", "id": "linea"}],
       "as_of": "2026-12-14"

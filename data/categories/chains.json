@@ -5039,7 +5039,7 @@
           ]
         },
         {
-          "text": "XDC Innovation Labs' pages on xdc.network (reviewed 22 Oct 2026) propose four phases: hybrid TLS and hybrid bridge and governance keys (Q4 2026 to Q2 2027), ML-DSA and Falcon precompiles (Q3 2027 to Q4 2028), then {{fn-dsa|Falcon}} validator signing (Q1 2029 to Q4 2030) [[CH-800]]. The pages say their progress labels do not establish completed audits, deployments or governance decisions [[CH-800]]. Their FAQ gives a five-phase plan to 2035 that conflicts with the roadmap [[CH-801]].",
+          "text": "XDC Innovation Labs' pages on xdc.network (reviewed 22 Oct 2026) propose four phases: a cryptographic audit (Q2 to Q3 2026), hybrid TLS and hybrid bridge and governance keys (Q4 2026 to Q2 2027), ML-DSA and Falcon precompiles (Q3 2027 to Q4 2028), then {{fn-dsa|Falcon}} validator signing (Q1 2029 to Q4 2030) [[CH-800]]. The pages say their progress labels do not establish completed audits, deployments or governance decisions [[CH-800]]. Their FAQ gives a five-phase plan to 2035 that conflicts with the roadmap [[CH-801]].",
           "refs": [
             "CH-800",
             "CH-801"

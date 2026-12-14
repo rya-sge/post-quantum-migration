@@ -270,6 +270,13 @@
           "refs": [
             "RP-017"
           ]
+        },
+        {
+          "text": "Lineth's README says the stack is \"built on lattice-based cryptography\" [[BR-286]]. That does not reach Ethereum: the proof checked there is a PLONK proof over {{bn254}}, so a withdrawal is no more post-quantum than that pairing check [[RP-015]].",
+          "refs": [
+            "BR-286",
+            "RP-015"
+          ]
         }
       ],
       "as_of": "2026-12-14",
