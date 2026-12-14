@@ -554,6 +554,14 @@ Each entry says who decided:
 - **Decided by:** the maintainer ("Keep the links", plan D52).
 - **Why:** the Avalanche support site's terms forbid robots and Coinbase's page refuses scripts, so no copy could be stored; the maintainer's saved copies may replace the links later.
 
+### D146 — ECDLP LIVE on the assumptions page (2026-12-14)
+
+- **Decision:** the assumptions page's erosion section gains one paragraph on ECDLP LIVE, a public daily elliptic-curve key recovery challenge run by cryptography.consulting. It gives the hardest curve ever solved there and the production curves never solved, with the date they were read.
+- It is cited as a third-party source: its figures are live data, so the paragraph names the day they were read, and no copy is kept.
+- **Decided by:** the maintainer, who asked for it, on the assistant's proposal.
+- **Why:** it shows the classical state of the elliptic-curve problem with fresh public evidence, next to the published estimates in the table.
+- **Alternatives considered:** a row in a category table (it is not a project migrating), or leaving it out.
+
 ## Data and categories
 
 ### D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)

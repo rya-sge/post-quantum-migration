@@ -1017,5 +1017,14 @@
     "url": "https://github.com/bitcoin/bips/blob/master/bip-0066.mediawiki",
     "kind": "official",
     "accessed": "2026-12-13"
+  },
+  {
+    "id": "AL-112",
+    "title": "ECDLP LIVE: daily elliptic curve key recovery challenges (live state, read from /api/overview)",
+    "publisher": "cryptography.consulting",
+    "date": "",
+    "url": "https://ecdlp.live/",
+    "kind": "third-party",
+    "accessed": "2026-12-14"
   }
 ]
