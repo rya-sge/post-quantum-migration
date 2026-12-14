@@ -380,6 +380,46 @@
         {"category": "chains", "id": "near"}
       ],
       "as_of": "2026-12-14"
+    },
+    {
+      "id": "ibc",
+      "name": "IBC (Inter-Blockchain Communication)",
+      "url": "https://ibc.cosmos.network",
+      "kind": "Light clients of each counterparty chain (no operator); IBC Eureka to Ethereum through SP1 proofs",
+      "layers": {
+        "status": {"level": "none", "text": "The Cosmos SDK docs say not to enable {{ml-dsa|ML-DSA}} {{validator|validator}} keys on chains that use IBC [[BR-251]]. Once one validator signs with ML-DSA, relayers such as Hermes cannot relay, existing light clients may not verify, and IBC Eureka connections to Ethereum stop; full IBC support is due \"in a later release\" [[BR-251]]. No IBC migration plan or date published (searched 2026-12-14)", "refs": ["BR-251"]}
+      },
+      "schemes": [],
+      "today": ["eddsa-ed25519", "bn254"],
+      "milestone": {"text": "None published: the Cosmos docs promise ML-DSA support for IBC in a later release, with no date [[BR-251]]", "refs": ["BR-251"]},
+      "details": [
+        {"text": "The Tendermint light client (07-tendermint) checks the counterparty chain's validator signatures itself: a trust-level share of the trusted validator set must have signed the new header [[BR-250]]. So the scheme is the counterparty's: most Cosmos chains, including the Cosmos Hub, use {{eddsa|Ed25519}} validator keys [[CH-030]].", "refs": ["BR-250", "CH-030"]},
+        {"text": "IBC Eureka connects Cosmos chains to Ethereum through SP1ICS07Tendermint, a Tendermint light client whose updates are SP1 proofs checked by a fixed verifier [[BR-252]]. On Ethereum, the light clients the Cosmos docs list (cosmoshub-0 among them) point to Succinct's SP1 {{groth16|Groth16}} gateway, whose live route goes to the v6.1.0 Groth16 verifier (read at block 26627024) [[BR-253]] [[BR-254]] [[BR-269]] [[BR-255]]. That verifier checks a {{bn254}} pairing (precompile 0x08), and the gateway's owner can add or freeze routes [[BR-256]] [[BR-257]].", "refs": ["BR-252", "BR-253", "BR-254", "BR-269", "BR-255", "BR-256", "BR-257"]},
+        {"text": "ibc-go also ships an attestations light client that trusts a fixed set of attestors: each update or packet needs a quorum of secp256k1 {{ecdsa}} signatures from known attestor addresses [[BR-258]]. The package is marked experimental and not yet stable [[BR-259]].", "refs": ["BR-258", "BR-259"]},
+        {"text": "On Ethereum, IBC Eureka's router and ICS-20 transfer contracts are UUPS proxies upgraded by admins [[BR-260]]. The Cosmos docs list a timelock admin for the router, pausers for the transfer contract, and an Ops Council and a Security Council as Gnosis Safes [[BR-253]].", "refs": ["BR-260", "BR-253"]}
+      ],
+      "see_also": [{"category": "chains", "id": "cosmos"}],
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "zksync",
+      "name": "ZKsync canonical bridge",
+      "url": "https://www.zksync.io",
+      "channels": {"x": "@zksync", "blog": "https://zksync.io/blog"},
+      "kind": "Canonical zk-rollup bridge: validity proofs on Ethereum",
+      "layers": {
+        "status": {"level": "none", "text": "Matter Labs' post-quantum statements are about its Airbender prover, whose proofs still reach Ethereum through a {{bn254}} wrapper (see Rollup proofs) [[RP-005]] [[RP-008]]. No post-quantum plan names the bridge contracts (searched 2026-12-14)", "refs": ["RP-005", "RP-008"]}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published for the bridge", "refs": []},
+      "details": [
+        {"text": "The bridge contract checks no signature: a withdrawal is finalised on Ethereum by proving the L2 message's inclusion in a batch root that a validity proof settled [[BR-261]]. The proof and its curve are on the ZKsync row of Rollup proofs.", "refs": ["BR-261"]},
+        {"text": "A chain can also require a threshold of validator signatures ({{ecdsa}}, or [[std:erc-1271]] contract signatures) before a batch is committed, through MultisigCommitter [[BR-262]] [[BR-263]]. This adds to the proof and does not replace it.", "refs": ["BR-262", "BR-263"]},
+        {"text": "The L1 bridge contracts are proxies administered by a ProxyAdmin, and the owner can pause the asset router and the withdrawal finalisation (L1Nullifier) [[BR-264]] [[BR-265]] [[BR-266]]. On the public ZKsync ecosystems that owner is the ProtocolUpgradeHandler, which executes proposals approved by the Security Council and Guardians, or through an emergency upgrade board [[BR-267]] [[BR-268]].", "refs": ["BR-264", "BR-265", "BR-266", "BR-267", "BR-268"]}
+      ],
+      "see_also": [{"category": "rollup-proofs", "id": "zksync"}],
+      "as_of": "2026-12-14"
     }
   ],
   "gaps": [

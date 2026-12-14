@@ -133,7 +133,13 @@
         "refs": [
           "RP-031"
         ]
-      }
+      },
+      "see_also": [
+        {
+          "category": "bridges",
+          "id": "zksync"
+        }
+      ]
     },
     {
       "id": "polygon-zkevm",

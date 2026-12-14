@@ -5008,8 +5008,10 @@
       ],
       "params": "Falcon for XDPoS block and vote signatures (proof-of-concept branch)",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-13)",
-        "refs": []
+        "text": "No milestone published by XinFin (searched 2026-12-14); the dates proposed by XDC Innovation Labs are in the details [[CH-800]]",
+        "refs": [
+          "CH-800"
+        ]
       },
       "details": [
         {
@@ -5026,11 +5028,25 @@
           ]
         },
         {
-          "text": "XDC's quantum pages on xdc.network were not read: the site's robots.txt disallows all agents (searched 2026-12-13)",
+          "text": "XinFin's own sources (the XinFinOrg docs and node code, and xinfin.org's home page) mention no post-quantum plan beyond the Falcon branch, and do not mention XDC Innovation Labs (searched 2026-12-14).",
           "refs": []
+        },
+        {
+          "text": "XDC Innovation Labs, a separate publisher (GitHub XDCIndia), runs XDC-PQ-devnet: a patched XDPoSChain client signs every vote, timeout and quorum certificate with {{ml-dsa|ML-DSA-44}} from a fork block onward, with each masternode's post-quantum key in an on-chain registry [[CH-802]]. As an option, it accepts ML-DSA-44 transactions from new post-quantum addresses and offers ML-DSA and {{slh-dsa|SLH-DSA}} verify precompiles [[CH-803]]. It is a devnet tool, not XDC mainnet.",
+          "refs": [
+            "CH-802",
+            "CH-803"
+          ]
+        },
+        {
+          "text": "XDC Innovation Labs' pages on xdc.network (reviewed 22 Oct 2026) propose four phases: hybrid TLS and hybrid bridge and governance keys (Q4 2026 to Q2 2027), ML-DSA and Falcon precompiles (Q3 2027 to Q4 2028), then {{fn-dsa|Falcon}} validator signing (Q1 2029 to Q4 2030) [[CH-800]]. The pages say their progress labels do not establish completed audits, deployments or governance decisions [[CH-800]]. Their FAQ gives a five-phase plan to 2035 that conflicts with the roadmap [[CH-801]].",
+          "refs": [
+            "CH-800",
+            "CH-801"
+          ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-14"
     },
     {
       "id": "mantra",

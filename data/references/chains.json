@@ -2870,5 +2870,41 @@
     "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/app/proposal.go#L209-L230",
     "kind": "code",
     "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-800",
+    "title": "The Labs post-quantum migration roadmap (reviewed 22 Oct 2026)",
+    "publisher": "XDC Innovation Labs (xdc.network Labs library)",
+    "date": "2026-10-22",
+    "url": "https://xdc.network/labs/quantum-roadmap/",
+    "kind": "third-party",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-801",
+    "title": "Post-quantum research: the Labs FAQ (reviewed 22 Oct 2026)",
+    "publisher": "XDC Innovation Labs (xdc.network Labs library)",
+    "date": "2026-10-22",
+    "url": "https://xdc.network/labs/quantum-faq/",
+    "kind": "third-party",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-802",
+    "title": "XDC-PQ-devnet README: fork ladder, ML-DSA-44 votes, timeouts, QCs and TCs from the PQ fork block",
+    "publisher": "XDC Innovation Labs (XDCIndia/XDC-PQ-devnet, GitHub)",
+    "date": "2026-12-12",
+    "url": "https://github.com/XDCIndia/XDC-PQ-devnet/blob/d7ef4edd185889d0268db267ebd9450e4855e93f/README.md#L136-L146",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-803",
+    "title": "XDC-PQ-devnet README: optional PQ transactions (type 0x50) and ML-DSA / SLH-DSA verify precompiles, xdc client only",
+    "publisher": "XDC Innovation Labs (XDCIndia/XDC-PQ-devnet, GitHub)",
+    "date": "2026-12-12",
+    "url": "https://github.com/XDCIndia/XDC-PQ-devnet/blob/d7ef4edd185889d0268db267ebd9450e4855e93f/README.md#L155-L161",
+    "kind": "code",
+    "accessed": "2026-12-13"
   }
 ]
