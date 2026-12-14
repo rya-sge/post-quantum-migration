@@ -1,6 +1,6 @@
 """Gaps that hold bullets (plan pq-guidance-bridges D57): a gap's `text` is a string or a prose list (paragraphs
 and bulleted lists). A list-form gap renders its bullets as a `<ul>` inside its item, its references still resolve,
-search reads it as plain words, and the admin-keys gap lists its bridge examples one per bullet."""
+search reads it as plain words, and the admin-keys gap lists its bridge and wrapped-token examples one per bullet."""
 
 from __future__ import annotations
 
@@ -15,7 +15,8 @@ from pqsite.render.base import PageContext, item_html
 
 ROOT = Path(__file__).resolve().parents[1]
 ADMIN_KEYS_LEAD = "Protocol admin keys and governance multisigs stay classical"
-BRIDGE_EXAMPLES = ("BR-309", "BR-229", "BR-220", "BR-219", "BR-273", "BR-170", "BR-301")
+# WBTC moved to Wrapped assets with its reference, now WA-004 (log D156).
+BRIDGE_EXAMPLES = ("BR-309", "BR-229", "WA-004", "BR-219", "BR-273", "BR-170", "BR-301")
 
 
 def load_site():

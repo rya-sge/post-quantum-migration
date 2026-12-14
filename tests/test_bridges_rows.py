@@ -1,6 +1,7 @@
 """Bridge rows (plan pq-guidance-bridges D29, D30, D35, D46; log D130): what each row's `today` rests on, what an
 empty `today` says instead, the zk-rollup bridges linked to their Rollup proofs rows both ways, the on-chain reads
-cited with a chain and a block in the title and the address's explorer page as the link, and the ecdsa-p384 page that the Base row links to.
+cited with a chain and a block in the title and the address's explorer or Sourcify page as the link (log D159),
+and the ecdsa-p384 page that the Base row links to.
 
 The bridges count (25) is checked in tests/test_data.py (EXPECTED_ENTRY_COUNTS) and not repeated here.
 """
@@ -48,6 +49,9 @@ READ_CHAINS = ("Ethereum", "BNB Chain", "Monad", "HyperEVM", "Tempo", "Robinhood
                "Avalanche C-Chain", "Tron", "Ronin", "Cosmos Hub")
 BLOCK = re.compile(r"\b(?:block|height) \d{5,}\b")
 EXPLORER_PATH = re.compile(r"/(?:#/)?(?:address|contract)/(?:0x[0-9a-fA-F]{40}|T[1-9A-HJ-NP-Za-km-z]{33})\b")
+# Log D159: a contract's verified source may be linked on Sourcify instead, by chain id and address; the title
+# names the same chain id, as "(56)".
+SOURCIFY_PAGE = re.compile(r"^https://repo\.sourcify\.dev/(?P<chain_id>\d+)/0x[0-9a-fA-F]{40}$")
 # Reads that are not of a contract: their own reason. Remove an entry when the reference changes.
 READ_NOT_A_CONTRACT = {
     "BR-288": "Cosmos Hub IBC client state, read from the public REST endpoint: a client id, no contract address",
@@ -147,7 +151,11 @@ class BridgeRowsTest(unittest.TestCase):
                 self.assertRegex(ref.get("accessed", ""), r"^\d{4}-\d{2}-\d{2}$", "a read without its access date")
                 if ref_id in READ_NOT_A_CONTRACT:
                     continue
-                self.assertRegex(url, EXPLORER_PATH, "the link is not an explorer page of an address")
+                sourcify = SOURCIFY_PAGE.match(url)
+                if sourcify:
+                    self.assertIn(f"({sourcify['chain_id']})", title, "the Sourcify chain id is not the title's chain")
+                    continue
+                self.assertRegex(url, EXPLORER_PATH, "not an explorer or Sourcify page of an address")
         self.assertEqual(sorted(set(READ_NOT_A_CONTRACT) - set(reads)), [],
                          "no longer a read: remove it from READ_NOT_A_CONTRACT")
 
