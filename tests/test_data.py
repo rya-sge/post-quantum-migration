@@ -23,9 +23,10 @@ EXPECTED_ENTRY_COUNTS = {
     "chains": 75,  # Canton back on Blockchains (the person, 12 Dec); N7: Celestia, Injective, Linea, Ink; D117: Lightning, Liquid, Rootstock; seat2: eleven L1 rows; plan pq-tracker-coverage seat3: 10 rows
     "permissioned-ledgers": 2,
     "oracles": 6,
-    "bridges": 25,
+    "bridges": 23,  # D56: WBTC and cbBTC moved to wrapped-assets
     "hardware-wallets": 16,
     "stablecoins": 7,
+    "wrapped-assets": 5,  # D56
     "software-wallets": 12,
     "custody": 20,  # second review (2026-12-13): vendor rows from their own sources; coverage plan: 4 vendors (D3)
     "mpc-wallets": 9,  # coverage plan: Utila, Cordial Systems (D3)
@@ -36,7 +37,7 @@ EXPECTED_ENTRY_COUNTS = {
     "smart-wallets": 6,
     "privacy-protocols": 9,  # coverage plan: Seal, Starknet Privacy (D33)
     "enclaves": 13,
-    "staking": 9,  # N7 (review §7)
+    "staking": 13,  # N7 (review §7); P1: seat3 ssv, obol, rocket-pool, ether-fi; seat4 six rows
     "bitcoin-layers": 4,  # D117
 }
 # The starter term ids fixed by plan §3.6.

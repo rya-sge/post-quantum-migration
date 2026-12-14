@@ -26,6 +26,7 @@ CATEGORY_TITLES: dict[str, str] = {
     "staking": "Staking & restaking",  # N7 (review §7): protocols beside bridges and oracles, before the wallets
     "hardware-wallets": "Hardware wallets",
     "stablecoins": "Stablecoin issuers",
+    "wrapped-assets": "Wrapped assets",  # pq-readability-hw-staking#D56: custodial tokens moved from bridges
     "software-wallets": "Software wallets",
     "smart-wallets": "Smart-contract wallets",  # pq-roadmap-site-v2#D12
     "custody": "Custody providers",  # pq-roadmap-site-v3#D47: today's custody page split in three
@@ -48,6 +49,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "bridges": "BR",
     "hardware-wallets": "HW",
     "stablecoins": "ST",
+    "wrapped-assets": "WA",  # pq-readability-hw-staking#D56
     "software-wallets": "SW",
     "smart-wallets": "SA",
     "custody": "CU",
