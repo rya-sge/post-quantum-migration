@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "intro": [
     "A public-key scheme is secure only as long as a mathematical problem stays hard to solve.",
     "[[std:bip-340]] proves its Schnorr signatures secure \"assuming the hardness of the elliptic curve discrete logarithm problem\" [[AL-026]], and [[std:rfc-8017]] proves RSA-PSS signatures secure \"assuming that computing e-th roots modulo n is infeasible\" [[AL-033]]. This page calls that problem the scheme's assumption: the proof holds only while the problem is hard.",
@@ -204,7 +204,10 @@
         ]
       },
       "classical": {
-        "none_searched": "2026-12-14"
+        "text": "The generic rho attack takes about 2^191.8 additions on average (SafeCurves) [[AL-081]].",
+        "refs": [
+          "AL-081"
+        ]
       },
       "pitfall": {
         "text": "Biased or repeated nonces, which the same lattice attacks exploited in HTTPS and SSH keys [[AL-091]].",
@@ -213,7 +216,7 @@
         ]
       },
       "quantum": {
-        "text": "Roetteler et al. (2017) bound Shor's algorithm on P-384 at 3,484 logical qubits and about 4.5 × 10^11 Toffoli gates [[AL-048]].",
+        "text": "Roetteler et al. (2017) estimate Shor's algorithm on P-384 at 3,484 logical qubits and about 4.5 × 10^11 Toffoli gates [[AL-048]].",
         "refs": [
           "AL-048"
         ]
