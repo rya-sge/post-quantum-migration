@@ -57,7 +57,7 @@
       "details": [
         {"text": "Chainlink's post-quantum post (7 Dec 2026) covers the whole platform: hybrid classical + post-quantum cryptography built on {{nist}} standards, crypto-agile components, rollout in 2027 [[BR-006]]; media coverage the next day repeated it [[BR-007]]. CCIP is not itemised separately and no algorithms are named.", "refs": ["BR-006", "BR-007"]},
         {"text": "Both versions check an {{ecdsa|ECDSA}} quorum on the destination chain. In CCIP 1.6 (code read in the archived smartcontractkit/ccip repository), the OffRamp checks that F+1 oracles signed each commit report, recovering each signer with ecrecover [[BR-152]] [[BR-197]].", "refs": ["BR-152", "BR-197"]},
-        {"text": "CCIP 2.0 keeps the DON as the default CommitteeVerifier, which accepts a threshold of ECDSA (secp256k1) signatures recovered with ecrecover [[BR-153]] [[BR-178]]. A receiver or token pool may require other verifiers, such as Circle's attestation for USDC [[BR-178]]. The 2.0 code was read; deployed lanes may still run 1.6.", "refs": ["BR-153", "BR-178"]}
+        {"text": "CCIP 2.0 keeps the DON as the default CommitteeVerifier, which accepts a threshold of ECDSA (secp256k1) signatures recovered with ecrecover [[BR-153]] [[BR-178]]. A receiver or token pool may require other verifiers, such as Circle's attestation for USDC [[BR-178]]. The 2.0 code was read; deployed lanes may run 1.5 or 1.6, and the Ronin lane runs 1.5.0 and 2.0.0 (see the Ronin row) [[BR-230]].", "refs": ["BR-153", "BR-178", "BR-230"]}
       ],
       "as_of": "2026-12-14"
     },
