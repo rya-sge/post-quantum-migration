@@ -19,6 +19,9 @@
     <loc>https://rya-sge.github.io/post-quantum-migration/algorithms/ecdsa-p256.html</loc>
   </url>
   <url>
+    <loc>https://rya-sge.github.io/post-quantum-migration/algorithms/ecdsa-p384.html</loc>
+  </url>
+  <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/algorithms/ecdsa-secp256k1.html</loc>
   </url>
   <url>
@@ -84,11 +87,11 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/bridges.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/chains.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/custody.html</loc>
@@ -170,7 +173,7 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/rollup-proofs.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/search.html</loc>

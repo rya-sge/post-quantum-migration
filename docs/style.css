@@ -171,7 +171,7 @@ tbody th { font-weight: 600; min-width: 9rem; }
 .ref a { text-decoration: none; padding: 0 0.1em; }
 .ref-missing { color: var(--none-fg); }
 .references ol { padding-left: 2rem; }
-.references li { margin: 0.3rem 0; }
+.references li { margin: 0.3rem 0; overflow-wrap: anywhere; }
 .references li:target { background: var(--partly-live-bg); }
 .kind { font-size: 0.8rem; border: 1px solid var(--border); border-radius: 0.25rem; padding: 0 0.3rem; }
 .kind-media, .kind-x { border-color: var(--planned-fg); color: var(--planned-fg); }
