@@ -71,10 +71,10 @@
     "id": "eu",
     "authority": "European Commission / NIS Cooperation Group",
     "country": "EU",
-    "latest": {"text": "Coordinated implementation roadmap (23 Jun 2025), issued by the Member States with the Commission's support: all Member States should start transitioning to post-quantum cryptography by the end of 2026, and critical infrastructure should move no later than the end of 2030 [[GU-042]] [[GU-043]].", "date": "2025-06-23", "refs": ["GU-042", "GU-043"]},
-    "algorithms": "Not named in the Commission's announcement",
-    "hybrid": "Not stated in the Commission's announcement",
-    "deadlines": "Start by end 2026; critical infrastructure by end 2030",
+    "latest": {"text": "Coordinated implementation roadmap (23 Jun 2025), issued by the Member States with the Commission's support: all Member States should start transitioning to post-quantum cryptography by the end of 2026, and critical infrastructure should move no later than the end of 2030 [[GU-042]] [[GU-043]]. The roadmap adds a third milestone: by 31 Dec 2035, the transition of medium-risk use cases completed, and of low-risk ones as far as feasible [[GU-043]].", "date": "2025-06-23", "refs": ["GU-042", "GU-043"]},
+    "algorithms": "Not named: this version of the roadmap gives no algorithm list and leaves it to its version 2 [[GU-043]]",
+    "hybrid": "Recommended: the roadmap advises \"standardised and tested hybrid solutions, whenever feasible and suitable\"; quantum-vulnerable public-key mechanisms are not to be used alone after 2030 for high-risk use cases, after 2035 for medium-risk ones [[GU-043]]",
+    "deadlines": "Recommended to Member States (\"should\"): First Steps and national roadmaps by 31 Dec 2026; high-risk use cases by 31 Dec 2030 (critical infrastructure, in the announcement); medium-risk use cases by 31 Dec 2035, and low-risk ones as far as feasible [[GU-043]] [[GU-042]]",
     "links": [
       {"text": "EU reinforces its cybersecurity with post-quantum cryptography (news, 23 Jun 2025) [[GU-042]]", "refs": ["GU-042"]},
       {"text": "A coordinated implementation roadmap for the transition to post-quantum cryptography (NIS Cooperation Group, 23 Jun 2025) [[GU-043]]", "refs": ["GU-043"]}
