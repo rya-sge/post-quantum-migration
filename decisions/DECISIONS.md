@@ -577,7 +577,7 @@ Each entry says who decided:
   - "four post-quantum guardian checks cannot fit in one transaction" is not written: the draft precompile's own Solidity figure (about 1.7 million gas for ML-DSA-65) would fit, so the page states that figure;
   - the HD-wallet gap omits "only research designs exist", which no source on the site supports;
   - two optional additions (a root-share figure, LBTC's fee approval) are left out to keep rows short.
-- The triage's leave-out list stays out.
+- The triage's leave-out list stays out, except K3: the smart-contract review's agreed finding on EigenLayer's ECDSA certificates names the unaudited ECDSAStakeRegistry as the other way a service checks ECDSA operators, so EigenLayer's details keep that clause with its code reference.
 - **Decided by:** the maintainer ("Apply all agreed"); the partial applications are the seats' readings of the sources, accepted by the maintainer.
 - **Why:** each left-out item lacked a source on the site or was optional.
 
