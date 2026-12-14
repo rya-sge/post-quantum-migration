@@ -2,6 +2,7 @@
 still hold in the data, so a gap cannot outlive the rows it rests on."""
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -66,14 +67,23 @@ class GapsN7Test(unittest.TestCase):
         self.assertIn("(searched 2026-12-11)", text)
 
     def test_finma_gap_names_chains_with_no_dated_milestone(self):
+        # Log D157: Polkadot now has a dated target (2027-03), so the gap no longer names it; Dogecoin's accounts
+        # are at research (a draft proposal), and the gap says so apart from Litecoin, which has no plan.
         text = gap(read("categories/custody.json")["gaps"], "FINMA")
-        for chain_id, name in (("polkadot", "Polkadot"), ("cardano", "Cardano"), ("avalanche", "Avalanche"),
-                               ("tezos", "Tezos")):
+        undated, rest = text.split("no mainnet activation date", 1)[1].split(";", 1)
+        for chain_id, name in (("cardano", "Cardano"), ("avalanche", "Avalanche"), ("tezos", "Tezos")):
             with self.subTest(chain=chain_id):
-                self.assertIn(name, text)
+                self.assertIn(name, undated)
                 self.assertNotIn("date", self.chains[chain_id]["milestone"])
-        for chain_id in ("litecoin", "dogecoin"):
-            self.assertEqual(self.chains[chain_id]["layers"]["accounts"]["level"], "none")
+        named = [chain_id for chain_id, row in self.chains.items() if re.search(rf"\b{re.escape(row['name'])}\b", undated)]
+        self.assertEqual(sorted(named), ["avalanche", "cardano", "tezos"])  # every chain the gap calls undated, checked above
+        with self.subTest(chain="polkadot"):
+            self.assertIn("date", self.chains["polkadot"]["milestone"])
+            self.assertNotIn("Polkadot", text)
+        self.assertIn("Litecoin has published no post-quantum plan", rest)
+        self.assertEqual(self.chains["litecoin"]["layers"]["accounts"]["level"], "none")
+        self.assertIn("Dogecoin only a draft proposal", rest)
+        self.assertEqual(self.chains["dogecoin"]["layers"]["accounts"]["level"], "research")
 
     def test_privacy_hndl_gap_leaves_out_aztec(self):
         text = gap(read("categories/privacy-protocols.json")["gaps"], "Harvest-now-decrypt-later")

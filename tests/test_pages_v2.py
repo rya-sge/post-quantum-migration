@@ -26,7 +26,10 @@ TITLE_TAG = re.compile(r"<title>(.*?)</title>", re.S)
 ID_ATTR = re.compile(r'\sid="([^"]+)"')
 SEARCH_LINK = re.compile(r'<li data-search="[^"]*"><a href="([^"]+)">')
 ROW_ID = re.compile(r'<tr id="row-([^"]+)"[ >]')
-NAME_SORT = re.compile(r'<th scope="row" data-sort="([^"]*)">')
+# The row heading may carry the words the "Filter rows" box matches after its sort value (pq-readability-hw-staking#D43).
+NAME_SORT = re.compile(r'<th scope="row" data-sort="([^"]*)"[ >]')
+# Every value cell carries its column heading for the phone cards before its sort value (pq-readability-hw-staking#D7).
+LABELLED_SORT_CELL = re.compile(r'<td data-label="[^"]+" data-sort="([^"]*)">')
 ICON_HREF = re.compile(r'<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"')
 
 
@@ -70,15 +73,19 @@ class RankColumnTest(unittest.TestCase):
     def test_with_a_rank_file_the_column_its_date_and_the_attribution_show(self):
         page = self.render_chains({"1001": 7, "1002": 3})
         table = chains_table(page)
-        self.assertIn("Market-cap rank, CoinMarketCap", table)
-        self.assertIn('<time datetime="2026-12-10">', table)
+        # pq-readability-hw-staking#D8 (log D149): the heading reads "Rank"; its source and date sit in a line above the table.
+        self.assertIn('<th scope="col" data-sortable>Rank</th>', table)
+        self.assertNotIn("CoinMarketCap", table)
+        source_line = '<p class="rank-source">Rank: by market cap, CoinMarketCap, <time datetime="2026-12-10">'
+        self.assertIn(source_line, page)
+        self.assertLess(page.index(source_line), page.index('<table class="status-table"'))
         self.assertIn(f'href="{CMC_ATTRIBUTION_URL}"', page)
         self.assertIn("Data provided by CoinMarketCap.com", page)
 
     def test_with_a_rank_file_rows_are_in_rank_order_unranked_last(self):
         table = chains_table(self.render_chains({"1001": 7, "1002": 3}))
         self.assertEqual(ROW_ID.findall(table), ["beta", "alpha", "gamma"])
-        self.assertIn('<td data-sort="3">3</td>', table)
+        self.assertIn('<td data-label="Rank" data-sort="3">3</td>', table)  # the card label (#D7), then the sort value
         self.assertIn("unranked", table)
 
     def test_without_a_rank_file_no_column_no_attribution_and_order_by_name(self):
@@ -168,8 +175,8 @@ class StatusTableTest(RealSiteCase):
                 self.assertEqual(sorted(ROW_ID.findall(table)), sorted(entry["id"] for entry in category["entries"]))
                 rows = table.split("<tr id=")[1:]
                 for row in rows:
-                    self.assertRegex(row, r'<th scope="row" data-sort="[^"]+">')
-                    layer_cells = re.findall(r'<td data-sort="([^"]*)">', row)
+                    self.assertRegex(row, r'<th scope="row" data-sort="[^"]+"[ >]')
+                    layer_cells = LABELLED_SORT_CELL.findall(row)
                     self.assertGreaterEqual(len(layer_cells), len(category["layers"]) + 1)  # layers + milestone
 
     def test_sortable_headings_are_marked(self):
