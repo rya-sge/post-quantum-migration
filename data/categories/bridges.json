@@ -458,6 +458,26 @@
       ],
       "see_also": [{"category": "rollup-proofs", "id": "polygon-zkevm"}],
       "as_of": "2026-12-14"
+    },
+    {
+      "id": "linea",
+      "name": "Linea canonical bridge",
+      "url": "https://linea.build",
+      "channels": {"x": "@LineaBuild"},
+      "kind": "Canonical zk-rollup bridge: validity proofs on Ethereum",
+      "layers": {
+        "status": {"level": "none", "text": "No post-quantum plan published by Linea, for the bridge or the chain; its Ethereum verifier is a PLONK verifier over {{bn254}} (see Rollup proofs) [[RP-015]]. No bridge plan found (searched 2026-12-14)", "refs": ["RP-015"]}
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {"text": "None published", "refs": []},
+      "details": [
+        {"text": "The bridge contract checks no signature: a withdrawal is claimed on Ethereum with a Merkle proof against an L2 message root, and those roots are anchored only when blocks are finalised with a validity proof [[BR-281]] [[BR-282]]. The proof and its curve are on the Linea row of Rollup proofs.", "refs": ["BR-281", "BR-282"]},
+        {"text": "Withdrawals are rate-limited per period [[BR-283]]. Pause roles can pause the message service by type after a cooldown; the Security Council can pause without limit, and only it lifts its own pauses [[BR-284]].", "refs": ["BR-283", "BR-284"]},
+        {"text": "The Security Council's multisig signers schedule and execute upgrades of the rollup, the message service and the token bridge through a timelock [[BR-285]].", "refs": ["BR-285"]}
+      ],
+      "see_also": [{"category": "rollup-proofs", "id": "linea"}],
+      "as_of": "2026-12-14"
     }
   ],
   "gaps": [
