@@ -121,6 +121,7 @@ Each entry says who decided:
   - [D60 — Short paragraphs, everywhere (2026-12-11)](#d60--short-paragraphs-everywhere-2026-12-11)
   - [D95 — An optional theme menu (2026-12-13)](#d95--an-optional-theme-menu-2026-12-13)
   - [D114 — "Show only" buttons above the Blockchains table (2026-12-13)](#d114--show-only-buttons-above-the-blockchains-table-2026-12-13)
+  - [D144 — Gaps may hold bullets; long reference links wrap on phones (2026-12-14)](#d144--gaps-may-hold-bullets-long-reference-links-wrap-on-phones-2026-12-14)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -948,6 +949,13 @@ Each entry says who decided:
   - a hand-kept `groups` field on each row, which can drift from the levels;
   - a "no plan found" group, left out for now.
 
+### D144 — Gaps may hold bullets; long reference links wrap on phones (2026-12-14)
+
+- **Decision:** a gap's text may be a list of paragraphs and bulleted lists, rendered like the category intros; the admin-keys gap is a lead sentence plus one bullet per example, with its words and citations unchanged.
+- Items of a page's reference list wrap anywhere, so long file paths and contract addresses no longer push the bridges page sideways on a phone.
+- **Decided by:** the maintainer for the bullets ("Bullets, in P3", plan D57); the wrapping rule is an assistant fix from the final check, under delegated authority.
+- **Why:** the admin-keys gap had grown to four long sentences, against the short-paragraph rule; the final check found the bridges page 150 px wider than a 390 px screen.
+
 ## Privacy and security of the site
 
 ### D96 — Privacy by construction (2026-12-09)
@@ -1089,11 +1097,12 @@ Each entry says who decided:
 ### D142 — Triage before building, two expert reviews after (2026-12-14)
 
 - **Decision:** each review was triaged claim by claim against primary sources before any row was built, with a cryptography review and a smart-contract review of the bridge claims. After the build, both experts reviewed the merged text and the maintainer picked which findings to apply.
-- The maintainer chose to apply all of them. Two were applied only in part:
+- The maintainer chose to apply all of them. Three were applied only in part:
   - THORChain: the expert's wording on the XMR vault's signatures has no source on the site, so the row says its XMR signing code was not read.
   - Linea: "the former Consensys/linea-monorepo" became "GitHub redirects Consensys/linea-monorepo there", since the cited README lines do not name the rename.
+  - `ecdsa-p384`: the quantum figures now read as an estimate, the expert's minimal variant, without its sentence on later, lower estimates.
 - The reviews themselves are never cited (D27).
-- **Decided by:** the maintainer ("Triage first", and "All of them"; plan D16, D17, D54); the two partial applications by the assistant, under delegated authority.
+- **Decided by:** the maintainer ("Triage first", and "All of them"; plan D16, D17, D54); the three partial applications by the assistant, under delegated authority.
 - **Why:** as in the coverage run (D106), a cryptography review comes before the tests.
 
 ### D143 — Commits and test edits in this run (2026-12-14)
