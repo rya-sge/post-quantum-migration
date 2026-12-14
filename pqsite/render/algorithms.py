@@ -201,7 +201,7 @@ SIGNATURE_CHART = SizeChart(
     f"Signature sizes in bytes, linear scale, with each signature compared with ECDSA's {ECDSA_SIGNATURE_BYTES} bytes.",
     with_ratio=True,
 )
-SIGNATURE_KEY_CHART = SizeChart("chart-sig-pk", "Signature public-key sizes in bytes, linear scale.", with_ratio=False)
+SIGNATURE_KEY_CHART = SizeChart("chart-sig-pk", "Signature public-key sizes in bytes, linear scale. The two ECDSA keys use different encodings: secp256k1 at 33 B compressed, P-256 at 64 B as raw x and y (33 B when compressed).", with_ratio=False)
 KEM_KEY_CHART = SizeChart(
     "chart-kem",
     f"Encapsulation (public) key sizes in bytes, linear scale, with each key compared with X25519's {X25519_PUBLIC_KEY_BYTES} bytes.",

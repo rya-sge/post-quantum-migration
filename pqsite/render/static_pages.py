@@ -107,10 +107,13 @@ keeps a <a href="{ctx.link("timeline.html")}">timeline</a> of announcements.</p>
 researchers. It does not put forward assumptions or hypotheses of its own. Summaries and gaps restate what the
 cited sources say, and takeaways turn them into practical checks; when sources disagree, the page shows each with
 its reference.</p>
+<p id="contract-sources">Smart-contract source code is linked on Sourcify, which holds verified sources. Where Sourcify does not hold a
+contract, the link goes to a Blockscout explorer page, or to an Etherscan explorer when no other explorer covers the chain.
+Values read on chain come from a public node such as PublicNode, by a direct call at the block the reference names.</p>
 <h2 id="legend">Status legend</h2>
 <p>Each status is shown by a shape and a word as well as a colour.</p>
 <p id="bands">The nine levels share four colour bands: green for in use (in production, live, partly live), yellow for
-testing, blue for planned or research, and grey for no plan (none, not covered, n/a). Inside a band, the shape, the word
+testing, blue-violet for planned or research, and grey for no plan (none, not covered, n/a). Inside a band, the shape, the word
 and the border tell the levels apart.</p>
 <div class="table-scroll"><table class="legend-table">
 <thead><tr><th scope="col">Colour band</th><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
