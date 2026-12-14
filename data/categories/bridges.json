@@ -360,16 +360,16 @@
       "url": "https://app.roninchain.com/bridge",
       "kind": "Chainlink CCIP since April 2025; the earlier bridge-operator multisig bridge is deprecated",
       "layers": {
-        "status": {"level": "none", "text": "Since April 2025, transfers between Ethereum and Ronin go through Chainlink CCIP [[BR-224]] [[BR-225]]; on 14 Dec 2026 the lane from Ronin to Ethereum runs on CCIP 2.0 [[BR-230]] [[BR-231]]. So the bridge depends on CCIP's plan (see the Chainlink CCIP row). No Ronin post-quantum plan for the bridge found (searched 2026-12-14)", "refs": ["BR-224", "BR-225", "BR-230", "BR-231"]}
+        "status": {"level": "none", "text": "Since April 2025, transfers between Ethereum and Ronin go through Chainlink CCIP [[BR-224]] [[BR-225]]; on 14 Dec 2026 CCIP's Router on Ethereum lists a 1.5.0 and a 2.0.0 off-ramp for Ronin [[BR-230]]. So the bridge depends on CCIP's plan (see the Chainlink CCIP row). No Ronin post-quantum plan for the bridge found (searched 2026-12-14)", "refs": ["BR-224", "BR-225", "BR-230"]}
       },
       "schemes": [],
       "today": ["ecdsa-secp256k1"],
-      "params": "CCIP 2.0 lane from Ronin to Ethereum: CommitteeVerifier, 9 of 15 signers, each recovered with ecrecover (ECDSA on secp256k1).",
+      "params": "CCIP commit reports (1.5) or CommitteeVerifier signatures (2.0): an ECDSA (secp256k1) quorum, recovered with ecrecover.",
       "milestone": {"text": "None published (searched 2026-12-14)", "refs": []},
       "details": [
         {"text": "Ronin's validators voted in October 2024 to adopt CCIP as Ronin's canonical cross-chain infrastructure. The legacy Ronin Bridge became inactive on 21 April 2025, and by 25 April CCIP had taken over all its functions and the estimated $450M of tokens it held [[BR-224]] [[BR-225]].", "refs": ["BR-224", "BR-225"]},
-        {"text": "On Ethereum, messages from Ronin go to CCIP's OffRamp 2.0.0, whose default verifier resolves to the CommitteeVerifier 2.0.0; for Ronin it requires 9 of 15 registered signers [[BR-230]], each recovered with ecrecover, that is {{ecdsa}} on secp256k1 [[BR-153]]. Ronin's router sends to Ethereum through OnRamp 2.0.0; the CCIP 1.5 lane is still registered on Ethereum, and every message sent on it has been committed [[BR-231]].", "refs": ["BR-230", "BR-153", "BR-231"]},
-        {"text": "The Risk Management Network acts on this lane only as a curse switch: the 2.0 OffRamp refuses messages from a cursed source chain and checks no RMN blessing [[BR-232]]; its RMN contract is the ARMProxy 1.0.0 [[BR-230]].", "refs": ["BR-232", "BR-230"]},
+        {"text": "On Ethereum, CCIP's Router lists two off-ramps for Ronin on 14 Dec 2026: a 1.5.0 off-ramp whose CommitStore accepts a commit report only with f+1 signatures from registered signers, recovered with ecrecover, and a 2.0.0 off-ramp whose default verifier is a CommitteeVerifier needing 9 of 15 ECDSA signatures [[BR-230]] [[BR-233]] [[BR-153]]. Ronin's router sends to Ethereum through the 2.0.0 on-ramp, and every message sent on the 1.5.0 lane has been committed [[BR-231]].", "refs": ["BR-230", "BR-233", "BR-153", "BR-231"]},
+        {"text": "On the 1.5.0 path, the CommitStore treats a committed root as valid only once the Risk Management Network has blessed it [[BR-234]]; that RMN is RMN 2.1.0, behind ARMProxy 1.0.0 [[BR-230]], and how version 2.1.0 decides a blessing was not read. The 2.0.0 off-ramp consults RMN only to refuse messages from a cursed source chain [[BR-232]].", "refs": ["BR-234", "BR-230", "BR-232"]},
         {"text": "Legacy, deprecated in April 2025: the operator bridge's MainchainGatewayV3 on Ethereum recovered each bridge operator's ECDSA signature and summed operator weights to a minimum vote weight, under a daily limit, and locked large withdrawals until a separate unlock [[BR-209]].", "refs": ["BR-209"]}
       ],
       "see_also": [
