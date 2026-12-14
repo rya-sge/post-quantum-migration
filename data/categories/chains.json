@@ -649,7 +649,6 @@
           "level": "testing",
           "where": "testnet",
           "text": "AIP-137 enabled on testnet, not on mainnet (on-chain feature flag 107, read 12 Dec 2026) [[CH-167]] [[CH-168]]; a one-week governance vote announced, mainnet possibly before end-2026 (media) [[CH-024]]",
-          "short": "AIP-137 enabled on testnet, not on mainnet (12 Dec 2026); a governance vote announced (media)",
           "refs": [
             "CH-167",
             "CH-168",
@@ -1927,7 +1926,6 @@
         "accounts": {
           "level": "planned",
           "text": "Phase 0: post-quantum verification {{precompile|precompiles}} for {{smart-account|smart accounts}} (BEP-736, draft), testnet about Jan 2027 [[CH-066]]; phase 2: opt-in post-quantum keys keeping addresses ({{hard-fork|hard fork}}) [[CH-067]]",
-          "short": "Draft BEP-736 post-quantum precompiles for {{smart-account|smart accounts}}, testnet about Jan 2027; opt-in keys keeping addresses later",
           "refs": [
             "CH-066",
             "CH-067"
@@ -2899,7 +2897,6 @@
         "consensus": {
           "level": "none",
           "text": "Hyperliquid notes that HyperBFT has no {{bls|BLS}} or aggregation, so validator signatures are easier to migrate [[CH-101]]. No consensus scheme or delivery date found (searched 2026-12-11)",
-          "short": "HyperBFT has no {{bls|BLS}} or aggregation, so validator signatures are easier to migrate; no scheme or date found",
           "refs": [
             "CH-101"
           ]

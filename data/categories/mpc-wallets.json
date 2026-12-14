@@ -126,7 +126,6 @@
         "infrastructure": {
           "level": "testing",
           "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-030]].",
-          "short": "14 May 2026: post-quantum {{mpc}} wallet infrastructure ({{ml-dsa}} with MPC), available to select design partners.",
           "refs": [
             "CU-030"
           ]

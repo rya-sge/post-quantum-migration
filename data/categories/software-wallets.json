@@ -278,7 +278,6 @@
         "status": {
           "level": "planned",
           "text": "Sui's post-quantum page says Slush will let users upgrade to post-quantum addresses in developer mode in December 2026, with a broader release in January 2027 [[CH-761]].",
-          "short": "Planned: post-quantum address upgrades in developer mode December 2026, broader release January 2027, per Sui's page.",
           "refs": [
             "CH-761"
           ]

@@ -402,7 +402,6 @@
         "status": {
           "level": "partly-live",
           "text": "RISC Zero's docs say its {{stark}} provers are quantum-safe, while the STARK-to-{{snark}} step (Groth16 over {{bn254}}) used for on-chain verification is vulnerable to {{quantum-computer|quantum computers}} [[RP-021]].",
-          "short": "RISC Zero says its {{stark}} provers are quantum-safe, but the Groth16-over-BN254 step for on-chain verification is vulnerable.",
           "refs": [
             "RP-021"
           ]

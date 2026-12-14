@@ -223,7 +223,6 @@
         "soundness": {
           "level": "none",
           "text": "The on-chain program verifies {{groth16|Groth16}} proofs over BN254 (Solana's alt_bn128 syscalls) for transactions with two inputs and two outputs [[PR-013]]. No post-quantum plan found (searched 2026-12-11)",
-          "short": "{{groth16|Groth16}} proofs over BN254 (Solana's alt_bn128 syscalls) for two-input, two-output transactions; no plan (searched 2026-12-11)",
           "refs": [
             "PR-013"
           ]
@@ -231,7 +230,6 @@
         "privacy": {
           "level": "none",
           "text": "Outputs are encrypted on chain with AES-256-GCM under a key derived from a wallet signature of a fixed message [[PR-013]] [[PR-014]]. No post-quantum plan found (searched 2026-12-11)",
-          "short": "Outputs on chain under AES-256-GCM, key derived from a wallet signature; no post-quantum plan (searched 2026-12-11)",
           "refs": [
             "PR-013",
             "PR-014"
