@@ -2915,5 +2915,23 @@
     "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
     "kind": "official",
     "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-822",
+    "title": "Hashcover: safeguard ECC break with minimal change",
+    "publisher": "Delving Bitcoin (Hashcover authors)",
+    "date": "2026-12-11",
+    "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "CH-823",
+    "title": "Reply on Hashcover: the case for a P-521 option",
+    "publisher": "Gregory Maxwell (Delving Bitcoin)",
+    "date": "2026-12-12",
+    "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12",
+    "kind": "third-party",
+    "accessed": "2026-12-14"
   }
 ]

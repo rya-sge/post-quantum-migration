@@ -1966,11 +1966,12 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Design published 7 Dec (P2MR-like output, SHRINCS + optional P-521) [[CH-071]] [[CH-072]]; BIP SHRINCS submitted 10 Dec (pull request open) [[CH-140]]; no activation date published",
+          "text": "Design published 7 Dec (P2MR-like output, SHRINCS + optional P-521) [[CH-071]] [[CH-072]]; BIP SHRINCS submitted 10 Dec (pull request open) [[CH-140]]; a smaller competing design, Hashcover (P2MR and a SHRINCS opcode only), posted 11 Dec [[CH-822]]; no activation date published",
           "refs": [
             "CH-071",
             "CH-072",
-            "CH-140"
+            "CH-140",
+            "CH-822"
           ]
         },
         "consensus": {
@@ -2020,6 +2021,13 @@
           ]
         },
         {
+          "text": "11 Dec: five developers proposed Hashcover, a subset of that design: only P2MR and a SHRINCS verification opcode (OP_CHECKSHRINCS), with secp256k1 still usable in the new output, no tripwire and no P-521 [[CH-822]]. On 12 Dec Gregory Maxwell answered that P-521 is still needed: stateless SHRINCS signatures are about 29 times larger than P-521 ones, which would slow the migration [[CH-823]]",
+          "refs": [
+            "CH-822",
+            "CH-823"
+          ]
+        },
+        {
           "text": "Exposure is concentrated in P2PK outputs (including Satoshi-era coins), reused addresses and Taproot outputs. On 3 Dec 2026, six 50 BTC mining rewards from Dec 2009 - Jan 2010 (300 BTC) moved from P2PK to new script-hash outputs and have not moved since, consistent with an owner upgrading custody rather than a sale [[CH-075]]",
           "refs": [
             "CH-075"
@@ -2042,7 +2050,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-14"
     },
     {
       "id": "cardano",
