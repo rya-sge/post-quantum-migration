@@ -24,6 +24,8 @@ Each entry says who decided:
   - [D15 — Corrections invited on X (2026-12-10)](#d15--corrections-invited-on-x-2026-12-10)
   - [D51 — No Accounts page (2026-12-11)](#d51--no-accounts-page-2026-12-11)
   - [D70 — Repository renamed post-quantum-migration (2026-12-11)](#d70--repository-renamed-post-quantum-migration-2026-12-11)
+  - [D127 — Five Guidance rows: Singapore, China, US federal, international (2026-12-14)](#d127--five-guidance-rows-singapore-china-us-federal-international-2026-12-14)
+  - [D128 — New bridge families: Bitcoin, committee, IBC and zk-rollup bridges (2026-12-14)](#d128--new-bridge-families-bitcoin-committee-ibc-and-zk-rollup-bridges-2026-12-14)
 - [Levels and criteria](#levels-and-criteria)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
@@ -41,6 +43,10 @@ Each entry says who decided:
   - [D79 — Level answers to the first external review (2026-12-12)](#d79--level-answers-to-the-first-external-review-2026-12-12)
   - [D80 — Partial split into Partly live and Testing (2026-12-13)](#d80--partial-split-into-partly-live-and-testing-2026-12-13)
   - [D81 — Production needs real use; opt-in is enough (2026-12-13)](#d81--production-needs-real-use-opt-in-is-enough-2026-12-13)
+  - [D129 — Guidance deadlines say required, proposed or encouraged (2026-12-14)](#d129--guidance-deadlines-say-required-proposed-or-encouraged-2026-12-14)
+  - [D130 — What a bridge's "today" column lists (2026-12-14)](#d130--what-a-bridges-today-column-lists-2026-12-14)
+  - [D131 — BN254 only after the verifier is read on chain (2026-12-14)](#d131--bn254-only-after-the-verifier-is-read-on-chain-2026-12-14)
+  - [D132 — Levels of the new bridge rows (2026-12-14)](#d132--levels-of-the-new-bridge-rows-2026-12-14)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -55,6 +61,11 @@ Each entry says who decided:
   - [D57 — Other trackers listed, not used as sources (2026-12-11)](#d57--other-trackers-listed-not-used-as-sources-2026-12-11)
   - [D59 — The current classical scheme is cited (2026-12-11)](#d59--the-current-classical-scheme-is-cited-2026-12-11)
   - [D63 — Rows from the project's own sources, not aggregators (2026-12-12)](#d63--rows-from-the-projects-own-sources-not-aggregators-2026-12-12)
+  - [D133 — On-chain reads as sources (2026-12-14)](#d133--on-chain-reads-as-sources-2026-12-14)
+  - [D134 — Singapore's sources (2026-12-14)](#d134--singapores-sources-2026-12-14)
+  - [D135 — XDC Innovation Labs is cited by its own name (2026-12-14)](#d135--xdc-innovation-labs-is-cited-by-its-own-name-2026-12-14)
+  - [D136 — Ronin's row follows its blog, not its docs (2026-12-14)](#d136--ronins-row-follows-its-blog-not-its-docs-2026-12-14)
+  - [D137 — Avalanche Bridge and cbBTC cite their pages as links (2026-12-14)](#d137--avalanche-bridge-and-cbbtc-cite-their-pages-as-links-2026-12-14)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -91,6 +102,10 @@ Each entry says who decided:
   - [D116 — Abelian and Aptos rows corrected from their code and proposals (2026-12-13)](#d116--abelian-and-aptos-rows-corrected-from-their-code-and-proposals-2026-12-13)
   - [D110 — RedJubjub and RedPallas join the closed list of algorithms (2026-12-13)](#d110--redjubjub-and-redpallas-join-the-closed-list-of-algorithms-2026-12-13)
   - [D111 — A row with no checked channel leaves the field out (2026-12-13)](#d111--a-row-with-no-checked-channel-leaves-the-field-out-2026-12-13)
+  - [D138 — `ecdsa-p384` joins the closed list of algorithms (2026-12-14)](#d138--ecdsa-p384-joins-the-closed-list-of-algorithms-2026-12-14)
+  - [D139 — Base Azul updates three pages together (2026-12-14)](#d139--base-azul-updates-three-pages-together-2026-12-14)
+  - [D140 — Lineth's "lattice-based" claim gets a caveat (2026-12-14)](#d140--lineths-lattice-based-claim-gets-a-caveat-2026-12-14)
+  - [D141 — Bridge gaps and the admin-keys examples (2026-12-14)](#d141--bridge-gaps-and-the-admin-keys-examples-2026-12-14)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
@@ -128,6 +143,8 @@ Each entry says who decided:
   - [D25 — Commit signing off for the whole repository (2026-12-11)](#d25--commit-signing-off-for-the-whole-repository-2026-12-11)
   - [D26 — Test edits: counts and fixtures need no question (2026-12-11)](#d26--test-edits-counts-and-fixtures-need-no-question-2026-12-11)
   - [D107 — Ship version 2 before version 3 (2026-12-11)](#d107--ship-version-2-before-version-3-2026-12-11)
+  - [D142 — Triage before building, two expert reviews after (2026-12-14)](#d142--triage-before-building-two-expert-reviews-after-2026-12-14)
+  - [D143 — Commits and test edits in this run (2026-12-14)](#d143--commits-and-test-edits-in-this-run-2026-12-14)
 
 <!-- /toc -->
 
@@ -204,6 +221,24 @@ Each entry says who decided:
 - **Decision:** the GitHub repository became `rya-sge/post-quantum-migration`, so the site moved to `rya-sge.github.io/post-quantum-migration/`.
 - **Decided by:** the maintainer.
 - **Why:** not recorded. The name matches the site's title ([D13](#d13--title-post-quantum-migration-tracker-2026-12-10)).
+
+### D127 — Five Guidance rows: Singapore, China, US federal, international (2026-12-14)
+
+- **Decision:** Guidance gains five rows: `csa` (CSA, Singapore), `mas` (MAS, Singapore), `cn-sca` (China's commercial cryptography authority), `us-federal` (EO 14412 and OMB M-26-15) and `international` (the G7 Cyber Expert Group roadmap and the G7 call to action).
+- The ANSSI and NCSC rows keep the G7 call to action as their latest item; the `international` row cites the same references.
+- The same run fixed TL-212's sentence (it belongs to OMB M-26-15) and GU-017's publisher and day, and added Timeline TL-214 (CSA AD-2026-020) and TL-215 (NGCC round 1).
+- **Decided by:** the maintainer, from the Guidance review's triage (plan D1, D28, D40).
+- **Why:** the second Guidance review found Singapore, China, the US federal orders and the G7 work missing.
+
+### D128 — New bridge families: Bitcoin, committee, IBC and zk-rollup bridges (2026-12-14)
+
+- **Decision:** Cross-chain bridges grows from 13 to 25 rows: tBTC, WBTC and cbBTC; the Avalanche Bridge, Ronin, Hyperliquid and NEAR's Omni Bridge; IBC; the Linea, Scroll, ZKsync and Polygon zkEVM/AggLayer canonical bridges.
+- A zk-rollup bridge row covers the bridge contracts and their keys; the proof and its curve stay on Rollup proofs, and the two rows link both ways.
+- A committee or IBC row links one way to its network's Blockchains row.
+- ZK light-client bridges get a row only for a deployed product with its own public code. Across's SP1-Helios and IBC Eureka are described on their rows, and a page gap explains the design.
+- NEAR's row is the Omni Bridge, the bridge in use, not Rainbow.
+- **Decided by:** the maintainer, from the Bridges review's triage (plan D5–D8, D35, D49); the link rule is an assistant default the maintainer accepted with the plan.
+- **Why:** the Bridges review listed these as the largest omissions.
 
 ## Levels and criteria
 
@@ -351,6 +386,40 @@ Each entry says who decided:
 - **Decided by:** assistant defaults from the seats' reading of the sources, confirmed by the maintainer at the phase stop (2026-12-13).
 - **Why:** merged but unreleased code is not released code, so it cannot be testing; an opt-in in released software is testing (D80).
 
+### D129 — Guidance deadlines say required, proposed or encouraged (2026-12-14)
+
+- **Decision:** each Guidance deadline says whether it is required, proposed or encouraged, in the authority's own word. MAS's dates are "proposed, not legally binding"; the `international` row's word is "encouraged", with the Cyber Expert Group's own "non-authoritative" quoted beside it.
+- China's row says what official sources state: its own NGCC algorithms, the "current commercial algorithm system (ICCS)", and no published migration deadline, with the date searched. It links Saarinen's NGCC analysis for "several candidates broken".
+- **Decided by:** the maintainer for China's wording (plan D39); the rest are assistant defaults the maintainer accepted (plan D2, D41).
+- **Why:** the authorities word their dates differently, and the row keeps their words. "SM-series required today" was dropped because no source read supports it.
+
+### D130 — What a bridge's "today" column lists (2026-12-14)
+
+- **Decision:** a bridge's `today` lists the classical primitive the destination-chain contract checks. That is a signature scheme, or a pairing curve when the bridge's own verifier checks a pairing proof.
+- A transaction signature counts when the signer's key is the bridge's custody key (THORChain, tBTC); a rollup proposer's does not.
+- A bridge whose contract checks neither (fault proofs, an optimistic oracle, a STARK verifier, a custodian's mint role) keeps `today` empty, with a cited detail saying what it checks instead. The zk-rollup canonical bridges keep it empty and point to their Rollup proofs row.
+- Each listed id is named in a detail citing pinned code with lines, or an official source when no verifier code is public.
+- **Decided by:** assistant defaults the maintainer accepted with the plan (plan D29, D30); the custody-key clause by the maintainer from the triage (plan D47).
+- **Why:** the Bridges review found the column empty on ten rows (plan D4).
+
+### D131 — BN254 only after the verifier is read on chain (2026-12-14)
+
+- **Decision:** a bridge whose ZK verifier sits behind an upgradable gateway lists `bn254` only after its verifier and live routes are read on chain.
+- Across lists `bn254`: its SP1-Helios light clients route to Succinct's Groth16 verifiers on BN254. Tron's verifier accepts any proof, and BNB Chain still has a release-candidate (v4.0.0-rc.3) route live; the row says both.
+- Base lists `bn254` too. Its live route is SP1 PLONK, ending in a BN254 pairing check; the Groth16 route is frozen.
+- IBC lists `bn254` for IBC Eureka's SP1 light clients on Ethereum, and `bls12-381` for the Cosmos Hub's light client of Ethereum's sync committee.
+- **Status:** extends D130 to Base, a canonical rollup bridge whose own contracts check a ZK proof (contract review F12).
+- **Decided by:** the maintainer ("BN254 after chain reads", plan D45). The IBC `bls12-381` entry is an assistant default from a seat's chain read, open to the maintainer's change.
+- **Why:** the verifier behind a gateway can change, so only the deployed route shows the curve checked.
+
+### D132 — Levels of the new bridge rows (2026-12-14)
+
+- **Decision:** NEAR's Omni Bridge is planned. NEAR's roadmap (Aug 2026) names it for checking other chains' post-quantum signatures in 2027; the row says the outbound MPC signatures have no timeline.
+- WBTC is none: its 2027 move off revealed public keys keeps classical keys.
+- The Avalanche Bridge has an empty `today`, since Ava Labs names no scheme; cbBTC links to Coinbase's custody row.
+- **Decided by:** assistant defaults from the seats' reading; the NEAR level confirmed by the maintainer ("Planned", plan D53).
+- **Why:** a level rests on a named mechanism or a dated plan (D56, D74).
+
 ## Sources and citations
 
 ### D82 — Every status cites a source (2026-12-09)
@@ -439,6 +508,41 @@ Each entry says who decided:
 - **Decision:** a reference of kind "code" links the file at the commit that was read, never a branch, with a line range when lines support the claim. Official pages, papers and other kinds that live on a branch keep their branch link.
 - **Decided by:** the maintainer, after asking whether code used for a row is cited with its project and lines.
 - **Why:** a branch moves, so a link to it can stop showing what the row says; a commit link keeps the evidence fixed.
+
+### D133 — On-chain reads as sources (2026-12-14)
+
+- **Decision:** on-chain state that no document gives (a verifier address, a gateway route, a role holder, a contract version) may be cited from a read of a verified contract, with the chain, the address, the block number and the explorer link. Reads are read-only calls; nothing is signed or sent.
+- The run read every open point the expert reviews listed: the Across light-client roles, the SP1 gateways' route histories, Base's enclave registry, Wormhole's Guardian-set expiry, the bridge behind each Across spoke, IBC Eureka's program keys and Ronin's CCIP lane.
+- A read that could not be made is said so in the row, never guessed. HyperEVM's gateway history and the RMN 2.1.0 blessing rules are open.
+- **Decided by:** the maintainer ("Allow explorer reads", and all the chain checks; plan D46, D56).
+- **Why:** bridge security depends on deployed state, which code alone does not show.
+
+### D134 — Singapore's sources (2026-12-14)
+
+- **Decision:** the `mas` row is built from MAS's own consultation and advisory, saved by the maintainer from a browser.
+- CSA's Annex A is not used, because the maintainer found it marked as restricted. The `csa` row's plan and procurement dates come from CSA's public sources only.
+- **Decided by:** the maintainer (plan D37, D38, D43).
+- **Why:** both hosts refused automated reads; a restricted document is not a public source.
+
+### D135 — XDC Innovation Labs is cited by its own name (2026-12-14)
+
+- **Decision:** XDC-PQ-devnet and the xdc.network Labs pages are published by XDC Innovation Labs, which XinFin's own docs never mention. The XDC row cites them as XDC Innovation Labs, never as XinFin's plan.
+- An XDC level changes only on XinFin's own sources. The Labs roadmap's four phases, from an audit (Q2–Q3 2026) on, are a detail attributed by name.
+- **Decided by:** assistant defaults the maintainer accepted with the plan (plan D15, D34).
+- **Why:** the Labs organisation is unverified, shares no members with XinFinOrg, and says its publisher is separate from the website operator.
+
+### D136 — Ronin's row follows its blog, not its docs (2026-12-14)
+
+- **Decision:** Ronin's row describes Chainlink CCIP, which carries its transfers since April 2025. The old operator multisig is a dated "legacy, deprecated" detail.
+- Read on Ethereum, the lane has a CCIP 1.5.0 path (RMN blessing required) and a 2.0.0 path (a 9-of-15 committee); Ronin now sends through 2.0.0.
+- **Decided by:** an assistant default the maintainer left in place (plan D51).
+- **Why:** Ronin's blog says the operator bridge stopped on 21 Apr 2025; its docs, which still describe the multisig, are older on this point.
+
+### D137 — Avalanche Bridge and cbBTC cite their pages as links (2026-12-14)
+
+- **Decision:** the Avalanche Bridge and cbBTC rows cite their public pages as links, read once; no copy is stored.
+- **Decided by:** the maintainer ("Keep the links", plan D52).
+- **Why:** the Avalanche support site's terms forbid robots and Coinbase's page refuses scripts, so no copy could be stored; the maintainer's saved copies may replace the links later.
 
 ## Data and categories
 
@@ -679,6 +783,7 @@ Each entry says who decided:
 - **Decision:** the two RedDSA signatures get algorithm pages and assumption rows, and Zcash's "signatures today" lists them next to ECDSA.
 - **Decided by:** the maintainer approved the review point; adding to the closed list is a plan change, recorded here.
 - **Why:** Zcash's shielded Sapling and Orchard spends are authorised with them, so a row that showed only ECDSA was incomplete.
+- **Status:** amended by [D138](#d138--ecdsa-p384-joins-the-closed-list-of-algorithms-2026-12-14), which adds `ecdsa-p384`.
 
 ### D111 — A row with no checked channel leaves the field out (2026-12-13)
 
@@ -714,6 +819,33 @@ Each entry says who decided:
 - **Decision:** Privacy protocols gains Mysten's Seal and Starknet's STRK20 privacy pool, each from its own code and docs.
 - **Decided by:** the maintainer.
 - **Why:** both keep data encrypted on chain with classical keys, so a later quantum computer could read what is stored today.
+
+### D138 — `ecdsa-p384` joins the closed list of algorithms (2026-12-14)
+
+- **Decision:** a new scheme id `ecdsa-p384` gets its own algorithm page and is used on the Base row, where AWS Nitro's attestation on P-384 registers enclave keys.
+- Its quantum cost is an estimate (Roetteler and others); its classical cost is about 2^191.8 operations (SafeCurves).
+- **Status:** amends D110.
+- **Decided by:** the maintainer ("Add an ecdsa-p384 id", plan D50).
+- **Why:** no existing id named the curve Base's enclave path checks.
+
+### D139 — Base Azul updates three pages together (2026-12-14)
+
+- **Decision:** Base's move to its own proof system (Azul) updates the Base bridge row, the Rollup proofs `op-stack` row and the Base chain row in one change, from base/contracts at a pinned commit and Base's docs.
+- **Decided by:** the maintainer ("Yes, in P1b", plan D49).
+- **Why:** the Azul upgrade changes what all three rows describe.
+
+### D140 — Lineth's "lattice-based" claim gets a caveat (2026-12-14)
+
+- **Decision:** the Rollup proofs `linea` row quotes Lineth's README ("built on lattice-based cryptography") and says it does not reach Ethereum, where the proof checked is PLONK over BN254. Its level, schemes and `today` do not change.
+- **Decided by:** the maintainer ("Add a caveat", plan D55).
+- **Why:** without the caveat, Linea's own words suggest a post-quantum proof on Ethereum.
+
+### D141 — Bridge gaps and the admin-keys examples (2026-12-14)
+
+- **Decision:** the bridges page gains gaps on threshold signing (no standard threshold ML-DSA or SLH-DSA yet), per-chain verifier upgrades, rate limits as a brake rather than a cap, ZK light clients, and upgrade paths that still use ECDSA keys where the verifier checks no signature.
+- The cross-category admin-keys gap gains cited bridge examples (Base, NEAR, WBTC, Hyperliquid, the Agglayer, CCTP, Across). The wrapped-asset inventory is out of scope.
+- **Decided by:** the maintainer ("Bridge cross-cutting gaps", plan D9); their placement is an assistant default (plan D32).
+- **Why:** the Bridges review listed them as cross-cutting risks.
 
 ## Design, accessibility and theme
 
@@ -953,3 +1085,20 @@ Each entry says who decided:
 - **Decided by:** the maintainer ("Push v2 first, then v3").
 - **Why:** not recorded.
 - **Alternatives considered:** folding the new content into the version 2 run.
+
+### D142 — Triage before building, two expert reviews after (2026-12-14)
+
+- **Decision:** each review was triaged claim by claim against primary sources before any row was built, with a cryptography review and a smart-contract review of the bridge claims. After the build, both experts reviewed the merged text and the maintainer picked which findings to apply.
+- The maintainer chose to apply all of them. Two were applied only in part:
+  - THORChain: the expert's wording on the XMR vault's signatures has no source on the site, so the row says its XMR signing code was not read.
+  - Linea: "the former Consensys/linea-monorepo" became "GitHub redirects Consensys/linea-monorepo there", since the cited README lines do not name the rename.
+- The reviews themselves are never cited (D27).
+- **Decided by:** the maintainer ("Triage first", and "All of them"; plan D16, D17, D54); the two partial applications by the assistant, under delegated authority.
+- **Why:** as in the coverage run (D106), a cryptography review comes before the tests.
+
+### D143 — Commits and test edits in this run (2026-12-14)
+
+- **Decision:** every run commit is unsigned with no attribution line; the maintainer re-signs the branch, then merges and pushes.
+- Seats change tests only for counts and fixtures before the test phase. The assistant writes the decision log and rebuilds `docs/` at the end, in its own commit.
+- **Decided by:** the maintainer ("Same as last run", plan D20); the rest are assistant defaults the maintainer accepted (plan D21–D23).
+- **Why:** the maintainer re-signs everything at once.
