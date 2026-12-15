@@ -22,8 +22,8 @@ from pqsite import sitedata
 from .test_data import EXPECTED_ENTRY_COUNTS, category_files, read_json, reference_files
 
 # The coverage figures of the plan (US2-US4): chains, custody and MPC wallets, Bitcoin layers, and the gaps page.
-COVERAGE_COUNTS = {"chains": 78, "custody": 20, "mpc-wallets": 9, "bitcoin-layers": 4}
-CUSTODY_AND_MPC = 29
+COVERAGE_COUNTS = {"chains": 78, "custody": 20, "mpc-wallets": 10, "bitcoin-layers": 4}
+CUSTODY_AND_MPC = 30
 GAPS = 16
 
 # A GitHub file or folder link: github.com/<owner>/<repo>/(blob|tree)/<ref>/...
@@ -109,7 +109,7 @@ class CoverageCountsTest(unittest.TestCase):
         pinned = {category_id: EXPECTED_ENTRY_COUNTS.get(category_id) for category_id in COVERAGE_COUNTS}
         self.assertEqual(pinned, COVERAGE_COUNTS)
 
-    def test_custody_and_mpc_wallets_hold_29_rows(self):
+    def test_custody_and_mpc_wallets_hold_30_rows(self):
         categories = category_files()
         total = sum(len(categories[category_id]["entries"]) for category_id in ("custody", "mpc-wallets"))
         self.assertEqual(total, CUSTODY_AND_MPC)

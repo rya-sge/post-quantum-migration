@@ -539,19 +539,28 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "Fireblocks' platform-wide roadmap, which its custody business runs on: 3 Dec 2026, building post-quantum signing ({{ml-dsa|ML-DSA}} and hash-based schemes) [[CU-002]]; 9 Dec 2026, platform and wallet signing to move to post-quantum cryptography in phases through the end of 2027 [[CU-038]]. Neither post names Fireblocks Trust Company itself.",
-          "short": "Fireblocks' platform roadmap: post-quantum signing in phases through the end of 2027; neither post names Fireblocks Trust Company.",
+          "text": "Fireblocks' platform-wide roadmap, which its custody business runs on: 3 Dec 2026, building post-quantum signing ({{ml-dsa|ML-DSA}} and hash-based schemes) [[CU-002]]; 9 Dec 2026, post-quantum {{mpc}} implementations rolling out through 2027 aligned with each chain, external {{hsm|HSMs}} following their vendors' roadmaps, and a new post-quantum encrypted key backup for customers [[CU-038]]. Neither post names Fireblocks Trust Company itself.",
+          "short": "Fireblocks' platform roadmap: post-quantum MPC through 2027, per chain; neither post names Fireblocks Trust Company.",
           "refs": [
             "CU-002",
             "CU-038"
           ]
         },
         "chain-support": {
-          "level": "research",
-          "text": "Fireblocks' platform-wide demonstration: on 1 Oct 2026 it rotated one funded NEAR mainnet account to {{ml-dsa|ML-DSA-65}}, a demonstration, not customer custody [[CU-001]]. No statement names Fireblocks Trust Company itself.",
-          "short": "1 Oct 2026: one funded NEAR mainnet account rotated to {{ml-dsa|ML-DSA-65}}, a demonstration, not customer custody.",
+          "level": "planned",
+          "text": "Fireblocks' platform-wide plan: wallet signing to move to post-quantum schemes through 2027, aligned with each chain's schemes and timelines [[CU-038]]; on 1 Oct 2026 it rotated one funded NEAR mainnet account to {{ml-dsa|ML-DSA-65}}, a demonstration, not customer custody [[CU-001]]. No statement names Fireblocks Trust Company itself.",
+          "short": "Platform plan: wallet signing to post-quantum through 2027, per chain; one NEAR demonstration account on {{ml-dsa|ML-DSA-65}}.",
           "refs": [
+            "CU-038",
             "CU-001"
+          ]
+        },
+        "transport": {
+          "level": "planned",
+          "text": "Fireblocks' platform-wide plan: all internal systems, communications and client software to move to post-quantum algorithms by the end of 2027, high-risk components first in Q1 2027; no algorithm is named, and the post does not name Fireblocks Trust Company [[CU-038]].",
+          "short": "Platform plan: internal systems, communications and client software by end-2027; no algorithm named.",
+          "refs": [
+            "CU-038"
           ]
         }
       },
@@ -577,7 +586,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-15",
       "see_also": [
         {
           "category": "mpc-wallets",
@@ -1084,11 +1093,12 @@
       ]
     },
     {
-      "text": "No custody provider here has post-quantum chain support in production with customer assets; of the 3 research entries, BitGo has run a transaction simulation [[CU-003]], Fireblocks Trust Company relies on Fireblocks' platform-wide NEAR demonstration [[CU-001]], and Ripple Custody describes a post-quantum custody wallet prototype for the XRP Ledger with Project Eleven [[ST-007]].",
+      "text": "No custody provider here has post-quantum chain support in production with customer assets. Of the 2 research entries, BitGo has run a transaction simulation [[CU-003]], and Ripple Custody describes a post-quantum custody wallet prototype for the XRP Ledger with Project Eleven [[ST-007]]. Fireblocks Trust Company (planned) follows Fireblocks' plan to roll out post-quantum {{mpc}} signing through 2027, aligned with each chain, beside a NEAR demonstration [[CU-038]] [[CU-001]].",
       "refs": [
         "CU-003",
-        "CU-001",
-        "ST-007"
+        "ST-007",
+        "CU-038",
+        "CU-001"
       ]
     },
     {

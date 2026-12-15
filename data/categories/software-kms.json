@@ -12,7 +12,7 @@
       "Whether keys can be held in an external HSM or cloud KMS is given in each row's details."
     ]
   ],
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-15",
   "layers": [
     "keys",
     "certificates",
@@ -381,7 +381,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": [
         {
           "scheme": "ml-dsa",
@@ -422,7 +422,7 @@
         {
           "scheme": "ml-kem",
           "params": "ML-KEM-512/1024 keys in client certificates",
-          "purpose": "key exchange / transport",
+          "purpose": "other: X.509 certificate issuance",
           "status": "live",
           "refs": [
             "KM-027"

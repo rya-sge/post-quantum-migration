@@ -29,7 +29,7 @@ EXPECTED_ENTRY_COUNTS = {
     "wrapped-assets": 5,  # D56
     "software-wallets": 13,
     "custody": 20,  # second review (2026-12-13): vendor rows from their own sources; coverage plan: 4 vendors (D3)
-    "mpc-wallets": 9,  # coverage plan: Utila, Cordial Systems (D3)
+    "mpc-wallets": 10,  # coverage plan: Utila, Cordial Systems (D3); Turnkey (pq-provider-split-paths#D11)
     "hsm-kms": 14,  # second review (2026-12-13), less HashiCorp Vault (not an HSM, the person, 2026-12-13)
     "software-kms": 4,  # D113: HashiCorp Vault, OpenBao, EJBCA and smallstep
     "exchanges": 19,
