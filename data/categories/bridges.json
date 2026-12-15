@@ -69,18 +69,18 @@
       "channels": {"x": "@circle", "blog": "https://www.circle.com/blog"},
       "kind": "Issuer attestation (Circle attestation service)",
       "layers": {
-        "status": {"level": "planned", "text": "4 Dec 2026: Circle's post-quantum program includes USDC and CCTP; almost all Circle smart contracts are upgradeable and will initially accept classical and post-quantum signatures together; no scheme or date named for CCTP [[ST-001]].", "short": "4 Dec 2026: Circle's post-quantum program includes CCTP; contracts to accept classical and post-quantum signatures together; no CCTP date.", "refs": ["ST-001"]}
+        "status": {"level": "planned", "text": "14 Dec 2026: Circle targets 31 Mar 2027 to harden its most sensitive keys across its products, CCTP among them; the post does not say whether attester keys are included [[ST-010]]. On-chain checks stay {{ecdsa}} (`ECDSA.recover`) until the MessageTransmitter contracts are upgraded; no scheme or date is named for CCTP [[ST-001]] [[BR-154]].", "short": "Target 31 Mar 2027 for Circle's most sensitive keys, CCTP named; on-chain attestation checks stay ECDSA, no CCTP date.", "refs": ["ST-010", "ST-001", "BR-154"]}
       },
       "schemes": [],
       "today": ["ecdsa-secp256k1"],
       "params": "CCTP attestations today: 65-byte signatures in ECDSA format (r, s, v), checked by recovering Circle's signer. Post-quantum scheme for CCTP not named; Circle's Arc chain already verifies SLH-DSA-SHA2-128s.",
-      "milestone": {"text": "Early 2027: most core post-quantum transition work frontloaded; network by network, no date for CCTP [[ST-001]]", "date": "2027", "refs": ["ST-001"]},
+      "milestone": {"text": "31 Mar 2027 (target): Circle's most sensitive keys across its products, CCTP named; no date for post-quantum attestation checks on chain [[ST-010]]", "date": "2027-03-31", "refs": ["ST-010"]},
       "details": [
         {"text": "CCTP attestations are 65-byte signatures in {{ecdsa}} format (r, s, v); a relayer or app can verify one by recovering the signer and comparing it with Circle's public key from the Attestation Service [[ST-004]]. On chain, the MessageTransmitter (V1 and V2) accepts a message only with `signatureThreshold` such signatures from enabled attesters, recovered with OpenZeppelin's ECDSA.recover [[BR-154]].", "refs": ["ST-004", "BR-154"]},
         {"text": "USDC runs on more than 30 blockchains, each needing its own path to post-quantum signatures [[ST-001]]. Media first reported the USDC and CCTP extension on 3 Dec 2026 [[BR-009]].", "refs": ["ST-001", "BR-009"]},
         {"text": "Circle's Arc chain already verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures on mainnet; native post-quantum transaction signing is next [[ST-001]] [[BR-008]].", "refs": ["ST-001", "BR-008"]}
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-15"
     },
     {
       "id": "base",

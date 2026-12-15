@@ -48,6 +48,9 @@ Each entry says who decided:
   - [D131 — BN254 only after the verifier is read on chain (2026-12-14)](#d131--bn254-only-after-the-verifier-is-read-on-chain-2026-12-14)
   - [D132 — Levels of the new bridge rows (2026-12-14)](#d132--levels-of-the-new-bridge-rows-2026-12-14)
   - [D145 — Taurus's infrastructure cell goes from partly live to planned (2026-12-14)](#d145--tauruss-infrastructure-cell-goes-from-partly-live-to-planned-2026-12-14)
+  - [D170 — A vendor's demonstration stays below a customer pilot; Taurus at testing (2026-12-15)](#d170--a-vendors-demonstration-stays-below-a-customer-pilot-taurus-at-testing-2026-12-15)
+  - [D171 — Solana stays planned after its 14 December update (2026-12-15)](#d171--solana-stays-planned-after-its-14-december-update-2026-12-15)
+  - [D172 — Arc, Circle and CCTP keep their levels after Circle's 14 December targets (2026-12-15)](#d172--arc-circle-and-cctp-keep-their-levels-after-circles-14-december-targets-2026-12-15)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -67,6 +70,7 @@ Each entry says who decided:
   - [D135 — XDC Innovation Labs is cited by its own name (2026-12-14)](#d135--xdc-innovation-labs-is-cited-by-its-own-name-2026-12-14)
   - [D136 — Ronin's row follows its blog, not its docs (2026-12-14)](#d136--ronins-row-follows-its-blog-not-its-docs-2026-12-14)
   - [D137 — Avalanche Bridge and cbBTC cite their pages as links (2026-12-14)](#d137--avalanche-bridge-and-cbbtc-cite-their-pages-as-links-2026-12-14)
+  - [D173 — Circle's whitepaper cited from the PDF itself (2026-12-15)](#d173--circles-whitepaper-cited-from-the-pdf-itself-2026-12-15)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -430,6 +434,7 @@ Each entry says who decided:
 - Planned rests on the algorithms the policy names (D74); Taurus's public SDK has no post-quantum code.
 - **Decided by:** the maintainer, who found the level overstated, choosing the assistant's recommendation.
 - **Why:** partly live needs real use in a shipped product (D80); capability and policy statements are not use.
+- **Status:** the cell (now Keys, D163) moved to testing in [D170](#d170--a-vendors-demonstration-stays-below-a-customer-pilot-taurus-at-testing-2026-12-15), after Taurus's Arc mainnet pilot.
 
 ### D163 — Provider pages: Keys, Chain support and TLS transport (2026-12-15)
 
@@ -451,6 +456,39 @@ Each entry says who decided:
 - **Decided by:** the maintainer (the review pick, 2026-12-15).
 - **Why:** each source names a scheme, a component or a date for the company's own key or signing systems, which meets "planned" as the About page defines it.
 - **Alternatives considered:** keeping the lower readings.
+
+### D170 — A vendor's demonstration stays below a customer pilot; Taurus at testing (2026-12-15)
+
+- **Decision:** Taurus's custody Chain support cell moves from none to testing, and its Keys cell from planned to testing; its TLS transport cell stays none.
+- On 15 Dec 2026 Taurus said it had executed transactions on Arc mainnet with Swissquote through Taurus-PROTECT. The chain shows one ERC-4337 smart account whose two transfers (0.1 and 10 USDC) were each checked with an SLH-DSA-SHA2-128s signature by Arc's built-in verifier.
+- Rule for custody rows: a demonstration by the vendor alone stays below a pilot with a named customer, which is testing ("a pilot with customers" in the custody legend). Fireblocks' Chain support cell, whose only post-quantum use is its own NEAR demonstration account, therefore stays planned.
+- The criterion is written where readers see it, at the maintainer's request: the Chain support legend of the custody and MPC & wallet infrastructure groups says that a pilot needs a named customer, naming both cases, and both Fireblocks cells say why theirs does not meet it.
+- Not partly live: one account a day old and two small transfers are a pilot, not real use ([D81](#d81--production-needs-real-use-opt-in-is-enough-2026-12-13)). Keys stay at testing rather than live (announced): Taurus's "clients can use post-quantum signatures today" gives no scope, and where the key is held rests on Taurus's word.
+- The on-chain reference (CU-150) cites the transactions and read-only calls: the signature check replayed, and the upgrade beacon's owner. The account's source code is not verified on the explorer, so the cell says so and draws nothing from that source ([D133](#d133--on-chain-reads-as-sources-2026-12-14)).
+- Taurus's `hsm_vendors` stays empty: Taurus names Thales, not a product.
+- **Decided by:** the maintainer (2026-12-15), choosing the option both expert reviews recommended, and keeping the difference with Fireblocks.
+- **Why:** the reason given with the chosen option: the custody legend defines testing for chain support as a pilot with customers, which a named bank's mainnet pilot meets, while a vendor's own demonstration names no customer.
+- **Alternatives considered:** partly live for both cells (the first draft); Keys at live (announced); Fireblocks raised to testing to match.
+
+### D171 — Solana stays planned after its 14 December update (2026-12-15)
+
+- **Decision:** Solana's Accounts and Consensus cells stay planned. The 14 Dec update named the consensus upgrade (Quantumglow) and three proposals (SIMD-0759, SIMD-0742, SIMD-0714), and reported post-quantum signing by application programs on mainnet (Squads) and on devnet.
+- SIMD-0759, which would let ML-DSA-44 signers sign and pay fees, is an open pull request at status Idea with no feature gate; the protocol still accepts only Ed25519 transaction signers. Squads, Blueshift's Vector and STARKraft are application programs, not the chain's account layer.
+- The devnet "PQ DeFi" program is mentioned in a detail only.
+- The Consensus path step no longer says that hash-based signatures replace the elliptic-curve ones: Solana says only "PQC", and Anza's prototype uses hash-based votes with Falcon-512 for blocks and gossip.
+- **Decided by:** the maintainer (2026-12-15), choosing the option both expert reviews recommended.
+- **Why:** the reason given with the chosen option: testing (devnet) for the Accounts layer needs a protocol feature on devnet ([D80](#d80--partial-split-into-partly-live-and-testing-2026-12-13)), and signing checked by an application program does not meet it.
+- **Alternatives considered:** Accounts at testing (devnet), on the Foundation's statement that post-quantum signing powers swaps, transfers and app upgrades on devnet.
+
+### D172 — Arc, Circle and CCTP keep their levels after Circle's 14 December targets (2026-12-15)
+
+- **Decision:** Arc's Accounts cell stays partly live and its Consensus cell planned; Circle (Stablecoins) and Circle CCTP (Bridges) stay planned.
+- Circle's 31 Mar 2027 target covers its most sensitive keys (administration, minting, custody), not the contracts' on-chain checks. ML-DSA-65, EIP-8141, EIP-8151 and the PQ Key Registry are plans, and so is everything Circle's whitepaper adds; the precompile's use on mainnet was not checked, so nothing supports production.
+- EIP-8151 is described from the draft itself, which keeps ecrecover ECDSA-only and restricts it for accounts that hold code. Circle's phrase "process post-quantum signatures" is never used in the site's voice.
+- Arc gets an upgrade path, since its docs give an ordered roadmap ([D167](#d167--upgrade-paths-on-chain-rows-2026-12-15)), with Circle's PQ Key Registry under "Keys that never move". The test that lists the chains with a path now includes Arc.
+- A review remark that Arc Privacy's X-Wing and X25519MLKEM768 cover key agreement only, with certificates and signatures still classical, was left off the site: it is the reviewer's reading, not the source's ([D27](#d27--sources-only-no-hypotheses-of-our-own-2026-12-11)).
+- **Decided by:** an assistant default, following both expert reviews (cryptography and smart contracts), reported to the maintainer on 2026-12-15.
+- **Why:** a dated target for a named component is planned ([D56](#d56--how-levels-are-assigned-2026-12-11)); nothing new is live.
 
 ## Sources and citations
 
@@ -619,6 +657,15 @@ Each entry says who decided:
 - NEAR's 8 December post (CH-115) was read this way, and its consensus cell and milestone now cite it instead of a media report.
 - **Decided by:** the maintainer.
 - **Why:** not recorded.
+
+### D173 — Circle's whitepaper cited from the PDF itself (2026-12-15)
+
+- **Decision:** CH-012 and ST-003 now link the PDF of Circle's whitepaper ("Circle's Post-Quantum Security Roadmap", May 2026), instead of the 30 May Arc community post that announced it.
+- The post stays cited as its own references (CH-868, ST-011), for what only it says: a post-quantum signature scheme in beta at Arc mainnet launch. It is not an alternative link (`also`), since those are other copies of the same document and the post is a separate announcement.
+- Arc's "permissioned proof-of-authority" validators now cite Circle's validator announcement (CH-015): neither the whitepaper nor the post says it.
+- **Decided by:** the maintainer's rule to cite the best reference ([D84](#d84--cite-the-best-reference-with-alternative-links-2026-12-11)), applied to these two references.
+- **Why:** the reference title said "whitepaper" while the link pointed at the post.
+- **Alternatives considered:** linking the arc.io landing page of the whitepaper; adding the PDF as a new reference and leaving CH-012 and ST-003 on the post.
 
 ## Data and categories
 

@@ -340,5 +340,23 @@
     "name": "EIP-8151",
     "url": "https://eips.ethereum.org/EIPS/eip-8151",
     "body": "Ethereum"
+  },
+  {
+    "id": "simd-0714",
+    "name": "SIMD-0714",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/714",
+    "body": "Solana"
+  },
+  {
+    "id": "simd-0742",
+    "name": "SIMD-0742",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md",
+    "body": "Solana"
+  },
+  {
+    "id": "simd-0759",
+    "name": "SIMD-0759",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
+    "body": "Solana"
   }
 ]

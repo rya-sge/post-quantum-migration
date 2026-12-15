@@ -16,7 +16,7 @@
     "Three columns.",
     [
       "Keys (signing & encryption): the post-quantum cryptography the product uses or offers for its keys ({{hsm}} firmware, {{mpc}} protocols, signing, key generation, storage, wrapping and backups), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, MPC + TEE, or not disclosed) taken from the provider's own source; a key exchange never counts here.",
-      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement.",
+      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement. A pilot needs a named customer: a demonstration on the provider's own account, such as Fireblocks' NEAR account, is not testing, while Taurus's transfers with Swissquote are [[CU-001]] [[CU-149]].",
       "TLS transport: a post-quantum or hybrid key exchange on the provider's own connections (TLS, SSH, its API, internal links); it protects the recorded traffic of that connection only, not signatures or stored keys, and it is shown but not counted in the row's summary."
     ]
   ],
@@ -306,19 +306,25 @@
       "kind": "custody technology vendor (Taurus-PROTECT) and regulated bank",
       "layers": {
         "keys": {
-          "level": "planned",
-          "text": "Taurus-PROTECT is \"built on quantum-ready {{hsm|HSMs}}\"; its key management and cryptography policy defines {{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and hybrid modes, and Taurus says its HSM-based signing supports every post-quantum signature family, but it does not say a post-quantum algorithm is in use [[CU-009]]. Long-term backups, including databases and digital asset keys, \"rely only on quantum-safe cryptography\"; the algorithm is not named, and quantum-safe backups need not use a post-quantum algorithm [[CU-009]].",
-          "short": "Its policy defines {{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and hybrid modes; Taurus does not claim a post-quantum algorithm in use.",
+          "level": "testing",
+          "text": "Taurus says the {{slh-dsa}} key of its Dec 2026 Arc pilot was generated and used inside \"FIPS certified\" Thales {{hsm|HSMs}} \"enhanced by Taurus's own security engine\", without {{mpc}} [[CU-149]] [[CU-151]]. The chain shows that the key signs, not where it is held; Taurus does not name the HSM model, and the Thales Luna certificate #5450 lists ML-DSA, ML-KEM and LMS but not {{slh-dsa}} [[CU-150]] [[CU-013]]. Its key management and cryptography policy also defines {{ml-dsa}}, {{ml-kem}} and hybrid modes, and long-term backups \"rely only on quantum-safe cryptography\", with the algorithm not named [[CU-009]].",
+          "short": "Taurus says its Arc pilot's {{slh-dsa}} key is in Thales HSMs (unshown); SLH-DSA is not on the Luna FIPS certificate.",
           "refs": [
+            "CU-149",
+            "CU-151",
+            "CU-150",
+            "CU-013",
             "CU-009"
           ]
         },
         "chain-support": {
-          "level": "none",
-          "text": "Taurus says the API, key-derivation logic and signing modules of Taurus-PROTECT can accommodate post-quantum signatures the moment blockchains support them [[CU-009]]; no post-quantum chain signing published (searched 2026-12-11)",
-          "short": "Its signing modules can accommodate post-quantum signatures once blockchains support them; no post-quantum chain signing published.",
+          "level": "testing",
+          "text": "On 15 Dec 2026 Taurus said it had executed, with Swissquote, transactions on Arc mainnet through Taurus-PROTECT; on 14 and 15 Dec one [[std:erc-4337]] smart account sent 0.1 and 10 USDC, each user operation checked with an {{slh-dsa|SLH-DSA-SHA2-128s}} signature by Arc's built-in verifier [[CU-149]] [[CU-150]]. Parts stay classical: each operation reached the chain in an {{ecdsa}}-signed transaction from a relayer that cannot alter it, the contract's source is not published, and a single administrator address without contract code (in practice a classical key) can replace the account's code at any time, without delay [[CU-150]]. Taurus says it ran similar flows on Ethereum's Sepolia testnet, without publishing a transaction, and that Taurus-PROTECT clients can use post-quantum signatures today; no use beyond this pilot is shown [[CU-149]] [[CU-151]].",
+          "short": "Mainnet pilot with Swissquote (Dec 2026): one Arc smart account's transfers checked with {{slh-dsa|SLH-DSA-SHA2-128s}}; relay and upgrade key classical.",
           "refs": [
-            "CU-009"
+            "CU-149",
+            "CU-150",
+            "CU-151"
           ]
         },
         "transport": {
@@ -350,6 +356,18 @@
           "refs": [
             "CU-009"
           ]
+        },
+        {
+          "text": "Taurus says it did not use {{mpc}} for this signing because threshold protocols for {{slh-dsa}} are still at the research stage [[CU-149]].",
+          "refs": [
+            "CU-149"
+          ]
+        },
+        {
+          "text": "{{slh-dsa|SLH-DSA-SHA2-128s}} is the small-signature parameter set of [[std:fips-205]] at NIST security category 1: 32-byte public key, 7,856-byte signature, no state to track. It is the only set Arc's built-in verifier accepts [[CH-859]].",
+          "refs": [
+            "CH-859"
+          ]
         }
       ],
       "as_of": "2026-12-15",
@@ -374,11 +392,12 @@
         },
         {
           "scheme": "slh-dsa",
-          "params": "",
-          "purpose": "purpose not stated",
-          "status": "planned",
+          "params": "SLH-DSA-SHA2-128s",
+          "purpose": "transaction signing",
+          "status": "testing",
           "refs": [
-            "CU-009"
+            "CU-149",
+            "CU-150"
           ]
         },
         {
@@ -558,7 +577,7 @@
         },
         "chain-support": {
           "level": "planned",
-          "text": "Fireblocks' platform-wide plan: wallet signing to move to post-quantum schemes through 2027, aligned with each chain's schemes and timelines [[CU-038]]; on 1 Oct 2026 it rotated one funded NEAR mainnet account to {{ml-dsa|ML-DSA-65}}, a demonstration, not customer custody [[CU-001]]. No statement names Fireblocks Trust Company itself.",
+          "text": "Fireblocks' platform-wide plan: wallet signing to move to post-quantum schemes through 2027, aligned with each chain's schemes and timelines [[CU-038]]; on 1 Oct 2026 it rotated one funded NEAR mainnet account to {{ml-dsa|ML-DSA-65}}, a demonstration, not customer custody [[CU-001]]. Unlike Taurus's pilot with Swissquote [[CU-149]], it names no customer, so it does not meet the custody legend's testing criterion. No statement names Fireblocks Trust Company itself.",
           "short": "Platform plan: wallet signing to post-quantum through 2027, per chain; one NEAR demonstration account on {{ml-dsa|ML-DSA-65}}.",
           "refs": [
             "CU-038",
@@ -1103,8 +1122,10 @@
       ]
     },
     {
-      "text": "No custody provider here has post-quantum chain support in production with customer assets. Of the 2 research entries, BitGo has run a transaction simulation [[CU-003]], and Ripple Custody describes a post-quantum custody wallet prototype for the XRP Ledger with Project Eleven [[ST-007]]. Fireblocks Trust Company (planned) follows Fireblocks' plan to roll out post-quantum {{mpc}} signing through 2027, aligned with each chain, beside a NEAR demonstration [[CU-038]] [[CU-001]].",
+      "text": "No custody provider here has post-quantum chain support in production with customer assets. Taurus, the 1 testing entry, ran a mainnet pilot with Swissquote in which one Arc smart account's transfers were checked with {{slh-dsa}} [[CU-149]] [[CU-150]]; of the 2 research entries, BitGo has run a transaction simulation [[CU-003]], and Ripple Custody describes a post-quantum custody wallet prototype for the XRP Ledger with Project Eleven [[ST-007]]. Fireblocks Trust Company (planned) follows Fireblocks' plan to roll out post-quantum {{mpc}} signing through 2027, aligned with each chain, beside a NEAR demonstration [[CU-038]] [[CU-001]].",
       "refs": [
+        "CU-149",
+        "CU-150",
         "CU-003",
         "ST-007",
         "CU-038",
@@ -1112,7 +1133,7 @@
       ]
     },
     {
-      "text": "The 17 other custody providers here (AMINA Bank, Anchorage Digital, Bitpanda Enterprise Custody, BNY, Ceffu, Cobo, Coinbase Custody / Prime, Copper, Crypto Finance, Fidelity Digital Assets, Hex Trust, Komainu, Ledger Enterprise, Liminal Custody, Sygnum Bank, Taurus and Zodia Custody) have published no post-quantum chain support (each row gives its search date), and Ledger's plan is not specific to Ledger Enterprise [[CU-010]].",
+      "text": "The 16 other custody providers here (AMINA Bank, Anchorage Digital, Bitpanda Enterprise Custody, BNY, Ceffu, Cobo, Coinbase Custody / Prime, Copper, Crypto Finance, Fidelity Digital Assets, Hex Trust, Komainu, Ledger Enterprise, Liminal Custody, Sygnum Bank and Zodia Custody) have published no post-quantum chain support (each row gives its search date), and Ledger's plan is not specific to Ledger Enterprise [[CU-010]].",
       "refs": [
         "CU-010"
       ]

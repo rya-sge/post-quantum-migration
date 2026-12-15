@@ -23,7 +23,8 @@ from pqsite.sitedata import LEGEND, OLD_KEYS_NOT_STATED, PATH_OTHER_LAYER
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 # pq-provider-split-paths#D16: Flare (P1) and the seven candidates admitted in P2.
-PATH_CHAINS = {"flare", "ethereum", "bitcoin", "solana", "sui", "algorand", "near", "canton"}
+PATH_CHAINS = {"flare", "ethereum", "bitcoin", "solana", "sui", "algorand", "near", "canton",
+               "arc"}  # Arc added in run 72 (D172): its docs give an ordered roadmap
 CHAIN_LAYERS = ["accounts", "consensus"]
 FLARE_WHERE = "categories/chains.json#flare"
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -60,7 +61,7 @@ class PathDataTest(unittest.TestCase):
         cls.rows = chain_rows()
 
     def test_the_eight_admitted_chains_carry_a_path(self):
-        # plan #71 D16: Flare and the seven P2 candidates, and no other chain row.
+        # plan #71 D16: Flare and the seven P2 candidates, plus Arc (D172), and no other chain row.
         with_path = {row_id for row_id, entry in self.rows.items() if "path" in entry}
         self.assertEqual(with_path, PATH_CHAINS)
         for row_id in PATH_CHAINS:

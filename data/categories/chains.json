@@ -484,18 +484,23 @@
       "layers": {
         "accounts": {
           "level": "partly-live",
-          "text": "Arc mainnet verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures on-chain, for applications to use alongside standard signatures; native post-quantum transaction signing is \"next\" [[CH-113]]. Transactions are still signed with {{ecdsa}}, and no final post-quantum transaction signature has been selected (Aug 2026) [[CH-013]]",
-          "short": "Mainnet verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures for applications; transactions still sign with {{ecdsa}}; native post-quantum signing is next",
+          "text": "Arc mainnet verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures through its PQ Signature Verify precompile, for applications to use alongside standard signatures [[CH-857]] [[CH-859]]. Transactions are still signed with {{ecdsa}} [[CH-013]]; native post-quantum signing is a future milestone that will likely use [[std:eip-8141]] frame transactions, a draft, once final [[CH-857]]. Circle plans more schemes such as {{ml-dsa|ML-DSA-65}}, and says it is building or exploring support for [[std:eip-8141]] and [[std:eip-8151]], a draft that restricts ecrecover for accounts that have left ECDSA, all subject to change (14 Dec 2026) [[CH-856]].",
+          "short": "Mainnet verifies {{slh-dsa|SLH-DSA-SHA2-128s}} for applications; transactions still sign with {{ecdsa}}; native signing likely via EIP-8141, no date",
           "refs": [
-            "CH-113",
-            "CH-013"
+            "CH-857",
+            "CH-859",
+            "CH-013",
+            "CH-856"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Validator signature hardening planned later; validators are a permissioned proof-of-authority set [[CH-012]]",
+          "text": "Validators sign with classical signatures today; Circle says it is building the ability to switch validator consensus to post-quantum signatures when needed, with no scheme or date (14 Dec 2026) [[CH-856]]. The docs put post-quantum validator signatures in a \"Long-term\" phase [[CH-857]]; validators are a permissioned proof-of-authority set [[CH-015]].",
+          "short": "Validators sign with classical signatures; Circle is building a switch to post-quantum ones, with no scheme or date",
           "refs": [
-            "CH-012"
+            "CH-856",
+            "CH-857",
+            "CH-015"
           ]
         }
       },
@@ -505,25 +510,109 @@
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "SLH-DSA-SHA2-128s (on-chain verification); transaction signature scheme not yet selected; hybrid with ECDSA planned",
+      "params": "SLH-DSA-SHA2-128s on-chain verification (FIPS 205, empty context): 32-byte key, 7,856-byte signature, 230,000 gas plus 6 per message word, plus calldata for the signature; labelled experimental. No transaction signature scheme selected; hybrid with ECDSA planned.",
       "milestone": {
-        "text": "Native post-quantum transaction signing next; Arc Privacy Sector to launch with post-quantum encryption [[CH-113]]",
+        "text": "Native post-quantum transaction signing, likely with [[std:eip-8141]] frame transactions; Circle is exploring an [[std:eip-8151]] ecrecover change; Arc Privacy to launch with post-quantum encryption. No dates [[CH-857]] [[CH-856]]",
         "refs": [
-          "CH-113"
+          "CH-857",
+          "CH-856"
+        ]
+      },
+      "path": [
+        {
+          "text": "On-chain {{slh-dsa|SLH-DSA-SHA2-128s}} verification through the PQ Signature Verify precompile, for applications; live on mainnet [[CH-857]] [[CH-859]]",
+          "layer": "accounts",
+          "level": "partly-live",
+          "date": "",
+          "refs": [
+            "CH-857",
+            "CH-859"
+          ]
+        },
+        {
+          "text": "Native post-quantum transaction signing, likely with [[std:eip-8141]] frame transactions once that draft is final, with several post-quantum signatures to choose from [[CH-857]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-857"
+          ]
+        },
+        {
+          "text": "Arc Privacy (\"Near-term\"): post-quantum encryption of private state and of links to privacy nodes [[CH-857]]",
+          "layer": "other",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-857"
+          ]
+        },
+        {
+          "text": "Off-chain infrastructure (\"Mid-term\"): TLS 1.3 with X25519MLKEM768 between nodes, HPKE encrypted data flows, post-quantum settings for cloud and operational systems [[CH-857]]",
+          "layer": "other",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-857"
+          ]
+        },
+        {
+          "text": "Post-quantum validator signatures (\"Long-term\"); no scheme selected yet [[CH-857]] [[CH-012]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-857",
+            "CH-012"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "Circle's PQ Key Registry, announced 14 Dec 2026 and not yet live, lets an existing account register a post-quantum record by signing a transaction with its current key. Circle says it is for recovery if classical signatures fail; the post does not say how an asset's issuer or chain would use the records, or what happens to accounts that never register. Scheme, chains and contract are unpublished [[CH-856]].",
+        "refs": [
+          "CH-856"
         ]
       },
       "details": [
         {
-          "text": "Circle's stablecoin-native L1; public mainnet launched 16 Sep 2026 [[CH-011]]. Circle's 4 Dec 2026 post says Arc mainnet supports on-chain verification of SLH-DSA-SHA2-128s ([[std:fips-205]]), usable alongside standard signatures, and that native post-quantum transaction signing is next [[CH-113]]",
+          "text": "Circle's stablecoin-native L1; public mainnet launched 16 Sep 2026 [[CH-011]]. Circle's 4 Dec 2026 post says Arc mainnet supports on-chain verification of SLH-DSA-SHA2-128s ([[std:fips-205]]), usable alongside standard signatures, and that native post-quantum transaction signing is next [[CH-113]]. The docs (read 15 Dec 2026) list four phases: wallet signatures \"In progress\", privacy \"Near-term\", off-chain infrastructure \"Mid-term\" and validator signatures \"Long-term\" [[CH-857]]",
           "refs": [
             "CH-011",
-            "CH-113"
+            "CH-113",
+            "CH-857"
           ]
         },
         {
-          "text": "Circle's Post-Quantum Security Roadmap (whitepaper, May 2026) is phased: post-quantum signature scheme in beta at launch, then quantum-secure private EVM state, validator signature hardening, and off-chain infrastructure (access control, cloud, {{hsm|HSMs}}) and account recovery [[CH-012]]",
+          "text": "Circle's Post-Quantum Security Roadmap whitepaper (May 2026) has three phases: readiness ({{slh-dsa}} verification, a privacy layer in a trusted execution environment), a hybrid transition in which USDC contracts keep ECDSA while also enabling post-quantum signatures, and a final switch with no date that \"may require deprecating support for non-quantum-secure blockchains and accounts\" [[CH-012]]. It also covers off-chain infrastructure (TLS, cloud, {{hsm|HSMs}}) and account recovery [[CH-012]]. Its 30 May announcement put a post-quantum signature scheme in beta at Arc mainnet launch [[CH-868]]",
+          "refs": [
+            "CH-012",
+            "CH-868"
+          ]
+        },
+        {
+          "text": "Code: the precompile at `0x1800…0004`, listed in the docs' precompile table [[CH-858]], checks one scheme, plain SLH-DSA-SHA2-128s with an empty context string (32-byte key, 7,856-byte signature). It costs 230,000 gas plus 6 per 32-byte message word and is labelled experimental. Its interface comment recommends pairing it with a classical signature; applications must handle its failure modes and replay protection themselves [[CH-859]]",
+          "refs": [
+            "CH-858",
+            "CH-859"
+          ]
+        },
+        {
+          "text": "The whitepaper's design for deployed contracts: a hard fork would make ecrecover call an override contract where users register post-quantum public keys and signatures, so existing contracts could accept {{slh-dsa}} [[CH-012]]. In its final phase ecrecover moves to a \"post-quantum-only mode\", which it says \"may break existing smart contracts and lead to stranded funds\" [[CH-012]]",
           "refs": [
             "CH-012"
+          ]
+        },
+        {
+          "text": "Arc Privacy, not yet available [[CH-858]], is to encrypt transactions and queries with HPKE using X-Wing (X25519 with {{ml-kem|ML-KEM-768}}) and to reach privacy nodes over TLS 1.3 with X25519MLKEM768 [[CH-857]]",
+          "refs": [
+            "CH-858",
+            "CH-857"
+          ]
+        },
+        {
+          "text": "14 Dec 2026: Circle's target of 31 Mar 2027 for hardening its most sensitive keys (administration, minting, custody) names Arc among its products [[CH-856]]",
+          "refs": [
+            "CH-856"
           ]
         },
         {
@@ -546,14 +635,13 @@
           ]
         },
         {
-          "text": "Arc is one of the first major L1s where applications can verify post-quantum (SLH-DSA) signatures on mainnet today; accounts still sign transactions with ECDSA [[CH-113]] [[CH-013]]",
+          "text": "Validator signatures: the whitepaper says no post-quantum scheme is selected yet, pending a suitable aggregate-signature alternative to BLS [[CH-012]]",
           "refs": [
-            "CH-113",
-            "CH-013"
+            "CH-012"
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     },
     {
       "id": "solana",
@@ -567,20 +655,22 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Phase 1, securing assets, by 31 Mar 2027 [[CH-016]] [[CH-018]]: a PQ Key Registry for all wallets, keeping the same address [[CH-016]]; post-quantum test clusters (Anza, Firedancer) run privately since October [[CH-017]]",
-          "short": "Phase 1 by 31 Mar 2027: a PQ Key Registry for all wallets, keeping the same address",
+          "text": "Phase 1, securing assets, by 31 Mar 2027 [[CH-016]] [[CH-860]]: a PQ Key Registry for all wallets, keeping the same address [[CH-016]]. Separately, [[std:simd-0759]], proposed by Blueshift and Anza, would let {{ml-dsa|ML-DSA-44}} signers sign transactions and pay fees from new addresses that users move funds to [[CH-860]] [[CH-862]]. Post-quantum test clusters (Anza, Firedancer) run privately since October [[CH-017]]",
+          "short": "Phase 1 by 31 Mar 2027: PQ Key Registry for all wallets; SIMD-0759 proposes post-quantum fee payers at new addresses",
           "refs": [
             "CH-016",
-            "CH-018",
+            "CH-860",
+            "CH-862",
             "CH-017"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Phase 2, consensus and liveness, on mainnet by end 2027 [[CH-016]]; a private prototype cluster runs all four signature paths post-quantum: hash-based Ax votes, {{fn-dsa|Falcon-512}} for blocks and gossip, {{ml-kem}} for validator links [[CH-017]]",
-          "short": "Phase 2, consensus on mainnet by end 2027; a private prototype cluster runs all four signature paths post-quantum",
+          "text": "Phase 2, the Quantumglow consensus upgrade, on mainnet by end 2027 [[CH-016]] [[CH-860]]; a private prototype cluster runs all four cryptographic paths post-quantum: hash-based Ax votes, {{fn-dsa|Falcon-512}} for blocks and gossip, {{ml-kem}} for validator links [[CH-017]]",
+          "short": "Phase 2, Quantumglow consensus upgrade, on mainnet by end 2027; a private prototype cluster runs all four cryptographic paths post-quantum",
           "refs": [
             "CH-016",
+            "CH-860",
             "CH-017"
           ]
         }
@@ -595,12 +685,13 @@
       "today": [
         "eddsa-ed25519"
       ],
-      "params": "Falcon-512, ML-DSA-44 and SLH-DSA-128s in Solana's scheme comparison (recovery keys under several post-quantum schemes); Ax (hash-based, XMSS-like) for votes and Falcon-512 for transactions, blocks and gossip in Anza's prototype; ML-KEM for validator links",
+      "params": "Falcon-512, ML-DSA-44 and SLH-DSA-128s in Solana's scheme comparison (recovery keys under several post-quantum schemes); Ax (hash-based, XMSS-like) for votes and Falcon-512 for transactions, blocks and gossip in Anza's prototype; ML-KEM for validator links; ML-DSA-44 for typed signers in SIMD-0759 (proposed)",
       "milestone": {
-        "text": "31 Mar 2027: phase 1 (assets); end 2027: phase 2 (consensus) [[CH-016]]",
+        "text": "31 Mar 2027: phase 1 (assets); end 2027: phase 2 (Quantumglow consensus upgrade) [[CH-016]] [[CH-860]]",
         "date": "2027-03-31",
         "refs": [
-          "CH-016"
+          "CH-016",
+          "CH-860"
         ]
       },
       "path": [
@@ -624,21 +715,53 @@
           ]
         },
         {
-          "text": "Consensus and liveness: hash-based signatures replace the elliptic-curve ones in consensus, on mainnet by the end of 2027 [[CH-016]] [[CH-017]]",
+          "text": "[[std:simd-0759]], typed transaction signers: a v2 transaction format in which an {{ml-dsa|ML-DSA-44}} signer can sign and pay fees, so a post-quantum wallet no longer needs an Ed25519 fee payer [[CH-860]] [[CH-862]]. The signer's address is derived by the System Program from the scheme, the public key and a bump, and lies off the Ed25519 curve, so no Ed25519 private key exists for it [[CH-862]]. Existing Ed25519 accounts are not migrated: users move funds to the new addresses [[CH-862]].",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-860",
+            "CH-862"
+          ]
+        },
+        {
+          "text": "[[std:simd-0742]]: the v1 transaction size limit goes from 4,096 to 8,192 bytes [[CH-863]]. The SIMD's stated reason is room for 128 accounts; Solana presents it as room for larger keys and signatures [[CH-860]].",
+          "layer": "other",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-863",
+            "CH-860"
+          ]
+        },
+        {
+          "text": "[[std:simd-0714]]: sixteen 512-bit vector registers and vector instructions for on-chain programs [[CH-864]]. In a prototype, Falcon-512 verification fell from 182,738 to 21,394 compute units, about 21 times faster in wall-clock time [[CH-864]] [[CH-860]].",
+          "layer": "other",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-864",
+            "CH-860"
+          ]
+        },
+        {
+          "text": "Consensus and liveness: the Quantumglow upgrade moves consensus and liveness to post-quantum cryptography, on mainnet by the end of 2027 [[CH-016]] [[CH-860]]. Anza's prototype uses hash-based votes and Falcon-512 for blocks and gossip [[CH-017]]",
           "layer": "consensus",
           "level": "planned",
           "date": "2027",
           "refs": [
             "CH-016",
+            "CH-860",
             "CH-017"
           ]
         }
       ],
       "old_keys": {
-        "text": "If {{eddsa|Ed25519}} is broken, the chain stops accepting Ed25519 signatures and moves to another scheme, in the worst case after a coordinated halt [[CH-017]]. Owners of seed-derived keys can still prove ownership with Ed25519-PoKoS; a path for keys imported without a seed is to be detailed [[CH-016]]. Keys generated by {{mpc}}, as many custodians and exchanges use, have no seed either.",
+        "text": "If {{eddsa|Ed25519}} is broken, the chain stops accepting Ed25519 signatures and moves to another scheme, in the worst case after a coordinated halt [[CH-017]]. Owners of seed-derived keys can still prove ownership with Ed25519-PoKoS; a path for keys imported without a seed is to be detailed [[CH-016]], and [[std:simd-0759]] leaves accounts whose keys are already compromised to future proposals [[CH-862]]. Keys generated by {{mpc}}, as many custodians and exchanges use, have no seed either.",
         "refs": [
           "CH-017",
-          "CH-016"
+          "CH-016",
+          "CH-862"
         ]
       },
       "details": [
@@ -657,6 +780,51 @@
           ]
         },
         {
+          "text": "Update of 14 Dec 2026: targets unchanged (assets by 31 Mar 2027, the Quantumglow consensus upgrade by end 2027). Three new proposals: [[std:simd-0759]], [[std:simd-0742]] and [[std:simd-0714]] [[CH-860]] [[CH-861]]",
+          "refs": [
+            "CH-860",
+            "CH-861"
+          ]
+        },
+        {
+          "text": "Solana says post-quantum signing already powers swaps, transfers and app upgrades on devnet, and links one devnet transaction as \"PQ DeFi\" [[CH-860]]. That signing is checked by application programs; native post-quantum transaction signers are only proposed, in [[std:simd-0759]] [[CH-862]]",
+          "refs": [
+            "CH-860",
+            "CH-862"
+          ]
+        },
+        {
+          "text": "[[std:simd-0759]] (Idea, open pull request): today even a wallet that checks post-quantum signatures in a program needs an Ed25519 fee payer. A quantum attacker could drain or brick that fee payer and grief its buffers, leaving the wallet's assets safe but frozen [[CH-862]]",
+          "refs": [
+            "CH-862"
+          ]
+        },
+        {
+          "text": "[[std:simd-0759]] design: an ML-DSA-44 signer takes 3,734 bytes per transaction (public key 1,312 B and signature 2,420 B, carried inline), charged as one signature like Ed25519. Per the SIMD, Falcon-512 was left out because [[std:fips-206]] is not final, and stateful XMSS or LMS because reusing a one-time key, from a backup, a second device or relayer, or a re-signed failed transaction, can allow forgery. It cannot be activated before a new way to identify transactions (discussion #763) is active [[CH-862]]",
+          "refs": [
+            "CH-862"
+          ]
+        },
+        {
+          "text": "Squads, the team behind the Altitude business account, says it has a working Falcon-512 signing implementation on Solana mainnet, is adding ML-DSA and plans a broader production rollout in early Q1 2027. Its target combines lattice-based and hash-based schemes; no program or transaction is cited [[CH-866]] [[CH-860]]",
+          "refs": [
+            "CH-866",
+            "CH-860"
+          ]
+        },
+        {
+          "text": "Blueshift's Vector lets a program-controlled account sign with a chosen verifier: ML-DSA-44 (in audit), Falcon-512, Winternitz, XMSS-style and MAYO-2 (unaudited). Vector 2.0 is not deployed, no audit is complete, and the Winternitz verifier's address is a placeholder. Blueshift warns that an account must migrate before its old key is broken, since whoever can sign with it can migrate the account too [[CH-867]]",
+          "refs": [
+            "CH-867"
+          ]
+        },
+        {
+          "text": "Blueshift's STARKraft, on devnet, proves knowledge of the seed behind an address with a hash-based {{stark}} and registers a new ML-DSA-44 key; its registry records intent and moves no funds, and it is not externally audited [[CH-865]]. Blueshift says {{mpc}}, threshold, custodial and seedless hardware wallets cannot use such seed proofs [[CH-865]]",
+          "refs": [
+            "CH-865"
+          ]
+        },
+        {
           "text": "Anza's technical update (3 Dec): a private prototype cluster where every signature is post-quantum (votes with Ax, hash-based and {{xmss}}-like; transactions, blocks and gossip with Falcon-512; validator links with ML-{{kem}}) reached consensus and sustained about 18,400 transfers/s on 8 validators (simple workload, not a mainnet projection) [[CH-017]]",
           "refs": [
             "CH-017"
@@ -669,9 +837,10 @@
           ]
         },
         {
-          "text": "Transaction size already raised from 1,232 to 4,096 bytes (fits Falcon, XMSS and the smallest {{ml-dsa}}), with a further increase planned; Agave releases every 4-6 weeks allow quick scheme changes [[CH-017]]",
+          "text": "Transaction size already raised from 1,232 to 4,096 bytes (fits Falcon, XMSS and the smallest {{ml-dsa}}), with a further increase planned; Agave releases every 4-6 weeks allow quick scheme changes [[CH-017]]; [[std:simd-0742]] proposes 8,192 bytes for v1 [[CH-863]]",
           "refs": [
-            "CH-017"
+            "CH-017",
+            "CH-863"
           ]
         },
         {

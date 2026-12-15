@@ -7,7 +7,7 @@
     "Three columns.",
     [
       "Keys (signing & encryption): the post-quantum algorithms the product uses or offers for its keys (signing, key generation, storage, wrapping, backups, API keys), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, MPC + TEE, or not disclosed) taken from the provider's own source. A key exchange never counts here.",
-      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement.",
+      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement. A pilot needs a named customer: a demonstration on the provider's own account, such as Fireblocks' NEAR account, is not testing, while Taurus's transfers with Swissquote are [[CU-001]] [[CU-149]].",
       "TLS transport: a post-quantum or hybrid key exchange on the provider's own connections (its API, its internal links, its channels to enclaves). It keeps the recorded traffic of that link confidential, only when the client also offers it; it does not protect signatures, authentication or stored keys, and it is not counted in the row's summary."
     ]
   ],
@@ -39,7 +39,7 @@
         },
         "chain-support": {
           "level": "planned",
-          "text": "9 Dec 2026: wallet signing to move to post-quantum schemes through 2027, aligned with the proposed schemes and timelines of each chain; no chain is named with a date [[CU-038]]. 1 Oct 2026: one funded NEAR mainnet account rotated from {{eddsa|Ed25519}} to {{ml-dsa|ML-DSA-65}}, the key held in a software {{hsm}}, not in {{mpc}}; a demonstration, not customer custody [[CU-001]].",
+          "text": "9 Dec 2026: wallet signing to move to post-quantum schemes through 2027, aligned with the proposed schemes and timelines of each chain; no chain is named with a date [[CU-038]]. 1 Oct 2026: one funded NEAR mainnet account rotated from {{eddsa|Ed25519}} to {{ml-dsa|ML-DSA-65}}, the key held in a software {{hsm}}, not in {{mpc}}; a demonstration, not customer custody [[CU-001]]. Unlike Taurus's pilot with Swissquote [[CU-149]], it names no customer, so it does not meet the legend's testing criterion.",
           "short": "Wallet signing to post-quantum through 2027, chain by chain; one NEAR mainnet account rotated to {{ml-dsa|ML-DSA-65}} as a demonstration.",
           "refs": [
             "CU-038",

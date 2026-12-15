@@ -50,9 +50,10 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "4 Dec 2026: Circle's post-quantum program includes USDC and CCTP; its upgradeable contracts, USDC among them, will initially accept classical and post-quantum signatures together, one chain at a time across 30+ chains [[ST-001]]. Arc mainnet already verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures on chain [[ST-001]].",
-          "short": "4 Dec 2026: USDC contracts to initially accept classical and post-quantum signatures together; Arc mainnet already verifies {{slh-dsa|SLH-DSA-SHA2-128s}}.",
+          "text": "14 Dec 2026: Circle targets 31 Mar 2027 to harden its most sensitive keys, for high-value administration, minting and custody, across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC and USYC [[ST-010]]. Its upgradeable contracts, USDC among them, will initially accept classical and post-quantum signatures together, chain by chain [[ST-001]]. Arc mainnet already verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures [[ST-001]].",
+          "short": "Target 31 Mar 2027 for Circle's most sensitive keys (administration, minting, custody); USDC contracts to accept classical and post-quantum signatures",
           "refs": [
+            "ST-010",
             "ST-001"
           ]
         }
@@ -63,10 +64,10 @@
       "today": [],
       "params": "SLH-DSA-SHA2-128s (on-chain verification on Arc mainnet); no scheme named yet for USDC or CCTP. Today: CCTP attestations in ECDSA signature format, Arc transactions in ECDSA (curve not named by Circle).",
       "milestone": {
-        "text": "Early 2027: most core post-quantum transition work frontloaded; no date for the USDC contracts or CCTP attestations [[ST-001]]",
-        "date": "2027",
+        "text": "31 Mar 2027 (target): Circle's most sensitive keys hardened across its products. The goal to move all USDC to post-quantum keys has no date, and no date is given for the contracts' on-chain checks [[ST-010]]",
+        "date": "2027-03-31",
         "refs": [
-          "ST-001"
+          "ST-010"
         ]
       },
       "details": [
@@ -84,10 +85,35 @@
           ]
         },
         {
-          "text": "Circle's May 2026 roadmap is phased: a quantum-secure signature scheme in beta at Arc mainnet launch, then {{validator|validator}} signature hardening and off-chain infrastructure [[ST-003]] [[ST-005]].",
+          "text": "Circle's May 2026 whitepaper is phased: readiness ({{slh-dsa}} verification on Arc, a privacy layer), a hybrid transition in which USDC contracts keep {{ecdsa}} while also enabling post-quantum signatures, then a final switch with no date [[ST-003]]. Its announcement put a post-quantum signature scheme in beta at Arc mainnet launch [[ST-011]] [[ST-005]].",
           "refs": [
             "ST-003",
+            "ST-011",
             "ST-005"
+          ]
+        },
+        {
+          "text": "The whitepaper says that if a host blockchain lacks adequate post-quantum protections within timelines Circle may set, Circle \"may need to consider withdrawing support or pausing certain contract functionality\" [[ST-003]].",
+          "refs": [
+            "ST-003"
+          ]
+        },
+        {
+          "text": "Circle's principles: verification that accepts any approved algorithm; keys and signatures tagged with their scheme; new verifiers added through modules or contract upgrades. Circle also says it uses hybrid verification for critical, high-value operations, naming no scheme or operation, and supports an ecrecover change ([[std:eip-8151]], a draft) meant to keep immutable contracts working [[ST-010]].",
+          "refs": [
+            "ST-010"
+          ]
+        },
+        {
+          "text": "PQ Key Registry, announced 14 Dec 2026 and not yet live: an account signs a transaction with its current key on a supported chain to register a post-quantum record of ownership. Circle says other issuers can rely on the records. A record protects an asset only if that asset's issuer or chain uses it in a recovery process, which is not yet described [[ST-010]].",
+          "refs": [
+            "ST-010"
+          ]
+        },
+        {
+          "text": "Circle says USDC and EURC holders need to do nothing today [[ST-010]].",
+          "refs": [
+            "ST-010"
           ]
         },
         {
@@ -96,13 +122,9 @@
             "ST-001",
             "ST-006"
           ]
-        },
-        {
-          "text": "None of Circle's post-quantum sources mentions EURC.",
-          "refs": []
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-15"
     },
     {
       "id": "sky",
