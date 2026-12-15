@@ -577,11 +577,12 @@
         },
         "chain-support": {
           "level": "planned",
-          "text": "Fireblocks' platform-wide plan: wallet signing to move to post-quantum schemes through 2027, aligned with each chain's schemes and timelines [[CU-038]]; on 1 Oct 2026 it rotated one funded NEAR mainnet account to {{ml-dsa|ML-DSA-65}}, a demonstration, not customer custody [[CU-001]]. Unlike Taurus's pilot with Swissquote [[CU-149]], it names no customer, so it does not meet the custody legend's testing criterion. No statement names Fireblocks Trust Company itself.",
+          "text": "Fireblocks' platform plan moves wallet signing to post-quantum schemes through 2027, chain by chain [[CU-038]]; no statement names Fireblocks Trust Company itself. On 1 Oct 2026 it rotated one funded NEAR mainnet account to {{ml-dsa|ML-DSA-65}} as its own demonstration, with no customer named [[CU-001]]. That keeps it planned while Taurus is testing: Taurus reports a mainnet pilot with a named bank customer, Swissquote [[CU-149]].",
           "short": "Platform plan: wallet signing to post-quantum through 2027, per chain; one NEAR demonstration account on {{ml-dsa|ML-DSA-65}}.",
           "refs": [
             "CU-038",
-            "CU-001"
+            "CU-001",
+            "CU-149"
           ]
         },
         "transport": {

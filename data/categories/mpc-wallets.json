@@ -43,7 +43,8 @@
           "short": "Wallet signing to post-quantum through 2027, chain by chain; one NEAR mainnet account rotated to {{ml-dsa|ML-DSA-65}} as a demonstration.",
           "refs": [
             "CU-038",
-            "CU-001"
+            "CU-001",
+            "CU-149"
           ]
         },
         "transport": {
