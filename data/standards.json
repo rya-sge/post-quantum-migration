@@ -328,5 +328,17 @@
     "name": "EIP-8051",
     "url": "https://eips.ethereum.org/EIPS/eip-8051",
     "body": "Ethereum"
+  },
+  {
+    "id": "eip-7851",
+    "name": "EIP-7851",
+    "url": "https://eips.ethereum.org/EIPS/eip-7851",
+    "body": "Ethereum"
+  },
+  {
+    "id": "eip-8151",
+    "name": "EIP-8151",
+    "url": "https://eips.ethereum.org/EIPS/eip-8151",
+    "body": "Ethereum"
   }
 ]

@@ -41,12 +41,11 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "Post-quantum {{consensus|consensus}} by end 2027 (roadmap, Aug 2026) [[CH-121]]; on 8 Dec NEAR said it is bringing its roadmap forward [[CH-115]]; a media report of that post gives {{hybrid-signature|hybrid}} consensus in Q1 2027, with an extra ML-DSA {{validator|validator}} key (nearcore 2.16) [[CH-002]]",
-          "short": "Post-quantum consensus by end 2027, being brought forward; a media report gives {{hybrid-signature|hybrid}} consensus in Q1 2027",
+          "text": "Post-quantum {{consensus|consensus}} by end 2027 (roadmap, Aug 2026) [[CH-121]]; on 8 Dec NEAR said {{hybrid-signature|hybrid}} consensus comes with nearcore 2.16 in Q1 2027: {{validator|validators}} register an extra {{ml-dsa}} key, and post-quantum signatures are collected about every 1,000 blocks as a checkpoint; hybrid signing is enforced with 2.18 in March [[CH-115]]",
+          "short": "{{hybrid-signature|Hybrid}} consensus with post-quantum checkpoints in Q1 2027 (nearcore 2.16), enforced in March; post-quantum consensus by end 2027",
           "refs": [
             "CH-121",
-            "CH-115",
-            "CH-002"
+            "CH-115"
           ]
         }
       },
@@ -60,16 +59,15 @@
       ],
       "params": "ML-DSA-65",
       "milestone": {
-        "text": "By end 2027: post-quantum consensus, being brought forward [[CH-121]] [[CH-115]]",
-        "date": "2027-12",
+        "text": "Q1 2027: hybrid consensus with post-quantum checkpoints (nearcore 2.16); March 2027: enforced (2.18) [[CH-115]]",
+        "date": "2027-02",
         "refs": [
-          "CH-121",
           "CH-115"
         ]
       },
       "path": [
         {
-          "text": "{{ml-dsa|ML-DSA-65}} transaction signing, opt-in, enabled on mainnet on 20 Jul 2026 (protocol version 86) [[CH-121]] [[CH-001]]",
+          "text": "{{ml-dsa|ML-DSA-65}} transaction signing, opt-in, enabled on mainnet on 20 Jul 2026 (protocol version 86) [[CH-121]] [[CH-001]]. An account adds an ML-DSA-65 access key with one of its existing keys; {{eddsa|Ed25519}} and secp256k1 keys are not deprecated, so the account stays exposed until it deletes its classical access keys [[std:nep-645]].",
           "layer": "accounts",
           "level": "live",
           "date": "2026-07",
@@ -98,7 +96,7 @@
           ]
         },
         {
-          "text": "Hybrid consensus (nearcore 2.16): validators register an extra {{ml-dsa}} key, and post-quantum signatures are collected about every 1,000 blocks (about 10 minutes) as a post-quantum checkpoint; expected on mainnet in early February 2027 [[CH-115]]",
+          "text": "Hybrid consensus (nearcore 2.16): validators register an extra {{ml-dsa}} key, and post-quantum signatures are collected about every 1,000 blocks (about 10 minutes) as a post-quantum checkpoint; expected on mainnet in early February 2027 [[CH-115]]. Blocks between two checkpoints are still signed only with elliptic-curve keys.",
           "layer": "consensus",
           "level": "planned",
           "date": "2027-Q1",
@@ -107,7 +105,7 @@
           ]
         },
         {
-          "text": "Release 2.18: hybrid signing enforced [[CH-115]]",
+          "text": "Release 2.18: hybrid signing in consensus becomes mandatory; the post says no more about it [[CH-115]]",
           "layer": "consensus",
           "level": "planned",
           "date": "2027-03",
@@ -116,7 +114,7 @@
           ]
         },
         {
-          "text": "Automatic rotation of validators' elliptic-curve keys every epoch [[CH-115]]",
+          "text": "Automatic rotation of validators' elliptic-curve keys every epoch, which shortens each key's life but is not a post-quantum signature; NEAR does not say whether the new key is authorised by the validator's post-quantum key [[CH-115]]",
           "layer": "consensus",
           "level": "planned",
           "date": "",
@@ -167,7 +165,7 @@
           ]
         },
         {
-          "text": "NEAR enabled ML-DSA-65 signing on mainnet on 20 Jul 2026 (protocol version 86, nearcore 2.13, [[std:nep-645]]): users rotate their access key to a post-quantum key in one transaction, and through Chain Signatures can control assets on other chains from a post-quantum-secured account [[CH-001]] [[CH-003]] [[CH-121]]",
+          "text": "NEAR enabled ML-DSA-65 signing on mainnet on 20 Jul 2026 (protocol version 86, nearcore 2.13, [[std:nep-645]]): users rotate their access key to a post-quantum key in one transaction, and through Chain Signatures can control assets on other chains from that account [[CH-001]] [[CH-003]]. Those assets sit under keys of NEAR's {{mpc}} network, which signs with classical threshold signatures until post-quantum threshold signing, still research, ships [[CH-121]]",
           "refs": [
             "CH-001",
             "CH-003",
@@ -193,7 +191,7 @@
           ]
         },
         {
-          "text": "Update 8 Dec: NEAR's X post says its roadmap committed to full quantum resistance by end-2027 and that it is now bringing that forward [[CH-115]]; PANews' report of the full post gives hybrid consensus in Q1 2027 (nearcore 2.16), validators registering an extra ML-DSA key, and post-quantum checkpoints roughly every 1,000 blocks (media; not in NEAR's August roadmap) [[CH-002]]",
+          "text": "Update 8 Dec: NEAR's X post says its roadmap committed to full quantum resistance by end-2027 and that it is now bringing that forward; it gives hybrid consensus in Q1 2027 (nearcore 2.16), validators registering an extra ML-DSA key, and post-quantum checkpoints roughly every 1,000 blocks, none of which is in NEAR's August roadmap [[CH-115]]. PANews reported the same post (media) [[CH-002]]",
           "refs": [
             "CH-115",
             "CH-002"
@@ -334,11 +332,10 @@
           "text": "Native {{fn-dsa|Falcon-1024}} accounts, with network support for several signature schemes at once, live on mainnet since Algorand v5.0.0 (Aug 2026) [[CH-008]] [[CH-007]]",
           "layer": "accounts",
           "level": "production",
-          "date": "2026-Q3",
+          "date": "2026-08",
           "refs": [
             "CH-008",
-            "CH-007",
-            "SW-009"
+            "CH-007"
           ]
         },
         {
@@ -351,7 +348,7 @@
           ]
         },
         {
-          "text": "Post-quantum multisig, including {{hybrid-signature|hybrid}} classical and post-quantum signers, by the end of 2026 [[CH-008]]",
+          "text": "Post-quantum multisig, including {{hybrid-signature|hybrid}} classical and post-quantum signers, by the end of 2026 [[CH-008]]. Such a multisig resists a quantum attacker only if its classical signers alone cannot reach the threshold.",
           "layer": "accounts",
           "level": "planned",
           "date": "2026",
@@ -373,7 +370,7 @@
           "text": "Post-quantum consensus: for a while, consensus messages signed with both Ed25519 and Falcon (research) [[CH-008]]",
           "layer": "consensus",
           "level": "research",
-          "date": "2027",
+          "date": "",
           "refs": [
             "CH-008"
           ]
@@ -608,7 +605,7 @@
       },
       "path": [
         {
-          "text": "PQ Key Registry, a native program: wallets pre-register recovery keys under several post-quantum signature schemes and keep their address; asset security is targeted for 31 Mar 2027 [[CH-016]] [[CH-017]]",
+          "text": "PQ Key Registry, a native program: wallets pre-register recovery keys under several post-quantum signature schemes and keep their address; asset security is targeted for 31 Mar 2027 [[CH-016]] [[CH-017]]. The registered keys are a fallback: accounts keep signing with {{eddsa|Ed25519}}, and the registered keys take over only when the chain stops accepting Ed25519 after a break [[CH-017]]. Anza says a registration is authorised by the wallet's current signature and can be replaced or removed at any time, so it counts only if made before a break; it does not say when registrations stop counting [[CH-017]].",
           "layer": "accounts",
           "level": "planned",
           "date": "2027-03",
@@ -638,7 +635,7 @@
         }
       ],
       "old_keys": {
-        "text": "If {{eddsa|Ed25519}} is broken, the chain stops accepting Ed25519 signatures and moves to another scheme, in the worst case after a coordinated halt [[CH-017]]. Owners of seed-derived keys can still prove ownership with Ed25519-PoKoS; a path for keys imported without a seed is to be detailed [[CH-016]].",
+        "text": "If {{eddsa|Ed25519}} is broken, the chain stops accepting Ed25519 signatures and moves to another scheme, in the worst case after a coordinated halt [[CH-017]]. Owners of seed-derived keys can still prove ownership with Ed25519-PoKoS; a path for keys imported without a seed is to be detailed [[CH-016]]. Keys generated by {{mpc}}, as many custodians and exchanges use, have no seed either.",
         "refs": [
           "CH-017",
           "CH-016"
@@ -767,22 +764,24 @@
       },
       "path": [
         {
-          "text": "Address aliases: a post-quantum key can be added as an alias of an existing address, launched in March 2026 [[CH-761]]",
+          "text": "Address aliases, launched in March 2026 for key rotation: an existing address can accept another key without moving funds; since step 2, that key can be post-quantum [[CH-761]]. The address's own classical key stays in its alias set, where it can still sign or remove the new key, until the owner removes it; the address is post-quantum only once no classical key remains [[CH-759]].",
           "layer": "accounts",
           "level": "live",
           "date": "2026-03",
           "refs": [
-            "CH-761"
+            "CH-761",
+            "CH-759"
           ]
         },
         {
-          "text": "{{ml-dsa|ML-DSA-65}} accounts on mainnet, alone or with a classical key in a {{hybrid-signature|hybrid}} multisig, launched on 9 Dec 2026 [[CH-761]] [[CH-178]]",
+          "text": "{{ml-dsa|ML-DSA-65}} accounts on mainnet, alone or with a classical key in a {{hybrid-signature|hybrid}} multisig, launched on 9 Dec 2026 [[CH-761]] [[CH-178]]. A hybrid multisig resists a quantum attacker only if its threshold cannot be met without the ML-DSA-65 signature [[CH-759]].",
           "layer": "accounts",
           "level": "live",
           "date": "2026-12",
           "refs": [
             "CH-761",
-            "CH-178"
+            "CH-178",
+            "CH-759"
           ]
         },
         {
@@ -823,7 +822,7 @@
         }
       ],
       "old_keys": {
-        "text": "No forced migration: existing accounts keep working unchanged [[CH-021]], and Sui says {{eddsa|Ed25519}} accounts, even dormant ones, can prove ownership of their seed and move to post-quantum keys at the same address [[CH-761]].",
+        "text": "No forced migration: existing accounts keep working unchanged [[CH-021]], and Sui says {{eddsa|Ed25519}} accounts, even dormant ones, can prove ownership of their seed and move to post-quantum keys at the same address [[CH-761]]. Sui does not say how the seed proof works or when it is available, nor what happens to secp256k1, secp256r1 (passkey) and zkLogin accounts. A key with no seed behind it, such as one held by {{mpc}}, cannot use a seed proof.",
         "refs": [
           "CH-021",
           "CH-761"
@@ -845,7 +844,7 @@
           ]
         },
         {
-          "text": "Reads of Sui's public mainnet GraphQL service on 15 Dec 2026 found those examples to be launch demonstrations [[CH-855]]. The 10-of-10 multisig account sent 140 transactions, each signed by 10 {{ml-dsa|ML-DSA-65}} keys, between 02:23 and 02:42 UTC on 9 Dec, and none since; the single-key example sender has sent nothing since 9 Dec [[CH-855]]. None of the 650 most recent transactions carried an ML-DSA-65 signature [[CH-855]].",
+          "text": "Reads of Sui's public mainnet GraphQL service on 15 Dec 2026 found those examples to be launch demonstrations [[CH-855]]. The 10-of-10 multisig account sent 140 transactions, each signed by 10 {{ml-dsa|ML-DSA-65}} keys, between 02:23 and 02:42 UTC on 9 Dec, and none since; the single-key example sender has sent nothing since 9 Dec [[CH-855]]. A sample of the 650 most recent transactions on 15 Dec (about 4 seconds of chain time) held no ML-DSA-65 signature; the service offers no filter by signature scheme, so earlier use was not counted [[CH-855]].",
           "refs": [
             "CH-855"
           ]
@@ -1538,7 +1537,7 @@
       },
       "path": [
         {
-          "text": "{{ml-dsa|ML-DSA-65}} activated for node, wallet and party signing keys by a network upgrade (Splice 0.10.6): DevNet 14 Dec, TestNet 15 Dec, MainNet 19 Dec 2026 [[CH-820]] [[CH-821]]",
+          "text": "{{ml-dsa|ML-DSA-65}} activated for node, wallet and party signing keys by a network upgrade (Splice 0.10.6): DevNet 14 Dec, TestNet 15 Dec, MainNet 19 Dec 2026 [[CH-820]] [[CH-821]]. The namespace root key, which authorises key changes, cannot move to ML-DSA-65 yet [[CH-821]].",
           "layer": "accounts",
           "level": "testing",
           "date": "2026-12",
@@ -1567,8 +1566,11 @@
         }
       ],
       "old_keys": {
-        "text": "Not stated",
-        "refs": []
+        "text": "The Canton Foundation says existing identities and parties can be preserved and migrated to new algorithms [[CH-820]]. Digital Asset's release notes say a node moves to {{ml-dsa|ML-DSA-65}} by rotating its signing keys, but its namespace root key currently cannot be rotated [[CH-821]].",
+        "refs": [
+          "CH-820",
+          "CH-821"
+        ]
       },
       "details": [
         {
@@ -1752,18 +1754,19 @@
       },
       "path": [
         {
-          "text": "Hegotá: opt-in post-quantum accounts through frame transactions ([[std:eip-8141]]), signing with the hash-based leanSPHINCS; the EF favours Hegotá on mainnet in Q1 2027, and its final scope is decided at All Core Devs on 17 Dec [[CH-851]] [[CH-054]] [[CH-141]]",
+          "text": "Hegotá: frame transactions ([[std:eip-8141]]) let an account sign with the hash-based leanSPHINCS; the EF favours Hegotá on mainnet in Q1 2027, and its final scope is decided at All Core Devs on 17 Dec [[CH-851]] [[CH-054]] [[CH-141]]. An existing address keeps its {{ecdsa}} key: the EF says frames alone do not make an account quantum-safe, and leaves retiring the key to a later upgrade (step 5) [[CH-852]] [[CH-851]]. The 11 Dec draft lets an account turn off ECDSA transactions, but signatures that contracts check with ecRecover, such as token permits, stay valid unless [[std:eip-8151]] (draft) is also adopted [[std:eip-8141]].",
           "layer": "accounts",
           "level": "planned",
           "date": "2027-Q1",
           "refs": [
             "CH-851",
             "CH-054",
-            "CH-141"
+            "CH-141",
+            "CH-852"
           ]
         },
         {
-          "text": "Hegotá: validators register hash-based leanXMSS keys alongside their {{bls}} keys ([[std:eip-8483]], scheduled for Hegotá on 10 Dec); registering activates nothing on its own [[CH-851]] [[CH-142]] [[CH-141]]",
+          "text": "Hegotá: validators register hash-based leanXMSS keys alongside their {{bls}} keys ([[std:eip-8483]], scheduled for Hegotá on 10 Dec); registering activates nothing on its own [[CH-851]] [[CH-142]] [[CH-141]]. The request comes from the validator's withdrawal address, and only validators with compounding (0x02) credentials can register, so a stake whose withdrawal address is an {{ecdsa}} account still depends on that key [[CH-142]].",
           "layer": "consensus",
           "level": "planned",
           "date": "2027-Q1",
@@ -1785,7 +1788,7 @@
           ]
         },
         {
-          "text": "Izar: many leanSPHINCS transaction signatures proven together in one leanVM proof, and blob data checked with hash-based commitments (leanDA); the EF says this prepares the way to retire {{ecdsa}} [[CH-851]]",
+          "text": "Izar: many leanSPHINCS transaction signatures proven together in one leanVM proof, and blob data checked with hash-based commitments (leanDA); the EF says this prepares the way to retire {{ecdsa}}, and marks it a protocol cutover still in research [[CH-851]]",
           "layer": "other",
           "level": "planned",
           "date": "2027",
@@ -1794,7 +1797,7 @@
           ]
         },
         {
-          "text": "A later upgrade, a placeholder named J*: post-quantum accounts become the default and ECDSA is retired; how existing accounts retire their ECDSA key is still open [[CH-851]]",
+          "text": "A later upgrade, a placeholder named J*: post-quantum accounts become the default and ECDSA is retired; how existing accounts retire their ECDSA key is still open, with SETSELFDELEGATE ([[std:eip-7851]]) as the current candidate and [[std:eip-8151]] restricting ecRecover; no fork or date is set, and the EF marks it as in research [[CH-851]]",
           "layer": "accounts",
           "level": "planned",
           "date": "",
@@ -1804,7 +1807,7 @@
         }
       ],
       "old_keys": {
-        "text": "Validators that have not registered a post-quantum key are exited at the switch and can withdraw only after a long delay, in draft [[std:eip-8530]] [[CH-138]]. For accounts whose ECDSA keys never move, the EF calls it a community governance question, with two natural options, doing nothing or freezing vulnerable coins, and no choice made [[CH-852]].",
+        "text": "Validators that have not registered a post-quantum key are exited at the switch and can withdraw only after a long delay; those still on 0x00 withdrawal credentials have no withdrawal address, so their funds stay locked in the protocol, in draft [[std:eip-8530]] [[CH-138]]. For accounts whose ECDSA keys never move, the EF calls it a community governance question, with two natural options, doing nothing or freezing vulnerable coins, and no choice made [[CH-852]].",
         "refs": [
           "CH-138",
           "CH-852"
@@ -1824,10 +1827,10 @@
           ]
         },
         {
-          "text": "Longer horizon: ethereum.org's roadmap page targets core post-quantum infrastructure by about 2029 (copy read 3 Dec 2026) [[CH-056]], and the EF post-quantum team says L1 upgrades could be completed by 2029, with full execution-layer migration taking years more [[CH-055]]",
+          "text": "Earlier horizon: ethereum.org's roadmap page targeted core post-quantum infrastructure by about 2029 (copy read 3 Dec 2026) [[CH-056]]. The EF's plan page of 14 Dec targets H1 2027 and keeps 2029 as its published baseline, with a minimum viable contingency (MV-PQ) to keep Ethereum running through Q-day if the full path is late [[CH-851]]",
           "refs": [
             "CH-056",
-            "CH-055"
+            "CH-851"
           ]
         },
         {
@@ -1894,7 +1897,7 @@
           ]
         },
         {
-          "text": "PQAI #0 (23 Nov 2026): December 2028 put forward as a target by Justin Drake at Devcon, 2029 still the EF's internal deadline, a timeline review planned for January; a first pq-cl devnet being iterated on [[CH-139]]",
+          "text": "PQAI #0 (23 Nov 2026): December 2028 put forward as a target by Justin Drake at Devcon, 2029 still the EF's internal deadline (before the December plan), a timeline review planned for January; a first pq-cl devnet being iterated on [[CH-139]]",
           "refs": [
             "CH-139"
           ]
@@ -1916,6 +1919,10 @@
             "CH-141",
             "CH-836"
           ]
+        },
+        {
+          "text": "A leanSPHINCS key is specified for a limited number of signatures, 340,000 in its standard profile, and the protocol does not count them, so a high-volume signer must move to a new key before the limit [[std:eip-8141]]",
+          "refs": []
         }
       ],
       "as_of": "2026-12-15"
@@ -2403,12 +2410,13 @@
       },
       "path": [
         {
-          "text": "A new output type without the quantum-exposed key-path spend, Pay-to-Merkle-Root ([[std:bip-360]], draft) [[CH-073]]; post-quantum signatures come in a separate proposal, such as the SHRINCS BIP submitted on 10 Dec (pull request open) [[CH-140]]",
+          "text": "A new output type without the quantum-exposed key-path spend: Pay-to-Merkle-Root ([[std:bip-360]], draft) [[CH-073]], or the P2MR-like output of the developers' 7 Dec design [[CH-071]]. P2MR resists only long-exposure attacks: a key revealed while its spend waits to confirm stays exposed until post-quantum signatures arrive, in a separate proposal such as the SHRINCS BIP submitted on 10 Dec (pull request open) [[CH-140]].",
           "layer": "accounts",
           "level": "planned",
           "date": "",
           "refs": [
             "CH-073",
+            "CH-071",
             "CH-140"
           ]
         },
@@ -2422,7 +2430,7 @@
           ]
         },
         {
-          "text": "Phase B of [[std:bip-361]]: two years after Phase A, {{ecdsa|ECDSA}} and {{schnorr|Schnorr}} spends need a quantum-safe rescue protocol [[CH-074]]",
+          "text": "Phase B of [[std:bip-361]]: two years after Phase A, {{ecdsa|ECDSA}} and {{schnorr|Schnorr}} spends are valid only through a quantum-safe rescue protocol, not yet designed; coins that cannot use one stay frozen [[CH-074]]",
           "layer": "accounts",
           "level": "planned",
           "date": "",
@@ -2432,13 +2440,19 @@
         }
       ],
       "old_keys": {
-        "text": "[[std:bip-361]] says abandoned keys that never migrate stay unspendable, which reduces the supply; after Phase B, a legacy spend needs a rescue protocol, such as a proof that the key was derived from a seed by hardened derivation [[CH-074]]. The developers' design of 7 Dec takes no stance on freezing [[CH-071]].",
+        "text": "[[std:bip-361]] says abandoned keys that never migrate stay unspendable, which reduces the supply [[CH-074]]. After Phase B, a legacy spend is valid only through a rescue protocol that is still to be designed, such as a proof that the key was derived from a seed by hardened derivation; [[std:bip-361]] knows of none for P2PK outputs and leaves them to a separate proposal [[CH-074]]. The developers' design of 7 Dec takes no stance on freezing [[CH-071]].",
         "refs": [
           "CH-074",
           "CH-071"
         ]
       },
       "details": [
+        {
+          "text": "The steps above are separate draft proposals; Bitcoin has not agreed an order or a design, and the freeze of [[std:bip-361]] is not part of the developers' 7 Dec design [[CH-071]]",
+          "refs": [
+            "CH-071"
+          ]
+        },
         {
           "text": "3 Dec 2026: nine long-time Bitcoin Core developers (Antoine Poinsot, Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing) made post-quantum signatures their top priority and will draft proposals: a post-quantum signature scheme, its integration into Bitcoin Script, and at least one new output type. They know of no concrete attack and have no non-public information; adoption remains up to Bitcoin's users [[CH-072]]",
           "refs": [
@@ -5053,7 +5067,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Flare plans hybrid accounts: a user registers a post-quantum key for an existing address in a dedicated contract, then signs each transaction with both that key and the {{ecdsa}} key [[CH-850]]. This stage is planned by Q2 2027, subject to wallet providers and industry standards; a later hard fork would accept post-quantum signatures only, with no date set [[CH-850]]. Flare's 2022 whitepaper proposed a hybrid ECDSA and CRYSTALS-Dilithium transaction type [[CH-528]].",
+          "text": "Flare plans hybrid accounts by Q2 2027, subject to wallet providers and industry standards: a user registers a post-quantum key for an existing address in a dedicated contract, then signs each transaction with both that key and the {{ecdsa}} key; a later hard fork would accept post-quantum signatures only, with no date set [[CH-850]]. Flare says these accounts sit on top of the EVM layer; it does not say whether a transaction signed with the ECDSA key alone is refused before the post-quantum-only fork, nor whether changing a registered key needs the post-quantum key [[CH-850]]. Flare's 2022 whitepaper proposed a hybrid ECDSA and CRYSTALS-Dilithium transaction type [[CH-528]].",
           "short": "Hybrid ECDSA and post-quantum accounts planned by Q2 2027; a later post-quantum-only fork has no date.",
           "refs": [
             "CH-850",
@@ -5099,7 +5113,7 @@
           ]
         },
         {
-          "text": "Hybrid stage: a user registers a post-quantum key, such as ML-DSA, for an existing address in a dedicated contract, then signs each transaction with both the {{ecdsa}} key and the post-quantum key; subject to adoption by wallet providers and industry standards [[CH-850]]",
+          "text": "Hybrid stage: a user registers a post-quantum key, such as ML-DSA, for an existing address in a dedicated contract, then signs each transaction with both the {{ecdsa}} key and the post-quantum key; subject to adoption by wallet providers and industry standards [[CH-850]]. Flare says these accounts sit on top of the EVM layer; it does not say whether a transaction signed with the ECDSA key alone is refused before the post-quantum-only fork, nor whether changing a registered key needs the post-quantum key [[CH-850]]. Registration is signed with the ECDSA key, so it counts only if made before that key can be forged.",
           "layer": "accounts",
           "level": "planned",
           "date": "2027-Q2",
@@ -5117,7 +5131,7 @@
           ]
         },
         {
-          "text": "Validator communication: pre-existing post-quantum upgrades to TLS 1.3 adopted as soon as possible, and aggregated {{bls}} signatures replaced by a post-quantum alternative deployed with a C-chain upgrade [[CH-850]]",
+          "text": "Validator communication: pre-existing post-quantum upgrades to TLS 1.3 adopted as soon as possible, and aggregated {{bls}} signatures replaced by a post-quantum alternative deployed with a C-chain upgrade [[CH-850]]. A post-quantum key exchange in TLS would protect recorded validator traffic, not the staking certificates that identify validators.",
           "layer": "consensus",
           "level": "planned",
           "date": "",
@@ -5132,7 +5146,7 @@
       },
       "details": [
         {
-          "text": "During a transition, the protocols would accept both {{ecdsa}} and post-quantum signatures from data providers and FCC nodes; the post-quantum signatures sit in a separate part of the block, checked by validators or in a TEE, with no change to EVM execution or consensus [[CH-850]]",
+          "text": "During a transition, the protocols would accept both {{ecdsa}} and post-quantum signatures from data providers and FCC nodes; the post-quantum signatures sit in a separate part of the block, checked by validators or in a TEE, with no change to EVM execution or consensus [[CH-850]]. Flare does not say which TEE would check them; where a TEE does, the result rests on its operator and on its attestation, which is classical on the platforms listed on the Secure enclaves page.",
           "refs": [
             "CH-850"
           ]
