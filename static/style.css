@@ -415,3 +415,22 @@ figure.top-chains-figure figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; 
 .top-chains { margin: 0; padding-left: 0; list-style: none; columns: 2 22rem; column-gap: 1.5rem; }
 .top-chains li { padding: 0.25rem 0; border-top: 1px solid var(--border); break-inside: avoid; font-size: 0.9rem; }
 .top-chains-rank { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* The Quantum computers page (pq-plan73#D6, #D19, #D22): under 40rem each quantum table row is a card, every cell under
+   its column's name (data-label), as the status tables do (log D149); the headings stay for screen readers only. The
+   milestones box, and the closed fold of earlier hardware results. */
+@media (max-width: 40rem) {
+  table.quantum-table { min-width: 0; }
+  table.quantum-table, table.quantum-table tbody, table.quantum-table tr, table.quantum-table td, table.quantum-table tbody th { display: block; width: 100%; }
+  table.quantum-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table.quantum-table tbody tr { border-top: 2px solid var(--border); padding: 0.25rem 0; }
+  table.quantum-table tbody tr:first-child { border-top: 0; }
+  table.quantum-table tbody th, table.quantum-table td { min-width: 0; border-top: 0; padding: 0.25rem 0.5rem; overflow-wrap: anywhere; }
+  table.quantum-table [data-label]::before { content: attr(data-label); display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+}
+.milestones { margin: 1.5rem 0; padding: 0.25rem 1rem 0.5rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--panel); }
+.milestones h2 { margin-top: 0.5rem; }
+.milestones ul { padding-left: 1.2rem; }
+.milestones li { margin: 0.3rem 0; }
+details.earlier-results { margin: 1rem 0; }
+details.earlier-results > summary { cursor: pointer; color: var(--link); font-weight: 600; }

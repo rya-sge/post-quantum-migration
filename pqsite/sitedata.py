@@ -225,6 +225,9 @@ FAMILY_GROUPS = ("post-quantum", "classical")
 # The kinds of source a row of `data/quantum.json` carries (pq-roadmap-site-v3 §4, D34).
 QUANTUM_KINDS = ("paper", "vendor", "vendor paper", "media", "official", "university", "target")
 QUANTUM_TARGETS = ("RSA-2048", "ECC-256")
+QUANTUM_CURVE_TARGET = "ECC-256"  # the target a needed progress figure is for (pq-plan73#D39)
+QUANTUM_PROGRESS_KINDS = ("demonstrated", "needed")  # pq-plan73#D39
+QUANTUM_PHYSICAL_MODELS = ("yes", "logical only")  # whether an estimate models the physical layer (pq-plan73#D23)
 SECURITY_KINDS = ("paper", "blog", "news", "advisory", "standard")
 ISO_DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 FULL_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -1291,6 +1294,72 @@ def _check_quantum(site: Site) -> list[Problem]:
             problems.append(error(f"quantum.json estimate_notes.{target}", f"not one of {', '.join(QUANTUM_TARGETS)}"))
         if not (isinstance(paragraphs, list) and paragraphs and all(isinstance(item, str) and item for item in paragraphs)):
             problems.append(error(f"quantum.json estimate_notes.{target}", "must be a non-empty list of paragraphs"))
+    estimates = quantum.get("estimates", []) if isinstance(quantum.get("estimates"), list) else []
+    for index, row in enumerate(estimates):
+        # Optional until every estimate carries it, then required (pq-plan73#D23, #D38).
+        if isinstance(row, dict) and "physical_model" in row and row["physical_model"] not in QUANTUM_PHYSICAL_MODELS:
+            problems.append(error(f"quantum.json estimates[{index}]",
+                                  f"physical_model {row['physical_model']!r} is not one of {', '.join(map(repr, QUANTUM_PHYSICAL_MODELS))}"))
+    problems += _check_quantum_progress(quantum.get("progress", []), estimates)
+    problems += _check_quantum_milestones(quantum.get("milestones", []))
+    return problems
+
+
+def _check_quantum_progress(items: object, estimates: list) -> list[Problem]:
+    """The progress chart's hand-entered figures (pq-plan73#D39): demonstrated counts with their code, needed counts
+    with their error model, a needed count citing a reference of a 256-bit elliptic-curve estimate."""
+    if not isinstance(items, list):
+        return [error("quantum.json progress", "not a list")]
+    curve_estimate_refs = {
+        ref_id for row in estimates if isinstance(row, dict) and row.get("target") == QUANTUM_CURVE_TARGET
+        for ref_id in row.get("refs", [])
+    }
+    problems = []
+    for index, item in enumerate(items):
+        where = f"quantum.json progress[{index}]"
+        if not isinstance(item, dict):
+            problems.append(error(where, "not an object"))
+            continue
+        where = f"{where} ({item.get('label', '?')})"
+        if not (isinstance(item.get("label"), str) and item["label"].strip()):
+            problems.append(error(where, "label is missing"))
+        count = item.get("logical_qubits")
+        if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+            problems.append(error(where, f"logical_qubits is not a whole number of zero or more: {count!r}"))
+        if not (isinstance(item.get("date"), str) and ISO_DATE.match(item["date"])):
+            problems.append(error(where, f"date is not an ISO date (full or partial): {item.get('date')!r}"))
+        if not item.get("refs"):
+            problems.append(error(where, "cites no reference"))
+        kind = item.get("kind")
+        if kind not in QUANTUM_PROGRESS_KINDS:
+            problems.append(error(where, f"kind {kind!r} is not one of {', '.join(QUANTUM_PROGRESS_KINDS)}"))
+            continue
+        own, other = ("code", "error_model") if kind == "demonstrated" else ("error_model", "code")
+        if not (isinstance(item.get(own), str) and item[own].strip()):
+            problems.append(error(where, f"a {kind} item needs its {own}"))
+        if other in item:
+            problems.append(error(where, f"a {kind} item takes no {other}"))
+        if kind == "needed" and not curve_estimate_refs.intersection(item.get("refs") or []):
+            problems.append(error(where, f"a needed item must cite a reference of an {QUANTUM_CURVE_TARGET} estimate"))
+    return problems
+
+
+def _check_quantum_milestones(items: object) -> list[Problem]:
+    """The "Milestones to watch" box (pq-plan73#D19): each measure with its latest cited figure, no date of its own."""
+    if not isinstance(items, list):
+        return [error("quantum.json milestones", "not a list")]
+    problems = []
+    for index, item in enumerate(items):
+        where = f"quantum.json milestones[{index}]"
+        if not isinstance(item, dict):
+            problems.append(error(where, "not an object"))
+            continue
+        where = f"{where} ({item.get('measure', '?')})"
+        for key in ("measure", "latest"):
+            if not (isinstance(item.get(key), str) and item[key].strip()):
+                problems.append(error(where, f"{key} is missing"))
+        if not item.get("refs"):
+            problems.append(error(where, "cites no reference"))
     return problems
 
 

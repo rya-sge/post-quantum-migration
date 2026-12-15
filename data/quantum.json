@@ -552,5 +552,7 @@
       "Babbush et al. say their estimates are sensitive to curve parameters and do not apply unchanged to all elliptic curves used in blockchain cryptography; they expect the cost on many curves over finite fields with a 256-bit modulus and 256-bit group order to be of the same order of magnitude [[AL-022]].",
       "No estimate for Ed25519 or Curve25519 specifically was found (searched 2026-12-13)."
     ]
-  }
+  },
+  "progress": [],
+  "milestones": []
 }
