@@ -291,10 +291,11 @@
         },
         "chain-support": {
           "level": "none",
-          "text": "No post-quantum chain support published by DFNS: its roadmap \"covers the layer DFNS controls\" and ties no step to a chain [[CU-040]] (searched 2026-12-15)",
+          "text": "No post-quantum chain support published by DFNS: its roadmap, the Q2 2027 signing architecture included, \"covers the layer DFNS controls\" and ties no step to a chain [[CU-040]] (searched 2026-12-15)",
           "refs": [
             "CU-040"
-          ]
+          ],
+          "short": "No chain support published: its roadmap, Q2 2027 signing architecture included, covers only the layer DFNS controls."
         },
         "transport": {
           "level": "planned",
@@ -543,8 +544,8 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "Dec 2026: backups and the transport of key material move to hybrid encryption first, then API authentication, request signing, webhooks and certificates; it names no algorithm and no date [[CU-107]].",
-          "short": "Backups and key-material transport to hybrid encryption first, then API authentication and request signing; no date.",
+          "text": "Dec 2026: backups move to hybrid encryption first, then API authentication, request signing, webhooks and certificates; it names no algorithm and no date [[CU-107]].",
+          "short": "Backups to hybrid encryption first, then API authentication and request signing; no date.",
           "refs": [
             "CU-107"
           ]
@@ -559,7 +560,7 @@
         },
         "transport": {
           "level": "live",
-          "text": "Dec 2026: connections to Utila's public API use a hybrid post-quantum key exchange; no algorithm is named [[CU-107]]. It covers the client's link to the API, and protects its recorded traffic, not signatures, authentication or stored keys.",
+          "text": "Dec 2026: connections to Utila's public API use a hybrid post-quantum key exchange; no algorithm is named [[CU-107]]. It covers the client's link to the API, and protects its recorded traffic, not signatures, authentication or stored keys. Utila also plans hybrid encryption for the transport of key material between its systems, with no date; there the payload is key material, so it would also protect keys in flight [[CU-107]].",
           "short": "Dec 2026: hybrid post-quantum key exchange on connections to the public API; no algorithm named.",
           "refs": [
             "CU-107"
@@ -669,7 +670,7 @@
         },
         "chain-support": {
           "level": "planned",
-          "text": "Turnkey plans key generation, address generation and signing for wallets with {{ml-dsa}}, {{slh-dsa}} and {{fn-dsa|FN-DSA}} (a draft standard), \"ASAP\", with no date and no chain named [[CU-140]].",
+          "text": "Turnkey plans key generation, address generation and signing for wallets with {{ml-dsa}}, {{slh-dsa}} and {{fn-dsa|FN-DSA}} (FIPS 206, not yet published), \"ASAP\", with no date and no chain named [[CU-140]].",
           "short": "Plans post-quantum wallet key generation and signing with {{ml-dsa}}, {{slh-dsa}} and FN-DSA, \"ASAP\"; no date or chain.",
           "refs": [
             "CU-140"
@@ -677,7 +678,7 @@
         },
         "transport": {
           "level": "planned",
-          "text": "10 Dec 2026: Turnkey picked {{ml-kem|ML-KEM-1024}} (HPKE KEM ID 0x0042, from an IETF draft, not hybrid) for the encrypted channels that carry key imports, key exports and messages from its enclaves to users; it is also the top candidate for enclave provisioning, which uses P-256 and ECDH today [[CU-140]]. No date is given, and no post-quantum TLS on its public API is stated.",
+          "text": "10 Dec 2026: Turnkey picked {{ml-kem|ML-KEM-1024}} (HPKE KEM ID 0x0042, from an IETF draft, not hybrid) for the encrypted channels that carry key imports, key exports and messages from its enclaves to users; it is also the top candidate for enclave provisioning, which uses P-256 and ECDH today [[CU-140]]. On import and export, the encrypted payload is key material, so a post-quantum KEM there also protects keys in flight; the ML-KEM channel does not authenticate the sender, so Turnkey signs the bundles with ML-DSA-87 for their authenticity [[CU-140]]. No date is given, and no post-quantum TLS on its public API is stated.",
           "short": "ML-KEM-1024 picked for the encrypted channels carrying key imports and exports; no date; no API TLS statement.",
           "refs": [
             "CU-140"
@@ -815,7 +816,7 @@
       ]
     },
     {
-      "text": "Utila lists on-chain multi-party controls as one route, beside {{mpc}} and {{hsm}} signing without MPC [[CU-107]]. It does not say on which chains, or whether each party would sign with a post-quantum scheme. Such controls protect against a quantum attacker only where the chain or an account contract checks post-quantum signatures.",
+      "text": "Utila lists on-chain multi-party controls as one route, beside {{mpc}} and {{hsm}} signing without MPC [[CU-107]]. It does not say on which chains, or whether each party would sign with a post-quantum scheme. Such controls resist a quantum attacker only where the chain or an account contract checks a post-quantum signature from enough parties to reach the threshold, and no signer, recovery, module or upgrade path still accepts a classical signature.",
       "refs": [
         "CU-107"
       ]

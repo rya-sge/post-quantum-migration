@@ -38,9 +38,9 @@
       "kind": "qualified custodian (federally chartered bank), HSM-based",
       "layers": {
         "keys": {
-          "level": "none",
-          "text": "Anchorage says it is deploying post-quantum cryptography in its {{hsm}} infrastructure and building new HSM hardware, but it names no algorithm, HSM vendor or date for its keys [[CU-005]] (searched 2026-12-15)",
-          "short": "HSM deployment said to be under way; no algorithm, vendor or date named for its keys.",
+          "level": "planned",
+          "text": "Anchorage says it is deploying post-quantum cryptography within its {{hsm}} infrastructure and \"running post-quantum algorithms in production environments today\", and that it is developing new HSM hardware [[CU-005]]. It names no algorithm, HSM vendor, use or date, so no post-quantum algorithm in use for its keys can be counted.",
+          "short": "Post-quantum cryptography being deployed in its HSM infrastructure and new HSM hardware in development; no algorithm, vendor, use or date.",
           "refs": [
             "CU-005"
           ]
@@ -54,7 +54,7 @@
         },
         "transport": {
           "level": "live",
-          "text": "Anchorage says it has deployed \"quantum-resistant TLS\" across its internal systems, and that hybrid post-quantum key encapsulation is active by default on its managed ChromeOS devices; it names no scheme [[CU-005]]. These are its internal connections and staff devices, not client connections. A hybrid key exchange protects the recorded traffic of those connections only, not signatures, authentication or stored keys.",
+          "text": "Anchorage says it has deployed \"quantum-resistant TLS\" across its internal systems, and that hybrid post-quantum key encapsulation is active by default on its managed ChromeOS devices; it names no scheme [[CU-005]]. These are its internal connections and staff devices, not client connections. A post-quantum key exchange protects the recorded traffic of those connections only, not signatures, authentication or stored keys.",
           "short": "Post-quantum TLS on internal systems and hybrid key encapsulation on managed ChromeOS devices; no scheme named.",
           "refs": [
             "CU-005"
@@ -76,7 +76,13 @@
           ]
         },
         {
-          "text": "Anchorage proposes a \"Post-Quantum Turnstile\" to transition signing authority to post-quantum schemes, naming Bitcoin as its first application; it gives no date, and it is a proposal, not a service [[CU-005]]",
+          "text": "Anchorage proposes a \"Post-Quantum Turnstile\", a STARK-based zero-knowledge proof with which owners of legacy keys prove ownership and move signing authority to post-quantum schemes, naming Bitcoin as its first application; it gives no date, and it is a proposal, not a service [[CU-005]].",
+          "refs": [
+            "CU-005"
+          ]
+        },
+        {
+          "text": "Anchorage has open-sourced sqisign-rs, a Rust implementation of the SQIsign isogeny signature, a candidate in NIST's additional-signatures process, not a standard [[CU-005]].",
           "refs": [
             "CU-005"
           ]
@@ -229,6 +235,10 @@
           "refs": [
             "CU-114"
           ]
+        },
+        {
+          "text": "A fresh address hides the key only where the address is a hash of the key: not for Taproot outputs, and not on chains whose address is the public key itself, such as Solana. The key becomes public as soon as a spend from that address is broadcast.",
+          "refs": []
         }
       ],
       "as_of": "2026-12-15",

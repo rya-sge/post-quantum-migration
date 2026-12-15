@@ -8,7 +8,7 @@
     [
       "Keys (signing & encryption): the post-quantum cryptography the exchange uses or plans for its own keys (wallet and internal signing, key management, key backups, {{hsm}} or {{mpc}}), preceded by a key-technology label (HSM, MPC, both, TEE, MPC + TEE) only where the exchange's own source states one. A plan for connections never counts here.",
       "Chain support: deposits and withdrawals on a post-quantum chain, or post-quantum address types, for example {{ml-dsa}} accounts on Sui or Falcon accounts on Algorand; there, testing means a pilot or a public test, live (announced) that the exchange says deposits and withdrawals are open, and in production that this is shown beyond its own announcement.",
-      "TLS transport: a post-quantum or hybrid key exchange on the exchange's own connections (website, apps, API). It protects the recorded traffic of a connection, usually up to the exchange's front servers, not signatures, logins or stored keys. It is shown, but not counted in the row's summary."
+      "TLS transport, shown but not counted in the row's summary: a post-quantum or hybrid key exchange on the exchange's own connections (website, apps, API). It protects the recorded traffic of a connection, usually up to the exchange's front servers, against later decryption. It does not make the signatures that authenticate the exchange or its users post-quantum, and it does not protect stored keys."
     ]
   ],
   "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements) and Bitpanda (added at the person's request, 2026-12-12); Bithumb left out: its own press release and notice answered HTTP 403 (2026-12-15), so no own source could be read, only media; Korbit (now Digital X) left out: only media (searched 2026-12-15). The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
@@ -29,12 +29,11 @@
       "kind": "centralised exchange",
       "layers": {
         "keys": {
-          "level": "none",
-          "text": "Binance lists authentication, software signing and wallet infrastructure among the systems its review covers [[EX-001]], and says \"Timelines for each workstream are still being assessed\" [[EX-003]]. Its early January 2027 date is for its systems as a whole; it names no scheme or date for its keys or for on-chain wallet signing [[EX-002]] (searched 2026-12-11)",
-          "short": "Wallet infrastructure and software signing are under review; no scheme or date named for its keys.",
+          "level": "planned",
+          "text": "Binance says its migration to NIST's post-quantum standards is under way across its systems, which include authentication and software signing, and expects to finish by early January 2027 [[EX-001]] [[EX-002]]. It names no scheme; on-chain signing of its wallets is not covered by that date and waits for each blockchain [[EX-002]].",
+          "short": "Migration to NIST's post-quantum standards across its systems, software signing included, expected by early January 2027; not on-chain signing.",
           "refs": [
             "EX-001",
-            "EX-003",
             "EX-002"
           ]
         },
@@ -71,7 +70,7 @@
           ]
         },
         {
-          "text": "Binance's proof of liabilities is a zero-knowledge proof made with {{groth16|Groth16}} on the {{bn254}} curve [[EX-032]]. A quantum computer could forge this proof, so a false solvency claim would look valid. It would not reveal user balances, and no funds are at risk from this.",
+          "text": "Binance's proof of liabilities is a zero-knowledge proof made with {{groth16|Groth16}} on the {{bn254}} curve [[EX-032]]. A large enough quantum computer could forge this proof, so a false solvency claim would look valid. Forging it would give no access to any funds and, because Groth16 proofs reveal nothing about their inputs, would not reveal user balances.",
           "refs": [
             "EX-032"
           ]
@@ -130,7 +129,7 @@
           ]
         },
         {
-          "text": "OKX publishes each reserve address with an \"I am an OKX address\" message and its signature [[EX-031]]. A signed message shows the address's public key, even if the address never spent.",
+          "text": "OKX publishes each reserve address with an \"I am an OKX address\" message and its signature [[EX-031]]. A signed message reveals the public key that signed it, even if the address has never spent.",
           "refs": [
             "EX-031"
           ]
@@ -145,9 +144,9 @@
       "kind": "centralised exchange",
       "layers": {
         "keys": {
-          "level": "none",
-          "text": "10 Dec 2026: Bybit reports \"ML-DSA interoperability testing within its internal service framework\" and targets its platform-side migration by the end of Q3 2027; on-chain authorisation upgrades will follow each network's own capabilities, so no date covers its wallets' keys [[EX-009]] (searched 2026-12-15)",
-          "short": "Internal {{ml-dsa}} testing and a platform date; no date for its wallets' keys, which wait for each chain.",
+          "level": "planned",
+          "text": "10 Dec 2026: Bybit has run ML-DSA interoperability tests in its internal service framework and targets its platform-side post-quantum migration by the end of Q3 2027 [[EX-009]]. The date covers its own platform; on-chain authorisation of its wallets waits for each blockchain's upgrade, and no date covers it [[EX-009]].",
+          "short": "Internal {{ml-dsa}} tests; platform migration by the end of Q3 2027; on-chain signing waits for each chain.",
           "refs": [
             "EX-009"
           ]
@@ -576,9 +575,9 @@
           "refs": []
         },
         "transport": {
-          "level": "research",
-          "text": "9 Dec 2025: a post-quantum gateway proof of concept on a test site, whose connections use the hybrid key exchange X25519MLKEM768 (X25519 with {{ml-kem|ML-KEM-768}}); the trading site is not said to use it, and post-quantum signatures are \"being improved in browsers\" [[EX-019]]. It protects the recorded traffic of the test site's connections only.",
-          "short": "9 Dec 2025: a post-quantum gateway proof of concept with hybrid X25519MLKEM768 on a test site.",
+          "level": "testing",
+          "text": "9 Dec 2025: a post-quantum gateway proof of concept, opened to the public on a test domain, negotiates the hybrid key exchange X25519MLKEM768 (X25519 with {{ml-kem|ML-KEM-768}}) with browsers that support it; the trading site is not said to use it [[EX-019]]. KuCoin says certificate signatures stay classical until browsers and certificate authorities support post-quantum ones [[EX-019]]. It protects the recorded traffic of the test domain's connections only.",
+          "short": "9 Dec 2025: a public test domain negotiates hybrid X25519MLKEM768 with browsers that support it; not the trading site.",
           "refs": [
             "EX-019"
           ]
@@ -590,7 +589,7 @@
           "scheme": "ml-kem",
           "params": "X25519MLKEM768 (hybrid)",
           "purpose": "key exchange / transport",
-          "status": "research",
+          "status": "testing",
           "refs": [
             "EX-019"
           ]
@@ -686,13 +685,11 @@
       "kind": "centralised exchange (the custody business has its own row)",
       "layers": {
         "keys": {
-          "level": "none",
-          "text": "10 Dec 2026: Coinbase says the vaults that protect the crypto it holds \"are being upgraded to support post-quantum signature schemes that major blockchains will be adopting\", naming no scheme or date [[EX-030]]. It set up a quantum advisory board [[EX-024]] and signed the Blockchain Association's joint roadmap commitment [[EX-022]] (searched 2026-12-15)",
-          "short": "Its vaults are being upgraded to support post-quantum signatures, with no scheme or date named.",
+          "level": "planned",
+          "text": "Coinbase's company-wide {{mpc}} key system, CoreKMS, is to get a post-quantum version; its plan and source are on Coinbase's custody row. On 10 Dec 2026 Coinbase said its vaults are being upgraded for the post-quantum signature schemes blockchains will adopt [[EX-030]]. On-chain signing waits for each blockchain.",
+          "short": "Its company-wide {{mpc}} key system, CoreKMS, is to get a post-quantum version (see its custody row); on-chain signing waits.",
           "refs": [
-            "EX-030",
-            "EX-024",
-            "EX-022"
+            "EX-030"
           ]
         },
         "chain-support": {
@@ -720,10 +717,21 @@
       ],
       "details": [
         {
-          "text": "Coinbase is moving bitcoin to single-use addresses whose public keys have not been disclosed, by about 19 Jan 2027, and other coins by the end of February 2027 [[EX-030]]. New addresses hide a public key only until its next spend; this is not post-quantum cryptography.",
+          "text": "Coinbase set up a quantum advisory board [[EX-024]] and signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-022]].",
+          "refs": [
+            "EX-024",
+            "EX-022"
+          ]
+        },
+        {
+          "text": "Coinbase is moving bitcoin to single-use addresses whose public keys have not been disclosed, by about 19 Jan 2027, and other coins by the end of February 2027 [[EX-030]]. A new address hides its public key only until the first spend from it; this is not post-quantum cryptography.",
           "refs": [
             "EX-030"
           ]
+        },
+        {
+          "text": "A fresh address hides the key only where the address is a hash of the key: not for Taproot outputs, and not on chains whose address is the public key itself, such as Solana. The key becomes public as soon as a spend from that address is broadcast.",
+          "refs": []
         }
       ],
       "as_of": "2026-12-15"
@@ -852,15 +860,15 @@
   "gaps": [
     {
       "check": "infrastructure gap",
-      "text": "1 of the 19 exchanges here has published a post-quantum plan for its own keys that names a scheme, component or date: Bitget, for its key backups, {{mpc}} key shards and recovery keys by the end of 2027 [[EX-029]]. Binance and Bybit date plans for their connections and platform, and KuCoin tested a hybrid key exchange; these are shown under TLS transport [[EX-002]] [[EX-009]] [[EX-019]]. OKX, Kraken and Coinbase state an intention for their own systems without a scheme or date [[EX-004]] [[EX-023]] [[EX-030]].",
+      "text": "4 of the 19 exchanges here have published a post-quantum plan for their own keys that names a scheme, component or date: Bitget for its key backups, {{mpc}} key shards and recovery keys by the end of 2027 [[EX-029]], Bybit for its platform by the end of Q3 2027 [[EX-009]], Binance for its systems by early January 2027 [[EX-002]], and Coinbase, whose vaults are being upgraded [[EX-030]] and whose company-wide key system, CoreKMS, is to get a post-quantum version (its plan and source are on Coinbase's custody row). None of these dates covers post-quantum signing on chain, which waits for each blockchain. KuCoin tested a hybrid key exchange, shown under TLS transport [[EX-019]]; OKX and Kraken state an intention for their own systems without a scheme or date [[EX-004]] [[EX-023]].",
       "refs": [
         "EX-029",
-        "EX-002",
         "EX-009",
+        "EX-002",
+        "EX-030",
         "EX-019",
         "EX-004",
-        "EX-023",
-        "EX-030"
+        "EX-023"
       ]
     },
     {
@@ -872,14 +880,14 @@
       ]
     },
     {
-      "text": "An exchange can make its own systems post-quantum. Its wallets can sign post-quantum only when each blockchain accepts such signatures. Neither Binance's nor Bybit's dates cover that step [[EX-002]] [[EX-009]].",
+      "text": "An exchange can make its own systems post-quantum. Its wallets can sign post-quantum only when each blockchain accepts such signatures, natively or through an account contract that checks them, with no classical key left able to move the funds. Neither Binance's nor Bybit's dates cover that step [[EX-002]] [[EX-009]].",
       "refs": [
         "EX-002",
         "EX-009"
       ]
     },
     {
-      "text": "Exchange wallets can hold large balances at addresses whose public keys are already public, from a past spend, reuse or a signed proof of reserves. Binance, Upbit and Bybit say they move funds to new addresses or reduce public-key exposure [[EX-003]] [[EX-025]] [[EX-009]]. This page does not check which exchange wallets are exposed.",
+      "text": "Exchange wallets can hold large balances at addresses whose public keys are already public, from a past spend, reuse, a signed proof of reserves, or a Taproot output, which shows its key from the start. Binance, Upbit and Bybit say they move funds to new addresses or reduce public-key exposure [[EX-003]] [[EX-025]] [[EX-009]]. This page does not check which exchange wallets are exposed.",
       "refs": [
         "EX-003",
         "EX-025",
@@ -901,5 +909,14 @@
         "EX-009"
       ]
     }
-  ]
+  ],
+  "see_also": {
+    "text": "Coinbase's CoreKMS plan, counted in the first gap, is on its custody row, with its source:",
+    "links": [
+      {
+        "category": "custody",
+        "entry": "coinbase-custody"
+      }
+    ]
+  }
 }

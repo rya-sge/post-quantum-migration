@@ -60,9 +60,14 @@ class GapsN7Test(unittest.TestCase):
         category = read("categories/enclaves.json")
         rows = {entry["id"]: entry for entry in category["entries"]}
         text = gap(category["gaps"], "Attestation")
-        for row_id in ("aws-nitro-enclaves", "azure-confidential-computing", "intel", "google-confidential-space"):
+        for row_id in ("aws-nitro-enclaves", "azure-confidential-computing", "intel"):
             with self.subTest(row=row_id):
                 self.assertEqual(rows[row_id]["layers"]["keys"]["level"], "none")
+        # Plan #71 P3 (C7, C8): Google's 2028 roadmap names its Confidential Computing offerings, Confidential Space among them.
+        google = rows["google-confidential-space"]["layers"]
+        self.assertEqual(google["keys"]["level"], "planned")
+        self.assertEqual(google["transport"]["level"], "production")
+        self.assertIn("2028", text)
         self.assertEqual(rows["microchip"]["uses"][0]["purpose"], "attestation")
         self.assertIn("(searched 2026-12-11)", text)
 

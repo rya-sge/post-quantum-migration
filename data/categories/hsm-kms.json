@@ -590,7 +590,7 @@
         },
         "transport": {
           "level": "live",
-          "text": "8 Jan 2026: Crypto4A's white paper says two of its QASM modules, the core of the QxHSM, exchange user keys under a session key set up with ECDH P-384 combined with Classic McEliece, authenticated with {{ecdsa}} P-384 and HSS [[CU-147]]. Classic McEliece is not a NIST standard. It covers links between its HSMs, not client connections.",
+          "text": "8 Jan 2026: Crypto4A's white paper says two of its QASM modules, the core of the QxHSM, exchange user keys under a session key set up with a combination of ECDH P-384 and Classic McEliece, authenticated with {{ecdsa}} P-384 and HSS; Crypto4A does not say whether both signatures must verify [[CU-147]]. Crypto4A calls this a proprietary design, chosen before FIPS 203 because Classic McEliece is a conservative code-based KEM, which Germany's BSI also recommends; it is not a NIST standard [[CU-147]]. It covers links between its HSMs, not client connections.",
           "short": "White paper (Jan 2026): HSM-to-HSM key exchange combines ECDH P-384 with Classic McEliece; not client links.",
           "refs": [
             "CU-147"
@@ -964,7 +964,7 @@
         },
         "transport": {
           "level": "live",
-          "text": "Jul 2026: IBM's z17 Redbook says the Trusted Key Entry (TKE) workstation now uses quantum-safe algorithms selected by NIST to authenticate Crypto Express8S cards, verify their replies and protect key parts in flight for CCA; it names no algorithm [[CU-148]]. It covers the TKE-to-card administration link.",
+          "text": "Jul 2026: IBM's z17 Redbook says the Trusted Key Entry (TKE) workstation now uses quantum-safe algorithms selected by NIST to authenticate Crypto Express8S cards, verify their replies and protect key parts in flight for CCA; it names no algorithm [[CU-148]]. IBM does not say whether a key exchange or another mechanism protects the key parts. It covers the TKE-to-card administration link.",
           "short": "Jul 2026: TKE workstation protects key parts in flight to Crypto Express8S with quantum-safe algorithms, none named.",
           "refs": [
             "CU-148"
