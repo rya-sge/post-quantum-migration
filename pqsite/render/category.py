@@ -9,6 +9,7 @@ from ..sitedata import (
     TABLE_FILTERS, CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED,
     VENDOR_LINK_CATEGORIES, MarketRank, Site,
 )
+from . import charts
 from .base import (
     PageContext, esc, table_scroll, external_link, item_html, legend_line, page, plain_text, prose, ref_list, ref_marker, status_badge, text, text_with_refs,
     time_tag,
@@ -66,6 +67,7 @@ def _category_page(category_id: str, site: Site) -> str:
         legend_line(ctx, provider=bool(category.get("provider"))),
         _legend_note(category, site, ctx),
         _level_summary(category, ctx),
+        overview(category, category.get("entries", []), site, ctx),
         _status_table(category_id, category, site, ctx),
         _stage_note(category, site, ctx),
         _rank_attribution(category_id, site, ctx),
@@ -136,6 +138,68 @@ def _layer_level_counts(entries: list[dict], layer: str) -> list[tuple[str, int]
     shared by the summary line and the overview."""
     levels = [((entry.get("layers") or {}).get(layer) or {}).get("level") for entry in entries]
     return [(level, levels.count(level)) for level in LEGEND if level in levels]
+
+
+OVERVIEW_NOT_COUNTED = "not counted in the level"  # a SECONDARY_LAYERS bar's note (log D163, pq-readability-nav M4)
+TOP_CHAINS_SHOWN = 10
+
+
+def overview(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> str:
+    """The category at a glance, between the summary line and the filter bar (pq-readability-nav#D11, #D12, #D13):
+    a bar per layer of its rows per level, as the table counts them, and, on the ranked chains page, the ten
+    best-ranked chains with their accounts and consensus levels. The summary line stays its text equivalent (log D148)."""
+    bars = [_layer_bar(rows, layer) for layer in category.get("layers", [])]
+    chart = charts.stacked_chart(f"Rows per level in each layer of {category.get('title', '')}", bars, "rows")
+    if not chart:
+        return ""
+    return f'<figure class="overview">{chart}{_top_chains(rows, _market_rank(category.get("id", ""), site))}</figure>'
+
+
+def _layer_bar(rows: list[dict], layer: str) -> charts.Bar:
+    """One layer's bar: a segment per level present, then the rows with no cell for this layer."""
+    counts = _layer_level_counts(rows, layer)
+    not_recorded = len(rows) - sum(count for _, count in counts)
+    segments = [charts.Segment(level, count, LEGEND[level].word) for level, count in counts]
+    if not_recorded:
+        segments.append(charts.Segment("not-recorded", not_recorded, "not recorded"))
+    return charts.Bar(label=_layer_label(layer), segments=segments,
+                      note=OVERVIEW_NOT_COUNTED if layer in SECONDARY_LAYERS else None)
+
+
+def _top_chains(rows: list[dict], market_rank: MarketRank | None) -> str:
+    """The ten best-ranked chain rows, each with its rank and its accounts and consensus levels (#D11); left out with
+    no rank file (§6). The caption says how the "Top 10" button differs, its N counted with the button's own test."""
+    if market_rank is None:
+        return ""
+    ranked = sorted(
+        ((market_rank.by_entry[row.get("id", "")], row) for row in rows if row.get("id", "") in market_rank.by_entry),
+        key=lambda pair: pair[0],
+    )
+    if not ranked:
+        return ""
+    in_top10 = sum(_in_market_top10(rank) for rank, _ in ranked)
+    items = "".join(
+        f'<li><span class="top-chains-rank">#{rank}</span> <a href="#row-{esc(row.get("id", ""))}">'
+        f'{esc(row.get("name", row.get("id", "")))}</a>: {_top_chain_levels(row)}</li>'
+        for rank, row in ranked[:TOP_CHAINS_SHOWN]
+    )
+    caption = (
+        f'The ten best-ranked chains by market cap ({esc(market_rank.source)}, {time_tag(market_rank.as_of)}); '
+        f'{external_link(CMC_ATTRIBUTION_URL, "Data provided by CoinMarketCap.com")}. '
+        f'The Top 10 button shows rank 10 or better ({in_top10} chains today); this list shows the ten best-ranked chains. '
+        f'Market rank says nothing about post-quantum readiness.'
+    )
+    return f'<figure class="top-chains-figure"><figcaption>{caption}</figcaption><ol class="top-chains">{items}</ol></figure>'
+
+
+def _top_chain_levels(row: dict) -> str:
+    cells = row.get("layers") or {}
+    shown = []
+    for layer in ("accounts", "consensus"):
+        level = (cells.get(layer) or {}).get("level")
+        badge = status_badge(level) if level else '<span class="muted">not recorded</span>'
+        shown.append(f"{esc(_layer_label(layer))} {badge}")
+    return ", ".join(shown)
 
 
 def _counted_badge(level: str, count: int) -> str:

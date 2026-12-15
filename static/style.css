@@ -364,3 +364,11 @@ figure.chart figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; max-width: 4
   .chart-item { grid-template-columns: minmax(0, 1fr); }
   .chart-numbers { grid-column: 1; }
 }
+/* T6: the category overview (pq-readability-nav#D11-D13): the layer bars, then on Blockchains the ten best-ranked chains. */
+figure.overview { margin: 1rem 0 1.5rem; }
+figure.overview figure.chart { margin: 0 0 1rem; }
+figure.top-chains-figure { margin: 0; }
+figure.top-chains-figure figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; max-width: 48rem; }
+.top-chains { margin: 0; padding-left: 0; list-style: none; columns: 2 22rem; column-gap: 1.5rem; }
+.top-chains li { padding: 0.25rem 0; border-top: 1px solid var(--border); break-inside: avoid; font-size: 0.9rem; }
+.top-chains-rank { font-weight: 600; font-variant-numeric: tabular-nums; }
