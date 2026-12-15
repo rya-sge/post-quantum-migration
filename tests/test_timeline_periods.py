@@ -18,7 +18,7 @@ H3_ID = re.compile(r'<h3 id="([^"]+)">([^<]*)</h3>')
 
 
 def event(date: str) -> dict:
-    return {"date": date, "who": "NSA", "what": f"Event of {date}", "refs": ["TL-001"], "categories": []}
+    return {"date": date, "who": "NSA", "what": f"Event of {date}", "refs": ["TL-001"], "categories": [], "topic": "government"}
 
 
 class TimelineFixtureCase(SiteDataCase):

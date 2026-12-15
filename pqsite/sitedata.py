@@ -1106,9 +1106,10 @@ def _check_timeline(site: Site) -> list[Problem]:
             problems.append(error(where, fault))
         elif when >= "2025" and len(when) == 4:
             problems.append(error(where, f"a date from 2025 on needs at least a month (the page groups by month): {when!r}"))
-        # Optional until every event carries a topic, then required (pq-readability-nav#D15, T7).
-        if isinstance(item, dict) and "topic" in item and item["topic"] not in TIMELINE_TOPICS:
-            problems.append(error(where, f"topic {item['topic']!r} is not one of {', '.join(TIMELINE_TOPICS)}"))
+        # Every event carries one topic, by what is published (pq-readability-nav#D15).
+        if isinstance(item, dict) and item.get("topic") not in TIMELINE_TOPICS:
+            problems.append(error(where, f"topic {item.get('topic')!r} is not one of {', '.join(TIMELINE_TOPICS)}"
+                                         f" (event {item.get('date')!r}, {item.get('who')!r})"))
     return problems
 
 
@@ -1175,9 +1176,11 @@ STANDARDS_TIMELINE_STATES = ("done", "planned")
 STD_REF_PREFIX = "std:"
 
 
-def _check_standards_timeline(site: Site) -> list[Problem]:
+def _check_standards_timeline(site: Site, today: date | None = None) -> list[Problem]:
     """data/standards-timeline.json, when present (pq-readability-nav#D21): each item an ISO date, a text, refs that are
-    `std:` ids of data/standards.json, and a state of done or planned. No file, no strip, nothing checked."""
+    `std:` ids of data/standards.json, and a state of done or planned; a `done` item dated after the build's day is
+    refused (a future date stated as done, pq-readability-nav M5). No file, no strip, nothing checked."""
+    build_day = (today or date.today()).isoformat()
     problems = []
     for index, item in enumerate(site.standards_timeline):
         where = f"standards-timeline.json#{index}"
@@ -1198,6 +1201,9 @@ def _check_standards_timeline(site: Site) -> list[Problem]:
                                                  and ref[len(STD_REF_PREFIX):] in site.standards)]
         if item.get("state") not in STANDARDS_TIMELINE_STATES:
             problems.append(error(where, f"state {item.get('state')!r} is not one of {', '.join(STANDARDS_TIMELINE_STATES)}"))
+        elif item["state"] == "done" and not fault and item["date"] > build_day[:len(item["date"])]:
+            # A partial date is compared at its own precision: "2026-12" is not after 15 December 2026.
+            problems.append(error(where, f"dated {item['date']!r}, after today ({build_day}), yet marked done; a future date is planned"))
     return problems
 
 

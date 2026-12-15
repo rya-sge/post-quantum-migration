@@ -67,7 +67,7 @@ def minimal_data_files() -> dict[str, object]:
              "sizes": {}, "summary": "", "refs": [], "security_searched": "2026-12-11"},
         ],
         "terms.json": [{"id": "ml-dsa", "term": "ML-DSA", "short": "A lattice signature.", "long": "", "related": [], "refs": []}],
-        "timeline.json": [{"date": "2026-12-02", "who": "NSA", "what": "Advisory", "refs": ["TL-001"], "categories": ["chains"]}],
+        "timeline.json": [{"date": "2026-12-02", "who": "NSA", "what": "Advisory", "refs": ["TL-001"], "categories": ["chains"], "topic": "government"}],
         "guidance.json": [{"id": "nist", "authority": "NIST", "country": "US",
                            "latest": {"text": "Statement", "date": "2026-12-03", "refs": ["TL-001"]},
                            "algorithms": "ML-DSA", "hybrid": "Allowed", "deadlines": "2035", "links": []}],
