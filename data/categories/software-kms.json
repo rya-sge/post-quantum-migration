@@ -344,8 +344,9 @@
         },
         "transport": {
           "level": "none",
-          "text": "Keyfactor's post-quantum page covers no post-quantum key exchange or server authentication for EJBCA's own TLS listeners (searched 2026-12-13)",
-          "refs": []
+          "text": "Keyfactor's post-quantum page covers no post-quantum key exchange or server authentication for EJBCA's own TLS listeners [[KM-027]]. No post-quantum key exchange documented on its own pages (searched 2026-12-13)",
+          "short": "No post-quantum key exchange documented for EJBCA's own TLS listeners (searched 2026-12-13).",
+          "refs": ["KM-027"]
         }
       },
       "schemes": [
