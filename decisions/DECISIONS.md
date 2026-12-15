@@ -26,6 +26,7 @@ Each entry says who decided:
   - [D70 — Repository renamed post-quantum-migration (2026-12-11)](#d70--repository-renamed-post-quantum-migration-2026-12-11)
   - [D127 — Five Guidance rows: Singapore, China, US federal, international (2026-12-14)](#d127--five-guidance-rows-singapore-china-us-federal-international-2026-12-14)
   - [D128 — New bridge families: Bitcoin, committee, IBC and zk-rollup bridges (2026-12-14)](#d128--new-bridge-families-bitcoin-committee-ibc-and-zk-rollup-bridges-2026-12-14)
+  - [D174 — Terms of use page, licences and the "Glossary" name (2026-12-15)](#d174--terms-of-use-page-licences-and-the-glossary-name-2026-12-15)
 - [Levels and criteria](#levels-and-criteria)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
@@ -43,14 +44,21 @@ Each entry says who decided:
   - [D79 — Level answers to the first external review (2026-12-12)](#d79--level-answers-to-the-first-external-review-2026-12-12)
   - [D80 — Partial split into Partly live and Testing (2026-12-13)](#d80--partial-split-into-partly-live-and-testing-2026-12-13)
   - [D81 — Production needs real use; opt-in is enough (2026-12-13)](#d81--production-needs-real-use-opt-in-is-enough-2026-12-13)
+  - [D122 — Four levels settled after the expert review (2026-12-13)](#d122--four-levels-settled-after-the-expert-review-2026-12-13)
+  - [D123 — How "Dilithium" maps to ML-DSA (2026-12-13)](#d123--how-dilithium-maps-to-ml-dsa-2026-12-13)
+  - [D124 — Review points not applied (2026-12-13)](#d124--review-points-not-applied-2026-12-13)
+  - [D126 — Levels for smallstep, Slush and Liquid consensus (2026-12-13)](#d126--levels-for-smallstep-slush-and-liquid-consensus-2026-12-13)
   - [D129 — Guidance deadlines say required, proposed or encouraged (2026-12-14)](#d129--guidance-deadlines-say-required-proposed-or-encouraged-2026-12-14)
   - [D130 — What a bridge's "today" column lists (2026-12-14)](#d130--what-a-bridges-today-column-lists-2026-12-14)
   - [D131 — BN254 only after the verifier is read on chain (2026-12-14)](#d131--bn254-only-after-the-verifier-is-read-on-chain-2026-12-14)
   - [D132 — Levels of the new bridge rows (2026-12-14)](#d132--levels-of-the-new-bridge-rows-2026-12-14)
   - [D145 — Taurus's infrastructure cell goes from partly live to planned (2026-12-14)](#d145--tauruss-infrastructure-cell-goes-from-partly-live-to-planned-2026-12-14)
+  - [D163 — Provider pages: Keys, Chain support and TLS transport (2026-12-15)](#d163--provider-pages-keys-chain-support-and-tls-transport-2026-12-15)
+  - [D164 — Level changes picked after the expert review (2026-12-15)](#d164--level-changes-picked-after-the-expert-review-2026-12-15)
   - [D170 — A vendor's demonstration stays below a customer pilot; Taurus at testing (2026-12-15)](#d170--a-vendors-demonstration-stays-below-a-customer-pilot-taurus-at-testing-2026-12-15)
   - [D171 — Solana stays planned after its 14 December update (2026-12-15)](#d171--solana-stays-planned-after-its-14-december-update-2026-12-15)
   - [D172 — Arc, Circle and CCTP keep their levels after Circle's 14 December targets (2026-12-15)](#d172--arc-circle-and-cctp-keep-their-levels-after-circles-14-december-targets-2026-12-15)
+  - [D175 — "Ready for users": a cited checklist beside the level (2026-12-15)](#d175--ready-for-users-a-cited-checklist-beside-the-level-2026-12-15)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -65,12 +73,20 @@ Each entry says who decided:
   - [D57 — Other trackers listed, not used as sources (2026-12-11)](#d57--other-trackers-listed-not-used-as-sources-2026-12-11)
   - [D59 — The current classical scheme is cited (2026-12-11)](#d59--the-current-classical-scheme-is-cited-2026-12-11)
   - [D63 — Rows from the project's own sources, not aggregators (2026-12-12)](#d63--rows-from-the-projects-own-sources-not-aggregators-2026-12-12)
+  - [D120 — Code references point to a commit, with lines (2026-12-13)](#d120--code-references-point-to-a-commit-with-lines-2026-12-13)
   - [D133 — On-chain reads as sources (2026-12-14)](#d133--on-chain-reads-as-sources-2026-12-14)
   - [D134 — Singapore's sources (2026-12-14)](#d134--singapores-sources-2026-12-14)
   - [D135 — XDC Innovation Labs is cited by its own name (2026-12-14)](#d135--xdc-innovation-labs-is-cited-by-its-own-name-2026-12-14)
   - [D136 — Ronin's row follows its blog, not its docs (2026-12-14)](#d136--ronins-row-follows-its-blog-not-its-docs-2026-12-14)
   - [D137 — Avalanche Bridge and cbBTC cite their pages as links (2026-12-14)](#d137--avalanche-bridge-and-cbbtc-cite-their-pages-as-links-2026-12-14)
+  - [D146 — ECDLP LIVE on the assumptions page (2026-12-14)](#d146--ecdlp-live-on-the-assumptions-page-2026-12-14)
+  - [D159 — Contract code on Sourcify, values read from a node (2026-12-14)](#d159--contract-code-on-sourcify-values-read-from-a-node-2026-12-14)
+  - [D160 — Review findings partly applied or left out (2026-12-14)](#d160--review-findings-partly-applied-or-left-out-2026-12-14)
+  - [D165 — Expert review of the split and the upgrade paths (2026-12-15)](#d165--expert-review-of-the-split-and-the-upgrade-paths-2026-12-15)
+  - [D166 — Posts on X read through a public mirror (2026-12-15)](#d166--posts-on-x-read-through-a-public-mirror-2026-12-15)
   - [D173 — Circle's whitepaper cited from the PDF itself (2026-12-15)](#d173--circles-whitepaper-cited-from-the-pdf-itself-2026-12-15)
+  - [D176 — A dated strip of standards on the Algorithms page (2026-12-15)](#d176--a-dated-strip-of-standards-on-the-algorithms-page-2026-12-15)
+  - [D177 — Two cryptography reviews in plan #72 (2026-12-15)](#d177--two-cryptography-reviews-in-plan-72-2026-12-15)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -107,10 +123,23 @@ Each entry says who decided:
   - [D116 — Abelian and Aptos rows corrected from their code and proposals (2026-12-13)](#d116--abelian-and-aptos-rows-corrected-from-their-code-and-proposals-2026-12-13)
   - [D110 — RedJubjub and RedPallas join the closed list of algorithms (2026-12-13)](#d110--redjubjub-and-redpallas-join-the-closed-list-of-algorithms-2026-12-13)
   - [D111 — A row with no checked channel leaves the field out (2026-12-13)](#d111--a-row-with-no-checked-channel-leaves-the-field-out-2026-12-13)
+  - [D117 — A Bitcoin layers page (2026-12-13)](#d117--a-bitcoin-layers-page-2026-12-13)
+  - [D118 — Coverage from the second review: 24 chains, six custodians, the admin-keys gap (2026-12-13)](#d118--coverage-from-the-second-review-24-chains-six-custodians-the-admin-keys-gap-2026-12-13)
+  - [D119 — Starknet rows corrected from its code and docs (2026-12-13)](#d119--starknet-rows-corrected-from-its-code-and-docs-2026-12-13)
+  - [D125 — Two rows on Privacy protocols: Seal and the STRK20 pool (2026-12-13)](#d125--two-rows-on-privacy-protocols-seal-and-the-strk20-pool-2026-12-13)
   - [D138 — `ecdsa-p384` joins the closed list of algorithms (2026-12-14)](#d138--ecdsa-p384-joins-the-closed-list-of-algorithms-2026-12-14)
   - [D139 — Base Azul updates three pages together (2026-12-14)](#d139--base-azul-updates-three-pages-together-2026-12-14)
   - [D140 — Lineth's "lattice-based" claim gets a caveat (2026-12-14)](#d140--lineths-lattice-based-claim-gets-a-caveat-2026-12-14)
   - [D141 — Bridge gaps and the admin-keys examples (2026-12-14)](#d141--bridge-gaps-and-the-admin-keys-examples-2026-12-14)
+  - [D153 — Milestones start with their date (2026-12-14)](#d153--milestones-start-with-their-date-2026-12-14)
+  - [D154 — Hardware wallets: coin keys first, eight new devices (2026-12-14)](#d154--hardware-wallets-coin-keys-first-eight-new-devices-2026-12-14)
+  - [D155 — Staking: ten new protocols (2026-12-14)](#d155--staking-ten-new-protocols-2026-12-14)
+  - [D156 — A Wrapped assets page (2026-12-14)](#d156--a-wrapped-assets-page-2026-12-14)
+  - [D157 — Chain rows: Dash, Robinhood Chain and Aster; Dogecoin at research (2026-12-14)](#d157--chain-rows-dash-robinhood-chain-and-aster-dogecoin-at-research-2026-12-14)
+  - [D158 — Q-Proof and the Bitcoin consensus wording (2026-12-14)](#d158--q-proof-and-the-bitcoin-consensus-wording-2026-12-14)
+  - [D167 — Upgrade paths on chain rows (2026-12-15)](#d167--upgrade-paths-on-chain-rows-2026-12-15)
+  - [D168 — Rows and fields left out in plan #71 (2026-12-15)](#d168--rows-and-fields-left-out-in-plan-71-2026-12-15)
+  - [D178 — Four timeline topics, and busy months split by topic (2026-12-15)](#d178--four-timeline-topics-and-busy-months-split-by-topic-2026-12-15)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
@@ -127,6 +156,16 @@ Each entry says who decided:
   - [D95 — An optional theme menu (2026-12-13)](#d95--an-optional-theme-menu-2026-12-13)
   - [D114 — "Show only" buttons above the Blockchains table (2026-12-13)](#d114--show-only-buttons-above-the-blockchains-table-2026-12-13)
   - [D144 — Gaps may hold bullets; long reference links wrap on phones (2026-12-14)](#d144--gaps-may-hold-bullets-long-reference-links-wrap-on-phones-2026-12-14)
+  - [D147 — Short lines on long cells (2026-12-14)](#d147--short-lines-on-long-cells-2026-12-14)
+  - [D148 — Level summary and four colour bands (2026-12-14)](#d148--level-summary-and-four-colour-bands-2026-12-14)
+  - [D149 — Phone cards, a filter box and links back to the table (2026-12-14)](#d149--phone-cards-a-filter-box-and-links-back-to-the-table-2026-12-14)
+  - [D150 — No sticky table header (2026-12-14)](#d150--no-sticky-table-header-2026-12-14)
+  - [D151 — Size charts on the Algorithms page (2026-12-14)](#d151--size-charts-on-the-algorithms-page-2026-12-14)
+  - [D152 — Readability items left out (2026-12-14)](#d152--readability-items-left-out-2026-12-14)
+  - [D162 — Wide tables reachable by keyboard; an accessibility scan before publishing (2026-12-15)](#d162--wide-tables-reachable-by-keyboard-an-accessibility-scan-before-publishing-2026-12-15)
+  - [D179 — A Categories menu, a breadcrumb and a grouped home page (2026-12-15)](#d179--a-categories-menu-a-breadcrumb-and-a-grouped-home-page-2026-12-15)
+  - [D180 — Charts made by the build (2026-12-15)](#d180--charts-made-by-the-build-2026-12-15)
+  - [D181 — A forgiving row filter (2026-12-15)](#d181--a-forgiving-row-filter-2026-12-15)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -142,6 +181,7 @@ Each entry says who decided:
   - [D103 — Ranks built locally, published only inside docs/ (2026-12-10)](#d103--ranks-built-locally-published-only-inside-docs-2026-12-10)
   - [D104 — This decision log (2026-12-13)](#d104--this-decision-log-2026-12-13)
   - [D115 — A sitemap for search engines, written by the build (2026-12-13)](#d115--a-sitemap-for-search-engines-written-by-the-build-2026-12-13)
+  - [D121 — The MPC gap test checks the gap's words, not the levels (2026-12-13)](#d121--the-mpc-gap-test-checks-the-gaps-words-not-the-levels-2026-12-13)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -151,6 +191,9 @@ Each entry says who decided:
   - [D107 — Ship version 2 before version 3 (2026-12-11)](#d107--ship-version-2-before-version-3-2026-12-11)
   - [D142 — Triage before building, two expert reviews after (2026-12-14)](#d142--triage-before-building-two-expert-reviews-after-2026-12-14)
   - [D143 — Commits and test edits in this run (2026-12-14)](#d143--commits-and-test-edits-in-this-run-2026-12-14)
+  - [D161 — Later phases run on fresh seats (2026-12-14)](#d161--later-phases-run-on-fresh-seats-2026-12-14)
+  - [D169 — Plan #71 run: ownership, small fixes and test phase (2026-12-15)](#d169--plan-71-run-ownership-small-fixes-and-test-phase-2026-12-15)
+  - [D182 — Plan #72 run: phases, fresh seats and one rebuild (2026-12-15)](#d182--plan-72-run-phases-fresh-seats-and-one-rebuild-2026-12-15)
 
 <!-- /toc -->
 
@@ -246,6 +289,17 @@ Each entry says who decided:
 - **Decided by:** the maintainer, from the Bridges review's triage (plan D5–D8, D35, D49); the link rule is an assistant default the maintainer accepted with the plan.
 - **Why:** the Bridges review listed these as the largest omissions.
 - **Status:** partly superseded by [D156](#d156--a-wrapped-assets-page-2026-12-14): WBTC and cbBTC moved to Wrapped assets.
+
+### D174 — Terms of use page, licences and the "Glossary" name (2026-12-15)
+
+- **Decision:** a new `terms-of-use.html` page, linked in every footer beside Privacy, gives the licences, a ready citation line, and says there is no warranty and no investment or legal advice.
+  - The code is under MIT, in a `LICENSE` file.
+  - The text and data are under CC BY 4.0. Quotes and names from cited sources stay their owners'.
+  - The citation line names the maintainer's chosen short name and X handle. The page links no repository (D42).
+  - The glossary keeps its URL `terms.html` and its anchors, but is called "Glossary" everywhere, including the "Reading this site" lesson.
+- **Why:** the maintainer asked for a short terms section saying how to cite the site and its author, and for an MIT licence on the repository.
+- **Alternatives considered:** a section on the About page; a new page with the glossary name unchanged; MIT for everything; MIT for the code with the text reserved.
+- **Decided by:** the maintainer (licences, page, citation name); the page's five-part content and the list of places renamed were assistant defaults the maintainer accepted. Plan #72 D2–D5, D25.
 
 ## Levels and criteria
 
@@ -490,6 +544,22 @@ Each entry says who decided:
 - **Decided by:** an assistant default, following both expert reviews (cryptography and smart contracts), reported to the maintainer on 2026-12-15.
 - **Why:** a dated target for a named component is planned ([D56](#d56--how-levels-are-assigned-2026-12-11)); nothing new is live.
 
+### D175 — "Ready for users": a cited checklist beside the level (2026-12-15)
+
+- **Decision:** each chain whose accounts are live or in production gets a "Ready for users" block in its Details, and the accounts cell shows "Ready for users: n of m".
+  - Four criteria: a wallet app, an explorer, a migration path, and an exchange or custodian already on this site.
+  - Each criterion is "yes" or "no" with a source, "not found" with the date searched, or "not needed" for migration on a chain post-quantum from genesis.
+  - n counts the "yes" answers; m leaves out "not needed".
+  - The block says it is not a level, a rating or a recommendation.
+- **Rulings on the evidence:**
+  - A command-line tool is not a wallet: Bittensor's and Sui's wallets are "no", naming the tool.
+  - Bittensor's migration is "no": a prototype is not a path.
+  - Abelian's exchange is "not found", noting that MEXC listed it before.
+  - An explorer that shows the post-quantum account type counts as "yes" (AbelScan, CFSCAN).
+- **Why:** the maintainer chose a strict, end-user view; the plan keeps the checklist beside the levels and changes no level.
+- **Alternatives considered:** lenient criteria; a new table column; a separate section on the page.
+- **Decided by:** the maintainer (the strict criteria and the four rulings); "not needed" and the m count were assistant defaults the maintainer accepted. Plan #72 D17–D19.
+
 ## Sources and citations
 
 ### D82 — Every status cites a source (2026-12-09)
@@ -666,6 +736,25 @@ Each entry says who decided:
 - **Decided by:** the maintainer's rule to cite the best reference ([D84](#d84--cite-the-best-reference-with-alternative-links-2026-12-11)), applied to these two references.
 - **Why:** the reference title said "whitepaper" while the link pointed at the post.
 - **Alternatives considered:** linking the arc.io landing page of the whitepaper; adding the PDF as a new reference and leaving CH-012 and ST-003 on the post.
+
+### D176 — A dated strip of standards on the Algorithms page (2026-12-15)
+
+- **Decision:** `data/standards-timeline.json` lists the standards milestones, each with a date read from the cited document, a text, `std:` references and a state, drawn as a strip on the Algorithms page.
+  - Items: RFC 8391, RFC 8554, SP 800-208, FIPS 203/204/205, HQC's selection, the final IR 8547 with FIPS 206 still in progress, and IR 8547's 2030 and 2035 dates.
+  - NIST and the IRTF only; CNSA 2.0 is left out.
+  - The build refuses an item marked done with a future date, and one marked planned with a past date.
+- **Why:** the maintainer chose a timeline of standards among the graphs.
+- **Decided by:** assistant default, accepted by the maintainer (plan #72 D21); the past-date rule and the item wording from the cryptography review (D177).
+
+### D177 — Two cryptography reviews in plan #72 (2026-12-15)
+
+- **Decision:** the cryptography expert read the checklist notes before they were built, then the strip and the nine blocks as written.
+  - First review: 12 sentences corrected, no state changed. For example, Cellframe's scheme is pre-standard Dilithium, and an account is not called post-quantum while a classical key can still sign.
+  - Second review: 8 of 10 findings applied. The main one: FIPS 206 had been dated with the month IR 8547 was published, so the item now records IR 8547's publication and says it gives no date for FIPS 206.
+  - Not applied: RFC 8554's April 2019 was checked and kept.
+  - Left for the next plan: whether Quantus's "ML-DSA-65" is FIPS 204 or older Dilithium; no stored code settles it.
+- **Why:** the maintainer's standing rule that cryptographic claims go through the expert.
+- **Decided by:** assistant, under delegated authority. Plan #72 D23.
 
 ## Data and categories
 
@@ -1026,6 +1115,16 @@ Each entry says who decided:
 - **Decided by:** the maintainer for Coinbase ("Point to the custody row"); the rest are assistant defaults under the plan.
 - **Why:** each row needs its own primary source, and a fact is stated in one row only.
 
+### D178 — Four timeline topics, and busy months split by topic (2026-12-15)
+
+- **Decision:** every timeline event carries one of four topics, shown as a word after its date: Research & standards, Governments & agencies, Blockchains, Companies & products.
+  - The rule is what is published, not who publishes it: a paper, a hardware result, or a standard or guideline from a standards body is research, whoever publishes it. A policy, mandate or advisory is government.
+  - A month with more than 15 events is split under one heading per topic, with a jump line; old anchors stay.
+  - The build refuses an event without a topic.
+- **Why:** December 2026 held 51 of 179 events under one heading, and the maintainer asked for it to read better.
+- **Alternatives considered:** split by week; a topic filter with no split; three topics; the site's categories as topics.
+- **Decided by:** the maintainer (the four topics and the rule); the threshold of 15 was an assistant default the maintainer accepted. Plan #72 D15, D16.
+
 ## Design, accessibility and theme
 
 ### D92 — A status is a shape and a word, never colour alone (2026-12-09)
@@ -1182,6 +1281,32 @@ Each entry says who decided:
   - `label-content-name-mismatch`: the "?" help buttons, named "What is …?"; the visible "?" is a symbol, and the name states its purpose.
 - **Decided by:** the maintainer asked for the scan and for relevant, feasible findings to be applied (2026-12-15); the fix and the two leave-outs are assistant defaults for the maintainer to review.
 - **Why:** reaching scrolling content by keyboard is WCAG 2.1.1 (Keyboard); a scan of every page catches such issues before readers meet them.
+
+### D179 — A Categories menu, a breadcrumb and a grouped home page (2026-12-15)
+
+- **Decision:** the header gets a "Categories" menu listing the 19 categories under five sections; it is a `<details>` element and needs no script.
+  - Category pages get a breadcrumb (Status › section › category) and an "In this section" line.
+  - The home table is grouped by the same five sections.
+  - The menu, breadcrumb and siblings use the short category names, as the existing nav does.
+- **Why:** the header listed the 19 categories in one flat row, with no grouping anywhere.
+- **Alternatives considered:** five labelled rows, always open; the home page and a breadcrumb only.
+- **Decided by:** the maintainer (the menu, the five sections); the breadcrumb target and the short names were assistant defaults the maintainer accepted. Plan #72 D6–D8.
+
+### D180 — Charts made by the build (2026-12-15)
+
+- **Decision:** charts are inline SVG written by the build: the numbers are always in the text, the SVG is hidden from screen readers, and each level has a pattern as well as a colour.
+  - The home page has one bar per category; each category page an overview of its layers; the timeline a count of events per month from January 2025; the Algorithms page the standards strip (D176).
+  - The Blockchains overview lists the ten best-ranked chains, with a line saying market rank says nothing about post-quantum readiness.
+  - The overview says a TLS transport layer is "not counted in the level"; the existing legends keep "not counted in the row's summary". The two say the same rule in two places, and the legends' text is pinned by tests (D163).
+- **Why:** the maintainer asked for graphs where they make a page easier to read; the plan allows no new script file and no chart library.
+- **Decided by:** the maintainer (which graphs); the chart module and its rules were assistant defaults the maintainer accepted; the two wordings kept by the assistant under delegated authority. Plan #72 D9–D13, D20, D22.
+
+### D181 — A forgiving row filter (2026-12-15)
+
+- **Decision:** the row filter ignores case, accents and punctuation inside a word, so "mldsa", "ML DSA" and "ml-dsa" find the rows naming ML-DSA. The page and the script fold the text the same way.
+- **Why:** the filter did not find "mldsa" for "ML-DSA".
+- **Alternatives considered:** folding plus more text searched; fuzzy matching.
+- **Decided by:** the maintainer. Plan #72 D14.
 
 ## Privacy and security of the site
 
@@ -1350,3 +1475,13 @@ Each entry says who decided:
 - Seats changed tests only for counts and fixtures before the test phase. One test edit followed the maintainer's level pick and kept its strength (Google Confidential Space).
 - **Decided by:** assistant defaults the maintainer accepted (plan #71 D19, D23).
 - **Why:** not recorded.
+
+### D182 — Plan #72 run: phases, fresh seats and one rebuild (2026-12-15)
+
+- **Decision:** plan #72 ran as four phases of four seats each: groundwork, features, tests, then a validator alone.
+  - Each phase joined fresh seats from the branch's tip.
+  - Tests were written in their own phase, after the features.
+  - The orchestrator made small fixes itself.
+  - The run branch has no merge commit, and `docs/` is rebuilt once, as the last commit before the validator, so the maintainer's re-sign keeps it.
+- **Why:** the 2026-12-15 re-sign of plan #71 dropped a merge's rebuild.
+- **Decided by:** assistant default, accepted by the maintainer (plan #72 D24); the maintainer let the run go from the tests to the validator without a stop.
