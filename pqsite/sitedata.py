@@ -40,6 +40,33 @@ CATEGORY_TITLES: dict[str, str] = {
     "enclaves": "Secure enclaves & secure elements",  # pq-roadmap-site-v3#D48
 }
 
+# The five sections the categories are grouped in, in display order: (section id, title, category ids in menu order)
+# (pq-readability-nav#D6). Every category of CATEGORY_TITLES is in exactly one section, checked at build time.
+CATEGORY_SECTIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("networks", "Networks", ("chains", "bitcoin-layers", "rollup-proofs", "permissioned-ledgers", "privacy-protocols")),
+    ("cross-chain", "Cross-chain & data", ("bridges", "oracles")),
+    ("assets", "Assets & staking", ("stablecoins", "wrapped-assets", "staking")),
+    ("wallets", "Wallets", ("hardware-wallets", "software-wallets", "smart-wallets")),
+    ("custody-keys", "Custody, keys & exchanges", ("custody", "mpc-wallets", "hsm-kms", "software-kms", "enclaves", "exchanges")),
+)
+
+
+def section_of(category: str) -> tuple[str, str]:
+    """The (section id, section title) a category is listed under; KeyError for a category in no section."""
+    for section_id, title, categories in CATEGORY_SECTIONS:
+        if category in categories:
+            return section_id, title
+    raise KeyError(f"category {category!r} is in no section of CATEGORY_SECTIONS")
+
+
+# The topic of a timeline event, by what is published, in display order (pq-readability-nav#D15).
+TIMELINE_TOPICS: dict[str, str] = {
+    "research": "Research & standards",
+    "government": "Governments & agencies",
+    "chains": "Blockchains",
+    "companies": "Companies & products",
+}
+
 # Reference file name -> the id prefix its entries carry.
 REFERENCE_PREFIXES: dict[str, str] = {
     "chains": "CH",
@@ -269,17 +296,21 @@ class Site:
     quantum: dict = field(default_factory=dict)  # data/quantum.json (pq-roadmap-site-v3#D34); {} when missing
     assumptions: dict = field(default_factory=dict)  # {as_of, intro, note, rows}, pq-roadmap-site-v3#D29
     diagrams: dict[str, dict] = field(default_factory=dict)  # data/diagrams.json by id (v3.1 diagrams)
+    # data/standards-timeline.json, the dated standards milestones (pq-readability-nav#D21); [] when the file is absent
+    standards_timeline: list[dict] = field(default_factory=list)
     load_problems: list[Problem] = field(default_factory=list, repr=False)
 
     def validate(self) -> list[Problem]:
         problems = list(self.load_problems)
         problems += _check_reference_entries(self)
+        problems += check_category_sections(CATEGORY_SECTIONS, CATEGORY_TITLES)
         problems += _check_categories(self)
         problems += _check_gap_texts(self)
         problems += _check_timeline(self)
         problems += _check_citations(self)
         problems += _check_algorithms(self)
         problems += _check_standards(self)
+        problems += _check_standards_timeline(self)
         problems += _check_families(self)
         problems += _check_terms(self)
         problems += _check_quantum(self)
@@ -358,6 +389,7 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
         quantum=reader.read("quantum.json", dict, missing_is=None) or {},
         assumptions=reader.read("assumptions.json", dict) or {},
         diagrams=_by_id(reader.read("diagrams.json", list, missing_is=None) or [], "diagrams.json", reader.problems),
+        standards_timeline=reader.read("standards-timeline.json", list, missing_is=None) or [],
     )
     site.load_problems = reader.problems + lesson_problems + rank_problems
     return site
@@ -540,6 +572,19 @@ def _check_also(ref: dict, where: str) -> list[Problem]:
     return problems
 
 
+def check_category_sections(sections: tuple[tuple[str, str, tuple[str, ...]], ...],
+                            categories: dict[str, str]) -> list[Problem]:
+    """Each category in exactly one section, and no section naming an unknown category (pq-readability-nav#D6):
+    a category in no section would vanish from the Categories menu."""
+    where = "sitedata.CATEGORY_SECTIONS"
+    listed = [category for _, _, members in sections for category in members]
+    problems = [error(where, f"category {category!r} is in {listed.count(category)} sections; each category is in exactly one")
+                for category in categories if listed.count(category) != 1]
+    problems += [error(where, f"section lists {category!r}, which is not a category of CATEGORY_TITLES")
+                 for category in dict.fromkeys(listed) if category not in categories]
+    return problems
+
+
 def _check_categories(site: Site) -> list[Problem]:
     problems = []
     for category_id, category in site.categories.items():
@@ -560,6 +605,7 @@ def _check_categories(site: Site) -> list[Problem]:
                 problems.append(error(entry_where, "entry id repeated in this category"))
             seen_ids.add(entry.get("id"))
             problems += _check_entry(entry, layers, entry_where, site)
+            problems += _check_ready(entry, category_id, entry_where)
         problems += _check_see_also(category.get("see_also"), where, site)
         problems += _check_rollup_stages(category, where)
         for filter_id in category.get("filters", []):
@@ -696,6 +742,59 @@ def _check_path(entry: dict, layers: list[str], where: str) -> list[Problem]:
         problems.append(error(where, f"old_keys {OLD_KEYS_NOT_STATED!r} takes no refs"))
     elif old_keys["text"] != OLD_KEYS_NOT_STATED and not old_keys.get("refs"):
         problems.append(error(where, "old_keys text must cite at least one reference"))
+    return problems
+
+
+# "Ready for users" (pq-readability-nav#D17, #D18): a cited four-point checklist beside the levels, never one.
+READY_CATEGORIES = frozenset({"chains"})
+READY_ACCOUNT_LEVELS = frozenset({"live", "production"})
+READY_CRITERIA = ("wallet", "explorer", "migration", "custody")
+# Each state and the key it needs besides `text`; `not-needed` is allowed for READY_NOT_NEEDED_CRITERIA only.
+READY_STATE_NEEDS = {"yes": "refs", "no": "refs", "not-found": "searched", "not-needed": ""}
+READY_NOT_NEEDED_CRITERIA = frozenset({"migration"})
+
+
+def _check_ready(entry: dict, category_id: str, where: str) -> list[Problem]:
+    """A row's optional `ready` block: only on a chain row whose accounts level is live or production; the four
+    criteria, each with a state and a text; `yes` and `no` cite references, `not-found` gives its searched date.
+    Whether each ref id resolves is checked with every other citation, in `_check_citations`."""
+    if "ready" not in entry:
+        return []
+    if category_id not in READY_CATEGORIES:
+        return [error(where, f"ready on category {category_id!r}: only {', '.join(sorted(READY_CATEGORIES))} rows carry one")]
+    accounts_level = ((entry.get("layers") or {}).get("accounts") or {}).get("level")
+    if accounts_level not in READY_ACCOUNT_LEVELS:
+        return [error(where, f"ready on a row whose accounts level is {accounts_level!r}: only "
+                             f"{' or '.join(sorted(READY_ACCOUNT_LEVELS))} rows carry one")]
+    ready = entry["ready"]
+    if not isinstance(ready, dict):
+        return [error(where, "ready is not an object {as_of, wallet, explorer, migration, custody}")]
+    problems = []
+    if not (isinstance(ready.get("as_of"), str) and FULL_ISO_DATE.match(ready["as_of"])):
+        problems.append(error(where, f"ready as_of is not a YYYY-MM-DD date: {ready.get('as_of')!r}"))
+    problems += [error(where, f"ready key {key!r} is not as_of or one of {', '.join(READY_CRITERIA)}")
+                 for key in ready if key != "as_of" and key not in READY_CRITERIA]
+    for criterion in READY_CRITERIA:
+        problems += _check_ready_criterion(ready.get(criterion), criterion, f"{where} ready {criterion}")
+    return problems
+
+
+def _check_ready_criterion(criterion: object, name: str, where: str) -> list[Problem]:
+    if not isinstance(criterion, dict):
+        return [error(where, "missing, or not an object {state, text, refs | searched}")]
+    state = criterion.get("state")
+    if state not in READY_STATE_NEEDS:
+        return [error(where, f"state {state!r} is not one of {', '.join(READY_STATE_NEEDS)}")]
+    problems = []
+    if not (isinstance(criterion.get("text"), str) and criterion["text"].strip()):
+        problems.append(error(where, "no text"))
+    if state == "not-needed" and name not in READY_NOT_NEEDED_CRITERIA:
+        problems.append(error(where, f"not-needed is allowed for {', '.join(sorted(READY_NOT_NEEDED_CRITERIA))} only"))
+    needed = READY_STATE_NEEDS[state]
+    if needed == "refs" and not (isinstance(criterion.get("refs"), list) and criterion["refs"]):
+        problems.append(error(where, f"{state!r} must cite at least one reference"))
+    if needed == "searched" and not (isinstance(criterion.get("searched"), str) and FULL_ISO_DATE.match(criterion["searched"])):
+        problems.append(error(where, f"not-found needs a searched YYYY-MM-DD date: {criterion.get('searched')!r}"))
     return problems
 
 
@@ -934,6 +1033,10 @@ def _cited_places(site: Site) -> Iterator[tuple[str, object]]:
         yield "assumptions.json", site.assumptions
     for diagram_id, diagram in site.diagrams.items():
         yield f"diagrams.json#{diagram_id}", {key: value for key, value in diagram.items() if key != "placements"}
+    for index, item in enumerate(site.standards_timeline):
+        # Only the text: its refs are std: ids, checked by _check_standards_timeline, not reference ids.
+        if isinstance(item, dict):
+            yield f"standards-timeline.json#{index}", {"text": item.get("text", "")}
 
 
 def _walk(value: object) -> Iterator[tuple[str, object]]:
@@ -1003,6 +1106,9 @@ def _check_timeline(site: Site) -> list[Problem]:
             problems.append(error(where, fault))
         elif when >= "2025" and len(when) == 4:
             problems.append(error(where, f"a date from 2025 on needs at least a month (the page groups by month): {when!r}"))
+        # Optional until every event carries a topic, then required (pq-readability-nav#D15, T7).
+        if isinstance(item, dict) and "topic" in item and item["topic"] not in TIMELINE_TOPICS:
+            problems.append(error(where, f"topic {item['topic']!r} is not one of {', '.join(TIMELINE_TOPICS)}"))
     return problems
 
 
@@ -1062,6 +1168,36 @@ def _check_standards(site: Site) -> list[Problem]:
             problems.append(error(where, "standard without its name or its body"))
         if not _is_web_url(standard.get("url")):
             problems.append(error(where, f"url is not an http(s) URL: {standard.get('url')!r}"))
+    return problems
+
+
+STANDARDS_TIMELINE_STATES = ("done", "planned")
+STD_REF_PREFIX = "std:"
+
+
+def _check_standards_timeline(site: Site) -> list[Problem]:
+    """data/standards-timeline.json, when present (pq-readability-nav#D21): each item an ISO date, a text, refs that are
+    `std:` ids of data/standards.json, and a state of done or planned. No file, no strip, nothing checked."""
+    problems = []
+    for index, item in enumerate(site.standards_timeline):
+        where = f"standards-timeline.json#{index}"
+        if not isinstance(item, dict):
+            problems.append(error(where, "not an object {date, text, refs, state}"))
+            continue
+        fault = iso_date_fault(item.get("date"))
+        if fault:
+            problems.append(error(where, fault))
+        if not (isinstance(item.get("text"), str) and item["text"].strip()):
+            problems.append(error(where, "no text"))
+        refs = item.get("refs")
+        if not (isinstance(refs, list) and refs):
+            problems.append(error(where, f"must cite at least one standard as {STD_REF_PREFIX}<id>"))
+        else:
+            problems += [error(where, f"ref {ref!r} is not {STD_REF_PREFIX}<id> of a standard in standards.json")
+                         for ref in refs if not (isinstance(ref, str) and ref.startswith(STD_REF_PREFIX)
+                                                 and ref[len(STD_REF_PREFIX):] in site.standards)]
+        if item.get("state") not in STANDARDS_TIMELINE_STATES:
+            problems.append(error(where, f"state {item.get('state')!r} is not one of {', '.join(STANDARDS_TIMELINE_STATES)}"))
     return problems
 
 
