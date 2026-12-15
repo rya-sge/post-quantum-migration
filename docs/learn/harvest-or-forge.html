@@ -60,18 +60,18 @@ explains why the order of migration differs between, say, a messaging app and a 
 mostly elliptic-curve key exchange. An attacker who records the whole exchange cannot read it now. With a quantum
 computer, they could later recover the key and read everything.</p>
 
-<p>This is <span class="term">harvest now, decrypt later<button type="button" class="help" popovertarget="t-hndl-1" aria-label="What is Harvest now, decrypt later?">?</button><a class="help-link" href="../terms.html#hndl" aria-label="What is Harvest now, decrypt later?">?</a><span popover id="t-hndl-1" class="help-pop"><strong>Harvest now, decrypt later</strong>: Recording encrypted traffic today to decrypt it once a quantum computer exists; a threat to confidentiality, not to signatures. <a href="../terms.html#hndl">more</a></span></span>. Anything that must stay secret for
+<p>This is <span class="term">harvest now, decrypt later<button type="button" class="help" popovertarget="t-hndl-1" aria-label="What is Harvest now, decrypt later?">?</button><a class="help-link" href="../terms.html#hndl" aria-label="What is Harvest now, decrypt later?">?</a><span popover id="t-hndl-1" class="help-pop"><strong>Harvest now, decrypt later</strong>: Recording encrypted traffic today to decrypt it once a quantum computer exists; a threat to confidentiality, not to signatures. <a href="../terms.html#hndl">More on Harvest now, decrypt later</a></span></span>. Anything that must stay secret for
 ten or twenty years is already at risk, because the recording can happen today.</p>
 
 <p>That is why key exchange moved first. Standards bodies tell organisations to protect long-lived secrets early
-<sup class="ref"><a href="#ref-GU-013" aria-label="Reference 1">[1]</a></sup>, and much of the web already uses a <span class="term">KEM<button type="button" class="help" popovertarget="t-kem-2" aria-label="What is KEM?">?</button><a class="help-link" href="../terms.html#kem" aria-label="What is KEM?">?</a><span popover id="t-kem-2" class="help-pop"><strong>KEM</strong>: A key-encapsulation mechanism: a public-key method for two parties to agree on a shared secret key. <a href="../terms.html#kem">more</a></span></span>, ML-KEM, alongside the classical exchange: Cloudflare reported
+<sup class="ref"><a href="#ref-GU-013" aria-label="Reference 1">[1]</a></sup>, and much of the web already uses a <span class="term">KEM<button type="button" class="help" popovertarget="t-kem-2" aria-label="What is KEM?">?</button><a class="help-link" href="../terms.html#kem" aria-label="What is KEM?">?</a><span popover id="t-kem-2" class="help-pop"><strong>KEM</strong>: A key-encapsulation mechanism: a public-key method for two parties to agree on a shared secret key. <a href="../terms.html#kem">More on KEM</a></span></span>, ML-KEM, alongside the classical exchange: Cloudflare reported
 that about 73% of human traffic reaching it was post-quantum encrypted by December 2026 <sup class="ref"><a href="#ref-TL-008" aria-label="Reference 3">[3]</a></sup>.</p>
 
 <p>How TLS 1.3 combines the two exchanges is drawn on the ML-KEM page: <a href="../algorithms/ml-kem.html#fig-hybrid-key-exchange-x25519-mlkem768">hybrid key exchange, X25519 + ML-KEM-768</a>.</p>
 
 <h2>Forgery: a threat to authority</h2>
 
-<p>A <span class="term">digital signature<button type="button" class="help" popovertarget="t-digital-signature-3" aria-label="What is Digital signature?">?</button><a class="help-link" href="../terms.html#digital-signature" aria-label="What is Digital signature?">?</a><span popover id="t-digital-signature-3" class="help-pop"><strong>Digital signature</strong>: A value made with a private key that anyone can check with the matching public key, proving who approved a message. <a href="../terms.html#digital-signature">more</a></span></span> does not hide anything. It proves who approved a message: this transaction, this block, this
+<p>A <span class="term">digital signature<button type="button" class="help" popovertarget="t-digital-signature-3" aria-label="What is Digital signature?">?</button><a class="help-link" href="../terms.html#digital-signature" aria-label="What is Digital signature?">?</a><span popover id="t-digital-signature-3" class="help-pop"><strong>Digital signature</strong>: A value made with a private key that anyone can check with the matching public key, proving who approved a message. <a href="../terms.html#digital-signature">More on Digital signature</a></span></span> does not hide anything. It proves who approved a message: this transaction, this block, this
 price. A quantum attacker who derives a private key from its public key can sign as the owner.</p>
 
 <p>Unlike decryption,
@@ -93,7 +93,7 @@ attacker's input is already collected.</li>
 </ul>
 
 <p>In that sense blockchains face their own version of "harvest now": the exposed public keys are harvested today, and
-the theft happens on the day a <span class="term">CRQC<button type="button" class="help" popovertarget="t-crqc-4" aria-label="What is CRQC?">?</button><a class="help-link" href="../terms.html#crqc" aria-label="What is CRQC?">?</a><span popover id="t-crqc-4" class="help-pop"><strong>CRQC</strong>: A cryptographically relevant quantum computer: one large and reliable enough to break today&#x27;s public-key cryptography. <a href="../terms.html#crqc">more</a></span></span> arrives. The defence is to move value under post-quantum signatures before
+the theft happens on the day a <span class="term">CRQC<button type="button" class="help" popovertarget="t-crqc-4" aria-label="What is CRQC?">?</button><a class="help-link" href="../terms.html#crqc" aria-label="What is CRQC?">?</a><span popover id="t-crqc-4" class="help-pop"><strong>CRQC</strong>: A cryptographically relevant quantum computer: one large and reliable enough to break today&#x27;s public-key cryptography. <a href="../terms.html#crqc">More on CRQC</a></span></span> arrives. The defence is to move value under post-quantum signatures before
 then.</p>
 
 <h2>Where secrecy still matters around a chain</h2>

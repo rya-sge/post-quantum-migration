@@ -39,11 +39,11 @@ key itself: often it shows only a hash of the key, and a hash gives a quantum at
 
 <p>Whether
 your key is exposed therefore depends on how the chain builds its addresses and on how you have used yours. This is
-called <span class="term">public-key exposure<button type="button" class="help" popovertarget="t-public-key-exposure-1" aria-label="What is Public-key exposure?">?</button><a class="help-link" href="../terms.html#public-key-exposure" aria-label="What is Public-key exposure?">?</a><span popover id="t-public-key-exposure-1" class="help-pop"><strong>Public-key exposure</strong>: A public key visible to everyone, for example on chain, which a quantum attacker could use to derive the private key. <a href="../terms.html#public-key-exposure">more</a></span></span>.</p>
+called <span class="term">public-key exposure<button type="button" class="help" popovertarget="t-public-key-exposure-1" aria-label="What is Public-key exposure?">?</button><a class="help-link" href="../terms.html#public-key-exposure" aria-label="What is Public-key exposure?">?</a><span popover id="t-public-key-exposure-1" class="help-pop"><strong>Public-key exposure</strong>: A public key visible to everyone, for example on chain, which a quantum attacker could use to derive the private key. <a href="../terms.html#public-key-exposure">More on Public-key exposure</a></span></span>.</p>
 
 <h2>Bitcoin: it depends on the output type</h2>
 
-<p>Bitcoin uses the <span class="term">UTXO<button type="button" class="help" popovertarget="t-utxo-2" aria-label="What is UTXO?">?</button><a class="help-link" href="../terms.html#utxo" aria-label="What is UTXO?">?</a><span popover id="t-utxo-2" class="help-pop"><strong>UTXO</strong>: An unspent transaction output: the coin model of Bitcoin and similar chains, where each output is locked by a script. <a href="../terms.html#utxo">more</a></span></span> model: coins sit in outputs, each locked by a small script. The script type decides what
+<p>Bitcoin uses the <span class="term">UTXO<button type="button" class="help" popovertarget="t-utxo-2" aria-label="What is UTXO?">?</button><a class="help-link" href="../terms.html#utxo" aria-label="What is UTXO?">?</a><span popover id="t-utxo-2" class="help-pop"><strong>UTXO</strong>: An unspent transaction output: the coin model of Bitcoin and similar chains, where each output is locked by a script. <a href="../terms.html#utxo">More on UTXO</a></span></span> model: coins sit in outputs, each locked by a small script. The script type decides what
 the world can see <sup class="ref"><a href="#ref-LE-003" aria-label="Reference 1">[1]</a></sup>:</p>
 
 <ul>
@@ -52,7 +52,7 @@ output. Those keys are exposed from the moment the coins were created.</li>
 <li><strong>Pay to public key hash (P2PKH)</strong> and its SegWit successor lock coins to a hash of the key. The key
 appears only when the coins are spent. An address used once and emptied reveals nothing that still guards funds; an
 address that receives again after a spend has its key on display.</li>
-<li><strong><span class="term">Taproot<button type="button" class="help" popovertarget="t-taproot-3" aria-label="What is Taproot?">?</button><a class="help-link" href="../terms.html#taproot" aria-label="What is Taproot?">?</a><span popover id="t-taproot-3" class="help-pop"><strong>Taproot</strong>: A Bitcoin upgrade (2021) adding Schnorr signatures and script trees to outputs. <a href="../terms.html#taproot">more</a></span></span> (P2TR)</strong> outputs carry a public key directly, a design choice that makes them compact and
+<li><strong><span class="term">Taproot<button type="button" class="help" popovertarget="t-taproot-3" aria-label="What is Taproot?">?</button><a class="help-link" href="../terms.html#taproot" aria-label="What is Taproot?">?</a><span popover id="t-taproot-3" class="help-pop"><strong>Taproot</strong>: A Bitcoin upgrade (2021) adding Schnorr signatures and script trees to outputs. <a href="../terms.html#taproot">More on Taproot</a></span></span> (P2TR)</strong> outputs carry a public key directly, a design choice that makes them compact and
 private against today's observers <sup class="ref"><a href="#ref-LE-004" aria-label="Reference 2">[2]</a></sup>. Against a quantum attacker, every Taproot output is exposed from the
 start.</li>
 </ul>
@@ -62,7 +62,7 @@ as <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" targ
 
 <h2>Account chains: the first transaction reveals the key</h2>
 
-<p>On Ethereum, an <span class="term">EOA<button type="button" class="help" popovertarget="t-eoa-4" aria-label="What is EOA?">?</button><a class="help-link" href="../terms.html#eoa" aria-label="What is EOA?">?</a><span popover id="t-eoa-4" class="help-pop"><strong>EOA</strong>: An externally owned account: an Ethereum account controlled directly by one private key. <a href="../terms.html#eoa">more</a></span></span> address is derived from a hash of the account's public key <sup class="ref"><a href="#ref-LE-005" aria-label="Reference 4">[4]</a></sup>. Before the account
+<p>On Ethereum, an <span class="term">EOA<button type="button" class="help" popovertarget="t-eoa-4" aria-label="What is EOA?">?</button><a class="help-link" href="../terms.html#eoa" aria-label="What is EOA?">?</a><span popover id="t-eoa-4" class="help-pop"><strong>EOA</strong>: An externally owned account: an Ethereum account controlled directly by one private key. <a href="../terms.html#eoa">More on EOA</a></span></span> address is derived from a hash of the account's public key <sup class="ref"><a href="#ref-LE-005" aria-label="Reference 4">[4]</a></sup>. Before the account
 sends anything, only the hash is known. But an ECDSA signature lets anyone recover the public key that made it, so the
 first outgoing transaction reveals the key for good.</p>
 
@@ -91,7 +91,7 @@ post-quantum signature does that.</p>
 has sent a transaction on an account chain, every Solana account.</li>
 <li>Coins behind an unexposed hash are safer for now, but still need to move to a post-quantum scheme before they are
 spent in a world with quantum computers.</li>
-<li>Chains can prepare a last resort. One Ethereum proposal describes an emergency <span class="term">hard fork<button type="button" class="help" popovertarget="t-hard-fork-5" aria-label="What is Hard fork?">?</button><a class="help-link" href="../terms.html#hard-fork" aria-label="What is Hard fork?">?</a><span popover id="t-hard-fork-5" class="help-pop"><strong>Hard fork</strong>: A protocol upgrade that every node must adopt, as older nodes reject the new rules. <a href="../terms.html#hard-fork">more</a></span></span> that would freeze
+<li>Chains can prepare a last resort. One Ethereum proposal describes an emergency <span class="term">hard fork<button type="button" class="help" popovertarget="t-hard-fork-5" aria-label="What is Hard fork?">?</button><a class="help-link" href="../terms.html#hard-fork" aria-label="What is Hard fork?">?</a><span popover id="t-hard-fork-5" class="help-pop"><strong>Hard fork</strong>: A protocol upgrade that every node must adopt, as older nodes reject the new rules. <a href="../terms.html#hard-fork">More on Hard fork</a></span></span> that would freeze
 ordinary transactions and let users prove, with a quantum-safe proof, that they know the seed their key came from,
 before moving their funds to a new kind of account <sup class="ref"><a href="#ref-LE-007" aria-label="Reference 6">[6]</a></sup>.</li>
 </ul>
