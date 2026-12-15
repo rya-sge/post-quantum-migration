@@ -171,6 +171,9 @@ USE_PURPOSES = (
     "firmware or code signing", "attestation", "key generation in an HSM", "purpose not stated",
 )
 USE_OTHER = re.compile(r"^other: \S.*$")
+# A provider's key exchange on its own connections belongs in its `transport` cell (pq-provider-split-paths#D5).
+TRANSPORT_LAYER = "transport"
+TRANSPORT_USE_PURPOSE = "key exchange / transport"
 USE_STATUSES = ("production", "live", "partly-live", "testing", "planned", "research")
 # The scheme of a use whose source names no algorithm (Taurus's quantum-safe backups, for example).
 USE_SCHEME_NOT_NAMED = "not named"
@@ -639,6 +642,8 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
         problems.append(error(where, f"key_tech {entry['key_tech']!r} is not one of {', '.join(KEY_TECH_VALUES)}"))
     problems += _check_vendor_links(entry, where, site)
     problems += _check_uses(entry, where, site)
+    if TRANSPORT_LAYER in layers:
+        problems += _check_transport_use(entry, where)
     problems += _check_path(entry, layers, where)
     for item in entry.get("see_also", []):
         # The same organisation's row on another page (#D45); a link that leads nowhere is an error.
@@ -743,6 +748,22 @@ def _check_uses(entry: dict, where: str, site: Site) -> list[Problem]:
     return problems
 
 
+def _check_transport_use(entry: dict, where: str) -> list[Problem]:
+    """On a page with a transport layer, a row that uses a post-quantum key exchange (a `uses` item for transport, not
+    `none`) needs a transport cell that says so (pq-provider-split-paths#D5). A warning: the cell may be still to fill,
+    or the use may not be the provider's own connections, and then its purpose is the thing to correct."""
+    uses = entry.get("uses")
+    if not isinstance(uses, list):
+        return []
+    key_exchange_used = any(isinstance(item, dict) and item.get("purpose") == TRANSPORT_USE_PURPOSE
+                            and item.get("status") != "none" for item in uses)
+    transport_level = ((entry.get("layers") or {}).get(TRANSPORT_LAYER) or {}).get("level")
+    if key_exchange_used and transport_level in (None, "none"):
+        state = "missing" if transport_level is None else "none"
+        return [warning(where, f"key exchange use but transport cell {state}")]
+    return []
+
+
 def _check_vendor_links(entry: dict, where: str, site: Site) -> list[Problem]:
     """`hsm_vendors`, `mpc_vendors` and `enclaves` name rows of their own category (#D41)."""
     problems = []
@@ -804,7 +825,8 @@ def visible_words(cell_text: str) -> int:
 
 
 # Where a `[[ref]]` or `[[fig:…]]` marker stood: no word of its own, but punctuation stuck to it is not one either.
-DROPPED_MARKER = ""
+# It is the private-use character U+E000, never an empty string, so `_is_visible_word` can tell such a token apart.
+DROPPED_MARKER = "\ue000"
 
 
 def _shown_in_place(marker: re.Pattern, shown_as: Callable[[re.Match], str], data_text: str) -> str:

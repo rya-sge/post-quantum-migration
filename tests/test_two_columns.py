@@ -33,11 +33,12 @@ class TwoColumnTest(unittest.TestCase):
 
     def test_layers_key_tech_and_legend_note(self):
         for category_id, category in self.cats.items():
-            self.assertEqual(category["layers"], ["infrastructure", "chain-support"], category_id)
+            self.assertEqual(category["layers"], ["keys", "chain-support", "transport"], category_id)
             self.assertTrue(category.get("legend_note"), category_id)
             for entry in category["entries"]:
                 with self.subTest(entry=entry["id"]):
-                    self.assertEqual(set(entry["layers"]), {"infrastructure", "chain-support"})
+                    # Transport cells arrive page by page in P2; P4 makes this exact (pq-provider-split-paths#D23).
+                    self.assertTrue({"keys", "chain-support"} <= set(entry["layers"]) <= {"keys", "chain-support", "transport"})
                     if category_id != "exchanges":  # exchanges: only where the exchange's own source states it (#D43)
                         self.assertIn(entry.get("key_tech"), KEY_TECH_VALUES)
                     elif "key_tech" in entry:
@@ -84,7 +85,7 @@ class TwoColumnTest(unittest.TestCase):
         self.assertIn({"category": "mpc-wallets", "id": "fireblocks"}, custody["see_also"])
         self.assertIn({"category": "custody", "id": "fireblocks-trust"}, platform["see_also"])
         # The person (N6): a provider's custody arm takes its platform's levels.
-        for layer in ("infrastructure", "chain-support"):
+        for layer in ("keys", "chain-support"):
             self.assertEqual(custody["layers"][layer]["level"], platform["layers"][layer]["level"], layer)
 
     def test_every_moved_row_kept_its_references(self):
@@ -133,7 +134,7 @@ class TwoColumnTest(unittest.TestCase):
 
     def test_exchange_gap_counts_follow_the_data(self):
         entries = self.cats["exchanges"]["entries"]
-        for layer, needle in (("infrastructure", "infrastructure gap"), ("chain-support", "chain-support gap")):
+        for layer, needle in (("keys", "infrastructure gap"), ("chain-support", "chain-support gap")):
             counted = [e for e in entries if e["layers"][layer]["level"] in ("production", "live", "partly-live", "testing", "planned", "research")]
             gap = next(item for item in self.cats["exchanges"]["gaps"] if item.get("check") == needle)
             match = re.search(r"\b(\d+) of the (\d+) exchanges", gap["text"])

@@ -6,7 +6,7 @@ from collections import Counter
 
 from ..sitedata import CATEGORY_TITLES, LEGEND, Site
 from .base import SITE_NAME, PageContext, esc, page, ref_list, status_badge, text_with_refs, time_tag
-from .category import LAYER_LABELS
+from .category import LAYER_LABELS, SECONDARY_LAYERS
 
 # LEGEND's order runs from most to least advanced; an entry is counted once, at its most advanced layer.
 LEVEL_RANK = {level: rank for rank, level in enumerate(LEGEND)}
@@ -22,7 +22,7 @@ def render(site: Site) -> dict[str, str]:
     sections = [
         _intro(site, ctx),
         "<h2>Where each category stands</h2>",
-        "<p>Each entry is counted once, at the most advanced status of its layers. "
+        "<p>Each entry is counted once, at the most advanced status of its layers; a TLS transport layer is not counted. "
         "Blockchains are counted per layer: one row for accounts and one for consensus. The category page gives every layer. "
         f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p>',
         _overview_table(site, ctx),
@@ -49,8 +49,10 @@ def _intro(site: Site, ctx: PageContext) -> str:
 
 
 def entry_level(entry: dict) -> str:
-    """The most advanced level among an entry's layers; "not-recorded" when it has none."""
-    levels = [cell.get("level") for cell in (entry.get("layers") or {}).values() if cell.get("level") in LEVEL_RANK]
+    """The most advanced level among an entry's counted layers, SECONDARY_LAYERS skipped (pq-provider-split-paths#D4);
+    "not-recorded" when it has none."""
+    levels = [cell.get("level") for layer, cell in (entry.get("layers") or {}).items()
+              if layer not in SECONDARY_LAYERS and cell.get("level") in LEVEL_RANK]
     return min(levels, key=LEVEL_RANK.__getitem__, default=NOT_RECORDED)
 
 

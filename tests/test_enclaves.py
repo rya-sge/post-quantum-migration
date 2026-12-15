@@ -24,12 +24,12 @@ class EnclavesTest(unittest.TestCase):
     def test_registered_with_its_prefix(self):
         self.assertIn("enclaves", sitedata.CATEGORY_TITLES)
         self.assertEqual(sitedata.REFERENCE_PREFIXES["enclaves"], "SE")
-        self.assertEqual(self.category["layers"], ["infrastructure", "chain-support"])
+        self.assertEqual(self.category["layers"], ["keys", "chain-support", "transport"])
 
-    def test_infrastructure_is_cited_or_a_dated_none(self):
+    def test_keys_is_cited_or_a_dated_none(self):
         for entry in self.category["entries"]:
             with self.subTest(entry=entry["id"]):
-                cell = entry["layers"]["infrastructure"]
+                cell = entry["layers"]["keys"]
                 if cell["level"] in CITED_LEVELS:
                     cited = set(cell.get("refs", [])) | set(sitedata.REF_MARKER.findall(cell["text"]))
                     self.assertTrue(cited & self.refs, "a cited level needs an SE- reference")

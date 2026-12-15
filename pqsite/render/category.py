@@ -21,7 +21,6 @@ LAYER_LABELS = {
     "integrity": "Device integrity",
     "channel": "Channel",
     "coin-keys": "Coin keys (PQ signing)",
-    "infrastructure": "Infrastructure",  # pq-roadmap-site-v3#D41, #D50
     "chain-support": "Chain support",
     "keys": "Keys (signing & encryption)",  # D113
     "certificates": "Certificates (PKI)",
@@ -32,8 +31,12 @@ LAYER_LABELS = {
     "peg": "Peg",
 }
 
-# The key technology is shown at the start of this layer's cell (#D41).
-KEY_TECH_LAYER = "infrastructure"
+# The key technology is shown at the start of this layer's cell (#D41; pq-provider-split-paths#D6).
+KEY_TECH_LAYER = "keys"
+# Layers shown in the table and the summary line but never counted in a row's summary (pq-provider-split-paths#D4):
+# a TLS key exchange protects connections, not keys, so it does not make a provider look further along.
+SECONDARY_LAYERS: frozenset[str] = frozenset({"transport"})
+NOT_COUNTED_NOTE = " (not counted in the row's summary)"
 VENDOR_LINK_LABELS = {"hsm_vendors": "HSM named", "mpc_vendors": "MPC vendor named", "enclaves": "enclave named"}
 
 # Sort values (pq-roadmap-site-v2 §3.2): a layer level by its rank in the legend, in production 1 ... n/a 8.
@@ -118,10 +121,10 @@ def _level_summary(category: dict, ctx: PageContext) -> str:
     for layer in category.get("layers", []):
         levels = [((entry.get("layers") or {}).get(layer) or {}).get("level") for entry in entries]
         counts = [(level, levels.count(level)) for level in LEGEND if level in levels]
-        if not counts:
-            continue
-        badges = " · ".join(_counted_badge(level, count) for level, count in counts)
-        lines.append(f"<li><strong>{esc(_layer_label(layer))}:</strong> {badges}</li>")
+        # A layer no row has a cell for yet still gets its line, as its column is in the table (pq-provider-split-paths#D3).
+        badges = " · ".join(_counted_badge(level, count) for level, count in counts) or '<span class="muted">not recorded</span>'
+        label = _layer_label(layer) + (NOT_COUNTED_NOTE if layer in SECONDARY_LAYERS else "")
+        lines.append(f"<li><strong>{esc(label)}:</strong> {badges}</li>")
     if not lines:
         return ""
     return (f'<div class="level-summary"><p class="level-summary-title">Rows per level '

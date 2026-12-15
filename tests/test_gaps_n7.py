@@ -62,7 +62,7 @@ class GapsN7Test(unittest.TestCase):
         text = gap(category["gaps"], "Attestation")
         for row_id in ("aws-nitro-enclaves", "azure-confidential-computing", "intel", "google-confidential-space"):
             with self.subTest(row=row_id):
-                self.assertEqual(rows[row_id]["layers"]["infrastructure"]["level"], "none")
+                self.assertEqual(rows[row_id]["layers"]["keys"]["level"], "none")
         self.assertEqual(rows["microchip"]["uses"][0]["purpose"], "attestation")
         self.assertIn("(searched 2026-12-11)", text)
 

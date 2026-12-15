@@ -13,8 +13,9 @@
   "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements) and Bitpanda (added at the person's request, 2026-12-12); Bithumb left out: no statement on its own site, X or blog could be retrieved, only media. The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
   "as_of": "2026-12-11",
   "layers": [
-    "infrastructure",
-    "chain-support"
+    "keys",
+    "chain-support",
+    "transport"
   ],
   "entries": [
     {
@@ -26,7 +27,7 @@
       },
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "planned",
           "text": "Reviewing the cryptography of the systems it controls (authentication, internal and external communications, software signing, wallet infrastructure) and adopting NIST-approved post-quantum standards across its transport and operational layers [[EX-001]]; 10 Dec 2026: \"Our migration to NIST's post-quantum standards is already underway across our systems, and we expect to finish by early January 2027\" [[EX-002]].",
           "short": "Adopting NIST's post-quantum standards across its systems; it expects to finish by early January 2027.",
@@ -67,7 +68,7 @@
       "url": "https://www.okx.com",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "OKX says it treats post-quantum readiness \"as an enterprise security priority\" and \"is preparing additional safeguards\"; it names no algorithm, component or date for its own systems [[EX-004]]. Its founder wrote that OKX Exchange and OKX Wallet are ready to support blockchains' migration to post-quantum cryptography [[EX-007]]. No commitment with a scheme, component or date found (searched 2026-12-11)",
           "short": "Post-quantum readiness called a priority and safeguards being prepared; no scheme, component or date named.",
@@ -115,7 +116,7 @@
       "url": "https://www.bybit.com",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "planned",
           "text": "10 Dec 2026: Bybit reports \"ML-DSA interoperability testing within its internal service framework\", \"deployment across critical communication links beginning in Q1\", and \"targets completion of its platform-side PQC migration by the end of Q3 2027\" [[EX-009]].",
           "short": "ML-DSA interoperability testing internally; platform-side migration targeted for the end of Q3 2027.",
@@ -174,7 +175,7 @@
       "url": "https://www.bitfinex.com",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own systems published by Bitfinex (searched 2026-12-11)",
           "refs": []
@@ -197,7 +198,7 @@
       "url": "https://robinhood.com",
       "kind": "broker and crypto trading platform",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Its Q3 2026 quarterly report lists quantum computing among the developments that could make the cryptography of many cryptocurrencies insecure [[EX-010]]; no post-quantum plan for its own systems published (searched 2026-12-11)",
           "short": "Its Q3 2026 report names quantum computing as a risk to cryptocurrencies; no plan for its own systems.",
@@ -230,7 +231,7 @@
       "url": "https://www.bitget.com",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "5 Dec 2026: Bitget formalised a Quantum-Resilient Research Lab, is \"reviewing where Bitget's systems rely on existing cryptographic standards\" and \"assessing how our wallet and custody architecture could adapt to quantum-resistant methods\" [[EX-012]]. No algorithm or date named (searched 2026-12-11)",
           "short": "5 Dec 2026: a Quantum-Resilient Research Lab reviews its systems; no algorithm or date named.",
@@ -264,7 +265,7 @@
       "url": "https://www.gate.com",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own systems published by Gate (searched 2026-12-11)",
           "refs": []
@@ -298,7 +299,7 @@
       },
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own systems published by Gemini (searched 2026-12-11)",
           "refs": []
@@ -333,7 +334,7 @@
       },
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own systems published by MEXC (searched 2026-12-11)",
           "refs": []
@@ -360,7 +361,7 @@
       "url": "https://www.htx.com",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own systems published by HTX (searched 2026-12-11)",
           "refs": []
@@ -383,7 +384,7 @@
       "url": "https://www.bitstamp.net",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own systems published by Bitstamp (searched 2026-12-11)",
           "refs": []
@@ -406,7 +407,7 @@
       "url": "https://www.deribit.com",
       "kind": "derivatives exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own systems published by Deribit (searched 2026-12-11)",
           "refs": []
@@ -432,7 +433,7 @@
       },
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "research",
           "text": "9 Dec 2025: a post-quantum gateway proof of concept on a test site, whose connections use the hybrid key exchange X25519MLKEM768 (X25519 with {{ml-kem|ML-KEM-768}}); post-quantum signatures are \"being improved in browsers\"; it is adapting its key management system and exploring post-quantum algorithms to generate and store wallet keys [[EX-019]].",
           "short": "9 Dec 2025: a post-quantum gateway proof of concept with hybrid X25519MLKEM768 on a test site.",
@@ -478,7 +479,7 @@
       "url": "https://crypto.com",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Crypto.com signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-022]]; no roadmap of its own published (searched 2026-12-11)",
           "refs": [
@@ -511,7 +512,7 @@
       "url": "https://www.poloniex.com",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own systems published by Poloniex (searched 2026-12-11)",
           "refs": []
@@ -537,7 +538,7 @@
       },
       "kind": "centralised exchange (the custody business has its own row)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Coinbase set up an advisory board of researchers on quantum computing [[EX-024]] and signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-022]]; no post-quantum measure for the exchange's own systems found (searched 2026-12-11)",
           "short": "A quantum advisory board and a joint roadmap commitment; no post-quantum measure for the exchange's own systems.",
@@ -570,7 +571,7 @@
       "url": "https://www.kraken.com",
       "kind": "centralised exchange",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "3 Dec 2026: \"We're preparing our own systems and working with the blockchain industry on the transition to post-quantum cryptography\" [[EX-023]]. No algorithm, component or date named (searched 2026-12-11)",
           "short": "3 Dec 2026: preparing its own systems for post-quantum cryptography; no algorithm, component or date named.",
@@ -603,7 +604,7 @@
       "url": "https://upbit.com",
       "kind": "centralised exchange (Dunamu, South Korea)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "10 Dec 2026: Upbit moved the bitcoin it holds to new cold-wallet addresses, which it calls a pre-emptive security measure for changes in the cryptographic environment; it names no post-quantum algorithm or plan [[EX-025]] (searched 2026-12-11)",
           "short": "10 Dec 2026: moved its bitcoin to new cold-wallet addresses; no post-quantum algorithm or plan named.",
@@ -636,7 +637,7 @@
       "url": "https://www.bitpanda.com",
       "kind": "centralised exchange and broker (Vienna; authorised under MiCA in Austria, Germany and Malta)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own systems published by Bitpanda; a July 2026 educational blog post on quantum risk names no Bitpanda migration step [[EX-027]] (searched 2026-12-12)",
           "short": "No post-quantum plan for its own systems; a July 2026 blog post names no migration step.",

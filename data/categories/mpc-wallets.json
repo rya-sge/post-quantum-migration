@@ -12,8 +12,9 @@
   ],
   "as_of": "2026-12-13",
   "layers": [
-    "infrastructure",
-    "chain-support"
+    "keys",
+    "chain-support",
+    "transport"
   ],
   "entries": [
     {
@@ -26,7 +27,7 @@
       },
       "kind": "MPC custody and wallet infrastructure platform",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "planned",
           "text": "3 Dec 2026: building post-quantum signing (ML-DSA and hash-based schemes) and researching threshold post-quantum signatures [[CU-002]]; 9 Dec 2026: platform and wallet signing to move to post-quantum cryptography in phases through the end of 2027, first in {{hsm|HSMs}}, a trusted dealer or on-chain multisig, then post-quantum {{mpc}} [[CU-038]].",
           "short": "Post-quantum signing in phases through end-2027: first {{hsm|HSMs}}, a trusted dealer or on-chain multisig, then post-quantum {{mpc}}.",
@@ -123,7 +124,7 @@
       },
       "kind": "MPC wallet technology vendor (Post Quantum MPC)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "testing",
           "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-030]].",
           "refs": [
@@ -184,7 +185,7 @@
       },
       "kind": "MPC wallet and self-custody infrastructure provider",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "testing",
           "text": "24 Aug 2026: pilot of an {{mpc}} protocol supporting {{ml-dsa|ML-DSA-65}}, with the Responsible Fintech Institute [[CU-032]].",
           "refs": [
@@ -235,7 +236,7 @@
       },
       "kind": "wallet-as-a-service and key infrastructure (MPC, HSM or offline keys)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "planned",
           "text": "Keys can be stored in {{mpc}}, {{hsm|HSMs}} or offline [[CU-039]]. Roadmap: hybrid post-quantum key exchange on all DFNS systems by 31 Mar 2027; from Q2 2027, a signing architecture that runs any post-quantum scheme inside secure hardware and enclaves; in the second half of 2027, a production library for post-quantum MPC and threshold signatures [[CU-040]].",
           "short": "Roadmap: hybrid post-quantum key exchange by 31 Mar 2027, post-quantum signing in secure hardware from Q2 2027, then post-quantum MPC.",
@@ -313,7 +314,7 @@
       "url": "https://www.blockdaemon.com",
       "kind": "institutional node, staking and MPC wallet infrastructure (Builder Vault)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Its Builder Vault TSM documentation lists only classical signing operations [[CU-031]]; no post-quantum threshold protocol published by Blockdaemon (searched 2026-12-11)",
           "refs": [
@@ -357,7 +358,7 @@
       "url": "https://www.kaleido.io",
       "kind": "enterprise blockchain and digital-asset platform with key management",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan published by Kaleido (searched 2026-12-11)",
           "refs": []
@@ -389,7 +390,7 @@
       },
       "kind": "embedded and agent wallet infrastructure (keys split into Shamir shares, rebuilt only inside AWS Nitro Enclaves)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Wallet keys are split into two encrypted Shamir shares and rebuilt only inside AWS Nitro Enclaves [[CU-050]]. Privy is a founding partner of Tempo's Post-Quantum Readiness Group [[CU-048]], but names no post-quantum scheme, component or date for its own product (searched 2026-12-12)",
           "short": "Keys split into two Shamir shares, rebuilt only in AWS Nitro Enclaves; no post-quantum scheme, component or date named.",
@@ -465,7 +466,7 @@
       "url": "https://utila.io",
       "kind": "non-custodial MPC wallet infrastructure (wallet-as-a-service; MPC or HSM signing)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "live",
           "text": "Dec 2026: connections to Utila's public API use hybrid post-quantum key exchange; backups and the transport of key material move to hybrid encryption first, then API authentication, request signing, webhooks and certificates; it names no algorithm and no date [[CU-107]].",
           "short": "Dec 2026: hybrid post-quantum key exchange on the public API; backups and key transport next; no algorithm or date named.",
@@ -531,7 +532,7 @@
       "url": "https://cordial.systems",
       "kind": "institutional wallet software (Cordial Treasury) run in the customer's own cloud, co-hosted or on premises; the customer owns the custody stack",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Cordial describes recovery of a customer's wallet and {{mpc}} set-up, but no post-quantum cryptography [[CU-109]] (searched 2026-12-13)",
           "refs": [

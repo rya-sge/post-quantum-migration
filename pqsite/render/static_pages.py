@@ -184,6 +184,10 @@ production is still in production.</p>
 <p>A row&rsquo;s summary, as counted on the home page, is its most advanced layer; blockchains are counted per
 layer instead, one line for accounts and one for consensus. Some categories add a note under their legend where a level needs a word more for that kind
 of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
+<p id="provider-columns">Provider pages (custody, MPC, exchanges, HSM and cloud KMS, enclaves, software key
+management) rate keys and transport apart. Keys covers what protects the provider&rsquo;s keys: signing, key
+generation, storage, wrapping and backups; a key exchange never counts for it. TLS transport covers a post-quantum key
+exchange on the provider&rsquo;s own connections: it is shown, but not counted in the row&rsquo;s summary.</p>
 <p id="providers-note">For providers (wallets, custodians, MPC, HSM, enclave and exchange providers), both the level
 and the category a provider is placed in are assigned from its published material.</p>
 <p>A provider may describe its own

@@ -21,8 +21,9 @@
   ],
   "as_of": "2026-12-15",
   "layers": [
-    "infrastructure",
-    "chain-support"
+    "keys",
+    "chain-support",
+    "transport"
   ],
   "entries": [
     {
@@ -35,7 +36,7 @@
       },
       "kind": "qualified custodian (federally chartered bank), HSM-based",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "live",
           "text": "Anchorage says it has deployed \"quantum-resistant TLS\" across its internal systems, and that hybrid post-quantum key encapsulation is active by default on its managed ChromeOS devices [[CU-005]]. It is deploying post-quantum cryptography in its {{hsm}} infrastructure and building new HSM hardware; it names no algorithm and no HSM vendor [[CU-005]].",
           "short": "Post-quantum TLS live on internal systems; HSM deployment under way; no algorithm or vendor named.",
@@ -94,7 +95,7 @@
       },
       "kind": "qualified custodian; multisig and MPC wallets",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "research",
           "text": "26 May 2026: with Silence Laboratories [[CU-028]], an {{mpc}} protocol producing {{ml-dsa}} signatures (threshold ML-DSA is not a NIST standard) used in a transaction simulation on BitGo's MPC wallet infrastructure [[CU-003]].",
           "short": "26 May 2026: an {{mpc}} protocol producing {{ml-dsa}} signatures, used in a transaction simulation; threshold ML-DSA not a NIST standard.",
@@ -155,7 +156,7 @@
       },
       "kind": "qualified custodian; MPC key management (CoreKMS)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "planned",
           "text": "CoreKMS, which protects about 99.9% of the assets Coinbase custodies, runs on {{mpc}}; a post-quantum version (PQ-CoreKMS) combining secure enclaves, secret sharing and threshold cryptography is to be delivered within a year of 23 Jul 2026, with full {{lattice|lattice-based}} MPC over the following two to three years [[CU-006]].",
           "short": "PQ-CoreKMS, a post-quantum version of its {{mpc}} key system, is due within a year of 23 Jul 2026.",
@@ -227,7 +228,7 @@
       },
       "kind": "MPC custodian",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan published by Copper (searched 2026-12-09)",
           "refs": []
@@ -258,7 +259,7 @@
       },
       "kind": "custody technology vendor (Taurus-PROTECT) and regulated bank",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "planned",
           "text": "Taurus-PROTECT is \"built on quantum-ready {{hsm|HSMs}}\"; its key management and cryptography policy defines {{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and hybrid modes, and Taurus says its HSM-based signing supports every post-quantum signature family, but it does not say a post-quantum algorithm is in use [[CU-009]]. Long-term backups, including databases and digital asset keys, \"rely only on quantum-safe cryptography\"; the algorithm is not named, and quantum-safe backups need not use a post-quantum algorithm [[CU-009]].",
           "short": "Its policy defines {{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and hybrid modes; Taurus does not claim a post-quantum algorithm in use.",
@@ -346,7 +347,7 @@
       },
       "kind": "institutional custody platform (Ledger HSMs)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "planned",
           "text": "Ledger group plan, not specific to Ledger Enterprise: in 2027 a hybrid Secure Channel \"with post-quantum algorithms built in\" (Secure Channels are the encrypted communication between Ledger products and Ledger {{hsm|HSMs}}); the signed-update process and Genuine Check will migrate to quantum-resistant algorithms, with no algorithm named; {{ml-kem}} and {{ml-dsa}} are experimental Ledger SDK APIs [[CU-010]].",
           "short": "Ledger group plan: a hybrid post-quantum Secure Channel to its {{hsm|HSMs}} in 2027; {{ml-kem}} and {{ml-dsa}} experimental in its SDK.",
@@ -405,7 +406,7 @@
       },
       "kind": "custodian and broker (Deutsche Börse Group, Switzerland)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "A 7 Jul 2026 article sets out a post-quantum roadmap of six governance priorities (monitor, identify critical systems, assess exposure, prepare crypto-agile migration paths, review suppliers, maintain governance); it names no algorithm, product change or date [[CU-042]] (searched 2026-12-11)",
           "short": "A 7 Jul 2026 roadmap of six governance priorities; no algorithm, product change or date.",
@@ -432,7 +433,7 @@
       "url": "https://www.bitpanda.com/en/enterprise/products/custody",
       "kind": "institutional custody (Bitpanda Enterprise, formerly Bitpanda Technology Solutions)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan published for Bitpanda Enterprise Custody (searched 2026-12-12)",
           "refs": []
@@ -474,7 +475,7 @@
       "url": "https://www.fireblocks.com/fireblocks-regulated-entities/",
       "kind": "qualified custodian (NYDFS limited purpose trust charter, 2024-08)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "planned",
           "text": "Fireblocks' platform-wide roadmap, which its custody business runs on: 3 Dec 2026, building post-quantum signing ({{ml-dsa|ML-DSA}} and hash-based schemes) [[CU-002]]; 9 Dec 2026, platform and wallet signing to move to post-quantum cryptography in phases through the end of 2027 [[CU-038]]. Neither post names Fireblocks Trust Company itself.",
           "short": "Fireblocks' platform roadmap: post-quantum signing in phases through the end of 2027; neither post names Fireblocks Trust Company.",
@@ -560,7 +561,7 @@
       },
       "kind": "custody technology vendor, HSM-based, with Securosys CyberVault and CloudHSM options",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Its key-management documentation lists ECDSA and EdDSA keys only [[CU-071]]; Ripple Custody offers Securosys HSMs, whose maker describes them as offering post-quantum readiness, but Ripple names no post-quantum algorithm in use [[CU-070]] (searched 2026-12-13)",
           "short": "ECDSA and EdDSA keys only; Ripple names no post-quantum algorithm in use, though it offers Securosys HSMs.",
@@ -600,7 +601,7 @@
       "url": "https://www.fidelitydigitalassets.com",
       "kind": "qualified custodian (national trust bank)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan for its own custody systems published by Fidelity Digital Assets; its research covers Bitcoin's options only [[CU-073]] (searched 2026-12-13)",
           "refs": [
@@ -638,7 +639,7 @@
       "url": "https://www.sygnum.com",
       "kind": "Swiss-regulated digital asset bank; custodian (Sygnum Cryo cold storage, HSM-based)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Sygnum says its Sygnum Cryo cold storage \"is designed to evolve with security standards, including post-quantum cryptography\", naming no algorithm, component or date [[CU-075]] (searched 2026-12-13)",
           "refs": [
@@ -676,7 +677,7 @@
       "url": "https://www.bny.com/corporate/global/en/solutions/platforms/digital-assets.html",
       "kind": "custodian bank (digital asset custody)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan published by BNY (searched 2026-12-13)",
           "refs": []
@@ -704,7 +705,7 @@
       "url": "https://aminagroup.com",
       "kind": "Swiss-regulated crypto bank; custodian",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan published by AMINA Bank (searched 2026-12-13)",
           "refs": []
@@ -732,7 +733,7 @@
       "url": "https://zodia-custody.com",
       "kind": "custodian (Standard Chartered)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan published by Zodia Custody (searched 2026-12-13)",
           "refs": []
@@ -760,7 +761,7 @@
       "url": "https://komainu.com",
       "kind": "custodian",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "No post-quantum plan published by Komainu (searched 2026-12-13)",
           "refs": []
@@ -788,7 +789,7 @@
       "url": "https://www.hextrust.com",
       "kind": "licensed custodian (Hong Kong trust company; Dubai VARA; Singapore MPI), HSM-based",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Private keys sit in FIPS 140-3 Level 3 Securosys Primus {{hsm|HSMs}} in an air-gapped environment [[CU-101]]; Hex Trust's custody and Trust Center pages describe no post-quantum cryptography [[CU-100]] [[CU-101]] (searched 2026-12-13)",
           "short": "Keys in FIPS 140-3 Level 3 Securosys {{hsm|HSMs}}; no post-quantum cryptography described.",
@@ -832,7 +833,7 @@
       "url": "https://www.cobo.com",
       "kind": "custodian (Cobo Custodial Wallets) that also sells MPC wallets; HSM and MPC",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Custodial wallets keep 95% of assets in cold wallets, with keys in FIPS 140-2 {{hsm|HSMs}}, beside an {{mpc}} wallet product [[CU-102]]; Cobo's custody page describes no post-quantum cryptography [[CU-102]] (searched 2026-12-13)",
           "short": "95% of assets in cold wallets, keys in FIPS 140-2 {{hsm|HSMs}}; no post-quantum cryptography described.",
@@ -872,7 +873,7 @@
       "url": "https://www.ceffu.com",
       "kind": "institutional custodian (Qualified Wallet, MPC-backed cold storage)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "Key shares of its {{mpc}} wallets sit on air-gapped FIPS 140-3 devices, and M of N shares must sign [[CU-104]]; Ceffu's pages describe no post-quantum cryptography [[CU-103]] [[CU-104]] (searched 2026-12-13)",
           "short": "{{mpc}} key shares on air-gapped FIPS 140-3 devices; no post-quantum cryptography described.",
@@ -914,7 +915,7 @@
       "url": "https://www.liminalcustody.com",
       "kind": "custodian and wallet infrastructure platform (MPC and multisig wallets; hybrid MPC and HSM cold custody)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "5 Oct 2026: Liminal says its recovery kit is \"PQC-ready today\" with \"quantum-resistant protection … already in place\", but names no algorithm or mechanism, so this row cannot count a post-quantum algorithm in use [[CU-106]] (searched 2026-12-13)",
           "short": "5 Oct 2026: its recovery kit is called \"PQC-ready today\", but no algorithm or mechanism is named.",

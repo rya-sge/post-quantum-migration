@@ -12,8 +12,9 @@
   ],
   "as_of": "2026-12-13",
   "layers": [
-    "infrastructure",
-    "chain-support"
+    "keys",
+    "chain-support",
+    "transport"
   ],
   "entries": [
     {
@@ -26,7 +27,7 @@
       },
       "kind": "HSM",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "production",
           "text": "{{ml-kem}} and {{ml-dsa}} integrated in Luna firmware since v7.9 (Jul 2025) [[CU-011]]; [[std:fips-140-3]] Level 3 certificate #5450 (Luna T7, 29 Jul 2026) lists ML-DSA, ML-{{kem}} and LMS [[CU-013]] [[CU-012]].",
           "short": "{{ml-kem}} and {{ml-dsa}} in Luna firmware since v7.9; FIPS 140-3 Level 3 certificate #5450.",
@@ -105,7 +106,7 @@
       },
       "kind": "HSM",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "live",
           "text": "Quantum Protect firmware for the u.trust GP {{hsm}} Se-Series supports {{ml-kem}}, {{ml-dsa}}, LMS/HSS and {{xmss}}/XMSS-MT; {{slh-dsa}} is in progress [[CU-014]]. LMS, ML-{{kem}} and ML-DSA passed {{nist}} algorithm testing on 14 Oct 2025 [[CU-015]].",
           "short": "Quantum Protect firmware supports {{ml-kem}}, {{ml-dsa}}, LMS/HSS and {{xmss}}; {{slh-dsa}} in progress.",
@@ -207,7 +208,7 @@
       },
       "kind": "HSM",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "production",
           "text": "{{ml-dsa}}, {{ml-kem}} and {{slh-dsa}} available from firmware v13.8 with the PostQuantum feature enabled [[CU-016]].",
           "refs": [
@@ -274,7 +275,7 @@
       },
       "kind": "HSM (Primus HSM, CloudHSM); Swiss maker with a blockchain HSM line",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "production",
           "text": "Primus {{hsm|HSMs}} offer {{ml-kem}}, {{ml-dsa}} and {{slh-dsa}}, plus the stateful hash-based HSS-LMS and {{xmss}}; Securosys says its certified firmware from v3.x supports post-quantum cryptography under Common Criteria or FIPS [[CU-025]]. ML-DSA-44, -65 and -87 keys can be used through OpenSSL's PKCS#11 provider [[CU-027]].",
           "short": "Primus {{hsm|HSMs}} offer {{ml-kem}}, {{ml-dsa}}, {{slh-dsa}}, HSS-LMS and {{xmss}}, in certified firmware from v3.x.",
@@ -369,7 +370,7 @@
       "url": "https://www.fortanix.com",
       "kind": "key management and HSM service (Data Security Manager)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "production",
           "text": "28 Mar 2025: Fortanix DSM 4.37 added the standard {{ml-dsa}} and {{ml-kem}} key types, replacing the earlier beta ones, and an {{xmss}} key type (SaaS first) [[CU-033]]. Its algorithm list also covers {{slh-dsa}} and LMS [[CU-034]].",
           "short": "28 Mar 2025: DSM 4.37 added standard {{ml-dsa}} and {{ml-kem}} keys and {{xmss}}; {{slh-dsa}} and LMS also listed.",
@@ -459,7 +460,7 @@
       },
       "kind": "HSM maker",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "live",
           "text": "11 Jun 2025: Futurex said its HSMs implement {{ml-dsa}} and {{ml-kem}}, with {{slh-dsa}} \"on the horizon\", and that its post-quantum-capable HSMs are PCI HSM validated; post-quantum functions can be enabled by an upgrade [[CU-035]].",
           "short": "11 Jun 2025: its HSMs implement {{ml-dsa}} and {{ml-kem}}, enabled by an upgrade; {{slh-dsa}} \"on the horizon\".",
@@ -533,7 +534,7 @@
       "url": "https://crypto4a.com",
       "kind": "HSM maker (QxHSM, built on its QASM module)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "production",
           "text": "Crypto4A sells its QxHSM as a quantum-safe {{hsm}} built on its QASM module [[CU-037]]; NIST certificate #5497 ([[std:fips-140-3]] Level 3, active) for the QASM Cryptographic Module lists {{ml-dsa}}, {{ml-kem}}, {{slh-dsa}} and LMS [[CU-036]].",
           "short": "QxHSM on the QASM module: FIPS 140-3 Level 3 certificate #5497 lists {{ml-dsa}}, {{ml-kem}}, {{slh-dsa}} and LMS.",
@@ -612,7 +613,7 @@
       },
       "kind": "cloud KMS and cloud HSM",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "production",
           "text": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, held in [[std:fips-140-3]] Level 3 validated {{hsm|HSMs}} [[CU-017]]; {{ml-kem}} keys and CloudHSM ML-DSA support are documented [[CU-018]] [[CU-019]].",
           "short": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, in FIPS 140-3 Level 3 HSMs.",
@@ -690,7 +691,7 @@
       },
       "kind": "cloud KMS",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "production",
           "text": "Quantum-safe signatures ({{ml-dsa}}, {{slh-dsa}}) and {{kem|key encapsulation}} ({{ml-kem}}, and X-Wing, which combines ML-KEM-768 with X25519) generally available since 29 Jul 2026 [[CU-020]]. Google's algorithm list offers them only at the software protection level, not at the HSM, single-tenant HSM or external levels [[CU-021]].",
           "short": "{{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and X-Wing generally available since 29 Jul 2026, at the software protection level only.",
@@ -763,7 +764,7 @@
       },
       "kind": "cloud KMS and managed HSM",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "planned",
           "text": "Microsoft's company-wide roadmap names \"key and secret management\" among its core services [[CU-023]] and targets post-quantum cryptography by 2029 [[CU-024]]; nothing specific to Key Vault is published, and its documentation lists RSA, EC and AES keys only [[CU-022]].",
           "short": "Microsoft targets post-quantum cryptography by 2029; nothing specific to Key Vault, which lists RSA, EC and AES keys.",
@@ -806,7 +807,7 @@
       "url": "https://www.marvell.com/products/hardware-security-modules.html",
       "kind": "HSM maker (LiquidSecurity HSM adapters, used by cloud providers)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "production",
           "text": "{{ml-dsa}} and {{ml-kem}} are listed on [[std:fips-140-3]] Level 3 certificate #5588 of the LS2 HSM Family module (16 Nov 2026) [[CU-058]], under algorithm validation A6877 (LS2-OQS-Crypto firmware, first validated 1 May 2025) [[CU-059]].",
           "short": "{{ml-dsa}} and {{ml-kem}} on FIPS 140-3 Level 3 certificate #5588 of the LS2 HSM module (16 Nov 2026).",
@@ -871,7 +872,7 @@
       "url": "https://www.ibm.com/z/quantum-safe",
       "kind": "HSM (Crypto Express adapters for IBM Z and LinuxONE; PCIe coprocessors 4770/4769)",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "production",
           "text": "Crypto Express 8S offers {{ml-kem}} and {{ml-dsa}} [[CU-061]]; IBM's CCA documentation lists ML-KEM and pure and pre-hash ML-DSA key types [[CU-062]], shipped in CCA 8.4 for the CEX8S on z17 and z16 [[CU-063]].",
           "short": "Crypto Express 8S offers {{ml-kem}} and {{ml-dsa}}, shipped in CCA 8.4 on z17 and z16.",
@@ -942,7 +943,7 @@
       "url": "https://www.alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta",
       "kind": "cloud KMS and cloud HSM",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "testing",
           "text": "A beta post-quantum module for its Cloud {{hsm}} (GVSM PQC version), sold only in the Chinese mainland, lists {{ml-kem}}, {{ml-dsa}}, {{slh-dsa}}, LMS and {{xmss}} [[CU-066]]; KMS documents ML-DSA-44/65/87 keys, which require this post-quantum module [[CU-067]].",
           "short": "A beta post-quantum Cloud {{hsm}} module, Chinese mainland only, lists {{ml-kem}}, {{ml-dsa}}, {{slh-dsa}}, LMS and {{xmss}}.",
@@ -1042,7 +1043,7 @@
       "url": "https://www.oracle.com/security/cloud-security/key-management/",
       "kind": "cloud KMS and HSM",
       "layers": {
-        "infrastructure": {
+        "keys": {
           "level": "none",
           "text": "OCI Vault documentation lists AES, RSA and ECDSA keys only [[CU-069]] (searched 2026-12-13)",
           "refs": [
