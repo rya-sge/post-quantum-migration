@@ -93,6 +93,21 @@ class BuiltSiteTablesTest(unittest.TestCase):
         self.assertEqual(problems, [], "tables without a .table-scroll wrapper:\n"
                          + "\n".join(problems[:20]))
 
+    def test_every_wrapper_is_a_named_focusable_region(self):
+        # A keyboard user must be able to reach and scroll a wide table on a phone
+        # (axe-core rule scrollable-region-focusable, WCAG 2.1.1; log D162).
+        wrapper = re.compile(r'<div class="table-scroll"([^>]*)>')
+        problems = []
+        for page in sorted(self.out.rglob("*.html")):
+            text = page.read_text(encoding="utf-8")
+            for m in wrapper.finditer(text):
+                attrs = m.group(1)
+                label = re.search(r'aria-label="([^"]*)"', attrs)
+                if 'tabindex="0"' not in attrs or 'role="region"' not in attrs or not label or not label.group(1).strip():
+                    line = text.count("\n", 0, m.start()) + 1
+                    problems.append(f"{page.relative_to(self.out)}:{line} <div class=\"table-scroll\"{attrs}>")
+        self.assertEqual(problems, [], "scroll wrappers without tabindex, role or a label:\n" + "\n".join(problems[:20]))
+
     def test_algorithm_pages_have_tables(self):
         # Guards the test above against passing because the pages lost their tables.
         # The index and the assumptions page (pq-roadmap-site-v3#D29) live in algorithms/ but are not algorithm pages.

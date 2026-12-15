@@ -1126,6 +1126,16 @@ Each entry says who decided:
 - **Decided by:** the maintainer (plan #69 D13).
 - **Why:** a holder column would be advice (D27); the others were left for later.
 
+### D162 — Wide tables reachable by keyboard; an accessibility scan before publishing (2026-12-15)
+- **Decision:** every `.table-scroll` wrapper is a named region (`role="region"`, an `aria-label` naming its table) with `tabindex="0"` and a visible focus outline, so a keyboard user can reach and scroll a wide table on a phone. A test checks every wrapper on every built page.
+- The built pages are scanned with axe-core (WCAG 2.0, 2.1 and 2.2 A and AA rules, plus best practices) at 390 and 1280 px, in light and dark, before publishing. Each finding is fixed when it is relevant and feasible, or the reason it is not is recorded here.
+- First scan (15 Dec 2026, 63 pages): one violation, `scrollable-region-focusable` on 21 pages at 390 px, fixed by this entry.
+- Two needs-review rules are left as they are:
+  - `color-contrast`: the shape symbols of the level badges, which are hidden from screen readers, and cells whose background axe could not determine; the text was measured at 4.5:1 or more in plan #69's validation;
+  - `label-content-name-mismatch`: the "?" help buttons, named "What is …?"; the visible "?" is a symbol, and the name states its purpose.
+- **Decided by:** the maintainer asked for the scan and for relevant, feasible findings to be applied (2026-12-15); the fix and the two leave-outs are assistant defaults for the maintainer to review.
+- **Why:** reaching scrolling content by keyboard is WCAG 2.1.1 (Keyboard); a scan of every page catches such issues before readers meet them.
+
 ## Privacy and security of the site
 
 ### D96 — Privacy by construction (2026-12-09)

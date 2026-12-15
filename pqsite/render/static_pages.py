@@ -115,7 +115,7 @@ Values read on chain come from a public node such as PublicNode, by a direct cal
 <p id="bands">The nine levels share four colour bands: green for in use (in production, live, partly live), yellow for
 testing, blue-violet (blue in the dark theme) for planned or research, and grey for no plan (none, not covered, n/a). Inside a band, the shape, the word
 and the border tell the levels apart.</p>
-<div class="table-scroll"><table class="legend-table">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Status legend"><table class="legend-table">
 <thead><tr><th scope="col">Colour band</th><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
 <tbody>{legend_rows}</tbody>
 </table></div>

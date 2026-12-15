@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from ..sitedata import CATEGORY_TITLES, Site
 from . import assumptions
-from .base import PageContext, esc, human_date, page, prose, ref_list, text, text_with_refs
+from .base import PageContext, esc, table_scroll, human_date, page, prose, ref_list, text, text_with_refs
 from .figures import figures_at
 
 SECURITY_KIND_LABELS = {"paper": "paper", "blog": "blog post", "news": "news", "advisory": "advisory", "standard": "standard"}
@@ -107,7 +107,7 @@ def _sizes_compared(site: Site, ctx: PageContext) -> str:
     return (
         '<h2 id="signature-sizes">Signature sizes compared</h2>\n'
         + prose(SIZES_INTRO, site, ctx)
-        + '\n<div class="table-scroll"><table class="sizes-compared">'
+        + '\n' + table_scroll("Signature sizes compared") + '<table class="sizes-compared">'
         f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>\n"
         + _size_chart(SIGNATURE_CHART, [_signature_bar(algo_id, algorithm, row, "signature") for algo_id, algorithm, row in rows])
         + _size_chart(SIGNATURE_KEY_CHART, [_signature_bar(algo_id, algorithm, row, "public_key") for algo_id, algorithm, row in rows])
@@ -154,7 +154,7 @@ def _kem_sizes_compared(site: Site, ctx: PageContext) -> str:
     return (
         '<h2 id="kem-sizes">Key exchange (KEM) sizes</h2>\n'
         + prose(KEM_INTRO, site, ctx)
-        + '\n<div class="table-scroll"><table class="sizes-compared">'
+        + '\n' + table_scroll("Key exchange (KEM) sizes") + '<table class="sizes-compared">'
         f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>\n"
         + _size_chart(KEM_KEY_CHART, [_kem_bar(algo_id, algorithm, row) for algo_id, algorithm, row in rows])
     )
@@ -444,7 +444,7 @@ def _facts(algorithm: dict, site: Site, ctx: PageContext) -> str:
         return ""
     # Every table needs the scroll wrapper: the stylesheet gives tables a
     # min-width, so a bare table widens the whole page on a phone.
-    return f'<div class="table-scroll"><table class="facts"><tbody>{rows}</tbody></table></div>'
+    return table_scroll(f"Facts about {algorithm.get('name', '')}") + f'<table class="facts"><tbody>{rows}</tbody></table></div>'
 
 
 def _security_research(algorithm: dict, site: Site, ctx: PageContext) -> str:
@@ -484,7 +484,7 @@ def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:
             "Shared secret (bytes)", f"Key vs X25519 ({X25519_PUBLIC_KEY_BYTES} B)"))
         body = "".join(_kem_row("", algorithm, row, site, ctx, scheme_column=False) for row in kem)
         link = f'<a href="{ctx.link("algorithms/index.html")}#kem-sizes">all key-exchange schemes compared</a>'
-        parts.append(f'<div class="table-scroll"><table class="sizes-compared"><thead><tr>{head}</tr></thead>'
+        parts.append(table_scroll(f"Key exchange sizes of {algorithm.get('name', '')}") + f'<table class="sizes-compared"><thead><tr>{head}</tr></thead>'
                      f"<tbody>{body}</tbody></table></div>\n<p>See also {link}.</p>")
         structured_or_kem = True
     else:
@@ -500,14 +500,14 @@ def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:
             for row in structured
         )
         link = f'<a href="{ctx.link("algorithms/index.html")}#signature-sizes">all schemes compared</a>'
-        parts.append(f'<div class="table-scroll"><table class="sizes-compared"><thead><tr>{head}</tr></thead>'
+        parts.append(table_scroll(f"Signature sizes of {algorithm.get('name', '')}") + f'<table class="sizes-compared"><thead><tr>{head}</tr></thead>'
                      f"<tbody>{body}</tbody></table></div>\n<p>See also {link}.</p>")
     if sizes:
         rows = "".join(f'<tr><th scope="row">{text(label, site, ctx)}</th><td>{text(value, site, ctx)}</td></tr>'
                        for label, value in sizes.items())
         parts.append(
             ('<h3>Notes on sizes</h3>\n' if structured_or_kem else "")
-            + '<div class="table-scroll"><table class="sizes">'
+            + table_scroll(f"Notes on sizes of {algorithm.get('name', '')}") + '<table class="sizes">'
             '<thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead>'
             f"<tbody>{rows}</tbody></table></div>"
         )

@@ -9,7 +9,7 @@ from ..sitedata import (
     VENDOR_LINK_CATEGORIES, MarketRank, Site,
 )
 from .base import (
-    PageContext, esc, external_link, item_html, legend_line, page, plain_text, prose, ref_list, ref_marker, status_badge, text, text_with_refs,
+    PageContext, esc, table_scroll, external_link, item_html, legend_line, page, plain_text, prose, ref_list, ref_marker, status_badge, text, text_with_refs,
     time_tag,
 )
 from .figures import figures_at
@@ -162,7 +162,7 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
         _rank_source(market_rank)
         + _filter_bar(category_id, category.get("filters", []), groups, len(entries))
         + _row_filter_box(category_id, ctx)
-        + f'<div class="table-scroll"><table class="status-table" id="table-{esc(category_id)}">\n<caption>{caption}</caption>\n'
+        + table_scroll(f"Post-quantum status of {category.get('title', '')}") + f'<table class="status-table" id="table-{esc(category_id)}">\n<caption>{caption}</caption>\n'
         f"<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table></div>"
     )
 

@@ -87,6 +87,11 @@ def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
+def table_scroll(label: str) -> str:
+    """Open the sideways-scroll wrapper of a table as a named region a keyboard can reach and scroll."""
+    return f'<div class="table-scroll" tabindex="0" role="region" aria-label="{esc(label)}">'
+
+
 def is_web_url(url: object) -> bool:
     return isinstance(url, str) and urlsplit(url).scheme in ("http", "https")
 

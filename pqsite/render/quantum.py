@@ -7,7 +7,7 @@ classification of its own (D27): each row carries the kind of source it rests on
 from __future__ import annotations
 
 from ..sitedata import Site
-from .base import PageContext, esc, page, prose, ref_list, text, text_with_refs, time_tag
+from .base import PageContext, esc, table_scroll, page, prose, ref_list, text, text_with_refs, time_tag
 
 PAGE_PATH = "quantum.html"
 TITLE = "Quantum computers: where they stand"
@@ -82,11 +82,11 @@ def _scope_notes(notes: list[str], site: Site, ctx: PageContext) -> str:
     )
 
 
-def _table(head: tuple[str, ...], rows: list[str], css_class: str) -> str:
+def _table(head: tuple[str, ...], rows: list[str], css_class: str, label: str) -> str:
     cells = "".join(f'<th scope="col">{esc(heading)}</th>' for heading in head)
     body = "\n".join(rows)
     return (
-        f'<div class="table-scroll"><table class="{css_class}">\n<thead><tr>{cells}</tr></thead>\n'
+        table_scroll(label) + f'<table class="{css_class}">\n<thead><tr>{cells}</tr></thead>\n'
         f"<tbody>\n{body}\n</tbody>\n</table></div>"
     )
 
@@ -112,7 +112,7 @@ def _hardware(rows: list[dict], site: Site, ctx: PageContext) -> str:
     return (
         '<h2 id="hardware">Where the hardware is</h2>\n'
         f"<p>{intro}</p>\n"
-        + _table(("Date", "Who", "Approach", "Result", "Source"), lines, "quantum-table")
+        + _table(("Date", "Who", "Approach", "Result", "Source"), lines, "quantum-table", "Demonstrations")
     )
 
 
@@ -128,7 +128,7 @@ def _targets(rows: list[dict], site: Site, ctx: PageContext) -> str:
     return (
         '<h2 id="targets">Roadmap targets: promises, not results</h2>\n'
         "<p>What vendors say they will build, in their own words. None of these is a result.</p>\n"
-        + _table(("Year", "Who", "Promised"), lines, "quantum-table")
+        + _table(("Year", "Who", "Promised"), lines, "quantum-table", "Roadmap targets")
     )
 
 
@@ -150,7 +150,7 @@ def _estimates(rows: list[dict], notes_by_target: dict, site: Site, ctx: PageCon
             paper = text_with_refs({"text": row.get("paper", ""), "refs": row.get("refs", [])}, site, ctx)
             lines.append(f'<tr><td>{time_tag(str(row.get("date", "")))}</td><th scope="row">{paper}</th>{cells}</tr>')
         parts.append(f'<h3 id="{anchor}">{esc(heading)}</h3>')
-        parts.append(_table(("Date", "Paper", *(label for _key, label in ESTIMATE_COLUMNS)), lines, "quantum-table"))
+        parts.append(_table(("Date", "Paper", *(label for _key, label in ESTIMATE_COLUMNS)), lines, "quantum-table", heading))
         if notes_by_target.get(target):
             parts.append(prose(notes_by_target[target], site, ctx))
     return "\n".join(parts)

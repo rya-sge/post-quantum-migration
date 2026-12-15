@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from ..sitedata import Site
-from .base import PageContext, esc, page, ref_list, text, text_with_refs, time_tag
+from .base import PageContext, esc, table_scroll, page, ref_list, text, text_with_refs, time_tag
 
 TITLE = "Guidance and regulation"
 
@@ -22,7 +22,7 @@ def render(site: Site) -> dict[str, str]:
     )
     rows = "\n".join(_row(item, site, ctx) for item in site.guidance)
     table = (
-        f'<div class="table-scroll"><table class="guidance-table">\n<thead><tr>{head}</tr></thead>\n'
+        table_scroll("Guidance by authority") + f'<table class="guidance-table">\n<thead><tr>{head}</tr></thead>\n'
         f"<tbody>\n{rows}\n</tbody>\n</table></div>"
     )
     return {ctx.path: page(TITLE, "\n".join((intro, table, ref_list(site, ctx))), site, ctx)}

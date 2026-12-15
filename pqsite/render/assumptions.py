@@ -7,7 +7,7 @@ D30). The intro and the note come from the same file, cited the same way. Render
 from __future__ import annotations
 
 from ..sitedata import ASSUMPTION_CELLS, Site
-from .base import PageContext, esc, human_date, page, ref_list, text, text_with_refs
+from .base import PageContext, esc, table_scroll, human_date, page, ref_list, text, text_with_refs
 
 PATH = "algorithms/assumptions.html"
 TITLE = "What the classical schemes rest on"
@@ -46,7 +46,7 @@ def _table(rows: list[dict], site: Site, ctx: PageContext) -> str:
     head = '<th scope="col">Algorithm</th>' + "".join(f'<th scope="col">{esc(CELL_HEADINGS[key])}</th>' for key in ASSUMPTION_CELLS)
     body = "".join(_row(row, site, ctx) for row in rows if isinstance(row, dict))
     return (
-        '<div class="table-scroll"><table class="assumptions">'
+        table_scroll("Assumptions compared") + '<table class="assumptions">'
         "<caption>Each cell cites its source; a cell without a published figure gives the date of the search.</caption>"
         f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
     )

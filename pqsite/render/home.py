@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 
 from ..sitedata import CATEGORY_TITLES, LEGEND, Site
-from .base import SITE_NAME, PageContext, esc, page, ref_list, status_badge, text_with_refs, time_tag
+from .base import SITE_NAME, PageContext, esc, table_scroll, page, ref_list, status_badge, text_with_refs, time_tag
 from .category import LAYER_LABELS, SECONDARY_LAYERS
 
 # LEGEND's order runs from most to least advanced; an entry is counted once, at its most advanced layer.
@@ -61,7 +61,7 @@ def _overview_table(site: Site, ctx: PageContext) -> str:
     head += "".join(f'<th scope="col">{status_badge(level)}</th>' for level in LEGEND)
     rows = "\n".join(_overview_row(category_id, title, site, ctx) for category_id, title in CATEGORY_TITLES.items())
     return (
-        '<div class="table-scroll"><table class="overview-table">\n'
+        table_scroll("Entries per status, by category") + '<table class="overview-table">\n'
         "<caption>Entries per status, by category</caption>\n"
         f"<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table></div>"
     )
