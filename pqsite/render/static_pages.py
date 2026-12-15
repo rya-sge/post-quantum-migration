@@ -31,6 +31,12 @@ OTHER_TRACKERS = (
         "compares post-quantum work across blockchains, from signatures and networking to privacy and "
         "existing-key migration.",
     ),
+    (
+        "https://www.alchemy.com/quantum-readiness",
+        "Alchemy, Post-Quantum Readiness by Chain",
+        "post-quantum migration status for the networks Alchemy supports and the largest blockchains: the stage, "
+        "the next milestone, migration targets and signature schemes.",
+    ),
 )
 # The licences of the repository (pq-readability-nav#D2); the page names them, never links the repository (log D42).
 MIT_LICENCE_URL = "https://opensource.org/license/mit"

@@ -71,6 +71,7 @@ Each entry says who decided:
   - [D85 — X-post references name the handle (2026-12-11)](#d85--x-post-references-name-the-handle-2026-12-11)
   - [D54 — Schemes and parameters follow each row's sources (2026-12-11)](#d54--schemes-and-parameters-follow-each-rows-sources-2026-12-11)
   - [D57 — Other trackers listed, not used as sources (2026-12-11)](#d57--other-trackers-listed-not-used-as-sources-2026-12-11)
+  - [D187 — Alchemy's post-quantum readiness page joins the other trackers (2026-12-15)](#d187--alchemys-post-quantum-readiness-page-joins-the-other-trackers-2026-12-15)
   - [D59 — The current classical scheme is cited (2026-12-11)](#d59--the-current-classical-scheme-is-cited-2026-12-11)
   - [D63 — Rows from the project's own sources, not aggregators (2026-12-12)](#d63--rows-from-the-projects-own-sources-not-aggregators-2026-12-12)
   - [D120 — Code references point to a commit, with lines (2026-12-13)](#d120--code-references-point-to-a-commit-with-lines-2026-12-13)
@@ -634,6 +635,14 @@ Each entry says who decided:
 - **Decision:** the About page lists other tracking sites (DefiLlama's quantum-readiness page and CertiK's post-quantum migration page), one factual line each, with "They are not used as sources here."
 - **Decided by:** the maintainer asked to list them as alternatives. Plan D57.
 - **Why:** the maintainer wanted readers to see other trackers; [D27](#d27--sources-only-no-hypotheses-of-our-own-2026-12-11) keeps them out of the citations.
+- **Status:** extended by [D187](#d187--alchemys-post-quantum-readiness-page-joins-the-other-trackers-2026-12-15) (Alchemy's page).
+
+### D187 — Alchemy's post-quantum readiness page joins the other trackers (2026-12-15)
+
+- **Decision:** the About page's "Other trackers" list adds Alchemy's "Post-Quantum Readiness by Chain" page, with one line drawn from the page's own description.
+  - As for the others (D57), it is not a source: no row or status cites it, and the test that keeps tracker hosts out of the references covers it.
+- **Decided by:** the maintainer ("Add also https://www.alchemy.com/quantum-readiness in the list of other tracking website").
+- **Why:** not recorded beyond D57's reason, readers seeing other trackers.
 
 ### D59 — The current classical scheme is cited (2026-12-11)
 
