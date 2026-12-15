@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import calendar
+import unicodedata
 
 from ..sitedata import (
     TABLE_FILTERS, CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED,
@@ -280,8 +281,20 @@ def _status_row(
     return f'<tr id="row-{esc(entry_id)}"{data_groups}>' + "".join(cells) + "</tr>"
 
 
+def fold_for_filter(text: str) -> str:
+    """The "Filter rows" folding (pq-readability-nav#D14): accents, case and punctuation forgiven, one space between words.
+
+    site.js folds the typed words the same way (`foldForFilter`): NFKD, combining marks dropped, `lower()` (not
+    `casefold`, which JavaScript lacks), then every character that is not a letter or a digit dropped inside each word.
+    """
+    decomposed = unicodedata.normalize("NFKD", text)
+    lowered = "".join(char for char in decomposed if not unicodedata.category(char).startswith("M")).lower()
+    words = ("".join(char for char in word if unicodedata.category(char)[0] in "LN") for word in lowered.split())
+    return " ".join(word for word in words if word)
+
+
 def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | None, site: Site) -> str:
-    """The words a row shows, lower case, for the "Filter rows" box (#D43): never the full texts behind a short line."""
+    """The words a row shows, folded, for the "Filter rows" box (#D43): never the full texts behind a short line."""
     words = [entry.get("name", ""), entry.get("kind", "")]
     if market_rank and market_rank.by_entry.get(entry.get("id", "")) is not None:
         words.append(str(market_rank.by_entry[entry.get("id", "")]))
@@ -296,7 +309,7 @@ def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | N
     words.append(entry.get("params", ""))
     milestone = entry.get("milestone") or {}
     words += [plain_text(milestone.get("text", ""), site), str(milestone.get("date", ""))]
-    return " ".join(" ".join(words).split()).casefold()
+    return fold_for_filter(" ".join(words))
 
 
 def _name_cell(entry: dict, site: Site, ctx: PageContext, filter_text: str = "") -> str:
