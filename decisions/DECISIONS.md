@@ -194,6 +194,7 @@ Each entry says who decided:
   - [D161 — Later phases run on fresh seats (2026-12-14)](#d161--later-phases-run-on-fresh-seats-2026-12-14)
   - [D169 — Plan #71 run: ownership, small fixes and test phase (2026-12-15)](#d169--plan-71-run-ownership-small-fixes-and-test-phase-2026-12-15)
   - [D182 — Plan #72 run: phases, fresh seats and one rebuild (2026-12-15)](#d182--plan-72-run-phases-fresh-seats-and-one-rebuild-2026-12-15)
+  - [D183 — Validator findings for plan #72, partly applied (2026-12-15)](#d183--validator-findings-for-plan-72-partly-applied-2026-12-15)
 
 <!-- /toc -->
 
@@ -1485,3 +1486,13 @@ Each entry says who decided:
   - The run branch has no merge commit, and `docs/` is rebuilt once, as the last commit before the validator, so the maintainer's re-sign keeps it.
 - **Why:** the 2026-12-15 re-sign of plan #71 dropped a merge's rebuild.
 - **Decided by:** assistant default, accepted by the maintainer (plan #72 D24); the maintainer let the run go from the tests to the validator without a stop.
+
+### D183 — Validator findings for plan #72, partly applied (2026-12-15)
+
+- **Decision:** the validator judged the run ready, with four nits.
+  - Applied: a tooling detail in Bittensor's explorer cell became "the page could not be read".
+  - Kept: two stablecoin references (ST-010, ST-011) share a URL with a chain reference, so each category's reference list cites its own copy; the build warns and does not fail.
+  - Kept: the Taurus level change ships with this plan, although the plan changes no level itself; the maintainer decided it (D170).
+  - Kept: Abelian's exchange cell stays "not found", although it cites MEXC's closed deposits; the maintainer chose "not found" with a mention of MEXC (D175).
+- **Why:** the Taurus and Abelian findings follow the maintainer's own rulings of the same day; for the shared URLs, not recorded.
+- **Decided by:** assistant, under delegated authority, following the maintainer's rulings.
