@@ -294,6 +294,8 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 @media (max-width: 40rem) {
   table.status-table { min-width: 0; }
   table.status-table, table.status-table tbody, table.status-table tr, table.status-table td, table.status-table tbody th { display: block; width: 100%; }
+  /* A row the filters hide stays hidden: display: block above would otherwise override the hidden attribute. */
+  table.status-table tr[hidden] { display: none; }
   table.status-table caption { display: block; }
   table.status-table thead tr { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; padding: 0.4rem 0.5rem; background: var(--panel); }
   table.status-table thead th { border: 0; padding: 0; background: none; }

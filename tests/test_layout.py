@@ -130,6 +130,12 @@ class BuiltSiteTablesTest(unittest.TestCase):
         css = (self.out / "style.css").read_text(encoding="utf-8")
         self.assertRegex(css, r"table\.facts\s*\{[^}]*min-width:\s*0")
 
+    def test_filtered_rows_stay_hidden_on_a_phone(self):
+        # Under 40rem the rows become display: block cards, which overrides the hidden attribute
+        # the filters set: the count changed but every row stayed on screen (seen 2026-12-15).
+        css = (self.out / "style.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"table\.status-table tr\[hidden\]\s*\{\s*display:\s*none")
+
 
 if __name__ == "__main__":
     unittest.main()
