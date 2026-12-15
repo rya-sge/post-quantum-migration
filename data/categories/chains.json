@@ -2,7 +2,7 @@
   "id": "chains",
   "title": "Blockchains",
   "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "layers": [
     "accounts",
     "consensus"
@@ -4662,34 +4662,55 @@
       "url": "https://flare.network",
       "layers": {
         "accounts": {
-          "level": "research",
-          "text": "Flare's 2022 whitepaper proposes a hybrid EVM transaction type carrying an {{ecdsa}} and a CRYSTALS-Dilithium signature [[CH-528]]. No commitment to ship it found",
+          "level": "planned",
+          "text": "Flare plans hybrid accounts: a user registers a post-quantum key for an existing address in a dedicated contract, then signs each transaction with both that key and the {{ecdsa}} key [[CH-850]]. This stage is planned by Q2 2027, subject to wallet providers and industry standards; a later hard fork would accept post-quantum signatures only, with no date set [[CH-850]]. Flare's 2022 whitepaper proposed a hybrid ECDSA and CRYSTALS-Dilithium transaction type [[CH-528]].",
+          "short": "Hybrid ECDSA and post-quantum accounts planned by Q2 2027; a later post-quantum-only fork has no date.",
           "refs": [
+            "CH-850",
             "CH-528"
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "Validators hold {{bls|BLS12-381}} keys and are identified by TLS staking certificates, as in avalanchego [[CH-531]]: new certificates use {{ecdsa}} on P-256 [[CH-534]], and verification also accepts RSA certificates [[CH-535]]. No post-quantum plan for consensus found (searched 2026-12-13)",
-          "short": "Validators hold BLS12-381 keys and TLS certificates (ECDSA on P-256, or RSA); no post-quantum plan found",
+          "level": "planned",
+          "text": "Flare plans to replace validators' aggregated {{bls}} signatures with a post-quantum alternative, deployed with a C-chain upgrade, and to adopt post-quantum TLS 1.3 upgrades as soon as possible; no date is given [[CH-850]]. Today validators hold {{bls|BLS12-381}} keys and are identified by TLS staking certificates, as in avalanchego [[CH-531]]: new certificates use {{ecdsa}} on P-256 [[CH-534]], and verification also accepts RSA certificates [[CH-535]].",
+          "short": "Plans to replace aggregated BLS signatures and adopt post-quantum TLS 1.3, no date; today BLS12-381 keys and TLS certificates.",
           "refs": [
+            "CH-850",
             "CH-531",
             "CH-534",
             "CH-535"
           ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
       "today": [
         "ecdsa-secp256k1",
         "bls12-381"
       ],
-      "params": "CRYSTALS-Dilithium with ECDSA (2022 whitepaper, before FIPS 204; parameter set not checked)",
+      "params": "ML-DSA and SLH-DSA verification precompiles planned (14 Dec 2026 plan); the 2022 whitepaper paired CRYSTALS-Dilithium with ECDSA (before FIPS 204)",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-13)",
-        "refs": []
+        "text": "By Q2 2027: post-quantum signatures in Flare's core protocols (FSP, FTSO, FDC, FCC), and hybrid user accounts subject to wallet providers and industry standards [[CH-850]]",
+        "date": "2027-06",
+        "refs": [
+          "CH-850"
+        ]
       },
       "details": [
+        {
+          "text": "During a transition, the protocols would accept both {{ecdsa}} and post-quantum signatures from data providers and FCC nodes; the post-quantum signatures sit in a separate part of the block, checked by validators or in a TEE, with no change to EVM execution or consensus [[CH-850]]",
+          "refs": [
+            "CH-850"
+          ]
+        },
+        {
+          "text": "Contracts are to check signatures through ML-DSA and SLH-DSA precompiles; if no standard precompiles are ready by Q2 2027, Flare says it will ship its own [[CH-850]]",
+          "refs": [
+            "CH-850"
+          ]
+        },
         {
           "text": "go-flare is a modified avalanchego v1.15.3 [[CH-529]]; P-chain and X-chain outputs are authorised with secp256k1 signatures [[CH-530]]",
           "refs": [
@@ -4710,7 +4731,7 @@
           "id": "avalanche"
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-15"
     },
     {
       "id": "mantle",
