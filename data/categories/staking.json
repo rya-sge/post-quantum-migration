@@ -13,7 +13,7 @@
       "Staked validators & coins: the keys that control the validators or coins staked on the base chain (Ethereum validator keys and withdrawal credentials, Bitcoin staking scripts), as far as the protocol describes their migration; the base chain's own changes are on its Blockchains row."
     ]
   ],
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "layers": [
     "protocol",
     "staked"
@@ -420,9 +420,10 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "Rocket Pool's site and docs show no post-quantum plan for its contracts, its oracle DAO or its node operators' keys [[SK-033]] (searched 2026-12-14)",
+          "text": "Rocket Pool's site [[SK-033]] and documentation [[SK-098]] show no post-quantum plan for its contracts, its oracle DAO or its node operators' keys (searched 2026-12-15)",
           "refs": [
-            "SK-033"
+            "SK-033",
+            "SK-098"
           ]
         },
         "staked": {
@@ -442,7 +443,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-15"
     },
     {
       "id": "ether-fi",

@@ -93,6 +93,43 @@ wheels", 1 "Limited training wheels", 2 "No training wheels"), or
 "Decentralisation stage, not post-quantum readiness." A category without
 `stage_note` gets no column; `build.py --check` enforces the rest.
 
+### Upgrade path (blockchains only)
+
+A row of `data/categories/chains.json` may carry a `path`: the ordered steps
+of a migration that the chain's own project published (its core team, its
+foundation or its improvement-proposal process). A path needs two or more
+steps, kept in the order the project gives them.
+
+- Each step is `{"text", "layer", "level", "date", "refs"}`. `layer` is
+  `accounts`, `consensus` or `other` (a step that changes neither; its text
+  says what it changes). `level` uses the same levels as a layer. `date` is
+  `""` (shown as "No date"), `YYYY`, `YYYY-Qn` or `YYYY-MM`. Every step cites
+  at least one reference.
+- A row with a `path` also carries `old_keys`, `{"text", "refs"}`: what the
+  plan does with keys that never move, cited, or `"Not stated"` with no refs.
+
+The path renders as a numbered "Upgrade path" block in the row's details,
+linked from the milestone cell. `build.py --check` rejects a malformed path,
+a path on another page, and `old_keys` without a path.
+
+### Keys and transport (provider pages)
+
+The provider pages (custody, MPC & wallet infrastructure, exchanges, HSM &
+cloud KMS, secure enclaves, software key management) use the layers `keys`,
+`chain-support` and `transport`, in that order (software key management has
+`certificates` in place of `chain-support`).
+
+- `keys`: the post-quantum algorithms a product uses for its keys (signing,
+  key generation, storage, wrapping, backups). A key exchange never counts
+  here; the key-technology label (`key_tech`) starts this cell.
+- `transport`: a post-quantum or hybrid key exchange on the provider's own
+  connections (TLS, SSH, its API). When nothing is found, the cell is `none`
+  and its text ends "(searched YYYY-MM-DD)"; `na` only for a product with no
+  network connection of its own, with the reason.
+- `transport` is shown but never counted: it does not set a row's summary or
+  the home page counts. A `uses` item whose purpose is key exchange belongs
+  with a `transport` cell; the build warns otherwise.
+
 ### Short paragraphs
 
 One idea per paragraph, at most about 3 sentences or 60 words; a run of

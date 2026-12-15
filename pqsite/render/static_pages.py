@@ -181,7 +181,7 @@ when news arrives.</p>
 <p>A cell covers one layer: post-quantum key exchange (hybrid TLS, for example) does not count for a signature layer,
 and the reverse. A level measures deployment, not the strength of the scheme: a custom or pre-standard scheme in
 production is still in production.</p>
-<p>A row&rsquo;s summary, as counted on the home page, is its most advanced layer; blockchains are counted per
+<p>A row&rsquo;s summary, as counted on the home page, is its most advanced counted layer; blockchains are counted per
 layer instead, one line for accounts and one for consensus. Some categories add a note under their legend where a level needs a word more for that kind
 of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
 <p id="provider-columns">Provider pages (custody, MPC, exchanges, HSM and cloud KMS, enclaves, software key

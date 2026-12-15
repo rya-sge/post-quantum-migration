@@ -67,6 +67,69 @@
           "CH-115"
         ]
       },
+      "path": [
+        {
+          "text": "{{ml-dsa|ML-DSA-65}} transaction signing, opt-in, enabled on mainnet on 20 Jul 2026 (protocol version 86) [[CH-121]] [[CH-001]]",
+          "layer": "accounts",
+          "level": "live",
+          "date": "2026-07",
+          "refs": [
+            "CH-121",
+            "CH-001"
+          ]
+        },
+        {
+          "text": "Wallet support: Meteor Wallet live, Ledger and others in progress, H2 2026 [[CH-121]]",
+          "layer": "accounts",
+          "level": "live",
+          "date": "2026",
+          "refs": [
+            "CH-121"
+          ]
+        },
+        {
+          "text": "Universal account IDs, autumn 2026 [[CH-121]]; nearcore 2.14.0 stabilised universal accounts [[CH-825]]",
+          "layer": "accounts",
+          "level": "live",
+          "date": "2026",
+          "refs": [
+            "CH-121",
+            "CH-825"
+          ]
+        },
+        {
+          "text": "Quantum-safe consensus, ready by the end of 2027 [[CH-121]]; on 8 Dec NEAR said it is bringing its roadmap forward [[CH-115]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "2027",
+          "refs": [
+            "CH-121",
+            "CH-115"
+          ]
+        },
+        {
+          "text": "Host functions so that NEAR contracts can check other chains' post-quantum signatures, H2 2027 [[CH-121]]",
+          "layer": "other",
+          "level": "planned",
+          "date": "2027",
+          "refs": [
+            "CH-121"
+          ]
+        },
+        {
+          "text": "Active research, no date: post-quantum {{tss|threshold signing}} ({{mpc}}) for Chain Signatures, confidential key derivation, and further schemes such as {{fn-dsa|Falcon}} [[CH-121]]",
+          "layer": "other",
+          "level": "research",
+          "date": "",
+          "refs": [
+            "CH-121"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "Not stated",
+        "refs": []
+      },
       "details": [
         {
           "text": "NEAR's own tools can create and use ML-DSA-65 keys: near-api-js since 7.3.0 (30 Jul 2026) [[CH-171]] and near-cli-rs, whose newest release, v0.32.0 (8 Dec 2026), fixed creating a named account with an ML-DSA-65 key [[CH-170]]. The latest nearcore release notes (2.15.0, 7 Dec 2026) list no change to it [[CH-176]].",
@@ -120,7 +183,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-15"
     },
     {
       "id": "bittensor",
@@ -239,6 +302,60 @@
           "CH-007"
         ]
       },
+      "path": [
+        {
+          "text": "Native {{fn-dsa|Falcon-1024}} accounts, with network support for several signature schemes at once, live on mainnet since Algorand v5.0.0 (Aug 2026) [[CH-008]] [[CH-007]]",
+          "layer": "accounts",
+          "level": "production",
+          "date": "2026-Q3",
+          "refs": [
+            "CH-008",
+            "CH-007",
+            "SW-009"
+          ]
+        },
+        {
+          "text": "Native Falcon-512 support, in development, planned for the end of 2026 [[CH-008]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2026",
+          "refs": [
+            "CH-008"
+          ]
+        },
+        {
+          "text": "Post-quantum multisig, including {{hybrid-signature|hybrid}} classical and post-quantum signers, by the end of 2026 [[CH-008]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2026",
+          "refs": [
+            "CH-008"
+          ]
+        },
+        {
+          "text": "A post-quantum VRF for committee selection: research, with a paper expected early 2027 [[CH-008]] [[CH-007]]",
+          "layer": "consensus",
+          "level": "research",
+          "date": "2027",
+          "refs": [
+            "CH-008",
+            "CH-007"
+          ]
+        },
+        {
+          "text": "Post-quantum consensus: for a while, consensus messages signed with both Ed25519 and Falcon (research) [[CH-008]]",
+          "layer": "consensus",
+          "level": "research",
+          "date": "2027",
+          "refs": [
+            "CH-008"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "Not stated",
+        "refs": []
+      },
       "details": [
         {
           "text": "Native Falcon-1024 accounts are live on mainnet since the Algorand v5.0.0 upgrade (Aug 2026), supported by SDKs, AlgoKit and the Pera wallet, and derivable from the usual 25-word mnemonic [[CH-007]]",
@@ -270,7 +387,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-15"
     },
     {
       "id": "qrl",
@@ -462,6 +579,44 @@
           "CH-016"
         ]
       },
+      "path": [
+        {
+          "text": "PQ Key Registry, a native program: wallets pre-register recovery keys under several post-quantum signature schemes and keep their address; asset security is targeted for 31 Mar 2027 [[CH-016]] [[CH-017]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027-03",
+          "refs": [
+            "CH-016",
+            "CH-017"
+          ]
+        },
+        {
+          "text": "A Keccak-p1600 syscall, proposed as a Solana improvement document, which Solana says halves the cost of checking post-quantum signatures in on-chain programs, in Q1 2027 [[CH-016]]",
+          "layer": "other",
+          "level": "planned",
+          "date": "2027-Q1",
+          "refs": [
+            "CH-016"
+          ]
+        },
+        {
+          "text": "Consensus and liveness: hash-based signatures replace the elliptic-curve ones in consensus, on mainnet by the end of 2027 [[CH-016]] [[CH-017]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "2027",
+          "refs": [
+            "CH-016",
+            "CH-017"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "If {{eddsa|Ed25519}} is broken, the chain stops accepting Ed25519 signatures and moves to another scheme, in the worst case after a coordinated halt [[CH-017]]. Owners of seed-derived keys can still prove ownership with Ed25519-PoKoS; a path for keys imported without a seed is to be detailed [[CH-016]].",
+        "refs": [
+          "CH-017",
+          "CH-016"
+        ]
+      },
       "details": [
         {
           "text": "Announced 3 Dec 2026: Anza and Firedancer have run post-quantum test clusters since October; phase 1 (securing assets) by 31 Mar 2027, phase 2 (consensus and liveness) on mainnet by end 2027 [[CH-016]] [[CH-018]]",
@@ -526,7 +681,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-15"
     },
     {
       "id": "sui",
@@ -583,12 +738,89 @@
           "CH-021"
         ]
       },
+      "path": [
+        {
+          "text": "Address aliases: a post-quantum key can be added as an alias of an existing address, launched in March 2026 [[CH-761]]",
+          "layer": "accounts",
+          "level": "live",
+          "date": "2026-03",
+          "refs": [
+            "CH-761"
+          ]
+        },
+        {
+          "text": "{{ml-dsa|ML-DSA-65}} accounts on mainnet, alone or with a classical key in a {{hybrid-signature|hybrid}} multisig, launched on 9 Dec 2026 [[CH-761]] [[CH-178]]",
+          "layer": "accounts",
+          "level": "live",
+          "date": "2026-12",
+          "refs": [
+            "CH-761",
+            "CH-178"
+          ]
+        },
+        {
+          "text": "Slush wallet, developer mode: users can upgrade existing addresses or create new post-quantum ones [[CH-761]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2026-12",
+          "refs": [
+            "CH-761"
+          ]
+        },
+        {
+          "text": "Slush public release: new Slush wallets get a post-quantum address by default [[CH-761]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027-01",
+          "refs": [
+            "CH-761"
+          ]
+        },
+        {
+          "text": "zkLogin: a security layer that adapts zkLogin addresses, which stay classical today [[CH-761]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027-Q1",
+          "refs": [
+            "CH-761"
+          ]
+        },
+        {
+          "text": "Mysticeti blocks and checkpoints move to {{ml-dsa|ML-DSA-44}} [[CH-761]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "2027-02",
+          "refs": [
+            "CH-761"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "No forced migration: existing accounts keep working unchanged [[CH-021]], and Sui says {{eddsa|Ed25519}} accounts, even dormant ones, can prove ownership of their seed and move to post-quantum keys at the same address [[CH-761]].",
+        "refs": [
+          "CH-021",
+          "CH-761"
+        ]
+      },
       "details": [
         {
           "text": "Sui adds ML-DSA-65 as a native account scheme; its blog also plans SLH-DSA-SHA2-128s for high-value vaults implemented in Move contracts [[CH-021]], which the newer post-quantum page no longer lists [[CH-761]].",
           "refs": [
             "CH-021",
             "CH-761"
+          ]
+        },
+        {
+          "text": "Sui's post of 14 Dec 2026 says post-quantum signatures went live on mainnet on 9 Dec, that the first ones include a 10-of-10 multisig signed by 10 post-quantum keys, and that the Suiscan explorer marks them with a badge [[CH-853]]. Suiscan's maker, Modo, describes the badges and links example transactions and accounts [[CH-854]].",
+          "refs": [
+            "CH-853",
+            "CH-854"
+          ]
+        },
+        {
+          "text": "Reads of Sui's public mainnet GraphQL service on 15 Dec 2026 found those examples to be launch demonstrations [[CH-855]]. The 10-of-10 multisig account sent 140 transactions, each signed by 10 {{ml-dsa|ML-DSA-65}} keys, between 02:23 and 02:42 UTC on 9 Dec, and none since; the single-key example sender has sent nothing since 9 Dec [[CH-855]]. None of the 650 most recent transactions carried an ML-DSA-65 signature [[CH-855]].",
+          "refs": [
+            "CH-855"
           ]
         },
         {
@@ -634,7 +866,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-15"
     },
     {
       "id": "aptos",
@@ -1277,6 +1509,40 @@
           "CH-820"
         ]
       },
+      "path": [
+        {
+          "text": "{{ml-dsa|ML-DSA-65}} activated for node, wallet and party signing keys by a network upgrade (Splice 0.10.6): DevNet 14 Dec, TestNet 15 Dec, MainNet 19 Dec 2026 [[CH-820]] [[CH-821]]",
+          "layer": "accounts",
+          "level": "testing",
+          "date": "2026-12",
+          "refs": [
+            "CH-820",
+            "CH-821"
+          ]
+        },
+        {
+          "text": "Further algorithms in releases through Q1 and Q2 2027: ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing and {{ml-kem|ML-KEM-1024}} for encryption, and AES-256, with full MainNet support by July 2027 [[CH-820]]",
+          "layer": "other",
+          "level": "planned",
+          "date": "2027-07",
+          "refs": [
+            "CH-820"
+          ]
+        },
+        {
+          "text": "SHA-384 hashing, after the signing and encryption changes [[CH-820]]",
+          "layer": "other",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-820"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "Not stated",
+        "refs": []
+      },
       "details": [
         {
           "text": "Signatures today: Canton's documentation lists Ed25519 signing (the default with Canton's software crypto provider, JCE) and {{ecdsa|ECDSA}} on P-256 (the default with AWS or GCP KMS), P-384 and secp256k1; asymmetric encryption uses ECIES with HMAC-SHA256 and AES-128-CBC on P-256 (the JCE default) or RSA-OAEP with RSA-2048 (the KMS default) [[PL-001]]",
@@ -1318,11 +1584,11 @@
         {
           "text": "Plan after activation (Canton Foundation, 8 Dec 2026): ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing (hybrid) and {{ml-kem|ML-KEM-1024}} for encryption, and AES-256, through Q1 and Q2 2027, with full MainNet algorithm support by July 2027. Nodes not upgraded to Splice 0.10.6 halt at the December upgrade [[CH-820]]",
           "refs": [
-            "CH-046"
+            "CH-820"
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-15"
     },
     {
       "id": "zcash",
@@ -1457,6 +1723,66 @@
           "CH-054"
         ]
       },
+      "path": [
+        {
+          "text": "Hegotá: opt-in post-quantum accounts through frame transactions ([[std:eip-8141]]), signing with the hash-based leanSPHINCS; the EF favours Hegotá on mainnet in Q1 2027, and its final scope is decided at All Core Devs on 17 Dec [[CH-851]] [[CH-054]] [[CH-141]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027-Q1",
+          "refs": [
+            "CH-851",
+            "CH-054",
+            "CH-141"
+          ]
+        },
+        {
+          "text": "Hegotá: validators register hash-based leanXMSS keys alongside their {{bls}} keys ([[std:eip-8483]], scheduled for Hegotá on 10 Dec); registering activates nothing on its own [[CH-851]] [[CH-142]] [[CH-141]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "2027-Q1",
+          "refs": [
+            "CH-851",
+            "CH-142",
+            "CH-141"
+          ]
+        },
+        {
+          "text": "Izar: validators switch from BLS to leanXMSS, through PQ Gasper ([[std:eip-8530]], aggregated with leanVM) or PQ Orbit (not aggregated, a capped attester set), not chosen yet; the plan targets H1 2027, and PQ Orbit could come with Hegotá instead [[CH-851]] [[CH-138]] [[CH-161]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "2027",
+          "refs": [
+            "CH-851",
+            "CH-138",
+            "CH-161"
+          ]
+        },
+        {
+          "text": "Izar: many leanSPHINCS transaction signatures proven together in one leanVM proof, and blob data checked with hash-based commitments (leanDA); the EF says this prepares the way to retire {{ecdsa}} [[CH-851]]",
+          "layer": "other",
+          "level": "planned",
+          "date": "2027",
+          "refs": [
+            "CH-851"
+          ]
+        },
+        {
+          "text": "A later upgrade, a placeholder named J*: post-quantum accounts become the default and ECDSA is retired; how existing accounts retire their ECDSA key is still open [[CH-851]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-851"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "Validators that have not registered a post-quantum key are exited at the switch and can withdraw only after a long delay, in draft [[std:eip-8530]] [[CH-138]]. For accounts whose ECDSA keys never move, the EF calls it a community governance question, with two natural options, doing nothing or freezing vulnerable coins, and no choice made [[CH-852]].",
+        "refs": [
+          "CH-138",
+          "CH-852"
+        ]
+      },
       "details": [
         {
           "text": "The Ethereum Foundation runs a dedicated Post-Quantum team (since Jan 2026) and weekly post-quantum interop devnets [[CH-055]]",
@@ -1565,7 +1891,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-15"
     },
     {
       "id": "base",
@@ -2048,6 +2374,43 @@
           "CH-071"
         ]
       },
+      "path": [
+        {
+          "text": "A new output type without the quantum-exposed key-path spend, Pay-to-Merkle-Root ([[std:bip-360]], draft) [[CH-073]]; post-quantum signatures come in a separate proposal, such as the SHRINCS BIP submitted on 10 Dec (pull request open) [[CH-140]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-073",
+            "CH-140"
+          ]
+        },
+        {
+          "text": "Phase A of [[std:bip-361]] (draft): about three years (160,000 blocks) after its activation, sending funds to quantum-vulnerable addresses is no longer allowed; it follows a post-quantum output type [[CH-074]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-074"
+          ]
+        },
+        {
+          "text": "Phase B of [[std:bip-361]]: two years after Phase A, {{ecdsa|ECDSA}} and {{schnorr|Schnorr}} spends need a quantum-safe rescue protocol [[CH-074]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-074"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "[[std:bip-361]] says abandoned keys that never migrate stay unspendable, which reduces the supply; after Phase B, a legacy spend needs a rescue protocol, such as a proof that the key was derived from a seed by hardened derivation [[CH-074]]. The developers' design of 7 Dec takes no stance on freezing [[CH-071]].",
+        "refs": [
+          "CH-074",
+          "CH-071"
+        ]
+      },
       "details": [
         {
           "text": "3 Dec 2026: nine long-time Bitcoin Core developers (Antoine Poinsot, Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing) made post-quantum signatures their top priority and will draft proposals: a post-quantum signature scheme, its integration into Bitcoin Script, and at least one new output type. They know of no concrete attack and have no non-public information; adoption remains up to Bitcoin's users [[CH-072]]",
@@ -2116,7 +2479,7 @@
           "id": "q-proof"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-15"
     },
     {
       "id": "cardano",
@@ -5370,6 +5733,7 @@
     },
     {
       "id": "dash",
+      "cmc_id": 131,
       "name": "Dash",
       "url": "https://www.dash.org",
       "kind": "Dash Core (payments) and Dash Platform (identities)",
@@ -5426,7 +5790,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-15"
     },
     {
       "id": "robinhood-chain",
@@ -5478,6 +5842,7 @@
     },
     {
       "id": "aster",
+      "cmc_id": 36341,
       "name": "Aster",
       "url": "https://www.asterdex.com",
       "kind": "L1 for derivatives trading (Aster DEX)",
@@ -5511,7 +5876,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-15"
     }
   ],
   "gaps": [

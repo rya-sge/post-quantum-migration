@@ -3166,5 +3166,50 @@
     "url": "https://flare.network/news/flares-path-to-post-quantum",
     "kind": "official",
     "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-851",
+    "title": "Ethereum post-quantum roadmap to H1 2027 (EF post-quantum team, plan page, last updated 14 Dec 2026)",
+    "publisher": "Ethereum Foundation",
+    "date": "2026-12-14",
+    "url": "https://pq.ethereum.org/plan/",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-852",
+    "title": "Ethereum, quantum computing and AI: FAQ (last updated 14 Dec 2026)",
+    "publisher": "Ethereum Foundation",
+    "date": "2026-12-14",
+    "url": "https://pq.ethereum.org/faq/",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-853",
+    "title": "Post-quantum signatures went live on Sui Mainnet on Dec 9; the first ones include a 10-of-10 multisig (on X)",
+    "publisher": "Sui (@SuiNetwork)",
+    "date": "2026-12-14",
+    "url": "https://x.com/SuiNetwork/status/2132476201470177701",
+    "kind": "x",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-854",
+    "title": "Suiscan Adds Support For Post-Quantum Signatures (release note of the explorer's maker)",
+    "publisher": "Modo (Suiscan)",
+    "date": "2026-12-10",
+    "url": "https://suiscan.xyz/mainnet/news/1772",
+    "kind": "media",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-855",
+    "title": "Sui mainnet GraphQL reads, 15 Dec 2026: transaction 5rpgafWi3uWPKu7vCyECTq8UbaGccecjcKB7XGDfivgV, account 0x557705fb57b7526efe135a22d763f3267e4d61b338e283270f5b93f5c3e2b3fd, and the 650 most recent transactions",
+    "publisher": "Sui",
+    "date": "2026-12-15",
+    "url": "https://graphql.mainnet.sui.io/graphql",
+    "kind": "official",
+    "accessed": "2026-12-15"
   }
 ]
