@@ -1,0 +1,10 @@
+[
+  {"date": "2018-05", "text": "The IRTF published [[std:rfc-8391]], the XMSS stateful hash-based signature scheme.", "refs": ["std:rfc-8391"], "state": "done"},
+  {"date": "2019-04", "text": "The IRTF published [[std:rfc-8554]], the Leighton-Micali (LMS) hash-based signatures.", "refs": ["std:rfc-8554"], "state": "done"},
+  {"date": "2020-10", "text": "NIST approved LMS and XMSS, with their multi-tree variants HSS and multi-tree XMSS, in [[std:sp-800-208]].", "refs": ["std:sp-800-208"], "state": "done"},
+  {"date": "2024-08-13", "text": "NIST published its first post-quantum standards: [[std:fips-203]] ({{ml-kem}}), [[std:fips-204]] ({{ml-dsa}}) and [[std:fips-205]] ({{slh-dsa}}).", "refs": ["std:fips-203", "std:fips-204", "std:fips-205"], "state": "done"},
+  {"date": "2025", "text": "NIST selected HQC as a second key-encapsulation mechanism, an alternative to {{ml-kem}} ([[std:ir-8545]]); a FIPS for it is under development.", "refs": ["std:ir-8545"], "state": "done"},
+  {"date": "2026-10", "text": "[[std:fips-206]] ({{fn-dsa}}, derived from Falcon) is not yet published: [[std:ir-8547]] says NIST is developing it.", "refs": ["std:fips-206", "std:ir-8547"], "state": "planned"},
+  {"date": "2030", "text": "[[std:ir-8547]]: quantum-vulnerable signatures and key establishment (RSA, {{ecdsa}}, {{eddsa}}, and finite-field and elliptic-curve Diffie-Hellman and MQV) are deprecated after 2030.", "refs": ["std:ir-8547"], "state": "planned"},
+  {"date": "2035", "text": "[[std:ir-8547]]: the same algorithms are disallowed under NIST standards and guidelines after 2035.", "refs": ["std:ir-8547"], "state": "planned"}
+]

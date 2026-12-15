@@ -10,7 +10,8 @@ from dataclasses import dataclass
 
 from ..sitedata import CATEGORY_TITLES, Site
 from . import assumptions
-from .base import PageContext, esc, table_scroll, human_date, page, prose, ref_list, text, text_with_refs
+from .base import PageContext, esc, table_scroll, human_date, page, prose, ref_list, standard_link, text, text_with_refs
+from .charts import dated_strip
 from .figures import figures_at
 
 SECURITY_KIND_LABELS = {"paper": "paper", "blog": "blog post", "news": "news", "advisory": "advisory", "standard": "standard"}
@@ -48,6 +49,7 @@ def _index_page(site: Site) -> str:
             ctx,
         ),
         _assumptions_link(site, ctx, "What each classical scheme rests on, with its published security levels"),
+        _standards_strip(site, ctx),
         _chart_patterns(),
         _sizes_compared(site, ctx),
         _kem_sizes_compared(site, ctx),
@@ -69,6 +71,20 @@ def _index_page(site: Site) -> str:
         ref_list(site, ctx),
     ]
     return page("Algorithms", "\n".join(section for section in sections if section), site, ctx)
+
+
+def _standards_strip(site: Site, ctx: PageContext) -> str:
+    """The dated standards milestones of data/standards-timeline.json (pq-readability-nav#D21), each with its
+    standards linked; a ref the text does not name inline is linked after it. No data, no section."""
+    items = []
+    for item in site.standards_timeline:
+        item_text = item.get("text", "")
+        trailing = "".join(" " + standard_link(ref.removeprefix("std:"), site)
+                           for ref in item.get("refs", []) if f"[[{ref}]]" not in item_text)
+        items.append((str(item.get("date", "")), text(item_text, site, ctx) + trailing, item.get("state", "")))
+    strip = dated_strip("Standards milestones, oldest first; planned dates are those the cited document sets for "
+                        "the future, or a standard not yet published", items)
+    return f'<h2 id="standards-dates">Standards dates</h2>\n{strip}' if strip else ""
 
 
 def _assumptions_link(site: Site, ctx: PageContext, label: str, algo_id: str = "") -> str:

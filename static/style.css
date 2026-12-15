@@ -235,6 +235,12 @@ tbody th { font-weight: 600; min-width: 9rem; }
 }
 
 .timeline li { margin: 0.4rem 0; }
+/* T7: the timeline's topic word after each date, and a busy month's jump line and topic headings (pq-readability-nav#D15, #D16). */
+.event-topic { font-size: 0.8rem; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 0.25rem; padding: 0 0.3rem; white-space: nowrap; }
+.timeline-jump { font-size: 0.9rem; }
+.timeline-jump + h4, h3 + .timeline-jump { margin-top: 0.4rem; }
+.timeline-months .chart-item { grid-template-columns: 8.5rem minmax(0, 1fr) 2.5rem; padding: 0.1rem 0; }
+.timeline-months .chart-numbers { grid-column: 3; text-align: right; }
 .security-research li { margin: 0.5rem 0; }
 .lead { font-size: 1.05rem; }
 .intro-list li { margin: 0.3rem 0; }
