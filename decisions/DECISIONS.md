@@ -140,6 +140,7 @@ Each entry says who decided:
   - [D167 — Upgrade paths on chain rows (2026-12-15)](#d167--upgrade-paths-on-chain-rows-2026-12-15)
   - [D168 — Rows and fields left out in plan #71 (2026-12-15)](#d168--rows-and-fields-left-out-in-plan-71-2026-12-15)
   - [D178 — Four timeline topics, and busy months split by topic (2026-12-15)](#d178--four-timeline-topics-and-busy-months-split-by-topic-2026-12-15)
+  - [D185 — Silence Laboratories' chain support at planned after its Canton demonstration (2026-12-15)](#d185--silence-laboratories-chain-support-at-planned-after-its-canton-demonstration-2026-12-15)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
@@ -1126,6 +1127,19 @@ Each entry says who decided:
 - **Why:** December 2026 held 51 of 179 events under one heading, and the maintainer asked for it to read better.
 - **Alternatives considered:** split by week; a topic filter with no split; three topics; the site's categories as topics.
 - **Decided by:** the maintainer (the four topics and the rule); the threshold of 15 was an assistant default the maintainer accepted. Plan #72 D15, D16.
+
+### D185 — Silence Laboratories' chain support at planned after its Canton demonstration (2026-12-15)
+
+- **Decision:** Silence Laboratories' chain support goes from research to planned.
+  - On 15 Dec 2026 it showed 2-of-3 threshold ML-DSA-65 signing on a Canton test network, and it commits to SLH-DSA signing on Canton in January 2027. A dated commitment with a proof of concept is planned.
+  - It is not testing: the release names no customer and publishes no transaction (D170).
+  - Its row now cites the Pebble paper. The ML-DSA page names the two published threshold schemes, Mithril and Pebble, and says their signing is a multi-party protocol, not the signing FIPS 204 specifies.
+  - Left out:
+    - Falcon and "FXMSS" signing, which the vendor claims with no paper, code or demo;
+    - the vendor's claim that BitGo's May simulation used Pebble, which BitGo's own release does not make;
+    - the expert's untested view that a threshold signature can be told apart from a single-signer one.
+- **Why:** the site's level rules, and the maintainer's rulings on the four open points.
+- **Decided by:** the maintainer, from the assistant's proposals after a cryptography review.
 
 ## Design, accessibility and theme
 

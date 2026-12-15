@@ -167,12 +167,15 @@
     "summary": [
       "ML-DSA is NIST's general-purpose post-quantum signature scheme, built with the Fiat-Shamir-with-aborts technique [[AL-002]]. Its security rests on module lattice problems (MLWE and a variant of module SIS); no practical classical or quantum attack is known on its parameter sets [[AL-002]] [[TL-004]].",
       "Its keys and signatures are tens of times larger than ECDSA's 33-byte keys and 64-byte signatures, which costs block space and fees on a chain. The three parameter sets target NIST security categories 2, 3 and 5 [[AL-002]].",
-      "No NIST standard defines a threshold version. NIST's first call for multi-party threshold schemes, published in January 2026, covers ML-DSA and SLH-DSA signing; complete submissions were due on 19 October 2026, and NIST has set no date for a standard [[CU-044]]."
+      "No NIST standard defines a threshold version. NIST's first call for multi-party threshold schemes, published in January 2026, covers ML-DSA and SLH-DSA signing; complete submissions were due on 19 October 2026, and NIST has set no date for a standard [[CU-044]].",
+      "Published threshold ML-DSA schemes include Mithril (Celi et al., USENIX Security 2026: up to six signers, three rounds per signing attempt) and Silence Laboratories' Pebble, a 2026 paper on its own website [[AL-113]] [[AL-114]]. Both are designed so that an unmodified ML-DSA verifier accepts their signatures, but the signing itself is a multi-party protocol, not the signing [[std:fips-204]] specifies."
     ],
     "refs": [
       "AL-002",
       "TL-004",
-      "CU-044"
+      "CU-044",
+      "AL-113",
+      "AL-114"
     ],
     "classical": false,
     "security": [

@@ -3526,5 +3526,23 @@
     "url": "https://scan.cellframe.net/transaction/Backbone/0x0B8B4582E52DC9D8EEFF02772ABB0143D104EA4859747B0903DA06BC039F1493",
     "kind": "official",
     "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-891",
+    "title": "Canton Network and Silence Laboratories Bring Post-Quantum MPC Custody to Institutional Digital Assets",
+    "publisher": "Silence Laboratories",
+    "date": "2026-12-15",
+    "url": "https://silencelaboratories.com/news/canton-network-and-silence-laboratories-bring-post-quantum-mpc-custody-to-institutional-digital-assets",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-892",
+    "title": "How Canton Is Preparing for a Post-Quantum Future with Silence",
+    "publisher": "Silence Laboratories",
+    "date": "2026-12-15",
+    "url": "https://silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future",
+    "kind": "official",
+    "accessed": "2026-12-15"
   }
 ]

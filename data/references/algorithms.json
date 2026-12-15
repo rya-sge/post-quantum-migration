@@ -1026,5 +1026,23 @@
     "url": "https://ecdlp.live/",
     "kind": "third-party",
     "accessed": "2026-12-14"
+  },
+  {
+    "id": "AL-113",
+    "title": "Efficient Threshold ML-DSA (Celi, Delerue, del Pino, Espitau, Niot, Prest), USENIX Security 2026, IACR ePrint 2026/013",
+    "publisher": "Celi et al.",
+    "date": "2026-01-05",
+    "url": "https://eprint.iacr.org/2026/013",
+    "kind": "paper",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "AL-114",
+    "title": "Pebble: Normal Threshold ML-DSA (Kondi, Lapiha, Leontiadis, Sen)",
+    "publisher": "Silence Laboratories",
+    "date": "2026-07-28",
+    "url": "https://silencelaboratories.com/papers/pebble-normal-threshold-ml-dsa.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-15"
   }
 ]

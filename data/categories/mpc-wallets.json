@@ -161,15 +161,21 @@
       "layers": {
         "keys": {
           "level": "testing",
-          "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-030]].",
+          "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-030]]. 15 Dec 2026: a 2-of-3 {{ml-dsa|ML-DSA-65}} key held as {{mpc}} shares by three cloud nodes, with the signing code in trusted execution environments, signed transactions on a Canton test network; the protocol is Pebble, its threshold ML-DSA scheme [[CU-152]] [[CU-153]].",
+          "short": "{{ml-dsa}} {{mpc}} for select design partners; 2-of-3 {{ml-dsa|ML-DSA-65}} signing shown on a Canton test network (Dec 2026)",
           "refs": [
-            "CU-030"
+            "CU-030",
+            "CU-152",
+            "CU-153"
           ]
         },
         "chain-support": {
-          "level": "research",
-          "text": "A post-quantum transaction on testnet demonstrated with BitGo at an invite-only event [[CU-029]].",
+          "level": "planned",
+          "text": "15 Dec 2026: {{ml-dsa|ML-DSA-65}} transactions signed with a 2-of-3 {{mpc}} key on a Canton test network, which Canton nodes verified as ordinary ML-DSA signatures; a demonstration with no named customer and no transaction published [[CU-152]] [[CU-153]]. January 2027: MPC signing for {{slh-dsa}} on Canton, with live transactions shown to institutions in New York [[CU-152]]. An earlier testnet transaction was shown with BitGo at an invite-only event [[CU-029]].",
+          "short": "Planned: {{slh-dsa}} MPC signing on Canton, January 2027; {{ml-dsa|ML-DSA-65}} shown on a Canton test network, no named customer",
           "refs": [
+            "CU-152",
+            "CU-153",
             "CU-029"
           ]
         },
@@ -181,12 +187,16 @@
       },
       "key_tech": "MPC + TEE",
       "schemes": [
-        "ml-dsa"
+        "ml-dsa",
+        "slh-dsa"
       ],
       "today": [],
       "milestone": {
-        "text": "No production date published (searched 2026-12-11)",
-        "refs": []
+        "text": "January 2027: MPC signing for {{slh-dsa}} on Canton, with live transactions shown to institutions in New York [[CU-152]]",
+        "refs": [
+          "CU-152"
+        ],
+        "date": "2027-01"
       },
       "details": [
         {
@@ -196,9 +206,17 @@
           ]
         },
         {
-          "text": "Key-share operations run inside Google Cloud Confidential Space or similar trusted execution environments [[CU-030]].",
+          "text": "Key-share operations run inside Google Cloud Confidential Space or similar trusted execution environments [[CU-030]] [[CU-153]].",
           "refs": [
-            "CU-030"
+            "CU-030",
+            "CU-153"
+          ]
+        },
+        {
+          "text": "Silence Laboratories says its threshold ML-DSA protocol, Pebble, has each signer draw its signing randomness from a discrete Gaussian, so the combined signature passes standard ML-DSA verification. Its July 2026 paper gives parameters only for 2-of-2, 2-of-3 and 3-of-3 signing in three rounds, with a proof that holds while fewer signers than the threshold are corrupted. It names no published code or audit [[CU-155]] [[CU-154]].",
+          "refs": [
+            "CU-155",
+            "CU-154"
           ]
         }
       ],
@@ -206,12 +224,22 @@
       "uses": [
         {
           "scheme": "ml-dsa",
-          "params": "",
+          "params": "ML-DSA-65",
           "purpose": "transaction signing",
           "status": "testing",
           "refs": [
             "CU-030",
-            "CU-029"
+            "CU-029",
+            "CU-152"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "transaction signing",
+          "status": "planned",
+          "refs": [
+            "CU-152"
           ]
         }
       ]
@@ -797,10 +825,10 @@
       ]
     },
     {
-      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks, and the 1 research entry (Silence Laboratories) is a testnet transaction shown with BitGo at an invite-only event [[CU-032]] [[CU-029]]. Fireblocks plans wallet signing through 2027, aligned with each chain, after a single NEAR mainnet demonstration account [[CU-038]] [[CU-001]]; Utila and Turnkey plan post-quantum signing with no date and no chain named [[CU-107]] [[CU-140]]. Blockdaemon, Cordial Systems, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12; Cordial Systems 2026-12-13; DFNS 2026-12-15).",
+      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks [[CU-032]]. Silence Laboratories plans {{slh-dsa}} {{mpc}} signing on Canton for January 2027, after a test-network demonstration with no named customer [[CU-152]]; Fireblocks plans wallet signing through 2027, aligned with each chain, after a single NEAR mainnet demonstration account [[CU-038]] [[CU-001]]; Utila and Turnkey plan post-quantum signing with no date and no chain named [[CU-107]] [[CU-140]]. Blockdaemon, Cordial Systems, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12; Cordial Systems 2026-12-13; DFNS 2026-12-15).",
       "refs": [
         "CU-032",
-        "CU-029",
+        "CU-152",
         "CU-038",
         "CU-001",
         "CU-107",

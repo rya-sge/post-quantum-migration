@@ -1943,6 +1943,13 @@
           "refs": [
             "CH-820"
           ]
+        },
+        {
+          "text": "15 Dec 2026: Silence Laboratories says three nodes holding shares of an {{ml-dsa|ML-DSA-65}} key signed transactions 2-of-3 on a Canton test network, through Canton's signing flow for external parties, and Canton's nodes verified them as ordinary ML-DSA signatures [[CH-891]] [[CH-892]]. The demonstration shows that Canton needs no change to accept threshold ML-DSA signatures; it does not test the security of the signing protocol.",
+          "refs": [
+            "CH-891",
+            "CH-892"
+          ]
         }
       ],
       "as_of": "2026-12-15"
