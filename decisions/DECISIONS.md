@@ -431,6 +431,27 @@ Each entry says who decided:
 - **Decided by:** the maintainer, who found the level overstated, choosing the assistant's recommendation.
 - **Why:** partly live needs real use in a shipped product (D80); capability and policy statements are not use.
 
+### D163 — Provider pages: Keys, Chain support and TLS transport (2026-12-15)
+
+- **Decision:** the five provider pages (custody, MPC and wallet infrastructure, exchanges, HSMs and cloud KMS, secure enclaves) split each row into Keys, Chain support and TLS transport. Software key management keeps Keys and Certificates and gains TLS transport.
+- Transport is shown but not counted in a row's summary, which is its most advanced counted layer. A key exchange never counts for Keys.
+- A transport cell is a level with references, `na` with its reason for a product with no network connection of its own, or `none` ending with "No post-quantum key exchange documented on its own pages (searched <date>)".
+- Every transport cell says which link it covers: a hybrid TLS key exchange protects the recorded traffic of that connection, not signatures, authentication, stored keys or the link past the edge.
+- **Decided by:** the maintainer (plan #71 approved with its defaults, 2026-12-15).
+- **Why:** keys and connections were mixed in one column, so a hybrid TLS key exchange could read as protection for keys.
+- **Alternatives considered:** a fourth column for internal links; counting transport in the summary.
+
+### D164 — Level changes picked after the expert review (2026-12-15)
+
+- **Decision:** the seats had applied the lower reading where sources were split. After the review, the maintainer raised these cells by the About page's level rules:
+  - Anchorage, Binance, Bybit and Coinbase (exchange) keys: none to planned.
+  - KuCoin transport: research to testing, since its post-quantum gateway is open to the public on a test domain.
+  - Google Confidential Space: keys none to planned and transport none to production, once Google's own pages showed it is one of its Confidential Computing offerings and its attestation tokens come from a googleapis.com endpoint.
+- Each text keeps on-chain signing out of the dates, which cover the company's own systems.
+- **Decided by:** the maintainer (the review pick, 2026-12-15).
+- **Why:** each source names a scheme, a component or a date for the company's own key or signing systems, which meets "planned" as the About page defines it.
+- **Alternatives considered:** keeping the lower readings.
+
 ## Sources and citations
 
 ### D82 — Every status cites a source (2026-12-09)
@@ -580,6 +601,24 @@ Each entry says who decided:
 - The triage's leave-out list stays out, except K3: the smart-contract review's agreed finding on EigenLayer's ECDSA certificates names the unaudited ECDSAStakeRegistry as an example of the other way a service checks ECDSA operators, so EigenLayer's details keep that clause with its code reference.
 - **Decided by:** the maintainer ("Apply all agreed"); the partial applications are the seats' readings of the sources, accepted by the maintainer.
 - **Why:** each left-out item lacked a source on the site or was optional.
+
+### D165 — Expert review of the split and the upgrade paths (2026-12-15)
+
+- **Decision:** a cryptography review and a smart-contract review read the new text in parallel and answered each other's questions. The maintainer applied every finding, minor ones included, using the merged wording where both rewrote the same text.
+- Applied in part:
+  - Ethereum step 1: the optional clause that the switch turning ECDSA off is itself signed with the ECDSA key was not added, to keep the step at three sentences.
+  - Canton: the optional sentence on key management was not added; no stored source covers that documentation page.
+  - Google Confidential Space: the proposed "tokens use RSA and ECDSA P-256" was corrected; Google's page lists those algorithms for signed container images, not for the token's own signature.
+- The reviews themselves are never cited (D27).
+- **Decided by:** the maintainer ("All, incl. minor"); the partial applications by the assistant, under delegated authority.
+- **Why:** each upgrade step now says what an account or key still exposes after it.
+
+### D166 — Posts on X read through a public mirror (2026-12-15)
+
+- **Decision:** when X's own embed does not give a post's full text, it may be read through a public mirror of the post. The site cites the x.com link and quotes only words that match the post.
+- NEAR's 8 December post (CH-115) was read this way, and its consensus cell and milestone now cite it instead of a media report.
+- **Decided by:** the maintainer.
+- **Why:** not recorded.
 
 ## Data and categories
 
@@ -922,6 +961,24 @@ Each entry says who decided:
 - **Decided by:** the maintainer ("this wallet seems highly experimental"; the consensus wording asked in conversation; plan #69 D57, D58).
 - **Why:** Q-Proof is the first published tool for Bitcoin holders; "proof of work" alone hid the fork-choice rule.
 
+### D167 — Upgrade paths on chain rows (2026-12-15)
+
+- **Decision:** a chain row shows an upgrade path when its own project (core team, foundation or improvement-proposal process) published two or more ordered steps. Each step has a level, a date or "No date", and references; "Keys that never move" says which old keys stay exposed.
+- Eight chains have one: Flare, Ethereum, Bitcoin, Solana, Sui, Algorand, NEAR and Canton. Bitcoin's steps are separate draft proposals with no agreed order, and the path says so.
+- **Decided by:** the maintainer (plan #71).
+- **Why:** a single milestone cell could not show an ordered plan or what each step leaves exposed.
+
+### D168 — Rows and fields left out in plan #71 (2026-12-15)
+
+- **Decision:**
+  - No Bithumb row: its own notice pages could not be read. No Korbit row: only media reports were found.
+  - NGRAVE, SafePal and ELLIPAL keep an empty "today" field, shown as "not stated": their only sources are the vendors' home pages, which do not name the schemes in use.
+  - CH-116 stays a release-notes page; the commit-pinning rule (D120) applies to code files only.
+  - Dash and Aster are ranked from the same market listing as the other chains; Aster because its own docs call ASTER its native token.
+  - Coinbase's exchange row does not cite Coinbase's July post: its key system's plan stays on the custody row, and the exchange row links it (D45).
+- **Decided by:** the maintainer for Coinbase ("Point to the custody row"); the rest are assistant defaults under the plan.
+- **Why:** each row needs its own primary source, and a fact is stated in one row only.
+
 ## Design, accessibility and theme
 
 ### D92 — A status is a shape and a word, never colour alone (2026-12-09)
@@ -1229,3 +1286,10 @@ Each entry says who decided:
 - **Decision:** a phase that builds on merged work runs on new seats whose worktrees are cut after those merges, rather than on the earlier seats' worktrees.
 - **Decided by:** assistant default accepted by the maintainer ("Yes start P2").
 - **Why:** a seat's worktree is cut at its join, and rebasing it is not part of the allowed workflow.
+
+### D169 — Plan #71 run: ownership, small fixes and test phase (2026-12-15)
+
+- **Decision:** both Fireblocks rows were built by one seat, so the test that links them stays green at each merge. The assistant made the small fixes itself, among them EJBCA's transport cell, found by a test in the test phase.
+- Seats changed tests only for counts and fixtures before the test phase. One test edit followed the maintainer's level pick and kept its strength (Google Confidential Space).
+- **Decided by:** assistant defaults the maintainer accepted (plan #71 D19, D23).
+- **Why:** not recorded.
