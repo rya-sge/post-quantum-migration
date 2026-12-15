@@ -120,8 +120,7 @@ def _level_summary(category: dict, ctx: PageContext) -> str:
     entries = category.get("entries", [])
     lines = []
     for layer in category.get("layers", []):
-        levels = [((entry.get("layers") or {}).get(layer) or {}).get("level") for entry in entries]
-        counts = [(level, levels.count(level)) for level in LEGEND if level in levels]
+        counts = _layer_level_counts(entries, layer)
         # A layer no row has a cell for yet still gets its line, as its column is in the table (pq-provider-split-paths#D3).
         badges = " · ".join(_counted_badge(level, count) for level, count in counts) or '<span class="muted">not recorded</span>'
         label = _layer_label(layer) + (NOT_COUNTED_NOTE if layer in SECONDARY_LAYERS else "")
@@ -130,6 +129,13 @@ def _level_summary(category: dict, ctx: PageContext) -> str:
         return ""
     return (f'<div class="level-summary"><p class="level-summary-title">Rows per level '
             f'(<a href="{ctx.link("about.html#summary-line")}">about this line</a>):</p><ul>{"".join(lines)}</ul></div>')
+
+
+def _layer_level_counts(entries: list[dict], layer: str) -> list[tuple[str, int]]:
+    """How many rows sit at each level of one layer, in legend order, levels with no row left out: the table's count,
+    shared by the summary line and the overview."""
+    levels = [((entry.get("layers") or {}).get(layer) or {}).get("level") for entry in entries]
+    return [(level, levels.count(level)) for level in LEGEND if level in levels]
 
 
 def _counted_badge(level: str, count: int) -> str:
@@ -208,6 +214,11 @@ def _privacy_chain_ids(site: Site) -> set[str]:
     return {link.get("entry", "") for link in see_also.get("links", []) if link.get("category") == "chains"}
 
 
+def _in_market_top10(rank: int | None) -> bool:
+    """The "Top 10" button's test: a market-cap rank of 10 or better."""
+    return rank is not None and rank <= 10
+
+
 def _filter_groups(entry: dict, filters: list[str], market_rank: MarketRank | None, site: Site) -> list[str]:
     layers = entry.get("layers") or {}
     kind = entry.get("kind") or ""
@@ -218,7 +229,7 @@ def _filter_groups(entry: dict, filters: list[str], market_rank: MarketRank | No
         "privacy": lambda: entry.get("id") in _privacy_chain_ids(site),
         "layer2": lambda: kind.startswith("L2") or kind == "Bitcoin layer",
         "pow": lambda: consensus.get("level") == "na" and "proof-of-work" in consensus.get("text", ""),
-        "top10": lambda: rank is not None and rank <= 10,
+        "top10": lambda: _in_market_top10(rank),
     }
     return [filter_id for filter_id in filters if tests[filter_id]()]
 
