@@ -129,6 +129,7 @@ h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0
 
 /* Tables scroll sideways on narrow screens instead of squeezing. */
 .table-scroll { position: relative; overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); }
+.table-scroll:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 table { border-collapse: collapse; width: 100%; min-width: 40rem; }
 /* A two-column facts table fits a phone: no minimum width, long values wrap. */
 table.facts { min-width: 0; }

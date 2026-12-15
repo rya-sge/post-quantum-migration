@@ -32,7 +32,7 @@
 <main id="main">
 <h1>ECDSA (STARK curve)</h1>
 <p class="kind-of">Classical scheme being replaced: Elliptic-curve signatures. <a href="../algorithms/index.html">All algorithms</a></p>
-<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Standard</th><td>Starknet documentation (curve definition)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Facts about ECDSA (STARK curve)"><table class="facts"><tbody><tr><th scope="row">Standard</th><td>Starknet documentation (curve definition)</td></tr><tr><th scope="row">Status</th><td>classical; quantum-vulnerable</td></tr><tr><th scope="row">Used for</th><td>signature</td></tr></tbody></table></div>
 <p class="see-also"><a href="../algorithms/assumptions.html#a-ecdsa-stark-curve">What it rests on, compared with the other classical schemes</a></p>
 <h2 id="security-research">Security research</h2>
 <p>No published security result found (searched 2026-12-11).</p>
@@ -40,7 +40,7 @@
 <p>Starknet&#x27;s default account contracts sign with ECDSA over the STARK curve, an elliptic curve defined over Starknet&#x27;s 252-bit prime field <sup class="ref"><a href="#ref-AL-037" aria-label="Reference 1">[1]</a></sup>. Its security rests on the elliptic-curve discrete logarithm problem on that curve.</p>
 <p>Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 2">[2]</a></sup>. Starknet&#x27;s proofs are hash-based, but accounts signing with this curve still have to migrate; account abstraction lets them change scheme.</p>
 <h2 id="sizes">Sizes</h2>
-<div class="table-scroll"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">public key</th><td>one field element of about 252 bits (32 B)</td></tr><tr><th scope="row">signature</th><td>two field elements (r, s), 64 B</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Notes on sizes of ECDSA (STARK curve)"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">public key</th><td>one field element of about 252 bits (32 B)</td></tr><tr><th scope="row">signature</th><td>two field elements (r, s), 64 B</td></tr></tbody></table></div>
 <h2>Who uses it</h2>
 <p>3 entries on this site use it today, from the status data.</p>
 <h3><a href="../chains.html">Blockchains</a></h3>
