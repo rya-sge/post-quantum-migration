@@ -37,8 +37,7 @@ class TwoColumnTest(unittest.TestCase):
             self.assertTrue(category.get("legend_note"), category_id)
             for entry in category["entries"]:
                 with self.subTest(entry=entry["id"]):
-                    # Transport cells arrive page by page in P2; P4 makes this exact (pq-provider-split-paths#D23).
-                    self.assertTrue({"keys", "chain-support"} <= set(entry["layers"]) <= {"keys", "chain-support", "transport"})
+                    self.assertEqual(set(entry["layers"]), {"keys", "chain-support", "transport"})
                     if category_id != "exchanges":  # exchanges: only where the exchange's own source states it (#D43)
                         self.assertIn(entry.get("key_tech"), KEY_TECH_VALUES)
                     elif "key_tech" in entry:
