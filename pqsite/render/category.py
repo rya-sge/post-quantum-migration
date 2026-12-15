@@ -11,7 +11,7 @@ from ..sitedata import (
 )
 from . import charts
 from .base import (
-    PageContext, esc, table_scroll, external_link, item_html, legend_line, page, plain_text, prose, ref_list, ref_marker, status_badge, text, text_with_refs,
+    PageContext, breadcrumb, esc, section_siblings, table_scroll, external_link, item_html, legend_line, page, plain_text, prose, ref_list, ref_marker, status_badge, text, text_with_refs,
     time_tag,
 )
 from .figures import figures_at
@@ -57,9 +57,10 @@ def _category_page(category_id: str, site: Site) -> str:
     ctx = PageContext(f"{category_id}.html")
     category = site.categories.get(category_id)
     title = (category or {}).get("title") or CATEGORY_TITLES[category_id]
+    where_am_i = breadcrumb(ctx, category_id) + section_siblings(ctx, category_id)  # pq-readability-nav#D7
     if category is None:
         body = '<p class="notice">The data for this category is coming.</p>'
-        return page(title, body, site, ctx)
+        return page(title, body, site, ctx, above_title=where_am_i)
     sections = [
         _intro(category.get("intro", ""), site, ctx),
         figures_at(ctx.path, "intro", site, ctx),
@@ -78,7 +79,7 @@ def _category_page(category_id: str, site: Site) -> str:
         _item_list("What holders and integrators should check", "takeaways", category.get("takeaways", []), site, ctx),
         ref_list(site, ctx),
     ]
-    return page(title, "\n".join(section for section in sections if section), site, ctx)
+    return page(title, "\n".join(section for section in sections if section), site, ctx, above_title=where_am_i)
 
 
 def _intro(intro: str | list, site: Site, ctx: PageContext) -> str:

@@ -110,6 +110,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 /* The theme menu, added by theme.js (absent without JavaScript). */
 .theme-switch { margin-left: auto; display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
 .theme-switch select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.3rem; }
+/* T5: the Categories menu, the breadcrumb, "In this section" and the home table's sections (pq-readability-nav#D7, #D8).
+   The open menu stays in the header flow and pushes the page down, never over it (log D150). */
+.status-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-top: 0.4rem; }
+.site-header .status-nav > ul { margin: 0; }
+.cat-menu summary { cursor: pointer; color: var(--link); font-weight: 600; }
+.cat-menu summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.cat-menu[open] { flex: 1 1 100%; }
+.cat-menu-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.5rem 1.5rem; margin: 0.4rem 0 0.2rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg); }
+.cat-menu-head { margin: 0 0 0.2rem; font-weight: 700; color: var(--muted); font-size: 0.85rem; }
+.site-header .cat-menu ul { display: block; margin: 0; }
+.cat-menu li { margin: 0.15rem 0; }
+.breadcrumb ol { list-style: none; margin: 0 0 0.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; font-size: 0.9rem; }
+.crumb-sep { color: var(--muted); margin-right: 0.2rem; }
+.breadcrumb a[aria-current="page"] { color: var(--fg); text-decoration: none; font-weight: 600; }
+.section-siblings { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.overview-table .section-row th { text-align: left; background: var(--panel); font-size: 1rem; padding-top: 0.6rem; }
 
 main { max-width: 72rem; margin: 0 auto; padding: 1rem; }
 h1 { font-size: 1.8rem; line-height: 1.2; }

@@ -15,7 +15,7 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ..sitedata import CATEGORY_TITLES, FIG_MARKER, LEGEND, LEVEL_BANDS, REF_MARKER, STD_MARKER, TERM_MARKER, Site, plain_join
+from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, FIG_MARKER, LEGEND, LEVEL_BANDS, REF_MARKER, STD_MARKER, TERM_MARKER, Site, plain_join, section_of
 
 SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
 SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
@@ -41,10 +41,13 @@ MAIN_NAV = (
     ("search.html", "Search"),
     ("about.html", "About"),
 )
+# Every status page in order: the categories as CATEGORY_TITLES lists them, then Guidance and Timeline. The header
+# shows the categories through the Categories menu, by section, and the last two as links (pq-readability-nav#D7).
 STATUS_NAV = tuple((f"{category_id}.html", title) for category_id, title in CATEGORY_TITLES.items()) + (
     ("guidance.html", "Guidance"),
     ("timeline.html", "Timeline"),
 )
+STATUS_NAV_AFTER_MENU = tuple((target, label) for target, label in STATUS_NAV if target.removesuffix(".html") not in CATEGORY_TITLES)
 
 REFERENCE_KIND_LABELS = {
     "official": "official",
@@ -321,6 +324,59 @@ def _nav_list(links: tuple[tuple[str, str], ...], ctx: PageContext) -> str:
     return "<ul>" + "".join(items) + "</ul>"
 
 
+def categories_menu(ctx: PageContext) -> str:
+    """The header's Categories menu (pq-readability-nav#D7): a `<details>` that opens with the keyboard and no
+    script, listing every category under its section in CATEGORY_SECTIONS order. A section's name is a paragraph,
+    not a heading, as the menu comes before the page's `<h1>`; each list is labelled by it."""
+    groups = []
+    for section_id, section_title, categories in CATEGORY_SECTIONS:
+        head_id = f"cm-{section_id}"
+        groups.append(
+            f'<div class="cat-menu-section"><p class="cat-menu-head" id="{head_id}">{esc(section_title)}</p>'
+            f'<ul aria-labelledby="{head_id}">{_category_links(categories, ctx)}</ul></div>'
+        )
+    return f'<details class="cat-menu"><summary>Categories</summary><div class="cat-menu-panel">{"".join(groups)}</div></details>'
+
+
+def _category_links(categories: tuple[str, ...], ctx: PageContext) -> str:
+    """One `<li>` link per category, the current page's marked with `aria-current`."""
+    items = []
+    for category_id in categories:
+        target = f"{category_id}.html"
+        current = ' aria-current="page"' if target == ctx.path else ""
+        items.append(f'<li><a href="{ctx.link(target)}"{current}>{esc(CATEGORY_TITLES[category_id])}</a></li>')
+    return "".join(items)
+
+
+def _status_nav(ctx: PageContext) -> str:
+    """The header's second row: the Categories menu, then Guidance and Timeline."""
+    return categories_menu(ctx) + _nav_list(STATUS_NAV_AFTER_MENU, ctx)
+
+
+def breadcrumb(ctx: PageContext, category: str) -> str:
+    """Status › <section> › <category> on a category page; the section link goes to that section of the home
+    page's table (pq-readability-nav#D8)."""
+    section_id, section_title = section_of(category)
+    crumbs = (
+        f'<li><a href="{ctx.link("index.html")}">Status</a></li>'
+        f'<li><span class="crumb-sep" aria-hidden="true">›</span> '
+        f'<a href="{ctx.link(f"index.html#s-{section_id}")}">{esc(section_title)}</a></li>'
+        f'<li><span class="crumb-sep" aria-hidden="true">›</span> '
+        f'<a href="{ctx.link(f"{category}.html")}" aria-current="page">{esc(CATEGORY_TITLES[category])}</a></li>'
+    )
+    return f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>{crumbs}</ol></nav>'
+
+
+def section_siblings(ctx: PageContext, category: str) -> str:
+    """"In this section": links to the other categories of the category's section; empty when it has none."""
+    section_id = section_of(category)[0]
+    others = next(members for listed_id, _, members in CATEGORY_SECTIONS if listed_id == section_id)
+    links = " · ".join(
+        f'<a href="{ctx.link(f"{other}.html")}">{esc(CATEGORY_TITLES[other])}</a>' for other in others if other != category
+    )
+    return f'<p class="section-siblings">In this section: {links}</p>' if links else ""
+
+
 def _footer(site: Site, ctx: PageContext) -> str:
     snapshot = f"Snapshot: {time_tag(site.snapshot)}." if site.snapshot else "Snapshot: no data yet."
     links = [
@@ -338,8 +394,9 @@ def _footer(site: Site, ctx: PageContext) -> str:
     )
 
 
-def page(title: str, body: str, site: Site, ctx: PageContext) -> str:
-    """A whole HTML page: the layout, nav, footer and CSP meta around `body` (already HTML)."""
+def page(title: str, body: str, site: Site, ctx: PageContext, above_title: str = "") -> str:
+    """A whole HTML page: the layout, nav, footer and CSP meta around `body` (already HTML). `above_title` (HTML)
+    goes before the `<h1>`: a category page's breadcrumb and its "In this section" line."""
     # The home page's title is the site name: do not repeat it in the tab title.
     doc_title = title if title == SITE_NAME else f"{title} · {SITE_NAME}"
     return _template().substitute(
@@ -350,7 +407,8 @@ def page(title: str, body: str, site: Site, ctx: PageContext) -> str:
         logo_link=esc(LOGO_LINK),
         root=ctx.root,
         main_nav=_nav_list(MAIN_NAV, ctx),
-        status_nav=_nav_list(STATUS_NAV, ctx),
+        status_nav=_status_nav(ctx),
+        above_title=above_title,
         body=body,
         footer=_footer(site, ctx),
     )
