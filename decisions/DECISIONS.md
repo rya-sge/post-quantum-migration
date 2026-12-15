@@ -167,6 +167,7 @@ Each entry says who decided:
   - [D179 — A Categories menu, a breadcrumb and a grouped home page (2026-12-15)](#d179--a-categories-menu-a-breadcrumb-and-a-grouped-home-page-2026-12-15)
   - [D180 — Charts made by the build (2026-12-15)](#d180--charts-made-by-the-build-2026-12-15)
   - [D181 — A forgiving row filter (2026-12-15)](#d181--a-forgiving-row-filter-2026-12-15)
+  - [D186 — The header logo links to the home page (2026-12-15)](#d186--the-header-logo-links-to-the-home-page-2026-12-15)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1192,6 +1193,7 @@ Each entry says who decided:
 - **Decision:** the author's logo, resized once and committed, is the favicon and appears small beside the title in the header, linking to the author's blog.
 - **Decided by:** the maintainer; the resizing tool and the placement were an assistant default, accepted. Plan D20.
 - **Why:** the maintainer asked for the logo to be shown small.
+- **Status:** the logo's link is superseded by [D186](#d186--the-header-logo-links-to-the-home-page-2026-12-15); the logo and favicon stay.
 
 ### D42 — The footer links the author's GitHub profile (2026-12-11)
 
@@ -1323,6 +1325,15 @@ Each entry says who decided:
 - **Why:** the filter did not find "mldsa" for "ML-DSA".
 - **Alternatives considered:** folding plus more text searched; fuzzy matching.
 - **Decided by:** the maintainer. Plan #72 D14.
+
+### D186 — The header logo links to the home page (2026-12-15)
+
+- **Decision:** the logo in the header links to the site's home page, in the same tab, instead of the author's blog.
+  - The site title beside it already links home, so the logo link is hidden from screen readers and left out of the keyboard order: those readers meet one home link, not two.
+  - The About page still credits the logo to the author's blog, with a link.
+- **Decided by:** the maintainer; hiding the duplicate link was an assistant default.
+- **Why:** the maintainer: clicking the logo "should send to the website home page", not to the personal website.
+- **Status:** supersedes the logo link of [D20](#d20--logo-and-favicon-2026-12-10).
 
 ## Privacy and security of the site
 

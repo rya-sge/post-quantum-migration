@@ -19,7 +19,7 @@ from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, FIG_MARKER, LEGEND, L
 
 SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
 SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
-LOGO_LINK = "https://rya-sge.github.io/access-denied/"  # the header logo's target (#D20)
+LOGO_LINK = "https://rya-sge.github.io/access-denied/"  # the author's blog, credited on About (#D20); the header logo links home (#D186)
 CONTACT_URL = "https://x.com/ADCDIII"  # the contact note (#D15)
 TEMPLATE_PATH = Path(__file__).resolve().parents[2] / "templates" / "base.html"
 
@@ -404,7 +404,6 @@ def page(title: str, body: str, site: Site, ctx: PageContext, above_title: str =
         doc_title=esc(doc_title),
         site_name=esc(SITE_NAME),
         site_subtitle=esc(SITE_SUBTITLE),
-        logo_link=esc(LOGO_LINK),
         root=ctx.root,
         main_nav=_nav_list(MAIN_NAV, ctx),
         status_nav=_status_nav(ctx),
