@@ -3328,5 +3328,203 @@
     "url": "https://community.arc.io/public/blogs/circles-post-quantum-security-roadmap-securing-blockchains-smart-contracts-and-digital-assets-for-the-quantum-era-2026-05-30",
     "kind": "official",
     "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-869",
+    "title": "Post-quantum keys on NEAR",
+    "publisher": "Meteor Wallet",
+    "date": "",
+    "url": "https://meteorwallet.app/post-quantum-keys",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-870",
+    "title": "NEAR Rocks explorer: mainnet transaction JB8S3aNs… signed with an ML-DSA-65 key (block 213,049,830)",
+    "publisher": "NEAR Rocks (FastNEAR)",
+    "date": "",
+    "url": "https://near.rocks/tx/JB8S3aNsJB7hQaKFrHi49S2Jcabz6Z7C7zKdFg7Hvg23",
+    "kind": "third-party",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-871",
+    "title": "Wallet crypto types",
+    "publisher": "Bittensor documentation",
+    "date": "",
+    "url": "https://www.bittensor.com/docs/guides/wallet-crypto-types",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-872",
+    "title": "bittensor 11.3.11 (release of the Bittensor SDK and btcli)",
+    "publisher": "Python Package Index (PyPI)",
+    "date": "2026-12-10",
+    "url": "https://pypi.org/project/bittensor/11.3.11/",
+    "kind": "code",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-873",
+    "title": "BTCLI post-quantum wallet migration interface",
+    "publisher": "Bittensor documentation",
+    "date": "",
+    "url": "https://www.bittensor.com/docs/pq-migration/btcli",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-874",
+    "title": "Pera Algo Wallet on the App Store: version history",
+    "publisher": "Apple App Store (Pera Wallet)",
+    "date": "",
+    "url": "https://apps.apple.com/us/app/pera-algo-wallet/id1459898525",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-875",
+    "title": "Pera is now multichain: your EVM assets, Algorand assets, and post-quantum security in one wallet",
+    "publisher": "Algorand Foundation (text by Pera Wallet)",
+    "date": "",
+    "url": "https://algorand.co/blog/pera-is-now-multichain-your-evm-assets-algorand-assets-and-post-quantum-security-in-one-wallet",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-876",
+    "title": "Allo explorer: Algorand mainnet transaction 3V4AXXMS… signed with Falcon-1024 (block 67,904,002)",
+    "publisher": "Allo",
+    "date": "",
+    "url": "https://allo.info/tx/3V4AXXMSDUVFS2B5TOPP4KI4WY6327W72QEBAQZOIHXCMG3A4FJA",
+    "kind": "third-party",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-877",
+    "title": "qrl-wallet release v1.9.4",
+    "publisher": "The QRL Foundation (GitHub)",
+    "date": "2026-12-04",
+    "url": "https://github.com/theQRL/qrl-wallet/releases/tag/v1.9.4",
+    "kind": "code",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-878",
+    "title": "QRL Block Explorer: address page giving the signature scheme (XMSS)",
+    "publisher": "The QRL Foundation",
+    "date": "",
+    "url": "https://explorer.theqrl.org/a/Q010500da8baceea1c41602f92475915cb85c206012064cd2a692025212ac64dee8a4403da094e8",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-879",
+    "title": "Deposit and withdrawal status (QRL, ABEL and CELL networks)",
+    "publisher": "MEXC",
+    "date": "",
+    "url": "https://www.mexc.com/assets/status",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-880",
+    "title": "Quantus desktop wallet release desktop-v0.1.0+3",
+    "publisher": "Quantus Network (GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/Quantus-Network/quantus-apps/releases/tag/desktop-v0.1.0%2B3",
+    "kind": "code",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-881",
+    "title": "Quantus Wallet on Google Play",
+    "publisher": "Google Play (Quantus Network)",
+    "date": "2026-11-13",
+    "url": "https://play.google.com/store/apps/details?id=com.quantus.wallet",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-882",
+    "title": "Desktop Wallet (Pro) User Guide",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://community.pqabelian.io/en/wallet/desktop/desktop-wallet-pro",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-883",
+    "title": "Abelian Wallet",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://pqabelian.io/en/wallet",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-884",
+    "title": "abelian-desktop-wallet-pro release v3.0.1",
+    "publisher": "Abelian Foundation (GitHub)",
+    "date": "2026-08-09",
+    "url": "https://github.com/pqabelian/abelian-desktop-wallet-pro/releases/tag/v3.0.1",
+    "kind": "code",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-885",
+    "title": "AbelScan explorer: address details giving the account type",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://explorer.pqabelian.io/address/abe010075b5b2a2835af365fdc8042df150d5b00d4c809fcc3e88324a2bc52a3b77fc68f",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-886",
+    "title": "Mochimo: the first post-quantum cryptocurrency (home page)",
+    "publisher": "Mochimo",
+    "date": "",
+    "url": "https://mochimo.org",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-887",
+    "title": "Mochimo Wallet on the Chrome Web Store",
+    "publisher": "Chrome Web Store (Mochimo)",
+    "date": "2025-11-04",
+    "url": "https://chromewebstore.google.com/detail/mochimo-wallet/fkogefgjocnflhankmffnibdofdiiiho",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-888",
+    "title": "Mochiscan explorer: transaction details (block 1,199,452)",
+    "publisher": "Mochiscan",
+    "date": "",
+    "url": "https://mochiscan.org/tx/0xcae1d6dfbd76281e883d4b951fcd36b565dcaeae483acfad23088bef488a7f16",
+    "kind": "third-party",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-889",
+    "title": "Changelog (Cellframe Wallet 4.7-70)",
+    "publisher": "Cellframe",
+    "date": "",
+    "url": "https://cellframe.net/changelog/",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-890",
+    "title": "CFSCAN explorer: Backbone transaction details",
+    "publisher": "Cellframe (Demlabs)",
+    "date": "",
+    "url": "https://scan.cellframe.net/transaction/Backbone/0x0B8B4582E52DC9D8EEFF02772ABB0143D104EA4859747B0903DA06BC039F1493",
+    "kind": "official",
+    "accessed": "2026-12-15"
   }
 ]

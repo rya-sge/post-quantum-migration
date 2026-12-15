@@ -15,6 +15,7 @@ from .base import (
     time_tag,
 )
 from .figures import figures_at
+from .ready import ready_badge, ready_block
 
 LAYER_LABELS = {
     "accounts": "Accounts",
@@ -47,6 +48,7 @@ STAGE_HEADING = "Rollup stage (ETHBEAT)"  # only on a category with a `stage_not
 RANK_CHAINS = "chains"  # the one category ranked by market cap (#D5)
 CMC_ATTRIBUTION_URL = "https://coinmarketcap.com/"
 X_PROFILE = "https://x.com/"  # a row's `channels.x` handle links here (N5)
+READY_BADGE_LAYER = "accounts"  # the cell that carries a row's "Ready for users: n of m" (pq-readability-nav#D17)
 
 
 def render(site: Site) -> dict[str, str]:
@@ -338,7 +340,8 @@ def _status_row(
     entry_id = entry.get("id", "")
     cells += [
         _layer_cell((entry.get("layers") or {}).get(layer), site, ctx, _key_tech(entry, site, ctx) if layer == KEY_TECH_LAYER else "",
-                    more_href=f"#e-{entry_id}-{layer}", label=_layer_label(layer), row_name=entry.get("name", entry_id))
+                    more_href=f"#e-{entry_id}-{layer}", label=_layer_label(layer), row_name=entry.get("name", entry_id),
+                    suffix=ready_badge(entry, ctx) if layer == READY_BADGE_LAYER else "")
         for layer in layers
     ]
     if "uses" in entry:
@@ -450,6 +453,7 @@ def _key_tech(entry: dict, site: Site, ctx: PageContext) -> str:
 
 def _layer_cell(
     cell: dict | None, site: Site, ctx: PageContext, prefix: str = "", *, more_href: str, label: str, row_name: str,
+    suffix: str = "",
 ) -> str:
     """The badge, the `where` tag, then the cell's text with its references; or, when the cell has a `short` line,
     that line and a "more" link to the full text in the row's details (pq-readability-hw-staking#D2)."""
@@ -465,7 +469,8 @@ def _layer_cell(
         shown = f'<span class="short">{text(cell["short"], site, ctx)}</span> {more}'
     else:
         shown = text_with_refs(cell, site, ctx)
-    return f'<td {data_label} data-sort="{level_sort}">{prefix}{status_badge(cell.get("level", ""))}{where}<br>{shown}</td>'
+    tail = f"<br>{suffix}" if suffix else ""
+    return f'<td {data_label} data-sort="{level_sort}">{prefix}{status_badge(cell.get("level", ""))}{where}<br>{shown}{tail}</td>'
 
 
 def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: PageContext) -> str:
@@ -592,8 +597,8 @@ def _details(category: dict, site: Site, ctx: PageContext) -> str:
 
 def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None) -> str:
     """The row's details: first the full text of each layer the table shows as a short line (#D2), in the page's
-    layer order (the row's own when not given), then its upgrade path (pq-provider-split-paths#D15), then the details,
-    then a link back to the row (#D10)."""
+    layer order (the row's own when not given), then its upgrade path (pq-provider-split-paths#D15), then its "Ready
+    for users" checklist (pq-readability-nav#D17), then the details, then a link back to the row (#D10)."""
     entry_id = entry.get("id", "")
     cells = entry.get("layers") or {}
     layers = list(cells) if layers is None else layers
@@ -601,7 +606,7 @@ def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] 
         f'<li id="e-{esc(entry_id)}-{esc(layer)}"><strong>{esc(_layer_label(layer))}:</strong> {text_with_refs(cells[layer], site, ctx)}</li>'
         for layer in layers if (cells.get(layer) or {}).get("short")
     )
-    items = full_texts + _upgrade_path(entry, site, ctx) + "".join(
+    items = full_texts + _upgrade_path(entry, site, ctx) + ready_block(entry, site, ctx) + "".join(
         f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", []))
     listing = f"<ul>{items}</ul>" if items else ""
     figures = figures_at(ctx.path, f"entry:{entry_id}", site, ctx)

@@ -208,6 +208,38 @@
           ]
         }
       ],
+      "ready": {
+        "as_of": "2026-12-15",
+        "wallet": {
+          "state": "yes",
+          "text": "Meteor Wallet (web, Chrome extension, iPhone and Android) adds an ML-DSA-65 key to a NEAR account, makes it the primary key and signs with it.",
+          "refs": [
+            "CH-869"
+          ]
+        },
+        "explorer": {
+          "state": "yes",
+          "text": "The NEAR Rocks explorer shows the signer key and the signature of a mainnet transaction with the \"ml-dsa-65\" prefix.",
+          "refs": [
+            "CH-870"
+          ]
+        },
+        "migration": {
+          "state": "yes",
+          "text": "An existing NEAR account adds an ML-DSA-65 access key and then deletes every ed25519 or secp256k1 key, keeping its name and funds. Until then the classical key can still control the account. NEAR mainnet has verified ML-DSA-65 since 20 July 2026.",
+          "refs": [
+            "CH-146",
+            "CH-001",
+            "CH-003",
+            "CH-869"
+          ]
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "No exchange or custodian on this site says it supports deposits, withdrawals or custody for NEAR accounts that sign with ML-DSA-65; Fireblocks' rotation of one account was a demonstration [[CU-001]]. Searched: NEAR ML-DSA with Fireblocks, BitGo, Anchorage, Copper, Hex Trust, Cobo, Kraken, Coinbase, Binance and OKX; only the demonstration and media reports were found.",
+          "searched": "2026-12-15"
+        }
+      },
       "as_of": "2026-12-15"
     },
     {
@@ -284,7 +316,35 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-14"
+      "ready": {
+        "as_of": "2026-12-15",
+        "wallet": {
+          "state": "no",
+          "text": "The Bittensor CLI (btcli 11.3.11) creates ML-DSA-65, Falcon-512 and Falcon-1024 wallets (pre-standard Falcon, not [[std:fips-206]]) and signs mainnet transactions with them, but no app wallet does yet. A command-line tool is not counted as a wallet here.",
+          "refs": [
+            "CH-871",
+            "CH-872"
+          ]
+        },
+        "explorer": {
+          "state": "not-found",
+          "text": "No public mainnet explorer was found that names the post-quantum scheme on a transaction or account page. Searched: a Taostats transaction signed with a Falcon-512 key and two Taostats account pages (no scheme shown), and tao.app (no text for a headless fetch); Bittensor's docs say Polkadot.js shows only the operation and the signer.",
+          "searched": "2026-12-15"
+        },
+        "migration": {
+          "state": "no",
+          "text": "Bittensor documents a way to bind an existing Sr25519 or Ed25519 account to an ML-DSA or SLH-DSA key, after which the classical key no longer signs, but calls it a prototype; no account had used it when read.",
+          "refs": [
+            "CH-873"
+          ]
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "No exchange or custodian on this site says it supports deposits, withdrawals or custody for Bittensor accounts that sign with ML-DSA-65 or Falcon. Searched: TAO post-quantum accounts with exchange and custody terms; Kraken's custody appears in media reports only for ordinary TAO staking.",
+          "searched": "2026-12-15"
+        }
+      },
+      "as_of": "2026-12-15"
     },
     {
       "id": "algorand",
@@ -411,6 +471,38 @@
           "refs": []
         }
       ],
+      "ready": {
+        "as_of": "2026-12-15",
+        "wallet": {
+          "state": "yes",
+          "text": "Pera Wallet has created Falcon-1024 \"Quantum Accounts\" on Algorand mainnet since version 7.1.1 (Aug 2026), and they send, receive and swap like other accounts.",
+          "refs": [
+            "CH-874",
+            "CH-875",
+            "SW-009"
+          ]
+        },
+        "explorer": {
+          "state": "yes",
+          "text": "The Allo explorer names the signature type of a mainnet transaction as \"Post-quantum Falcon-1024\".",
+          "refs": [
+            "CH-876"
+          ]
+        },
+        "migration": {
+          "state": "yes",
+          "text": "Pera rekeys an existing Algorand account to a Falcon Quantum Account. The Falcon key then signs for it and the original Ed25519 key can no longer authorize transactions, while the address, assets and history stay.",
+          "refs": [
+            "SW-009",
+            "CH-874"
+          ]
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "No exchange or custodian on this site says it supports deposits, withdrawals or custody for Algorand accounts that sign with Falcon. Searched: Algorand Falcon accounts with exchange and custody terms; only an Algorand roadmap saying custody upgrades are planned, and Fireblocks and BitGo pages about ordinary ALGO, were found.",
+          "searched": "2026-12-15"
+        }
+      },
       "as_of": "2026-12-15"
     },
     {
@@ -472,7 +564,40 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "ready": {
+        "as_of": "2026-12-15",
+        "wallet": {
+          "state": "yes",
+          "text": "QRL's own wallet (web, and desktop v1.9.4 of 4 Dec 2026) creates XMSS wallets and signs QRL mainnet transactions.",
+          "refs": [
+            "CH-877"
+          ]
+        },
+        "explorer": {
+          "state": "yes",
+          "text": "The QRL block explorer names XMSS as the signature scheme on account pages, with the tree height and the signatures left.",
+          "refs": [
+            "CH-878"
+          ]
+        },
+        "migration": {
+          "state": "not-needed",
+          "text": "QRL has signed with XMSS since its mainnet launch in June 2018, so it has no classical accounts to move.",
+          "refs": [
+            "CH-009",
+            "CH-173"
+          ]
+        },
+        "custody": {
+          "state": "yes",
+          "text": "MEXC's own deposit and withdrawal status page lists deposits and withdrawals open for QRL on the native QRL network.",
+          "refs": [
+            "CH-879",
+            "EX-017"
+          ]
+        }
+      },
+      "as_of": "2026-12-15"
     },
     {
       "id": "arc",
@@ -1061,6 +1186,39 @@
           "refs": []
         }
       ],
+      "ready": {
+        "as_of": "2026-12-15",
+        "wallet": {
+          "state": "no",
+          "text": "Sui's own page puts post-quantum addresses in Slush's developer mode (alpha) in December 2026 and the public release in January 2027, and Sui's docs say the Sui Ledger app cannot sign with ML-DSA-65 yet [[CH-761]] [[CH-760]]. The Sui CLI already creates ML-DSA-65 addresses and signs with them on mainnet [[CH-759]], but a command-line tool is not counted as a wallet here.",
+          "refs": [
+            "CH-761",
+            "CH-760",
+            "CH-759"
+          ]
+        },
+        "explorer": {
+          "state": "yes",
+          "text": "The Suiscan explorer shows \"Post-Quantum MLDSA65\" as the signature of a mainnet transaction.",
+          "refs": [
+            "CH-854",
+            "CH-855"
+          ]
+        },
+        "migration": {
+          "state": "yes",
+          "text": "An existing Sui address adds an ML-DSA-65 key to its alias set and then removes its original key and any other classical alias, keeping its address and objects. Until then the classical key can still sign and change the aliases. Aliases and ML-DSA-65 are both live on mainnet; today this is a CLI or SDK procedure.",
+          "refs": [
+            "CH-759",
+            "CH-761"
+          ]
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "No exchange or custodian on this site says it supports deposits, withdrawals or custody for Sui addresses that sign with ML-DSA-65. Searched: Sui post-quantum accounts with Anchorage, BitGo, Coinbase, Copper, Hex Trust and Cobo; only media reports were found.",
+          "searched": "2026-12-15"
+        }
+      },
       "as_of": "2026-12-15"
     },
     {
@@ -3998,7 +4156,37 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "ready": {
+        "as_of": "2026-12-15",
+        "wallet": {
+          "state": "yes",
+          "text": "Quantus's own wallet (desktop 0.1.0 of 9 Dec 2026, and Android) creates mainnet accounts, which sign with ML-DSA-65 by default.",
+          "refs": [
+            "CH-880",
+            "CH-881",
+            "CH-126"
+          ]
+        },
+        "explorer": {
+          "state": "not-found",
+          "text": "The Quantus explorer shows transactions and accounts but was not found to name ML-DSA on them. Searched: a transaction page (block 591,167) and an account page of the Quantus explorer, which show the call, signer, fee and \"Account type: Transparent\" but no scheme, and the explorer's source code, which has no signature-scheme component.",
+          "searched": "2026-12-15"
+        },
+        "migration": {
+          "state": "not-needed",
+          "text": "Quantus has supported only post-quantum address types since its mainnet genesis on 9 Sep 2026: transparent accounts signed with ML-DSA and wormhole addresses spent with hash-based zero-knowledge proofs, so it has no classical accounts to move.",
+          "refs": [
+            "CH-126",
+            "CH-174"
+          ]
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "No exchange or custodian on this site lists the Quantus coin. Searched: the public coin lists of the 18 exchanges on this site, and a web search for a Quantus listing, which named only exchanges not on this site; Gate's \"QTC\" is a different coin.",
+          "searched": "2026-12-15"
+        }
+      },
+      "as_of": "2026-12-15"
     },
     {
       "id": "abelian",
@@ -4064,7 +4252,39 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "ready": {
+        "as_of": "2026-12-15",
+        "wallet": {
+          "state": "yes",
+          "text": "Abelian's own Desktop Wallet Pro (v3.0.1) and Abelian App for iOS and Android create accounts and send ABEL on mainnet.",
+          "refs": [
+            "CH-882",
+            "CH-883",
+            "CH-884"
+          ]
+        },
+        "explorer": {
+          "state": "yes",
+          "text": "The AbelScan explorer names each address's account type, such as \"MLP PseudoCT-Private\" (a transparent account); every Abelian account type spends with Abelian's own lattice-based signatures, a ring signature for shielded accounts and a single-key signature for transparent ones.",
+          "refs": [
+            "CH-885"
+          ]
+        },
+        "migration": {
+          "state": "not-needed",
+          "text": "Abelian has signed with its own lattice-based signatures (not a NIST standard) since genesis in April 2022, so it has no classical accounts to move.",
+          "refs": [
+            "CH-128",
+            "CH-292"
+          ]
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "MEXC supported ABEL on its native network before [[EX-018]], but its own status feed now shows deposits closed and spot trading off [[CH-879]], after Abelian said on 3 Dec 2026 that MEXC paused transfers [[EX-028]]. No other exchange on this site lists ABEL. Searched: the public coin lists of the 18 exchanges on this site, and a web search for a MEXC pause or delisting notice (none found).",
+          "searched": "2026-12-15"
+        }
+      },
+      "as_of": "2026-12-15"
     },
     {
       "id": "mochimo",
@@ -4104,7 +4324,38 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "ready": {
+        "as_of": "2026-12-15",
+        "wallet": {
+          "state": "yes",
+          "text": "The Mochimo Wallet Chrome extension (v0.0.18, Chrome Web Store) holds and sends MCM with Mochimo's WOTS+ one-time keys.",
+          "refs": [
+            "CH-886",
+            "CH-887"
+          ]
+        },
+        "explorer": {
+          "state": "yes",
+          "text": "The Mochiscan explorer marks a transfer's sender as a WOTS+ one-time key and shows its WOTS+ signature.",
+          "refs": [
+            "CH-888"
+          ]
+        },
+        "migration": {
+          "state": "not-needed",
+          "text": "Mochimo says every transaction since the genesis block in June 2018 has been signed with WOTS+.",
+          "refs": [
+            "CH-886",
+            "CH-130"
+          ]
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "No exchange or custodian on this site lists Mochimo (MCM). Searched: the public coin lists of the 18 exchanges on this site, and a web search for an MCM listing, which named only an exchange not on this site.",
+          "searched": "2026-12-15"
+        }
+      },
+      "as_of": "2026-12-15"
     },
     {
       "id": "cellframe",
@@ -4161,7 +4412,37 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "ready": {
+        "as_of": "2026-12-15",
+        "wallet": {
+          "state": "yes",
+          "text": "Cellframe Wallet (release 4.7-70, July 2026) creates wallets that sign with Falcon, CRYSTALS-Dilithium or SPHINCS+ (pre-standard versions, not [[std:fips-204]] ML-DSA or [[std:fips-205]] SLH-DSA) on the Backbone mainnet.",
+          "refs": [
+            "CH-131",
+            "CH-889"
+          ]
+        },
+        "explorer": {
+          "state": "yes",
+          "text": "The CFSCAN explorer gives the signature type 'sig_dil' in its JSON view: Cellframe's CRYSTALS-Dilithium, an older round of the scheme, not [[std:fips-204]] ML-DSA.",
+          "refs": [
+            "CH-890"
+          ]
+        },
+        "migration": {
+          "state": "not-needed",
+          "text": "Cellframe wallets have used only schemes designed to resist quantum computers; users of wallets made with the older BLISS, Picnic or Tesla schemes, which Cellframe now calls outdated, are asked to move to a new wallet.",
+          "refs": [
+            "CH-131"
+          ]
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "Exchanges on this site list CELL only as a token on Ethereum or BNB Smart Chain, never on the Cellframe network. Searched: the public coin lists of the 18 exchanges on this site, among them MEXC's status feed and Gate's currency list, and a web search for native-network listings, which named only exchanges not on this site.",
+          "searched": "2026-12-15"
+        }
+      },
+      "as_of": "2026-12-15"
     },
     {
       "id": "celestia",

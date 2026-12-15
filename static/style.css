@@ -308,6 +308,13 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 .upgrade-path ol { margin: 0.3rem 0; padding-left: 1.6rem; }
 .upgrade-path ol li { margin: 0.3rem 0; overflow-wrap: anywhere; }
 .upgrade-path p { margin: 0.3rem 0; }
+/* T8: the "Ready for users" checklist in a chain row's details, and its "n of m" link in the accounts cell
+   (pq-readability-nav#D17): plain text beside the level badge, never styled as one. */
+.ready-badge { font-size: 0.9rem; white-space: nowrap; }
+.ready-check > p { margin: 0.3rem 0; font-size: 0.9rem; color: var(--muted); }
+.ready-check ul { margin: 0.3rem 0; padding-left: 1.6rem; }
+.ready-check ul li { margin: 0.3rem 0; overflow-wrap: anywhere; }
+.ready-state { font-weight: 600; }
 
 /* Under 40rem a status table shows each row as a card: every cell under its column's name (data-label), the
    headings left as a wrapped bar of sort buttons (#D7, #D41). */
