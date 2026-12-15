@@ -5,11 +5,18 @@
   "intro": [
     "Trusted execution environments (TEEs) and {{secure-element|secure elements}} hold keys and run code inside protected hardware; rows on other pages link here when their own source names an enclave or chip. This page lists the post-quantum cryptography each vendor states for its enclave or chip.",
     "Rows: first the enclaves and chips that other rows on this site name (Google Cloud Confidential Space for Silence Laboratories, the three chips in PQ1), then the major CPU, cloud and chip vendors.",
-    "Infrastructure: the post-quantum algorithms the vendor's own source states for the product (firmware updates, attestation, cryptographic libraries).",
+    "Keys (signing & encryption): the post-quantum algorithms the vendor's own source states for the product (firmware updates, attestation, key types, cryptographic libraries). TLS transport: a post-quantum key exchange on the product's own network connections, n/a for chips, CPU features and enclaves that have none.",
     "Chain support is n/a in every row: no vendor source here shows support for a post-quantum chain."
   ],
-  "legend_note": "Infrastructure: what the vendor's own source states for the product. Levels follow the site-wide criteria (About, How levels are assigned); a validation certificate (for example a NIST CAVP listing) shows an algorithm is implemented correctly, not that a product is available. Chain support is n/a for every row.",
-  "as_of": "2026-12-11",
+  "legend_note": [
+    "Three columns.",
+    [
+      "Keys (signing & encryption): what the vendor's own source states for the product. Levels follow the site-wide criteria (About, How levels are assigned); a validation certificate (for example a NIST CAVP listing) shows an algorithm is implemented correctly, not that a product is available.",
+      "Chain support: n/a for every row.",
+      "TLS transport: a post-quantum key exchange on the product's own network connections. It is shown, but not counted in the row's summary; a chip, a CPU feature or an enclave with no network connection of its own is n/a, while a cloud service reached over a network is rated."
+    ]
+  ],
+  "as_of": "2026-12-15",
   "layers": [
     "keys",
     "chain-support",
@@ -23,6 +30,12 @@
         "SE-007",
         "SE-008",
         "SE-018"
+      ]
+    },
+    {
+      "text": "Transport: 11 of the 13 rows are chips, CPU features, an API or enclaves with no network connection of their own. For the two cloud services, neither Google nor Microsoft documents a post-quantum key exchange for Confidential Space or Azure Attestation; Google's statement covers its API endpoints in general [[SE-019]] (searched 2026-12-15).",
+      "refs": [
+        "SE-019"
       ]
     }
   ],
@@ -38,13 +51,24 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "Nothing published on post-quantum algorithms in Confidential Space or its attestation tokens (searched 2026-12-11)",
-          "refs": []
+          "text": "Nothing published on post-quantum algorithms in Confidential Space or its attestation tokens. Google's roadmap lists post-quantum cryptography for Confidential Compute, \"including attestation and vTPM\", for 2028, without naming Confidential Space [[SE-019]] (searched 2026-12-15)",
+          "short": "Nothing for Confidential Space itself; Google's roadmap gives Confidential Compute attestation 2028.",
+          "refs": [
+            "SE-019"
+          ]
         },
         "chain-support": {
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "Google says its Cloud API endpoints (google.com and *.googleapis.com) offer a hybrid {{ml-kem}} key exchange; the post does not name Confidential Space or its attestation service [[SE-019]]. No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "short": "Google's API endpoints offer a hybrid ML-KEM key exchange; nothing stated for Confidential Space itself.",
+          "refs": [
+            "SE-019"
+          ]
         }
       },
       "schemes": [],
@@ -65,7 +89,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     },
     {
       "id": "infineon-optiga-trust-m",
@@ -82,6 +106,13 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: a security controller that its host device drives over an I2C interface, with no network connection of its own [[SE-021]].",
+          "refs": [
+            "SE-021"
+          ]
         }
       },
       "schemes": [],
@@ -102,7 +133,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     },
     {
       "id": "nxp-se050",
@@ -119,6 +150,13 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: a secure element bound to a host microcontroller or processor over I²C, with no network connection of its own [[SE-022]].",
+          "refs": [
+            "SE-022"
+          ]
         }
       },
       "schemes": [],
@@ -139,7 +177,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     },
     {
       "id": "stm32",
@@ -160,6 +198,13 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: a microcontroller and a cryptographic library; any TLS it runs belongs to the customer's firmware, not to a connection of ST's product [[SE-014]].",
+          "refs": [
+            "SE-014"
+          ]
         }
       },
       "schemes": [
@@ -204,7 +249,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-15"
     },
     {
       "id": "infineon",
@@ -225,6 +270,13 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: TPMs and security controllers sit inside a host device and are reached over its bus, with no network connection of their own [[SE-002]].",
+          "refs": [
+            "SE-002"
+          ]
         }
       },
       "schemes": [
@@ -310,7 +362,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-15"
     },
     {
       "id": "nxp",
@@ -333,6 +385,14 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: processors and secure elements, whose post-quantum keys secure boot; any network stack on them is the customer's [[SE-003]] [[SE-006]].",
+          "refs": [
+            "SE-003",
+            "SE-006"
+          ]
         }
       },
       "schemes": [
@@ -375,7 +435,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     },
     {
       "id": "microchip",
@@ -395,6 +455,13 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: an embedded controller and root of trust on a board, with no network connection of its own [[SE-007]].",
+          "refs": [
+            "SE-007"
+          ]
         }
       },
       "schemes": [
@@ -441,7 +508,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     },
     {
       "id": "intel",
@@ -464,6 +531,13 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: TDX and SGX are CPU features; the network connections belong to the workloads that run on them [[SE-008]].",
+          "refs": [
+            "SE-008"
+          ]
         }
       },
       "schemes": [],
@@ -478,7 +552,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     },
     {
       "id": "amd",
@@ -497,6 +571,13 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: SEV-SNP is a CPU feature; the network connections belong to the workloads that run on it [[SE-009]].",
+          "refs": [
+            "SE-009"
+          ]
         }
       },
       "schemes": [
@@ -523,7 +604,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     },
     {
       "id": "arm",
@@ -543,6 +624,13 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: an architecture and an API specification for others' firmware, with no connection of its own [[SE-010]].",
+          "refs": [
+            "SE-010"
+          ]
         }
       },
       "schemes": [
@@ -607,7 +695,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     },
     {
       "id": "aws-nitro-enclaves",
@@ -627,6 +715,13 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: AWS says an enclave \"has no external network connectivity\"; its calls to AWS KMS go through the parent instance's networking [[SE-020]].",
+          "refs": [
+            "SE-020"
+          ]
         }
       },
       "schemes": [],
@@ -647,7 +742,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-15"
     },
     {
       "id": "apple-secure-enclave",
@@ -668,6 +763,14 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: Apple describes the Secure Enclave as \"a dedicated secure subsystem\" of its systems on chip, isolated from the main processor, with no network connection of its own [[SE-023]].",
+          "refs": [
+            "SE-023"
+          ],
+          "short": "Not applicable: a subsystem of Apple's systems on chip, with no network connection of its own."
         }
       },
       "schemes": [
@@ -679,7 +782,7 @@
         {
           "scheme": "ml-kem",
           "params": "ML-KEM-768, ML-KEM-1024",
-          "purpose": "key exchange / transport",
+          "purpose": "purpose not stated",
           "status": "live",
           "refs": [
             "SE-016",
@@ -712,7 +815,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-15"
     },
     {
       "id": "azure-confidential-computing",
@@ -729,6 +832,11 @@
           "level": "na",
           "text": "Not applicable: no source on this page shows chain support for this product.",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "schemes": [],
@@ -743,7 +851,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-15"
     }
   ]
 }
