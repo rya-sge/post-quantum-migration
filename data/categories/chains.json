@@ -98,13 +98,40 @@
           ]
         },
         {
-          "text": "Quantum-safe consensus, ready by the end of 2027 [[CH-121]]; on 8 Dec NEAR said it is bringing its roadmap forward [[CH-115]]",
+          "text": "Hybrid consensus (nearcore 2.16): validators register an extra {{ml-dsa}} key, and post-quantum signatures are collected about every 1,000 blocks (about 10 minutes) as a post-quantum checkpoint; expected on mainnet in early February 2027 [[CH-115]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "2027-Q1",
+          "refs": [
+            "CH-115"
+          ]
+        },
+        {
+          "text": "Release 2.18: hybrid signing enforced [[CH-115]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "2027-03",
+          "refs": [
+            "CH-115"
+          ]
+        },
+        {
+          "text": "Automatic rotation of validators' elliptic-curve keys every epoch [[CH-115]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-115"
+          ]
+        },
+        {
+          "text": "Efficient post-quantum consensus, still scheduled for late 2027 [[CH-115]], as in the August roadmap's \"ready by the end of 2027\" [[CH-121]]",
           "layer": "consensus",
           "level": "planned",
           "date": "2027",
           "refs": [
-            "CH-121",
-            "CH-115"
+            "CH-115",
+            "CH-121"
           ]
         },
         {
