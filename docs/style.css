@@ -29,6 +29,8 @@
   --na-bg: var(--band-no-plan-bg);      --na-fg: var(--band-no-plan-fg);
   /* Size-chart bars (#D53): classical grey, post-quantum blue, hybrid vermillion, each also with its own fill pattern. */
   --chart-classical: #5b616b; --chart-post-quantum: #0b57d0; --chart-hybrid: #b3541e; --chart-stripe: #ffffff;
+  /* The single-colour bar of the build's charts (pq-readability-nav#D22). */
+  --chart-neutral: #5b616b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -45,6 +47,7 @@
     --band-planned-bg: #173d6b;  --band-planned-fg: #a9cdf5;
     --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
     --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
+    --chart-neutral: #a2a8b2;
   }
 }
 
@@ -62,6 +65,7 @@
   --band-planned-bg: #173d6b;  --band-planned-fg: #a9cdf5;
   --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
   --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
+  --chart-neutral: #a2a8b2;
 }
 :root[data-theme="light"] { color-scheme: light; }
 
@@ -106,6 +110,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 /* The theme menu, added by theme.js (absent without JavaScript). */
 .theme-switch { margin-left: auto; display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
 .theme-switch select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.3rem; }
+/* T5: the Categories menu, the breadcrumb, "In this section" and the home table's sections (pq-readability-nav#D7, #D8).
+   The open menu stays in the header flow and pushes the page down, never over it (log D150). */
+.status-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-top: 0.4rem; }
+.site-header .status-nav > ul { margin: 0; }
+.cat-menu summary { cursor: pointer; color: var(--link); font-weight: 600; }
+.cat-menu summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.cat-menu[open] { flex: 1 1 100%; }
+.cat-menu-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.5rem 1.5rem; margin: 0.4rem 0 0.2rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg); }
+.cat-menu-head { margin: 0 0 0.2rem; font-weight: 700; color: var(--muted); font-size: 0.85rem; }
+.site-header .cat-menu ul { display: block; margin: 0; }
+.cat-menu li { margin: 0.15rem 0; }
+.breadcrumb ol { list-style: none; margin: 0 0 0.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; font-size: 0.9rem; }
+.crumb-sep { color: var(--muted); margin-right: 0.2rem; }
+.breadcrumb a[aria-current="page"] { color: var(--fg); text-decoration: none; font-weight: 600; }
+.section-siblings { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.overview-table .section-row th { text-align: left; background: var(--panel); font-size: 1rem; padding-top: 0.6rem; }
 
 main { max-width: 72rem; margin: 0 auto; padding: 1rem; }
 h1 { font-size: 1.8rem; line-height: 1.2; }
@@ -215,6 +235,12 @@ tbody th { font-weight: 600; min-width: 9rem; }
 }
 
 .timeline li { margin: 0.4rem 0; }
+/* T7: the timeline's topic word after each date, and a busy month's jump line and topic headings (pq-readability-nav#D15, #D16). */
+.event-topic { font-size: 0.8rem; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 0.25rem; padding: 0 0.3rem; white-space: nowrap; }
+.timeline-jump { font-size: 0.9rem; }
+.timeline-jump + h4, h3 + .timeline-jump { margin-top: 0.4rem; }
+.timeline-months .chart-item { grid-template-columns: 8.5rem minmax(0, 1fr) 2.5rem; padding: 0.1rem 0; }
+.timeline-months .chart-numbers { grid-column: 3; text-align: right; }
 .security-research li { margin: 0.5rem 0; }
 .lead { font-size: 1.05rem; }
 .intro-list li { margin: 0.3rem 0; }
@@ -288,6 +314,13 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 .upgrade-path ol { margin: 0.3rem 0; padding-left: 1.6rem; }
 .upgrade-path ol li { margin: 0.3rem 0; overflow-wrap: anywhere; }
 .upgrade-path p { margin: 0.3rem 0; }
+/* T8: the "Ready for users" checklist in a chain row's details, and its "n of m" link in the accounts cell
+   (pq-readability-nav#D17): plain text beside the level badge, never styled as one. */
+.ready-badge { font-size: 0.9rem; white-space: nowrap; }
+.ready-check > p { margin: 0.3rem 0; font-size: 0.9rem; color: var(--muted); }
+.ready-check ul { margin: 0.3rem 0; padding-left: 1.6rem; }
+.ready-check ul li { margin: 0.3rem 0; overflow-wrap: anywhere; }
+.ready-state { font-weight: 600; }
 
 /* Under 40rem a status table shows each row as a card: every cell under its column's name (data-label), the
    headings left as a wrapped bar of sort buttons (#D7, #D41). */
@@ -325,3 +358,46 @@ figure.size-chart figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; max-wid
   .chart-row { grid-template-columns: minmax(0, 1fr) max-content; }
   .chart-label { grid-column: 1 / -1; }
 }
+
+/* The build's charts (pq-readability-nav#D9, render/charts.py): the text carries every number; each bar is an
+   aria-hidden picture of it. A segment takes its level's band colour, and a pattern of marks in the band's text colour
+   tells apart the levels of one band, so colour is never the only cue (log D92). */
+figure.chart { margin: 1rem 0 1.5rem; }
+figure.chart figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; max-width: 48rem; }
+.chart-list, .chart-strip-items { list-style: none; margin: 0; padding: 0; }
+.chart-item { display: grid; grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr); gap: 0.15rem 0.75rem; align-items: center; padding: 0.25rem 0; border-top: 1px solid var(--border); }
+.chart-item-label { font-size: 0.9rem; }
+.chart-track { display: block; width: 100%; height: 0.85rem; }
+.chart-numbers { grid-column: 2; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.chart-note { color: var(--muted); }
+.chart-seg { stroke: var(--muted); stroke-width: 1px; }
+.chart-seg.lvl-production { fill: var(--production-bg); } .chart-mark.lvl-production { fill: var(--production-fg); }
+.chart-seg.lvl-live { fill: var(--live-bg); } .chart-mark.lvl-live { fill: var(--live-fg); }
+.chart-seg.lvl-partly-live { fill: var(--partly-live-bg); } .chart-mark.lvl-partly-live { fill: var(--partly-live-fg); }
+.chart-seg.lvl-testing { fill: var(--testing-bg); } .chart-mark.lvl-testing { fill: var(--testing-fg); }
+.chart-seg.lvl-planned { fill: var(--planned-bg); } .chart-mark.lvl-planned { fill: var(--planned-fg); }
+.chart-seg.lvl-research { fill: var(--research-bg); } .chart-mark.lvl-research { fill: var(--research-fg); }
+.chart-seg.lvl-none { fill: var(--none-bg); } .chart-mark.lvl-none { fill: var(--none-fg); }
+.chart-seg.lvl-not-covered { fill: var(--not-covered-bg); } .chart-mark.lvl-not-covered { fill: var(--not-covered-fg); }
+.chart-seg.lvl-na { fill: var(--na-bg); } .chart-mark.lvl-na { fill: var(--na-fg); }
+.chart-seg.lvl-not-recorded { fill: var(--border); } .chart-mark.lvl-not-recorded { fill: var(--muted); }
+.chart-seg.lvl-count { fill: var(--chart-neutral); }
+.chart-strip-axis { display: block; width: 100%; height: 1.5rem; }
+.chart-strip-line { fill: var(--muted); }
+.chart-strip-mark.strip-done { fill: var(--fg); }
+.chart-strip-mark.strip-planned { fill: var(--bg); stroke: var(--fg); stroke-width: 2px; stroke-dasharray: 3 2; }
+.chart-strip-items li { padding: 0.25rem 0; border-top: 1px solid var(--border); }
+.chart-strip-items time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.strip-state { color: var(--muted); }
+@media (max-width: 40rem) {
+  .chart-item { grid-template-columns: minmax(0, 1fr); }
+  .chart-numbers { grid-column: 1; }
+}
+/* T6: the category overview (pq-readability-nav#D11-D13): the layer bars, then on Blockchains the ten best-ranked chains. */
+figure.overview { margin: 1rem 0 1.5rem; }
+figure.overview figure.chart { margin: 0 0 1rem; }
+figure.top-chains-figure { margin: 0; }
+figure.top-chains-figure figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; max-width: 48rem; }
+.top-chains { margin: 0; padding-left: 0; list-style: none; columns: 2 22rem; column-gap: 1.5rem; }
+.top-chains li { padding: 0.25rem 0; border-top: 1px solid var(--border); break-inside: avoid; font-size: 0.9rem; }
+.top-chains-rank { font-weight: 600; font-variant-numeric: tabular-nums; }

@@ -92,21 +92,33 @@
   /* A row shows when it is in the chosen group and holds every typed word: the bar and the box filter together. */
   var tableViews = {};
 
+  /* The typed words folded as the build folds data-filter-text (pq-readability-nav#D14, fold_for_filter in
+   * category.py): accents, case and punctuation forgiven, so "mldsa", "ML DSA" and "ml-dsa" find ML-DSA. */
+  function foldForFilter(text) {
+    return text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "");
+  }
+
+  /* A row's folded words with their spaces removed: a typed word may then span two of them ("mldsa", "ml dsa"). */
+  function compactFilterText(row) {
+    var heading = row.querySelector("th[scope=row]");
+    return heading ? (heading.getAttribute("data-filter-text") || "").replace(/\s+/g, "") : "";
+  }
+
   function tableView(table) {
     if (!tableViews[table.id]) {
-      tableViews[table.id] = { rows: Array.prototype.slice.call(table.tBodies[0].rows), group: "", words: [], counts: [] };
+      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      tableViews[table.id] = { rows: rows, filterTexts: rows.map(compactFilterText), group: "", words: [], counts: [] };
     }
     return tableViews[table.id];
   }
 
   function refresh(view) {
     var shown = 0;
-    view.rows.forEach(function (row) {
+    view.rows.forEach(function (row, index) {
       var groups = (row.getAttribute("data-groups") || "").split(" ");
-      var heading = row.querySelector("th[scope=row]");
-      var haystack = heading ? (heading.getAttribute("data-filter-text") || "") : "";
+      var filterText = view.filterTexts[index];
       var match = (view.group === "" || groups.indexOf(view.group) !== -1) &&
-        view.words.every(function (word) { return haystack.indexOf(word) !== -1; });
+        view.words.every(function (word) { return filterText.indexOf(word) !== -1; });
       row.hidden = !match;
       if (match) { shown += 1; }
     });
@@ -150,7 +162,7 @@
       var view = tableView(table);
       view.counts.push(box.querySelector(".row-filter-count"));
       input.addEventListener("input", function () {
-        view.words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        view.words = foldForFilter(input.value).split(/\s+/).filter(Boolean);
         refresh(view);
       });
       refresh(view);
