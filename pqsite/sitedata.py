@@ -978,23 +978,31 @@ def _check_gap_texts(site: Site) -> list[Problem]:
             for where, gap in places if not (isinstance(gap, dict) and is_prose(gap.get("text")))]
 
 
+def iso_date_fault(when: object) -> str:
+    """What is wrong with an ISO date, full or partial (YYYY, YYYY-MM or YYYY-MM-DD), or "" when it is a real date."""
+    if not (isinstance(when, str) and ISO_DATE.match(when)):
+        return f"date is not an ISO date (full or partial): {when!r}"
+    if len(when) >= 7 and not 1 <= int(when[5:7]) <= 12:
+        return f"month out of range: {when!r}"
+    if len(when) == 10:
+        try:
+            date.fromisoformat(when)
+        except ValueError:
+            return f"not a real calendar date: {when!r}"
+    return ""
+
+
 def _check_timeline(site: Site) -> list[Problem]:
     """Each timeline `date` is an ISO date, full or partial; from 2025 on it carries a month (pq-roadmap-site-v3 D36)."""
     problems = []
     for index, item in enumerate(site.timeline):
         when = item.get("date") if isinstance(item, dict) else None
         where = f"timeline.json#{index}"
-        if not (isinstance(when, str) and ISO_DATE.match(when)):
-            problems.append(error(where, f"date is not an ISO date (full or partial): {when!r}"))
+        fault = iso_date_fault(when)
+        if fault:
+            problems.append(error(where, fault))
         elif when >= "2025" and len(when) == 4:
             problems.append(error(where, f"a date from 2025 on needs at least a month (the page groups by month): {when!r}"))
-        elif len(when) >= 7 and not 1 <= int(when[5:7]) <= 12:
-            problems.append(error(where, f"month out of range: {when!r}"))
-        elif len(when) == 10:
-            try:
-                date.fromisoformat(when)
-            except ValueError:
-                problems.append(error(where, f"not a real calendar date: {when!r}"))
     return problems
 
 
