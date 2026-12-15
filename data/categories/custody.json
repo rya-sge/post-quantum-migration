@@ -13,10 +13,11 @@
     "In January 2026 {{nist}} published its First Call for Multi-Party Threshold Schemes (IR 8214C) [[CU-043]], whose scope covers threshold signing for NIST-standardised signatures, ML-DSA, SLH-DSA and LMS/XMSS among them (FN-DSA only once standardised); complete submissions, with an open-source reference implementation, were due on 19 Oct 2026; the call commits NIST to no standard; it plans an initial report around 2027 to inform future recommendations [[CU-044]]."
   ],
   "legend_note": [
-    "Two columns.",
+    "Three columns.",
     [
-      "Infrastructure: the post-quantum cryptography the product itself offers or uses ({{hsm}} firmware, {{mpc}} protocols, key management, backups, TLS and SSH), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, MPC + TEE, or not disclosed) taken from the provider's own source; there, live (announced) and in production mean a post-quantum algorithm is in use somewhere in the product, which may be key exchange or backups rather than signing.",
-      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement."
+      "Keys (signing & encryption): the post-quantum cryptography the product uses or offers for its keys ({{hsm}} firmware, {{mpc}} protocols, signing, key generation, storage, wrapping and backups), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, MPC + TEE, or not disclosed) taken from the provider's own source; a key exchange never counts here.",
+      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement.",
+      "TLS transport: a post-quantum or hybrid key exchange on the provider's own connections (TLS, SSH, its API, internal links); it protects the recorded traffic of that connection only, not signatures or stored keys, and it is shown but not counted in the row's summary."
     ]
   ],
   "as_of": "2026-12-15",
@@ -37,9 +38,9 @@
       "kind": "qualified custodian (federally chartered bank), HSM-based",
       "layers": {
         "keys": {
-          "level": "live",
-          "text": "Anchorage says it has deployed \"quantum-resistant TLS\" across its internal systems, and that hybrid post-quantum key encapsulation is active by default on its managed ChromeOS devices [[CU-005]]. It is deploying post-quantum cryptography in its {{hsm}} infrastructure and building new HSM hardware; it names no algorithm and no HSM vendor [[CU-005]].",
-          "short": "Post-quantum TLS live on internal systems; HSM deployment under way; no algorithm or vendor named.",
+          "level": "none",
+          "text": "Anchorage says it is deploying post-quantum cryptography in its {{hsm}} infrastructure and building new HSM hardware, but it names no algorithm, HSM vendor or date for its keys [[CU-005]] (searched 2026-12-15)",
+          "short": "HSM deployment said to be under way; no algorithm, vendor or date named for its keys.",
           "refs": [
             "CU-005"
           ]
@@ -47,6 +48,14 @@
         "chain-support": {
           "level": "none",
           "text": "Anchorage does not describe signing clients' on-chain assets with post-quantum schemes; it would migrate them once a chain adds a post-quantum upgrade [[CU-005]] (searched 2026-12-15)",
+          "refs": [
+            "CU-005"
+          ]
+        },
+        "transport": {
+          "level": "live",
+          "text": "Anchorage says it has deployed \"quantum-resistant TLS\" across its internal systems, and that hybrid post-quantum key encapsulation is active by default on its managed ChromeOS devices; it names no scheme [[CU-005]]. These are its internal connections and staff devices, not client connections. A hybrid key exchange protects the recorded traffic of those connections only, not signatures, authentication or stored keys.",
+          "short": "Post-quantum TLS on internal systems and hybrid key encapsulation on managed ChromeOS devices; no scheme named.",
           "refs": [
             "CU-005"
           ]
@@ -110,6 +119,11 @@
           "refs": [
             "CU-003"
           ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "MPC",
@@ -131,7 +145,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-15",
       "mpc_vendors": [
         "silence-laboratories"
       ],
@@ -166,8 +180,19 @@
         },
         "chain-support": {
           "level": "none",
-          "text": "No post-quantum chain support published by Coinbase Custody (searched 2026-12-09)",
-          "refs": []
+          "text": "On 10 Dec 2026 Coinbase said its vaults are being upgraded to support the post-quantum signature schemes major blockchains will adopt, and that it will support upgraded chains once they migrate; it names no scheme, chain or date [[CU-114]] (searched 2026-12-15)",
+          "short": "Vaults to support the signature schemes chains adopt, once they migrate; no scheme, chain or date.",
+          "refs": [
+            "CU-114"
+          ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "On 10 Dec 2026 Coinbase said it is accelerating post-quantum upgrade timelines for encryption, authentication and \"secure Internet connections\", naming no scheme, connection or date [[CU-114]]. No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": [
+            "CU-114"
+          ],
+          "short": "Coinbase says it is speeding up post-quantum work on secure Internet connections; no scheme, connection or date."
         }
       },
       "key_tech": "MPC",
@@ -198,9 +223,15 @@
           "refs": [
             "CU-045"
           ]
+        },
+        {
+          "text": "10 Dec 2026: Coinbase is moving the BTC it stores from reusable to single-use addresses by about 19 Jan 2027, and most other assets by the end of February 2027. It calls them resistant to quantum attacks because the public key stays hidden behind a hash until the address spends. Coinbase says this is a mitigation without post-quantum cryptography [[CU-114]].",
+          "refs": [
+            "CU-114"
+          ]
         }
       ],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-15",
       "see_also": [
         {
           "category": "exchanges",
@@ -237,6 +268,11 @@
           "level": "none",
           "text": "No post-quantum chain support published by Copper (searched 2026-12-09)",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "not disclosed",
@@ -247,7 +283,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -274,6 +310,14 @@
           "refs": [
             "CU-009"
           ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "Taurus's cryptography policy defines {{ml-kem}} and hybrid modes, and its pages advise deploying hybrid transport where available, but they do not say Taurus's own connections use a post-quantum key exchange [[CU-009]]. No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": [
+            "CU-009"
+          ],
+          "short": "Its policy defines {{ml-kem}} and hybrid modes; its pages do not say its own connections use them."
         }
       },
       "key_tech": "HSM",
@@ -298,7 +342,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "uses": [
         {
           "scheme": "not named",
@@ -349,8 +393,8 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "Ledger group plan, not specific to Ledger Enterprise: in 2027 a hybrid Secure Channel \"with post-quantum algorithms built in\" (Secure Channels are the encrypted communication between Ledger products and Ledger {{hsm|HSMs}}); the signed-update process and Genuine Check will migrate to quantum-resistant algorithms, with no algorithm named; {{ml-kem}} and {{ml-dsa}} are experimental Ledger SDK APIs [[CU-010]].",
-          "short": "Ledger group plan: a hybrid post-quantum Secure Channel to its {{hsm|HSMs}} in 2027; {{ml-kem}} and {{ml-dsa}} experimental in its SDK.",
+          "text": "Ledger group plan, not specific to Ledger Enterprise: the signed-update process and Genuine Check will migrate to quantum-resistant algorithms, with no algorithm named; {{ml-kem}} and {{ml-dsa}} are experimental Ledger SDK APIs [[CU-010]].",
+          "short": "Ledger group plan: signed updates and Genuine Check to migrate, no algorithm named; {{ml-kem}} and {{ml-dsa}} experimental in its SDK.",
           "refs": [
             "CU-010"
           ]
@@ -359,6 +403,14 @@
           "level": "none",
           "text": "No post-quantum chain support published by Ledger Enterprise (searched 2026-12-11)",
           "refs": []
+        },
+        "transport": {
+          "level": "planned",
+          "text": "Ledger group plan, not specific to Ledger Enterprise: in 2027 a hybrid Secure Channel \"with post-quantum algorithms built in\"; Secure Channels are the encrypted communication between Ledger products and Ledger {{hsm|HSMs}}, and no scheme is named [[CU-010]]. It would protect the recorded traffic of that link, not signatures or stored keys.",
+          "short": "Ledger group plan: a hybrid post-quantum Secure Channel between its products and its {{hsm|HSMs}} in 2027.",
+          "refs": [
+            "CU-010"
+          ]
         }
       },
       "key_tech": "HSM",
@@ -375,7 +427,7 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-15",
       "uses": [
         {
           "scheme": "not named",
@@ -418,13 +470,18 @@
           "level": "none",
           "text": "No post-quantum chain support published by Crypto Finance (searched 2026-12-11)",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "not disclosed",
       "schemes": [],
       "today": [],
       "details": [],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -441,6 +498,11 @@
         "chain-support": {
           "level": "none",
           "text": "No post-quantum chain support published by Bitpanda Enterprise Custody (searched 2026-12-12)",
+          "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
           "refs": []
         }
       },
@@ -466,7 +528,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -576,6 +638,11 @@
           "refs": [
             "ST-007"
           ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "HSM",
@@ -592,7 +659,7 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -612,6 +679,11 @@
           "level": "none",
           "text": "No post-quantum chain support published by Fidelity Digital Assets (searched 2026-12-13)",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "not disclosed",
@@ -630,7 +702,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -650,6 +722,11 @@
           "level": "none",
           "text": "No post-quantum chain support published by Sygnum (searched 2026-12-13)",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "HSM",
@@ -668,7 +745,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -686,6 +763,11 @@
           "level": "none",
           "text": "No post-quantum chain support published by BNY (searched 2026-12-13)",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "not disclosed",
@@ -696,7 +778,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -714,6 +796,11 @@
           "level": "none",
           "text": "No post-quantum chain support published by AMINA Bank (searched 2026-12-13)",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "not disclosed",
@@ -724,7 +811,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -742,6 +829,11 @@
           "level": "none",
           "text": "No post-quantum chain support published by Zodia Custody (searched 2026-12-13)",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "not disclosed",
@@ -752,7 +844,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -770,6 +862,11 @@
           "level": "none",
           "text": "No post-quantum chain support published by Komainu (searched 2026-12-13)",
           "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "not disclosed",
@@ -780,7 +877,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -804,6 +901,11 @@
           "refs": [
             "CU-100"
           ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "HSM",
@@ -824,7 +926,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -847,6 +949,11 @@
           "refs": [
             "CU-102"
           ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "both",
@@ -864,7 +971,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -888,6 +995,11 @@
           "refs": [
             "CU-103"
           ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "MPC",
@@ -906,7 +1018,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     },
     {
@@ -930,6 +1042,11 @@
           "refs": [
             "CU-106"
           ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
         }
       },
       "key_tech": "both",
@@ -953,7 +1070,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-15",
       "uses": []
     }
   ],
@@ -999,16 +1116,15 @@
       ]
     },
     {
-      "text": "If your custodian signs with {{mpc}}, ask which threshold protocol it will use for the post-quantum signature your chains adopt, and how keys are held until that protocol is in production (several plan an interim stage in HSMs, enclaves or with a trusted dealer) [[CU-038]] [[CU-006]] [[CU-040]]; if it signs in {{hsm|HSMs}}, ask which HSM and whether its firmware offers that signature [[CU-009]].",
+      "text": "If your custodian signs with {{mpc}}, ask which threshold protocol it will use for the post-quantum signature your chains adopt, and how keys are held until that protocol is in production. Coinbase plans an interim system combining secure enclaves, secret sharing and threshold cryptography [[CU-006]], and DFNS says post-quantum keys will sign inside HSMs and enclaves until threshold protocols mature [[CU-040]]. If it signs in {{hsm|HSMs}}, ask which HSM and whether its firmware offers that signature [[CU-009]].",
       "refs": [
-        "CU-038",
         "CU-006",
         "CU-040",
         "CU-009"
       ]
     },
     {
-      "text": "Key-exchange protection ({{ml-kem}} in TLS or internal links) and post-quantum signing of on-chain assets are different milestones: check which one a custodian's announcement covers [[CU-009]] [[CU-005]].",
+      "text": "Key-exchange protection ({{ml-kem}} in TLS or internal links, the TLS transport column) and post-quantum keys for signing and on-chain assets are different milestones: check which one a custodian's announcement covers [[CU-009]] [[CU-005]]. A hybrid key exchange protects the recorded traffic of one connection, not signatures, authentication or stored keys.",
       "refs": [
         "CU-009",
         "CU-005"
