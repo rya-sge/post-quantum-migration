@@ -26,6 +26,7 @@ What counts as important:
 How to record a decision:
 
 - Add an entry under the matching theme, with the next free number: `### D<n> — <short title> (<YYYY-MM-DD>)`.
+- Then regenerate the contents list between the `<!-- toc -->` markers with `gen_toc.py` (the generate-toc-markdown skill), so every entry has its line.
 - Give **Decision**, **Why**, **Alternatives considered** (when known) and, for a later change, **Status** with a link to the entry that replaces it. Never delete an old entry; mark it superseded.
 - Say who decided: the maintainer, or an assistant default that the maintainer accepted.
 - Never invent a reason. If none was given, write "Why: not recorded" and ask.

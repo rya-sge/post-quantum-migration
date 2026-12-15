@@ -127,7 +127,7 @@ Each entry says who decided:
   - [D118 — Coverage from the second review: 24 chains, six custodians, the admin-keys gap (2026-12-13)](#d118--coverage-from-the-second-review-24-chains-six-custodians-the-admin-keys-gap-2026-12-13)
   - [D119 — Starknet rows corrected from its code and docs (2026-12-13)](#d119--starknet-rows-corrected-from-its-code-and-docs-2026-12-13)
   - [D125 — Two rows on Privacy protocols: Seal and the STRK20 pool (2026-12-13)](#d125--two-rows-on-privacy-protocols-seal-and-the-strk20-pool-2026-12-13)
-  - [D138 — `ecdsa-p384` joins the closed list of algorithms (2026-12-14)](#d138--ecdsa-p384-joins-the-closed-list-of-algorithms-2026-12-14)
+  - [D138 — ecdsa-p384 joins the closed list of algorithms (2026-12-14)](#d138--ecdsa-p384-joins-the-closed-list-of-algorithms-2026-12-14)
   - [D139 — Base Azul updates three pages together (2026-12-14)](#d139--base-azul-updates-three-pages-together-2026-12-14)
   - [D140 — Lineth's "lattice-based" claim gets a caveat (2026-12-14)](#d140--lineths-lattice-based-claim-gets-a-caveat-2026-12-14)
   - [D141 — Bridge gaps and the admin-keys examples (2026-12-14)](#d141--bridge-gaps-and-the-admin-keys-examples-2026-12-14)
@@ -195,6 +195,7 @@ Each entry says who decided:
   - [D169 — Plan #71 run: ownership, small fixes and test phase (2026-12-15)](#d169--plan-71-run-ownership-small-fixes-and-test-phase-2026-12-15)
   - [D182 — Plan #72 run: phases, fresh seats and one rebuild (2026-12-15)](#d182--plan-72-run-phases-fresh-seats-and-one-rebuild-2026-12-15)
   - [D183 — Validator findings for plan #72, partly applied (2026-12-15)](#d183--validator-findings-for-plan-72-partly-applied-2026-12-15)
+  - [D184 — The decision log's contents list is regenerated after each entry (2026-12-15)](#d184--the-decision-logs-contents-list-is-regenerated-after-each-entry-2026-12-15)
 
 <!-- /toc -->
 
@@ -1494,5 +1495,12 @@ Each entry says who decided:
   - Kept: two stablecoin references (ST-010, ST-011) share a URL with a chain reference, so each category's reference list cites its own copy; the build warns and does not fail.
   - Kept: the Taurus level change ships with this plan, although the plan changes no level itself; the maintainer decided it (D170).
   - Kept: Abelian's exchange cell stays "not found", although it cites MEXC's closed deposits; the maintainer chose "not found" with a mention of MEXC (D175).
-- **Why:** the Taurus and Abelian findings follow the maintainer's own rulings of the same day; for the shared URLs, not recorded.
+- **Why:** the Taurus and Abelian findings follow the maintainer's own rulings of the same day. For the shared URLs, each page keeps its own reference list, so a source cited on two pages gets an entry in each, and the warning is accepted (the maintainer, 2026-12-15).
 - **Decided by:** assistant, under delegated authority, following the maintainer's rulings.
+
+### D184 — The decision log's contents list is regenerated after each entry (2026-12-15)
+
+- **Decision:** after adding a decision, the contents list between the `<!-- toc -->` markers is regenerated with a script, never edited by hand; the repository's CLAUDE.md says so.
+- **Why:** the hand-kept list had drifted: 24 entries, D146 to D169, had no line.
+- **Alternatives considered:** a repository test that fails when a heading has no line; no change.
+- **Decided by:** the maintainer, from an assistant proposal.
