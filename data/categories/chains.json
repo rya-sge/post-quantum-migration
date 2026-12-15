@@ -328,7 +328,7 @@
         },
         "explorer": {
           "state": "not-found",
-          "text": "No public mainnet explorer was found that names the post-quantum scheme on a transaction or account page. Searched: a Taostats transaction signed with a Falcon-512 key and two Taostats account pages (no scheme shown), and tao.app (no text for a headless fetch); Bittensor's docs say Polkadot.js shows only the operation and the signer.",
+          "text": "No public mainnet explorer was found that names the post-quantum scheme on a transaction or account page. Searched: a Taostats transaction signed with a Falcon-512 key and two Taostats account pages (no scheme shown), and tao.app (the page could not be read); Bittensor's docs say Polkadot.js shows only the operation and the signer.",
           "searched": "2026-12-15"
         },
         "migration": {
