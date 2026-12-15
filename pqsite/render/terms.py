@@ -1,11 +1,11 @@
-"""The Terms page, `terms.html`: an alphabetical glossary; every "?" help links here by `#<term id>` (pq-roadmap-site#D6)."""
+"""The Glossary page, `terms.html` (its URL kept, pq-readability-nav#D25): an alphabetical glossary; every "?" help links here by `#<term id>` (pq-roadmap-site#D6)."""
 
 from __future__ import annotations
 
 from ..sitedata import Site
 from .base import PageContext, esc, page, prose, ref_list, text
 
-TITLE = "Terms"
+TITLE = "Glossary"  # pq-readability-nav#D25
 
 
 def render(site: Site) -> dict[str, str]:

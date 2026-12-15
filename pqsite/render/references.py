@@ -20,7 +20,7 @@ SECTION_TITLES: dict[str, str] = {
     "timeline": "Timeline",
     "learn": "Learn",
     "algorithms": "Algorithms",
-    "terms": "Terms",
+    "terms": "Glossary",  # pq-readability-nav#D25
 }
 
 KIND_EXPLANATIONS = (

@@ -1,9 +1,11 @@
-"""The privacy and about pages (pq-roadmap-site#D2, #D9, #D15; pq-roadmap-site-v2#D2, #D15, #D20)."""
+"""The privacy, terms of use and about pages (pq-roadmap-site#D2, #D9, #D15; pq-roadmap-site-v2#D2, #D15, #D20;
+pq-readability-nav#D2-#D5)."""
 
 from __future__ import annotations
 
 from ..sitedata import CATEGORY_TITLES, LEGEND, LEVEL_BANDS, Site
-from .base import AUTHOR_LINKS, LOGO_LINK, PageContext, contact_note, esc, external_link, page, status_badge, time_tag
+from .base import AUTHOR_LINKS, CONTACT_URL, LOGO_LINK, SITE_NAME, PageContext, contact_note, esc, external_link, page, status_badge, time_tag
+from .sitemap import SITE_URL
 
 # The author's other projects, on About only; the footer is unchanged.
 OTHER_PROJECTS = (
@@ -30,6 +32,11 @@ OTHER_TRACKERS = (
         "existing-key migration.",
     ),
 )
+# The licences of the repository (pq-readability-nav#D2); the page names them, never links the repository (log D42).
+MIT_LICENCE_URL = "https://opensource.org/license/mit"
+CC_BY_LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
+# The ready citation line of pq-readability-nav US9 (#D3), "<date>" left for the reader to fill.
+CITATION_AUTHOR = "Ryan S. (@ADCDIII on X)"
 GITHUB_PRIVACY_STATEMENT = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
 GITHUB_PAGES_DATA_COLLECTION = (
     "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection"
@@ -37,7 +44,7 @@ GITHUB_PAGES_DATA_COLLECTION = (
 
 
 def render(site: Site) -> dict[str, str]:
-    return {"privacy.html": _privacy(site), "about.html": _about(site)}
+    return {"privacy.html": _privacy(site), "terms-of-use.html": _terms_of_use(site), "about.html": _about(site)}
 
 
 def _author_list() -> str:
@@ -84,6 +91,27 @@ and your browser is asked to send them no referrer. Once there, their own privac
 <p>Write to the author through their profiles:</p>
 {_author_list()}"""
     return page("Privacy", body, site, ctx)
+
+
+def citation_line() -> str:
+    """How to cite the site (pq-readability-nav US9, #D3): name, author, address, and a date the reader fills in."""
+    return f"{SITE_NAME}, by {CITATION_AUTHOR}, {SITE_URL}, accessed <date>"
+
+
+def _terms_of_use(site: Site) -> str:
+    """Five short paragraphs (pq-readability-nav#D5): licences, citation, no warranty, not advice, corrections."""
+    ctx = PageContext("terms-of-use.html")
+    body = f"""<p>The code that builds this site is under the {external_link(MIT_LICENCE_URL, "MIT licence")}.
+The text and data of the pages, diagrams included, are under the
+{external_link(CC_BY_LICENCE_URL, "Creative Commons Attribution 4.0 licence (CC BY 4.0)")}: you may share and
+adapt them, also commercially, if you credit the source, link the licence and say what you changed. Quotes and names from the cited sources stay their owners&rsquo;.</p>
+<p>When you reuse part of the content, please cite the site and its author, for example:
+<code>{esc(citation_line())}</code></p>
+<p>The content is given as is, with no warranty. It may be incomplete or out of date: check the cited sources
+before relying on it.</p>
+<p>Nothing on this site is investment or legal advice, and neither is this page.</p>
+<p>Corrections are welcome on X: {external_link(CONTACT_URL, "@ADCDIII")}.</p>"""
+    return page("Terms of use", body, site, ctx)
 
 
 def _about(site: Site) -> str:

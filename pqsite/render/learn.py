@@ -46,7 +46,7 @@ def _index(site: Site) -> str:
         "Each takes a few minutes; the &ldquo;?&rdquo; next to a term gives its definition, and the numbers in "
         "brackets link to the sources.</p>\n"
         f'<ol class="lessons">{items}</ol>\n'
-        f'<p>Looking for one word? See the <a href="{ctx.link("terms.html")}">terms</a>.</p>'
+        f'<p>Looking for one word? See the <a href="{ctx.link("terms.html")}">glossary</a>.</p>'
     )
     return page("Learn", body, site, ctx)
 

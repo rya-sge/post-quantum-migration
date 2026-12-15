@@ -35,7 +35,7 @@ MAIN_NAV = (
     ("learn/index.html", "Learn"),
     ("quantum.html", "Quantum computers"),  # pq-roadmap-site-v3#D34
     ("algorithms/index.html", "Algorithms"),
-    ("terms.html", "Terms"),
+    ("terms.html", "Glossary"),  # the glossary keeps its URL (pq-readability-nav#D25)
     ("gaps.html", "Gaps"),
     ("references.html", "References"),
     ("search.html", "Search"),
@@ -323,7 +323,11 @@ def _nav_list(links: tuple[tuple[str, str], ...], ctx: PageContext) -> str:
 
 def _footer(site: Site, ctx: PageContext) -> str:
     snapshot = f"Snapshot: {time_tag(site.snapshot)}." if site.snapshot else "Snapshot: no data yet."
-    links = [f'<li><a href="{ctx.link("privacy.html")}">Privacy</a></li>', f'<li><a href="{ctx.link("about.html")}">About</a></li>']
+    links = [
+        f'<li><a href="{ctx.link("privacy.html")}">Privacy</a></li>',
+        f'<li><a href="{ctx.link("terms-of-use.html")}">Terms of use</a></li>',  # pq-readability-nav#D4
+        f'<li><a href="{ctx.link("about.html")}">About</a></li>',
+    ]
     links += [f"<li>{external_link(url, esc(label))}</li>" for url, label in AUTHOR_LINKS]
     return (
         f"<p>{snapshot} Each entry shows its own &ldquo;as of&rdquo; date.</p>\n"
