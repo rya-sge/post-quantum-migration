@@ -205,7 +205,7 @@ def term_help(term_id: str, label: str | None, site: Site, ctx: PageContext) -> 
         f'<button type="button" class="help" popovertarget="{popover_id}" aria-label="What is {name}?">?</button>'
         f'<a class="help-link" href="{more_href}" aria-label="What is {name}?">?</a>'
         f'<span popover id="{popover_id}" class="help-pop"><strong>{name}</strong>: {standard_links(esc(term.get("short", "")), site)} '
-        f'<a href="{more_href}">more</a></span></span>'
+        f'<a href="{more_href}">More on {name}</a></span></span>'  # a link text that says where it goes (D28)
     )
 
 
