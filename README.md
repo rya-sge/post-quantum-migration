@@ -278,6 +278,17 @@ builds nothing and calls no API. Rebuild `docs/` only as the last commit
 before a push that has been approved, so the published pages match the data
 at that commit and carry the current ranks.
 
+## Licence
+
+- **Code, MIT** (see `LICENSE`): `pqsite/`, `build.py`, `tests/`,
+  `templates/`, `static/*.js`, `static/*.css` and `diagrams/*.puml`.
+- **Text and data,
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**: `data/`, the
+  page text in `docs/`, `static/diagrams/*.svg` and `decisions/`.
+- Quotes and names from cited sources stay their owners'.
+- The site's Terms of use page (`terms-of-use.html`) gives the same licences
+  and a line to cite the site.
+
 ## Privacy
 
 The site sets no cookie, uses no browser storage, runs one local script
