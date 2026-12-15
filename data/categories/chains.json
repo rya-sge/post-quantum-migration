@@ -212,7 +212,7 @@
         "as_of": "2026-12-15",
         "wallet": {
           "state": "yes",
-          "text": "Meteor Wallet (web, Chrome extension, iPhone and Android) adds an ML-DSA-65 key to a NEAR account, makes it the primary key and signs with it.",
+          "text": "Meteor Wallet (web, Chrome extension, iPhone and Android) adds an ML-DSA-65 key to a NEAR account, makes it what Meteor calls the primary key, and signs with it.",
           "refs": [
             "CH-869"
           ]
@@ -475,11 +475,12 @@
         "as_of": "2026-12-15",
         "wallet": {
           "state": "yes",
-          "text": "Pera Wallet has created Falcon-1024 \"Quantum Accounts\" on Algorand mainnet since version 7.1.1 (Aug 2026), and they send, receive and swap like other accounts.",
+          "text": "Pera Wallet has created Falcon-1024 \"Quantum Accounts\" (Algorand's deterministic Falcon, not [[std:fips-206]]) on Algorand mainnet since version 7.1.1 (Aug 2026), and they send, receive and swap like other accounts.",
           "refs": [
             "CH-874",
             "CH-875",
-            "SW-009"
+            "SW-009",
+            "CH-008"
           ]
         },
         "explorer": {
@@ -4265,7 +4266,7 @@
         },
         "explorer": {
           "state": "yes",
-          "text": "The AbelScan explorer names each address's account type, such as \"MLP PseudoCT-Private\" (a transparent account); every Abelian account type spends with Abelian's own lattice-based signatures, a ring signature for shielded accounts and a single-key signature for transparent ones.",
+          "text": "The AbelScan explorer names each address's account type, such as \"MLP PseudoCT-Private\" (a pseudonymous account, whose ABEL amounts are public); every Abelian account type spends with Abelian's own lattice-based signatures, a ring signature for shielded accounts and a single-key signature for pseudonymous ones.",
           "refs": [
             "CH-885"
           ]

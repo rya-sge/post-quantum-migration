@@ -83,7 +83,7 @@ def _standards_strip(site: Site, ctx: PageContext) -> str:
                            for ref in item.get("refs", []) if f"[[{ref}]]" not in item_text)
         items.append((str(item.get("date", "")), text(item_text, site, ctx) + trailing, item.get("state", "")))
     strip = dated_strip("Standards milestones, oldest first; planned dates are those the cited document sets for "
-                        "the future, or a standard not yet published", items)
+                        "the future", items)
     return f'<h2 id="standards-dates">Standards dates</h2>\n{strip}' if strip else ""
 
 

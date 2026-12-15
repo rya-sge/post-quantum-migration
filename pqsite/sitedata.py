@@ -1179,7 +1179,7 @@ STD_REF_PREFIX = "std:"
 def _check_standards_timeline(site: Site, today: date | None = None) -> list[Problem]:
     """data/standards-timeline.json, when present (pq-readability-nav#D21): each item an ISO date, a text, refs that are
     `std:` ids of data/standards.json, and a state of done or planned; a `done` item dated after the build's day is
-    refused (a future date stated as done, pq-readability-nav M5). No file, no strip, nothing checked."""
+    refused (a future date stated as done, pq-readability-nav M5), and a `planned` item dated before it (O25). No file, no strip, nothing checked."""
     build_day = (today or date.today()).isoformat()
     problems = []
     for index, item in enumerate(site.standards_timeline):
@@ -1204,6 +1204,9 @@ def _check_standards_timeline(site: Site, today: date | None = None) -> list[Pro
         elif item["state"] == "done" and not fault and item["date"] > build_day[:len(item["date"])]:
             # A partial date is compared at its own precision: "2026-12" is not after 15 December 2026.
             problems.append(error(where, f"dated {item['date']!r}, after today ({build_day}), yet marked done; a future date is planned"))
+        elif item["state"] == "planned" and not fault and item["date"] < build_day[:len(item["date"])]:
+            # The reverse (O25): a past date marked planned reads as a date the document sets for the future.
+            problems.append(error(where, f"dated {item['date']!r}, before today ({build_day}), yet marked planned; a past date is done"))
     return problems
 
 
