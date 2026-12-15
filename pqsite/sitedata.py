@@ -639,11 +639,58 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
         problems.append(error(where, f"key_tech {entry['key_tech']!r} is not one of {', '.join(KEY_TECH_VALUES)}"))
     problems += _check_vendor_links(entry, where, site)
     problems += _check_uses(entry, where, site)
+    problems += _check_path(entry, layers, where)
     for item in entry.get("see_also", []):
         # The same organisation's row on another page (#D45); a link that leads nowhere is an error.
         target = site.categories.get(item.get("category", "")) if isinstance(item, dict) else None
         if target is None or item.get("id") not in {row.get("id") for row in target.get("entries", [])}:
             problems.append(error(where, f"see_also {item!r} is not a row of a loaded category"))
+    return problems
+
+
+PATH_CATEGORIES = frozenset({"chains"})  # pq-provider-split-paths#D15: an upgrade path sits on chain rows only
+PATH_OTHER_LAYER = "other"  # a step that changes neither user accounts nor validator consensus
+PATH_MIN_STEPS = 2  # pq-provider-split-paths#D16: a path is two or more ordered steps
+PATH_DATE = re.compile(r"^(\d{4}(-Q[1-4]|-(0[1-9]|1[0-2]))?)?$")  # "", YYYY, YYYY-Qn or YYYY-MM
+OLD_KEYS_NOT_STATED = "Not stated"
+
+
+def _check_path(entry: dict, layers: list[str], where: str) -> list[Problem]:
+    """A row's optional upgrade path, the ordered steps its own project published, with `old_keys`, what the plan says
+    of keys that never move (pq-provider-split-paths#D15). A path is only ever written on purpose, so every fault is an
+    error. Whether each ref id resolves is checked with every other citation, in `_check_citations`."""
+    if "path" not in entry:
+        return [error(where, "old_keys without a path")] if "old_keys" in entry else []
+    category_id = where.split("/")[-1].split(".json")[0]
+    if category_id not in PATH_CATEGORIES:
+        return [error(where, f"path on category {category_id!r}: only {', '.join(sorted(PATH_CATEGORIES))} rows carry one")]
+    steps = entry["path"]
+    if not isinstance(steps, list) or len(steps) < PATH_MIN_STEPS:
+        return [error(where, f"path needs a list of at least {PATH_MIN_STEPS} steps")]
+    problems = []
+    step_layers = [*layers, PATH_OTHER_LAYER]
+    for number, step in enumerate(steps, start=1):
+        step_where = f"{where} path step {number}"
+        if not isinstance(step, dict):
+            problems.append(error(step_where, "step is not an object"))
+            continue
+        if not (isinstance(step.get("text"), str) and step["text"].strip()):
+            problems.append(error(step_where, "step without a text"))
+        if step.get("layer") not in step_layers:
+            problems.append(error(step_where, f"layer {step.get('layer')!r} is not one of {', '.join(step_layers)}"))
+        if step.get("level") not in LEGEND:
+            problems.append(error(step_where, f"level {step.get('level')!r} is not one of {', '.join(LEGEND)}"))
+        if not (isinstance(step.get("date"), str) and PATH_DATE.match(step["date"])):
+            problems.append(error(step_where, f"date {step.get('date')!r} is not \"\", YYYY, YYYY-Qn or YYYY-MM"))
+        if not (isinstance(step.get("refs"), list) and step["refs"]):
+            problems.append(error(step_where, "step must cite at least one reference"))
+    old_keys = entry.get("old_keys")
+    if not (isinstance(old_keys, dict) and isinstance(old_keys.get("text"), str) and old_keys["text"].strip()):
+        problems.append(error(where, f"path without old_keys {{text, refs}}: say what happens to keys that never move, or {OLD_KEYS_NOT_STATED!r}"))
+    elif old_keys["text"] == OLD_KEYS_NOT_STATED and old_keys.get("refs"):
+        problems.append(error(where, f"old_keys {OLD_KEYS_NOT_STATED!r} takes no refs"))
+    elif old_keys["text"] != OLD_KEYS_NOT_STATED and not old_keys.get("refs"):
+        problems.append(error(where, "old_keys text must cite at least one reference"))
     return problems
 
 

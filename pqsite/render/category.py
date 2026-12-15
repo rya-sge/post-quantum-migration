@@ -5,8 +5,8 @@ from __future__ import annotations
 import calendar
 
 from ..sitedata import (
-    TABLE_FILTERS, CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank,
-    Site,
+    TABLE_FILTERS, CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED,
+    VENDOR_LINK_CATEGORIES, MarketRank, Site,
 )
 from .base import (
     PageContext, esc, external_link, item_html, legend_line, page, plain_text, prose, ref_list, ref_marker, status_badge, text, text_with_refs,
@@ -269,7 +269,8 @@ def _status_row(
         # An empty `today` means the source does not say, not that the entry uses no signature.
         cells.append(f'<td data-label="Signatures today">{_algorithm_links(entry.get("today", []), "not stated", site, ctx)}</td>')
     milestone = entry.get("milestone")
-    cells.append(f'<td data-label="Next milestone" data-sort="{esc(_milestone_sort(milestone))}">{_milestone(milestone, site, ctx)}</td>')
+    cells.append(f'<td data-label="Next milestone" data-sort="{esc(_milestone_sort(milestone))}">'
+                 f'{_milestone(milestone, site, ctx)}{_upgrade_path_link(entry)}</td>')
     if show_stage:
         cells.append(_stage_cell(entry.get("rollup_stage") or {}, site, ctx))
     data_groups = f' data-groups="{esc(" ".join(groups))}"' if groups else ""
@@ -435,6 +436,49 @@ def _milestone(milestone: dict | None, site: Site, ctx: PageContext) -> str:
     return text_with_refs(milestone, site, ctx) + when
 
 
+def _upgrade_path_link(entry: dict) -> str:
+    """The milestone cell's link to the row's upgrade path, when it has one (pq-provider-split-paths#D15)."""
+    if not entry.get("path"):
+        return ""
+    entry_id = entry.get("id", "")
+    return (f'<br><a class="path-link" href="#e-{esc(entry_id)}-path">Upgrade path'
+            f'<span class="visually-hidden">: {esc(entry.get("name", entry_id))}</span></a>')
+
+
+def _path_date(date: str) -> str:
+    """A step's date as read: "2027-Q2" -> "Q2 2027", "2027-06" -> "June 2027", "2027"; "" -> "No date"."""
+    if not date:
+        return "No date"
+    year, _, part = date.partition("-")
+    if part.startswith("Q"):
+        return f"{part} {year}"
+    if part:
+        return f"{calendar.month_name[int(part)]} {year}"
+    return year
+
+
+def _upgrade_path(entry: dict, site: Site, ctx: PageContext) -> str:
+    """The row's upgrade path as a numbered list item of its details (pq-provider-split-paths#D15): each step's badge,
+    date, text and refs, its layer in brackets (none for "other"), then what the plan says of keys that never move."""
+    steps = entry.get("path") or []
+    if not steps:
+        return ""
+    entry_id = entry.get("id", "")
+    path_refs = list(dict.fromkeys(ref_id for step in steps for ref_id in step.get("refs", [])))
+    published = "".join(ref_marker(ref_id, site, ctx) for ref_id in path_refs)
+    items = []
+    for step in steps:
+        layer = step.get("layer", "")
+        layer_name = "" if layer == PATH_OTHER_LAYER else f' <span class="path-layer">({esc(_layer_label(layer))})</span>'
+        items.append(f'<li>{status_badge(step.get("level", ""))} <span class="when">{esc(_path_date(step.get("date", "")))}</span>: '
+                     f'{text_with_refs(step, site, ctx)}{layer_name}</li>')
+    old_keys = entry.get("old_keys") or {}
+    return (f'<li class="upgrade-path" id="e-{esc(entry_id)}-path"><strong>Upgrade path</strong> '
+            f'(as published by {esc(entry.get("name", entry_id))}{published}):'
+            f'<ol>{"".join(items)}</ol>'
+            f'<p>Keys that never move: {text_with_refs(old_keys, site, ctx)}</p></li>')
+
+
 def _see_also(see_also: dict | None, site: Site, ctx: PageContext) -> str:
     """Rows of another category linked from this page, not repeated in it (pq-roadmap-site-v3#D31)."""
     if not see_also:
@@ -456,7 +500,8 @@ def _details(category: dict, site: Site, ctx: PageContext) -> str:
 
 def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None) -> str:
     """The row's details: first the full text of each layer the table shows as a short line (#D2), in the page's
-    layer order (the row's own when not given), then the details, then a link back to the row (#D10)."""
+    layer order (the row's own when not given), then its upgrade path (pq-provider-split-paths#D15), then the details,
+    then a link back to the row (#D10)."""
     entry_id = entry.get("id", "")
     cells = entry.get("layers") or {}
     layers = list(cells) if layers is None else layers
@@ -464,7 +509,8 @@ def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] 
         f'<li id="e-{esc(entry_id)}-{esc(layer)}"><strong>{esc(_layer_label(layer))}:</strong> {text_with_refs(cells[layer], site, ctx)}</li>'
         for layer in layers if (cells.get(layer) or {}).get("short")
     )
-    items = full_texts + "".join(f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", []))
+    items = full_texts + _upgrade_path(entry, site, ctx) + "".join(
+        f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", []))
     listing = f"<ul>{items}</ul>" if items else ""
     figures = figures_at(ctx.path, f"entry:{entry_id}", site, ctx)
     back = (f'<p class="back-to-table"><a href="#row-{esc(entry_id)}">Back to the table'

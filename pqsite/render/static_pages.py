@@ -173,6 +173,9 @@ process (a paper or a vendor design), and outside work (a proof of concept or a 
 </ul>
 <p id="chains-rule">For blockchains, a feature flag or released tools alone give live (announced). In production
 needs real use, or a running mainnet of a chain that is post-quantum by design.</p>
+<p id="upgrade-paths">A blockchain row shows an upgrade path only when the chain&rsquo;s own project published two or more
+ordered steps of its migration. Each step is rated by the same levels as a layer, from its cited source. &ldquo;Keys that
+never move&rdquo; says what the plan does with keys that are never migrated, or &ldquo;Not stated&rdquo; when it is silent.</p>
 <p id="search-dates">A &ldquo;none&rdquo; cell&rsquo;s date is the date of its last search. Cells are re-checked
 when news arrives.</p>
 <p>A cell covers one layer: post-quantum key exchange (hybrid TLS, for example) does not count for a signature layer,

@@ -4698,6 +4698,48 @@
           "CH-850"
         ]
       },
+      "path": [
+        {
+          "text": "Core protocols: data providers and FCC nodes move to post-quantum signatures, with a transition period in which both {{ecdsa}} and post-quantum signatures are accepted, and contract-level checks in FSP protocols move to post-quantum precompiles; Flare says this needs no change to EVM execution or consensus [[CH-850]]",
+          "layer": "other",
+          "level": "planned",
+          "date": "2027-Q2",
+          "refs": [
+            "CH-850"
+          ]
+        },
+        {
+          "text": "Hybrid stage: a user registers a post-quantum key, such as ML-DSA, for an existing address in a dedicated contract, then signs each transaction with both the {{ecdsa}} key and the post-quantum key; subject to adoption by wallet providers and industry standards [[CH-850]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027-Q2",
+          "refs": [
+            "CH-850"
+          ]
+        },
+        {
+          "text": "Post-quantum-only stage: a hard fork after which only post-quantum signatures are accepted for transactions; its timeline is to be decided in reaction to quantum computing advances [[CH-850]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-850"
+          ]
+        },
+        {
+          "text": "Validator communication: pre-existing post-quantum upgrades to TLS 1.3 adopted as soon as possible, and aggregated {{bls}} signatures replaced by a post-quantum alternative deployed with a C-chain upgrade [[CH-850]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "",
+          "refs": [
+            "CH-850"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "Not stated",
+        "refs": []
+      },
       "details": [
         {
           "text": "During a transition, the protocols would accept both {{ecdsa}} and post-quantum signatures from data providers and FCC nodes; the post-quantum signatures sit in a separate part of the block, checked by validators or in a TEE, with no change to EVM execution or consensus [[CH-850]]",

@@ -283,6 +283,10 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 .more { font-size: 0.9rem; white-space: nowrap; }
 .back-to-table { font-size: 0.9rem; margin: 0.4rem 0 0; }
 .entry li:target { background: var(--band-testing-bg); }
+/* An upgrade path in a row's details (pq-provider-split-paths#D15): numbered steps that wrap at any width. */
+.upgrade-path ol { margin: 0.3rem 0; padding-left: 1.6rem; }
+.upgrade-path ol li { margin: 0.3rem 0; overflow-wrap: anywhere; }
+.upgrade-path p { margin: 0.3rem 0; }
 
 /* Under 40rem a status table shows each row as a card: every cell under its column's name (data-label), the
    headings left as a wrapped bar of sort buttons (#D7, #D41). */
