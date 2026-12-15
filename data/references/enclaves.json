@@ -1,5 +1,5 @@
 [
-  {"id": "SE-001", "title": "Attestation token claims (Confidential Space)", "publisher": "Google Cloud", "date": "", "url": "https://docs.cloud.google.com/confidential-computing/confidential-space/docs/reference/token-claims", "kind": "official", "accessed": "2026-12-11"},
+  {"id": "SE-001", "title": "Attestation token claims (Confidential Space)", "publisher": "Google Cloud", "date": "", "url": "https://docs.cloud.google.com/confidential-computing/confidential-space/docs/reference/token-claims", "kind": "official", "accessed": "2026-12-15"},
   {"id": "SE-002", "title": "Post-quantum cryptography", "publisher": "Infineon", "date": "", "url": "https://www.infineon.com/technology/post-quantum-cryptography", "kind": "official", "accessed": "2026-12-11"},
   {"id": "SE-003", "title": "Securing Tomorrow: NXP's Post-Quantum Cryptography Strategy", "publisher": "NXP (Joost Renes)", "date": "2025-11-10", "url": "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SECURING-TOMORROW-PQC-STRATEGY", "kind": "official", "accessed": "2026-12-11"},
   {"id": "SE-004", "title": "CAVP validation A7125: STM32 PQC_CM33 / Size", "publisher": "NIST Cryptographic Algorithm Validation Program", "date": "2025-07-08", "url": "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/details?validation=39735", "kind": "official", "accessed": "2026-12-11"},
