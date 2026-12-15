@@ -263,6 +263,20 @@ tbody th { font-weight: 600; min-width: 9rem; }
 dt { font-weight: 700; margin-top: 0.75rem; }
 dd { margin-left: 1rem; }
 
+/* The Glossary (pq-plan73#D2, #D20, #D21): the A–Z bar, its letters at least 24 × 24 px, and each entry's "More" fold.
+   Colours come from the theme variables, so both themes follow. */
+.letter-bar ul { list-style: none; margin: 0.75rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.letter-bar a, .letter-bar .letter-empty { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; min-height: 2rem; border-radius: 0.3rem; font-weight: 600; }
+.letter-bar a { border: 1px solid var(--border); background: var(--panel); color: var(--link); text-decoration: none; }
+.letter-bar a:hover { text-decoration: underline; }
+.letter-bar a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.letter-bar .letter-empty { color: var(--muted); }
+.glossary dt { scroll-margin-top: 1rem; }
+.term-more { margin: 0.25rem 0 0.5rem; }
+.term-more summary { cursor: pointer; color: var(--link); }
+.term-more summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.term-more > p, .term-more > ul { margin: 0.5rem 0; }
+
 @media (max-width: 40rem) {
   main { padding: 0.75rem; }
   h1 { font-size: 1.5rem; }

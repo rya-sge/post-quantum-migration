@@ -1,8 +1,9 @@
 /* The site's one script (pq-roadmap-site-v2#D2): search on search.html, sorting, group filters and the "Filter rows"
  * box on status tables (pq-readability-hw-staking#D12).
  * It makes no network request, stores nothing, and writes text and attributes only.
- * It reads only the data-search, data-sort, data-filter, data-groups and data-filter-text (on a row's heading)
- * attributes the build writes, and the words typed in a box, never page text.
+ * It reads only the data-search, data-sort, data-filter, data-groups, data-filter-text (on a row's heading or a list
+ * item), data-filter-list, data-filter-item and data-filter-noun attributes the build writes, and the words typed in a
+ * box, never page text; a marked list, such as the Glossary, gets the same "Filter" box (pq-plan73#D37).
  * A chosen group is kept only in the address (#show-<group>), so a filtered view can be linked; typed words are kept
  * nowhere. Without it, every page still reads: the full search list shows and tables keep the server order. */
 (function () {
@@ -89,7 +90,9 @@
     });
   }
 
-  /* A row shows when it is in the chosen group and holds every typed word: the bar and the box filter together. */
+  /* An item shows when it is in the chosen group and holds every typed word: the bar and the box filter together.
+   * A filter view is a status table's rows ("N of M rows") or the items of a data-filter-list ("N of M terms"),
+   * the forgiving row filter generalised to any list (pq-plan73#D37). */
   var tableViews = {};
 
   /* The typed words folded as the build folds data-filter-text (pq-readability-nav#D14, fold_for_filter in
@@ -98,31 +101,40 @@
     return text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "");
   }
 
-  /* A row's folded words with their spaces removed: a typed word may then span two of them ("mldsa", "ml dsa"). */
+  /* An item's folded words with their spaces removed: a typed word may then span two of them ("mldsa", "ml dsa").
+   * Its argument keeps the name "row" that tests/test_timeline_72.py reads; it is the element carrying the words, a
+   * table row's heading or a list item itself. */
   function compactFilterText(row) {
-    var heading = row.querySelector("th[scope=row]");
-    return heading ? (heading.getAttribute("data-filter-text") || "").replace(/\s+/g, "") : "";
+    return row ? (row.getAttribute("data-filter-text") || "").replace(/\s+/g, "") : "";
+  }
+
+  function rowHeading(row) {
+    return row.querySelector("th[scope=row]");
+  }
+
+  function filterView(items, carriers, noun) {
+    return { items: items, filterTexts: carriers.map(compactFilterText), noun: noun, group: "", words: [], counts: [] };
   }
 
   function tableView(table) {
     if (!tableViews[table.id]) {
       var rows = Array.prototype.slice.call(table.tBodies[0].rows);
-      tableViews[table.id] = { rows: rows, filterTexts: rows.map(compactFilterText), group: "", words: [], counts: [] };
+      tableViews[table.id] = filterView(rows, rows.map(rowHeading), "rows");
     }
     return tableViews[table.id];
   }
 
   function refresh(view) {
     var shown = 0;
-    view.rows.forEach(function (row, index) {
-      var groups = (row.getAttribute("data-groups") || "").split(" ");
+    view.items.forEach(function (item, index) {
+      var groups = (item.getAttribute("data-groups") || "").split(" ");
       var filterText = view.filterTexts[index];
       var match = (view.group === "" || groups.indexOf(view.group) !== -1) &&
         view.words.every(function (word) { return filterText.indexOf(word) !== -1; });
-      row.hidden = !match;
+      item.hidden = !match;
       if (match) { shown += 1; }
     });
-    view.counts.forEach(function (count) { count.textContent = shown + " of " + view.rows.length + " rows"; });
+    view.counts.forEach(function (count) { count.textContent = shown + " of " + view.items.length + " " + view.noun; });
   }
 
   function setUpFilters() {
@@ -154,19 +166,61 @@
     });
   }
 
+  /* The box filters its view as words are typed; its count line is announced. */
+  function wireFilterBox(box, input, view) {
+    view.counts.push(box.querySelector(".row-filter-count"));
+    input.addEventListener("input", function () {
+      view.words = foldForFilter(input.value).split(/\s+/).filter(Boolean);
+      refresh(view);
+    });
+    refresh(view);
+    box.hidden = false;
+  }
+
   function setUpRowFilter() {
     Array.prototype.forEach.call(document.querySelectorAll("div.row-filter[data-row-filter-table]"), function (box) {
       var table = document.getElementById(box.getAttribute("data-row-filter-table"));
       var input = box.querySelector("input");
       if (!table || !table.tBodies[0] || !input) { return; }
-      var view = tableView(table);
-      view.counts.push(box.querySelector(".row-filter-count"));
-      input.addEventListener("input", function () {
-        view.words = foldForFilter(input.value).split(/\s+/).filter(Boolean);
-        refresh(view);
-      });
-      refresh(view);
-      box.hidden = false;
+      wireFilterBox(box, input, tableView(table));
+    });
+  }
+
+  function textElement(tag, className, words) {
+    var element = document.createElement(tag);
+    element.className = className;
+    element.textContent = words;
+    return element;
+  }
+
+  /* The same box for a list the build marks data-filter-list, made here so that it is absent without the script. */
+  function listFilterBox(list, noun) {
+    var boxId = "filter-" + list.id;
+    var box = textElement("div", "row-filter", "");
+    var label = textElement("label", "", "Filter " + noun);
+    label.setAttribute("for", boxId);
+    var input = document.createElement("input");
+    input.type = "search";
+    input.id = boxId;
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("aria-describedby", boxId + "-hint");
+    input.setAttribute("aria-controls", list.id);
+    var hint = textElement("p", "row-filter-hint", "Shows the " + noun + " whose name or short definition holds every word typed.");
+    hint.id = boxId + "-hint";
+    var count = textElement("p", "row-filter-count", "");
+    count.setAttribute("aria-live", "polite");
+    [label, input, hint, count].forEach(function (part) { box.appendChild(part); });
+    list.parentNode.insertBefore(box, list);
+    return box;
+  }
+
+  function setUpListFilters() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter-list][id]"), function (list) {
+      var items = Array.prototype.slice.call(list.querySelectorAll("[data-filter-item]"));
+      if (!items.length) { return; }
+      var noun = list.getAttribute("data-filter-noun") || "items";
+      var box = listFilterBox(list, noun);
+      wireFilterBox(box, box.querySelector("input"), filterView(items, items, noun));
     });
   }
 
@@ -174,4 +228,5 @@
   setUpSorting();
   setUpFilters();
   setUpRowFilter();
+  setUpListFilters();
 }());
