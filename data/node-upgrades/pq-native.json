@@ -1,1 +1,302 @@
-[]
+[
+  {
+    "chain": "near",
+    "client": "nearcore",
+    "version": "2.13.0",
+    "enables": "{{ml-dsa|ML-DSA-65}} as a third transaction-signature and access-key scheme beside Ed25519 and secp256k1, with public keys kept on-trie as a 32-byte SHA3-256 hash",
+    "network": "mainnet",
+    "date": "2026-07-09",
+    "status": "released",
+    "refs": ["NP-001"]
+  },
+  {
+    "chain": "near",
+    "client": "nearcore",
+    "version": "protocol version 86",
+    "enables": "{{ml-dsa|ML-DSA-65}} transaction signatures and access keys on mainnet; voting for the version opened on 20 July 2026 and the upgrade followed 7 to 14 hours after the voting epoch",
+    "network": "mainnet",
+    "date": "2026-07",
+    "status": "activated",
+    "refs": ["NP-001"]
+  },
+  {
+    "chain": "near",
+    "client": "nearcore",
+    "version": "2.14.0",
+    "enables": "the `ml_dsa_verify` host function, so contracts verify {{ml-dsa|ML-DSA-65}} signatures on-chain, together with two cost-charging fixes and universal accounts",
+    "network": "mainnet",
+    "date": "2026-10-26",
+    "status": "released",
+    "refs": ["NP-002"]
+  },
+  {
+    "chain": "near",
+    "client": "nearcore",
+    "version": "protocol version 88",
+    "enables": "contract-side {{ml-dsa|ML-DSA-65}} verification on mainnet; voting for version 87 opened on 4 November 2026 and for 88 on 6 November",
+    "network": "mainnet",
+    "date": "2026-11",
+    "status": "activated",
+    "refs": ["NP-002"]
+  },
+  {
+    "chain": "near",
+    "client": "nearcore",
+    "version": "2.16",
+    "enables": "{{hybrid-signature|hybrid}} {{consensus|consensus}}: {{validator|validators}} register an extra {{ml-dsa}} key and post-quantum signatures are collected about every 1,000 blocks as a checkpoint, which NEAR expects live on mainnet in early February 2027",
+    "network": "mainnet",
+    "date": "2027-02",
+    "status": "scheduled",
+    "refs": ["NP-003"]
+  },
+  {
+    "chain": "near",
+    "client": "nearcore",
+    "version": "2.18",
+    "enables": "enforcement of {{hybrid-signature|hybrid}} signing for consensus, announced for March 2027",
+    "network": "mainnet",
+    "date": "2027-03",
+    "status": "scheduled",
+    "refs": ["NP-003"]
+  },
+  {
+    "chain": "bittensor",
+    "client": "subtensor",
+    "version": "v488 (runtime 488)",
+    "enables": "{{ml-dsa|ML-DSA-65}}, Falcon-512 and Falcon-1024 wallets with optional key rotation, the rotating accounts keeping a permanent account identifier derived from a descriptor hash (the Falcon version is not published)",
+    "network": "mainnet",
+    "date": "2026-11-05",
+    "status": "released",
+    "refs": ["NP-004", "NP-005"]
+  },
+  {
+    "chain": "bittensor",
+    "client": "subtensor",
+    "version": "v499 (runtime 499)",
+    "enables": "hardened admission of post-quantum and hashed accounts in the runtime",
+    "network": "mainnet",
+    "date": "2026-12-05",
+    "status": "released",
+    "refs": ["NP-006"]
+  },
+  {
+    "chain": "bittensor",
+    "client": "subtensor",
+    "version": "v501 (runtime 501)",
+    "enables": "gas estimation for post-quantum transactions, with a matching floor for the client library",
+    "network": "mainnet",
+    "date": "2026-12-10",
+    "status": "released",
+    "refs": ["NP-007"]
+  },
+  {
+    "chain": "algorand",
+    "client": "go-algorand",
+    "version": "v4.3.0-stable (consensus version v41)",
+    "enables": "the `falcon_verify` opcode in AVM v12 and SHA-512 hashing in the block header; accounts backed by LogicSignatures used the opcode to sign with Falcon from November 2025",
+    "network": "mainnet",
+    "date": "2025-09-16",
+    "status": "released",
+    "refs": ["NP-008", "NP-010"]
+  },
+  {
+    "chain": "algorand",
+    "client": "go-algorand",
+    "version": "v5.0.0-stable",
+    "enables": "native Falcon-1024 account signatures, post-quantum delegated LogicSigs and the `algokey pq` key commands; the accounts sign with Algorand's own deterministic Falcon library, not the round-3 submission and not [[std:fips-206]]",
+    "network": "mainnet",
+    "date": "2026-08-12",
+    "status": "released",
+    "refs": ["NP-009", "NP-013", "NP-014"]
+  },
+  {
+    "chain": "algorand",
+    "client": "go-algorand",
+    "version": "v5.0.0 consensus upgrade",
+    "enables": "native Falcon-1024 accounts on mainnet, which Algorand says have been live since August 2026",
+    "network": "mainnet",
+    "date": "2026-08",
+    "status": "activated",
+    "refs": ["NP-010"]
+  },
+  {
+    "chain": "algorand",
+    "client": "go-algorand",
+    "version": "v5.1.1-stable",
+    "enables": "Falcon-512 beside Falcon-1024 and the `ls` post-quantum scheme for LogicSigs, as groundwork for hybrid accounts that no protocol version turns on yet",
+    "network": "mainnet",
+    "date": "2026-11-19",
+    "status": "released",
+    "refs": ["NP-011"]
+  },
+  {
+    "chain": "algorand",
+    "client": "go-algorand",
+    "version": "v5.1.2-stable",
+    "enables": "groundwork for {{ml-dsa}} accounts, which the release says is not yet enabled and carries no protocol upgrade",
+    "network": "mainnet",
+    "date": "2026-12-14",
+    "status": "released",
+    "refs": ["NP-012"]
+  },
+  {
+    "chain": "qrl",
+    "client": "go-qrl (formerly go-zond, QRL 2.0)",
+    "version": "v0.3.0",
+    "enables": "{{ml-dsa|ML-DSA-87}} in place of the earlier Dilithium 5 on the Zond testnet, with the deposit root resized for the new signature and a fresh testnet v2 genesis",
+    "network": "testnet",
+    "date": "2026-04-02",
+    "status": "released",
+    "refs": ["NP-015"]
+  },
+  {
+    "chain": "qrl",
+    "client": "go-qrl (formerly go-zond, QRL 2.0)",
+    "version": "v0.3.1",
+    "enables": "a fix for the `qrl_sign` API corrupting an {{ml-dsa|ML-DSA-87}} signature",
+    "network": "testnet",
+    "date": "2026-04-08",
+    "status": "released",
+    "refs": ["NP-016"]
+  },
+  {
+    "chain": "qrl",
+    "client": "QRL node (QRL 1.0)",
+    "version": "v4.0.13",
+    "enables": "compatibility with the chain's legacy {{xmss}} signatures, kept while fork recovery was hardened",
+    "network": "mainnet",
+    "date": "2026-11-19",
+    "status": "released",
+    "refs": ["NP-017"]
+  },
+  {
+    "chain": "sui",
+    "client": "sui-node",
+    "version": "mainnet-v1.82.3",
+    "enables": "signature scheme 7, {{ml-dsa|ML-DSA-65}}, in the node API and the Rust SDK, so such signatures and multisig members can be submitted and verified",
+    "network": "mainnet",
+    "date": "2026-10-21",
+    "status": "released",
+    "refs": ["NP-018"]
+  },
+  {
+    "chain": "sui",
+    "client": "sui-node",
+    "version": "mainnet-v1.83.1",
+    "enables": "the `mldsa65_auth` protocol feature flag in the node's APIs, full nodes rejecting {{ml-dsa|ML-DSA-65}} transactions on the networks where it is off",
+    "network": "mainnet",
+    "date": "2026-11-04",
+    "status": "released",
+    "refs": ["NP-019"]
+  },
+  {
+    "chain": "sui",
+    "client": "sui-node",
+    "version": "protocol version 143",
+    "enables": "{{ml-dsa|ML-DSA-65}} account signatures on testnet, standalone and as multisig members; Sui dates the testnet deployment to November 2026",
+    "network": "testnet",
+    "date": "2026-11",
+    "status": "activated",
+    "refs": ["NP-020", "NP-022"]
+  },
+  {
+    "chain": "sui",
+    "client": "sui-node",
+    "version": "mainnet-v1.85.3 (protocol version 145)",
+    "enables": "protocol version 145, which turns on {{ml-dsa|ML-DSA-65}} account signatures on mainnet and refuses legacy-format multisigs holding such a member",
+    "network": "mainnet",
+    "date": "2026-12-07",
+    "status": "released",
+    "refs": ["NP-021"]
+  },
+  {
+    "chain": "sui",
+    "client": "sui-node",
+    "version": "protocol version 145",
+    "enables": "{{ml-dsa|ML-DSA-65}} account signatures on mainnet, which Sui announced as live on 9 December 2026",
+    "network": "mainnet",
+    "date": "2026-12-09",
+    "status": "activated",
+    "refs": ["NP-022", "NP-021"]
+  },
+  {
+    "chain": "quantus",
+    "client": "quantus-node",
+    "version": "v0.7.1-q-day-2",
+    "enables": "litep2p as the only networking backend, with {{ml-dsa|ML-DSA-87}} node identities and peer links whose Noise handshake uses {{ml-kem|ML-KEM-768}}",
+    "network": "testnet",
+    "date": "2026-06-11",
+    "status": "released",
+    "refs": ["NP-023"]
+  },
+  {
+    "chain": "quantus",
+    "client": "quantus-node",
+    "version": "v1.0.0-gm",
+    "enables": "the mainnet genesis runtime (spec_version 152), whose transaction signature type is {{ml-dsa}}",
+    "network": "mainnet",
+    "date": "2026-09-09",
+    "status": "released",
+    "refs": ["NP-024"]
+  },
+  {
+    "chain": "quantus",
+    "client": "quantus-node",
+    "version": "mainnet genesis (runtime spec_version 152)",
+    "enables": "a mainnet that signs with {{ml-dsa|ML-DSA-65}} by default and also accepts ML-DSA-87, from its first block on 9 September 2026",
+    "network": "mainnet",
+    "date": "2026-09-09",
+    "status": "activated",
+    "refs": ["NP-025", "NP-024"]
+  },
+  {
+    "chain": "abelian",
+    "client": "abec",
+    "version": "v3.0.1",
+    "enables": "a pseudo-CT address type for Abelian User Tokens, with transaction version 3 and block version 4, as the node release for the Aconcagua fork",
+    "network": "mainnet",
+    "date": "2026-01-01",
+    "status": "released",
+    "refs": ["NP-026"]
+  },
+  {
+    "chain": "abelian",
+    "client": "abec",
+    "version": "Aconcagua fork (block height 464,000)",
+    "enables": "Cloaked AUT, user-issued tokens whose transfer amounts are hidden by Abelian's lattice-based confidential-transaction scheme; the same fork brought hybrid proof of work",
+    "network": "mainnet",
+    "date": "2026-01-01",
+    "status": "activated",
+    "refs": ["NP-027", "NP-026"]
+  },
+  {
+    "chain": "mochimo",
+    "client": "Mochimo node",
+    "version": "v3.0.0",
+    "enables": "hash-based ledger addresses with Base58 checks over the chain's WOTS+ one-time keys, which Mochimo derived from the {{xmss}} reference code, and a transaction format that leaves room for further signature algorithms",
+    "network": "mainnet",
+    "date": "2025-02-02",
+    "status": "released",
+    "refs": ["NP-028"]
+  },
+  {
+    "chain": "cellframe",
+    "client": "Cellframe node",
+    "version": "5.3-277",
+    "enables": "Kyber-512 key exchange in the DAP SDK (a pre-standard version, not {{ml-kem}}), with the wallet's signature type and the list of supported wallet signature schemes shown by the command line",
+    "network": "mainnet",
+    "date": "2024-08-26",
+    "status": "released",
+    "refs": ["NP-029"]
+  },
+  {
+    "chain": "cellframe",
+    "client": "Cellframe SDK",
+    "version": "5.3-284",
+    "enables": "multi-signature combining ECDSA with CRYSTALS-Dilithium (the pre-standard version Cellframe ships, not {{ml-dsa}})",
+    "network": "mainnet",
+    "date": "2024-09-28",
+    "status": "released",
+    "refs": ["NP-029"]
+  }
+]
