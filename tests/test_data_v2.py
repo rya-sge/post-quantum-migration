@@ -31,7 +31,7 @@ STD_MARKER = sitedata.STD_MARKER
 ANY_MARKER = re.compile(r"\[\[[^\]]*\]\]|\{\{[^}]*\}\}")
 # Keys whose strings are not rendered through text() (D7): names, kinds, parameters, ids, URLs, dates, lists of ids.
 PLAIN_KEYS = frozenset({
-    "id", "name", "aka", "kind", "params", "url", "title", "refs", "schemes", "today", "related", "family", "use",
+    "id", "name", "term", "aka", "kind", "params", "url", "title", "refs", "schemes", "today", "related", "family", "use",
     "date", "as_of", "checked", "security_searched", "categories", "layers", "level", "group",
 })
 # Files outside D7's scope: references (titles are excepted) and the standards list itself.
