@@ -1044,5 +1044,23 @@
     "url": "https://silencelaboratories.com/papers/pebble-normal-threshold-ml-dsa.pdf",
     "kind": "paper",
     "accessed": "2026-12-15"
+  },
+  {
+    "id": "AL-115",
+    "title": "Elliptic Curve Discrete Logarithms in L[1/2] Time (Zhang), research preprint, primarily AI-generated",
+    "publisher": "Kaiyi Zhang (Tsinghua University), kzoacn/math",
+    "date": "2026-12-16",
+    "url": "https://github.com/kzoacn/math/tree/ec-dlog-sqrt12-v1/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
+    "kind": "paper",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "AL-116",
+    "title": "A machine-checked subexponential algorithm for elliptic curve discrete logarithms (Zhang): Lean 4 proof of an L[1/2, c] bound with c unspecified",
+    "publisher": "Kaiyi Zhang (Tsinghua University), kzoacn/math",
+    "date": "2026-12-16",
+    "url": "https://github.com/kzoacn/math",
+    "kind": "paper",
+    "accessed": "2026-12-16"
   }
 ]
