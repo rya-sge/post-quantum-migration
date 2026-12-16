@@ -12,7 +12,8 @@
      plan. Inside a band the levels share the colour and differ by shape, word and border (production 2px; testing and
      research dashed). Hues as before (D14: told apart under deuteranopia), except that the light planned band leans
      violet so that it and the in-use band stay apart under tritanopia too (pq-readability-hw-staking, the O-review
-     pick: delta E 13.9, was 8.0); text at least 4.5:1 on its band. */
+     pick: delta E 13.9, was 8.0), and the dark planned band leans violet for the same reason (pq-plan73#D46: delta E
+     15.5, was 10.0); text at least 4.5:1 on its band. */
   --band-in-use-bg: #bde5c6;   --band-in-use-fg: #0f5223;
   --band-testing-bg: #ffe9a3;  --band-testing-fg: #5c4600;
   --band-planned-bg: #d2cffa;  --band-planned-fg: #24518f;
@@ -44,7 +45,7 @@
     --panel: #1f2228;
     --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
     --band-testing-bg: #4d3f0a;  --band-testing-fg: #ffe28a;
-    --band-planned-bg: #173d6b;  --band-planned-fg: #a9cdf5;
+    --band-planned-bg: #2a2f6e;  --band-planned-fg: #a9cdf5;
     --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
     --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
     --chart-neutral: #a2a8b2;
@@ -62,7 +63,7 @@
   --panel: #1f2228;
   --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
   --band-testing-bg: #4d3f0a;  --band-testing-fg: #ffe28a;
-  --band-planned-bg: #173d6b;  --band-planned-fg: #a9cdf5;
+  --band-planned-bg: #2a2f6e;  --band-planned-fg: #a9cdf5;
   --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
   --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
   --chart-neutral: #a2a8b2;
