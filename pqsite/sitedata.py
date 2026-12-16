@@ -52,6 +52,25 @@ CATEGORY_SECTIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 )
 
 
+@dataclass(frozen=True)
+class MenuPageInSection:
+    """A page the Categories menu lists inside a section, beside that section's categories (pq-plan73#D48)."""
+
+    section_id: str  # a section of CATEGORY_SECTIONS
+    after_category: str  # the category of that section it is listed after
+    page_path: str  # its output path, from the site root
+    label: str
+
+
+# Pages the menu lists beside the categories. Node upgrades is a page, not a category: it has no home row and no
+# count, and this constant is the one source of its link, so that the section tabs of pq-plan73#D59 keep it.
+# It comes third in Networks, after Bitcoin layers: D117 keeps Bitcoin layers right after Blockchains (the person,
+# 2026-12-16), so pq-plan73#D48's "right after Blockchains" yields to it.
+MENU_PAGES_IN_SECTIONS: tuple[MenuPageInSection, ...] = (
+    MenuPageInSection("networks", "bitcoin-layers", "node-upgrades.html", "Node upgrades"),
+)
+
+
 def section_of(category: str) -> tuple[str, str]:
     """The (section id, section title) a category is listed under; KeyError for a category in no section."""
     for section_id, title, categories in CATEGORY_SECTIONS:

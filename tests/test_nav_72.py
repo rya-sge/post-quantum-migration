@@ -17,13 +17,27 @@ from unittest import mock
 from pqsite import sitedata
 from pqsite.render import PAGES
 from pqsite.render.base import STATUS_NAV
-from pqsite.sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND
+from pqsite.sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND, MENU_PAGES_IN_SECTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 # Fixed by the plan (§3 Navigation, pq-readability-nav#D6): five sections holding the 19 categories.
 SECTION_COUNT = 5
 CATEGORY_COUNT = 19
 NOT_RECORDED_WORD = "not recorded"
+# Pages the menu lists beside the categories, each after the category of its section it follows (pq-plan73#D48):
+# today Node upgrades, third in Networks (the person, 2026-12-16: Blockchains, Bitcoin layers, Node upgrades).
+MENU_PAGE_PATHS = frozenset(menu_page.page_path for menu_page in MENU_PAGES_IN_SECTIONS)
+
+
+def expected_menu_links() -> list[str]:
+    """Every link of the menu, in order: each section's categories, each followed by the pages listed after it."""
+    links = []
+    for section_id, _, members in CATEGORY_SECTIONS:
+        for category in members:
+            links.append(category_page(category))
+            links += [menu_page.page_path for menu_page in MENU_PAGES_IN_SECTIONS
+                      if menu_page.section_id == section_id and menu_page.after_category == category]
+    return links
 
 MENU = re.compile(r'<details class="cat-menu"><summary>Categories</summary>(.*?)</details>', re.S)
 MENU_SECTION = re.compile(r'<p class="cat-menu-head" id="cm-([^"]+)">(.*?)</p><ul aria-labelledby="cm-([^"]+)">(.*?)</ul>', re.S)
@@ -99,7 +113,7 @@ class CategoriesMenuTest(unittest.TestCase):
 
     def test_a_menu_on_every_page_with_each_category_once_under_its_section_in_order(self):
         expected_sections = [(section_id, title) for section_id, title, _ in CATEGORY_SECTIONS]
-        expected_links = [category_page(category) for _, _, members in CATEGORY_SECTIONS for category in members]
+        expected_links = expected_menu_links()
         for page_path, page_html in self.pages.items():
             with self.subTest(page=page_path):
                 sections = MENU_SECTION.findall(menu_of(page_html))
@@ -108,7 +122,7 @@ class CategoriesMenuTest(unittest.TestCase):
                     self.assertEqual(list_label, head_id, "each list is labelled by its section's name")
                 links = [site_path(page_path, href) for _, _, _, items in sections for href, _, _ in LINK.findall(items)]
                 self.assertEqual(links, expected_links)
-                self.assertEqual(len(set(links)), CATEGORY_COUNT)
+                self.assertEqual(len(set(links)), CATEGORY_COUNT + len(MENU_PAGES_IN_SECTIONS))
 
     def test_menu_link_text_is_the_category_title(self):
         page_html = self.pages["index.html"]
@@ -122,8 +136,8 @@ class CategoriesMenuTest(unittest.TestCase):
             with self.subTest(page=page_path):
                 current = [site_path(page_path, href) for href, attributes, _ in LINK.findall(menu_of(page_html))
                            if 'aria-current="page"' in attributes]
-                is_category = page_path.removesuffix(".html") in CATEGORY_TITLES
-                self.assertEqual(current, [page_path] if is_category else [])
+                in_the_menu = page_path.removesuffix(".html") in CATEGORY_TITLES or page_path in MENU_PAGE_PATHS
+                self.assertEqual(current, [page_path] if in_the_menu else [])
 
     def test_guidance_and_timeline_stay_outside_the_menu(self):
         # D8: Guidance and Timeline stay outside the menu, as links after it.
@@ -200,7 +214,9 @@ class BreadcrumbTest(unittest.TestCase):
             if page_path.removesuffix(".html") in CATEGORY_TITLES:
                 continue
             with self.subTest(page=page_path):
-                self.assertNotIn('<nav class="breadcrumb"', page_html)
+                # A menu page carries the same trail (pq-plan73#D48), but never the "In this section" line.
+                if page_path not in MENU_PAGE_PATHS:
+                    self.assertNotIn('<nav class="breadcrumb"', page_html)
                 self.assertNotIn('<p class="section-siblings">', page_html)
 
 

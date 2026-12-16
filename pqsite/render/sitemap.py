@@ -2,7 +2,8 @@
 
 The build writes it after the pages, so a page added or removed is added to or removed from the sitemap by the
 same build; `checks.run` fails when the two disagree. `<lastmod>` is given only where the data holds a real date
-(a category page: the newest `as_of` of the category and its rows); other pages leave it out rather than guess.
+(a category page: the newest `as_of` of the category and its rows; the Node upgrades page: its newest entry's date,
+pq-plan73#D12); other pages leave it out rather than guess.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 from xml.sax.saxutils import escape
 
 from ..sitedata import Site
+from .node_upgrades import PAGE_PATH as NODE_UPGRADES_PAGE, newest_entry_date
 
 # Where GitHub Pages serves the site (the repository rya-sge/post-quantum-migration, folder docs/).
 SITE_URL = "https://rya-sge.github.io/post-quantum-migration/"
@@ -35,9 +37,16 @@ def _category_lastmod(site: Site) -> dict[str, str]:
     return dates
 
 
+def _node_upgrades_lastmod(site: Site) -> dict[str, str]:
+    """The Node upgrades page's `<lastmod>`: its newest entry's date, and nothing while the data is empty
+    (pq-plan73#D115 and the repository's CLAUDE.md: the date comes from the data, never from the build day)."""
+    newest = newest_entry_date(site)
+    return {NODE_UPGRADES_PAGE: newest} if newest else {}
+
+
 def sitemap_xml(site: Site, pages: list[str]) -> str:
     """The sitemap for `pages`, paths relative to the output folder, in a stable order."""
-    lastmod = _category_lastmod(site)
+    lastmod = _category_lastmod(site) | _node_upgrades_lastmod(site)
     entries = []
     for relative in sorted(page for page in pages if page.endswith(".html")):
         url = f"  <url>\n    <loc>{escape(page_url(relative))}</loc>\n"

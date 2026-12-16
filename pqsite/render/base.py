@@ -15,7 +15,10 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, FIG_MARKER, LEGEND, LEVEL_BANDS, REF_MARKER, STD_MARKER, TERM_MARKER, Site, plain_join, section_of
+from ..sitedata import (
+    CATEGORY_SECTIONS, CATEGORY_TITLES, FIG_MARKER, LEGEND, LEVEL_BANDS, MENU_PAGES_IN_SECTIONS, REF_MARKER, STD_MARKER,
+    TERM_MARKER, Site, plain_join, section_of,
+)
 
 SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
 SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
@@ -333,19 +336,27 @@ def categories_menu(ctx: PageContext) -> str:
         head_id = f"cm-{section_id}"
         groups.append(
             f'<div class="cat-menu-section"><p class="cat-menu-head" id="{head_id}">{esc(section_title)}</p>'
-            f'<ul aria-labelledby="{head_id}">{_category_links(categories, ctx)}</ul></div>'
+            f'<ul aria-labelledby="{head_id}">{_section_links(section_id, categories, ctx)}</ul></div>'
         )
     return f'<details class="cat-menu"><summary>Categories</summary><div class="cat-menu-panel">{"".join(groups)}</div></details>'
 
 
-def _category_links(categories: tuple[str, ...], ctx: PageContext) -> str:
-    """One `<li>` link per category, the current page's marked with `aria-current`."""
+def _section_links(section_id: str, categories: tuple[str, ...], ctx: PageContext) -> str:
+    """One `<li>` link per category of the section, each followed by the pages MENU_PAGES_IN_SECTIONS lists after it
+    (Node upgrades after Blockchains, pq-plan73#D48); the current page's link is marked with `aria-current`."""
     items = []
     for category_id in categories:
-        target = f"{category_id}.html"
-        current = ' aria-current="page"' if target == ctx.path else ""
-        items.append(f'<li><a href="{ctx.link(target)}"{current}>{esc(CATEGORY_TITLES[category_id])}</a></li>')
+        items.append(_menu_link(f"{category_id}.html", CATEGORY_TITLES[category_id], ctx))
+        items += [
+            _menu_link(menu_page.page_path, menu_page.label, ctx) for menu_page in MENU_PAGES_IN_SECTIONS
+            if menu_page.section_id == section_id and menu_page.after_category == category_id
+        ]
     return "".join(items)
+
+
+def _menu_link(target: str, label: str, ctx: PageContext) -> str:
+    current = ' aria-current="page"' if target == ctx.path else ""
+    return f'<li><a href="{ctx.link(target)}"{current}>{esc(label)}</a></li>'
 
 
 def _status_nav(ctx: PageContext) -> str:
@@ -357,12 +368,18 @@ def breadcrumb(ctx: PageContext, category: str) -> str:
     """Status › <section> › <category> on a category page; the section link goes to that section of the home
     page's table (pq-readability-nav#D8)."""
     section_id, section_title = section_of(category)
+    return breadcrumb_to(ctx, section_id, section_title, CATEGORY_TITLES[category], f"{category}.html")
+
+
+def breadcrumb_to(ctx: PageContext, section_id: str, section_title: str, label: str, target: str) -> str:
+    """Status › <section> › <label> for a page sitting in a section of the home page's table: the category pages,
+    and the Node upgrades page, which is a page in Networks and not a category (pq-plan73#D48)."""
     crumbs = (
         f'<li><a href="{ctx.link("index.html")}">Status</a></li>'
         f'<li><span class="crumb-sep" aria-hidden="true">›</span> '
         f'<a href="{ctx.link(f"index.html#s-{section_id}")}">{esc(section_title)}</a></li>'
         f'<li><span class="crumb-sep" aria-hidden="true">›</span> '
-        f'<a href="{ctx.link(f"{category}.html")}" aria-current="page">{esc(CATEGORY_TITLES[category])}</a></li>'
+        f'<a href="{ctx.link(target)}" aria-current="page">{esc(label)}</a></li>'
     )
     return f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>{crumbs}</ol></nav>'
 

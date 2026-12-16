@@ -48,6 +48,7 @@ STAGE_HEADING = "Rollup stage (ETHBEAT)"  # only on a category with a `stage_not
 RANK_CHAINS = "chains"  # the one category ranked by market cap (#D5)
 CMC_ATTRIBUTION_URL = "https://coinmarketcap.com/"
 X_PROFILE = "https://x.com/"  # a row's `channels.x` handle links here (N5)
+NODE_UPGRADES_PAGE = "node-upgrades.html"  # linked above the chains table and from each chains row (pq-plan73#D48)
 READY_BADGE_LAYER = "accounts"  # the cell that carries a row's "Ready for users: n of m" (pq-readability-nav#D17)
 
 
@@ -71,12 +72,13 @@ def _category_page(category_id: str, site: Site) -> str:
         _legend_note(category, site, ctx),
         _level_summary(category, ctx),
         overview(category, category.get("entries", []), site, ctx),
+        _node_upgrades_note(category_id, site, ctx),
         _status_table(category_id, category, site, ctx),
         _stage_note(category, site, ctx),
         _rank_attribution(category_id, site, ctx),
         _see_also(category.get("see_also"), site, ctx),
         _uses_legend(category),
-        _details(category, site, ctx),
+        _details(category_id, category, site, ctx),
         _item_list("Gaps", "gaps", category.get("gaps", []), site, ctx),
         _item_list("What holders and integrators should check", "takeaways", category.get("takeaways", []), site, ctx),
         ref_list(site, ctx),
@@ -589,16 +591,49 @@ def _see_also(see_also: dict | None, site: Site, ctx: PageContext) -> str:
     return f'<h2 id="see-also">On other pages</h2>\n<p>{text(see_also.get("text", ""), site, ctx)}</p>\n<ul>{"".join(links)}</ul>'
 
 
-def _details(category: dict, site: Site, ctx: PageContext) -> str:
+def _details(category_id: str, category: dict, site: Site, ctx: PageContext) -> str:
     layers = category.get("layers", [])
-    sections = [_entry_details(entry, site, ctx, layers) for entry in category.get("entries", [])]
+    # Only a chains row links its node and client releases (pq-plan73#D48); every other category has none.
+    upgrade_counts = site.node_upgrade_counts() if category_id == RANK_CHAINS else {}
+    sections = [
+        _entry_details(entry, site, ctx, layers, _node_upgrades_line(entry, upgrade_counts, ctx))
+        for entry in category.get("entries", [])
+    ]
     return "<h2>Details</h2>\n" + "\n".join(sections) if sections else ""
 
 
-def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None) -> str:
+def _node_upgrades_note(category_id: str, site: Site, ctx: PageContext) -> str:
+    """The line above the chains table that leads to the Node upgrades page (pq-plan73#D12, US7): its count of cited
+    releases once the data holds any, and the link alone while it is empty. Only the chains category has one."""
+    if category_id != RANK_CHAINS:
+        return ""
+    counts = site.node_upgrade_counts()
+    listed = sum(counts.values())
+    how_many = (f" {listed} release{'s' if listed != 1 else ''} on {len(counts)} "
+                f"chain{'s' if len(counts) != 1 else ''} are listed there.") if listed else ""
+    return (
+        f'<p class="node-upgrades-note">Node and client releases that turn post-quantum work on, with their dates '
+        f'and sources, are on the <a href="{esc(ctx.link(NODE_UPGRADES_PAGE))}">Node upgrades page</a>.{how_many}</p>'
+    )
+
+
+def _node_upgrades_line(entry: dict, upgrade_counts: dict[str, int], ctx: PageContext) -> str:
+    """"Node upgrades: n" in a chains row's details, linking that chain's heading on the Node upgrades page
+    (pq-plan73#D48); a row with no entry of its own gets no line."""
+    chain_id = entry.get("id", "")
+    count = upgrade_counts.get(chain_id, 0)
+    if not count:
+        return ""
+    href = esc(ctx.link(f"{NODE_UPGRADES_PAGE}#chain-{chain_id}"))
+    return f'<li><a href="{href}">Node upgrades: {count}</a></li>'
+
+
+def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None,
+                   node_upgrades_line: str = "") -> str:
     """The row's details: first the full text of each layer the table shows as a short line (#D2), in the page's
     layer order (the row's own when not given), then its upgrade path (pq-provider-split-paths#D15), then its "Ready
-    for users" checklist (pq-readability-nav#D17), then the details, then a link back to the row (#D10)."""
+    for users" checklist (pq-readability-nav#D17), then the details, then `node_upgrades_line` where the row has
+    node or client releases (pq-plan73#D48), then a link back to the row (#D10)."""
     entry_id = entry.get("id", "")
     cells = entry.get("layers") or {}
     layers = list(cells) if layers is None else layers
@@ -607,7 +642,7 @@ def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] 
         for layer in layers if (cells.get(layer) or {}).get("short")
     )
     items = full_texts + _upgrade_path(entry, site, ctx) + ready_block(entry, site, ctx) + "".join(
-        f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", []))
+        f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", [])) + node_upgrades_line
     listing = f"<ul>{items}</ul>" if items else ""
     figures = figures_at(ctx.path, f"entry:{entry_id}", site, ctx)
     back = (f'<p class="back-to-table"><a href="#row-{esc(entry_id)}">Back to the table'

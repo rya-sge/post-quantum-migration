@@ -435,3 +435,23 @@ figure.top-chains-figure figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; 
 .milestones li { margin: 0.3rem 0; }
 details.earlier-results { margin: 1rem 0; }
 details.earlier-results > summary { cursor: pointer; color: var(--link); font-weight: 600; }
+
+/* The Node upgrades page (pq-plan73#D12, #D48): one section per chain, each a table of its releases. The filter box
+   (#D37) hides a row it does not match, and a chain whose rows are all hidden goes with them, so the page never
+   shows a heading over nothing. Below 40rem each row reads as a labelled card, as the status tables do (log D149). */
+.node-upgrades-chain { margin: 1.5rem 0; }
+.node-upgrades-chain h2 { margin-bottom: 0.2rem; }
+.node-upgrades-chain:not(:has(tr[data-filter-item]:not([hidden]))) { display: none; }
+.chain-row-link { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.node-upgrades-note { margin: 0.75rem 0; }
+.upgrade-status { font-weight: 600; }
+table.node-upgrades-table tr[hidden] { display: none; }
+@media (max-width: 40rem) {
+  table.node-upgrades-table { min-width: 0; }
+  table.node-upgrades-table, table.node-upgrades-table tbody, table.node-upgrades-table tr, table.node-upgrades-table td, table.node-upgrades-table tbody th { display: block; width: 100%; }
+  table.node-upgrades-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table.node-upgrades-table tbody tr { border-top: 2px solid var(--border); padding: 0.25rem 0; }
+  table.node-upgrades-table tbody tr:first-child { border-top: 0; }
+  table.node-upgrades-table tbody th, table.node-upgrades-table td { min-width: 0; border-top: 0; padding: 0.25rem 0.5rem; overflow-wrap: anywhere; }
+  table.node-upgrades-table [data-label]::before { content: attr(data-label); display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+}
