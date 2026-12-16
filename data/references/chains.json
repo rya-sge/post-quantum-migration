@@ -1234,12 +1234,12 @@
   },
   {
     "id": "CH-140",
-    "title": "BIP SHRINCS: a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407)",
+    "title": "BIP 363: SHRINCS, a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407, open; numbered 15 Dec 2026)",
     "publisher": "conduition (SHRINCS Working Group)",
     "date": "2026-12-10",
     "url": "https://github.com/bitcoin/bips/pull/2407",
     "kind": "third-party",
-    "accessed": "2026-12-11"
+    "accessed": "2026-12-15"
   },
   {
     "id": "CH-141",
@@ -2872,7 +2872,7 @@
   },
   {
     "id": "CH-802",
-    "title": "XDC-PQ-devnet README: fork ladder, ML-DSA-44 votes, timeouts, QCs and TCs from the PQ fork block",
+    "title": "XDC-PQ-devnet README: fork ladder, ML-DSA-44 votes, timeouts, QCs and TCs from the PQ fork block (no longer public; read 13 Dec 2026)",
     "publisher": "XDC Innovation Labs (XDCIndia/XDC-PQ-devnet, GitHub)",
     "date": "2026-12-12",
     "url": "https://github.com/XDCIndia/XDC-PQ-devnet/blob/d7ef4edd185889d0268db267ebd9450e4855e93f/README.md#L136-L146",
@@ -2881,7 +2881,7 @@
   },
   {
     "id": "CH-803",
-    "title": "XDC-PQ-devnet README: optional PQ transactions (type 0x50) and ML-DSA / SLH-DSA verify precompiles, xdc client only",
+    "title": "XDC-PQ-devnet README: optional PQ transactions (type 0x50) and ML-DSA / SLH-DSA verify precompiles, xdc client only (no longer public; read 13 Dec 2026)",
     "publisher": "XDC Innovation Labs (XDCIndia/XDC-PQ-devnet, GitHub)",
     "date": "2026-12-12",
     "url": "https://github.com/XDCIndia/XDC-PQ-devnet/blob/d7ef4edd185889d0268db267ebd9450e4855e93f/README.md#L155-L161",
@@ -3544,5 +3544,122 @@
     "url": "https://silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future",
     "kind": "official",
     "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-893",
+    "title": "Why 160 bits should be Ethereum's long-term security level (Ethereum Magicians)",
+    "publisher": "Vitalik Buterin (vbuterin)",
+    "date": "2026-12-14",
+    "url": "https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-894",
+    "title": "Ethereum should settle on a target security level of 160 bits (on X)",
+    "publisher": "vitalik.eth (@VitalikButerin)",
+    "date": "2026-12-14",
+    "url": "https://x.com/VitalikButerin/status/2132623515660779926",
+    "kind": "x",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-895",
+    "title": "Bittensor mainnet storage HashedAccounts.MlDsaAccounts: 6 registered rotating post-quantum accounts (head block 9,730,633), read 16 Dec 2026",
+    "publisher": "Opentensor public RPC",
+    "date": "2026-12-16",
+    "url": "https://entrypoint-finney.opentensor.ai",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-896",
+    "title": "Bittensor mainnet block 9,699,415 (11 Dec 2026), extrinsic 12, signed by a post-quantum account, read 16 Dec 2026",
+    "publisher": "Opentensor archive RPC",
+    "date": "2026-12-11",
+    "url": "https://archive.chain.opentensor.ai",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-897",
+    "title": "pq-keys pallet: binding algorithms P-384 rolling commitments, ML-DSA-65, SLH-DSA-SHAKE-128s and ML-DSA-44 (pallets/pq-keys/src/crypto.rs at 536013f)",
+    "publisher": "Opentensor (opentensor/subtensor, GitHub)",
+    "date": "",
+    "url": "https://github.com/opentensor/subtensor/blob/536013fa7f00bff3aa254cc818d80d64da4772c9/pallets/pq-keys/src/crypto.rs",
+    "kind": "code",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-898",
+    "title": "dap-sdk at 36ae0a2: Dilithium parameter sets (sig_dilithium/dilithium_params.c), mode names DILITHIUM_TOY to DILITHIUM_MAX_SECURITY (dap_enc_dilithium.h) and the MAX_SPEED default (dap_enc_dilithium.c)",
+    "publisher": "Demlabs (demlabs-cellframe/dap-sdk, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/demlabs-cellframe/dap-sdk/blob/36ae0a27058cbf461d0747f6d62e6e5a599598e2/crypto/src/sig_dilithium/dilithium_params.c",
+    "kind": "code",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-899",
+    "title": "XDPoSChain fork, crypto/pqsig/scheme.go at e960509: ML-DSA, SLH-DSA and round-3 Falcon verifiers (development branch, not main)",
+    "publisher": "XDC Innovation Labs (XDCIndia/XDPoSChain, GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/XDCIndia/XDPoSChain/blob/e960509fbdf078d4380ebe830df08d0a6401c70a/crypto/pqsig/scheme.go",
+    "kind": "code",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-900",
+    "title": "XDC PQ Initiative roadmap v1.0 (March 2026)",
+    "publisher": "XDC Innovation Labs (xdcindia.com)",
+    "date": "2026-03",
+    "url": "https://xdcindia.com/quantum-roadmap.html",
+    "kind": "third-party",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-901",
+    "title": "Abelian home page: \"04 · Blanc Fork, on the roadmap\"",
+    "publisher": "Abelian",
+    "date": "",
+    "url": "https://pqabelian.io/en",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CH-902",
+    "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2 (Delving Bitcoin)",
+    "publisher": "Olaoluwa Osuntokun (roasbeef)",
+    "date": "2026-12-16",
+    "url": "https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723",
+    "kind": "third-party",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-903",
+    "title": "Accelerating the Post-Quantum Roadmap for OP Stack Chains",
+    "publisher": "Optimism (Karl Floersch)",
+    "date": "2026-12-16",
+    "url": "https://www.optimism.io/blog/accelerating-the-post-quantum-roadmap-for-op-stack-chains",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-904",
+    "title": "ML-DSA-44 and SLH-DSA-128s on the Agave post-quantum prototype cluster (on X)",
+    "publisher": "Anza (@anza_xyz)",
+    "date": "2026-12-16",
+    "url": "https://x.com/anza_xyz/status/2133215587967086714",
+    "kind": "x",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-905",
+    "title": "Public post-quantum testnet cluster coming soon (on X)",
+    "publisher": "Solana Developers (@solana_devs)",
+    "date": "2026-12-16",
+    "url": "https://x.com/solana_devs/status/2133218288599695739",
+    "kind": "x",
+    "accessed": "2026-12-16"
   }
 ]

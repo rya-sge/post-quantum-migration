@@ -2,7 +2,7 @@
   "id": "chains",
   "title": "Blockchains",
   "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "layers": [
     "accounts",
     "consensus"
@@ -253,12 +253,14 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "{{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} and Falcon-1024 wallets sign on mainnet, opt-in (runtime 488, 5 Nov 2026) [[CH-116]] [[CH-827]]; root's switch for them was on when read on 14 Dec [[CH-828]]; no wallet or user with a post-quantum account was found",
-          "short": "{{ml-dsa|ML-DSA-65}} and Falcon wallets sign on mainnet, opt-in, since runtime 488 (5 Nov 2026); no user found",
+          "text": "{{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} and Falcon-1024 wallets sign on mainnet, opt-in (runtime 488, 5 Nov 2026) [[CH-116]] [[CH-827]]; root's switch for them was on when read on 14 Dec [[CH-828]]; on 16 Dec 2026 the chain held 6 registered rotating post-quantum accounts, one of which signed a mainnet transaction on 11 Dec 2026 (block 9,699,415); fixed-key accounts leave no record, so 6 is a floor [[CH-895]] [[CH-896]]",
+          "short": "{{ml-dsa|ML-DSA-65}} and Falcon wallets sign on mainnet, opt-in (runtime 488); 6 rotating accounts registered, one signed 11 Dec",
           "refs": [
             "CH-116",
             "CH-827",
-            "CH-828"
+            "CH-828",
+            "CH-895",
+            "CH-896"
           ]
         },
         "consensus": {
@@ -317,7 +319,7 @@
         }
       ],
       "ready": {
-        "as_of": "2026-12-15",
+        "as_of": "2026-12-16",
         "wallet": {
           "state": "no",
           "text": "The Bittensor CLI (btcli 11.3.11) creates ML-DSA-65, Falcon-512 and Falcon-1024 wallets (pre-standard Falcon, not [[std:fips-206]]) and signs mainnet transactions with them, but no app wallet does yet. A command-line tool is not counted as a wallet here.",
@@ -333,9 +335,10 @@
         },
         "migration": {
           "state": "no",
-          "text": "Bittensor documents a way to bind an existing Sr25519 or Ed25519 account to an ML-DSA or SLH-DSA key, after which the classical key no longer signs, but calls it a prototype; no account had used it when read.",
+          "text": "Bittensor documents a way to bind an existing Sr25519 or Ed25519 account to an ML-DSA-65, ML-DSA-44 or SLH-DSA-SHAKE-128s key (or a rolling commitment to classical P-384 keys, which hides each key behind a hash only until it is used), after which the classical key no longer signs, but calls it a prototype; no account had used it when read.",
           "refs": [
-            "CH-873"
+            "CH-873",
+            "CH-897"
           ]
         },
         "custody": {
@@ -344,7 +347,7 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-16"
     },
     {
       "id": "algorand",
@@ -957,6 +960,13 @@
           ]
         },
         {
+          "text": "16 Dec 2026: Anza ran its post-quantum prototype cluster with {{ml-dsa|ML-DSA-44}} (about 21,000 transactions per second) and {{slh-dsa|SLH-DSA-128s}} (about 11,000), with no workload stated; next, a higher shred limit for larger signatures [[CH-904]]. Solana Developers said a public post-quantum test cluster is coming: announced, not yet live, with no date [[CH-905]].",
+          "refs": [
+            "CH-904",
+            "CH-905"
+          ]
+        },
+        {
           "text": "PQ Key Registry (new native program): a wallet derives post-quantum keys from its existing seed phrase and registers a 32-byte commitment (refundable deposit about 0.0014 SOL), possibly for several schemes; if {{eddsa|Ed25519}} breaks, the chain switches and the wallet keeps its address and funds [[CH-016]]",
           "refs": [
             "CH-016"
@@ -1000,7 +1010,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-16"
     },
     {
       "id": "sui",
@@ -2179,6 +2189,13 @@
           ]
         },
         {
+          "text": "On 14 Dec 2026 Vitalik Buterin proposed 160 bits as Ethereum's long-term security level, citing \"great uncertainty about AI cryptanalysis capabilities on hashes\": the leanSPHINCS and leanXMSS signature parameters would target 160 bits, up from the 144 bits that, per the post, researchers had agreed the week before, and leanVM would use a 192-bit field instead of a 128-bit one, with larger STARK proofs as a result. This is a proposal for discussion, not adopted parameters [[CH-893]] (on X [[CH-894]])",
+          "refs": [
+            "CH-893",
+            "CH-894"
+          ]
+        },
+        {
           "text": "[[std:eip-8530]] (Draft, 3 Dec 2026): validators and builders register XMSS keys before the fork through [[std:eip-8483]]; at the fork, those that registered switch to them and the others are exited; sync committees are removed; reusing a leaf for two messages lets anyone forge signatures at that leaf, so running a key on several machines is more dangerous than with BLS [[CH-138]]",
           "refs": [
             "CH-138"
@@ -2260,7 +2277,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-16"
     },
     {
       "id": "base",
@@ -2707,8 +2724,8 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Design published 7 Dec (P2MR-like output, SHRINCS + optional P-521) [[CH-071]] [[CH-072]]; BIP SHRINCS submitted 10 Dec (pull request open) [[CH-140]]; a smaller competing design, Hashcover (P2MR and a SHRINCS opcode only), posted 11 Dec [[CH-822]]; no activation date published",
-          "short": "Design published 7 Dec; BIP SHRINCS submitted 10 Dec; competing Hashcover design posted 11 Dec; no activation date",
+          "text": "Design published 7 Dec (P2MR-like output, SHRINCS + optional P-521) [[CH-071]] [[CH-072]]; the SHRINCS BIP submitted 10 Dec, given the number 363 on 15 Dec (draft, pull request open) [[CH-140]]; a smaller competing design, Hashcover (P2MR and a SHRINCS opcode only), posted 11 Dec [[CH-822]]; no activation date published",
+          "short": "Design published 7 Dec; SHRINCS draft BIP (number 363) submitted 10 Dec; rival Hashcover design 11 Dec; no activation date",
           "refs": [
             "CH-071",
             "CH-072",
@@ -2821,6 +2838,12 @@
           ]
         },
         {
+          "text": "16 Dec 2026: Olaoluwa Osuntokun published libp521, an experimental P-521 library with draft adaptations of hierarchical key derivation, [[std:bip-340]] Schnorr, MuSig2 and adaptor signatures; a P-521 Schnorr signature takes 132 bytes, against 64 for secp256k1 [[CH-902]]. It is one developer's code, not a BIP, and P-521, like secp256k1, can be broken by Shor's algorithm.",
+          "refs": [
+            "CH-902"
+          ]
+        },
+        {
           "text": "Exposure is concentrated in P2PK outputs (including Satoshi-era coins), reused addresses and Taproot outputs. On 3 Dec 2026, six 50 BTC mining rewards from Dec 2009 - Jan 2010 (300 BTC) moved from P2PK to new script-hash outputs and have not moved since, consistent with an owner upgrading custody rather than a sale [[CH-075]]",
           "refs": [
             "CH-075"
@@ -2855,7 +2878,7 @@
           "id": "q-proof"
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-16"
     },
     {
       "id": "cardano",
@@ -3026,32 +3049,45 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "{{ecdsa}} {{eoa|EOAs}} deprecated by Jan 2036, subject to governance [[CH-085]]",
+          "text": "16 Dec 2026: native post-quantum accounts targeted for 2027, following Ethereum's post-quantum upgrade, and wallet migration targeted for 2029, both subject to governance [[CH-903]]. Earlier plan: {{ecdsa}} {{eoa|EOAs}} deprecated by Jan 2036 [[CH-085]]",
+          "short": "Native post-quantum accounts targeted for 2027 and wallet migration for 2029, subject to governance (16 Dec 2026)",
           "refs": [
+            "CH-903",
             "CH-085"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Sequencer and batch submitter to move to post-quantum signatures; settlement on Ethereum [[CH-085]]",
+          "text": "Sequencer block signing and batch submission to move to hash-based signatures (leanSPHINCS), targeted for 2027, with the L1 contracts migrated too, subject to governance [[CH-903]]; settlement on Ethereum [[CH-085]]",
+          "short": "Sequencer and batch signatures to move to leanSPHINCS, targeted for 2027, subject to governance; settlement on Ethereum",
           "refs": [
+            "CH-903",
             "CH-085"
           ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "hash-based-other"
+      ],
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "Undecided",
+      "params": "leanSPHINCS (hash-based) for sequencer, batches and accounts; OP Labs expects a modified version of Ethereum's signature aggregation",
       "milestone": {
-        "text": "By Jan 2036: ECDSA EOAs deprecated [[CH-085]]",
-        "date": "2036-01",
+        "text": "2027: the protocol (sequencer and batch signing with leanSPHINCS, native post-quantum accounts, the L1 contracts); 2029: wallet migration; both subject to governance [[CH-903]]",
+        "date": "2027",
         "refs": [
-          "CH-085"
+          "CH-903"
         ]
       },
       "details": [
+        {
+          "text": "16 Dec 2026: OP Labs moved its targets forward, to 2027 for the protocol (sequencer block signing and batch submission with leanSPHINCS, native post-quantum accounts, the L1 contracts) and 2029 for wallet migration, all subject to governance; its earlier roadmap set Jan 2036 [[CH-903]] [[CH-085]]",
+          "refs": [
+            "CH-903",
+            "CH-085"
+          ]
+        },
         {
           "text": "OP Labs committed (14 Jan 2026) to deprecating ECDSA externally-owned accounts across OP Mainnet and the Superchain by January 2036, subject to governance; accounts must delegate to post-quantum {{smart-account|smart accounts}} [[CH-085]]",
           "refs": [
@@ -3065,13 +3101,14 @@
           ]
         },
         {
-          "text": "The post-quantum scheme is not yet decided; the plan applies to all OP Stack chains, Base included [[CH-085]]",
+          "text": "OP Labs chose leanSPHINCS, citing Anthropic's 30 Nov lattice result as lowering its confidence in lattice schemes; public OP Stack devnets with post-quantum signatures will come before mainnet [[CH-903]]. The January plan applied to all OP Stack chains, Base included [[CH-085]]",
           "refs": [
+            "CH-903",
             "CH-085"
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-16"
     },
     {
       "id": "aztec",
@@ -4224,8 +4261,10 @@
       "today": [],
       "params": "PQRingCT and PQRingCTX (custom lattice-based linkable ring signature); no NIST parameter set",
       "milestone": {
-        "text": "No milestone published",
-        "refs": []
+        "text": "Planned, no date: the Blanc Fork, a hard fork that would let wallets sign with Abelian's lattice scheme, Falcon or SPHINCS+, or with two schemes at once [[CH-901]]",
+        "refs": [
+          "CH-901"
+        ]
       },
       "details": [
         {
@@ -4292,13 +4331,13 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-16"
     },
     {
       "id": "mochimo",
       "name": "Mochimo",
       "url": "https://mochimo.org",
-      "kind": "L1 (proof-of-work, post-quantum by design)",
+      "kind": "L1 (proof of stake since Oct 2026; post-quantum transaction signatures by design)",
       "layers": {
         "accounts": {
           "level": "production",
@@ -4308,9 +4347,12 @@
           ]
         },
         "consensus": {
-          "level": "na",
-          "text": "Not applicable: proof-of-work",
-          "refs": []
+          "level": "none",
+          "text": "Proof of stake since October 2026, mining retired [[CH-886]]; how validators sign or finalise blocks is not published, and the proof-of-stake node's code is not public (searched 2026-12-16)",
+          "short": "Proof of stake since October 2026; how validators sign blocks is not published",
+          "refs": [
+            "CH-886"
+          ]
         }
       },
       "schemes": [
@@ -4329,6 +4371,12 @@
           "text": "A chain built for post-quantum security: its main-net engine signs with WOTS+, the one-time {{hash-based-signature|hash-based}} scheme inside XMSS ([[std:rfc-8391]]), so each key signs once [[CH-130]]",
           "refs": [
             "CH-130"
+          ]
+        },
+        {
+          "text": "Mochimo says it now runs on proof of stake, with mining and proof of work retired, and that its WOTS+ signatures do not change [[CH-886]]",
+          "refs": [
+            "CH-886"
           ]
         }
       ],
@@ -4363,7 +4411,7 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-16"
     },
     {
       "id": "cellframe",
@@ -4376,8 +4424,8 @@
       "layers": {
         "accounts": {
           "level": "production",
-          "text": "Wallets sign with {{fn-dsa|Falcon}}, CRYSTALS-Dilithium (the predecessor of {{ml-dsa}}) or SPHINCS+ (the predecessor of {{slh-dsa}}); non-NIST schemes are being retired (Sep 2025) [[CH-131]]; the Backbone mainnet has run with 100 external validators since May 2025 [[CH-132]]",
-          "short": "Wallets sign with {{fn-dsa|Falcon}}, Dilithium or SPHINCS+; mainnet with 100 external validators since May 2025",
+          "text": "Wallets sign with Falcon (a pre-standard version, not FN-DSA), first-round CRYSTALS-Dilithium (not {{ml-dsa}}) or SPHINCS+ (the predecessor of {{slh-dsa}}); non-NIST schemes are being retired (Sep 2025) [[CH-131]]; the Backbone mainnet has run with 100 external validators since May 2025 [[CH-132]]",
+          "short": "Wallets sign with pre-standard Falcon, first-round Dilithium or SPHINCS+; mainnet with 100 external validators since May 2025",
           "refs": [
             "CH-131",
             "CH-132"
@@ -4401,14 +4449,14 @@
         "ml-dsa",
         "slh-dsa"
       ],
-      "params": "Falcon, CRYSTALS-Dilithium, SPHINCS+ (parameter sets not published)",
+      "params": "Falcon, CRYSTALS-Dilithium (round 1; default k = 4, l = 3), SPHINCS+",
       "milestone": {
         "text": "No milestone published",
         "refs": []
       },
       "details": [
         {
-          "text": "A chain built for post-quantum security: Cellframe recommends Falcon, CRYSTALS-Dilithium and SPHINCS+, and asks users of older, non-NIST schemes (BLISS, Picnic, Tesla) to create a new wallet and move their funds [[CH-131]]. The names are those of the pre-standard Dilithium and SPHINCS+; whether Cellframe follows [[std:fips-204]] and [[std:fips-205]] is not published",
+          "text": "A chain built for post-quantum security: Cellframe recommends Falcon, CRYSTALS-Dilithium and SPHINCS+, and asks users of older, non-NIST schemes (BLISS, Picnic, Tesla) to create a new wallet and move their funds [[CH-131]]. The SPHINCS+ name is that of the pre-standard scheme; whether Cellframe follows [[std:fips-205]] is not published",
           "refs": [
             "CH-131"
           ]
@@ -4418,10 +4466,16 @@
           "refs": [
             "CH-132"
           ]
+        },
+        {
+          "text": "Cellframe's Dilithium is the first-round version of the scheme (2017 parameters), not [[std:fips-204]]: its keys and signatures do not verify with ML-DSA. New wallets default to its \"max speed\" set (k = 4, l = 3); its code names the smallest set \"toy\" [[CH-898]]",
+          "refs": [
+            "CH-898"
+          ]
         }
       ],
       "ready": {
-        "as_of": "2026-12-15",
+        "as_of": "2026-12-16",
         "wallet": {
           "state": "yes",
           "text": "Cellframe Wallet (release 4.7-70, July 2026) creates wallets that sign with Falcon, CRYSTALS-Dilithium or SPHINCS+ (pre-standard versions, not [[std:fips-204]] ML-DSA or [[std:fips-205]] SLH-DSA) on the Backbone mainnet.",
@@ -4432,9 +4486,10 @@
         },
         "explorer": {
           "state": "yes",
-          "text": "The CFSCAN explorer gives the signature type 'sig_dil' in its JSON view: Cellframe's CRYSTALS-Dilithium, an older round of the scheme, not [[std:fips-204]] ML-DSA.",
+          "text": "The CFSCAN explorer gives the signature type 'sig_dil' in its JSON view: Cellframe's CRYSTALS-Dilithium, the first round of the scheme, not [[std:fips-204]] ML-DSA.",
           "refs": [
-            "CH-890"
+            "CH-890",
+            "CH-898"
           ]
         },
         "migration": {
@@ -4450,7 +4505,7 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-16"
     },
     {
       "id": "celestia",
@@ -6062,8 +6117,8 @@
         },
         "consensus": {
           "level": "research",
-          "text": "A proof-of-concept branch signs and verifies blocks, votes, quorum certificates and timeouts with {{fn-dsa|Falcon}}, with benchmarks (Jun-Aug 2025), not merged [[CH-622]]. Mainnet XDPoS v2 recovers block, vote and timeout signers with secp256k1 [[CH-620]] [[CH-621]]",
-          "short": "An unmerged proof-of-concept branch signs blocks and votes with {{fn-dsa|Falcon}}; mainnet still uses secp256k1",
+          "text": "A proof-of-concept branch signs and verifies blocks, votes, quorum certificates and timeouts with Falcon (a pre-standard version, not FN-DSA), with benchmarks (Jun-Aug 2025), not merged [[CH-622]]. Mainnet XDPoS v2 recovers block, vote and timeout signers with secp256k1 [[CH-620]] [[CH-621]]",
+          "short": "An unmerged proof-of-concept branch signs blocks and votes with pre-standard Falcon; mainnet still uses secp256k1",
           "refs": [
             "CH-622",
             "CH-620",
@@ -6103,21 +6158,28 @@
           "refs": []
         },
         {
-          "text": "XDC Innovation Labs, a separate publisher (GitHub XDCIndia), runs XDC-PQ-devnet: a patched XDPoSChain client signs every vote, timeout and quorum certificate with {{ml-dsa|ML-DSA-44}} from a fork block onward, with each masternode's post-quantum key in an on-chain registry [[CH-802]]. As an option, it accepts ML-DSA-44 transactions from new post-quantum addresses and offers ML-DSA and {{slh-dsa|SLH-DSA}} verify precompiles [[CH-803]]. It is a devnet tool, not XDC mainnet.",
+          "text": "XDC Innovation Labs, a separate publisher (GitHub XDCIndia), described an XDC-PQ-devnet in which a patched XDPoSChain client signs every vote, timeout and quorum certificate with {{ml-dsa|ML-DSA-44}} from a fork block onward [[CH-802]]. As an option, it accepted ML-DSA-44 transactions and offered ML-DSA and {{slh-dsa|SLH-DSA}} verify precompiles [[CH-803]]. That README is no longer public (read 13 Dec 2026).",
           "refs": [
             "CH-802",
             "CH-803"
           ]
         },
         {
-          "text": "XDC Innovation Labs' pages on xdc.network (reviewed 22 Oct 2026) propose four phases: a cryptographic audit (Q2 to Q3 2026), hybrid TLS and hybrid bridge and governance keys (Q4 2026 to Q2 2027), ML-DSA and Falcon precompiles (Q3 2027 to Q4 2028), then {{fn-dsa|Falcon}} validator signing (Q1 2029 to Q4 2030) [[CH-800]]. The pages say their progress labels do not establish completed audits, deployments or governance decisions [[CH-800]]. Their FAQ gives a five-phase plan to 2035 that conflicts with the roadmap [[CH-801]].",
+          "text": "The Labs' public XDPoSChain fork carries verifiers for ML-DSA, SLH-DSA and Falcon (the round-3 submission, not FN-DSA) on development branches for the Labs' own test chains (Dec 2026) [[CH-899]]. These are test networks, not XDC mainnet.",
+          "refs": [
+            "CH-899"
+          ]
+        },
+        {
+          "text": "XDC Innovation Labs' pages on xdc.network (reviewed 22 Oct 2026) propose four phases: a cryptographic audit (Q2 to Q3 2026), hybrid TLS and hybrid bridge and governance keys (Q4 2026 to Q2 2027), ML-DSA and Falcon precompiles (Q3 2027 to Q4 2028), then Falcon validator signing (Q1 2029 to Q4 2030) [[CH-800]], the same four phases as the Labs' own copy on xdcindia.com [[CH-900]]. The pages say their progress labels do not establish completed audits, deployments or governance decisions [[CH-800]]. Their FAQ gives a five-phase plan to 2035 that conflicts with the roadmap [[CH-801]].",
           "refs": [
             "CH-800",
+            "CH-900",
             "CH-801"
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-16"
     },
     {
       "id": "mantra",

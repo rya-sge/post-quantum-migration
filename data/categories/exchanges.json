@@ -12,7 +12,7 @@
     ]
   ],
   "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements) and Bitpanda (added at the person's request, 2026-12-12); Bithumb left out: its own press release and notice answered HTTP 403 (2026-12-15), so no own source could be read, only media; Korbit (now Digital X) left out: only media (searched 2026-12-15). The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "layers": [
     "keys",
     "chain-support",
@@ -448,12 +448,13 @@
         },
         "chain-support": {
           "level": "live",
-          "text": "Lists the coins of two post-quantum chains, by its own announcements: Quantum Resistant Ledger (QRL), deposits opened, trading from 30 Jun 2023 and withdrawals from 1 Jul 2023 [[EX-017]]; Abelian (ABEL), deposits opened, withdrawals from 2 Dec 2023 [[EX-018]]; on 3 Dec 2026 Abelian said MEXC had paused ABEL deposits and withdrawals, and no MEXC notice was found (searched 2026-12-15) [[EX-028]].",
-          "short": "Lists the coins of two post-quantum chains, QRL and Abelian (ABEL); Abelian says ABEL transfers are paused.",
+          "text": "Lists the coins of two post-quantum chains, by its own announcements: Quantum Resistant Ledger (QRL), deposits opened, trading from 30 Jun 2023 and withdrawals from 1 Jul 2023 [[EX-017]]; Abelian (ABEL), deposits opened, withdrawals from 2 Dec 2023 [[EX-018]]. On 3 Dec 2026 Abelian said MEXC had paused ABEL deposits and withdrawals [[EX-028]]; MEXC's own status feed shows ABEL deposits closed and withdrawals open on the native network (read 16 Dec 2026) [[CH-879]], and no MEXC notice was found (searched 2026-12-15).",
+          "short": "Lists the coins of two post-quantum chains, QRL and Abelian (ABEL); ABEL deposits closed, withdrawals open (16 Dec 2026).",
           "refs": [
             "EX-017",
             "EX-018",
-            "EX-028"
+            "EX-028",
+            "CH-879"
           ]
         },
         "transport": {
@@ -466,7 +467,7 @@
       "schemes": [],
       "today": [],
       "details": [],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-16"
     },
     {
       "id": "htx",

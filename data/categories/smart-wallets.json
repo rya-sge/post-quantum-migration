@@ -9,7 +9,7 @@
     "The cost is gas: without a {{precompile}}, verifying one post-quantum signature in the EVM takes millions of gas (1.7M to 8.4M in the Kohaku account's measurements) [[SA-004]].",
     "The chain still matters: a bundler or relayer that submits the transaction signs it classically, and the chain's {{consensus|consensus}} stays classical until the chain itself migrates."
   ],
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-16",
   "layers": [
     "status"
   ],
@@ -21,10 +21,12 @@
       "kind": "multisig smart account (Safe{Wallet}, Safe Smart Account), EVM chains",
       "layers": {
         "status": {
-          "level": "research",
-          "text": "23 Apr 2026: the Safe Ecosystem Foundation lists \"Quantum Secure Safes\" among its priorities: Safe Research has seeded a proof of concept for quantum-resistant Safe accounts, adapting Safe's signing layer without breaking backward compatibility [[SA-006]]. No scheme, module or date published (searched 2026-12-11).",
-          "short": "23 Apr 2026: Safe Research seeded a proof of concept for quantum-resistant Safe accounts; no scheme, module or date published.",
+          "level": "planned",
+          "text": "7 Dec 2026: Safe says Safe Smart Account 1.6.0, \"with next-generation PQ standards\", moved forward from H2 2027 to H1 2027; no scheme is named [[SA-012]] [[SA-013]]. An owner can already be a contract that checks another signature scheme ([[std:erc-1271]]); Safe says a hybrid needs a guard or hybrid owner contract that requires both signatures [[SA-012]]. Earlier: a proof of concept by Safe Research (23 Apr 2026) [[SA-006]].",
+          "short": "Safe Smart Account 1.6.0 with post-quantum standards planned for H1 2027 (Safe's target); no scheme named.",
           "refs": [
+            "SA-012",
+            "SA-013",
             "SA-006"
           ]
         }
@@ -35,8 +37,11 @@
       ],
       "params": "Owner signatures today: ECDSA (r, s, v), eth_sign, pre-approved hashes, and contract signatures (ERC-1271) checked by a verifier contract.",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
-        "refs": []
+        "text": "H1 2027 (Safe's target): Safe Smart Account 1.6.0 with post-quantum standards [[SA-012]]",
+        "date": "2027",
+        "refs": [
+          "SA-012"
+        ]
       },
       "details": [
         {
@@ -52,7 +57,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-16"
     },
     {
       "id": "crossmint",

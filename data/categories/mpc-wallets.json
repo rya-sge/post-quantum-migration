@@ -11,7 +11,7 @@
       "TLS transport: a post-quantum or hybrid key exchange on the provider's own connections (its API, its internal links, its channels to enclaves). It keeps the recorded traffic of that link confidential, only when the client also offers it; it does not protect signatures, authentication or stored keys, and it is not counted in the row's summary."
     ]
   ],
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "layers": [
     "keys",
     "chain-support",
@@ -161,10 +161,11 @@
       "layers": {
         "keys": {
           "level": "testing",
-          "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-030]]. 15 Dec 2026: a 2-of-3 {{ml-dsa|ML-DSA-65}} key held as {{mpc}} shares by three cloud nodes, with the signing code in trusted execution environments, signed transactions on a Canton test network; the protocol is Pebble, its threshold ML-DSA scheme [[CU-152]] [[CU-153]].",
+          "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-030]], with Infosys as integrator [[CU-156]]. 15 Dec 2026: a 2-of-3 {{ml-dsa|ML-DSA-65}} key held as {{mpc}} shares by three cloud nodes, with the signing code in trusted execution environments, signed transactions on a Canton test network; the protocol is Pebble, its threshold ML-DSA scheme [[CU-152]] [[CU-153]].",
           "short": "{{ml-dsa}} {{mpc}} for select design partners; 2-of-3 {{ml-dsa|ML-DSA-65}} signing shown on a Canton test network (Dec 2026)",
           "refs": [
             "CU-030",
+            "CU-156",
             "CU-152",
             "CU-153"
           ]
@@ -218,9 +219,18 @@
             "CU-155",
             "CU-154"
           ]
+        },
+        {
+          "text": "Silence Laboratories calls its offering \"the world's first production implementation of MPC on ML-DSA\", and on 28 Apr 2026 announced it for select design partners; it names no customer using it in production and no audit of the protocol, and its own table of 15 Dec 2026 lists ML-DSA as demonstrated on a Canton test network [[CU-156]] [[CU-157]] [[CU-153]]. Its threshold protocol is not part of [[std:fips-204]]: only the signatures it produces are checked with a standard ML-DSA verifier [[CU-155]].",
+          "refs": [
+            "CU-156",
+            "CU-157",
+            "CU-153",
+            "CU-155"
+          ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "uses": [
         {
           "scheme": "ml-dsa",

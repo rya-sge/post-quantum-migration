@@ -6,7 +6,7 @@
     "Most zk provers are hash-based inside but end in a small {{snark}} over the {{bn254}} curve to save gas, and on 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers [[RP-001]].",
     "Optimistic rollups rely mostly on hash functions, but their signatures and blob checks are not post-quantum yet."
   ],
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-16",
   "layers": [
     "status"
   ],
@@ -542,9 +542,10 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "OP Labs' Superchain roadmap deprecates {{ecdsa}} externally-owned accounts by January 2036 and moves the sequencer and batch submitter to post-quantum signatures, scheme not decided; it does not cover the fault-proof system itself [[RP-027]].",
-          "short": "Superchain roadmap: {{ecdsa}} EOAs deprecated by January 2036, sequencer and batch submitter to post-quantum signatures; fault proofs not covered.",
+          "text": "OP Labs' roadmap of 16 Dec 2026 targets 2027 for the protocol (sequencer block signing and batch submission with the hash-based leanSPHINCS, native post-quantum accounts, the L1 contracts) and 2029 for wallet migration, subject to governance; its earlier roadmap set January 2036 for deprecating {{ecdsa}} externally-owned accounts [[RP-039]] [[RP-027]]. It does not cover the fault-proof system itself [[RP-039]].",
+          "short": "Protocol (leanSPHINCS sequencer, batches, accounts) targeted for 2027, wallets for 2029, subject to governance; fault proofs not covered.",
           "refs": [
+            "RP-039",
             "RP-027"
           ]
         }
@@ -555,10 +556,10 @@
       ],
       "params": "Today: fault-proof steps checked on Ethereum by a hash-based VM; blob data read through the KZG point-evaluation precompile.",
       "milestone": {
-        "text": "By January 2036: ECDSA {{eoa|EOAs}} deprecated; Base (built on the OP Stack, with its own proof system since May 2026) targets H1 2027 for proving and settlement [[RP-027]] [[RP-030]]",
-        "date": "2036-01",
+        "text": "2027: the protocol (sequencer, batches, native post-quantum accounts, L1 contracts); 2029: wallet migration; subject to governance [[RP-039]]. Base (built on the OP Stack, with its own proof system since May 2026) targets H1 2027 for proving and settlement [[RP-030]]",
+        "date": "2027",
         "refs": [
-          "RP-027",
+          "RP-039",
           "RP-030"
         ]
       },
@@ -585,7 +586,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-16",
       "rollup_stage": {
         "stage": 1,
         "label": "Limited training wheels",

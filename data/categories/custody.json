@@ -20,7 +20,7 @@
       "TLS transport: a post-quantum or hybrid key exchange on the provider's own connections (TLS, SSH, its API, internal links); it protects the recorded traffic of that connection only, not signatures or stored keys, and it is shown but not counted in the row's summary."
     ]
   ],
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "layers": [
     "keys",
     "chain-support",
@@ -149,9 +149,15 @@
           "refs": [
             "CU-004"
           ]
+        },
+        {
+          "text": "28 Apr 2026: named by Silence Laboratories as a design partner for its {{ml-dsa}} {{mpc}} wallet infrastructure [[CU-156]].",
+          "refs": [
+            "CU-156"
+          ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "mpc_vendors": [
         "silence-laboratories"
       ],
