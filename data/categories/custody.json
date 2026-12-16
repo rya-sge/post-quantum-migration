@@ -1158,7 +1158,7 @@
   ],
   "takeaways": [
     {
-      "text": "Ask your custodian which post-quantum signature families it can sign with (lattice, hash-based, {{fn-dsa|Falcon}}), on which chains, and by when; the answer differs between {{hsm}} and {{mpc}} set-ups [[CU-009]].",
+      "text": "Ask your custodian which post-quantum signature families it can sign with (lattice: {{ml-dsa|ML-DSA}} or Falcon; hash-based: {{slh-dsa|SLH-DSA}} or a chain’s own scheme), on which chains, and by when; the answer differs between {{hsm}} and {{mpc}} set-ups [[CU-009]].",
       "refs": [
         "CU-009"
       ]

@@ -258,7 +258,7 @@
           ]
         },
         {
-          "text": "The Algorand Foundation says native {{fn-dsa|Falcon}} accounts are supported across Algorand SDKs, AlgoKit and Pera Wallet [[SW-010]].",
+          "text": "The Algorand Foundation says native Falcon accounts are supported across Algorand SDKs, AlgoKit and Pera Wallet [[SW-010]].",
           "refs": [
             "SW-010"
           ]

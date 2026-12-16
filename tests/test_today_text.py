@@ -23,6 +23,9 @@ FAMILY_WORDS = {
     "ecdsa-stark-curve": ["stark curve", "stark-curve"],
     "eddsa-ed25519": ["ed25519", "eddsa"],
     "schnorr-secp256k1": ["schnorr"],
+    # As in tests/test_scheme_text.py: a deployed Falcon is written by its own name, never
+    # linked to the FN-DSA entry (plan #73 D79, M6), so the prose names it "Falcon".
+    "fn-dsa": ["falcon"],
     "sr25519": ["sr25519"],
     "bls12-381": ["bls12-381", "bls"],
 }

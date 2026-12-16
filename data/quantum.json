@@ -528,10 +528,10 @@
       "paper": "Häner et al. (secp256k1)",
       "logical_qubits": "about 1,450",
       "toffoli": "about 40 million",
-      "physical_qubits": "19,397 trapped ions",
-      "runtime": "about 25.7 days",
+      "physical_qubits": "19,397 physical qubits (trapped ions)",
+      "runtime": "about 25.7 days per attempt, succeeding with probability 63%",
       "physical_model": "yes",
-      "error_model": "trapped ions with loss correction",
+      "error_model": "trapped ions with loss correction; for one run the paper gives 63.3% success using Ekerå's heuristic estimate of the classical post-processing and 40.7% from Mosca's rigorous lower bound, which holds with confidence at least 1 − 2⁻¹²⁸; both include a 26.45% chance of a logical error",
       "refs": [
         "QC-034"
       ]
@@ -777,6 +777,6 @@
   "progress_notes": [
     "A demonstrated logical qubit is not the same as one an attack needs: the estimates assume logical qubits that run tens of millions to billions of gates in one computation without a logical error, far beyond the short runs demonstrated.",
     "Fewer logical qubits often cost many more gates: 835 logical qubits need about 2 billion Toffoli gates, against 70–90 million at 1,200–1,450 [[QC-033]] [[AL-022]].",
-    "Results that only detect errors (distance 2, every detected error discarded), such as up to 94 logical qubits on Quantinuum's Helios, are kept off the chart [[QC-047]]. Litinski's 3,000 memory qubits are a stated overestimate, not a computed count, and are left off too [[QC-031]]."
+    "The chart keeps results whose code can correct at least one error (distance 4 or more). Results that can only detect them (distance 2, every detected error discarded), such as up to 94 logical qubits on Quantinuum's Helios, are left off [[QC-047]]. Litinski's 3,000 memory qubits are a stated overestimate, not a computed count, and are left off too [[QC-031]]. Litinski's 3,000 memory qubits are a stated overestimate, not a computed count, and are left off too [[QC-031]]."
   ]
 }

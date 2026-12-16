@@ -118,9 +118,9 @@ HARDWARE_HEAD = ("Date", "Who", "Approach", "Result", "Source")
 
 PROGRESS_FIGURES = (
     # kind, chart caption, table label, the column after the count: (its key, its heading)
-    ("demonstrated", "Demonstrated: logical qubits in published results", "Demonstrated logical qubits",
+    ("demonstrated", "Demonstrated: logical qubits in published results (some with post-selection; see the table)", "Demonstrated logical qubits",
      ("code", "Error-correcting code")),
-    ("needed", "Needed by the estimates: logical qubits to break 256-bit elliptic curves",
+    ("needed", "Needed by the estimates: logical qubits to solve a 256-bit elliptic-curve discrete logarithm",
      "Logical qubits needed by the estimates", ("error_model", "Error model (as stated)")),
 )
 

@@ -336,8 +336,8 @@
         },
         "certificates": {
           "level": "live",
-          "text": "Keyfactor's EJBCA 9.6 docs list CA signatures with {{ml-dsa}} (ML-DSA-44, -65 and -87, from 9.1), {{slh-dsa}} (SHA2 and SHAKE sets, from 9.3), LMS/HSS, and {{fn-dsa|Falcon}}-512 and -1024 (from 8.1), the last \"only valid for non-production use\"; XMSS is named without parameter sets [[KM-027]]. Composite keys pair RSA, {{ecdsa}} or EdDSA with ML-DSA, and client certificates can carry ML-KEM-512 or ML-KEM-1024 keys [[KM-027]].",
-          "short": "EJBCA 9.6 lists CA signatures with {{ml-dsa}}, {{slh-dsa}}, LMS/HSS and {{fn-dsa|Falcon}} (non-production), plus composite keys.",
+          "text": "Keyfactor's EJBCA 9.6 docs list CA signatures with {{ml-dsa}} (ML-DSA-44, -65 and -87, from 9.1), {{slh-dsa}} (SHA2 and SHAKE sets, from 9.3), LMS/HSS, and Falcon-512 and -1024 (from 8.1), the last \"only valid for non-production use\"; XMSS is named without parameter sets [[KM-027]]. Composite keys pair RSA, {{ecdsa}} or EdDSA with ML-DSA, and client certificates can carry ML-KEM-512 or ML-KEM-1024 keys [[KM-027]].",
+          "short": "EJBCA 9.6 lists CA signatures with {{ml-dsa}}, {{slh-dsa}}, LMS/HSS and Falcon (non-production), plus composite keys.",
           "refs": [
             "KM-027"
           ]

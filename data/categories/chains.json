@@ -253,7 +253,7 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "{{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} and Falcon-1024 wallets sign on mainnet, opt-in (runtime 488, 5 Nov 2026) [[CH-116]] [[CH-827]]; root's switch for them was on when read on 14 Dec [[CH-828]]; on 16 Dec 2026 the chain held 6 registered rotating post-quantum accounts, one of which signed a mainnet transaction on 11 Dec 2026 (block 9,699,415); fixed-key accounts leave no record, so 6 is a floor [[CH-895]] [[CH-896]]",
+          "text": "{{ml-dsa|ML-DSA-65}}, Falcon-512 and Falcon-1024 wallets sign on mainnet, opt-in (runtime 488, 5 Nov 2026) [[CH-116]] [[CH-827]]; root's switch for them was on when read on 14 Dec [[CH-828]]; on 16 Dec 2026 the chain held 6 registered rotating post-quantum accounts, one of which signed a mainnet transaction on 11 Dec 2026 (block 9,699,415); fixed-key accounts leave no record, so 6 is a floor [[CH-895]] [[CH-896]]",
           "short": "{{ml-dsa|ML-DSA-65}} and Falcon wallets sign on mainnet, opt-in (runtime 488); 6 rotating accounts registered, one signed 11 Dec",
           "refs": [
             "CH-116",
@@ -287,7 +287,7 @@
       },
       "details": [
         {
-          "text": "Runtime 488 (5 Nov 2026) added opt-in wallets signed with {{ml-dsa|ML-DSA-65}}, {{fn-dsa|Falcon-512}} or Falcon-1024, plus \"hashed\" accounts whose signing key rotates at every included transaction while the account ID stays. The post-quantum signature travels in the transaction's signer field; the ordinary 64-byte signature field holds a fixed marker that authorizes nothing [[CH-116]] [[CH-827]]. Falcon uses the original padded signature format, and the pull request does not claim compatibility with final FN-DSA encodings [[CH-827]]",
+          "text": "Runtime 488 (5 Nov 2026) added opt-in wallets signed with {{ml-dsa|ML-DSA-65}}, Falcon-512 or Falcon-1024, plus \"hashed\" accounts whose signing key rotates at every included transaction while the account ID stays. The post-quantum signature travels in the transaction's signer field; the ordinary 64-byte signature field holds a fixed marker that authorizes nothing [[CH-116]] [[CH-827]]. Falcon uses the original padded signature format, and the pull request does not claim compatibility with final FN-DSA encodings [[CH-827]]",
           "refs": [
             "CH-116",
             "CH-827"
@@ -335,7 +335,7 @@
         },
         "migration": {
           "state": "no",
-          "text": "Bittensor documents a way to bind an existing Sr25519 or Ed25519 account to an ML-DSA-65, ML-DSA-44 or SLH-DSA-SHAKE-128s key (or a rolling commitment to classical P-384 keys, which hides each key behind a hash only until it is used), after which the classical key no longer signs, but calls it a prototype; no account had used it when read.",
+          "text": "Bittensor documents a way to bind an existing Sr25519 or Ed25519 account to an ML-DSA-65, ML-DSA-44 or SLH-DSA-SHAKE-128s key (or a rolling commitment to classical P-384 keys, which is not post-quantum: it hides each key behind a hash only until it is used), after which the classical key no longer signs, but calls it a prototype; no account had used it when read.",
           "refs": [
             "CH-873",
             "CH-897"
@@ -361,7 +361,7 @@
       "layers": {
         "accounts": {
           "level": "production",
-          "text": "Native {{fn-dsa|Falcon-1024}} accounts live on mainnet (v5.0.0, Aug 2026), supported in the Pera wallet [[CH-007]] [[SW-009]]",
+          "text": "Native Falcon-1024 accounts live on mainnet (v5.0.0, Aug 2026), supported in the Pera wallet [[CH-007]] [[SW-009]]",
           "refs": [
             "CH-007",
             "SW-009"
@@ -392,7 +392,7 @@
       },
       "path": [
         {
-          "text": "Native {{fn-dsa|Falcon-1024}} accounts, with network support for several signature schemes at once, live on mainnet since Algorand v5.0.0 (Aug 2026) [[CH-008]] [[CH-007]]",
+          "text": "Native Falcon-1024 accounts, with network support for several signature schemes at once, live on mainnet since Algorand v5.0.0 (Aug 2026) [[CH-008]] [[CH-007]]",
           "layer": "accounts",
           "level": "production",
           "date": "2026-08",
@@ -795,7 +795,7 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "Phase 2, the Quantumglow consensus upgrade, on mainnet by end 2027 [[CH-016]] [[CH-860]]; a private prototype cluster runs all four cryptographic paths post-quantum: hash-based Ax votes, {{fn-dsa|Falcon-512}} for blocks and gossip, {{ml-kem}} for validator links [[CH-017]]",
+          "text": "Phase 2, the Quantumglow consensus upgrade, on mainnet by end 2027 [[CH-016]] [[CH-860]]; a private prototype cluster runs all four cryptographic paths post-quantum: hash-based Ax votes, Falcon-512 for blocks and gossip, {{ml-kem}} for validator links [[CH-017]]",
           "short": "Phase 2, Quantumglow consensus upgrade, on mainnet by end 2027; a private prototype cluster runs all four cryptographic paths post-quantum",
           "refs": [
             "CH-016",
@@ -960,7 +960,7 @@
           ]
         },
         {
-          "text": "16 Dec 2026: Anza ran its post-quantum prototype cluster with {{ml-dsa|ML-DSA-44}} (about 21,000 transactions per second) and {{slh-dsa|SLH-DSA-128s}} (about 11,000), with no workload stated; next, a higher shred limit for larger signatures [[CH-904]]. Solana Developers said a public post-quantum test cluster is coming: announced, not yet live, with no date [[CH-905]].",
+          "text": "16 Dec 2026: Anza ran its post-quantum prototype cluster with {{ml-dsa|ML-DSA-44}} (about 21,000 transactions per second) and {{slh-dsa|SLH-DSA-128s}} (Anza’s label; the hash family is not stated) (about 11,000), with no workload stated; next, a higher shred limit for larger signatures [[CH-904]]. Solana Developers said a public post-quantum test cluster is coming: announced, not yet live, with no date [[CH-905]].",
           "refs": [
             "CH-904",
             "CH-905"
@@ -1625,7 +1625,7 @@
       },
       "details": [
         {
-          "text": "StarkWare roadmap (30 Jun 2026): {{stark}} proofs are hash-based; phase 1 replaces Pedersen hashing with BLAKE2 (OS config hash done in v0.14.3; state tries and addresses planned for 2027) and adds post-quantum consensus signatures (e.g. {{fn-dsa|Falcon-512}}); phase 2 brings migration tools for existing contracts; phase 3 depends on Ethereum [[CH-038]]",
+          "text": "StarkWare roadmap (30 Jun 2026): {{stark}} proofs are hash-based; phase 1 replaces Pedersen hashing with BLAKE2 (OS config hash done in v0.14.3; state tries and addresses planned for 2027) and adds post-quantum consensus signatures (e.g. Falcon-512); phase 2 brings migration tools for existing contracts; phase 3 depends on Ethereum [[CH-038]]",
           "refs": [
             "CH-038"
           ]
@@ -1691,7 +1691,7 @@
         "accounts": {
           "level": "testing",
           "where": "testnet",
-          "text": "{{fn-dsa|Falcon-512}} and {{ml-dsa|ML-DSA-44}} on the Nile testnet [[CH-040]]; Justin Sun targets a complete solution in Q1 2027 (media) [[CH-041]]",
+          "text": "Falcon-512 and {{ml-dsa|ML-DSA-44}} on the Nile testnet [[CH-040]]; Justin Sun targets a complete solution in Q1 2027 (media) [[CH-041]]",
           "refs": [
             "CH-040",
             "CH-041"
@@ -6560,7 +6560,7 @@
       ]
     },
     {
-      "text": "Algorithms are fragmented ({{ml-dsa|ML-DSA-44}}/65, {{fn-dsa|Falcon-512}}/1024, {{slh-dsa}}, chain-specific hash-based schemes): check that your wallet, hardware device or key-management provider supports the scheme your chain picks; post-quantum {{tss|threshold signing}} is still immature [[CH-121]]",
+      "text": "Algorithms are fragmented ({{ml-dsa|ML-DSA-44}}/65, Falcon-512/1024, {{slh-dsa}}, chain-specific hash-based schemes): check that your wallet, hardware device or key-management provider supports the scheme your chain picks; post-quantum {{tss|threshold signing}} is still immature [[CH-121]]",
       "refs": [
         "CH-121"
       ]
