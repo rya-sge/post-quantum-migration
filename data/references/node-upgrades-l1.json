@@ -1,1 +1,128 @@
-[]
+[
+  {
+    "id": "NL-001",
+    "title": "Bell, Protocol 30 Upgrade Guide",
+    "publisher": "Stellar Development Foundation",
+    "date": "2026-11-23",
+    "url": "https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-002",
+    "title": "15x Bandwidth, Better Rollup Governance: Ushuaia is Live!",
+    "publisher": "Nomadic Labs",
+    "date": "2026-06-30",
+    "url": "https://research-development.nomadic-labs.com/ushuaia-is-live.html",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-003",
+    "title": "Announcing Ushuaia, Tezos' 21st Protocol Upgrade Proposal",
+    "publisher": "Nomadic Labs, Trilitech and Functori",
+    "date": "2026-04-20",
+    "url": "https://research-development.nomadic-labs.com/ushuaia-announcement.html",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-004",
+    "title": "Octez version 25 release notes: support for the Ushuaia protocol",
+    "publisher": "Octez (Tezos)",
+    "date": "2026",
+    "url": "https://octez.tezos.com/docs/releases/version-25.html",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-005",
+    "title": "Introducing Quantumnet, Tezos' experimental post-quantum testnet",
+    "publisher": "Tezos Commons",
+    "date": "2026-09-24",
+    "url": "https://spotlight.tezos.com/introducing-quantumnet/index.html",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-006",
+    "title": "Zebra releases: 8.0.0-rc.0, 8.0.0-rc.1, 8.0.0 and 8.0.1 (NU8)",
+    "publisher": "Zcash Foundation",
+    "date": "2026-12-16",
+    "url": "https://github.com/ZcashFoundation/zebra/releases",
+    "kind": "code",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-007",
+    "title": "ZIP 280: Deployment of the NU8 Network Upgrade (Draft)",
+    "publisher": "Zcash",
+    "date": "2026-12-04",
+    "url": "https://zips.z.cash/zip-0280",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-008",
+    "title": "Circle launches Arc mainnet",
+    "publisher": "Circle",
+    "date": "2026-09-16",
+    "url": "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-009",
+    "title": "Post-quantum security: SLH-DSA-SHA2-128s verification is live on Arc mainnet",
+    "publisher": "Arc (Circle)",
+    "date": "2026",
+    "url": "https://docs.arc.io/arc/concepts/post-quantum-security",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-010",
+    "title": "arc-node at release v0.8.0 (66ad2d5): the pq-precompile crate, absent at v0.7.3",
+    "publisher": "Circle",
+    "date": "2026-08-28",
+    "url": "https://github.com/circlefin/arc-node/tree/66ad2d5aa6d9b41e8f689812004be4c7233a9e16/crates",
+    "kind": "code",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-011",
+    "title": "GreatVoyage-Nile-v4.8.2-PQ1-build1: post-quantum signature support on the Nile testnet",
+    "publisher": "TRON Nile testnet",
+    "date": "2026-06-30",
+    "url": "https://github.com/tron-nile-testnet/nile-testnet/releases",
+    "kind": "code",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-012",
+    "title": "TIP-899: Post-Quantum Signature Support",
+    "publisher": "TRON",
+    "date": "2026-07-01",
+    "url": "https://github.com/tronprotocol/tips/issues/899",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-013",
+    "title": "Tempo is going post-quantum in Q1 2027",
+    "publisher": "Tempo",
+    "date": "2026-12-03",
+    "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-014",
+    "title": "TIP-1107: Configurable Accounts (status Mainnet, protocol version T14)",
+    "publisher": "Tempo",
+    "date": "2026",
+    "url": "https://tips.sh/1107",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  }
+]

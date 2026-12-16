@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "chain": "zcash",
+    "client": "Zebra",
+    "version": "8.0.0",
+    "enables": "Activates NU8 on Mainnet at block 3,685,000, adding post-quantum transparent payments secured by the hash-based Bonsai signature scheme (ZIP 273, ZIP 274) and v7 transactions, and closing the Sapling pool to new value.",
+    "network": "mainnet",
+    "date": "2026-12-17",
+    "status": "scheduled",
+    "refs": ["NL-006", "NL-007"]
+  },
+  {
+    "chain": "zcash",
+    "client": "Zebra",
+    "version": "8.0.0-rc.0",
+    "enables": "Schedules NU8 on public Testnet at block 4,726,000, turning on post-quantum transparent spends secured by the hash-based Bonsai signature scheme (ZIP 273, ZIP 274), v7 transactions, explicit fees and the Sapling pool closure.",
+    "network": "testnet",
+    "date": "2026-12-10",
+    "status": "released",
+    "refs": ["NL-006", "NL-007"]
+  },
+  {
+    "chain": "tempo",
+    "client": "Tempo",
+    "version": "T14 (Configurable Accounts)",
+    "enables": "Lets an account change its signing keys and approval threshold while keeping its address, which Tempo calls the first phase of moving accounts to post-quantum signing; {{slh-dsa|SLH-DSA}} keys are to follow.",
+    "network": "mainnet",
+    "date": "2026-12-08",
+    "status": "activated",
+    "refs": ["NL-013", "NL-014"]
+  },
+  {
+    "chain": "stellar",
+    "client": "Stellar Core",
+    "version": "v30.0.0 (Protocol 30, Bell)",
+    "enables": "Adds the Soroban host functions `verify_sig_ml_dsa_44`, `verify_sig_ml_dsa_65` and `verify_sig_ml_dsa_87` for {{ml-dsa|ML-DSA}} ([[std:fips-204]]) verification inside smart contracts ([[std:cap-0087]]); transaction signatures stay {{eddsa|Ed25519}}.",
+    "network": "mainnet",
+    "date": "2026-11-23",
+    "status": "activated",
+    "refs": ["NL-001"]
+  },
+  {
+    "chain": "stellar",
+    "client": "Stellar Core",
+    "version": "v30.0.0 (Protocol 30, Bell)",
+    "enables": "The Testnet upgrade vote puts Protocol 30 on Testnet three weeks before Mainnet, so contracts can be rebuilt against the {{ml-dsa|ML-DSA}} verification host functions of [[std:cap-0087]] first.",
+    "network": "testnet",
+    "date": "2026-11-03",
+    "status": "activated",
+    "refs": ["NL-001"]
+  },
+  {
+    "chain": "arc",
+    "client": "arc-node",
+    "version": "v0.8.0",
+    "enables": "Arc's public mainnet launches with on-chain verification of {{slh-dsa|SLH-DSA-SHA2-128s}} ([[std:fips-205]]) signatures through the PQ Signature Verify {{precompile}}, for applications to use beside classical signatures; transactions are still signed with {{ecdsa}}.",
+    "network": "mainnet",
+    "date": "2026-09-16",
+    "status": "activated",
+    "refs": ["NL-008", "NL-009", "NL-010"]
+  },
+  {
+    "chain": "tezos",
+    "client": "Octez",
+    "version": "Quantumnet (first iteration)",
+    "enables": "The first Tezos network to switch tz5 {{ml-dsa|ML-DSA-44}} accounts on, replacing {{bls|BLS}} consensus attestations with hash-based {{xmss|XMSS}} signatures and {{stark}} aggregation, and the data-availability layer's KZG commitments with ZODA.",
+    "network": "testnet",
+    "date": "2026-09-24",
+    "status": "activated",
+    "refs": ["NL-005"]
+  },
+  {
+    "chain": "tron",
+    "client": "java-tron (Nile)",
+    "version": "GreatVoyage-Nile-v4.8.2-PQ1-build1",
+    "enables": "Adds {{fn-dsa|FN-DSA-512}} and {{ml-dsa|ML-DSA-44}} signing and verification for transactions, block headers and the peer handshake, five TVM {{precompile|precompiles}} and post-quantum witness keys, each scheme still awaiting its own committee proposal ([[std:tip-899]]).",
+    "network": "testnet",
+    "date": "2026-06-30",
+    "status": "released",
+    "refs": ["NL-011", "NL-012"]
+  },
+  {
+    "chain": "tezos",
+    "client": "Octez",
+    "version": "v25 (Ushuaia protocol)",
+    "enables": "The Ushuaia upgrade puts the {{ml-dsa|ML-DSA-44}} signature scheme in the protocol through the new tz5 account type, behind a feature flag on Mainnet so that wallets, custodians and tooling can adapt before any real use.",
+    "network": "mainnet",
+    "date": "2026-06-30",
+    "status": "activated",
+    "refs": ["NL-002", "NL-003", "NL-004"]
+  }
+]
