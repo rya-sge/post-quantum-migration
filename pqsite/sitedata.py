@@ -1551,8 +1551,9 @@ def _check_node_upgrade_date(entry: dict, build_day: str, where: str) -> list[Pr
     expected = NODE_UPGRADE_STATUS_WHEN.get(status)
     if expected == "past" and end > build_day:
         return [error(where, f"{status} but dated {when!r}, after today ({build_day}); a future date is scheduled")]
-    if expected == "future" and end <= build_day:
-        # pq-plan73#D43, D45: a date that has passed is never left as scheduled
+    if expected == "future" and end < build_day:
+        # pq-plan73#D43, D45, D86: a date that has passed is never left as scheduled. The build day itself is
+        # allowed: an activation set for later today is still scheduled, and the entry errors from tomorrow on.
         return [error(where, f"scheduled for {when!r}, which has passed (today {build_day}): update the status or cite the postponement")]
     return []
 
