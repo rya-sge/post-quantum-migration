@@ -150,6 +150,12 @@
     "body": "Ethereum"
   },
   {
+    "id": "eip-3607",
+    "name": "EIP-3607",
+    "url": "https://eips.ethereum.org/EIPS/eip-3607",
+    "body": "Ethereum"
+  },
+  {
     "id": "eip-712",
     "name": "EIP-712",
     "url": "https://eips.ethereum.org/EIPS/eip-712",
@@ -183,6 +189,12 @@
     "id": "erc-1271",
     "name": "ERC-1271",
     "url": "https://ercs.ethereum.org/ERCS/erc-1271",
+    "body": "Ethereum"
+  },
+  {
+    "id": "erc-2612",
+    "name": "ERC-2612",
+    "url": "https://ercs.ethereum.org/ERCS/erc-2612",
     "body": "Ethereum"
   },
   {
@@ -237,6 +249,12 @@
     "id": "bip-361",
     "name": "BIP-361",
     "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+    "body": "Bitcoin"
+  },
+  {
+    "id": "bip-363",
+    "name": "BIP-363",
+    "url": "https://github.com/bitcoin/bips/pull/2407",
     "body": "Bitcoin"
   },
   {
