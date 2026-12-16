@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from ..sitedata import CATEGORY_TITLES, REFERENCE_PREFIXES, Site
+from ..sitedata import CATEGORY_TITLES, NODE_UPGRADE_GROUPS, REFERENCE_PREFIXES, Site
 from .base import REFERENCE_KIND_LABELS, PageContext, also_links, esc, external_link, page
 
 PAGE_PATH = "references.html"
@@ -18,6 +18,10 @@ SECTION_TITLES: dict[str, str] = {
     **CATEGORY_TITLES,
     "guidance": "Guidance and regulation",
     "timeline": "Timeline",
+    # The Node upgrades page's three reference files (pq-plan73#D42)
+    "node-upgrades-ethereum": "Node upgrades: Ethereum and its layer 2s",
+    "node-upgrades-l1": "Node upgrades: other chains",
+    "node-upgrades-pq": "Node upgrades: chains with post-quantum accounts",
     "learn": "Learn",
     "algorithms": "Algorithms",
     "terms": "Glossary",  # pq-readability-nav#D25
@@ -31,6 +35,10 @@ KIND_EXPLANATIONS = (
     ("media", "a news report: a lead to the primary source, never the basis of a status"),
     ("third-party", "someone else's analysis of the organisation: a lead only"),
 )
+
+# Reference files whose section shows even before they hold a reference, so each Node upgrades group's file has its
+# titled place from the start (pq-plan73#D42); any other file without references has no section.
+SHOWN_WHEN_EMPTY = frozenset(group.reference_file for group in NODE_UPGRADE_GROUPS.values())
 
 CITED_REF_LINK = re.compile(r'href="#ref-([^"]+)"')
 PAGE_TITLE = re.compile(r"<h1>(.*?)</h1>", re.DOTALL)
@@ -62,12 +70,13 @@ def _pages_citing_each_reference(site: Site) -> dict[str, list[tuple[str, str]]]
 
 
 def _references_by_file(site: Site) -> list[tuple[str, list[str]]]:
-    """(reference file, its reference ids in id order), the files in section order, unknown files last."""
-    by_file: dict[str, list[str]] = {}
+    """(reference file, its reference ids in id order), the files in section order, unknown files last; a file
+    without references only when SHOWN_WHEN_EMPTY."""
+    by_file: dict[str, list[str]] = {file_name: [] for file_name in SHOWN_WHEN_EMPTY}
     for ref_id, file_name in site.ref_files.items():
         by_file.setdefault(file_name, []).append(ref_id)
     order = list(SECTION_TITLES) + sorted(set(by_file) - set(SECTION_TITLES))
-    return [(file_name, sorted(by_file[file_name])) for file_name in order if by_file.get(file_name)]
+    return [(file_name, sorted(by_file[file_name])) for file_name in order if file_name in by_file]
 
 
 def _intro(site: Site, ctx: PageContext) -> str:
@@ -88,7 +97,8 @@ def _intro(site: Site, ctx: PageContext) -> str:
         "<p>A status on this site rests on primary sources (official, X, code, paper). Media reports and "
         "third-party analyses are leads: they are listed when they add context, never as the only basis of a "
         "status. Links to sources leave this site.</p>\n"
-        f'<p class="sections">Sections: {sections}</p>'
+        # A bar of jump links, not prose: a <nav> like the lessons' pager, so the paragraph limit does not apply
+        f'<nav class="sections" aria-label="Sections">Sections: {sections}</nav>'
     )
 
 
@@ -97,9 +107,10 @@ def _section(file_name: str, ref_ids: list[str], site: Site, citing_pages: dict,
     prefix = REFERENCE_PREFIXES.get(file_name, "")
     items = "\n".join(_reference_item(ref_id, site.refs[ref_id], citing_pages.get(ref_id, []), ctx) for ref_id in ref_ids)
     prefix_note = f' <span class="ref-id">({esc(prefix)}-…, {len(ref_ids)})</span>' if prefix else ""
+    listing = f"<ul>\n{items}\n</ul>" if ref_ids else '<p class="muted">No references yet.</p>'
     return (
         f'<section class="references" id="section-{esc(file_name)}">\n'
-        f"<h2>{esc(title)}{prefix_note}</h2>\n<ul>\n{items}\n</ul>\n</section>"
+        f"<h2>{esc(title)}{prefix_note}</h2>\n{listing}\n</section>"
     )
 
 

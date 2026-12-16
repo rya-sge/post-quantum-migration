@@ -6,6 +6,7 @@ The data contract is the plan's §3.6 (pq-roadmap-site#D17).
 
 from __future__ import annotations
 
+import calendar
 import json
 import re
 from dataclasses import dataclass, field
@@ -94,7 +95,37 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "learn": "LE",
     "terms": "TE",
     "quantum": "QC",  # pq-roadmap-site-v3#D34
+    # One file per Node upgrades group, so the seats that fill them never append to one file (pq-plan73#D42)
+    "node-upgrades-ethereum": "NE",
+    "node-upgrades-l1": "NL",
+    "node-upgrades-pq": "NP",
 }
+
+
+
+@dataclass(frozen=True)
+class NodeUpgradeGroup:
+    """One file of `data/node-upgrades/` (pq-plan73#D17, D41): the chains rows it may name and the reference file it cites."""
+
+    reference_file: str  # a key of REFERENCE_PREFIXES (pq-plan73#D42)
+    chains: frozenset[str] | None  # None: every chains row that no other group lists
+
+
+# Group file name -> its group, by row id of data/categories/chains.json (pq-plan73#D41).
+NODE_UPGRADE_GROUPS: dict[str, NodeUpgradeGroup] = {
+    "ethereum": NodeUpgradeGroup("node-upgrades-ethereum", frozenset({
+        "ethereum", "base", "optimism", "arbitrum", "linea", "ink", "scroll", "unichain", "world-chain", "zksync-era",
+        "starknet", "aztec", "mantle", "plume", "robinhood-chain"})),
+    # The nine rows whose accounts are live or in production today.
+    "pq-native": NodeUpgradeGroup("node-upgrades-pq", frozenset({
+        "near", "bittensor", "algorand", "qrl", "sui", "quantus", "abelian", "mochimo", "cellframe"})),
+    "l1": NodeUpgradeGroup("node-upgrades-l1", None),
+}
+NODE_UPGRADE_NETWORKS = ("mainnet", "testnet")  # devnet is out of scope (pq-plan73#D41)
+# Whether a status's date lies on or before the build day ("past") or after it ("future") (pq-plan73#D17, D43).
+NODE_UPGRADE_STATUS_WHEN: dict[str, str] = {"released": "past", "activated": "past", "scheduled": "future"}
+NODE_UPGRADES_FROM = "2024-08-13"  # FIPS 203-205 published: the first day in scope (pq-plan73#D41)
+NODE_UPGRADE_TEXT_FIELDS = ("client", "version", "enables")
 
 # Groups a reader can show on their own above a status table (the person's request, 2026-12-13): a category lists
 # the ids it offers in `filters`; membership is computed by the renderer from the data (see render/category.py).
@@ -301,6 +332,8 @@ class Site:
     diagrams: dict[str, dict] = field(default_factory=dict)  # data/diagrams.json by id (v3.1 diagrams)
     # data/standards-timeline.json, the dated standards milestones (pq-readability-nav#D21); [] when the file is absent
     standards_timeline: list[dict] = field(default_factory=list)
+    # data/node-upgrades/<group>.json by group file name (pq-plan73#D17); a group without its file is absent
+    node_upgrades: dict[str, list] = field(default_factory=dict)
     load_problems: list[Problem] = field(default_factory=list, repr=False)
 
     def validate(self) -> list[Problem]:
@@ -317,6 +350,7 @@ class Site:
         problems += _check_families(self)
         problems += _check_terms(self)
         problems += _check_quantum(self)
+        problems += _check_node_upgrades(self)
         problems += _check_assumptions(self)
         problems += _check_signature_sizes(self)
         problems += _check_kem_sizes(self)
@@ -332,6 +366,22 @@ class Site:
             for entry in category.get("entries", [])
             if algo_id in entry.get(key, [])
         ]
+
+    def node_upgrades_newest_first(self) -> list[dict]:
+        """Every Node upgrades entry of every group, by date, newest first (a partial date by its period's end,
+        pq-plan73#D51); entries of one date by chain, client and version."""
+        entries = [entry for group in self.node_upgrades.values() for entry in group if isinstance(entry, dict)]
+        entries.sort(key=lambda entry: (str(entry.get("chain", "")), str(entry.get("client", "")), str(entry.get("version", ""))))
+        return sorted(entries, key=lambda entry: _sortable_period_end(entry.get("date")), reverse=True)
+
+    def node_upgrade_counts(self) -> dict[str, int]:
+        """Chains row id -> how many Node upgrades entries name it; a row with none is absent."""
+        counts: dict[str, int] = {}
+        for entry in self.node_upgrades_newest_first():
+            chain = entry.get("chain")
+            if isinstance(chain, str):
+                counts[chain] = counts.get(chain, 0) + 1
+        return counts
 
     def market_cap_rank(self, entry: dict) -> int | None:
         """A chain entry's market-cap rank, or None when unranked (no rank file, no `cmc_id`, or not in the file)."""
@@ -393,6 +443,7 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
         assumptions=reader.read("assumptions.json", dict) or {},
         diagrams=_by_id(reader.read("diagrams.json", list, missing_is=None) or [], "diagrams.json", reader.problems),
         standards_timeline=reader.read("standards-timeline.json", list, missing_is=None) or [],
+        node_upgrades=_load_node_upgrades(reader),
     )
     site.load_problems = reader.problems + lesson_problems + rank_problems
     return site
@@ -484,6 +535,21 @@ def _load_references(reader: _JsonReader) -> tuple[dict[str, dict], dict[str, st
             refs[ref_id] = ref
             ref_files[ref_id] = name
     return refs, ref_files
+
+
+def _load_node_upgrades(reader: _JsonReader) -> dict[str, list]:
+    """Each `data/node-upgrades/<group>.json` there is; a file named for no group of NODE_UPGRADE_GROUPS is an error."""
+    folder = reader.data_dir / "node-upgrades"
+    found = sorted(path.stem for path in folder.glob("*.json")) if folder.is_dir() else []
+    for stem in found:
+        if stem not in NODE_UPGRADE_GROUPS:
+            reader.problems.append(error(f"node-upgrades/{stem}.json", f"no such group; the groups are {', '.join(NODE_UPGRADE_GROUPS)}"))
+    by_group = {}
+    for group in NODE_UPGRADE_GROUPS:
+        entries = reader.read(f"node-upgrades/{group}.json", list, missing_is=None) if group in found else None
+        if entries is not None:
+            by_group[group] = entries
+    return by_group
 
 
 def _by_id(items: list, relative: str, problems: list[Problem]) -> dict[str, dict]:
@@ -1036,6 +1102,10 @@ def _cited_places(site: Site) -> Iterator[tuple[str, object]]:
         yield "assumptions.json", site.assumptions
     for diagram_id, diagram in site.diagrams.items():
         yield f"diagrams.json#{diagram_id}", {key: value for key, value in diagram.items() if key != "placements"}
+    for group, entries in site.node_upgrades.items():
+        for index, entry in enumerate(entries):
+            # `enables` may carry markers; the `refs` group check is _check_node_upgrade_refs's
+            yield _node_upgrade_where(group, index, entry), entry
     for index, item in enumerate(site.standards_timeline):
         # Only the text: its refs are std: ids, checked by _check_standards_timeline, not reference ids.
         if isinstance(item, dict):
@@ -1361,6 +1431,118 @@ def _check_quantum_milestones(items: object) -> list[Problem]:
         if not item.get("refs"):
             problems.append(error(where, "cites no reference"))
     return problems
+
+
+# --- Node upgrades (pq-plan73#D17, D41-D43, D51) ------------------------------------------------
+
+
+def period_end(when: str) -> str:
+    """The last day of a full or partial ISO date's period: 2025 -> 2025-12-31, 2025-02 -> 2025-02-28 (pq-plan73#D51)."""
+    parts = when.split("-")
+    if len(parts) == 1:
+        return f"{int(parts[0]):04d}-12-31"
+    if len(parts) == 2:
+        year, month = int(parts[0]), int(parts[1])
+        return f"{year:04d}-{month:02d}-{calendar.monthrange(year, month)[1]:02d}"
+    return when
+
+
+def _sortable_period_end(when: object) -> str:
+    """A date's period end for sorting; "" for a date the checks refuse, so it sorts last when newest come first."""
+    return "" if iso_date_fault(when) else period_end(when)
+
+
+def _check_node_upgrades(site: Site, today: date | None = None) -> list[Problem]:
+    """Every entry of `data/node-upgrades/*.json`, against the contract of pq-plan73 §3 (#D17): each failure names the
+    entry. `today` stands for the build day (tests and scratch checks pass one)."""
+    build_day = (today or date.today()).isoformat()
+    chain_ids = {entry.get("id") for entry in (site.categories.get("chains") or {}).get("entries", [])}
+    listed_elsewhere = set().union(*(group.chains for group in NODE_UPGRADE_GROUPS.values() if group.chains))
+    problems: list[Problem] = []
+    first_place_of: dict[tuple, str] = {}
+    for group_name, entries in site.node_upgrades.items():
+        group = NODE_UPGRADE_GROUPS[group_name]
+        for index, entry in enumerate(entries):
+            where = _node_upgrade_where(group_name, index, entry)
+            if not isinstance(entry, dict):
+                problems.append(error(where, "not an object {chain, client, version, enables, network, date, status, refs}"))
+                continue
+            problems += _check_node_upgrade_chain(entry, group_name, group, chain_ids, listed_elsewhere, where)
+            problems += _check_node_upgrade_fields(entry, where)
+            problems += _check_node_upgrade_date(entry, build_day, where)
+            problems += _check_node_upgrade_refs(entry, group, site, where)
+            key = tuple(entry.get(name) for name in ("chain", "client", "version", "network"))
+            if key in first_place_of:
+                problems.append(error(where, f"same chain, client, version and network as {first_place_of[key]}"))
+            first_place_of.setdefault(key, where)
+    return problems
+
+
+def _node_upgrade_where(group_name: str, index: int, entry: object) -> str:
+    """`node-upgrades/<group>.json#<index> (<chain> <client> <version>, <network>)`: the entry, named."""
+    if not isinstance(entry, dict):
+        return f"node-upgrades/{group_name}.json#{index}"
+    named = " ".join(str(entry.get(name, "?")) for name in ("chain", "client", "version"))
+    return f"node-upgrades/{group_name}.json#{index} ({named}, {entry.get('network', '?')})"
+
+
+def _check_node_upgrade_chain(entry: dict, group_name: str, group: NodeUpgradeGroup, chain_ids: set,
+                              listed_elsewhere: set[str], where: str) -> list[Problem]:
+    """`chain` is a chains.json row of this file's group (pq-plan73#D41)."""
+    chain = entry.get("chain")
+    if chain not in chain_ids:
+        return [error(where, f"chain {chain!r} is not a row of categories/chains.json")]
+    in_group = chain in group.chains if group.chains is not None else chain not in listed_elsewhere
+    if not in_group:
+        owner = next((name for name, other in NODE_UPGRADE_GROUPS.items() if other.chains and chain in other.chains),
+                     next(name for name, other in NODE_UPGRADE_GROUPS.items() if other.chains is None))
+        return [error(where, f"chain {chain!r} belongs to the {owner} group: move the entry to node-upgrades/{owner}.json")]
+    return []
+
+
+def _check_node_upgrade_fields(entry: dict, where: str) -> list[Problem]:
+    """The texts are there, the network is in scope and the status is one of the three (pq-plan73#D17, D41)."""
+    problems = [error(where, f"{name} is missing or empty") for name in NODE_UPGRADE_TEXT_FIELDS
+                if not (isinstance(entry.get(name), str) and entry[name].strip())]
+    network = entry.get("network")
+    if network == "devnet":
+        problems.append(error(where, "a devnet is out of scope: only mainnet and testnet entries are listed (pq-plan73#D41)"))
+    elif network not in NODE_UPGRADE_NETWORKS:
+        problems.append(error(where, f"network {network!r} is not one of {', '.join(NODE_UPGRADE_NETWORKS)}"))
+    if entry.get("status") not in NODE_UPGRADE_STATUS_WHEN:
+        problems.append(error(where, f"status {entry.get('status')!r} is not one of {', '.join(NODE_UPGRADE_STATUS_WHEN)}"))
+    return problems
+
+
+def _check_node_upgrade_date(entry: dict, build_day: str, where: str) -> list[Problem]:
+    """The date is in scope and agrees with the status; a partial date compares by its period's end (pq-plan73#D51)."""
+    when = entry.get("date")
+    fault = iso_date_fault(when)
+    if fault:
+        return [error(where, fault)]
+    end = period_end(when)
+    if end < NODE_UPGRADES_FROM:
+        return [error(where, f"dated {when!r}, before {NODE_UPGRADES_FROM} (FIPS 203-205), the first day in scope")]
+    status = entry.get("status")
+    expected = NODE_UPGRADE_STATUS_WHEN.get(status)
+    if expected == "past" and end > build_day:
+        return [error(where, f"{status} but dated {when!r}, after today ({build_day}); a future date is scheduled")]
+    if expected == "future" and end <= build_day:
+        # pq-plan73#D43, D45: a date that has passed is never left as scheduled
+        return [error(where, f"scheduled for {when!r}, which has passed (today {build_day}): update the status or cite the postponement")]
+    return []
+
+
+def _check_node_upgrade_refs(entry: dict, group: NodeUpgradeGroup, site: Site, where: str) -> list[Problem]:
+    """At least one reference, each from the group's own reference file (pq-plan73#D42); unknown ids are reported by
+    `_check_citations`."""
+    refs = entry.get("refs")
+    if not (isinstance(refs, list) and refs):
+        return [error(where, "cites no reference")]
+    prefix = REFERENCE_PREFIXES[group.reference_file]
+    return [error(where, f"reference {ref_id!r} is not an {prefix}- reference of references/{group.reference_file}.json")
+            for ref_id in refs
+            if ref_id in site.refs and site.ref_files.get(ref_id) != group.reference_file]
 
 
 # --- v3: assumptions page and signature sizes (pq-roadmap-site-v3#D29, #D37, §4) ----------------
