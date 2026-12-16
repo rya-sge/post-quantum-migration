@@ -813,7 +813,7 @@
   },
   {
     "id": "AL-085",
-    "title": "BIP SHRINCS: a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407)",
+    "title": "BIP 363: a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407)",
     "publisher": "conduition (SHRINCS Working Group)",
     "date": "2026-12-10",
     "url": "https://github.com/bitcoin/bips/pull/2407",

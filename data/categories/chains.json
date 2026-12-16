@@ -2724,7 +2724,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Design published 7 Dec (P2MR-like output, SHRINCS + optional P-521) [[CH-071]] [[CH-072]]; the SHRINCS BIP submitted 10 Dec, given the number 363 on 15 Dec (draft, pull request open) [[CH-140]]; a smaller competing design, Hashcover (P2MR and a SHRINCS opcode only), posted 11 Dec [[CH-822]]; no activation date published",
+          "text": "Design published 7 Dec (P2MR-like output, SHRINCS + optional P-521) [[CH-071]] [[CH-072]]; the SHRINCS BIP ([[std:bip-363]]) submitted 10 Dec and numbered on 15 Dec (draft, pull request open) [[CH-140]]; a smaller competing design, Hashcover (P2MR and a SHRINCS opcode only), posted 11 Dec [[CH-822]]; no activation date published",
           "short": "Design published 7 Dec; SHRINCS draft BIP (number 363) submitted 10 Dec; rival Hashcover design 11 Dec; no activation date",
           "refs": [
             "CH-071",

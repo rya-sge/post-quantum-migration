@@ -180,14 +180,27 @@ def _note(bar: Bar) -> str:
     return f' <span class="chart-note">({esc(bar.note)})</span>' if bar.note else ""
 
 
+def _count(value: int) -> str:
+    """A count as the tables write it: thousands separated."""
+    return f"{value:,}"
+
+
+def _counted(value: int, unit: str) -> str:
+    """A count with its unit, the unit singular for one (`1 logical qubit`, not `1 logical qubits`)."""
+    if not unit:
+        return _count(value)
+    if value == 1 and unit.endswith("s"):
+        unit = unit[:-1]
+    return f"{_count(value)} {unit}"
+
+
 def _single_numbers(bar: Bar, unit: str) -> str:
-    value = _total(bar)
-    return esc(f"{value} {unit}" if unit else str(value))
+    return esc(_counted(_total(bar), unit))
 
 
 def _stacked_numbers(bar: Bar, total_label: str) -> str:
-    parts = ", ".join(f"{segment.value} {segment.word}" for segment in _in_level_order(bar))
-    total = f"{_total(bar)} {total_label}"
+    parts = ", ".join(f"{_count(segment.value)} {segment.word}" for segment in _in_level_order(bar))
+    total = _counted(_total(bar), total_label)
     return esc(f"{total}: {parts}" if parts else total)
 
 
