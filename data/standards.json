@@ -114,6 +114,12 @@
     "body": "IETF"
   },
   {
+    "id": "nist-pqc-additional-signatures",
+    "name": "NIST additional digital signature process (round 3)",
+    "url": "https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc",
+    "body": "NIST"
+  },
+  {
     "id": "draft-ietf-tls-ecdhe-mlkem",
     "name": "draft-ietf-tls-ecdhe-mlkem",
     "url": "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/",

@@ -250,7 +250,9 @@ DIAGRAM_SLOTS = ("summary", "intro", "marker")  # plus "entry:<entry id>" on a c
 SVG_SIZE = re.compile(r'<svg\b[^>]*\bviewBox="0 0 (\d+) (\d+)"')
 STANDARD_ID = re.compile(
     r"^(fips-\d+(-\d+)?|sp-800-\d+[a-z0-9]*|ir-\d+|rfc-\d+|draft-[a-z0-9-]+|eip-\d+|erc-\d+|bip-\d+"
-    r"|simd-\d{4}|cip-\d+|cps-\d{4}|tip-\d+|nep-\d+|cap-\d{4})$"
+    r"|simd-\d{4}|cip-\d+|cps-\d{4}|tip-\d+|nep-\d+|cap-\d{4}"
+    # NIST's additional-signatures selection process, not a standard: the strip cites it for HAWK (pq-plan73#D56).
+    r"|nist-pqc-additional-signatures)$"
 )
 FAMILY_GROUPS = ("post-quantum", "classical")
 # The kinds of source a row of `data/quantum.json` carries (pq-roadmap-site-v3 §4, D34).
@@ -1366,10 +1368,13 @@ def _check_quantum(site: Site) -> list[Problem]:
             problems.append(error(f"quantum.json estimate_notes.{target}", "must be a non-empty list of paragraphs"))
     estimates = quantum.get("estimates", []) if isinstance(quantum.get("estimates"), list) else []
     for index, row in enumerate(estimates):
-        # Optional until every estimate carries it, then required (pq-plan73#D23, #D38).
-        if isinstance(row, dict) and "physical_model" in row and row["physical_model"] not in QUANTUM_PHYSICAL_MODELS:
+        # Required since every estimate carries it (pq-plan73#D23, #D38).
+        if isinstance(row, dict) and row.get("physical_model") not in QUANTUM_PHYSICAL_MODELS:
             problems.append(error(f"quantum.json estimates[{index}]",
-                                  f"physical_model {row['physical_model']!r} is not one of {', '.join(map(repr, QUANTUM_PHYSICAL_MODELS))}"))
+                                  f"physical_model {row.get('physical_model')!r} is not one of {', '.join(map(repr, QUANTUM_PHYSICAL_MODELS))}"))
+    progress_notes = quantum.get("progress_notes", [])
+    if not (isinstance(progress_notes, list) and all(isinstance(item, str) and item for item in progress_notes)):
+        problems.append(error("quantum.json progress_notes", "must be a list of non-empty paragraphs"))
     problems += _check_quantum_progress(quantum.get("progress", []), estimates)
     problems += _check_quantum_milestones(quantum.get("milestones", []))
     return problems

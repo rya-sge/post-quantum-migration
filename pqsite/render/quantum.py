@@ -40,7 +40,7 @@ def render(site: Site) -> dict[str, str]:
     sections = [
         _intro(checked, site, ctx),
         _scope_notes(quantum.get("notes", []), site, ctx),
-        _progress(quantum.get("progress", []), site, ctx),
+        _progress(quantum.get("progress", []), quantum.get("progress_notes", []), site, ctx),
         _milestones(quantum.get("milestones", []), site, ctx),
         _hardware(quantum.get("hardware", []), checked, site, ctx),
         _targets(quantum.get("targets", []), site, ctx),
@@ -83,10 +83,14 @@ def _scope_notes(notes: list[str], site: Site, ctx: PageContext) -> str:
     if not notes:
         return ""
     assumptions = ctx.link("algorithms/assumptions.html")
+    standards_dates = ctx.link("algorithms/index.html") + "#standards-dates"
     return (
         prose(notes, site, ctx)
         + f'\n<p>What each classical scheme rests on, with its published classical security levels, is on the '
         f'<a href="{assumptions}">assumptions page</a>.</p>'
+        # The standards news (HAWK's withdrawal, RFC 10024) lives in the Algorithms page's strip (pq-plan73#D56).
+        + f'\n<p>Standards news, such as a candidate withdrawn or a new RFC, is in the '
+        f'<a href="{standards_dates}">standards dates</a> of the Algorithms page.</p>'
     )
 
 
@@ -121,10 +125,10 @@ PROGRESS_FIGURES = (
 )
 
 
-def _progress(items: list[dict], site: Site, ctx: PageContext) -> str:
+def _progress(items: list[dict], caption_notes: list[str], site: Site, ctx: PageContext) -> str:
     """Demonstrated logical qubits beside those the estimates need for 256-bit elliptic curves: two bar charts, each
-    followed by a table of its figures and references, under a caption that rules out a forecast (pq-plan73#D18, #D39).
-    Left out while the data has no figures (#D38)."""
+    followed by a table of its figures and references, under a caption that rules out a forecast and the data's own
+    caption lines, `progress_notes` (pq-plan73#D18, #D39). Left out while the data has no figures (#D38)."""
     if not items:
         return ""
     parts = [
@@ -133,6 +137,8 @@ def _progress(items: list[dict], site: Site, ctx: PageContext) -> str:
         "under its own code, and a needed count is one paper's, under its own error model. "
         "Each figure has its own scale, and neither is a forecast of when a key could be broken.</p>",
     ]
+    if caption_notes:
+        parts.append(prose(caption_notes, site, ctx))
     for kind, caption, label, (detail_key, detail_heading) in PROGRESS_FIGURES:
         chosen = sorted((item for item in items if item.get("kind") == kind), key=lambda item: str(item.get("date", "")))
         if not chosen:
