@@ -12,7 +12,7 @@
       "TLS transport: a post-quantum or hybrid key exchange on the vendor's own links to the HSM or service (client connections, API endpoints, links between HSMs), each cell naming its link. It keeps that link's recorded traffic confidential, only when the client also offers it; it does not protect signatures or stored keys, and it is not counted in the row's summary."
     ]
   ],
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-17",
   "layers": [
     "keys",
     "chain-support",
@@ -1176,6 +1176,14 @@
         "CU-013",
         "CU-036",
         "CU-058"
+      ]
+    },
+    {
+      "text": "The {{xmss}} these modules offer is [[std:rfc-8391]]'s, the {{stateful-signature|stateful}} scheme NIST approved in [[std:sp-800-208]]: Utimaco names XMSS and XMSS-MT [[CU-014]] and Alibaba Cloud's beta page names XMSS ([[std:rfc-8391]]) [[CU-066]]. Ethereum's draft [[std:eip-8530]] would have {{validator|validators}} sign with leanXMSS, \"a variant of XMSS designed for Ethereum consensus\" and a different scheme [[CH-138]]. No module listed here says it signs with leanXMSS, so XMSS support alone does not let a module hold such a validator key.",
+      "refs": [
+        "CU-014",
+        "CU-066",
+        "CH-138"
       ]
     },
     {
