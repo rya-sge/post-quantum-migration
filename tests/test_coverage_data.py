@@ -118,12 +118,18 @@ def contradicted_absence_claims(files: dict[str, list[dict]]) -> tuple[int, Viol
     """
     checked = 0
     violations: Violations = []
-    for name, blob in files.items():
-        text = json.dumps(blob, ensure_ascii=False)
+    texts = {name: json.dumps(blob, ensure_ascii=False) for name, blob in files.items()}
+    # The union, not each file on its own (validator V1-13). The first version asked whether one file both
+    # denied and cited, and the real contradiction spanned two: the node-upgrades entry denied the
+    # announcement while the chains data cited it, so reverting both fields named only one of them, and the
+    # exact repeat -- the chain row corrected, its sibling entry forgotten -- passed green. A dated denial is
+    # false as soon as the site cites the thing anywhere, whatever file the citation sits in.
+    cited_anywhere = any(ANNOUNCED.search(text) for text in texts.values())
+    for name, text in texts.items():
         checked += 1
         denies = ABSENCE_CLAIM.findall(text)
-        if denies and ANNOUNCED.search(text):
-            violations.append(f"{name}: says {denies[0]!r} while the same file cites the announcement")
+        if denies and cited_anywhere:
+            violations.append(f"{name}: says {denies[0]!r} while the site cites the announcement")
     return checked, violations
 
 
@@ -217,4 +223,15 @@ class ContradictedAbsenceTest(RuleCase):
         broken = {"chains.json": {"entries": [{"layers": {"accounts": {
             "text": "Zcash announced it activated [[CH-914]]"}},
             "milestone": {"text": "the chain passed the height; no announcement of the activation found when checked"}}]}}
-        self.assertRuleFails(contradicted_absence_claims(broken), "while the same file cites the announcement")
+        self.assertRuleFails(contradicted_absence_claims(broken), "while the site cites the announcement")
+
+    def test_the_rule_catches_a_denial_in_another_file_than_the_citation(self):
+        """V1-13: the shape the first version waved through, with the citation in a different file.
+
+        One field corrected and its sibling in another file forgotten is V1-11's own shape, and a per-file
+        reading calls it clean: the forgotten file denies without citing, so nothing inside it contradicts.
+        The validator built this exact state and the rule was green on it."""
+        split = {"chains.json": {"entries": [{"layers": {"accounts": {"text": "announced [[CH-914]]"}}}]},
+                 "node-upgrades/l1.json": [{"enables": "past that height, with no announcement of the "
+                                                       "activation published when this was checked."}]}
+        self.assertRuleFails(contradicted_absence_claims(split), "node-upgrades/l1.json")
