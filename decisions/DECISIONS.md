@@ -226,7 +226,7 @@ Each entry says who decided:
   - [D214 — Crossmint's Stellar signers are Live, and three smart-wallet rows name their scheme (2026-12-17)](#d214--crossmints-stellar-signers-are-live-and-three-smart-wallet-rows-name-their-scheme-2026-12-17)
   - [D215 — The wallet news refresh of 17 December 2026, and what a "nothing found" sentence must say (2026-12-17)](#d215--the-wallet-news-refresh-of-17-december-2026-and-what-a-nothing-found-sentence-must-say-2026-12-17)
   - [D216 — Claims left out of the wallet rows, and why (2026-12-17)](#d216--claims-left-out-of-the-wallet-rows-and-why-2026-12-17)
-  - [D217 — The channel layer turns on whether a key exchange exists, not on whether the device is air-gapped (2026-12-17)](#d217--the-channel-layer-turns-on-whether-a-key-exchange-exists-not-on-whether-the-device-is-air-gapped-2026-12-17)
+  - [D219 — The channel layer turns on whether a key exchange exists, not on whether the device is air-gapped (2026-12-17)](#d219--the-channel-layer-turns-on-whether-a-key-exchange-exists-not-on-whether-the-device-is-air-gapped-2026-12-17)
 
 <!-- /toc -->
 
@@ -1826,7 +1826,7 @@ Each entry says who decided:
 - **Status:** three reference dates could not be settled and are a follow-up, not a guess: a Blockstream quarterly update cited with a year only, and two release pages that show day and month without a year.
 - **Decided by:** assistant, under the project's source policy, reviewed in the run.
 
-### D217 — The channel layer turns on whether a key exchange exists, not on whether the device is air-gapped (2026-12-17)
+### D219 — The channel layer turns on whether a key exchange exists, not on whether the device is air-gapped (2026-12-17)
 
 - **Decision:** a hardware wallet's channel cell is set by one question: does a key exchange exist on this device?
   - **It exists, it is classical, and nothing is published about replacing it: None.** There is a real thing to plan, and no plan was found.
