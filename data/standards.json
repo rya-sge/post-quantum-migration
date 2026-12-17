@@ -382,5 +382,11 @@
     "name": "SIMD-0759",
     "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
     "body": "Solana"
+  },
+  {
+    "id": "simd-0772",
+    "name": "SIMD-0772",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
+    "body": "Solana"
   }
 ]

@@ -677,7 +677,7 @@
           "refs": ["CH-860", "CH-861"]
         },
         {
-          "text": "Update of 17 Dec 2026 (on X): Anza says the timeline for post-quantum transaction signing on mainnet moves from March to Feb 2027, superseding the 14 Dec update above: 8,192-byte transactions ([[std:simd-0742]]) in Jan, then 12 kB transactions, post-quantum signatures starting with {{ml-dsa|ML-DSA-44}}, and post-quantum finality and consensus safety, the last three all in Feb [[CH-916]]. Anza names a further proposal for that last step, which this site has not read and does not identify here [[CH-916]]. [[std:simd-0742]], the one proposal the announcement names that this site holds, is still marked Draft and has no feature key assigned, so a January mainnet date rests on a proposal that is not yet accepted",
+          "text": "Update of 17 Dec 2026 (on X): Anza says the timeline for post-quantum transaction signing on mainnet moves from March to Feb 2027, superseding the 14 Dec update above: 8,192-byte transactions ([[std:simd-0742]]) in Jan, then 12 kB transactions, post-quantum signatures starting with {{ml-dsa|ML-DSA-44}}, and post-quantum finality and consensus safety, the last three all in Feb [[CH-916]]. Anza names [[std:simd-0772]] for that last step; this site has not read that proposal and reports only that Anza names it [[CH-916]]. [[std:simd-0742]], the one proposal the announcement names that this site holds, is still marked Draft and has no feature key assigned, so a January mainnet date rests on a proposal that is not yet accepted",
           "refs": ["CH-916"]
         },
         {
