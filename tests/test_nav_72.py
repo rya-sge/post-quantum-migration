@@ -231,7 +231,8 @@ def table_rows(home_html: str) -> list[dict]:
         if 'class="muted">data coming' in cells:
             rows.append({"href": href, "label": label, "counts": None})
             continue
-        entries = re.match(r"<td>(\d+)(?: <span class=\"muted\">\((\d+) not recorded\)</span>)?</td>", cells)
+        # the entries cell carries the data-label its phone card needs (pq-plan73#D47), as the level cells below do
+        entries = re.match(r"<td[^>]*>(\d+)(?: <span class=\"muted\">\((\d+) not recorded\)</span>)?</td>", cells)
         levels = re.findall(r'<td[^>]*aria-label="(\d+) ([^"]+)">(?:<strong>)?(\d+)(?:</strong>)?</td>', cells)
         counts = {}
         for labelled, word, shown in levels:

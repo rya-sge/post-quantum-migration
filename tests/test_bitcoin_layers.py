@@ -55,7 +55,8 @@ class BitcoinLayersPageTest(unittest.TestCase):
 
     def test_counted_on_the_home_page(self):
         overview = home.render(self.site)["index.html"]
-        row = re.search(rf'<tr><th scope="row"><a href="{PAGE}">[^<]*</a></th><td>(\d+)', overview)
+        # the entries cell carries the data-label its phone card needs (pq-plan73#D47)
+        row = re.search(rf'<tr><th scope="row"><a href="{PAGE}">[^<]*</a></th><td[^>]*>(\d+)', overview)
         self.assertIsNotNone(row, "no overview row for the page")
         self.assertEqual(int(row.group(1)), len(self.data["entries"]))
         self.assertEqual(len(self.data["entries"]), 4)

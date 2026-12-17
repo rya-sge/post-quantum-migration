@@ -242,7 +242,8 @@ class RowCountsTest(unittest.TestCase):
         for category_id, count in self.data_counts.items():
             with self.subTest(category=category_id):
                 cells = re.findall(
-                    rf'<tr><th scope="row"><a href="{re.escape(category_id)}\.html">[^<]+</a>(?:: [a-z ]+)?</th><td>(\d+)',
+                    # the entries cell carries the data-label its phone card needs (pq-plan73#D47)
+                    rf'<tr><th scope="row"><a href="{re.escape(category_id)}\.html">[^<]+</a>(?:: [a-z ]+)?</th><td[^>]*>(\d+)',
                     self.home,
                 )
                 self.assertTrue(cells, category_id)
