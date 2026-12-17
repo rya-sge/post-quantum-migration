@@ -288,7 +288,8 @@ class ActivationWitnessTest(RuleCase):
         self.assertRuleHolds(activation_has_a_witness(site().node_upgrades, site().refs))
 
     def test_the_rule_catches_an_activation_sourced_only_to_a_plan(self):
-        """The rule itself runs whatever the data says, so the guard is live even while the test above is skipped."""
+        """The rule against the shape that failed: an activation sourced only to a plan written before it. The test
+        above passes because the data is right, this one because the rule is."""
         groups = {"l1": [{"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
                           "date": "2026-12-15", "status": "activated", "enables": "x", "refs": ["NL-999"]}]}
         _, violations = activation_has_a_witness(groups, {"NL-999": {"date": "2026-12-08"}})
