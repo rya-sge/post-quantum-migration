@@ -247,7 +247,7 @@
     "title": "BIP-340: Schnorr Signatures for secp256k1",
     "publisher": "Bitcoin BIPs repository",
     "date": "2020-01-19",
-    "url": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
+    "url": "https://github.com/bitcoin/bips/blob/2885f13d3f37/bip-0340.mediawiki",
     "kind": "official",
     "accessed": "2026-12-09"
   },
@@ -1005,7 +1005,7 @@
     "title": "BIP-137: Signatures of Messages using Private Keys (public keys, compressed and uncompressed)",
     "publisher": "Bitcoin Improvement Proposals",
     "date": "",
-    "url": "https://github.com/bitcoin/bips/blob/master/bip-0137.mediawiki",
+    "url": "https://github.com/bitcoin/bips/blob/24e96e870fff/bip-0137.mediawiki",
     "kind": "official",
     "accessed": "2026-12-13"
   },
@@ -1014,7 +1014,7 @@
     "title": "BIP-66: Strict DER signatures",
     "publisher": "Bitcoin Improvement Proposals",
     "date": "",
-    "url": "https://github.com/bitcoin/bips/blob/master/bip-0066.mediawiki",
+    "url": "https://github.com/bitcoin/bips/blob/24e96e870fff/bip-0066.mediawiki",
     "kind": "official",
     "accessed": "2026-12-13"
   },
@@ -1050,7 +1050,7 @@
     "title": "Elliptic Curve Discrete Logarithms in L[1/2] Time (Zhang), research preprint, primarily AI-generated",
     "publisher": "Kaiyi Zhang (Tsinghua University), kzoacn/math",
     "date": "2026-12-16",
-    "url": "https://github.com/kzoacn/math/tree/ec-dlog-sqrt12-v1/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
+    "url": "https://github.com/kzoacn/math/tree/90fe9f2b74a8/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
     "kind": "paper",
     "accessed": "2026-12-16"
   },

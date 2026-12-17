@@ -193,7 +193,7 @@
     "title": "AIP-137: post-quantum Aptos accounts via SLH-DSA-SHA2-128s",
     "publisher": "Aptos Foundation",
     "date": "",
-    "url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
+    "url": "https://github.com/aptos-foundation/AIPs/blob/1b07e9943b91/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
     "kind": "official",
     "accessed": "2026-12-09"
   },
@@ -643,7 +643,7 @@
     "title": "BIP-360: Pay-to-Merkle-Root",
     "publisher": "Bitcoin BIPs repository",
     "date": "",
-    "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+    "url": "https://github.com/bitcoin/bips/blob/59520473c15b/bip-0360.mediawiki",
     "kind": "official",
     "accessed": "2026-12-09"
   },
@@ -652,7 +652,7 @@
     "title": "BIP-361: sunset of legacy signatures",
     "publisher": "Bitcoin BIPs repository",
     "date": "",
-    "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+    "url": "https://github.com/bitcoin/bips/blob/da7cc678d522/bip-0361.mediawiki",
     "kind": "official",
     "accessed": "2026-12-09"
   },
@@ -688,7 +688,7 @@
     "title": "CPS-0030: quantum-secure settlement layer",
     "publisher": "Cardano Foundation (CIP repository)",
     "date": "2026-04",
-    "url": "https://github.com/cardano-foundation/CIPs/blob/master/CPS-0030/README.md",
+    "url": "https://github.com/cardano-foundation/CIPs/blob/eb4510345f0c/CPS-0030/README.md",
     "kind": "official",
     "accessed": "2026-12-09"
   },
@@ -724,7 +724,7 @@
     "title": "CPS-0027: approaches to post-quantum signatures",
     "publisher": "Cardano Foundation (CIP repository)",
     "date": "2026-01",
-    "url": "https://github.com/cardano-foundation/CIPs/blob/master/CPS-0027/README.md",
+    "url": "https://github.com/cardano-foundation/CIPs/blob/6021670d2a27/CPS-0027/README.md",
     "kind": "official",
     "accessed": "2026-12-09"
   },
@@ -1336,7 +1336,7 @@
     "title": "BIP-341: Taproot: SegWit version 1 spending rules",
     "publisher": "Bitcoin Improvement Proposals",
     "date": "2020-01-19",
-    "url": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
+    "url": "https://github.com/bitcoin/bips/blob/24e96e870fff/bip-0341.mediawiki",
     "kind": "official",
     "accessed": "2026-12-11"
   },

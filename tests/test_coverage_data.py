@@ -75,14 +75,19 @@ def reference_prefixes(files: dict[str, list[dict]]) -> tuple[int, Violations]:
 
 
 def pinned_code_links(files: dict[str, list[dict]]) -> tuple[int, Violations]:
-    """D19: a `code` reference that links a GitHub file or folder names a commit (7 to 40 hex digits), never a
+    """D19: a reference that links a GitHub file or folder names a commit (7 to 40 hex digits), never a
     branch such as main, master, dev, develop, HEAD or a release branch. A tag is refused too: D18 asks for the
-    pinned commit that was read, and a tag can be moved."""
+    pinned commit that was read, and a tag can be moved.
+
+    Every kind is held to this, not only `kind: "code"`. The narrower filter let a specification link slip: on
+    2026-12-17 BEP-736 (`kind: "official"`, linked on `master`) was revised the same day the hard fork was
+    announced, changing ML-DSA-44 to ML-DSA-65, so the row's parameter and "the spec" disagreed under one URL.
+    A document that moves is the ordinary case for a living specification, not the exception."""
     checked, bad = 0, []
     for name, refs in files.items():
         for ref in refs:
             match = GITHUB_LINK.match(ref.get("url", ""))
-            if ref.get("kind") != "code" or not match:
+            if not match:
                 continue
             checked += 1
             if not COMMIT.match(match.group(1)):
@@ -159,13 +164,15 @@ class PinnedCodeLinkTest(RuleCase):
             {"id": "CH-5", "kind": "code", "url": "https://github.com/o/r/blob/HEAD/a.go"},
             {"id": "CH-6", "kind": "code", "url": "https://github.com/o/r/blob/0123abc/a.go#L1-L2"},
             {"id": "CH-7", "kind": "code", "url": "https://github.com/o/r/blob/" + "a" * 40 + "/a.go"},
+            # not `kind: "code"`, and held to the rule all the same: this is the shape that slipped, a
+            # specification linked on a branch that was revised under the URL (BEP-736, 2026-12-17)
             {"id": "CH-8", "kind": "official", "url": "https://github.com/o/r/blob/master/BIP.md"},
             {"id": "CH-9", "kind": "code", "url": "https://gitlab.com/o/r/-/blob/main/a.go"},
         ]}
         checked, violations = pinned_code_links(files)
-        self.assertEqual(checked, 7)
+        self.assertEqual(checked, 8)
         flagged = sorted(violation.split(":")[0].split("#")[1] for violation in violations)
-        self.assertEqual(flagged, ["CH-1", "CH-2", "CH-3", "CH-4", "CH-5"])
+        self.assertEqual(flagged, ["CH-1", "CH-2", "CH-3", "CH-4", "CH-5", "CH-8"])
         self.assertRuleFails((checked, violations), "https://github.com/o/r/blob/main/README.md is on 'main'")
 
 
