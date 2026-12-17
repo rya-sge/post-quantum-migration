@@ -223,6 +223,9 @@ Each entry says who decided:
   - [D183 — Validator findings for plan #72, partly applied (2026-12-15)](#d183--validator-findings-for-plan-72-partly-applied-2026-12-15)
   - [D184 — The decision log's contents list is regenerated after each entry (2026-12-15)](#d184--the-decision-logs-contents-list-is-regenerated-after-each-entry-2026-12-15)
   - [D213 — The AI-language check over the published prose, partly applied (2026-12-17)](#d213--the-ai-language-check-over-the-published-prose-partly-applied-2026-12-17)
+  - [D214 — Crossmint's Stellar signers are Live, and three smart-wallet rows name their scheme (2026-12-17)](#d214--crossmints-stellar-signers-are-live-and-three-smart-wallet-rows-name-their-scheme-2026-12-17)
+  - [D215 — The wallet news refresh of 17 December 2026, and what a "nothing found" sentence must say (2026-12-17)](#d215--the-wallet-news-refresh-of-17-december-2026-and-what-a-nothing-found-sentence-must-say-2026-12-17)
+  - [D216 — Claims left out of the wallet rows, and why (2026-12-17)](#d216--claims-left-out-of-the-wallet-rows-and-why-2026-12-17)
 
 <!-- /toc -->
 
@@ -1773,9 +1776,50 @@ Each entry says who decided:
   - Rewritten on the About page: "a cell short enough to read at a glance" became "a cell that is already short". The condition the sentence states is shortness either way.
   - Rewritten in the Learn lesson on hybrids and agility: "whether a hybrid really mixes different assumptions" lost *really*. Deleting the word costs the sentence no fact.
   - Rewritten in the Node upgrades intro: "a chain sits where its own newest entry puts it" became "chains are ordered by their own newest entry". The ordering rule is now named instead of implied, and the consequence the sentence already gave is unchanged.
-  - Kept: enumerations in parentheses and the paragraphs holding them, on 13 and 5 pages. They name schemes, chains, products and certificate numbers, which is the content this site carries; the three-sentence rule is enforced separately by a test.
-  - Kept: the dash in the Privacy protocols intro, because it is inside a quotation from Ethereum Research. Quoted text is not rewritten.
-  - Kept: "for instance" in the Learn lesson on separate dependencies, because it introduces a named issuer, a named product and a citation.
+  - Rewritten in the Learn lesson on separate dependencies: "The same applies to issuers that move their own tokens across chains" now names what applies, the dependence on a classical committee, instead of pointing back at the previous paragraph.
+  - Rewritten where a parenthesis carried a whole clause rather than a gloss: three in the Mosca inequality entry, two criteria in the About page's level list, the provider-page list, the P-384 and P-521 entry's qubit estimate, the commercial-cryptography candidate counts, and the physical-model list in the Quantum computers page. Each became a sentence or a colon, and the facts are unchanged.
+  - Kept: the dash in the Privacy protocols intro, because it is inside a quotation from Ethereum Research. Quoted text is not rewritten, and the next run will flag it again.
+  - Kept: acronym glosses, code-shaped brackets such as `isValidSignature(hash, signature)` and `(0x1626ba7e)`, and the CMVP certificate numbers. These read as the check's false positives: the bracket is the notation, not padding.
 - **Why:** the rewrite must not add or weaken a claim, so a candidate is fixed only when the wording, and not the fact, is what the check is objecting to. The prose covered was the seven Learn lessons, the Quantum computers page, About, Gaps, Guidance, Privacy, Terms of use, the Node upgrades intro, the glossary and all twenty category intros.
-- **Alternatives considered:** rewriting the parenthesised enumerations into sentences or bullets, which would have cost precision or repeated the three-sentence test's work; recording each kept candidate in the checking tool's own ledger, which is keyed to temporary file names and would not have survived the run.
+- **Alternatives considered:** keeping every parenthesis on the ground that this site's register is enumerative, which left clauses hidden in brackets that a sentence carries better; recording each kept candidate in the checking tool's own ledger, which is keyed to temporary file names and would not have survived the run.
+- **Status:** two gaps in the check itself are recorded as follow-ups, not closed here: the density script skips lines that begin with a dash, so the three-sentence rule never reached the cross-category gaps, the guidance rows or the bulleted glossary blocks; and the per-category gap texts were never extracted at all.
 - **Decided by:** the maintainer asked for the pass at the end of plan #73; which candidates to fix and which to keep is an assistant judgement under that request.
+
+### D214 — Crossmint's Stellar signers are Live, and three smart-wallet rows name their scheme (2026-12-17)
+
+- **Decision:** the smart-wallet news refresh of 17 December 2026 changed one level and three claims.
+  - **Crossmint Wallets: None of the "planned" wording survives — the row moves to Live (announced).** Crossmint states post-quantum signers "are available today" on Stellar, and the one mainnet transaction it cites was read back from Stellar's public-network Horizon as successful, at ledger 66014594 on 15 December 2026.
+  - **Not In production, and not Partly live.** D62 asks for proof of use beyond the provider's own announcement, and a single cited transaction with no volume claim does not show use; Crossmint's own announcement calls the client's work a test of "post-quantum ready technology". D80 asks for real use, which the same reasoning rules out.
+  - **Safe keeps Planned, but no longer "no scheme is named".** A leanSPHINCS verifier, an ERC-1271 signer and a signer factory are merged into Safe's own contracts repository, and the version is bumped to 1.6.0; the latest tag and release are still v1.5.0 of 3 July 2025, so nothing has shipped.
+  - **Ambire keeps Planned, and names leanSPHINCS** in its own post of 14 December 2026. Its "early 2027" date is for the first batch of the Ice device, so it stays in the row text and is not a milestone, under D70.
+  - **Kohaku, the OpenZeppelin Starknet verifiers and Coinbase Smart Wallet do not move.** Everything published after their dates is third-party, with no reply from the maintainers.
+  - **The category's gas sentence was wrong as written.** It gave 1.7M to 8.4M gas as the cost of verifying "one post-quantum signature"; that range is the Kohaku account's measurement of lattice schemes. The sentence now says lattice, and Safe's own measurement of about 250k gas for a leanSPHINCS verification is given beside it.
+- **Why:** each change is taken from the project's own repository, documentation, blog or forum, and the one level change is the only claim an independent read could confirm. The gas correction follows from comparing the two projects' own numbers: the old sentence was true of what Kohaku measured and false as the general claim it appeared to make.
+- **Alternatives considered:** In production for Crossmint, rejected for want of cited use; a dates-to-watch entry for Ambire's "early 2027", rejected because a company target for a device is not a post-quantum commitment.
+- **Decided by:** the maintainer asked for the refresh at the end of plan #73; the levels follow the published ladder, and the Crossmint call was reviewed in the run before it was applied.
+
+### D215 — The wallet news refresh of 17 December 2026, and what a "nothing found" sentence must say (2026-12-17)
+
+- **Decision:** the refresh asked for at the end of plan #73 ran over Software wallets, Hardware wallets and Smart wallets. Six levels changed, all from the projects' own sources.
+  - **Coldcard, coin keys: None to Research.** Coinkite published signing benchmarks on 8 December 2026 and bounded them itself: "experimental work, not released COLDCARD firmware", and "normal release firmware excludes it completely".
+  - **Tangem, coin keys: None to Planned.** A leanSPHINCS co-signature was demonstrated on Ethereum mainnet on 10 December 2026, and Tangem wrote six days later that "post-quantum signing is not yet live for users", with no release date. One demonstration is not real use, so Partly live was refused.
+  - **ELLIPAL, coin keys: None to Planned.** A dated roadmap on its own blog, first wave January 2027. No algorithm is named anywhere on the page, and the row says so.
+  - **Passport, coin keys: None to Research**, and the QuantumLink algorithms are now named as ML-KEM-512 and ML-DSA-44 instead of the pre-standard name the documentation uses. Foundation's own bound: the demo apps "are not for holding bitcoin".
+  - **Phantom: None to Planned**, and **Rabby: None to Research.**
+  - **Crossmint: Planned to Live**, recorded separately in [D214](#d214--crossmints-stellar-signers-are-live-and-three-smart-wallet-rows-name-their-scheme-2026-12-17).
+- **Decision, on absence claims:** a cell or milestone that reports finding nothing now names the channels that were read, because a dated "nothing found" is a claim like any other. Where a channel could not be read, the row says so rather than leaving the reader to assume it was covered.
+- **Why:** two absence claims in this data were false when written. Coldcard's row said "nothing published (searched 2026-12-09)" while Coinkite's benchmark post was dated 8 December, and Phantom's row recorded a search on 9 December, the day Phantom published its plan. The bare form hides which channels a search covered, so it cannot be checked, and a reader cannot tell a thorough search from a shallow one.
+- **Status:** only the rows whose channel coverage a scan actually recorded were reworded. Of 45 absence claims across the three categories, none named a channel before this change; the remainder are a recorded follow-up, because writing a channel list for a search nobody can produce would assert coverage that does not exist.
+- **Alternatives considered:** rewording all 45 at once, refused for the reason above; leaving the two false claims and treating the whole set as a later job, refused because they are known to be wrong today.
+- **Decided by:** the maintainer asked for the refresh and for the channel rule; which rows the rule could honestly reach is an assistant judgement, reviewed in the run.
+
+### D216 — Claims left out of the wallet rows, and why (2026-12-17)
+
+- **Decision:** several findings from the refresh were deliberately not recorded.
+  - **Unverified wording from X stays out.** Only posts read back through the official oEmbed endpoint are quoted. That keeps out a claim that a device is "the only post-quantum hardware wallet available today", which also contradicts that project's own site, and the launch posts of Q-Proof, whose account could not be confirmed from a page its author controls.
+  - **Third-party claims about a project stay out**, however plausible: a wallet named in another vendor's launch post, a hardware wallet named in an unrelated project's test, reported remarks from an interview published by a third party, and an unreviewed article page.
+  - **Two Blockstream Research items are named in the Jade row but recorded as not applying to it**, because neither the hash-based library nor the Liquid confidential-assets design mentions Jade or any device.
+  - **BitBox stays at None**, although it published a statement of intent, because it names no scheme, no date and no component; the published scale puts a statement of intent with none of those at None.
+- **Why:** the site's own source rule is that a project's status comes from the project, and the published scale decides the level. Each of these would have raised a row on evidence the row's own subject never gave.
+- **Status:** three reference dates could not be settled and are a follow-up, not a guess: a Blockstream quarterly update cited with a year only, and two release pages that show day and month without a year.
+- **Decided by:** assistant, under the project's source policy, reviewed in the run.

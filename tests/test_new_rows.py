@@ -22,7 +22,9 @@ from pqsite.render import category as category_page
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 
-HARDWARE_ROWS = ("gridplus", "ngrave", "safepal", "ellipal")
+# ELLIPAL left this set on 2026-12-17 (pq-plan74#D215): it published a dated roadmap, so its coin-keys
+# layer is no longer "none". Its two remaining "none" layers are checked by the category's own rules.
+HARDWARE_ROWS = ("gridplus", "ngrave", "safepal")
 STAKING_ROWS = ("cbeth", "wbeth", "jito", "marinade", "symbiotic", "lombard")
 # A GitHub link pinned to a full commit, with a line or a line range.
 PINNED_GITHUB = re.compile(r"^https://github\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/[^#]+#L\d+(?:-L\d+)?$")

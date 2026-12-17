@@ -7,10 +7,11 @@
     "A smart-contract wallet is an account whose rules live in a contract, so its post-quantum path differs from an ordinary wallet's.",
     "The contract decides which signatures it accepts: through a module, a signer contract ([[std:erc-1271]]) or an [[std:erc-4337]] account, it can verify a post-quantum signature on-chain before the chain itself adds one [[SA-001]] [[SA-003]].",
     "Ordinary accounts can move to such contracts without changing address: OP Stack chains plan to have accounts delegate, through [[std:eip-7702]], to smart accounts that verify post-quantum signatures instead of {{ecdsa}} [[SA-002]].",
-    "The cost is gas: without a {{precompile}}, verifying one post-quantum signature in the EVM takes millions of gas (1.7M to 8.4M in the Kohaku account's measurements) [[SA-004]].",
+    "The cost is gas, and it depends on the scheme: without a {{precompile}}, verifying one lattice signature in the EVM takes millions of gas, 1.7M to 8.4M for the schemes the Kohaku account measured [[SA-004]].",
+    "Hash-based verification is cheaper: Safe measures a transaction verifying one leanSPHINCS signature at about 250k gas, including about 5.6 KB of calldata [[SA-014]].",
     "The chain still matters: a bundler or relayer that submits the transaction signs it classically, and the chain's {{consensus|consensus}} stays classical until the chain itself migrates."
   ],
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "layers": [
     "status"
   ],
@@ -23,16 +24,20 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "7 Dec 2026: Safe says Safe Smart Account 1.6.0, \"with next-generation PQ standards\", moved forward from H2 2027 to H1 2027; no scheme is named [[SA-012]] [[SA-013]]. An owner can already be a contract that checks another signature scheme ([[std:erc-1271]]); Safe says a hybrid needs a guard or hybrid owner contract that requires both signatures [[SA-012]]. Earlier: a proof of concept by Safe Research (23 Apr 2026) [[SA-006]].",
-          "short": "Safe Smart Account 1.6.0 with post-quantum standards planned for H1 2027 (Safe's target); no scheme named.",
+          "text": "15 Dec 2026: the scheme is named. Safe merged a leanSPHINCS verifier, an [[std:erc-1271]] signer for a leanSPHINCS public key and a signer factory into its own contracts repository, and bumped the version to 1.6.0 [[SA-014]] [[SA-015]]. The verifier is vendored verbatim from Ethereum's lean-sphincs repository [[SA-014]]. Shipping is still ahead: the latest tag and release remain v1.5.0 (3 Jul 2025), and Safe's target for 1.6.0 stays H1 2027, moved forward from H2 2027 [[SA-012]] [[SA-013]]. An owner can already be a contract that checks another signature scheme ([[std:erc-1271]]); Safe says a hybrid needs a guard or hybrid owner contract that requires both signatures [[SA-012]]. Earlier: a proof of concept by Safe Research (23 Apr 2026) [[SA-006]].",
+          "short": "leanSPHINCS verifier and signer merged into Safe's contracts, 15 Dec 2026; version 1.6.0 targeted for H1 2027, unreleased.",
           "refs": [
+            "SA-014",
+            "SA-015",
             "SA-012",
             "SA-013",
             "SA-006"
           ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "hash-based-other"
+      ],
       "today": [
         "ecdsa-secp256k1"
       ],
@@ -46,9 +51,10 @@
       },
       "details": [
         {
-          "text": "A Safe already accepts contract signatures ([[std:erc-1271]]): an owner can be a contract that checks the signature by its own rules [[SA-003]]. That is the hook a post-quantum signer could use, but Safe has not yet published a post-quantum signer or module.",
+          "text": "A Safe already accepts contract signatures ([[std:erc-1271]]): an owner can be a contract that checks the signature by its own rules [[SA-003]]. That is the hook the merged leanSPHINCS signer uses [[SA-014]].",
           "refs": [
-            "SA-003"
+            "SA-003",
+            "SA-014"
           ]
         },
         {
@@ -56,9 +62,22 @@
           "refs": [
             "SA-003"
           ]
+        },
+        {
+          "text": "The signer factory deploys one signer address per public key, computable before deployment. Safe's own note warns that only signers created by the factory should be owners, because the same public key behind two signer contracts would count as two owners towards the threshold [[SA-014]].",
+          "refs": [
+            "SA-014"
+          ]
+        },
+        {
+          "text": "On Safe's own forum, the developer who merged the verifier wrote on 16 Dec 2026 that Safe is \"planning to provide a dedicated leanSPHINCS owner contract\" [[SA-016]]. That account carries no staff badge, so reading it as Safe's own statement rests on the handle matching the GitHub user who merged the contracts; the merged code is the firmer evidence.",
+          "refs": [
+            "SA-016",
+            "SA-014"
+          ]
         }
       ],
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-17"
     },
     {
       "id": "crossmint",
@@ -67,10 +86,13 @@
       "kind": "wallet-as-a-service; smart-contract wallets on EVM chains, Solana and Stellar",
       "layers": {
         "status": {
-          "level": "planned",
-          "text": "8 Dec 2026: post-quantum signers to roll out chain by chain, Stellar in December 2026, EVM chains and Solana in January 2027; the wallet address stays the same, as signers are separate from it [[SA-007]].",
-          "short": "8 Dec 2026: post-quantum signers to roll out: Stellar December 2026, EVM chains and Solana January 2027; address unchanged.",
+          "level": "live",
+          "text": "17 Dec 2026: Crossmint says post-quantum signers \"are available today for Crossmint Wallets on the Stellar network\" [[SA-017]]. The signer's own key can be an {{ml-dsa}} key (FIPS 204) in place of a P-256 key, on Stellar only [[SA-018]]. One mainnet transaction by MoneyGram is cited and reads as successful on 15 Dec 2026 [[SA-017]] [[SA-019]], but Crossmint's own words call it a test of \"post-quantum ready technology\", and no volume is claimed, so this is availability rather than use in production. The wallet address stays the same, as signers are separate from it [[SA-007]].",
+          "short": "Post-quantum signers available on Stellar, 17 Dec 2026, with an ML-DSA device key; one cited mainnet transaction, called a test.",
           "refs": [
+            "SA-017",
+            "SA-018",
+            "SA-019",
             "SA-007"
           ]
         }
@@ -79,19 +101,22 @@
       "today": [],
       "uses": [
         {
-          "scheme": "not named",
-          "params": "Post-quantum signers: algorithm not chosen",
+          "scheme": "ml-dsa",
+          "params": "ML-DSA (FIPS 204) device signer key, Stellar only, on devices whose secure hardware supports it",
           "purpose": "transaction signing",
-          "status": "planned",
+          "status": "live",
           "refs": [
-            "SA-007"
+            "SA-017",
+            "SA-018"
           ]
         }
       ],
       "milestone": {
-        "text": "December 2026 for Stellar, January 2027 for EVM chains and Solana; \"timelines are directional\" [[SA-007]]",
-        "date": "2026-12",
+        "text": "Q1 2027 for EVM chains and Solana, widened from the January 2027 Crossmint gave on 8 Dec 2026 [[SA-007]] [[SA-018]]; Stellar's own classic accounts are a \"Stage 2\" step, also Q1 2027 [[SA-017]]",
+        "date": "2027-03",
         "refs": [
+          "SA-018",
+          "SA-017",
           "SA-007"
         ]
       },
@@ -109,13 +134,26 @@
           ]
         },
         {
-          "text": "The plan names {{ml-dsa}} and Falcon only as what each chain can verify today (Stellar smart contracts verify ML-DSA; Solana has Falcon and ML-DSA implementations for on-chain programs), not as the algorithm of Crossmint's signers [[SA-007]].",
+          "text": "The 8 Dec 2026 plan named {{ml-dsa}} and Falcon only as what each chain can verify (Stellar smart contracts verify ML-DSA; Solana has Falcon and ML-DSA implementations for on-chain programs) [[SA-007]]. Crossmint's documentation now names ML-DSA as the device signer's own key type as well [[SA-018]].",
           "refs": [
-            "SA-007"
+            "SA-007",
+            "SA-018"
+          ]
+        },
+        {
+          "text": "The ML-DSA path depends on the device: Crossmint's documentation gives iOS 26 or later with the Secure Enclave, Android 17 or later where the hardware Keystore supports ML-DSA, and Chrome 155 or later [[SA-018]]. Every other device gets a P-256 key, including all browsers on iOS, and Crossmint says a post-quantum fallback for them \"is in development\" [[SA-018]].",
+          "refs": [
+            "SA-018"
+          ]
+        },
+        {
+          "text": "Crossmint calls itself \"the first wallet-as-a-service provider to support post-quantum signers on Stellar\" [[SA-017]]. That is the company's own claim, and this site records no comparison that confirms it.",
+          "refs": [
+            "SA-017"
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-17"
     },
     {
       "id": "ambire",
@@ -128,22 +166,40 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "30 Oct 2026: Ambire Ice is \"prepared for a future integration of post-quantum signing through an additional Safe owner, as soon as chains support it\", without changing the account address [[SA-008]]. Committed: the mechanism (an additional Safe owner); not a scheme or a date.",
-          "short": "30 Oct 2026: Ambire Ice prepared for future post-quantum signing via an additional Safe owner; no scheme or date.",
+          "text": "14 Dec 2026: Ambire names the scheme. \"Going quantum-safe means adding a post-quantum key as a new owner\", and \"combined with leanSPHINCS, the hash-based scheme for user accounts, you'll be able to move to a quantum-safe key\" [[SA-020]]. Ambire says Ice \"will ship post-quantum signer support for Safe as soon as the device starts rolling out\", and expects \"to ship the first batch in early 2027\" [[SA-020]]. For the wallet itself it gives no date, only \"as soon as they're ready\" [[SA-020]]. Earlier: Ice was \"prepared for a future integration of post-quantum signing through an additional Safe owner\", without changing the account address [[SA-008]].",
+          "short": "14 Dec 2026: Ambire names leanSPHINCS and ties signer support to the Ice device's first batch, expected early 2027.",
           "refs": [
+            "SA-020",
             "SA-008"
           ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "hash-based-other"
+      ],
       "today": [],
-      "params": "No post-quantum scheme named.",
+      "params": "leanSPHINCS named for the post-quantum owner key; no parameter set given.",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
-        "refs": []
+        "text": "No dated post-quantum milestone for the wallet found on Ambire's blog (searched 2026-12-17); Ambire's X account was not read. The \"early 2027\" date Ambire gives is for the first batch of the Ice device, not for post-quantum signing [[SA-020]]",
+        "refs": [
+          "SA-020"
+        ]
       },
-      "details": [],
-      "as_of": "2026-12-11"
+      "details": [
+        {
+          "text": "For an ordinary account Ambire describes the move through frame transactions ([[std:eip-8141]]) together with [[std:eip-8151]] [[SA-020]].",
+          "refs": [
+            "SA-020"
+          ]
+        },
+        {
+          "text": "Ambire writes that the Ethereum Foundation \"has made this its top priority and is targeting the Hegot\u00e1 upgrade in Q1 2027\" [[SA-020]]. That is the Foundation's target as Ambire reports it, not a commitment by Ambire.",
+          "refs": [
+            "SA-020"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17"
     },
     {
       "id": "kohaku-pq-account",

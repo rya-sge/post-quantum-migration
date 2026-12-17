@@ -4,7 +4,7 @@
   "nav_line": "Software wallets, and whether each can create, back up and sign new keys.",
   "provider": true,
   "intro": "A chain can accept post-quantum signatures and still leave its users exposed until their wallet can create, back up and sign with the new keys. Wallets also decide how users move funds from exposed keys, and whether an address can be kept through the upgrade. Each wallet therefore has its own post-quantum timeline, separate from the chains it supports [[SW-006]].",
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-17",
   "layers": [
     "status"
   ],
@@ -20,10 +20,12 @@
       "layers": {
         "status": {
           "level": "research",
-          "text": "No published post-quantum plan or release; only an experimental proof of concept, not intended for merging, opened on 7 Dec 2026 [[SW-001]] (searched 2026-12-09)",
+          "text": "A commitment is published, but no product release. On 11 Dec 2026 MetaMask's chairman and chief executive wrote that \"over the coming months we will publish MetaMask's PQAI security roadmap\", and that \"users should not have to change how they use MetaMask; the necessary upgrades should happen under the covers\" [[SW-037]]. That is a first-person essay, not a product announcement: no MetaMask date, no shipped feature [[SW-037]]. The only code is an experimental proof of concept, \"not intended for review or merging\", still an open draft on 15 Dec 2026 [[SW-001]].",
           "refs": [
+            "SW-037",
             "SW-001"
-          ]
+          ],
+          "short": "11 Dec 2026: a published commitment to a roadmap \"over the coming months\"; only an experimental proof of concept."
         }
       },
       "schemes": [
@@ -34,8 +36,10 @@
       "today": [],
       "uses": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
-        "refs": []
+        "text": "No dated milestone published; MetaMask says a roadmap will come \"over the coming months\" [[SW-037]]",
+        "refs": [
+          "SW-037"
+        ]
       },
       "details": [
         {
@@ -54,7 +58,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-17"
     },
     {
       "id": "phantom",
@@ -66,16 +70,23 @@
       "kind": "browser extension and mobile wallet (Solana, EVM, Bitcoin)",
       "layers": {
         "status": {
-          "level": "none",
-          "text": "No post-quantum plan published by Phantom (searched 2026-12-09)",
-          "refs": []
+          "level": "planned",
+          "text": "9 Dec 2026: Phantom published a plan. \"The first step, targeted for March 31, 2027, lets every wallet add post-quantum backup keys to its existing address\", and \"the full network upgrade is targeted for the end of 2027\" [[SW-038]]. The page names no post-quantum signature scheme. Phantom also says about 90% of requests to its own services already use a post-quantum key exchange, which is transport and not transaction signing [[SW-038]].",
+          "refs": [
+            "SW-038"
+          ],
+          "short": "9 Dec 2026: Phantom published a plan with post-quantum backup keys targeted for March 31, 2027; no scheme named."
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
-        "refs": []
+        "text": "31 Mar 2027 (Solana's network step, which Phantom says it will support): a wallet can add post-quantum backup keys to its existing address [[SW-038]] [[SW-004]]",
+        "date": "2027-03-31",
+        "refs": [
+          "SW-038",
+          "SW-004"
+        ]
       },
       "details": [
         {
@@ -83,9 +94,15 @@
           "refs": [
             "SW-004"
           ]
+        },
+        {
+          "text": "Phantom says it is \"an initial member of the Solana Post-Quantum Working Group\", and that any upgrade \"will only ever happen inside the app: we will never ask you to type your recovery phrase into a website\" [[SW-038]].",
+          "refs": [
+            "SW-038"
+          ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "trust-wallet",
@@ -98,15 +115,20 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published by Trust Wallet (searched 2026-12-09)",
-          "refs": []
+          "text": "No post-quantum plan of Trust Wallet's own found. On 14 Dec 2026 its blog published a \"Joint Statement on Post-Quantum Readiness\" whose signatories undertake to \"prepare support for new signature schemes and secure migration pathways as networks become ready\" [[SW-039]]. Trust Wallet is not among the statement's 21 named signatories, although it hosts it as a company post, and it names no scheme, date or migration path of its own [[SW-039]]. Its blog and its wallet-core repository were read; its X account was not (searched 2026-12-17)",
+          "refs": [
+            "SW-039"
+          ],
+          "short": "Hosts a 14 Dec 2026 joint statement it is not a named signatory of; no plan of its own."
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
-        "refs": []
+        "text": "No dated milestone found on Trust Wallet's blog or in its repository (searched 2026-12-17); the joint statement it hosts gives no dates [[SW-039]]",
+        "refs": [
+          "SW-039"
+        ]
       },
       "details": [
         {
@@ -116,7 +138,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "coinbase-wallet",
@@ -137,7 +159,7 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No post-quantum milestone found for the wallet itself (searched 2026-12-17: the Base blog index and its post-quantum roadmap page, which name only \"wallet providers\" and no wallet product, and the Base documentation). The project's X account was read for 16 and 17 Dec only, so a post between 9 and 15 Dec would not have been seen.",
         "refs": []
       },
       "details": [
@@ -154,7 +176,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-17",
       "see_also": [
         {
           "category": "smart-wallets",
@@ -172,19 +194,22 @@
       "kind": "browser extension and mobile EVM wallet",
       "layers": {
         "status": {
-          "level": "none",
-          "text": "No post-quantum plan published by Rabby (searched 2026-12-09)",
-          "refs": []
+          "level": "research",
+          "text": "17 Dec 2026: a \"Quantum Migration\" entry appears in Rabby's own repository, in an open draft pull request adding a Secure Terminal page [[SW-040]]. The diff adds the label, the route and an icon only, and the pull request says \"every other route shows a placeholder card for now\", so nothing is implemented behind it [[SW-040]]. No plan, scheme or date is published (searched 2026-12-17: the blog, GitHub releases and the project's X account).",
+          "refs": [
+            "SW-040"
+          ],
+          "short": "17 Dec 2026: a Quantum Migration label, route and icon in an unmerged draft; nothing implemented behind it."
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17: Rabby's repository, its releases and its X account)",
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "exodus",
@@ -204,11 +229,13 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
-        "refs": []
+        "text": "No published milestone found (searched 2026-12-17: the Exodus site, its full press-release index and its X account, whose most recent post is from 20 Nov 2026). Exodus is not among the 21 named signatories of the 14 Dec 2026 joint statement [[SW-039]].",
+        "refs": [
+          "SW-039"
+        ]
       },
       "details": [],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "pera",
@@ -278,10 +305,12 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "Sui's post-quantum page says Slush will let users upgrade to post-quantum addresses in developer mode in December 2026, with a broader release in January 2027 [[CH-761]].",
+          "text": "Sui's post-quantum page says Slush will let users upgrade to post-quantum addresses in developer mode in December 2026, with a broader release in January 2027 [[CH-761]]. As of 17 Dec 2026 Slush still says post-quantum signatures are \"live on Sui, and coming soon to Slush\", so the December 2026 developer-mode step has not been announced as released [[SW-041]].",
           "refs": [
-            "CH-761"
-          ]
+            "CH-761",
+            "SW-041"
+          ],
+          "short": "Post-quantum signatures live on Sui; Slush itself still says \"coming soon\" on 17 Dec 2026, public release planned January 2027."
         }
       },
       "schemes": [],
@@ -309,7 +338,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-17"
     },
     {
       "id": "electrum",
@@ -331,11 +360,11 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17: the Electrum 4.9.0 release notes, which contain no mention of quantum, the project's issue tracker and its X account).",
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "sparrow",
@@ -358,7 +387,7 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17: the project's releases, its issue tracker and its X account, whose most recent post is from 26 Nov 2026).",
         "refs": []
       },
       "details": [
@@ -369,7 +398,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "bitcoin-core",
@@ -391,7 +420,7 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17: the Bitcoin Core blog, the v32.2rc1 release notes, which contain no mention of quantum, and the project's X account).",
         "refs": []
       },
       "details": [
@@ -402,7 +431,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "q-proof",
@@ -424,7 +453,8 @@
         }
       },
       "schemes": [
-        "slh-dsa"
+        "slh-dsa",
+        "ml-dsa"
       ],
       "today": [
         "ecdsa-secp256k1"
@@ -441,7 +471,7 @@
         }
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-14)",
+        "text": "No published milestone found (searched 2026-12-17: the project's repository, its releases and its documentation)",
         "refs": []
       },
       "details": [
@@ -503,9 +533,21 @@
             "SW-034",
             "SW-035"
           ]
+        },
+        {
+          "text": "The claim ledger names two schemes, not one: SLH-DSA-SHA2-128f ([[std:fips-205]]) \"for new keys\", and ML-DSA-65 ([[std:fips-204]]) \"for keys made before the switch\" [[SW-035]].",
+          "refs": [
+            "SW-035"
+          ]
+        },
+        {
+          "text": "Installable phone builds are now in the repository, and the project says the app \"runs on Android and iPhone\" and \"starts on signet, Bitcoin's test network\"; an iPhone build has to be signed by the user, as there is no App Store or TestFlight release [[SW-042]].",
+          "refs": [
+            "SW-042"
+          ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-17"
     },
     {
       "id": "zengo",
@@ -525,7 +567,7 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
+        "text": "No published milestone found (searched 2026-12-17: the Zengo blog, whose most recent post is from 8 Dec 2026; the row lists no X account, so none was read).",
         "refs": []
       },
       "details": [
@@ -550,7 +592,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-17"
     }
   ],
   "gaps": [
