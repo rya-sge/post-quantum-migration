@@ -113,8 +113,9 @@ def contradicted_absence_claims(files: dict[str, list[dict]]) -> tuple[int, Viol
     had been found. Only the layer text was corrected, so chains, index, timeline and Node upgrades
     contradicted each other, and the decision log recorded a removal the data had not received. A claim that a
     search found nothing is a dated statement about the search, so it has to go when the thing is found -- in
-    every field that carries it, not the one being edited. This reads the data as text: any file whose words
-    deny an announcement while a sibling field of the same file announces it is a contradiction.
+    every field that carries it, not the one being edited. This reads the data as text: a field whose words
+    deny an announcement is a contradiction as soon as the site cites that announcement anywhere, in this
+    file or in another one. The scope matters and was wrong once: see the comment in the body.
     """
     checked = 0
     violations: Violations = []
@@ -211,9 +212,6 @@ class PinnedCodeLinkTest(RuleCase):
         self.assertRuleFails((checked, violations), "https://github.com/o/r/blob/main/README.md is on 'main'")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 class ContradictedAbsenceTest(RuleCase):
     def test_no_file_denies_an_announcement_it_also_cites(self):
         self.assertRuleHolds(contradicted_absence_claims(
@@ -235,3 +233,12 @@ class ContradictedAbsenceTest(RuleCase):
                  "node-upgrades/l1.json": [{"enables": "past that height, with no announcement of the "
                                                        "activation published when this was checked."}]}
         self.assertRuleFails(contradicted_absence_claims(split), "node-upgrades/l1.json")
+
+
+# Kept last on purpose (validator V1-14). It sat above `ContradictedAbsenceTest`, which was appended after
+# it, so `python3 -m tests.test_coverage_data` defined nothing below the block: it ran 9 tests, silently
+# dropped that class's three, and printed OK. `unittest discover` imports the module and runs them, so the
+# suite count was right and only the by-hand run was blind -- the worst shape for this rule in particular,
+# whose whole history is a check that passed in a direction nobody had tested.
+if __name__ == "__main__":
+    unittest.main()
