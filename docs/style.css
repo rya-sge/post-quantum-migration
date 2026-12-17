@@ -12,7 +12,8 @@
      plan. Inside a band the levels share the colour and differ by shape, word and border (production 2px; testing and
      research dashed). Hues as before (D14: told apart under deuteranopia), except that the light planned band leans
      violet so that it and the in-use band stay apart under tritanopia too (pq-readability-hw-staking, the O-review
-     pick: delta E 13.9, was 8.0); text at least 4.5:1 on its band. */
+     pick: delta E 13.9, was 8.0), and the dark planned band leans violet for the same reason (pq-plan73#D46: delta E
+     15.5, was 10.0); text at least 4.5:1 on its band. */
   --band-in-use-bg: #bde5c6;   --band-in-use-fg: #0f5223;
   --band-testing-bg: #ffe9a3;  --band-testing-fg: #5c4600;
   --band-planned-bg: #d2cffa;  --band-planned-fg: #24518f;
@@ -44,7 +45,7 @@
     --panel: #1f2228;
     --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
     --band-testing-bg: #4d3f0a;  --band-testing-fg: #ffe28a;
-    --band-planned-bg: #173d6b;  --band-planned-fg: #a9cdf5;
+    --band-planned-bg: #2a2f6e;  --band-planned-fg: #a9cdf5;
     --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
     --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
     --chart-neutral: #a2a8b2;
@@ -62,7 +63,7 @@
   --panel: #1f2228;
   --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
   --band-testing-bg: #4d3f0a;  --band-testing-fg: #ffe28a;
-  --band-planned-bg: #173d6b;  --band-planned-fg: #a9cdf5;
+  --band-planned-bg: #2a2f6e;  --band-planned-fg: #a9cdf5;
   --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
   --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
   --chart-neutral: #a2a8b2;
@@ -104,23 +105,49 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .logo { width: 32px; height: 32px; border-radius: 50%; }
 .brand { font-weight: 700; font-size: 1.15rem; color: var(--fg); text-decoration: none; }
 .subtitle { margin: 0; font-size: 0.85rem; color: var(--muted); }
-.site-header nav ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-.status-nav { font-size: 0.9rem; }
 .site-header a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
+.site-header [aria-current="true"] { font-weight: 700; }
 /* The theme menu, added by theme.js (absent without JavaScript). */
 .theme-switch { margin-left: auto; display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
 .theme-switch select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.3rem; }
-/* T5: the Categories menu, the breadcrumb, "In this section" and the home table's sections (pq-readability-nav#D7, #D8).
-   The open menu stays in the header flow and pushes the page down, never over it (log D150). */
-.status-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-top: 0.4rem; }
-.site-header .status-nav > ul { margin: 0; }
-.cat-menu summary { cursor: pointer; color: var(--link); font-weight: 600; }
-.cat-menu summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-.cat-menu[open] { flex: 1 1 100%; }
-.cat-menu-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.5rem 1.5rem; margin: 0.4rem 0 0.2rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg); }
-.cat-menu-head { margin: 0 0 0.2rem; font-weight: 700; color: var(--muted); font-size: 0.85rem; }
-.site-header .cat-menu ul { display: block; margin: 0; }
-.cat-menu li { margin: 0.15rem 0; }
+/* T13: the header navigation (pq-plan73#D59-D62, #D82), replacing the Categories menu of pq-readability-nav#D7.
+   One bar: Status, a tab per section, Guidance and Timeline, the Learn and About menus, Search. Every tab is a
+   native <details>, so the bar works with no script; an open panel stays in the flow and pushes the page down,
+   never over it (log D150), which is also why site.js does not close a menu when focus moves to another tab. */
+.site-nav { margin-top: 0.4rem; font-size: 0.9rem; }
+.nav-fold-tab { cursor: pointer; color: var(--link); font-weight: 600; padding: 0.2rem 0; }
+.nav-fold-tab:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.site-header .nav-items { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.nav-menu > summary { cursor: pointer; color: var(--link); font-weight: 600; }
+.nav-menu > summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+/* An open panel takes the whole row, so it reads as a panel under the bar and not as a squeezed column. */
+.nav-items > .nav-item:has(> .nav-menu[open]) { flex: 1 1 100%; }
+.nav-panel { margin: 0.4rem 0 0.2rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg); }
+.site-header .nav-panel ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.4rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.nav-panel li { margin: 0; }
+.nav-panel a { display: inline-block; min-height: 24px; line-height: 24px; }
+/* The description sits outside its link, so the link's name stays the page's name (pq-plan73#D82). */
+.nav-line { display: block; color: var(--muted); font-size: 0.85em; line-height: 1.35; }
+
+/* From the phone breakpoint up the "Menu" fold is only a wrapper: its summary is hidden and its content always
+   shown (menu-library-test.md). A browser without ::details-content shows a working "Menu" disclosure instead. */
+@media (min-width: 40.0625rem) {
+  @supports selector(::details-content) {
+    .nav-fold::details-content { content-visibility: visible; }
+    .nav-fold > .nav-fold-tab { display: none; }
+  }
+}
+
+/* T13: the "On this page" list (pq-plan73#D82), a closed fold the build writes on the long pages. The 24 px line
+   box is what cleared axe's target-size finding on the links of the menu test's own contents list. */
+.page-toc { margin: 0 0 1.2rem; }
+.page-toc summary { cursor: pointer; color: var(--link); font-weight: 600; }
+.page-toc summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.page-toc ol { margin: 0.4rem 0 0; padding-left: 1.5rem; }
+.page-toc li { margin: 0.1rem 0; }
+.page-toc a { display: inline-block; min-height: 24px; line-height: 24px; }
+
+/* T5: the breadcrumb, "In this section" and the home table's sections (pq-readability-nav#D7, #D8). */
 .breadcrumb ol { list-style: none; margin: 0 0 0.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; font-size: 0.9rem; }
 .crumb-sep { color: var(--muted); margin-right: 0.2rem; }
 .breadcrumb a[aria-current="page"] { color: var(--fg); text-decoration: none; font-weight: 600; }
@@ -128,6 +155,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .overview-table .section-row th { text-align: left; background: var(--panel); font-size: 1rem; padding-top: 0.6rem; }
 
 main { max-width: 72rem; margin: 0 auto; padding: 1rem; }
+/* From 80rem (1280 px) a page that carries a wide data table widens to 90rem, so its columns wrap less; at 1440 px the
+   72rem column left about 350 px of the screen empty while the Blockchains and Bridges cells wrapped heavily
+   (pq-plan73#D32, whole-site review §4.8). The rule names the wide tables by the class they already have, so no page
+   module carries a flag for it; a page of prose, and one whose only table is the narrow facts or notes table or the
+   About legend, keeps 72rem reading width. */
+@media (min-width: 80rem) {
+  main:has(table.status-table),
+  main:has(table.overview-table),
+  main:has(table.assumptions),
+  main:has(table.guidance-table),
+  main:has(table.node-upgrades-table),
+  main:has(table.quantum-table),
+  main:has(table.sizes-compared) { max-width: 90rem; }
+}
 h1 { font-size: 1.8rem; line-height: 1.2; }
 h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.2rem; }
 
@@ -202,14 +243,16 @@ tbody th { font-weight: 600; min-width: 9rem; }
 /* "?" term help: a native popover; where popover is unsupported, a plain link to the Terms page. */
 /* A long term label may wrap on a phone (a nowrap label widened the timeline at 390 px). */
 .term { white-space: normal; }
+/* The button is 1.5rem (24 px) square, the target size WCAG 2.2 asks for: at 1.3rem it was hard to hit on a phone
+   (pq-plan73 R6, whole-site review §4.4). It stays inline, so the sentence around it reads on. */
 .help, .help-link {
   margin-left: 0.15rem;
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1;
-  width: 1.3rem;
-  height: 1.3rem;
+  width: 1.5rem;
+  height: 1.5rem;
   padding: 0;
   border-radius: 50%;
   border: 1px solid var(--link);
@@ -254,6 +297,15 @@ tbody th { font-weight: 600; min-width: 9rem; }
 .search-list { padding-left: 1.25rem; }
 .search-list li { margin: 0.5rem 0; }
 .search-snippet { font-size: 0.9rem; color: var(--muted); }
+#search-count { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* The type filter the script builds beneath the box (pq-plan73#D65): one pill per kind of result, with its count. */
+.search-types { margin: 0.6rem 0 0; }
+.search-types-label { margin: 0 0 0.3rem; font-weight: 600; }
+.search-types [role="group"] { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.search-types button { font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 1rem; padding: 0.25rem 0.75rem; cursor: pointer; }
+.search-types button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.search-types button:focus-visible { outline: 3px solid var(--link, currentColor); outline-offset: 2px; }
 
 /* Sortable headings: the script wraps their text in a button; the order is said by an arrow and a word. */
 .sort-button { font: inherit; font-weight: 600; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: underline dotted; }
@@ -262,6 +314,20 @@ tbody th { font-weight: 600; min-width: 9rem; }
 .entry h3 { margin-bottom: 0.2rem; }
 dt { font-weight: 700; margin-top: 0.75rem; }
 dd { margin-left: 1rem; }
+
+/* The Glossary (pq-plan73#D2, #D20, #D21): the A–Z bar, its letters at least 24 × 24 px, and each entry's "More" fold.
+   Colours come from the theme variables, so both themes follow. */
+.letter-bar ul { list-style: none; margin: 0.75rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.letter-bar a, .letter-bar .letter-empty { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; min-height: 2rem; border-radius: 0.3rem; font-weight: 600; }
+.letter-bar a { border: 1px solid var(--border); background: var(--panel); color: var(--link); text-decoration: none; }
+.letter-bar a:hover { text-decoration: underline; }
+.letter-bar a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.letter-bar .letter-empty { color: var(--muted); }
+.glossary dt { scroll-margin-top: 1rem; }
+.term-more { margin: 0.25rem 0 0.5rem; }
+.term-more summary { cursor: pointer; color: var(--link); }
+.term-more summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.term-more > p, .term-more > ul { margin: 0.5rem 0; }
 
 @media (max-width: 40rem) {
   main { padding: 0.75rem; }
@@ -339,6 +405,35 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
   table.status-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 }
 
+/* Under 40rem every other table whose cells carry their column's name reads as a card too (pq-plan73#D47, log D149):
+   the quantum tables, the Node upgrades releases, the algorithm size and note tables, Assumptions, Guidance, the
+   About legend and the home overview. The rule finds those tables by their own `data-label` cells, so no page module
+   carries a class for it; the category tables are left to the rule above, which keeps their headings on screen as the
+   bar of sort buttons. A cell with no value keeps its line, under its column's name, so a card never drops one. */
+@media (max-width: 40rem) {
+  table:has(td[data-label]):not(.status-table) { min-width: 0; }
+  table:has(td[data-label]):not(.status-table),
+  table:has(td[data-label]):not(.status-table) tbody,
+  table:has(td[data-label]):not(.status-table) tr,
+  table:has(td[data-label]):not(.status-table) td,
+  table:has(td[data-label]):not(.status-table) tbody th { display: block; width: 100%; }
+  /* A row a filter box hides stays hidden: display: block above would otherwise override the hidden attribute. */
+  table:has(td[data-label]):not(.status-table) tr[hidden] { display: none; }
+  table:has(td[data-label]):not(.status-table) caption { display: block; }
+  /* The headings are in every card, so the heading row is left to screen readers. */
+  table:has(td[data-label]):not(.status-table) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table:has(td[data-label]):not(.status-table) tbody tr { border-top: 2px solid var(--border); padding: 0.25rem 0; }
+  table:has(td[data-label]):not(.status-table) tbody tr:first-child { border-top: 0; }
+  table:has(td[data-label]):not(.status-table) tbody th,
+  table:has(td[data-label]):not(.status-table) td { min-width: 0; border-top: 0; padding: 0.25rem 0.5rem; overflow-wrap: anywhere; }
+  table:has(td[data-label]):not(.status-table) [data-label]::before { content: attr(data-label); display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  /* A number is right-aligned to line up with the column above it; in a card there is no column, so it reads from the
+     left like every other value, and a long one wraps rather than running off the screen. */
+  table:has(td[data-label]):not(.status-table) td.num { text-align: left; white-space: normal; }
+  /* A size note keeps no minimum width in a card: 15rem would widen the page at 390 px. */
+  table.sizes-compared .size-note { min-width: 0; }
+}
+
 /* Size charts on the Algorithms page (#D51–D54): HTML rows, each with one inline SVG bar to linear scale. */
 .chart-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 figure.size-chart { margin: 1rem 0 1.5rem; padding-right: 0.75rem; }
@@ -401,3 +496,34 @@ figure.top-chains-figure figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; 
 .top-chains { margin: 0; padding-left: 0; list-style: none; columns: 2 22rem; column-gap: 1.5rem; }
 .top-chains li { padding: 0.25rem 0; border-top: 1px solid var(--border); break-inside: avoid; font-size: 0.9rem; }
 .top-chains-rank { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* The Quantum computers page (pq-plan73#D6, #D19, #D22): the milestones box, and the closed fold of earlier hardware
+   results. Its tables read as cards under 40rem through the rule above, from their own `data-label` cells. */
+.milestones { margin: 1.5rem 0; padding: 0.25rem 1rem 0.5rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--panel); }
+.milestones h2 { margin-top: 0.5rem; }
+.milestones ul { padding-left: 1.2rem; }
+.milestones li { margin: 0.3rem 0; }
+details.earlier-results { margin: 1rem 0; }
+details.earlier-results > summary { cursor: pointer; color: var(--link); font-weight: 600; }
+
+/* The Node upgrades page (pq-plan73#D12, #D48): one section per chain, each a table of its releases. The filter box
+   (#D37) hides a row it does not match, and a chain whose rows are all hidden goes with them, so the page never
+   shows a heading over nothing. Below 40rem each row reads as a labelled card, through the rule above. */
+.node-upgrades-chain { margin: 1.5rem 0; }
+.node-upgrades-chain h2 { margin-bottom: 0.2rem; }
+.node-upgrades-chain:not(:has(tr[data-filter-item]:not([hidden]))) { display: none; }
+.chain-row-link { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.node-upgrades-note { margin: 0.75rem 0; }
+.upgrade-status { font-weight: 600; }
+table.node-upgrades-table tr[hidden] { display: none; }
+
+/* T15: the folds of the Timeline's older periods and of each References section, and the "Dates to watch" list
+   (pq-plan73#D27, #D70). A summary carries the section's own heading, so the heading keeps its size and the whole
+   line is the control; the focus ring is the one the Categories menu and the glossary folds use. */
+details.timeline-period, details.ref-section { margin: 1.5rem 0; }
+details.timeline-period > summary, details.ref-section > summary { cursor: pointer; }
+details.timeline-period > summary:focus-visible, details.ref-section > summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+details.timeline-period > summary > h2, details.ref-section > summary > h2 { display: inline; }
+details.timeline-period > summary > .muted { font-size: 0.9rem; }
+.dates-to-watch { padding-left: 1.2rem; }
+.dates-to-watch li { margin: 0.4rem 0; }

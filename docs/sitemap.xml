@@ -87,15 +87,15 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/bridges.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/chains.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/custody.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/enclaves.html</loc>
@@ -103,7 +103,7 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/exchanges.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/gaps.html</loc>
@@ -117,7 +117,7 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/hsm-kms.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/</loc>
@@ -148,7 +148,11 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/mpc-wallets.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://rya-sge.github.io/post-quantum-migration/node-upgrades.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/oracles.html</loc>
@@ -173,14 +177,14 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/rollup-proofs.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/search.html</loc>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/smart-wallets.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/software-kms.html</loc>
@@ -192,7 +196,7 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/stablecoins.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/staking.html</loc>

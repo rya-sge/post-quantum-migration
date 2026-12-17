@@ -1,48 +1,473 @@
-/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, sorting, group filters and the "Filter rows"
- * box on status tables (pq-readability-hw-staking#D12).
+/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, the header's menus (pq-plan73#D59),
+ * sorting, group filters and the "Filter rows" box on status tables (pq-readability-hw-staking#D12).
  * It makes no network request, stores nothing, and writes text and attributes only.
- * It reads only the data-search, data-sort, data-filter, data-groups and data-filter-text (on a row's heading)
- * attributes the build writes, and the words typed in a box, never page text.
- * A chosen group is kept only in the address (#show-<group>), so a filtered view can be linked; typed words are kept
- * nowhere. Without it, every page still reads: the full search list shows and tables keep the server order. */
+ * It reads the data-search-name, data-search-aliases, data-search-text, data-search-type, data-sort, data-filter,
+ * data-groups, data-filter-text (on a row's heading or a list item), data-filter-list, data-filter-item and
+ * data-filter-noun attributes the build writes, and the words typed in a box; of page text it reads only the search
+ * list's own items, to mark the matched letters in the name and snippet it shows (pq-plan73#D65). A marked list, such
+ * as the Glossary, gets the same "Filter" box (pq-plan73#D37). The header's menus are native <details>: they open and
+ * close without this script, which adds only the keyboard behaviour a menu bar is expected to have.
+ * A chosen group is kept only in the address (#show-<group>), so a filtered view can be linked, and a search the same
+ * way (#q=<words>, #D67): typed words stay in the address bar only, reaching no server and no log. It also opens the
+ * folds around the element the address names, so a link into a closed fold lands on its target (pq-plan73#D27).
+ * Without it, every page still reads: the full search list shows, tables keep the server order, and a fold holds its
+ * content, open on demand. */
 (function () {
   "use strict";
+
+  /* ---- The Search page (pq-plan73#D65-D68, #D78) -------------------------------------------------------------
+   * Ranked search over the list search.py writes: four ranks, best first, and a typo forgiven only when nothing
+   * matches exactly, as variant A2 of the Docker test decided (#D78). What is matched is what the page shows, so
+   * every result can show the reader where it matched; an alias is matched and never printed (#M6). */
+
+  var SHORT_QUERY_WORD = 3;      // a word this long or shorter matches a whole word only, so "qrl" is not every "qr"
+  var FORGIVEN_WORD_LENGTH = 4;  // a shorter word is never forgiven a typo (#D78)
+  var MARKED_RESULTS = 50;       // how many results have their matched letters marked
+  var ADDRESS_REWRITE_MS = 300;  // at most one address rewrite per this: WebKit refuses past 100 in 10 seconds (#D78)
+  var ALIAS_SEPARATOR = "|";     // between the folded aliases of data-search-aliases, as search.py joins them
+
+  function startsWith(words, start) {
+    return words.lastIndexOf(start, 0) === 0;
+  }
+
+  /* Punctuation joining two letters, as in "post-quantum" and "CRYSTALS-Dilithium"; a digit on either side keeps the
+   * parts together, so "2.13.0" and "ML-DSA-65" stay one word. */
+  var JOINED_LETTERS = /([A-Za-z])(?:[^\w\s]|_)+([A-Za-z])/g;
+
+  /* A typed query read as search.py writes the page's own fields (`searchable` there): folded by foldForFilter, with
+   * punctuation between two letters read as a word break as well. The pass repeats because each replacement eats the
+   * letter the next one needs. */
+  function searchableWords(typed) {
+    var broken = typed, before;
+    do { before = broken; broken = broken.replace(JOINED_LETTERS, "$1 $2"); } while (broken !== before);
+    return foldForFilter(broken);
+  }
+
+  /* Folded words with their spaces taken out, as the row filters compare them (#D181): "ML DSA" and "ML-DSA" both
+   * become "mldsa", so a typed "mldsa" reaches either. */
+  function compactWords(folded) {
+    return folded.replace(/\s+/g, "");
+  }
+
+  function foldedWords(folded) {
+    return folded.split(/\s+/).filter(Boolean);
+  }
+
+  /* One letter wrong: Damerau-Levenshtein distance of 1 or less, two letters swapped counting as one (#D68). */
+  function withinOneEdit(typed, term) {
+    var lengths = typed.length - term.length;
+    if (lengths > 1 || lengths < -1) { return false; }
+    var at = 0, into = 0, edits = 0;
+    while (at < typed.length && into < term.length) {
+      if (typed.charAt(at) === term.charAt(into)) { at += 1; into += 1; continue; }
+      edits += 1;
+      if (edits > 1) { return false; }
+      if (lengths > 0) { at += 1; }
+      else if (lengths < 0) { into += 1; }
+      else if (typed.charAt(at) === term.charAt(into + 1) && typed.charAt(at + 1) === term.charAt(into)) { at += 2; into += 2; }
+      else { at += 1; into += 1; }
+    }
+    return edits + (typed.length - at) + (term.length - into) <= 1;
+  }
+
+  /* An inverted index: every term to the items holding it. A term is a folded word, or two adjacent words joined, so
+   * that a typed "mldsa" reaches an item whose words are "ml" and "dsa". */
+  function termIndex() {
+    return { holdersOf: Object.create(null), sortedTerms: [] };
+  }
+
+  function termsOf(folded) {
+    var words = foldedWords(folded);
+    var terms = words.slice();
+    for (var at = 0; at + 1 < words.length; at += 1) { terms.push(words[at] + words[at + 1]); }
+    return terms;
+  }
+
+  function indexTerms(index, terms, itemAt) {
+    terms.forEach(function (term) {
+      var holders = index.holdersOf[term];
+      if (!holders) { index.holdersOf[term] = [itemAt]; }
+      else if (holders[holders.length - 1] !== itemAt) { holders.push(itemAt); }
+    });
+  }
+
+  function sealIndex(index) {
+    index.sortedTerms = Object.keys(index.holdersOf).sort();
+    return index;
+  }
+
+  function firstTermFrom(index, start) {
+    var low = 0, high = index.sortedTerms.length;
+    while (low < high) {
+      var middle = Math.floor((low + high) / 2);
+      if (index.sortedTerms[middle] < start) { low = middle + 1; } else { high = middle; }
+    }
+    return low;
+  }
+
+  /* The items a typed word reaches: a short word must be a whole term, a longer one may start one, never sit inside
+   * it, so "gram" no longer finds "program" (#D78, variant A2). */
+  function itemsHoldingWord(index, word) {
+    if (word.length <= SHORT_QUERY_WORD) { return index.holdersOf[word] || []; }
+    var holders = [];
+    for (var at = firstTermFrom(index, word); at < index.sortedTerms.length; at += 1) {
+      if (!startsWith(index.sortedTerms[at], word)) { break; }
+      holders = holders.concat(index.holdersOf[index.sortedTerms[at]]);
+    }
+    return holders;
+  }
+
+  /* The same, one letter forgiven; a word under FORGIVEN_WORD_LENGTH still has to match as it was typed (#D78). */
+  function itemsNearWord(index, word) {
+    if (word.length < FORGIVEN_WORD_LENGTH) { return itemsHoldingWord(index, word); }
+    var holders = [];
+    index.sortedTerms.forEach(function (term) {
+      if (withinOneEdit(word, term)) { holders = holders.concat(index.holdersOf[term]); }
+    });
+    return holders;
+  }
+
+  function itemsReachedByEveryWord(page, index, words, itemsForWord) {
+    var reached = page.wordsReaching;
+    for (var at = 0; at < reached.length; at += 1) { reached[at] = 0; }
+    words.forEach(function (word, position) {
+      itemsForWord(index, word).forEach(function (itemAt) {
+        if (reached[itemAt] === position) { reached[itemAt] = position + 1; }
+      });
+    });
+    var matched = [];
+    for (var item = 0; item < reached.length; item += 1) {
+      if (reached[item] === words.length) { matched.push(item); }
+    }
+    return matched;
+  }
+
+  /* "mldsa", "ML-DSA" and "ML DSA" are one query (#D181), so a query of several words is tried as those words and as
+   * the single word they make with their spaces taken out. */
+  function itemsReachedByQuery(page, index, query, itemsForWord) {
+    var matched = itemsReachedByEveryWord(page, index, query.words, itemsForWord);
+    return query.words.length < 2 ? matched : matched.concat(itemsForWord(index, query.compact));
+  }
+
+  function itemsNamed(page, named) {
+    var matched = [];
+    page.entries.forEach(function (entry, at) {
+      if (named(entry.name) || entry.aliases.some(named)) { matched.push(at); }
+    });
+    return matched;
+  }
+
+  /* The ranks of #D65, best first: the whole query as a name or an alias, a name or alias starting with it, every
+   * word in a name or alias, every word anywhere. Within a rank the page's own order decides, which puts a project
+   * before a timeline event. */
+  var SEARCH_RANKS = [
+    function (page, query) { return itemsNamed(page, function (name) { return name === query.compact; }); },
+    function (page, query) { return itemsNamed(page, function (name) { return startsWith(name, query.compact); }); },
+    function (page, query) { return itemsReachedByQuery(page, page.nameIndex, query, itemsHoldingWord); },
+    function (page, query) { return itemsReachedByQuery(page, page.wholeIndex, query, itemsHoldingWord); }
+  ];
+
+  /* The same three ranks with one letter forgiven, tried only when every rank above found nothing (#D78). The whole
+   * name comes first so that "suii" puts Sui above "Slush (Sui)". The words are not joined here as they are above:
+   * forgiving a letter in a word the reader never joined turns "x layer" into every "layer". */
+  var FORGIVING_RANKS = [
+    function (page, query) {
+      if (query.compact.length < FORGIVEN_WORD_LENGTH) { return []; }
+      return itemsNamed(page, function (name) { return withinOneEdit(query.compact, name); });
+    },
+    function (page, query) { return itemsReachedByEveryWord(page, page.nameIndex, query.words, itemsNearWord); },
+    function (page, query) { return itemsReachedByEveryWord(page, page.wholeIndex, query.words, itemsNearWord); }
+  ];
+
+  function itemsAtTheirBestRank(page, query, ranks) {
+    var bestRank = Object.create(null);
+    var found = [];
+    ranks.forEach(function (itemsAtRank, rank) {
+      itemsAtRank(page, query).forEach(function (itemAt) {
+        if (!(itemAt in bestRank)) { bestRank[itemAt] = rank; found.push(itemAt); }
+      });
+    });
+    found.sort(function (one, other) {
+      return (bestRank[one] - bestRank[other]) ||
+        (page.entries[one].typeRank - page.entries[other].typeRank) || (one - other);
+    });
+    return found;
+  }
+
+  function rankedItems(page, query) {
+    var found = itemsAtTheirBestRank(page, query, SEARCH_RANKS);
+    return found.length ? found : itemsAtTheirBestRank(page, query, FORGIVING_RANKS);
+  }
+
+  /* ---- What the reader sees ---------------------------------------------------------------------------------- */
+
+  /* The shown text folded letter by letter, keeping where each folded letter sits in it and whether a word began
+   * there, so that a match found in the folded text can be marked in the text on the page. */
+  function foldedForMarking(shown) {
+    var folded = "", places = [], wordStarts = [], beginning = true;
+    for (var at = 0; at < shown.length; at += 1) {
+      var piece = foldForFilter(shown.charAt(at));
+      if (!piece) {
+        /* Punctuation: a word begins after it when it joins two letters, as the fields are written (#D65). */
+        if (/[A-Za-z]/.test(shown.charAt(at - 1)) && /[A-Za-z]/.test(shown.charAt(at + 1))) { beginning = true; }
+        continue;
+      }
+      if (!piece.replace(/\s+/g, "")) { beginning = true; continue; }
+      for (var letter = 0; letter < piece.length; letter += 1) {
+        folded += piece.charAt(letter);
+        places.push(at);
+        wordStarts.push(beginning);
+        beginning = false;
+      }
+    }
+    return { folded: folded, places: places, wordStarts: wordStarts };
+  }
+
+  /* Where a typed word begins a word of the shown text: the letters to mark. A name the query only starts, as "sol"
+   * starts "Solana", is marked too, since starting the name is why that result is there at all. */
+  function placesOfWord(marking, word) {
+    var ranges = [];
+    for (var at = 0; at + word.length <= marking.folded.length; at += 1) {
+      if (!marking.wordStarts[at] || marking.folded.substr(at, word.length) !== word) { continue; }
+      ranges.push([marking.places[at], marking.places[at + word.length - 1] + 1]);
+    }
+    return ranges;
+  }
+
+  function mergedRanges(ranges) {
+    var merged = [];
+    ranges.sort(function (one, other) { return one[0] - other[0]; }).forEach(function (range) {
+      var last = merged[merged.length - 1];
+      if (last && range[0] <= last[1]) { last[1] = Math.max(last[1], range[1]); } else { merged.push(range.slice()); }
+    });
+    return merged;
+  }
+
+  /* The text put back with <mark> around each matched stretch; no range puts the plain text back. */
+  function markInto(element, shown, ranges) {
+    while (element.firstChild) { element.removeChild(element.firstChild); }
+    var at = 0;
+    ranges.forEach(function (range) {
+      if (range[0] > at) { element.appendChild(document.createTextNode(shown.slice(at, range[0]))); }
+      var mark = document.createElement("mark");
+      mark.textContent = shown.slice(range[0], range[1]);
+      element.appendChild(mark);
+      at = range[1];
+    });
+    if (at < shown.length) { element.appendChild(document.createTextNode(shown.slice(at))); }
+  }
+
+  function markEntry(entry, words) {
+    [[entry.link, entry.nameShown, entry.nameMarking], [entry.snippet, entry.snippetShown, entry.snippetMarking]]
+      .forEach(function (part) {
+        if (!part[0]) { return; }
+        var ranges = [];
+        words.forEach(function (word) { ranges = ranges.concat(placesOfWord(part[2], word)); });
+        markInto(part[0], part[1], mergedRanges(ranges));
+      });
+  }
+
+  function markResults(page, query, shown) {
+    page.markedItems.forEach(function (itemAt) { markEntry(page.entries[itemAt], []); });
+    page.markedItems = shown.slice(0, MARKED_RESULTS);
+    page.markedItems.forEach(function (itemAt) { markEntry(page.entries[itemAt], query.words); });
+  }
+
+  /* The results shown in their ranked order, everything else hidden: an empty query hides the whole list and leaves
+   * the guide to speak (#D65). The items are moved only while a search is on, so opening the page moves nothing. */
+  function orderResults(page, shown) {
+    var inOrder = {};
+    shown.forEach(function (itemAt) { inOrder[itemAt] = true; });
+    page.entries.forEach(function (entry, at) { entry.element.hidden = !inOrder[at]; });
+    if (!page.searching && !page.reordered) { return; }
+    page.reordered = page.searching;
+    var ordered = document.createDocumentFragment();
+    shown.forEach(function (itemAt) { ordered.appendChild(page.entries[itemAt].element); });
+    page.entries.forEach(function (entry, at) { if (!inOrder[at]) { ordered.appendChild(entry.element); } });
+    page.list.appendChild(ordered);
+  }
+
+  function renderTypeFilter(page, matched) {
+    var counted = {};
+    matched.forEach(function (itemAt) {
+      var type = page.entries[itemAt].type;
+      counted[type] = (counted[type] || 0) + 1;
+    });
+    page.typeButtons.forEach(function (button) {
+      var type = button.getAttribute("data-search-type");
+      var count = type === "" ? matched.length : (counted[type] || 0);
+      button.lastChild.textContent = " (" + count + ")";
+      button.setAttribute("aria-pressed", type === page.chosenType ? "true" : "false");
+    });
+    page.types.hidden = !page.searching;
+  }
+
+  function announceResults(page, results) {
+    if (!page.searching) { page.count.textContent = ""; return; }
+    var inType = page.chosenType === "" ? "" : " in " + page.chosenType;
+    page.count.textContent = (results ? results + (results === 1 ? " result" : " results") : "No result") + inType;
+  }
+
+  function refreshSearch(page) {
+    var typed = searchableWords(page.input.value);
+    var query = { words: foldedWords(typed), compact: compactWords(typed) };
+    page.searching = query.words.length !== 0;
+    var matched = page.searching ? rankedItems(indexSearchList(page), query) : [];
+    var shown = page.chosenType === "" ? matched
+      : matched.filter(function (itemAt) { return page.entries[itemAt].type === page.chosenType; });
+    orderResults(page, shown);
+    markResults(page, query, shown);
+    renderTypeFilter(page, matched);
+    announceResults(page, shown.length);
+    page.guide.hidden = page.searching;
+    page.nothingFound.hidden = !(page.searching && matched.length === 0);
+  }
+
+  /* ---- The words in the address (#D67) ------------------------------------------------------------------------ */
+
+  function wordsInAddress() {
+    var hash = window.location.hash;
+    if (!startsWith(hash, "#q=")) { return ""; }
+    try { return decodeURIComponent(hash.slice(3).replace(/\+/g, " ")); } catch (unreadable) { return ""; }
+  }
+
+  /* The words are written to the address and nowhere else, so a search can be linked. WebKit refuses more than 100
+   * rewrites in 10 seconds, so one lands at a time and the newest words always arrive last (finding F2 of #D78). */
+  function writeAddress(page) {
+    page.addressWrittenAt = Date.now();
+    var words = page.input.value.trim();
+    try {
+      window.history.replaceState(null, "", words ? "#q=" + encodeURIComponent(words) : window.location.pathname);
+    } catch (refused) { page.addressRefusals += 1; }
+  }
+
+  function keepWordsInAddress(page) {
+    if (!(window.history && window.history.replaceState) || page.addressDue) { return; }
+    var wait = Math.max(0, ADDRESS_REWRITE_MS - (Date.now() - page.addressWrittenAt));
+    page.addressDue = window.setTimeout(function () {
+      page.addressDue = 0;
+      writeAddress(page);
+    }, wait);
+  }
+
+  /* ---- The box, the type filter and the two notices, all built here so none shows without the script ----------- */
+
+  function searchBox(page, list) {
+    var label = textElement("label", "", "Search the site");
+    label.setAttribute("for", "search-input");
+    page.input = document.createElement("input");
+    page.input.type = "search";
+    page.input.id = "search-input";
+    page.input.setAttribute("autocomplete", "off");
+    page.input.setAttribute("aria-controls", "search-list");
+    page.count = textElement("p", "", "");
+    page.count.id = "search-count";
+    page.count.setAttribute("aria-live", "polite");
+    var box = textElement("div", "search-box", "");
+    [label, page.input, page.count].forEach(function (part) { box.appendChild(part); });
+    list.parentNode.insertBefore(box, list);
+    return box;
+  }
+
+  function typeFilter(page, box) {
+    page.types = textElement("div", "search-types", "");
+    page.types.hidden = true;
+    page.types.appendChild(textElement("p", "search-types-label", "Show only"));
+    var group = textElement("div", "", "");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Show one kind of result");
+    page.typeButtons = ["All"].concat(page.typeWords).map(function (word, at) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("data-search-type", at === 0 ? "" : word);
+      button.appendChild(document.createTextNode(word));
+      button.appendChild(document.createTextNode(" (0)"));
+      button.addEventListener("click", function () {
+        page.chosenType = button.getAttribute("data-search-type");
+        refreshSearch(page);
+      });
+      group.appendChild(button);
+      return button;
+    });
+    page.types.appendChild(group);
+    box.appendChild(page.types);
+  }
+
+  function searchNotices(page, list, items) {
+    page.guide = textElement("p", "muted search-guide", "Type a name or a word to search the " + items +
+      " items on this page: a project, a guidance item, an algorithm, a term, a lesson, a node upgrade, a gap or a " +
+      "timeline event.");
+    page.nothingFound = textElement("p", "notice search-nothing", "Nothing here matches those words. ");
+    page.nothingFound.hidden = true;
+    var gaps = document.createElement("a");
+    gaps.href = list.getAttribute("data-gaps-page") || "gaps.html";
+    gaps.textContent = "Not covered yet? See the Gaps page";
+    page.nothingFound.appendChild(gaps);
+    page.nothingFound.appendChild(document.createTextNode("."));
+    list.parentNode.insertBefore(page.guide, list);
+    list.parentNode.insertBefore(page.nothingFound, list);
+  }
+
+  /* Built when the first word is typed, not at page load, so that opening the page costs nothing. */
+  function indexSearchList(page) {
+    if (page.nameIndex) { return page; }
+    page.nameIndex = termIndex();
+    page.wholeIndex = termIndex();
+    page.entries.forEach(function (entry, at) {
+      var named = termsOf(entry.element.getAttribute("data-search-name") || "");
+      entry.aliasWords.forEach(function (alias) { named = named.concat(termsOf(alias)); });
+      indexTerms(page.nameIndex, named, at);
+      indexTerms(page.wholeIndex, named.concat(termsOf(entry.element.getAttribute("data-search-text") || "")), at);
+    });
+    sealIndex(page.nameIndex);
+    sealIndex(page.wholeIndex);
+    return page;
+  }
+
+  function searchEntry(page, item) {
+    var link = item.querySelector("a");
+    var snippet = item.querySelector(".search-snippet");
+    var type = item.getAttribute("data-search-type") || "";
+    var aliasWords = (item.getAttribute("data-search-aliases") || "").split(ALIAS_SEPARATOR).filter(Boolean);
+    if (page.typeWords.indexOf(type) === -1) { page.typeWords.push(type); }
+    return {
+      element: item, link: link, snippet: snippet,
+      name: compactWords(item.getAttribute("data-search-name") || ""),
+      aliases: aliasWords.map(compactWords), aliasWords: aliasWords,
+      type: type, typeRank: page.typeWords.indexOf(type),
+      nameShown: link ? link.textContent : "",
+      snippetShown: snippet ? snippet.textContent : "",
+      nameMarking: foldedForMarking(link ? link.textContent : ""),
+      snippetMarking: foldedForMarking(snippet ? snippet.textContent : "")
+    };
+  }
 
   function setUpSearch() {
     var list = document.getElementById("search-list");
     if (!list) { return; }
-    var items = Array.prototype.slice.call(list.querySelectorAll("li[data-search]"));
-    var label = document.createElement("label");
-    label.setAttribute("for", "search-input");
-    label.textContent = "Search the site";
-    var input = document.createElement("input");
-    input.type = "search";
-    input.id = "search-input";
-    input.setAttribute("autocomplete", "off");
-    input.setAttribute("aria-controls", "search-list");
-    var count = document.createElement("p");
-    count.id = "search-count";
-    count.setAttribute("aria-live", "polite");
-    var box = document.createElement("div");
-    box.className = "search-box";
-    box.appendChild(label);
-    box.appendChild(input);
-    box.appendChild(count);
-    list.parentNode.insertBefore(box, list);
+    var items = Array.prototype.slice.call(list.querySelectorAll("li[data-search-name]"));
+    var page = {
+      list: list, entries: [], typeWords: [], wordsReaching: items.map(function () { return 0; }),
+      markedItems: [], chosenType: "", searching: false, reordered: false, nameIndex: null, wholeIndex: null,
+      addressWrittenAt: 0, addressDue: 0, addressRefusals: 0
+    };
+    page.entries = items.map(function (item) { return searchEntry(page, item); });
+    var box = searchBox(page, list);
+    typeFilter(page, box);
+    searchNotices(page, list, items.length);
 
-    function filter() {
-      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-      var shown = 0;
-      items.forEach(function (item) {
-        var haystack = item.getAttribute("data-search") || "";
-        var match = words.every(function (word) { return haystack.indexOf(word) !== -1; });
-        item.hidden = !match;
-        if (match) { shown += 1; }
-      });
-      count.textContent = shown + " of " + items.length + " shown";
+    function readAddress() {
+      page.input.value = wordsInAddress();
+      page.chosenType = "";
+      refreshSearch(page);
     }
-    input.addEventListener("input", filter);
-    filter();
+    page.input.addEventListener("input", function () {
+      refreshSearch(page);
+      keepWordsInAddress(page);
+    });
+    window.addEventListener("popstate", readAddress);
+    window.addEventListener("hashchange", readAddress);
+    readAddress();
   }
 
   function sortValue(row, column) {
@@ -89,7 +514,9 @@
     });
   }
 
-  /* A row shows when it is in the chosen group and holds every typed word: the bar and the box filter together. */
+  /* An item shows when it is in the chosen group and holds every typed word: the bar and the box filter together.
+   * A filter view is a status table's rows ("N of M rows") or the items of a data-filter-list ("N of M terms"),
+   * the forgiving row filter generalised to any list (pq-plan73#D37). */
   var tableViews = {};
 
   /* The typed words folded as the build folds data-filter-text (pq-readability-nav#D14, fold_for_filter in
@@ -98,31 +525,40 @@
     return text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "");
   }
 
-  /* A row's folded words with their spaces removed: a typed word may then span two of them ("mldsa", "ml dsa"). */
+  /* An item's folded words with their spaces removed: a typed word may then span two of them ("mldsa", "ml dsa").
+   * Its argument keeps the name "row" that tests/test_timeline_72.py reads; it is the element carrying the words, a
+   * table row's heading or a list item itself. */
   function compactFilterText(row) {
-    var heading = row.querySelector("th[scope=row]");
-    return heading ? (heading.getAttribute("data-filter-text") || "").replace(/\s+/g, "") : "";
+    return row ? (row.getAttribute("data-filter-text") || "").replace(/\s+/g, "") : "";
+  }
+
+  function rowHeading(row) {
+    return row.querySelector("th[scope=row]");
+  }
+
+  function filterView(items, carriers, noun) {
+    return { items: items, filterTexts: carriers.map(compactFilterText), noun: noun, group: "", words: [], counts: [] };
   }
 
   function tableView(table) {
     if (!tableViews[table.id]) {
       var rows = Array.prototype.slice.call(table.tBodies[0].rows);
-      tableViews[table.id] = { rows: rows, filterTexts: rows.map(compactFilterText), group: "", words: [], counts: [] };
+      tableViews[table.id] = filterView(rows, rows.map(rowHeading), "rows");
     }
     return tableViews[table.id];
   }
 
   function refresh(view) {
     var shown = 0;
-    view.rows.forEach(function (row, index) {
-      var groups = (row.getAttribute("data-groups") || "").split(" ");
+    view.items.forEach(function (item, index) {
+      var groups = (item.getAttribute("data-groups") || "").split(" ");
       var filterText = view.filterTexts[index];
       var match = (view.group === "" || groups.indexOf(view.group) !== -1) &&
         view.words.every(function (word) { return filterText.indexOf(word) !== -1; });
-      row.hidden = !match;
+      item.hidden = !match;
       if (match) { shown += 1; }
     });
-    view.counts.forEach(function (count) { count.textContent = shown + " of " + view.rows.length + " rows"; });
+    view.counts.forEach(function (count) { count.textContent = shown + " of " + view.items.length + " " + view.noun; });
   }
 
   function setUpFilters() {
@@ -154,24 +590,133 @@
     });
   }
 
+  /* The box filters its view as words are typed; its count line is announced. */
+  function wireFilterBox(box, input, view) {
+    view.counts.push(box.querySelector(".row-filter-count"));
+    input.addEventListener("input", function () {
+      view.words = foldForFilter(input.value).split(/\s+/).filter(Boolean);
+      refresh(view);
+    });
+    refresh(view);
+    box.hidden = false;
+  }
+
   function setUpRowFilter() {
     Array.prototype.forEach.call(document.querySelectorAll("div.row-filter[data-row-filter-table]"), function (box) {
       var table = document.getElementById(box.getAttribute("data-row-filter-table"));
       var input = box.querySelector("input");
       if (!table || !table.tBodies[0] || !input) { return; }
-      var view = tableView(table);
-      view.counts.push(box.querySelector(".row-filter-count"));
-      input.addEventListener("input", function () {
-        view.words = foldForFilter(input.value).split(/\s+/).filter(Boolean);
-        refresh(view);
+      wireFilterBox(box, input, tableView(table));
+    });
+  }
+
+  function textElement(tag, className, words) {
+    var element = document.createElement(tag);
+    element.className = className;
+    element.textContent = words;
+    return element;
+  }
+
+  /* The same box for a list the build marks data-filter-list, made here so that it is absent without the script. */
+  function listFilterBox(list, noun) {
+    var boxId = "filter-" + list.id;
+    var box = textElement("div", "row-filter", "");
+    var label = textElement("label", "", "Filter " + noun);
+    label.setAttribute("for", boxId);
+    var input = document.createElement("input");
+    input.type = "search";
+    input.id = boxId;
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("aria-describedby", boxId + "-hint");
+    input.setAttribute("aria-controls", list.id);
+    var hint = textElement("p", "row-filter-hint", "Shows the " + noun + " whose name or short definition holds every word typed.");
+    hint.id = boxId + "-hint";
+    var count = textElement("p", "row-filter-count", "");
+    count.setAttribute("aria-live", "polite");
+    [label, input, hint, count].forEach(function (part) { box.appendChild(part); });
+    list.parentNode.insertBefore(box, list);
+    return box;
+  }
+
+  function setUpListFilters() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter-list][id]"), function (list) {
+      var items = Array.prototype.slice.call(list.querySelectorAll("[data-filter-item]"));
+      if (!items.length) { return; }
+      var noun = list.getAttribute("data-filter-noun") || "items";
+      var box = listFilterBox(list, noun);
+      wireFilterBox(box, box.querySelector("input"), filterView(items, items, noun));
+    });
+  }
+
+  /* A link into a closed fold: open every <details> around the element the address names, then scroll to it
+   * (pq-plan73#D27). Without this the browser stops at the fold's summary and the reader sees nothing move; the
+   * content is in the page either way. A hash naming a <details> itself opens that one. */
+  function openFoldsAroundTheTarget() {
+    var hash = window.location.hash;
+    if (hash.length < 2) { return; }
+    var wanted;
+    try {
+      wanted = decodeURIComponent(hash.slice(1));
+    } catch (error) {
+      return;  /* a hash that is not valid percent-encoding */
+    }
+    var target = document.getElementById(wanted);
+    if (!target) { return; }
+    var folds = [];
+    for (var node = target; node; node = node.parentElement) {
+      if (node.tagName === "DETAILS" && !node.open) { folds.push(node); }
+    }
+    if (!folds.length) { return; }
+    folds.forEach(function (fold) { fold.open = true; });
+    target.scrollIntoView();
+  }
+
+  /* T13, the header's menus (pq-plan73#D59-D61): the W3C APG disclosure-navigation behaviour on native <details>.
+   * The tabs open, close and read without it; these lines only add what a keyboard reader expects of a menu bar:
+   * opening one closes the others, Escape closes the open one (then the phone "Menu") and gives focus back to its
+   * tab, a click outside closes every one, and moving focus out of a menu closes it.
+   * The exception is finding F1 of menu-library-test.md: focus moving to another tab's summary leaves this menu
+   * open. An open panel sits in the page flow (log D150), so closing it on that blur moved the bar under the
+   * pointer and the click for the next tab landed on nothing. */
+  function setUpNavMenus() {
+    var nav = document.querySelector(".site-nav");
+    if (!nav) { return; }
+    var menus = Array.prototype.slice.call(nav.querySelectorAll("details.nav-menu"));
+    var tabs = menus.map(function (menu) { return menu.querySelector("summary"); });
+    var phoneMenu = nav.querySelector("details.nav-fold");
+
+    menus.forEach(function (menu) {
+      menu.addEventListener("toggle", function () {
+        if (!menu.open) { return; }
+        menus.forEach(function (other) { if (other !== menu) { other.open = false; } });
       });
-      refresh(view);
-      box.hidden = false;
+      menu.addEventListener("focusout", function (event) {
+        var taking = event.relatedTarget;
+        if (!menu.open || !taking || menu.contains(taking) || tabs.indexOf(taking) !== -1) { return; }
+        menu.open = false;
+      });
+    });
+
+    nav.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") { return; }
+      var open = menus.filter(function (menu) { return menu.open; })[0];
+      var closing = open || (phoneMenu && phoneMenu.open ? phoneMenu : null);
+      if (!closing) { return; }
+      closing.open = false;
+      closing.querySelector("summary").focus();
+    });
+
+    document.addEventListener("click", function (event) {
+      if (nav.contains(event.target)) { return; }
+      menus.forEach(function (menu) { menu.open = false; });
     });
   }
 
   setUpSearch();
+  setUpNavMenus();
   setUpSorting();
   setUpFilters();
   setUpRowFilter();
+  setUpListFilters();
+  openFoldsAroundTheTarget();
 }());

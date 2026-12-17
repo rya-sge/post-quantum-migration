@@ -167,7 +167,7 @@
         {"text": "The L1 withdrawal limit is a per-token flag, off unless set: the security agent switches it on and only the security admin switches it off [[BR-103]] [[BR-104]]; once on, withdrawals per UTC day are capped at 5% of the bridge's balance of that token by default [[BR-105]].", "refs": ["BR-103", "BR-104", "BR-105"]},
         {"text": "The verifier checks no signature: StarkGate's L1 bridge releases funds only for an L2-to-L1 message that the Starknet core contract accepted with a state update proven by the {{stark|STARK}} verifier [[BR-159]] [[BR-308]] [[BR-100]].", "refs": ["BR-159", "BR-308", "BR-100"]}
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-17"
     },
     {
       "id": "wormhole",
