@@ -2,8 +2,9 @@
 
 A page passes rows and words, never SVG. Each chart is a `<figure>` whose text carries every number; the inline SVG
 bars beside that text are aria-hidden pictures of the same numbers. Fills come from CSS classes (no `style`
-attribute, log D151), with a pattern per level so that colour is never the only cue (log D92). The Algorithms size
-chart (`algorithms.py`) keeps its own markup.
+attribute, log D151), with a pattern per level so that colour is never the only cue (log D92); `level_textures`
+holds those patterns, which the legend's key shows as well. The Algorithms size chart (`algorithms.py`) keeps its
+own markup.
 """
 
 from __future__ import annotations
@@ -13,31 +14,8 @@ from dataclasses import dataclass
 from typing import Callable
 
 from .base import esc
+from .level_textures import SEGMENT_MARKS, pattern_defs, textured_rect
 
-# Every level a segment may take, in drawing order: the LEGEND levels in LEGEND order (`sitedata.LEGEND`; this module
-# imports no page data, so the list is repeated here and a new level must be added in both), then "not-recorded" and
-# "count", the single-colour bar. Each maps to the marks drawn over its colour in an 8 by 8 tile and the tile's
-# rotation: "" is a plain fill.
-_TILE = 8
-_DOTS = '<rect x="3" y="3" width="2" height="2"/>'
-_STRIPE_ACROSS = '<rect y="3" width="8" height="2"/>'
-_STRIPE_UP = '<rect x="3" width="2" height="8"/>'
-_GRID = _STRIPE_ACROSS + _STRIPE_UP
-_CHECKER = '<rect width="4" height="4"/><rect x="4" y="4" width="4" height="4"/>'
-_DASHES = '<rect y="3" width="4" height="2"/>'
-SEGMENT_MARKS: dict[str, tuple[str, int]] = {
-    "production": ("", 0),
-    "live": (_DOTS, 0),
-    "partly-live": (_STRIPE_UP, 45),
-    "testing": (_STRIPE_ACROSS, 0),
-    "planned": (_STRIPE_UP, 0),
-    "research": (_GRID, 0),
-    "none": (_CHECKER, 0),
-    "not-covered": (_STRIPE_UP, -45),
-    "na": (_DASHES, 0),
-    "not-recorded": (_GRID, 45),
-    "count": ("", 0),
-}
 STRIP_STATES = {"done": "", "planned": "planned"}  # a dated item's state and the word shown after its text
 
 # A bar's edges fall on whole thousandths of the track, written as percentages: the bar SVG has no viewBox, so its
@@ -121,7 +99,7 @@ def _figure(classes: str, caption: str, rows: list[Bar], numbers: Callable[[Bar]
         f'<span class="chart-numbers">{numbers(bar)}{_note(bar)}</span></li>'
         for bar in rows
     )
-    return (f'<figure class="{classes}"><figcaption>{esc(caption)}</figcaption>{_patterns(pattern_prefix, used)}'
+    return (f'<figure class="{classes}"><figcaption>{esc(caption)}</figcaption>{pattern_defs(pattern_prefix, used)}'
             f'<ul class="chart-list">{items}</ul></figure>\n')
 
 
@@ -130,17 +108,6 @@ def _pattern_prefix(caption: str, rows: list[Bar]) -> str:
     same ids on every build."""
     digest = hashlib.sha256(repr((caption, rows)).encode("utf-8")).hexdigest()[:10]
     return f"chart-{digest}"
-
-
-def _patterns(prefix: str, levels: set[str]) -> str:
-    tiles = "".join(
-        f'<pattern id="{prefix}-{level}" width="{_TILE}" height="{_TILE}" patternUnits="userSpaceOnUse"'
-        + (f' patternTransform="rotate({rotation})"' if rotation else "")
-        + f'><g class="chart-mark lvl-{level}">{marks}</g></pattern>'
-        for level, (marks, rotation) in SEGMENT_MARKS.items()
-        if level in levels and marks
-    )
-    return f'<svg class="chart-defs" aria-hidden="true" focusable="false"><defs>{tiles}</defs></svg>' if tiles else ""
 
 
 def _total(bar: Bar) -> int:
@@ -161,9 +128,7 @@ def _bar_svg(bar: Bar, largest: int, pattern_prefix: str) -> str:
         running += segment.value
         end = max(start + 1, round(running * TRACK_UNITS / largest))
         place = f'x="{_percent(start)}" width="{_percent(end - start)}" height="100%"'
-        shapes.append(f'<rect class="chart-seg lvl-{segment.level}" {place}/>')
-        if SEGMENT_MARKS[segment.level][0]:
-            shapes.append(f'<rect class="chart-seg-marks" {place} fill="url(#{pattern_prefix}-{segment.level})"/>')
+        shapes.append(textured_rect(segment.level, pattern_prefix, place))
         start = end
     return f'<svg class="chart-track" aria-hidden="true" focusable="false">{"".join(shapes)}</svg>'
 
