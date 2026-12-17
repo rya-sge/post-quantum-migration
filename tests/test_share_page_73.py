@@ -7,10 +7,15 @@ the unchanged CSP". The tags are checked against `render.sitemap.page_url`, the 
 written, so a move of the site moves the test with it; nothing here repeats a URL by hand.
 
 Two things a reader sees that this file deliberately does **not** claim are in the one format, because D28 covers
-the dates *the build writes* and these are neither — both are reported to the orchestrator, not settled here:
+the dates *the build writes* and these are neither:
 
 - the `(searched YYYY-MM-DD)` suffix a "none" cell's text carries (`sitedata.SEARCHED_SUFFIX`), written in the data;
 - the standards strip on `algorithms/index.html`, whose labels stay short ("13 Aug 2024", `charts._shown_date`).
+  **D192** is the entry that allows it, and `render/base.py` cites D192 too; D176 records the strip's content and
+  its build rules and makes no format choice, which is why this carve-out was reported before it was written down.
+
+The carve-out is by name, for that one figure on that one page, so it cannot spread: the test below fails if any
+other page writes a short label, and fails if the strip it is written for ever leaves the page.
 """
 
 from __future__ import annotations
@@ -187,8 +192,8 @@ class OneDateFormatTest(RenderedSite):
     """
 
     def strip_removed(self, page_path: str) -> str:
-        """The page without the standards strip, whose short labels are a carve-out of their own (see the module
-        docstring); the strip is reported to the orchestrator, not excused here."""
+        """The page without the standards strip, whose short labels D192 allows (see the module docstring). Named
+        by page and by figure class, so the exception cannot reach a second page or a second figure."""
         page_html = self.pages[page_path]
         return SHORT_LABEL_FIGURE.sub(" ", page_html) if page_path == SHORT_LABEL_PAGE else page_html
 

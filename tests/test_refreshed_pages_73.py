@@ -1,16 +1,18 @@
 """US12 of plan #73, Fresh pages: Guidance, Stablecoins and Rollup proofs re-checked, their `as_of` moved, and no
 "Signatures today: not stated" left on Bridges without a dated search note.
 
-Two things the story asks for do not line up with the data as it stands, and both are reported to the orchestrator
-rather than settled here:
+One thing the story asks for does not line up with the data, and it is reported to the orchestrator rather than
+settled here:
 
 - **Guidance has no `as_of`**, and no field standing for one: `data/guidance.json` is a list of authorities, each
   with its publication date (`latest.date`) and no check date. "Each page's `as_of` is on or after 2026-12-15"
-  therefore has nothing to read on that page. What is tested instead is what the page does carry.
-- **`bridges/starknet` shows "not stated"** in Signatures today with no dated search note anywhere on its row, which
-  is the one thing the acceptance names. The test for it is written as the acceptance asks and is committed
-  **skipped**, its skip reason carrying the finding and what un-skips it (board post #4289). The rule behind the
-  acceptance, and the rest of the class, still run.
+  therefore has nothing to read on that page. What is tested instead is what the page does carry. Deferred by D193,
+  which names the test below as the reason deferring is safe: it fails the day a check date is added without the rest.
+
+The second one is settled. **`bridges/starknet` showed "not stated"** in Signatures today with no dated search note
+anywhere on its row, the one case the acceptance names, and the test for it was committed **skipped** as finding F1
+(board post #4289). D194 fixed the row — the curves are named in `today` on the strength of BR-313's syscall table,
+not by dating a search — so the test runs, unskipped, against the real data.
 
 `REFRESHED_ON_OR_AFTER` is the plan's own date, not today's: a page re-checked on 15 December stays fresh for this
 story however long after it the suite runs.
@@ -118,8 +120,8 @@ class AsOfMovedTest(RefreshedPages):
 
     def test_the_guidance_page_has_no_as_of_to_move(self):
         """Named rather than skipped: `data/guidance.json` carries no check date for the page or for an authority,
-        so US12's `as_of` acceptance cannot be read on Guidance. Reported to the orchestrator; if a check date is
-        ever added, this test fails and the one above takes Guidance on."""
+        so US12's `as_of` acceptance cannot be read on Guidance. D193 defers adding one and names this test as the
+        reason deferring is safe: if a check date is ever added, this fails and the one above takes Guidance on."""
         self.assertNotIn("guidance", self.site.categories, "Guidance is a category now; it can carry an as_of")
         for item in self.site.guidance:
             with self.subTest(authority=item.get("id")):
@@ -164,15 +166,11 @@ class NotStatedNeedsASearchDateTest(RefreshedPages):
     def test_the_column_is_shown_on_bridges_so_this_story_applies(self):
         self.assertIn(f'<th scope="col">{TODAY_HEADING}</th>', self.pages[f"{CATEGORY_US12_NAMES}.html"])
 
-    @unittest.skip(
-        "FAILS on the branch as it stands — finding F1, board post #4289. data/categories/bridges.json row "
-        "'starknet' has \"today\": [] and no (searched YYYY-MM-DD) note anywhere on the row, which is the one case "
-        "US12's acceptance names; its status level is 'planned', so SEARCHED_SUFFIX does not reach it. The row's own "
-        "text already says what is in use (BR-107: the secp256k1/r1 syscalls behind the Ethereum bridge). "
-        "UN-SKIP once that row either names its schemes in \"today\" or carries a dated search note. Verified both "
-        "ways against the branch's data: red as it stands, green under either fix, red again when reverted."
-    )
     def test_every_bridges_row_saying_not_stated_gives_a_dated_search_note(self):
+        """Ran skipped for one commit as finding F1 (board post #4289): `bridges/starknet` showed "not stated"
+        with no dated search note anywhere on its row, the one case US12's acceptance names, and its `planned`
+        level puts it out of `SEARCHED_SUFFIX`'s reach. Settled by D194, which names the curves in `today` on
+        the strength of BR-313 rather than dating a search that never happened."""
         unstated = self.rows_saying_not_stated(f"{CATEGORY_US12_NAMES}.html")
         self.assertTrue(unstated, "no row says 'not stated'; this test has nothing to guard")
         for row_id in unstated:
