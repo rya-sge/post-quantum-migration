@@ -558,9 +558,17 @@ class ProposedNotAdoptedTest(unittest.TestCase):
         self.assertRegex(self.written, r"Buterin|proposed")
 
     def test_it_says_the_level_is_proposed_and_not_adopted(self):
-        # M3: "a proposed parameter stated as adopted" is the claim this guards against.
-        self.assertRegex(self.written, r"proposed direction, not adopted parameters")
-        self.assertNotRegex(self.written, r"(?i)Ethereum (?:has )?adopted|now uses 160|the new security level is")
+        """M3: "a proposed parameter stated as adopted" is the claim this guards against.
+
+        This asserted the literal sentence "proposed direction, not adopted parameters" until 2026-12-17, when
+        that sentence became inaccurate: the two repositories merged the 160-bit parameters on 14 Dec 2026
+        (CH-912, CH-913), so the scheme parameters *were* adopted while the network-wide level was not. A test
+        pinned to the wording defended the stale wording. It now asserts the distinction itself, which is what
+        M3 is about, and which survives a rewrite of the sentence."""
+        self.assertRegex(self.written, r"(?i)proposed direction|not a parameter Ethereum has adopted",
+                         "the network-wide level must be marked as proposed")
+        self.assertNotRegex(self.written, r"(?i)Ethereum (?:has )?adopted 160|Ethereum now uses 160|"
+                                          r"the new security level is|160 bits is Ethereum's")
 
     def test_the_schemes_are_not_called_a_finished_standard(self):
         # M6: a draft of Ethereum's own is never FIPS 203, 204, 205 or 206.
