@@ -24,7 +24,8 @@ FAVICON_FILES = ("favicon.ico", "favicon-48.png", "favicon-192.png")
 
 TITLE_TAG = re.compile(r"<title>(.*?)</title>", re.S)
 ID_ATTR = re.compile(r'\sid="([^"]+)"')
-SEARCH_LINK = re.compile(r'<li data-search="[^"]*"><a href="([^"]+)">')
+# A search item's link; the item carries the fields the ranked search matches on, in any order (pq-plan73#D65).
+SEARCH_LINK = re.compile(r'<li [^>]*data-search-name="[^"]*"[^>]*><a href="([^"]+)">')
 ROW_ID = re.compile(r'<tr id="row-([^"]+)"[ >]')
 # The row heading may carry the words the "Filter rows" box matches after its sort value (pq-readability-hw-staking#D43).
 NAME_SORT = re.compile(r'<th scope="row" data-sort="([^"]*)"[ >]')
@@ -136,7 +137,8 @@ class SearchListTest(RealSiteCase):
         category_gaps = sum(len(category.get("gaps", [])) for category in site.categories.values())
         entities = sum(len(category.get("entries", [])) for category in site.categories.values())
         expected = (entities + len(site.algorithms) + len(site.terms) + len(site.lessons)
-                    + category_gaps + len(site.gaps) + len(site.guidance) + len(site.timeline))
+                    + category_gaps + len(site.gaps) + len(site.guidance) + len(site.timeline)
+                    + len(site.node_upgrades_newest_first()))
         self.assertEqual(len(self.search_links()), expected)
         self.assertEqual(len(search_items(site)), expected)
 

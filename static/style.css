@@ -297,6 +297,15 @@ tbody th { font-weight: 600; min-width: 9rem; }
 .search-list { padding-left: 1.25rem; }
 .search-list li { margin: 0.5rem 0; }
 .search-snippet { font-size: 0.9rem; color: var(--muted); }
+#search-count { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* The type filter the script builds beneath the box (pq-plan73#D65): one pill per kind of result, with its count. */
+.search-types { margin: 0.6rem 0 0; }
+.search-types-label { margin: 0 0 0.3rem; font-weight: 600; }
+.search-types [role="group"] { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.search-types button { font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 1rem; padding: 0.25rem 0.75rem; cursor: pointer; }
+.search-types button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.search-types button:focus-visible { outline: 3px solid var(--link, currentColor); outline-offset: 2px; }
 
 /* Sortable headings: the script wraps their text in a button; the order is said by an arrow and a word. */
 .sort-button { font: inherit; font-weight: 600; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: underline dotted; }
