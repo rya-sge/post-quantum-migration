@@ -186,6 +186,7 @@ Each entry says who decided:
   - [D200 — A robots.txt is shipped, even though crawlers read it only at a host's root (2026-12-17)](#d200--a-robotstxt-is-shipped-even-though-crawlers-read-it-only-at-a-hosts-root-2026-12-17)
   - [D201 — The Quantum page is no longer "tables only" (2026-12-17)](#d201--the-quantum-page-is-no-longer-tables-only-2026-12-17)
   - [D204 — The filter box's layout shift is not fixed in plan #73, and why (2026-12-17)](#d204--the-filter-boxs-layout-shift-is-not-fixed-in-plan-73-and-why-2026-12-17)
+  - [D205 — Zcash's accounts level is "live", not "partly live", because no use is cited (2026-12-17)](#d205--zcashs-accounts-level-is-live-not-partly-live-because-no-use-is-cited-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1506,6 +1507,15 @@ Each entry says who decided:
 - **Why it is not fixed here:** every clean fix touches a stated principle or a guess. Reserving the space needs the box, or an empty slot, in the built HTML, and the site's rule is that the box is absent without the script and the page is complete without it. Sizing a reserved space by hand cannot match a box whose hint sentence wraps to a different number of lines on each width, so it would trade a shift for a gap. Running the script before first paint would mean a blocking script, against the page-weight and policy choices already recorded.
 - **What plan #74 should decide:** whether the filter box may be built into the HTML and merely wired by the script, which removes the shift and keeps the page working without the script, at the cost of a box that does nothing when the script is absent. That is a change to a principle, so it is the maintainer's call, not a fix to be slipped in at a plan's close.
 - **Decided by:** found by the validator in plan #73 (finding V1-2, corrected by it from a single-page fault to a general one); the deferral is an assistant default, awaiting the maintainer's confirmation.
+
+### D205 — Zcash's accounts level is "live", not "partly live", because no use is cited (2026-12-17)
+
+- **Decision:** the Zcash accounts cell moves from `partly-live` to `live`, and the cell says why: no Bonsai-signed or version 7 transaction has been found on Mainnet (searched 2026-12-17).
+- **Why:** [D80](#d80--partial-split-into-partly-live-and-testing-2026-12-13) defines "Partly live" as **in real use on mainnet or in a shipped product, but limited**, and the legend repeats it. A search of all the site's data found no source showing one Bonsai-signed transparent transaction or any version 7 transaction. "Live (announced)" is defined as *available now by the provider's own statement or code; no real use found yet*, which is exactly the state: Zcash's own announcement says the upgrade activated, and no use is cited. The level was asserting use that nothing on the site shows.
+- **What does not carry it:** the Ironwood recoverable pool, which the row names first, has existed since NU6.3 in July while the level stood at `testing`, and the row's own detail calls it a safety net rather than post-quantum security.
+- **Why this is not a promotion in substance:** the two levels differ on the axis of *use*, not of strength, and `live` states openly that no use was found. The limitation a reader needs - transparent addresses only, shielded pools unchanged - is in the cell either way.
+- **What would move it to "partly live":** one Bonsai-signed or version 7 transaction on Mainnet, cited and dated. That is observable and dateable exactly as the activation height is, under [D199](#d199--a-height-fixed-by-a-specification-plus-a-dated-reading-of-the-chain-satisfies-m4-2026-12-17).
+- **Decided by:** found by the validator in plan #73, which read the level definitions against the site's own data rather than against the upgrade's importance; an assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 
