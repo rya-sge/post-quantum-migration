@@ -44,6 +44,11 @@ def bar_of(level: str) -> str:
     return f'<svg class="chart-track"><rect class="chart-seg lvl-{level}" x="0%" width="100%" height="100%"/></svg>'
 
 
+def key_of(*levels: str) -> str:
+    """The key as the legend writes it: the tiles, then a badge per level, each a texture beside its word."""
+    return level_textures.texture_key_defs() + "".join(status_badge(level, texture_key=True) for level in levels)
+
+
 class KeyAndBarsAgreeTest(unittest.TestCase):
     """The key shows the tile the bars are drawn with, because both come from `level_textures` (D210)."""
 
@@ -165,17 +170,16 @@ class TheCheckBitesTest(unittest.TestCase):
         self.assertIn("render/level_textures.py", problem)
 
     def test_the_same_page_with_the_key_passes(self):
-        page = page_with(level_textures.texture_key_defs() + level_textures.texture_key_swatch("planned") + bar_of("planned"))
+        page = page_with(key_of("planned") + bar_of("planned"))
         self.assertEqual(checks.chart_texture_problems(page), [])
 
     def test_a_key_that_misses_one_level_names_that_level_only(self):
-        keyed = "".join(level_textures.texture_key_swatch(level) for level in LEGEND if level != "na")
-        page = page_with(level_textures.texture_key_defs() + keyed + bar_of("na") + bar_of("planned"))
+        page = page_with(key_of(*[level for level in LEGEND if level != "na"]) + bar_of("na") + bar_of("planned"))
         self.assertEqual([problem.split('"')[1] for problem in checks.chart_texture_problems(page)], ["na"])
 
     def test_a_level_the_legend_never_lists_is_refused_too(self):
         """"not-recorded" is a cell with no level, not a legend level: a bar may draw it, and then it needs a key."""
-        page = page_with(level_textures.texture_key_defs() + bar_of("not-recorded"))
+        page = page_with(key_of(*LEGEND) + bar_of("not-recorded"))
         self.assertEqual([problem.split('"')[1] for problem in checks.chart_texture_problems(page)], ["not-recorded"])
 
     def test_a_single_colour_bar_is_not_refused(self):
@@ -187,6 +191,42 @@ class TheCheckBitesTest(unittest.TestCase):
                          ['fill="url(#level-texture-live)" with no <pattern id="level-texture-live"> on the page'])
 
 
+class AControlIsNotAKeyTest(unittest.TestCase):
+    """A filter chip may wear a level's texture; that does not make it the key (plan #74, the legend rework).
+
+    Two shapes are refused: a chip the script switches on, which the built page carries `hidden` as every filter
+    on this site does (`render/category.py`), and a chip that shows the texture without the level's word."""
+
+    def chips(self, attributes: str, worded: bool) -> str:
+        texture = "".join(level_textures.texture_key_swatch(level)
+                          + (f"<span>{LEGEND[level].word}</span>" if worded else "")
+                          for level in LEGEND)
+        return page_with(level_textures.texture_key_defs()
+                         + f'<div class="table-filter"{attributes}><p>Show only:</p>{texture}</div>'
+                         + bar_of("planned"))
+
+    def test_a_chip_the_script_switches_on_is_not_the_key(self):
+        problems = checks.chart_texture_problems(self.chips(" hidden", worded=True))
+        self.assertTrue(any("behind a disclosure or a popover" in problem for problem in problems), problems)
+
+    def test_a_chip_with_no_word_is_not_the_key_even_when_it_is_visible(self):
+        problems = checks.chart_texture_problems(self.chips("", worded=False))
+        self.assertEqual([problem for problem in problems if "planned" in problem],
+                         ['the key for "planned" shows a texture with no word beside it: a texture names a level '
+                          "only next to the level's word, so the swatch and the word stay in one element "
+                          "(log D92, D210)"])
+
+    def test_a_visible_chip_that_carries_the_word_does_key_its_level(self):
+        """Not a loophole: a texture standing beside its word, in the open, is what the reader needs."""
+        self.assertEqual(checks.chart_texture_problems(self.chips("", worded=True)), [])
+
+    def test_the_word_must_be_beside_the_texture_not_merely_on_the_page(self):
+        page = page_with(level_textures.texture_key_defs() + level_textures.texture_key_swatch("planned")
+                         + "<p>Planned</p>" + bar_of("planned"))
+        self.assertEqual(checks.key_swatch_levels(page), set())
+        self.assertTrue(checks.chart_texture_problems(page))
+
+
 class TheKeyMustBeInTheOpenTest(unittest.TestCase):
     """A legend folded away passes a check that only asks whether the key is in the markup (log D210).
 
@@ -194,8 +234,7 @@ class TheKeyMustBeInTheOpenTest(unittest.TestCase):
     What CSS hides is not visible to a check on the built HTML, and is not claimed here."""
 
     def key_and_bar(self, wrapper_open: str = "", wrapper_close: str = "") -> str:
-        keyed = "".join(level_textures.texture_key_swatch(level) for level in LEGEND)
-        return page_with(level_textures.texture_key_defs() + wrapper_open + keyed + wrapper_close + bar_of("planned"))
+        return page_with(wrapper_open + key_of(*LEGEND) + wrapper_close + bar_of("planned"))
 
     def test_a_key_in_a_closed_details_is_refused(self):
         problems = checks.chart_texture_problems(self.key_and_bar("<details><summary>Legend</summary>", "</details>"))
@@ -223,8 +262,7 @@ class TheKeyMustBeInTheOpenTest(unittest.TestCase):
 
     def test_a_folded_key_on_a_page_with_no_bar_is_not_refused(self):
         """Nothing to read: with no chart on the page the key explains nothing, so it may sit anywhere."""
-        keyed = "".join(level_textures.texture_key_swatch(level) for level in LEGEND)
-        page = page_with(level_textures.texture_key_defs() + "<details>" + keyed + "</details>")
+        page = page_with("<details>" + key_of(*LEGEND) + "</details>")
         self.assertEqual(checks.chart_texture_problems(page), [])
         self.assertEqual(checks.shut_away_key_levels(page), sorted(LEGEND))
 
