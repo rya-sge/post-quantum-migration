@@ -97,6 +97,7 @@ Each entry says who decided:
   - [D189 — Where a source enumerates its own exposure, the row carries every item (2026-12-17)](#d189--where-a-source-enumerates-its-own-exposure-the-row-carries-every-item-2026-12-17)
   - [D195 — Every GitHub reference names a commit, whatever its kind (2026-12-17)](#d195--every-github-reference-names-a-commit-whatever-its-kind-2026-12-17)
   - [D199 — A height fixed by a specification, plus a dated reading of the chain, satisfies M4 (2026-12-17)](#d199--a-height-fixed-by-a-specification-plus-a-dated-reading-of-the-chain-satisfies-m4-2026-12-17)
+  - [D220 — A reference's date is not evidence that a row was re-checked (2026-12-17)](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -878,6 +879,18 @@ Each entry says who decided:
 - **Status, added the same day: the case that prompted this rule did not need it.** Hours after it was written, the maintainer supplied Zcash's own announcement, published at 03:51 UTC on 17 Dec 2026, that the upgrade "has successfully activated on mainnet". The row now cites that, and the "no announcement found" caveat is removed as false. **The rule below therefore stands as reasoning and has not actually been relied on.** It should be confirmed or dropped on its own merits, not on this case.
 - **What this says about the search that preceded it:** the absence was concluded after reading two project blogs and the community forum, and **not the project's own X account** — a channel the site's own data records for this very row. A source that exists and was not found is worse than one that does not exist, because the conclusion looks researched.
 - **Decided by:** found by the validator in plan #73 (finding V1-3), which reported that the entry was candid and the row was not, and whose first proposed remedy — a primary citation dated on or after the activation — turned out to be available; an assistant default, awaiting the maintainer's confirmation.
+
+### D220 — A reference's date is not evidence that a row was re-checked (2026-12-17)
+
+- **Decision:** correcting a reference's publication date does not move the `as_of` of any row that cites it, and so does not move that page's `lastmod` in the sitemap.
+  - Applied in plan #74 to HW-003, the Blockstream quarterly update, whose date went from the bare year `2026` to `2026-11-05`. Nineteen citations stopped showing only a year; no `as_of` moved.
+  - Built pages do change, because a reference's date is rendered wherever the reference is cited. Five changed here, which is the expected result and shows the citation is live on each of them.
+- **Why:** the two dates answer different questions. A reference's date is metadata about the source, fixed by whoever published it; a row's `as_of` is this site's claim about when it last read the project. Correcting the first is not evidence about the second.
+- **What moving `as_of` would have asserted:** that five rows were re-verified on 17 December 2026, when one metadata field had been fixed and no project channel had been read again. That is the quiet overstatement this plan exists to remove, and it would have been published as a `lastmod` telling search engines the pages held newer information.
+- **What does move `as_of`:** reading the project's own channels again, and recording either what was found or that nothing was found on a stated date. The second is a claim like any other, as recorded in [D215](#d215--the-wallet-news-refresh-of-17-december-2026-and-what-a-nothing-found-sentence-must-say-2026-12-17).
+- **Alternatives considered:** moving `as_of` so that a reader sees the row changed, refused because what changed is a citation's metadata and not any claim the row makes; and leaving the year in place to avoid the question, refused because a bare year is not a date and nineteen citations were showing one.
+- **Decided by:** the maintainer's reviewer, on a correction proposed and applied by an assistant in the same plan.
+
 
 ## Data and categories
 
