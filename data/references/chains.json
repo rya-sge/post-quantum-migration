@@ -3670,5 +3670,32 @@
     "url": "https://mainnet.zcashexplorer.app/",
     "kind": "third-party",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "CH-907",
+    "title": "aztec-packages at the 15 Dec 2026 commit: no ML-DSA, Dilithium, SLH-DSA, SPHINCS, Falcon, XMSS or lattice implementation in any source file; the only mention is a line on the documentation landing page",
+    "publisher": "Aztec (GitHub)",
+    "date": "2026-12-15",
+    "url": "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/docs/index.mdx",
+    "kind": "code",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "CH-908",
+    "title": "AZIP-8 — Public Key hash to mitigate Harvest-Now-X-Later risks (Accepted): contract instances store the hash of each Grumpkin public key rather than the point",
+    "publisher": "Aztec (governance)",
+    "date": "2026-04-27",
+    "url": "https://github.com/AztecProtocol/governance/blob/853016d0277f519cce34cc90911d0ea78dfd07bf/AZIPs/azip-8.md",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "CH-909",
+    "title": "AZIP-10 (Accepted): \"this AZIP partially undoes that mitigation for `mspk` because the use case requires the master point to be visible at signature-verification time\"",
+    "publisher": "Aztec (governance)",
+    "date": "2026-04-29",
+    "url": "https://github.com/AztecProtocol/governance/blob/853016d0277f519cce34cc90911d0ea78dfd07bf/AZIPs/azip-10.md",
+    "kind": "official",
+    "accessed": "2026-12-17"
   }
 ]

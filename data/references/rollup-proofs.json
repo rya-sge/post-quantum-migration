@@ -439,5 +439,23 @@
     "url": "https://github.com/scroll-tech/zkvm-prover/blob/bf887150bb671af9b17dd53e92b7f2bbf01ec745/crates/circuits/chunk-circuit/openvm.toml",
     "kind": "code",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "RP-050",
+    "title": "aztec-packages at the 15 Dec 2026 commit: no post-quantum implementation in any source file, eight days after the internal-testnet announcement",
+    "publisher": "Aztec (GitHub)",
+    "date": "2026-12-15",
+    "url": "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/docs/index.mdx",
+    "kind": "code",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "RP-051",
+    "title": "RollupCore.sol: the epoch proof verifier is `immutable`, set once in the constructor, with no setter — replacing it needs a new Rollup adopted through governance",
+    "publisher": "Aztec (GitHub)",
+    "date": "",
+    "url": "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/l1-contracts/src/core/RollupCore.sol#L201",
+    "kind": "code",
+    "accessed": "2026-12-17"
   }
 ]

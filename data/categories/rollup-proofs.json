@@ -381,9 +381,9 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "Full post-quantum security targeted by end 2027 (was 2030) [[RP-023]]; an internal version where the proof that settles on Ethereum is post-quantum is running, while the public rollup's Honk verifier uses {{bn254}} [[RP-024]].",
+          "text": "Full post-quantum security targeted by end 2027 (was 2030) [[RP-023]]; an internal version where the proof that settles on Ethereum is post-quantum is running, while the public rollup’s Honk verifier uses {{bn254}} [[RP-024]]. That internal work is not public: the monorepo at its 15 Dec 2026 commit holds no post-quantum implementation in any source file [[RP-050]]. The on-chain verifier is immutable with no setter, so replacing it means deploying a new rollup and having governance adopt it [[RP-051]]",
           "short": "Full post-quantum security targeted by end 2027 (was 2030); public rollup's verifier still uses {{bn254}}; internal post-quantum version running.",
-          "refs": ["RP-023", "RP-024"]
+          "refs": ["RP-023", "RP-024", "RP-050", "RP-051"]
         }
       },
       "schemes": [],

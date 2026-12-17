@@ -2290,8 +2290,9 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Internal post-quantum testnet (7 Dec, experimental): demo accounts secured by post-quantum signatures, private transactions proven in a browser [[CH-122]]; public network targeted for 2027 [[CH-086]]",
-          "refs": ["CH-122", "CH-086"]
+          "text": "Internal post-quantum testnet (7 Dec, experimental): demo accounts secured by post-quantum signatures, private transactions proven in a browser [[CH-122]]; public network targeted for 2027 [[CH-086]]. None of that code is public: a search of the monorepo at its 15 Dec 2026 commit, eight days after the announcement, finds no post-quantum implementation in any source file [[CH-907]]. Aztec’s published reasoning is in its governance proposals instead: AZIP-8 stores a hash of each Grumpkin public key rather than the point, against harvest-now-decrypt-later [[CH-908]], and AZIP-10 says it \"partially undoes that mitigation\" for the master signing key, which must be visible when a signature is verified [[CH-909]]",
+          "refs": ["CH-122", "CH-086", "CH-907", "CH-908", "CH-909"],
+          "short": "Internal post-quantum testnet announced, but no post-quantum code is public; the published reasoning is in governance proposals"
         },
         "consensus": {
           "level": "planned",
@@ -2341,7 +2342,7 @@
           "refs": ["CH-205"]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-17"
     },
     {
       "id": "stacks",
