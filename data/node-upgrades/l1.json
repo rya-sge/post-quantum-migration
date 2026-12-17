@@ -3,7 +3,7 @@
     "chain": "zcash",
     "client": "Zebra",
     "version": "8.0.0",
-    "enables": "Activates NU8 at block 3,685,000, adding post-quantum transparent payments secured by the hash-based Bonsai signature scheme (ZIP 273, ZIP 274) and v7 transactions, and closing the Sapling pool to new value. The height is fixed and the date is the client's estimate of when the chain reaches it; on 17 Dec 2026 the mainnet chain stood at block 3,685,471, past that height. No announcement of the activation had been published when this was checked.",
+    "enables": "Activates NU8 at block 3,685,000, adding post-quantum transparent payments secured by the hash-based Bonsai signature scheme (ZIP 273, ZIP 274) and v7 transactions, and closing the Sapling pool to new value. The height is fixed and the date is the client's estimate of when the chain reaches it; on 17 Dec 2026 the mainnet chain stood at block 3,685,471, past that height, with no announcement of the activation published when this was checked. ZIP 273 and ZIP 274 are both drafts, and ZIP 274 says an external audit of the scheme is in progress and that deployment depends on its outcome.",
     "network": "mainnet",
     "date": "2026-12-17",
     "status": "activated",
@@ -73,11 +73,11 @@
     "chain": "tron",
     "client": "java-tron (Nile)",
     "version": "GreatVoyage-Nile-v4.8.2-PQ1-build1",
-    "enables": "Adds Falcon-512 and {{ml-dsa|ML-DSA-44}} signing and verification for transactions, block headers and the peer handshake, five TVM {{precompile|precompiles}} and post-quantum witness keys, each scheme gated by its own committee proposal under the `VERSION_4_8_2_PQ1` hard fork ([[std:tip-899]]). TRON labels the first scheme `FN_DSA_512` and implements Falcon-512 through BouncyCastle; [[std:fips-206]] is still a draft.",
+    "enables": "Adds Falcon-512 and {{ml-dsa|ML-DSA-44}} signing and verification for transactions, block headers and the peer handshake, five TVM {{precompile|precompiles}} and post-quantum witness keys, each scheme activated separately by committee proposal under the `VERSION_4_8_2_PQ1` hard fork ([[std:tip-899]]). TRON's core developers said on 21 October 2026 that Falcon-512 is activated on Nile and that ML-DSA-44 waits for the network to turn it on. TRON labels the first scheme `FN_DSA_512`, and its own minutes note that [[std:fips-206]] is still a draft.",
     "network": "testnet",
     "date": "2026-06-30",
     "status": "released",
-    "refs": ["NL-011", "NL-012"]
+    "refs": ["NL-011", "NL-012", "NL-017"]
   },
   {
     "chain": "tezos",

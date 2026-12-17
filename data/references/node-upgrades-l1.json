@@ -142,5 +142,14 @@
     "url": "https://mainnet.zcashexplorer.app/",
     "kind": "third-party",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "NL-017",
+    "title": "TRON Core Devs Meeting 73: Falcon-512 is already activated on Nile, and ML-DSA-44 can be used once the network activates it",
+    "publisher": "TRON protocol (tronprotocol/pm)",
+    "date": "2026-10-21",
+    "url": "https://github.com/tronprotocol/pm/blob/master/TRON%20Core%20Devs%20Meetings/Meeting%2073.md",
+    "kind": "official",
+    "accessed": "2026-12-17"
   }
 ]

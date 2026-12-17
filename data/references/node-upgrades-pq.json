@@ -268,5 +268,14 @@
     "url": "https://archival-rpc.mainnet.near.org",
     "kind": "official",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "NP-031",
+    "title": "Mochimo src/wots.h: WOTS+ address, signature and verification support, derived from the XMSS reference implementation",
+    "publisher": "Mochimo (source code)",
+    "date": "2026-12-17",
+    "url": "https://raw.githubusercontent.com/mochimodev/mochimo/master/src/wots.h",
+    "kind": "code",
+    "accessed": "2026-12-17"
   }
 ]

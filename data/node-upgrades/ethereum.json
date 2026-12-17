@@ -3,7 +3,7 @@
     "chain": "starknet",
     "client": "Starknet protocol",
     "version": "v0.14.3",
-    "enables": "Replaces Pedersen with a BLAKE2s-256 construction for the OS program hash and the OS config hash that the Starknet core contract reads, the first surface of StarkWare's phase 1 [[NE-001]] [[NE-002]] [[NE-003]]",
+    "enables": "Replaces Pedersen with a BLAKE2s-256 construction for the OS program hash and the OS config hash that the Starknet core contract reads, the first surface of StarkWare's phase 1 [[NE-001]] [[NE-002]] [[NE-003]]. StarkWare's pre-release notes scheduled the mainnet move for 6 July 2026, and its roadmap post says the change went live on 8 July.",
     "network": "mainnet",
     "date": "2026-07-08",
     "status": "activated",

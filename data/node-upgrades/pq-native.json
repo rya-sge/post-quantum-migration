@@ -277,7 +277,7 @@
     "network": "mainnet",
     "date": "2025-02-02",
     "status": "released",
-    "refs": ["NP-028"]
+    "refs": ["NP-028", "NP-031"]
   },
   {
     "chain": "cellframe",

@@ -19,7 +19,7 @@
   },
   {
     "id": "NE-003",
-    "title": "Starknet 0.14.3 pre-release notes (testnet 22 Jun 2026, mainnet 6 Jul 2026; the program and config hashes move from Pedersen to Blake)",
+    "title": "Starknet 0.14.3 pre-release notes (planned: testnet 22 Jun 2026, mainnet 6 Jul 2026; the program and config hashes move from Pedersen to Blake)",
     "publisher": "StarkWare, on the Starknet community forum",
     "date": "2026-05-26",
     "url": "https://community.starknet.io/t/starknet-0-14-3-pre-release-notes/116211",
