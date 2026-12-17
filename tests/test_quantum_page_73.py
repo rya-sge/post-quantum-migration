@@ -650,13 +650,29 @@ class QuantumSourcesTest(QuantumPageCase):
         self.assertIn('href="algorithms/index.html#standards-dates"', self.page)
         self.assertNotIn("10024", plain(self.page))  # the RFC's number belongs to the strip, not to this page
 
-    def test_the_roadmap_targets_are_cited_to_each_company_own_page(self):
-        """US3 (B10): a roadmap row is the company's own promise, so its reference is the company's own site."""
+    def test_every_roadmap_row_states_a_published_year(self):
+        """US3 (B10), the orchestrator's F18-2 ruling: a roadmap row with no published year is not a row. Each row
+        therefore carries a year, a range or an "by <year>" of its own; a company whose own pages name no year is
+        left out rather than given a year from press coverage."""
+        self.assertTrue(self.quantum["targets"], "no roadmap row: this test would pass on nothing")
         for row in self.quantum["targets"]:
+            with self.subTest(who=row["who"], year=row.get("year")):
+                self.assertRegex(str(row.get("year", "")), r"\b20\d\d\b",
+                                 "a roadmap row without a year of its own")
+
+    def test_every_roadmap_row_is_cited_to_the_company_that_promised_it(self):
+        """US3 (B10): a roadmap row is the company's own promise, so the body that published its source is the
+        company the row names, never a paper and never someone writing about them."""
+        # Words that name no company on their own, so they cannot carry the match.
+        GENERIC = {"quantum", "ai", "computing", "computers", "labs", "technologies", "inc", "and", "the"}
+        for row in self.quantum["targets"]:
+            named = {word for word in re.findall(r"[\w&-]+", row["who"].lower()) if word not in GENERIC and len(word) > 1}
+            publishers = [self.refs[ref].get("publisher", "") for ref in row["refs"]]
             with self.subTest(who=row["who"], year=row["year"]):
-                hosts = {(urlsplit(self.refs[ref]["url"]).hostname or "").removeprefix("www.") for ref in row["refs"]}
-                self.assertTrue(hosts, "a target row with no reference")
-                self.assertNotIn("arxiv.org", hosts, "a roadmap promise cited to a paper")
+                self.assertTrue(row["refs"], "a roadmap row with no reference")
+                self.assertTrue(
+                    any(named.intersection(re.findall(r"[\w&-]+", publisher.lower())) for publisher in publishers),
+                    f"{row['who']}'s promise is published by {publishers}, not by {row['who']}")
 
 
 class StandardsNewsTest(unittest.TestCase):
