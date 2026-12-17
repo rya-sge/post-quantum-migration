@@ -35,13 +35,13 @@ TEXT_FIELDS = ("algorithms", "hybrid", "deadlines")
 
 def row_html(page_html: str, row_id: str) -> str:
     """The HTML of one Guidance table row, from its `<tr>` (headed by the `g-<id>` cell) to its `</tr>`."""
-    match = re.search(rf'<tr><th scope="row" id="g-{re.escape(row_id)}">.*?</tr>', page_html, re.DOTALL)
+    match = re.search(rf'<tr><th scope="row" id="g-{re.escape(row_id)}"[^>]*>.*?</tr>', page_html, re.DOTALL)
     return match.group(0) if match else ""
 
 
 def deadlines_cell(row: str) -> str:
     """The rendered Deadlines cell of a row: its fourth `<td>` (Latest, Algorithms, Hybrid, Deadlines, Documents)."""
-    cells = re.findall(r"<td>(.*?)</td>(?=<td>|</tr>)", row, re.DOTALL)
+    cells = re.findall(r"<td[^>]*>(.*?)</td>(?=<td|</tr>)", row, re.DOTALL)
     return cells[3] if len(cells) > 3 else ""
 
 
