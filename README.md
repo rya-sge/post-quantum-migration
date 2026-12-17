@@ -291,10 +291,19 @@ at that commit and carry the current ranks.
 
 ## Privacy
 
-The site sets no cookie, uses no browser storage, runs one local script
-(`site.js`, for search and table sorting) that sends nothing, has no comment section and
-makes no request to any third-party host. It is served by GitHub Pages, which
-logs visitor IP addresses for security (see GitHub's privacy statement).
+The site sets no cookie, has no comment section and no form, and makes no request to any
+third-party host: fonts, styles, images and both scripts come from the site itself, and a
+Content Security Policy in every page tells the browser to block anything else.
+
+It runs two small local scripts, `site.js` (search, table sorting, row filters and the
+menus' keyboard behaviour) and `theme.js` (the theme menu). Neither sends anything, and
+every page reads and works without them. The only browser storage is the theme you pick
+yourself. Words typed on the search page go into the address bar as `#q=...` so a search
+can be linked, and the part after the `#` is never sent in a request.
+
+It is served by GitHub Pages, which logs visitor IP addresses for security (see GitHub's
+privacy statement). The site's own [Privacy policy](https://rya-sge.github.io/post-quantum-migration/privacy.html)
+is the full version of this summary.
 
 ## Author
 
