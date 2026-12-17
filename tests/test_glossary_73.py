@@ -139,16 +139,46 @@ def letter_bar() -> str:
     return found.group(0)
 
 
+def prose_blocks(value: str | list) -> list[str]:
+    """Every string of a prose field, walked explicitly: a string is one block; a list holds blocks, each a string or
+    a list of strings (a bulleted list), as `render/base.py:prose` reads them.
+
+    The traversal is spelled out rather than done by serialising the field, because a reader that inspects only
+    string-valued fields silently skips `long`, which is a list for almost every entry - and `long` is where most
+    entries cite. A citation check built on such a reader passes today for the wrong reason and would not notice a
+    term that lost its last citation.
+    """
+    if isinstance(value, str):
+        return [value]
+    blocks: list[str] = []
+    for block in value or []:
+        if isinstance(block, str):
+            blocks.append(block)
+        else:
+            blocks.extend(item for item in block or [] if isinstance(item, str))
+    return blocks
+
+
+def term_text(term: dict) -> list[str]:
+    """Every piece of writing in an entry: its `short` and every block of its `long`."""
+    return [term.get("short", ""), *prose_blocks(term.get("long", ""))]
+
+
 def cited_ids(term: dict) -> set[str]:
-    """Every reference a term cites: its `refs` list and the `[[TE-nnn]]` markers written inside its text."""
-    written = json.dumps([term.get("short", ""), term.get("long", "")])
-    return set(term.get("refs") or []) | set(REF_MARKER.findall(written))
+    """Every reference a term cites: its `refs` list and the `[[TE-nnn]]` markers written anywhere in its text."""
+    cited = set(term.get("refs") or [])
+    for block in term_text(term):
+        cited |= set(REF_MARKER.findall(block))
+    return cited
 
 
 def cited_standards(term: dict) -> set[str]:
     """Every standard a term cites, `[[std:<id>]]`: for a term that *is* a standard (ERC-1271, BIP-360), the
     standard's own text is its primary source."""
-    return set(STD_MARKER.findall(json.dumps([term.get("short", ""), term.get("long", "")])))
+    cited: set[str] = set()
+    for block in term_text(term):
+        cited |= set(STD_MARKER.findall(block))
+    return cited
 
 
 def names(term: dict, term_id: str) -> str:
@@ -434,6 +464,43 @@ class D7TermsTest(unittest.TestCase):
                     self.assertIn(ref_id, SITE.refs, f"{term_id} cites {ref_id}")
                 for std_id in standards:
                     self.assertIn(std_id, SITE.standards, f"{term_id} cites std:{std_id}")
+
+    def test_the_citation_reader_reaches_the_long_text(self):
+        """The reader must see a citation wherever the data may put it, `long` included.
+
+        A check that inspects only string-valued fields skips `long`, which is a list for almost every entry, and
+        then reports terms as uncited that cite perfectly well. This asserts the reader against a probe built for the
+        purpose, so the test cannot pass for that reason.
+        """
+        probes = {
+            "short only": {"short": "A probe [[TE-001]].", "long": ""},
+            "long as a string": {"short": "A probe.", "long": "Cited here [[TE-001]]."},
+            "long as blocks": {"short": "A probe.", "long": ["No citation.", "Cited here [[TE-001]]."]},
+            "long with a bulleted list": {"short": "A probe.", "long": ["Intro.", ["An item [[TE-001]]."]]},
+            "refs array only": {"short": "A probe.", "long": ["No citation."], "refs": ["TE-001"]},
+        }
+        for where, probe in probes.items():
+            with self.subTest(where=where):
+                self.assertEqual(cited_ids(probe), {"TE-001"}, f"a citation in {where} was not seen")
+        standard_probes = {
+            "short": {"short": "A probe [[std:bip-360]].", "long": ""},
+            "long as blocks": {"short": "A probe.", "long": ["x", "See [[std:bip-360]]."]},
+            "long with a bulleted list": {"short": "A probe.", "long": [["See [[std:bip-360]]."]]},
+        }
+        for where, probe in standard_probes.items():
+            with self.subTest(standard_in=where):
+                self.assertEqual(cited_standards(probe), {"bip-360"}, f"a standard in {where} was not seen")
+
+    def test_the_citation_reader_reports_an_entry_that_cites_nothing(self):
+        # The other half: the reader must not invent a citation, or every term would pass whatever the data said.
+        for where, probe in {
+            "empty": {"short": "A probe.", "long": ""},
+            "blocks without markers": {"short": "A probe.", "long": ["One.", ["Two."]]},
+            "an empty refs array": {"short": "A probe.", "long": ["One."], "refs": []},
+        }.items():
+            with self.subTest(where=where):
+                self.assertEqual(cited_ids(probe), set())
+                self.assertEqual(cited_standards(probe), set())
 
     def test_every_cited_reference_of_every_entry_resolves_on_the_page(self):
         for term_id, term in SITE.terms.items():
