@@ -1,9 +1,11 @@
-/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, sorting, group filters and the "Filter rows"
- * box on status tables (pq-readability-hw-staking#D12).
+/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, the header's menus (pq-plan73#D59),
+ * sorting, group filters and the "Filter rows" box on status tables (pq-readability-hw-staking#D12).
  * It makes no network request, stores nothing, and writes text and attributes only.
  * It reads only the data-search, data-sort, data-filter, data-groups, data-filter-text (on a row's heading or a list
  * item), data-filter-list, data-filter-item and data-filter-noun attributes the build writes, and the words typed in a
- * box, never page text; a marked list, such as the Glossary, gets the same "Filter" box (pq-plan73#D37).
+ * box, never page text; a marked list, such as the Glossary, gets the same "Filter" box (pq-plan73#D37). The
+ * header's menus are native <details>: they open and close without this script, which adds only the keyboard
+ * behaviour a menu bar is expected to have.
  * A chosen group is kept only in the address (#show-<group>), so a filtered view can be linked; typed words are kept
  * nowhere. It also opens the folds around the element the address names, so a link into a closed fold lands on its
  * target (pq-plan73#D27).
@@ -250,7 +252,49 @@
     target.scrollIntoView();
   }
 
+  /* T13, the header's menus (pq-plan73#D59-D61): the W3C APG disclosure-navigation behaviour on native <details>.
+   * The tabs open, close and read without it; these lines only add what a keyboard reader expects of a menu bar:
+   * opening one closes the others, Escape closes the open one (then the phone "Menu") and gives focus back to its
+   * tab, a click outside closes every one, and moving focus out of a menu closes it.
+   * The exception is finding F1 of menu-library-test.md: focus moving to another tab's summary leaves this menu
+   * open. An open panel sits in the page flow (log D150), so closing it on that blur moved the bar under the
+   * pointer and the click for the next tab landed on nothing. */
+  function setUpNavMenus() {
+    var nav = document.querySelector(".site-nav");
+    if (!nav) { return; }
+    var menus = Array.prototype.slice.call(nav.querySelectorAll("details.nav-menu"));
+    var tabs = menus.map(function (menu) { return menu.querySelector("summary"); });
+    var phoneMenu = nav.querySelector("details.nav-fold");
+
+    menus.forEach(function (menu) {
+      menu.addEventListener("toggle", function () {
+        if (!menu.open) { return; }
+        menus.forEach(function (other) { if (other !== menu) { other.open = false; } });
+      });
+      menu.addEventListener("focusout", function (event) {
+        var taking = event.relatedTarget;
+        if (!menu.open || !taking || menu.contains(taking) || tabs.indexOf(taking) !== -1) { return; }
+        menu.open = false;
+      });
+    });
+
+    nav.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") { return; }
+      var open = menus.filter(function (menu) { return menu.open; })[0];
+      var closing = open || (phoneMenu && phoneMenu.open ? phoneMenu : null);
+      if (!closing) { return; }
+      closing.open = false;
+      closing.querySelector("summary").focus();
+    });
+
+    document.addEventListener("click", function (event) {
+      if (nav.contains(event.target)) { return; }
+      menus.forEach(function (menu) { menu.open = false; });
+    });
+  }
+
   setUpSearch();
+  setUpNavMenus();
   setUpSorting();
   setUpFilters();
   setUpRowFilter();

@@ -1,6 +1,7 @@
 {
   "id": "oracles",
   "title": "Oracles and cross-chain messaging",
+  "nav_line": "Oracle and messaging networks, whose quorums sign the data chains accept.",
   "intro": [
     "{{oracle|Oracles}} and cross-chain messaging protocols are signer networks: prices and messages are accepted because a quorum of operators signed them. Today those signatures are elliptic-curve ({{ecdsa}}, {{eddsa|Ed25519}}, {{schnorr|Schnorr}}) or pairing-based ({{bls|BLS}}), all in the scope of the NSA advisory of 2 December 2026 [[OR-014]].",
     "An attacker able to forge a quorum could push false prices (liquidations, mispriced collateral) or mint bridged tokens, a risk independent of whether the host chain itself is post-quantum safe.",

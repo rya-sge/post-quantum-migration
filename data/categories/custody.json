@@ -1,6 +1,7 @@
 {
   "id": "custody",
   "title": "Custody providers",
+  "nav_line": "Custody providers holding client assets, and what each publishes about its keys.",
   "provider": true,
   "intro": [
     "This page lists custody providers, firms that hold digital assets for clients; their keys sit in {{mpc}} platforms or hardware security modules ({{hsm|HSMs}}). MPC and wallet-infrastructure vendors, and HSMs and cloud key-management services, have their own pages.",

@@ -1,6 +1,7 @@
 {
   "id": "stablecoins",
   "title": "Stablecoin issuers",
+  "nav_line": "Stablecoin issuers, and the keys that mint, freeze and redeem each token.",
   "intro": "A stablecoin is only as safe as the keys that mint, freeze and redeem it, and the signatures that move it between chains. Those keys belong to the issuer, not to the chain: even on a chain that migrates to post-quantum signatures, an issuer's mint or attestation key that stays on elliptic curves remains a single point of failure. Issuers that run on many chains also need one migration path per chain [[ST-001]].",
   "as_of": "2026-12-09",
   "layers": [

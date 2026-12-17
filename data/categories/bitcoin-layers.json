@@ -1,6 +1,7 @@
 {
   "id": "bitcoin-layers",
   "title": "Bitcoin layers",
+  "nav_line": "Payment channels, sidechains and anchored chains, and the keys each one needs.",
   "provider": false,
   "intro": [
     "Bitcoin layers move bitcoin off the main chain: into payment channels, onto a sidechain, or onto another chain anchored to Bitcoin. Two sets of keys matter for each: the keys users hold for their coins on the layer, and the keys of whoever holds the BTC that backs it.",

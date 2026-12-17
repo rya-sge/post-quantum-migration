@@ -1,6 +1,7 @@
 {
   "id": "permissioned-ledgers",
   "title": "Permissioned ledgers",
+  "nav_line": "Ledgers run by approved operators, and what each has published so far.",
   "intro": [
     "This page lists permissioned ledgers, where approved operators order and confirm transactions. In Besu's QBFT protocol, \"approved accounts, known as validators, validate transactions and blocks\" [[PL-003]].",
     "As on the Blockchains page, each row has two layers: the keys parties sign transactions with, and the keys of the nodes that order or confirm them. Each row rests on the project's own documentation, code and posts.",

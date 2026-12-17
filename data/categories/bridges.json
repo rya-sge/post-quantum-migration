@@ -1,6 +1,7 @@
 {
   "id": "bridges",
   "title": "Cross-chain bridges",
+  "nav_line": "Bridges, and the signatures or proofs that authorise every mint and unlock.",
   "intro": [
     "A bridged (wrapped) token is only as safe as the signatures or proofs that authorise minting and unlocking on the destination chain. If those break, an attacker can mint unbacked tokens or drain the locked collateral, even if both chains are post-quantum. What must migrate depends on the bridge's trust model:",
     "{{guardian}} or {{validator|validator}} committees (Wormhole, Axelar, Hyperlane validators, deBridge, Hyperliquid's validators): a quorum of off-chain signers authorises each transfer. Every signer key and every destination-chain verifier contract must become post-quantum.",

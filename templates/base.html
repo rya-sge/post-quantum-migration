@@ -8,6 +8,13 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="$site_subtitle">
 <title>$doc_title</title>
+<link rel="canonical" href="$canonical_url">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$doc_title">
+<meta property="og:description" content="$site_subtitle">
+<meta property="og:url" content="$canonical_url">
+<meta name="twitter:card" content="summary">
+<!-- No og:image: the icons this site ships are 192 px at most, and preview services ignore images under 200 px. -->
 <link rel="icon" href="${root}favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="${root}favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="${root}favicon-192.png">
@@ -26,8 +33,7 @@
 <p class="subtitle">$site_subtitle</p>
 </div>
 </div>
-<nav class="main-nav" aria-label="Sections">$main_nav</nav>
-<nav class="status-nav" aria-label="Status pages">$status_nav</nav>
+$site_nav
 </header>
 <main id="main">
 $above_title

@@ -675,6 +675,28 @@ def check_category_sections(sections: tuple[tuple[str, str, tuple[str, ...]], ..
     return problems
 
 
+# The header menu's one-line description of a category (pq-plan73#D62, #D82). It is written by hand, in plain
+# words, because the build cannot shorten an intro reliably: the first sentences ran 7 to 30 words and several did
+# not describe the page (menu-library-test.md, finding F2).
+NAV_LINE_MAX_WORDS = 16
+
+
+def _check_nav_line(category: dict, where: str) -> list[Problem]:
+    """Every category needs a `nav_line`: one plain sentence, no marker, of about 12 words. The menu shows it as
+    text beside the link, so a `[[…]]` or `{{…}}` marker would be read out as written, and a long one fills a
+    phone screen (pq-plan73#D82)."""
+    nav_line = category.get("nav_line")
+    if not isinstance(nav_line, str) or not nav_line.strip():
+        return [error(where, "nav_line is missing or is not a non-empty string (the header menu shows one per category)")]
+    problems = []
+    if ANY_MARKER.search(nav_line) or TERM_MARKER.search(nav_line):
+        problems.append(error(where, "nav_line holds a [[…]] or {{…}} marker; the menu shows it as plain text"))
+    words = len(nav_line.split())
+    if words > NAV_LINE_MAX_WORDS:
+        problems.append(error(where, f"nav_line has {words} words (at most {NAV_LINE_MAX_WORDS}; about 12 reads best in the menu)"))
+    return problems
+
+
 def _check_categories(site: Site) -> list[Problem]:
     problems = []
     for category_id, category in site.categories.items():
@@ -683,6 +705,7 @@ def _check_categories(site: Site) -> list[Problem]:
             problems.append(error(where, f"id {category.get('id')!r} does not match the file name"))
         if not category.get("as_of"):
             problems.append(error(where, "category without as_of"))
+        problems += _check_nav_line(category, where)
         layers = category.get("layers") or []
         if not layers:
             problems.append(error(where, "category without layers"))

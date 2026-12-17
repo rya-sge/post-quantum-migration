@@ -1,6 +1,7 @@
 {
   "id": "privacy-protocols",
   "title": "Privacy protocols",
+  "nav_line": "Privacy chains and mixers, and the signatures and proofs each rests on.",
   "intro": [
     "A privacy protocol faces two quantum risks. Ethereum Research separates authenticity, the \"forgery of digital signatures and their broader form — zero-knowledge proofs\", from privacy, \"the confidentiality of on-chain and off-chain data\", and notes that \"privacy breaches are irreversible\" [[PR-019]]. This page shows the first as Soundness and the second as Privacy.",
     "Soundness: can proofs or signatures be forged to move funds. The Ethereum Foundation says {{bn254}} \"should now be treated as insecure, including against classical, non-quantum attackers\", and that RAILGUN and Privacy Pools, besides Tornado Cash, depend on it [[RP-001]].",

@@ -50,6 +50,8 @@ def minimal_data_files() -> dict[str, object]:
     return {
         "categories/chains.json": {
             "id": "chains", "title": "Blockchains", "intro": "Intro citing [[CH-001]].", "as_of": "2026-12-09",
+            # Every category carries the header menu's one-liner (pq-plan73#D82), checked like `short`.
+            "nav_line": "What each chain has published on its account and consensus signatures.",
             "layers": ["accounts", "consensus"], "entries": [entry_alpha, entry_beta, entry_gamma],
             "gaps": [{"text": "A gap", "refs": ["CH-002"]}], "takeaways": [{"text": "Check {{ml-dsa|keys}}", "refs": []}],
         },

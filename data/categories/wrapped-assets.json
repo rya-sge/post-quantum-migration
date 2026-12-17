@@ -1,6 +1,7 @@
 {
   "id": "wrapped-assets",
   "title": "Wrapped assets",
+  "nav_line": "Custodial wrapped tokens, and the custody keys holding their reserves.",
   "intro": [
     "A custodial wrapped token is a token on another chain backed by bitcoin, or another asset, that a custodian holds. It is only as safe as its keys: the custody keys that hold the reserves, which the asset's own chain checks, and the keys that mint, redeem or administer the token on the other chain, the admin keys that decide who may mint among them.",
     "Both sets must move to post-quantum signatures: the custody keys once the asset's own chain accepts them, the mint, redeem and admin keys on every chain where the token lives. A chain upgrade alone moves neither set. Bridges that hold bitcoin with a group of operators rather than a custodian, such as tBTC, are on the Cross-chain bridges page."

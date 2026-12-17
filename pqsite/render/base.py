@@ -10,6 +10,7 @@ from __future__ import annotations
 import html
 import re
 import string
+from dataclasses import dataclass
 from datetime import date
 from functools import cache
 from pathlib import Path
@@ -32,25 +33,15 @@ AUTHOR_LINKS = (
     ("https://github.com/rya-sge", "GitHub"),  # the profile, not the repository (person's request, 2026-12-11)
 )
 
-# Header nav (plan §3.7): output path -> label.
-MAIN_NAV = (
-    ("index.html", "Status"),
-    ("learn/index.html", "Learn"),
-    ("quantum.html", "Quantum computers"),  # pq-roadmap-site-v3#D34
-    ("algorithms/index.html", "Algorithms"),
-    ("terms.html", "Glossary"),  # the glossary keeps its URL (pq-readability-nav#D25)
-    ("gaps.html", "Gaps"),
-    ("references.html", "References"),
-    ("search.html", "Search"),
-    ("about.html", "About"),
-)
 # Every status page in order: the categories as CATEGORY_TITLES lists them, then Guidance and Timeline. The header
-# shows the categories through the Categories menu, by section, and the last two as links (pq-readability-nav#D7).
+# shows the categories in the section tabs and the last two as links of their own (pq-plan73#D59, #D60).
 STATUS_NAV = tuple((f"{category_id}.html", title) for category_id, title in CATEGORY_TITLES.items()) + (
     ("guidance.html", "Guidance"),
     ("timeline.html", "Timeline"),
 )
-STATUS_NAV_AFTER_MENU = tuple((target, label) for target, label in STATUS_NAV if target.removesuffix(".html") not in CATEGORY_TITLES)
+STATUS_LINKS_OUTSIDE_SECTIONS = tuple(
+    (target, label) for target, label in STATUS_NAV if target.removesuffix(".html") not in CATEGORY_TITLES
+)
 
 REFERENCE_KIND_LABELS = {
     "official": "official",
@@ -284,6 +275,17 @@ def status_badge(level: str) -> str:
     )
 
 
+def in_use_levels_note() -> str:
+    """The sentence beside the legend that tells the two levels readers confuse apart (pq-plan73#D31, R5).
+
+    Both words come from `LEGEND`, so the note cannot drift from the level definitions; no new criterion is stated."""
+    announced, in_use = LEGEND["live"], LEGEND["production"]
+    return (
+        f'<p class="legend-note">The two that are easiest to confuse: <strong>{esc(in_use.word)}</strong> is '
+        f'{esc(in_use.meaning)}, while <strong>{esc(announced.word)}</strong> is {esc(announced.meaning)}.</p>'
+    )
+
+
 def legend_line(ctx: PageContext, provider: bool = False) -> str:
     """The legend, a link to the note that levels can be hard to tell apart and, on a provider category
     (`"provider": true` in its JSON), the note that levels and placement may differ from the provider's own view."""
@@ -295,6 +297,7 @@ def legend_line(ctx: PageContext, provider: bool = False) -> str:
     )
     line = (
         f'<div class="legend"><p class="legend-title">Legend, in four colour bands:</p><ul class="legend-bands">{bands}</ul>'
+        f"{in_use_levels_note()}"
         f'<p class="legend-links"><a href="{ctx.link("about.html#legend")}">What they mean</a>. '
         f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p></div>'
     )
@@ -311,6 +314,16 @@ def coming_soon(what: str) -> str:
     return f'<p class="notice">{esc(what)} is being written (coming in phase 2).</p>'
 
 
+def canonical_url(ctx: PageContext) -> str:
+    """This page's one public URL, for `<link rel="canonical">` and `og:url` (pq-plan73#D29, #D30).
+
+    `render/sitemap.py` holds `SITE_URL`, the single place the site's address is written; it is imported here when
+    called, not at the top, because it imports `node_upgrades`, which imports this module."""
+    from .sitemap import page_url
+
+    return page_url(ctx.path)
+
+
 # --- layout ----------------------------------------------------------------------------------
 
 
@@ -319,49 +332,107 @@ def _template() -> string.Template:
     return string.Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
 
 
-def _nav_list(links: tuple[tuple[str, str], ...], ctx: PageContext) -> str:
-    items = []
-    for target, label in links:
-        current = ' aria-current="page"' if target == ctx.path else ""
-        items.append(f'<li><a href="{ctx.link(target)}"{current}>{esc(label)}</a></li>')
-    return "<ul>" + "".join(items) + "</ul>"
+# --- the header navigation (pq-plan73#D59-D62, #D82, #D83) -----------------------------------
+#
+# One bar: Status, a tab per section of CATEGORY_SECTIONS, Guidance and Timeline, the Learn and About menus, Search.
+# Every tab is a native `<details>`, so the whole bar works with no script (menu-library-test.md, the no-library
+# baseline the test recommends); `setUpNavMenus` in `static/site.js` adds only the W3C APG keyboard behaviour.
 
 
-def categories_menu(ctx: PageContext) -> str:
-    """The header's Categories menu (pq-readability-nav#D7): a `<details>` that opens with the keyboard and no
-    script, listing every category under its section in CATEGORY_SECTIONS order. A section's name is a paragraph,
-    not a heading, as the menu comes before the page's `<h1>`; each list is labelled by it."""
-    groups = []
+@dataclass(frozen=True)
+class HeaderMenuLink:
+    """One link inside a header menu's panel, with the line shown under it (outside the link, pq-plan73#D82)."""
+
+    target: str  # output path, from the site root
+    label: str
+    nav_line: str = ""  # the category's hand-written one-liner; the Learn and About pages have none
+
+
+@dataclass(frozen=True)
+class HeaderMenu:
+    """One tab of the header bar: the word on its `<summary>` and the links its panel lists."""
+
+    menu_id: str
+    tab_label: str
+    links: tuple[HeaderMenuLink, ...]
+
+
+# The pages that track nothing, in two menus (pq-plan73#D60); every URL is unchanged.
+LEARN_MENU = HeaderMenu("learn", "Learn", (
+    HeaderMenuLink("learn/index.html", "Lessons"),
+    HeaderMenuLink("quantum.html", "Quantum computers"),  # pq-roadmap-site-v3#D34
+    HeaderMenuLink("algorithms/index.html", "Algorithms"),
+    HeaderMenuLink("terms.html", "Glossary"),  # the glossary keeps its URL (pq-readability-nav#D25)
+))
+ABOUT_MENU = HeaderMenu("about", "About", (
+    HeaderMenuLink("gaps.html", "Gaps"),
+    HeaderMenuLink("references.html", "References"),
+    HeaderMenuLink("about.html", "About"),
+    HeaderMenuLink("terms-of-use.html", "Terms of use"),  # pq-readability-nav#D4
+    HeaderMenuLink("privacy.html", "Privacy policy"),  # pq-plan73#D49
+))
+# The links that stand on their own in the bar, the first and the last of it.
+STATUS_PAGE_LINK = ("index.html", "Status")
+SEARCH_PAGE_LINK = ("search.html", "Search")
+PHONE_MENU_LABEL = "Menu"  # the one disclosure the whole bar folds into below the phone breakpoint (pq-plan73#D61)
+
+
+def section_menus(site: Site) -> list[HeaderMenu]:
+    """One tab per section of CATEGORY_SECTIONS, in order (pq-plan73#D59): that section's categories with their
+    `nav_line`, each followed by the pages MENU_PAGES_IN_SECTIONS lists after it. Networks therefore reads
+    Blockchains, Bitcoin layers, Node upgrades (pq-plan73#D83, which keeps D117's slot for Bitcoin layers)."""
+    menus = []
     for section_id, section_title, categories in CATEGORY_SECTIONS:
-        head_id = f"cm-{section_id}"
-        groups.append(
-            f'<div class="cat-menu-section"><p class="cat-menu-head" id="{head_id}">{esc(section_title)}</p>'
-            f'<ul aria-labelledby="{head_id}">{_section_links(section_id, categories, ctx)}</ul></div>'
-        )
-    return f'<details class="cat-menu"><summary>Categories</summary><div class="cat-menu-panel">{"".join(groups)}</div></details>'
+        links: list[HeaderMenuLink] = []
+        for category_id in categories:
+            category = site.categories.get(category_id) or {}
+            links.append(HeaderMenuLink(f"{category_id}.html", CATEGORY_TITLES[category_id], category.get("nav_line", "")))
+            links += [
+                HeaderMenuLink(menu_page.page_path, menu_page.label) for menu_page in MENU_PAGES_IN_SECTIONS
+                if menu_page.section_id == section_id and menu_page.after_category == category_id
+            ]
+        menus.append(HeaderMenu(section_id, section_title, tuple(links)))
+    return menus
 
 
-def _section_links(section_id: str, categories: tuple[str, ...], ctx: PageContext) -> str:
-    """One `<li>` link per category of the section, each followed by the pages MENU_PAGES_IN_SECTIONS lists after it
-    (Node upgrades after Blockchains, pq-plan73#D48); the current page's link is marked with `aria-current`."""
-    items = []
-    for category_id in categories:
-        items.append(_menu_link(f"{category_id}.html", CATEGORY_TITLES[category_id], ctx))
-        items += [
-            _menu_link(menu_page.page_path, menu_page.label, ctx) for menu_page in MENU_PAGES_IN_SECTIONS
-            if menu_page.section_id == section_id and menu_page.after_category == category_id
-        ]
-    return "".join(items)
-
-
-def _menu_link(target: str, label: str, ctx: PageContext) -> str:
+def _bar_link(target: str, label: str, ctx: PageContext) -> str:
+    """A link that sits in the bar itself, not in a menu."""
     current = ' aria-current="page"' if target == ctx.path else ""
-    return f'<li><a href="{ctx.link(target)}"{current}>{esc(label)}</a></li>'
+    return f'<li class="nav-item"><a href="{ctx.link(target)}"{current}>{esc(label)}</a></li>'
 
 
-def _status_nav(ctx: PageContext) -> str:
-    """The header's second row: the Categories menu, then Guidance and Timeline."""
-    return categories_menu(ctx) + _nav_list(STATUS_NAV_AFTER_MENU, ctx)
+def _menu_tab(menu: HeaderMenu, ctx: PageContext) -> str:
+    """A tab and its panel. The tab holding the current page carries `aria-current="true"`, its link `"page"`."""
+    holds_current = ' aria-current="true"' if any(link.target == ctx.path for link in menu.links) else ""
+    items = "".join(_panel_link(link, ctx) for link in menu.links)
+    return (
+        f'<li class="nav-item"><details class="nav-menu" id="nav-{esc(menu.menu_id)}">'
+        f'<summary{holds_current}>{esc(menu.tab_label)}</summary>'
+        f'<div class="nav-panel"><ul>{items}</ul></div></details></li>'
+    )
+
+
+def _panel_link(link: HeaderMenuLink, ctx: PageContext) -> str:
+    """A link in a panel, its description beside it and outside it, so the link's name stays the page's name (#D82)."""
+    current = ' aria-current="page"' if link.target == ctx.path else ""
+    line = f'<span class="nav-line">{esc(link.nav_line)}</span>' if link.nav_line else ""
+    return f'<li><a href="{ctx.link(link.target)}"{current}>{esc(link.label)}</a>{line}</li>'
+
+
+def header_nav(site: Site, ctx: PageContext) -> str:
+    """The whole header bar. It is wrapped in one `<details>` labelled "Menu": below the phone breakpoint that is a
+    real disclosure (pq-plan73#D61), and from it up the stylesheet hides the summary and shows the content."""
+    items = [_bar_link(*STATUS_PAGE_LINK, ctx)]
+    items += [_menu_tab(menu, ctx) for menu in section_menus(site)]
+    items += [_bar_link(target, label, ctx) for target, label in STATUS_LINKS_OUTSIDE_SECTIONS]
+    items += [_menu_tab(menu, ctx) for menu in (LEARN_MENU, ABOUT_MENU)]
+    items.append(_bar_link(*SEARCH_PAGE_LINK, ctx))
+    return (
+        '<nav class="site-nav" aria-label="Site">'
+        f'<details class="nav-fold"><summary class="nav-fold-tab">{esc(PHONE_MENU_LABEL)}</summary>'
+        f'<ul class="nav-items">{"".join(items)}</ul>'
+        "</details></nav>"
+    )
 
 
 def breadcrumb(ctx: PageContext, category: str) -> str:
@@ -397,7 +468,7 @@ def section_siblings(ctx: PageContext, category: str) -> str:
 def _footer(site: Site, ctx: PageContext) -> str:
     snapshot = f"Snapshot: {time_tag(site.snapshot)}." if site.snapshot else "Snapshot: no data yet."
     links = [
-        f'<li><a href="{ctx.link("privacy.html")}">Privacy</a></li>',
+        f'<li><a href="{ctx.link("privacy.html")}">Privacy policy</a></li>',  # pq-plan73#D49
         f'<li><a href="{ctx.link("terms-of-use.html")}">Terms of use</a></li>',  # pq-readability-nav#D4
         f'<li><a href="{ctx.link("about.html")}">About</a></li>',
     ]
@@ -422,8 +493,8 @@ def page(title: str, body: str, site: Site, ctx: PageContext, above_title: str =
         site_name=esc(SITE_NAME),
         site_subtitle=esc(SITE_SUBTITLE),
         root=ctx.root,
-        main_nav=_nav_list(MAIN_NAV, ctx),
-        status_nav=_status_nav(ctx),
+        canonical_url=esc(canonical_url(ctx)),
+        site_nav=header_nav(site, ctx),
         above_title=above_title,
         body=body,
         footer=_footer(site, ctx),

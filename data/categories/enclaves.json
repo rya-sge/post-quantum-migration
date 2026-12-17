@@ -1,6 +1,7 @@
 {
   "id": "enclaves",
   "title": "Secure enclaves & secure elements",
+  "nav_line": "Secure enclaves and secure elements: protected hardware holding keys and code.",
   "provider": true,
   "intro": [
     "Trusted execution environments (TEEs) and {{secure-element|secure elements}} hold keys and run code inside protected hardware; rows on other pages link here when their own source names an enclave or chip. This page lists the post-quantum cryptography each vendor states for its enclave or chip.",

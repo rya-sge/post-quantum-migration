@@ -1,6 +1,7 @@
 {
   "id": "rollup-proofs",
   "title": "Rollup proof systems",
+  "nav_line": "The proof systems rollups depend on, and whether each can go hash-based.",
   "intro": [
     "A rollup's funds on Ethereum are released by a verifier contract, so the proof system is a post-quantum dependency of its own, separate from accounts and signatures.",
     "Most zk provers are hash-based inside but end in a small {{snark}} over the {{bn254}} curve to save gas, and on 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers [[RP-001]].",

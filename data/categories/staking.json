@@ -1,6 +1,7 @@
 {
   "id": "staking",
   "title": "Staking & restaking",
+  "nav_line": "Staking and restaking protocols, and the keys their operators and contracts use.",
   "provider": true,
   "intro": [
     "Staking and restaking protocols put stake on a base chain to work and add their own keys and contracts on top of it. A post-quantum migration touches both: the protocol's own signatures, and the keys that control the staked {{validator|validators}} or coins.",

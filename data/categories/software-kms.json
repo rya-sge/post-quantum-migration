@@ -1,6 +1,7 @@
 {
   "id": "software-kms",
   "title": "Software key management & PKI",
+  "nav_line": "Key management without an HSM: secrets managers, signing, certificate authorities.",
   "provider": true,
   "intro": "This page lists key-management software that runs without an {{hsm}} of its own: secrets managers, signing and encryption services, and certificate authorities. It often sits in front of an HSM or a cloud KMS, which have their own page. Each row says which post-quantum keys the product offers, whether it issues post-quantum certificates, and whether its own TLS connections use a post-quantum key exchange.",
   "legend_note": [

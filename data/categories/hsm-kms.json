@@ -1,6 +1,7 @@
 {
   "id": "hsm-kms",
   "title": "HSMs & cloud KMS",
+  "nav_line": "Hardware security modules, and the cloud key services an HSM protects.",
   "provider": true,
   "intro": "This page lists hardware security modules ({{hsm|HSMs}}) and cloud key services that an HSM protects, not key-management software without one. Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware [[CU-009]]; no listed HSM offers FN-DSA (Falcon), whose standard is not final. Whether an HSM or service offers the exact signature a chain uses, and whether it is validated, is listed row by row.",
   "legend_note": [

@@ -360,7 +360,7 @@ class SiteWideTermsTest(unittest.TestCase):
     glossary keeps `terms.html` and its anchors and is called "Glossary" in the nav of every page."""
 
     def test_every_footer_links_terms_of_use_right_after_privacy(self):
-        footer_pair = re.compile(r'<li><a href="(?:\.\./)*privacy\.html">Privacy</a></li>'
+        footer_pair = re.compile(r'<li><a href="(?:\.\./)*privacy\.html">Privacy policy</a></li>'  # pq-plan73#D49
                                  r'<li><a href="(?:\.\./)*terms-of-use\.html">Terms of use</a></li>')
         for path, page_html in PAGES.items():
             with self.subTest(page=path):
@@ -379,7 +379,7 @@ class SiteWideTermsTest(unittest.TestCase):
         self.assertEqual(len(anchors), len(set(anchors)))
 
     def test_glossary_nav_label_on_every_page(self):
-        nav_link = re.compile(r'<nav class="main-nav"[^>]*>.*?<a href="(?:\.\./)*terms\.html"[^>]*>([^<]*)</a>', re.S)
+        nav_link = re.compile(r'<nav class="site-nav"[^>]*>.*?<a href="(?:\.\./)*terms\.html"[^>]*>([^<]*)</a>', re.S)
         for path, page_html in PAGES.items():
             with self.subTest(page=path):
                 found = nav_link.search(page_html)

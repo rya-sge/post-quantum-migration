@@ -1,6 +1,7 @@
 {
   "id": "exchanges",
   "title": "Centralised exchanges",
+  "nav_line": "Centralised exchanges, and what each publishes on its keys, chains and transport.",
   "provider": true,
   "intro": "This page lists centralised exchanges and what each has published on post-quantum cryptography for its own keys (Keys), for post-quantum chains (Chain support) and for its connections (TLS transport). The rows are the largest exchanges by a public selection, plus Coinbase, Bitpanda and the exchanges that have published post-quantum work of their own; no market figure is shown. Coinbase's custody business has its own row on the custody providers page.",
   "legend_note": [

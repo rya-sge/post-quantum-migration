@@ -74,9 +74,14 @@ def category_page(category_id: str) -> str:
     return f"{category_id}.html"
 
 
+@unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
 class CategoriesMenuTest(unittest.TestCase):
     """US1 Find a category: a `<details>` menu on every page, each of the 19 category links once, under the five
-    section labels in order; the current page's link has `aria-current="page"` (D7)."""
+    section labels in order; the current page's link has `aria-current="page"` (D7).
+
+    The person removed that menu in pq-plan73#D59: the five sections are now tabs of their own in one header bar,
+    so the four tests below assert a menu the site no longer has. They are left whole, not deleted, as the record of
+    what the old header promised; T20 of plan #73 rewrites them for the new header."""
 
     @classmethod
     def setUpClass(cls):

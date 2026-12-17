@@ -1,6 +1,7 @@
 {
   "id": "hardware-wallets",
   "title": "Hardware wallets",
+  "nav_line": "Hardware wallets: coin keys, firmware signing, and the link to an app.",
   "provider": true,
   "intro": [
     "Coin keys (signing transactions), the first column: it tells whether the funds themselves are protected; the other two protect the device and its link to an app.",
