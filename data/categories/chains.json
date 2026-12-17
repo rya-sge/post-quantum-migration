@@ -3,7 +3,7 @@
   "title": "Blockchains",
   "nav_line": "What each chain has published on its account and consensus signatures.",
   "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "layers": [
     "accounts",
     "consensus"
@@ -2503,13 +2503,15 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Offchain Labs post-quantum working group; leading candidate a {{slh-dsa|SPHINCS}}-family hash-based scheme; a roadmap aligned with Ethereum to come [[RP-025]]",
-          "refs": ["RP-025", "CH-092"]
+          "text": "Offchain Labs published its proposed roadmap on 17 Dec 2026, the one its earlier post said would come [[RP-052]] [[RP-025]]: accounts would gain a post-quantum signing key through native {{account-abstraction|account abstraction}} on Frame Transactions ([[std:eip-8141]]), keeping the same address and balances, with leanSPHINCS the leading candidate and further schemes possible through {{precompile|precompiles}} or [[std:eip-8288]] [[RP-052]]. Offchain aims to finish its own work in 2027, much of it in the first half, but each chain's governance decides whether and when to deploy, and for Arbitrum One that is the Arbitrum DAO [[RP-052]]",
+          "short": "Proposed roadmap published 17 Dec 2026: post-quantum key added to an existing account, leanSPHINCS leading, DAO decides",
+          "refs": ["RP-052", "RP-025", "CH-092"]
         },
         "consensus": {
           "level": "planned",
-          "text": "Fraud proofs mostly hash-based; pieces inherited from Ethereum (validator signatures, blob commitments) follow Ethereum's hash-based replacements [[RP-025]]",
-          "refs": ["RP-025", "CH-092"]
+          "text": "Fraud proofs mostly hash-based; pieces inherited from Ethereum (validator signatures, blob commitments) follow Ethereum's hash-based replacements [[RP-025]]. The 17 Dec 2026 roadmap adds that a rollup's data availability becomes post-quantum once Ethereum moves blobs to a post-quantum commitment scheme, that a post-quantum AnyTrust is being built for chains that do not use blobs, and that the multi-prover design will use Succinct's post-quantum proof systems so it adds no new elliptic-curve reliance [[RP-052]]",
+          "short": "Fraud proofs mostly hash-based; blobs, AnyTrust and the multi-prover follow Ethereum or Succinct's post-quantum proof systems",
+          "refs": ["RP-052", "RP-025", "CH-092"]
         }
       },
       "schemes": [
@@ -2539,9 +2541,17 @@
         {
           "text": "Arbitrum's documentation says the Nitro stack implements a modified version of Ethereum's state transition function, whose 256-bit words were chosen for compatibility with Keccak-256 hashes and secp256k1 signatures [[CH-151]]; Offchain Labs says Arbitrum relies on elliptic-curve signatures to authorize transactions from user accounts [[RP-025]]",
           "refs": ["CH-151", "RP-025"]
+        },
+        {
+          "text": "Update of 17 Dec 2026: Offchain Labs published the roadmap its 4 Dec post said would come, and calls it Offchain's proposed roadmap rather than a decision the Arbitrum DAO has taken [[RP-052]] [[RP-025]]. The Arbitrum Security Council signs through a smart-contract multisig, which the post says can move to post-quantum signing with no change to Ethereum or to the Arbitrum protocol, and says that engineering is already under way [[RP-052]]. Bringing Ethereum's post-quantum upgrades to Arbitrum chains is subject to Arbitrum DAO approval, starting with Frame Transactions ([[std:eip-8141]]) in Hegotá, with signature aggregation, blobs and consensus in later upgrades [[RP-052]]. To keep the larger signatures affordable, Offchain says it is building a way to replace a batch's post-quantum signatures with one aggregate {{zk-proof|zero-knowledge}} proof, which Arbitrum chains may enable ahead of Ethereum, alongside a new data pricing algorithm [[RP-052]]. Retiring {{ecdsa|ECDSA}}, including signature checks inside smart contracts, is the one step the post places possibly after 2027, and each chain's governance decides when it happens [[RP-052]]",
+          "refs": ["RP-052", "RP-025"]
+        },
+        {
+          "text": "Offchain's own name for the programme is \"post-quantum and AI-resistant\" (PQAI), which joins the quantum threat to a claim that frontier AI systems could speed up attacks or break today's cryptographic assumptions; this row records the post-quantum steps and does not take up that framing [[RP-052]]. The post states that no publicly known attack lets anyone forge transactions on Arbitrum chains or Ethereum today, and that no user action is required for any of the seven steps yet [[RP-052]]",
+          "refs": ["RP-052"]
         }
       ],
-      "as_of": "2026-12-10"
+      "as_of": "2026-12-18"
     },
     {
       "id": "aleo",

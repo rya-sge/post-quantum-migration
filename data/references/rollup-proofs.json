@@ -457,5 +457,14 @@
     "url": "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/l1-contracts/src/core/RollupCore.sol#L201",
     "kind": "code",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "RP-052",
+    "title": "Arbitrum Roadmap for Post-Quantum and AI-Resistant Security in 2027",
+    "publisher": "Offchain Labs (Daniel Lumi, Santiago Semino)",
+    "date": "2026-12-17",
+    "url": "https://blog.arbitrum.io/post-quantum-roadmap-2027/",
+    "kind": "official",
+    "accessed": "2026-12-18"
   }
 ]
