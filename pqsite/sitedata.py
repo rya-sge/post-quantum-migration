@@ -72,7 +72,7 @@ class MenuPageInSection:
 # 2026-12-16), so pq-plan73#D48's "right after Blockchains" yields to it.
 MENU_PAGES_IN_SECTIONS: tuple[MenuPageInSection, ...] = (
     MenuPageInSection("networks", "bitcoin-layers", "node-upgrades.html", "Node upgrades",
-                      "Every cited post-quantum client release and network activation, newest first."),
+                      "Every cited post-quantum client release and network activation, newest first within each chain."),
 )
 
 

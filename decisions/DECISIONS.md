@@ -30,6 +30,8 @@ Each entry says who decided:
   - [D191 — A proposal whose post-quantum part is unspecified is not given a row (2026-12-17)](#d191--a-proposal-whose-post-quantum-part-is-unspecified-is-not-given-a-row-2026-12-17)
   - [D193 — The Guidance page carries no check date, for now (2026-12-17)](#d193--the-guidance-page-carries-no-check-date-for-now-2026-12-17)
   - [D197 — Two quantum-hardware vendors the plan named are not in the roadmap table, for different reasons (2026-12-17)](#d197--two-quantum-hardware-vendors-the-plan-named-are-not-in-the-roadmap-table-for-different-reasons-2026-12-17)
+  - [D202 — What plan #73 shipped (2026-12-17)](#d202--what-plan-73-shipped-2026-12-17)
+  - [D203 — The Node upgrades page groups by chain, and a scheduled step can lead it (2026-12-17)](#d203--the-node-upgrades-page-groups-by-chain-and-a-scheduled-step-can-lead-it-2026-12-17)
 - [Levels and criteria](#levels-and-criteria)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
@@ -181,6 +183,8 @@ Each entry says who decided:
   - [D192 — The standards strip keeps short date labels, and this is why (2026-12-17)](#d192--the-standards-strip-keeps-short-date-labels-and-this-is-why-2026-12-17)
   - [D196 — The category one-liner is written, not derived (2026-12-17)](#d196--the-category-one-liner-is-written-not-derived-2026-12-17)
   - [D198 — Adjacent reference markers are separated to meet the 24 px target rule (2026-12-17)](#d198--adjacent-reference-markers-are-separated-to-meet-the-24-px-target-rule-2026-12-17)
+  - [D200 — A robots.txt is shipped, even though crawlers read it only at a host's root (2026-12-17)](#d200--a-robotstxt-is-shipped-even-though-crawlers-read-it-only-at-a-hosts-root-2026-12-17)
+  - [D201 — The Quantum page is no longer "tables only" (2026-12-17)](#d201--the-quantum-page-is-no-longer-tables-only-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -341,6 +345,29 @@ Each entry says who decided:
 - **Alternatives considered:** a test asserting that every vendor the plan names is visible somewhere, rejected because it passes for PsiQuantum and fails for Rigetti; and carrying Rigetti as a named exception in a test, rejected because that freezes its absence as if it were intended.
 - **Status:** Rigetti stays a re-read for a later plan, since the failure was the site refusing automated reads, not an absence of published material.
 - **Decided by:** found by the seat writing the quantum-page tests (plan #73, T18), which wrote no test asserting either absence; an assistant default, awaiting the maintainer's confirmation.
+
+### D202 — What plan #73 shipped (2026-12-17)
+
+- **Decision:** this entry records the features of plan #73, so the log says what the site gained and not only which rules were tightened.
+  - **The glossary** gets an A to Z bar in place of the old "All terms" list, a visible one-sentence definition per entry, the long text and the references folded into a "More" element, and a forgiving filter that announces "N of M terms" and files digits and symbols under "#". Without the script the page is complete and the filter box absent.
+  - **The Quantum computers page** is restructured under [D201](#d201--the-quantum-page-is-no-longer-tables-only-2026-12-17): two figure-and-table pairs for demonstrated and needed logical qubits, a milestones box, the physical-model column, and cards on a phone.
+  - **A Node upgrades page**, one row per post-quantum node or client release or network activation, linked from each chain row and the Blockchains page, in the sitemap and the menu. Its grouping is recorded separately in [D203](#d203--the-node-upgrades-page-groups-by-chain-and-a-scheduled-step-can-lead-it-2026-12-17).
+  - **Sharing and indexing:** canonical and preview tags on every page, a "Privacy policy" link, one date format across the site apart from the standards strip ([D192](#d192--the-standards-strip-keeps-short-date-labels-and-this-is-why-2026-12-17)), and a `robots.txt` ([D200](#d200--a-robotstxt-is-shipped-even-though-crawlers-read-it-only-at-a-hosts-root-2026-12-17)).
+  - **A rebuilt header:** five section tabs with the categories under them, Learn and About outside the tabs, `aria-current` on the current page and on its tab, a one-line description per category, and a "Menu" control on a phone. The run's previous menu tests were retargeted to it rather than skipped.
+  - **The home page** gains "What changed" and "Dates to watch" lists built from the data, and **the Timeline and References pages** fold their years and lists.
+  - **Phone cards** on every remaining wide table, and full width on large screens.
+- **Why:** the validator's blocker V1-4, on this task's own done-when: the log had gained only the plan's content rules, so a reader of the log would not learn that any of these shipped.
+- **Decided by:** the features are the maintainer's, through the plan's interview and the 15 Dec whole-site review; this entry is the record of them, written at O55.
+
+### D203 — The Node upgrades page groups by chain, and a scheduled step can lead it (2026-12-17)
+
+- **Decision:** the page is one table per chain rather than a single table of every release. Rows are newest first inside a chain, and a chain sits where its own newest entry puts it, scheduled entries included. The intro and the menu line both say so.
+- **Why:** the plan asked for one table. A table per chain reads better, because a reader arrives asking about one chain and a single table interleaves seventeen of them.
+- **What was actually wrong, which is not what the finding said:** the validator reported that the page claims "newest first" while NEAR's July 2026 row sits above Zcash's 17 December one. Read directly, the page's intro already said "newest first, under the chain they belong to", and NEAR leads because its own newest entries are two steps scheduled for February and March 2027, which are the newest on the page; inside every group the rows are newest first. **The sort was correct.** The single overstatement was the menu description, which said "newest first" unqualified; it now says "within each chain".
+- **The consequence worth stating, which neither the plan nor the finding raised:** ranking a chain by its newest entry means a chain whose next step is scheduled for next year sits above one that shipped last week. That is the right order for a reader watching what is coming, but "newest first" invites the opposite reading, so the intro now says it plainly.
+- **Alternatives considered:** one table of every release, which is what the plan specified and which makes a single chain's history hard to follow; and ranking a chain by its newest *shipped* entry, which would hide the chains with the nearest upcoming work.
+- **Status:** departs from the plan's D12 "one table"; the rest of that decision stands.
+- **Decided by:** the grouping is an assistant default, awaiting the maintainer's confirmation. The wording fix follows the validator's finding V1-6, whose diagnosis did not hold but which pointed at a real overstatement.
 
 ## Levels and criteria
 
@@ -605,7 +632,7 @@ Each entry says who decided:
 
 - **Decision:** moving a curve-based component to a larger or stronger curve is recorded as classical hardening, never as movement on the post-quantum levels. Where a project announces such a move, the row says in terms that the step is classical, and the level does not change because of it.
 - **Why:** several projects answered the December 2026 BN254 advisory by migrating to BLS12-381, and one described that migration in the same breath as a 2027 post-quantum target. A reader scanning levels would otherwise read a classical repair as progress toward the thing this site tracks.
-- **Alternatives considered:** a separate "classical strength" column, rejected for now as a second scale competing with the levels (see [D44](#d44--one-scale-of-levels-not-two-2026-11-14) for why one scale is kept); and silence on classical moves, rejected because projects announce them as security news and a reader meets them anyway.
+- **Alternatives considered:** a separate "classical strength" column, rejected for now as a second scale competing with the levels, of which the site keeps one ([D71](#d71--the-first-level-scale-and-a-dated-none-2026-12-09) and the entries that extend it); and silence on classical moves, rejected because projects announce them as security news and a reader meets them anyway.
 - **Decided by:** an assistant default applied across the SP1, Scroll and Bitcoin entries in plan #73; awaiting the maintainer's confirmation.
 
 ## Sources and citations
@@ -835,7 +862,9 @@ Each entry says who decided:
 - **Why:** the chain is the primary source here, and an explorer is the instrument that reads it, not a third party making a claim about the project. The specification supplies the rule and the chain supplies the fact; together they are stronger evidence than a press release, which is why holding the level at `testing` while the chain has demonstrably passed the activation height would make the site less accurate rather than more careful.
 - **How this differs from the Canton entry decided the same day (D-note below), which went the other way:** Canton's activation is an operation someone performs and reports, with no height to observe and no reading that showed it had happened, so its status went back to `released`. The test is not "official or third-party" but **whether the activating event is publicly observable and was observed on a stated date**. A deterministic height passing is observable; an operator action is not.
 - **Alternatives considered:** waiting for an official announcement, rejected because the activation is already true and the site would be silently behind; and leaving the row without the caveat, rejected because the Node upgrades entry carried it while the chain row, which is what justifies the level, did not.
-- **Decided by:** found by the validator in plan #73 (finding V1-3), which reported that the entry was candid and the row was not; an assistant default, awaiting the maintainer's confirmation.
+- **Status, added the same day: the case that prompted this rule did not need it.** Hours after it was written, the maintainer supplied Zcash's own announcement, published at 03:51 UTC on 17 Dec 2026, that the upgrade "has successfully activated on mainnet". The row now cites that, and the "no announcement found" caveat is removed as false. **The rule below therefore stands as reasoning and has not actually been relied on.** It should be confirmed or dropped on its own merits, not on this case.
+- **What this says about the search that preceded it:** the absence was concluded after reading two project blogs and the community forum, and **not the project's own X account** — a channel the site's own data records for this very row. A source that exists and was not found is worse than one that does not exist, because the conclusion looks researched.
+- **Decided by:** found by the validator in plan #73 (finding V1-3), which reported that the entry was candid and the row was not, and whose first proposed remedy — a primary citation dated on or after the activation — turned out to be available; an assistant default, awaiting the maintainer's confirmation.
 
 ## Data and categories
 
@@ -915,6 +944,7 @@ Each entry says who decided:
 ### D34 — A Quantum computers page (2026-12-11)
 
 - **Decision:** a top-level "Quantum computers" page in the navigation: hardware milestones, falling resource estimates for RSA-2048 and 256-bit elliptic curves, and expert surveys against official deadlines, in tables only. Each estimate keeps its paper's own error model; our own comparisons were dropped.
+- **Status: the "tables only" rule was dropped on 2026-12-17** by [D201](#d201--the-quantum-page-is-no-longer-tables-only-2026-12-17). The rest of this entry stands: the page's place in the navigation, its three subjects, each estimate keeping its paper's error model, and no comparisons of our own.
 - **Decided by:** the maintainer asked for the section and chose a top-level page with tables only. Plan D34.
 - **Why:** the maintainer asked for a section on the current state of quantum computers.
 - **Alternatives considered:** a Learn lesson; a static chart of qubit estimates by year.
@@ -1184,6 +1214,7 @@ Each entry says who decided:
 - Eight chains have one: Flare, Ethereum, Bitcoin, Solana, Sui, Algorand, NEAR and Canton. Bitcoin's steps are separate draft proposals with no agreed order, and the path says so.
 - **Decided by:** the maintainer (plan #71).
 - **Why:** a single milestone cell could not show an ordered plan or what each step leaves exposed.
+- **Credit, added 2026-12-17:** the idea of showing an upgrade path comes from CertiK's post-quantum migration tracker (https://www.certik.com/post-quantum/migration). The steps here are built from each project's own sources and are never copied from it. The credit is also on the About page under "Ideas from others", beside the two other borrowed ideas.
 
 ### D168 — Rows and fields left out in plan #71 (2026-12-15)
 
@@ -1451,6 +1482,20 @@ Each entry says who decided:
 - **Alternatives considered:** growing each marker to 24 by 24 px, rejected because superscript citations would then overlap neighbouring lines and could intersect each other, trading one target-size fault for another; and spacing only the two reported pages, rejected for the reason above.
 - **Decided by:** found by the validator in plan #73 (finding V1-1); an assistant default, awaiting the maintainer's confirmation.
 
+### D200 — A robots.txt is shipped, even though crawlers read it only at a host's root (2026-12-17)
+
+- **Decision:** `docs/robots.txt` ships with the site and names the sitemap. It is written by the build, like the sitemap, and appears in the output checks.
+- **Why:** the maintainer asked for one anyway, knowing it is not read where the site is served from. It costs nothing, it is correct if the site ever moves to its own host, and a reader who looks for one finds the sitemap named.
+- **Status:** supersedes the "no `robots.txt` is shipped" line of [D115](#d115--a-sitemap-for-search-engines-written-by-the-build-2026-12-13); the rest of D115 stands.
+- **Decided by:** the maintainer, 2026-12-16 ("Create however a robots.txt even if it is not read at the root").
+
+### D201 — The Quantum page is no longer "tables only" (2026-12-17)
+
+- **Decision:** the Quantum computers page may use another structure where it reads better: a chart with its table beside it, a milestones box, a physical-model column, cards on a phone. Every number stays cited, and a structure chosen instead of a table is stated in the task report and walked by the validator.
+- **Why:** the maintainer asked for the "tables only" rule to be lifted where another structure serves the reader better. The page now carries two figure-and-table pairs, where the figure shows the shape and the table carries the dates and the citations.
+- **Status:** supersedes the "tables only" words of [D34](#d34--a-quantum-computers-page-2026-12-11); the rest of D34 stands.
+- **Decided by:** the maintainer, Q23 ("Remove the table only rule to propose other structure if it is best in terms of user experience").
+
 ## Privacy and security of the site
 
 ### D96 — Privacy by construction (2026-12-09)
@@ -1534,7 +1579,8 @@ Each entry says who decided:
 
 - **Decision:** the build writes `docs/sitemap.xml`, with one entry per HTML page at its public address, `https://rya-sge.github.io/post-quantum-migration/`. The output checks fail when the sitemap misses a built page, lists one twice, or lists a page that was not built. `CLAUDE.md` tells contributors to rebuild when a page is added, removed or updated.
 - `<lastmod>` comes only from the data: a category page takes the newest `as_of` of the category and its rows. Pages without such a date get no `<lastmod>`, rather than the build date.
-- No `robots.txt` is shipped: search engines read it only at the root of a host, and this site is served from a folder of `rya-sge.github.io`. The sitemap has to be submitted to the search engines' webmaster tools instead.
+- No `robots.txt` was shipped at first: search engines read it only at the root of a host, and this site is served from a folder of `rya-sge.github.io`, so the sitemap has to be submitted to the search engines' webmaster tools instead.
+  - **Superseded on 2026-12-17 by [D200](#d200--a-robotstxt-is-shipped-even-though-crawlers-read-it-only-at-a-hosts-root-2026-12-17):** the maintainer asked for one anyway, and `docs/robots.txt` now ships, naming the sitemap.
 - **Decided by:** the maintainer asked for a sitemap for search engines and for the `CLAUDE.md` rule. Generating it in the build, the check, the `<lastmod>` rule and leaving out `robots.txt` are assistant defaults.
 - **Why:** a sitemap kept by hand drifts from the pages; one written by the build cannot. Search engines ignore `<lastmod>` once it proves unreliable, and a build date would change on every rebuild even when nothing on the page changed.
 - **Alternatives considered:**

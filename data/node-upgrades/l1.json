@@ -3,11 +3,14 @@
     "chain": "canton",
     "client": "Splice",
     "version": "0.10.6",
-    "enables": "Makes {{ml-dsa|ML-DSA-65}} signing generally available for node, wallet and party signing keys on the Global Synchronizer TestNet. Turning it on is a separate step: the release notes say the next extraordinary logical synchronizer upgrade, once Super Validators have upgraded to this patch, enables ML-DSA-65 support, and nodes that have not upgraded by then halt until they do. The Canton Foundation's rollout plan of 8 Dec 2026 scheduled that TestNet activation for 15 Dec 2026, and no source published on or after that date confirms it took effect [[NL-019]] (searched 2026-12-17)",
+    "enables": "Makes {{ml-dsa|ML-DSA-65}} signing generally available for node, wallet and party signing keys on the Global Synchronizer TestNet. Turning it on is a separate step: the release notes say the next extraordinary logical synchronizer upgrade, once Super Validators have upgraded to this patch, enables ML-DSA-65 support, and nodes that have not upgraded by then halt until they do. The Canton Foundation's rollout plan of 8 Dec 2026 scheduled that TestNet activation for 15 Dec 2026, and no source published on or after that date confirms it took effect: the project's blog, its release notes, its news index, its X account and its own operations calendar all give the schedule rather than the event [[NL-019]] [[NL-020]] (searched 2026-12-17)",
     "network": "testnet",
     "date": "2026-12-15",
     "status": "released",
-    "refs": ["NL-019"]
+    "refs": [
+      "NL-019",
+      "NL-020"
+    ]
   },
   {
     "chain": "canton",
@@ -17,7 +20,10 @@
     "network": "mainnet",
     "date": "2026-12-08",
     "status": "released",
-    "refs": ["NL-018", "NL-019"]
+    "refs": [
+      "NL-018",
+      "NL-019"
+    ]
   },
   {
     "chain": "zcash",
@@ -27,7 +33,11 @@
     "network": "mainnet",
     "date": "2026-12-17",
     "status": "activated",
-    "refs": ["NL-006", "NL-007", "NL-016"]
+    "refs": [
+      "NL-006",
+      "NL-007",
+      "NL-016"
+    ]
   },
   {
     "chain": "zcash",
@@ -37,7 +47,10 @@
     "network": "testnet",
     "date": "2026-12-10",
     "status": "released",
-    "refs": ["NL-006", "NL-007"]
+    "refs": [
+      "NL-006",
+      "NL-007"
+    ]
   },
   {
     "chain": "tempo",
@@ -47,7 +60,10 @@
     "network": "mainnet",
     "date": "2026-12-08",
     "status": "activated",
-    "refs": ["NL-013", "NL-014"]
+    "refs": [
+      "NL-013",
+      "NL-014"
+    ]
   },
   {
     "chain": "stellar",
@@ -57,7 +73,9 @@
     "network": "mainnet",
     "date": "2026-11-23",
     "status": "activated",
-    "refs": ["NL-001"]
+    "refs": [
+      "NL-001"
+    ]
   },
   {
     "chain": "stellar",
@@ -67,7 +85,9 @@
     "network": "testnet",
     "date": "2026-11-03",
     "status": "activated",
-    "refs": ["NL-001"]
+    "refs": [
+      "NL-001"
+    ]
   },
   {
     "chain": "arc",
@@ -77,7 +97,12 @@
     "network": "mainnet",
     "date": "2026-09-16",
     "status": "activated",
-    "refs": ["NL-008", "NL-009", "NL-010", "NL-015"]
+    "refs": [
+      "NL-008",
+      "NL-009",
+      "NL-010",
+      "NL-015"
+    ]
   },
   {
     "chain": "tezos",
@@ -87,7 +112,9 @@
     "network": "testnet",
     "date": "2026-09-24",
     "status": "activated",
-    "refs": ["NL-005"]
+    "refs": [
+      "NL-005"
+    ]
   },
   {
     "chain": "tron",
@@ -97,7 +124,11 @@
     "network": "testnet",
     "date": "2026-06-30",
     "status": "released",
-    "refs": ["NL-011", "NL-012", "NL-017"]
+    "refs": [
+      "NL-011",
+      "NL-012",
+      "NL-017"
+    ]
   },
   {
     "chain": "tezos",
@@ -107,6 +138,10 @@
     "network": "mainnet",
     "date": "2026-06-30",
     "status": "activated",
-    "refs": ["NL-002", "NL-003", "NL-004"]
+    "refs": [
+      "NL-002",
+      "NL-003",
+      "NL-004"
+    ]
   }
 ]

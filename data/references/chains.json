@@ -3733,5 +3733,23 @@
     "url": "https://github.com/ethereum/lean-xmss/pull/20",
     "kind": "official",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "CH-914",
+    "title": "Zcash Network Upgrade 8 has successfully activated on mainnet (the project's own announcement)",
+    "publisher": "Zcash (@Zcash)",
+    "date": "2026-12-17",
+    "url": "https://x.com/Zcash/status/2133409720325042643",
+    "kind": "x",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "CH-915",
+    "title": "NU8 network upgrade: mainnet height 3,685,000 on 2026-12-17, testnet 4,726,000 on 2026-12-11, and its nine included ZIPs",
+    "publisher": "zipreader.org",
+    "date": "2026-12-17",
+    "url": "https://zipreader.org/upgrades/nu8/",
+    "kind": "official",
+    "accessed": "2026-12-17"
   }
 ]

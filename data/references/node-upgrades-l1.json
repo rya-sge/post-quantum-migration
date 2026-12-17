@@ -169,5 +169,14 @@
     "url": "https://github.com/tronprotocol/pm/blob/a01331a16db6/TRON%20Core%20Devs%20Meetings/Meeting%2073.md",
     "kind": "official",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "NL-020",
+    "title": "SV Operations Schedule: MainNet Topology Freeze 18 Dec and Logical Synchronizer Upgrade 19 Dec 2026 (0.10.6 required); TestNet upgrade 15 Dec",
+    "publisher": "Canton Foundation",
+    "date": "2026-12-17",
+    "url": "https://sv-cal.canton.foundation/",
+    "kind": "official",
+    "accessed": "2026-12-17"
   }
 ]

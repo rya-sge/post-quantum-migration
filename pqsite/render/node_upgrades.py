@@ -85,10 +85,12 @@ def _intro(site: Site, ctx: PageContext) -> str:
     """What the page covers and what it does not (#D41), and the credit for the idea, its own sentence (#D71)."""
     chains_page = esc(ctx.link(f"{CHAINS_CATEGORY}.html"))
     return (
-        "<p>Node and client releases that turn post-quantum work on, newest first, under the chain they belong to. "
-        "Each entry names the client and version, what the release enables, the network it ran on and the date its "
-        "source gives. A release is not a migration: software that can do post-quantum work still has to be run, and "
-        "a network still has to turn it on.</p>\n"
+        "<p>Node and client releases that turn post-quantum work on, grouped under the chain they belong to and "
+        "newest first inside each chain. A chain sits where its own newest entry puts it, so one whose next "
+        "step is scheduled for next year comes above one that shipped last week.</p>\n"
+        "<p>Each entry names the client and version, what the release enables, the network it ran on and the date "
+        "its source gives. A release is not a migration: software that can do post-quantum work still has to be "
+        "run, and a network still has to turn it on.</p>\n"
         "<p>The page holds releases dated from 13 August 2024, the day FIPS 203, 204 and 205 were published, on "
         "mainnet and on test networks; development networks are left out. Three words say how far one has come: "
         "<em>released</em>, the software is out; <em>activated</em>, the network turned it on; <em>scheduled</em>, a "
