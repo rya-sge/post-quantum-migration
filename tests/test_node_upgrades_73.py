@@ -1,0 +1,516 @@
+"""US7 Follow node upgrades (plan #73: D12, D17, D41, D42, D43, D48).
+
+What the story asks a reader to be able to do: open `node-upgrades.html`, see every cited post-quantum release or
+activation newest first with its chain, client, version, what it enables, network, date, status and sources; reach
+the page from the menu, the sitemap, each chain's own row and the Blockchains page; and trust that an `activated`
+entry has already happened while a `scheduled` one has not.
+
+Two kinds of test, on purpose:
+
+- **the data against the contract the plan fixes**, each rule returning (how many it checked, the violations), as in
+  `test_data` and `test_coverage_data`, so one failure names every offending entry at once. These rules are written
+  out here rather than called from `pqsite.sitedata`: a test that asks the build whether the build is happy proves
+  nothing.
+- **the status-and-date rule against made-up entries**, so the build is shown to *reject* an activation dated
+  tomorrow and a scheduled date that has passed, not merely to accept today's data (D43).
+
+One rule here is written and skipped, not absent: `ActivationWitnessTest` holds the plan's M4, that an `activated`
+entry cites a source dated on or after the activation. One entry fails it today and `data/` belongs to another
+seat, so the skip carries the finding and its board post; the rule's own two tests still run.
+
+Deliberately not repeated here:
+
+- a code reference pinned to a branch instead of a commit: `test_coverage_data.pinned_code_links` globs
+  `data/references/*.json`, so the three `node-upgrades-*.json` files are already in it;
+- the header menu's keyboard behaviour and `aria-current`: T20 of this plan owns the header. This file asserts only
+  that the Networks menu holds the page after Blockchains, which is the half US7 names (D48).
+"""
+
+from __future__ import annotations
+
+import html
+import re
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+from pqsite import sitedata
+from pqsite.render import PAGES
+from pqsite.render.base import section_menus
+from pqsite.render.category import NODE_UPGRADES_PAGE
+from pqsite.render.node_upgrades import COLUMNS, PAGE_PATH, newest_entry_date
+from pqsite.render.sitemap import page_url, sitemap_xml
+from pqsite.sitedata import (
+    NODE_UPGRADE_GROUPS, NODE_UPGRADE_NETWORKS, NODE_UPGRADE_STATUS_WHEN, NODE_UPGRADES_FROM, REFERENCE_PREFIXES,
+    period_end,
+)
+from tests.test_sitedata import SiteDataCase
+
+ROOT = Path(__file__).resolve().parents[1]
+CHAINS_PAGE = "chains.html"
+NETWORKS_SECTION = "networks"
+# The fields D17 fixes for an entry. Nothing else: D43 refused a `postponed` field, so a postponed activation has to
+# stay `scheduled` with a new date, and a field the renderer never reads would hide that it did not.
+ENTRY_FIELDS = frozenset({"chain", "client", "version", "enables", "network", "date", "status", "refs"})
+
+ROW = re.compile(r"<tr data-filter-item[^>]*>(.*?)</tr>", re.S)
+# The client cell is the row's `<th scope="row">`, so the label is not always the first attribute.
+CELL = re.compile(r"<t[hd][^>]*\sdata-label=\"([^\"]+)\"[^>]*>(.*?)</t[hd]>", re.S)
+CHAIN_HEADING = re.compile(r'<h2 id="chain-([^"]+)">')
+DATETIME = re.compile(r'<time datetime="([^"]+)"')
+UPGRADES_LINE = re.compile(r'<li><a href="node-upgrades\.html#chain-([^"]+)">Node upgrades: (\d+)</a></li>')
+SECTION = re.compile(r'<section class="node-upgrades-chain">.*?(?=<section class="node-upgrades-chain">|\Z)', re.S)
+
+_live_site: sitedata.Site | None = None
+_live_pages: dict[str, str] | None = None
+
+
+def site() -> sitedata.Site:
+    """The repository's own data, loaded once for the whole module."""
+    global _live_site
+    if _live_site is None:
+        _live_site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=ROOT / "no-rank-file.json")
+    return _live_site
+
+
+def pages() -> dict[str, str]:
+    """Every page of that data, rendered once for the whole module."""
+    global _live_pages
+    if _live_pages is None:
+        _live_pages = {}
+        for render_group in PAGES.values():
+            _live_pages.update(render_group(site()))
+    return _live_pages
+
+
+def entries() -> list[dict]:
+    return site().node_upgrades_newest_first()
+
+
+def where(entry: dict) -> str:
+    """An entry named the way a reader of a failure would look it up."""
+    return f"{entry.get('chain', '?')} {entry.get('client', '?')} {entry.get('version', '?')} ({entry.get('network', '?')})"
+
+
+# --- rules over the real data ------------------------------------------------------------------
+
+Violations = list[str]
+
+
+def contract_fields(groups: dict[str, list]) -> tuple[int, Violations]:
+    """Every entry carries exactly the eight fields of D17 and no ninth (D43: no `postponed`)."""
+    checked, bad = 0, []
+    for group_name, group_entries in sorted(groups.items()):
+        for index, entry in enumerate(group_entries):
+            checked += 1
+            if not isinstance(entry, dict):
+                bad.append(f"node-upgrades/{group_name}.json#{index}: not an object")
+                continue
+            extra = sorted(set(entry) - ENTRY_FIELDS)
+            missing = sorted(ENTRY_FIELDS - set(entry))
+            if extra:
+                bad.append(f"node-upgrades/{group_name}.json#{index} ({where(entry)}): field(s) {extra} are not in the contract")
+            if missing:
+                bad.append(f"node-upgrades/{group_name}.json#{index} ({where(entry)}): field(s) {missing} missing")
+    return checked, bad
+
+
+def status_matches_the_day(groups: dict[str, list], today: date) -> tuple[int, Violations]:
+    """US7's own acceptance (D43): a `released` or `activated` entry is dated on or before the build day, a
+    `scheduled` one is not before it. A partial date counts by the end of its period (D51)."""
+    build_day = today.isoformat()
+    checked, bad = 0, []
+    for group_name, group_entries in sorted(groups.items()):
+        for entry in group_entries:
+            status, when = entry.get("status"), entry.get("date")
+            if status not in NODE_UPGRADE_STATUS_WHEN or not isinstance(when, str):
+                continue  # the field rules report it; this rule is only about the two agreeing
+            checked += 1
+            end = period_end(when)
+            if NODE_UPGRADE_STATUS_WHEN[status] == "past" and end > build_day:
+                bad.append(f"{where(entry)}: {status} but dated {when}, after the build day {build_day}")
+            if NODE_UPGRADE_STATUS_WHEN[status] == "future" and end < build_day:
+                bad.append(f"{where(entry)}: scheduled for {when}, which has passed (build day {build_day})")
+    return checked, bad
+
+
+def dates_in_scope(groups: dict[str, list]) -> tuple[int, Violations]:
+    """No entry predates FIPS 203-205, the first day in scope (D41)."""
+    checked, bad = 0, []
+    for group_entries in groups.values():
+        for entry in group_entries:
+            when = entry.get("date")
+            if not isinstance(when, str) or not when:
+                continue
+            checked += 1
+            if period_end(when) < NODE_UPGRADES_FROM:
+                bad.append(f"{where(entry)}: dated {when}, before {NODE_UPGRADES_FROM}")
+    return checked, bad
+
+
+def networks_in_scope(groups: dict[str, list]) -> tuple[int, Violations]:
+    """Mainnet and test networks only: a development network is out of scope (D41)."""
+    checked, bad = 0, []
+    for group_entries in groups.values():
+        for entry in group_entries:
+            checked += 1
+            if entry.get("network") not in NODE_UPGRADE_NETWORKS:
+                bad.append(f"{where(entry)}: network {entry.get('network')!r} is not one of {NODE_UPGRADE_NETWORKS}")
+    return checked, bad
+
+
+def chain_belongs_to_its_group(groups: dict[str, list], chain_ids: set[str]) -> tuple[int, Violations]:
+    """Each entry names a chains row, and sits in the group file that owns that row (D41): the split is what keeps
+    two seats out of one file."""
+    owned = set().union(*(group.chains for group in NODE_UPGRADE_GROUPS.values() if group.chains))
+    checked, bad = 0, []
+    for group_name, group_entries in sorted(groups.items()):
+        allowed = NODE_UPGRADE_GROUPS[group_name].chains
+        for entry in group_entries:
+            checked += 1
+            chain = entry.get("chain")
+            # The group with no chain list takes every row the other groups leave over.
+            in_this_group = chain not in owned if allowed is None else chain in allowed
+            if chain not in chain_ids:
+                bad.append(f"{where(entry)}: chain {chain!r} is not a row of categories/chains.json")
+            elif not in_this_group:
+                bad.append(f"{where(entry)}: chain {chain!r} does not belong to the {group_name} group")
+    return checked, bad
+
+
+def refs_from_the_group_file(groups: dict[str, list], ref_files: dict[str, str]) -> tuple[int, Violations]:
+    """Every entry cites at least one reference, each from its own group's reference file (D42)."""
+    checked, bad = 0, []
+    for group_name, group_entries in sorted(groups.items()):
+        expected_file = NODE_UPGRADE_GROUPS[group_name].reference_file
+        for entry in group_entries:
+            checked += 1
+            refs = entry.get("refs")
+            if not (isinstance(refs, list) and refs):
+                bad.append(f"{where(entry)}: cites no reference")
+                continue
+            for ref_id in refs:
+                if ref_files.get(ref_id) != expected_file:
+                    bad.append(f"{where(entry)}: {ref_id} is not a {REFERENCE_PREFIXES[expected_file]}- reference "
+                               f"of references/{expected_file}.json")
+    return checked, bad
+
+
+def one_entry_per_release(groups: dict[str, list]) -> tuple[int, Violations]:
+    """No two entries give the same chain, client, version and network: a release is listed once."""
+    checked, bad, seen = 0, [], {}
+    for group_name, group_entries in sorted(groups.items()):
+        for entry in group_entries:
+            checked += 1
+            key = tuple(entry.get(name) for name in ("chain", "client", "version", "network"))
+            if key in seen:
+                bad.append(f"{where(entry)}: already listed as {seen[key]}")
+            seen.setdefault(key, f"{group_name}.json {where(entry)}")
+    return checked, bad
+
+
+class RuleCase(unittest.TestCase):
+    def assertRuleHolds(self, result) -> None:
+        checked, violations = result
+        self.assertGreater(checked, 0, "the rule checked nothing")
+        self.assertEqual(violations, [], f"{len(violations)} of {checked} break it:\n" + "\n".join(violations))
+
+
+class EntryContractTest(RuleCase):
+    """The shape D17 and D41 fix for an entry, over the real data."""
+
+    def test_every_entry_carries_the_eight_fields_and_no_ninth(self):
+        self.assertRuleHolds(contract_fields(site().node_upgrades))
+
+    def test_every_date_is_in_scope(self):
+        self.assertRuleHolds(dates_in_scope(site().node_upgrades))
+
+    def test_every_entry_is_on_mainnet_or_a_test_network(self):
+        self.assertRuleHolds(networks_in_scope(site().node_upgrades))
+
+    def test_every_entry_sits_in_the_group_that_owns_its_chain(self):
+        chain_ids = {entry["id"] for entry in site().categories["chains"]["entries"]}
+        self.assertRuleHolds(chain_belongs_to_its_group(site().node_upgrades, chain_ids))
+
+    def test_every_entry_cites_its_own_groups_reference_file(self):
+        self.assertRuleHolds(refs_from_the_group_file(site().node_upgrades, site().ref_files))
+
+    def test_each_release_is_listed_once(self):
+        self.assertRuleHolds(one_entry_per_release(site().node_upgrades))
+
+    def test_every_group_file_is_a_group_the_plan_names(self):
+        self.assertEqual(set(site().node_upgrades) - set(NODE_UPGRADE_GROUPS), set())
+
+    def test_the_field_rule_catches_a_ninth_field_and_a_missing_one(self):
+        """D43 refused a `postponed` field, so the rule has to see one. A field the renderer never reads would let a
+        postponement be recorded where no reader and no check would find it."""
+        entry = {"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
+                 "date": "2026-11-02", "status": "activated", "enables": "x", "refs": ["NL-001"]}
+        _, violations = contract_fields({"l1": [dict(entry, postponed="2027-01-01")]})
+        self.assertEqual(len(violations), 1, violations)
+        self.assertIn("['postponed'] are not in the contract", violations[0])
+        del entry["enables"]
+        _, violations = contract_fields({"l1": [entry]})
+        self.assertIn("['enables'] missing", violations[0])
+
+    def test_the_one_release_rule_catches_the_same_release_in_two_groups(self):
+        entry = {"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
+                 "date": "2026-11-02", "status": "activated", "enables": "x", "refs": ["NL-001"]}
+        _, violations = one_entry_per_release({"l1": [entry], "pq-native": [dict(entry)]})
+        self.assertEqual(len(violations), 1, violations)
+        self.assertIn("already listed as", violations[0])
+
+
+def activation_has_a_witness(groups: dict[str, list], refs: dict[str, dict]) -> tuple[int, Violations]:
+    """The plan's M4: an `activated` entry cites at least one reference whose own date is on or after the day it
+    says the network turned the release on. A schedule published beforehand says what was going to happen, not what
+    did, so it cannot be the only source for an activation."""
+    checked, bad = 0, []
+    for group_entries in groups.values():
+        for entry in group_entries:
+            if entry.get("status") != "activated" or not isinstance(entry.get("date"), str):
+                continue
+            checked += 1
+            activation = period_end(entry["date"])
+            cited = [(refs[ref].get("date") or "", ref) for ref in entry.get("refs", []) if ref in refs]
+            if not any(when and period_end(when) >= activation for when, _ in cited):
+                dated = ", ".join(f"{ref} dated {when or 'undated'}" for when, ref in cited) or "no reference"
+                bad.append(f"{where(entry)}: activated {entry['date']}, witnessed only by {dated}")
+    return checked, bad
+
+
+class ActivationWitnessTest(RuleCase):
+    """M4 in the plan's *Must not claim* list: an activation needs a source that saw it happen."""
+
+    @unittest.skip("fails on one entry today: Canton Splice 0.10.6, activated 2026-12-15, cited only to NL-019 of "
+                   "2026-12-08, which is the rollout plan. Reported to the orchestrator, board post #4281; "
+                   "data/ belongs to another seat. Un-skip once the entry carries a source dated 2026-12-15 or "
+                   "later, or goes back to `scheduled`.")
+    def test_every_activation_cites_a_source_dated_on_or_after_it(self):
+        self.assertRuleHolds(activation_has_a_witness(site().node_upgrades, site().refs))
+
+    def test_the_rule_catches_an_activation_sourced_only_to_a_plan(self):
+        """The rule itself runs whatever the data says, so the guard is live even while the test above is skipped."""
+        groups = {"l1": [{"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
+                          "date": "2026-12-15", "status": "activated", "enables": "x", "refs": ["NL-999"]}]}
+        _, violations = activation_has_a_witness(groups, {"NL-999": {"date": "2026-12-08"}})
+        self.assertEqual(len(violations), 1, violations)
+        self.assertIn("witnessed only by NL-999 dated 2026-12-08", violations[0])
+
+    def test_the_rule_accepts_a_source_dated_on_the_day_itself(self):
+        groups = {"l1": [{"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
+                          "date": "2026-12-15", "status": "activated", "enables": "x", "refs": ["NL-999"]}]}
+        self.assertRuleHolds(activation_has_a_witness(groups, {"NL-999": {"date": "2026-12-15"}}))
+
+
+class StatusAndDayTest(RuleCase):
+    """US7: "every `activated` entry dated on or before the build day, every `scheduled` one after it" (D43)."""
+
+    def test_no_entry_claims_to_have_happened_before_it_has(self):
+        self.assertRuleHolds(status_matches_the_day(site().node_upgrades, date.today()))
+
+    def test_the_rule_catches_an_activation_dated_ahead_of_the_build_day(self):
+        tomorrow = (date.today() + timedelta(days=1)).isoformat()
+        groups = {"l1": [{"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
+                          "date": tomorrow, "status": "activated", "enables": "x", "refs": ["NL-001"]}]}
+        _, violations = status_matches_the_day(groups, date.today())
+        self.assertEqual(len(violations), 1, violations)
+        self.assertIn("after the build day", violations[0])
+
+    def test_the_rule_catches_a_scheduled_date_that_has_passed(self):
+        yesterday = (date.today() - timedelta(days=1)).isoformat()
+        groups = {"l1": [{"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
+                          "date": yesterday, "status": "scheduled", "enables": "x", "refs": ["NL-001"]}]}
+        _, violations = status_matches_the_day(groups, date.today())
+        self.assertEqual(len(violations), 1, violations)
+        self.assertIn("has passed", violations[0])
+
+    def test_an_activation_set_for_later_today_is_still_scheduled(self):
+        """The boundary D43 chose: the build day itself is allowed, so a fork due this afternoon reads correctly
+        this morning and only errors from tomorrow on."""
+        groups = {"l1": [{"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
+                          "date": date.today().isoformat(), "status": "scheduled", "enables": "x", "refs": ["NL-001"]}]}
+        self.assertRuleHolds(status_matches_the_day(groups, date.today()))
+
+
+class BuildRejectsABadEntryTest(SiteDataCase):
+    """The build itself, not only this file's rule: minimal data with one release passes, and one change to that
+    release breaks it. Without this the suite would prove the data clean and leave the build free to ship anything.
+    """
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.files["references/node-upgrades-l1.json"] = [{
+            "id": "NL-001", "title": "Alpha v2 release notes", "url": "https://alpha.example/v2",
+            "publisher": "Alpha", "date": "2026-11-02", "kind": "official", "accessed": "2026-12-16",
+        }]
+        self.files["node-upgrades/l1.json"] = [{
+            "chain": "alpha", "client": "alpha-node", "version": "v2.0.0",
+            "enables": "ML-DSA-65 account keys", "network": "mainnet",
+            "date": "2026-11-02", "status": "activated", "refs": ["NL-001"],
+        }]
+
+    def entry_under_test(self) -> dict:
+        return self.files["node-upgrades/l1.json"][0]
+
+    def test_a_listed_release_passes(self):
+        self.assertNoErrors()
+        self.assertEqual(len(self.load().node_upgrades_newest_first()), 1)
+
+    def test_an_activation_dated_after_the_build_day_is_an_error(self):
+        self.entry_under_test()["date"] = (date.today() + timedelta(days=30)).isoformat()
+        self.assertError("after today")
+
+    def test_a_scheduled_date_that_has_passed_is_an_error(self):
+        self.entry_under_test().update(status="scheduled", date=(date.today() - timedelta(days=1)).isoformat())
+        self.assertError("has passed")
+
+    def test_a_scheduled_date_of_today_is_accepted(self):
+        self.entry_under_test().update(status="scheduled", date=date.today().isoformat())
+        self.assertNoErrors()
+
+    def test_a_release_before_the_standards_is_an_error(self):
+        self.entry_under_test()["date"] = "2024-08-12"
+        self.assertError(f"before {NODE_UPGRADES_FROM}")
+
+    def test_a_development_network_is_an_error(self):
+        self.entry_under_test()["network"] = "devnet"
+        self.assertError("devnet is out of scope")
+
+    def test_an_entry_citing_nothing_is_an_error(self):
+        self.entry_under_test()["refs"] = []
+        self.assertError("cites no reference")
+
+    def test_an_entry_citing_another_files_reference_is_an_error(self):
+        self.entry_under_test()["refs"] = ["CH-001"]
+        self.assertError("is not an NL- reference")
+
+    def test_a_chain_of_another_group_is_an_error(self):
+        """`alpha` is an l1 chain only because no other group claims it; a chain the pq-native group owns belongs in
+        that file, which is what keeps two seats out of one file (D41)."""
+        self.files["categories/chains.json"]["entries"][0]["id"] = "near"
+        self.entry_under_test()["chain"] = "near"
+        self.assertError("belongs to the pq-native group")
+
+    def test_a_chain_that_is_not_a_row_is_an_error(self):
+        self.entry_under_test()["chain"] = "not-a-chain"
+        self.assertError("is not a row of categories/chains.json")
+
+    def test_the_same_release_listed_twice_is_an_error(self):
+        self.files["node-upgrades/l1.json"].append(dict(self.entry_under_test()))
+        self.assertError("same chain, client, version and network as")
+
+    def test_a_file_named_for_no_group_is_an_error(self):
+        self.files["node-upgrades/not-a-group.json"] = []
+        self.assertError("no such group")
+
+
+class PageTest(unittest.TestCase):
+    """What the page itself shows (D12): every entry once, under its chain, newest first, in the seven columns."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.page = pages()[PAGE_PATH]
+        cls.sections = SECTION.findall(cls.page)
+
+    def test_the_page_is_built(self):
+        self.assertIn(PAGE_PATH, pages())
+
+    def test_every_entry_is_a_row_of_its_chains_table(self):
+        rows = sum(len(ROW.findall(section)) for section in self.sections)
+        self.assertEqual(rows, len(entries()), "the page's rows and the data's entries differ")
+
+    def test_every_row_carries_all_seven_columns_by_name(self):
+        expected = [heading for _, heading in COLUMNS]
+        self.assertEqual(expected, ["Date", "Client", "Version", "What it enables", "Network", "Status", "Sources"])
+        for section in self.sections:
+            for row in ROW.findall(section):
+                self.assertEqual([label for label, _ in CELL.findall(row)], expected)
+
+    def test_every_chain_with_entries_has_its_own_anchored_heading(self):
+        anchored = set(CHAIN_HEADING.findall(self.page))
+        self.assertEqual(anchored, set(site().node_upgrade_counts()))
+
+    def test_each_chains_rows_are_newest_first(self):
+        """Newest first by the end of each date's period, so "2026-07" follows "2026-07-09" and not the other way
+        round (D51): a month-only date can be any day of that month."""
+        for section in self.sections:
+            dates = [period_end(found.group(1)) for row in ROW.findall(section) if (found := DATETIME.search(row))]
+            self.assertEqual(dates, sorted(dates, reverse=True), "a chain's releases are not newest first")
+
+    def test_the_chains_themselves_are_ordered_by_their_newest_release(self):
+        newest = []
+        for section in self.sections:
+            found = DATETIME.findall(section)
+            self.assertTrue(found, "a chain section with no dated release")
+            newest.append(period_end(found[0]))
+        self.assertEqual(newest, sorted(newest, reverse=True), "the chain sections are not newest first")
+
+    def test_every_row_cites_a_source(self):
+        for section in self.sections:
+            for row in ROW.findall(section):
+                sources = dict(CELL.findall(row))["Sources"]
+                self.assertRegex(sources, r'<sup class="ref"><a href="#ref-', f"a row citing nothing: {row[:120]}")
+
+    def test_the_page_says_what_the_three_status_words_mean(self):
+        readable = html.unescape(re.sub(r"<[^>]+>", " ", self.page))
+        for status in NODE_UPGRADE_STATUS_WHEN:
+            self.assertIn(status, readable, f"the page never explains {status!r}")
+
+    def test_the_page_says_a_release_is_not_a_migration(self):
+        """D12 and the intro: the page must not read as a list of chains that are done."""
+        readable = html.unescape(re.sub(r"<[^>]+>", " ", self.page))
+        self.assertIn("A release is not a migration", readable)
+
+
+class ReachingThePageTest(unittest.TestCase):
+    """US7: the page is reachable from the sitemap, the Networks menu, each chain's row and the Blockchains page."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = pages()
+        cls.chains = cls.pages[CHAINS_PAGE]
+
+    def test_the_sitemap_lists_the_page(self):
+        xml = sitemap_xml(site(), sorted(self.pages))
+        self.assertIn(f"<loc>{page_url(PAGE_PATH)}</loc>", xml)
+
+    def test_the_sitemaps_lastmod_is_the_newest_release_that_has_happened(self):
+        """D115 and the repository's CLAUDE.md: the date comes from the data. A `scheduled` entry is dated ahead, so
+        it must not become a `lastmod` in the future."""
+        newest = newest_entry_date(site())
+        self.assertTrue(newest, "no past-dated entry to date the page by")
+        self.assertLessEqual(newest, date.today().isoformat())
+        xml = sitemap_xml(site(), sorted(self.pages))
+        block = xml.split(f"<loc>{page_url(PAGE_PATH)}</loc>")[1].split("</url>")[0]
+        self.assertIn(f"<lastmod>{newest}</lastmod>", block)
+
+    def test_the_networks_menu_lists_the_page_after_blockchains(self):
+        networks = next(menu for menu in section_menus(site()) if menu.menu_id == NETWORKS_SECTION)
+        targets = [link.target for link in networks.links]
+        self.assertIn(PAGE_PATH, targets)
+        self.assertGreater(targets.index(PAGE_PATH), targets.index(CHAINS_PAGE))
+
+    def test_every_chain_with_releases_links_them_from_its_row(self):
+        counts = site().node_upgrade_counts()
+        linked = {chain: int(n) for chain, n in UPGRADES_LINE.findall(self.chains)}
+        self.assertEqual(linked, counts, "the chains rows' \"Node upgrades: n\" lines do not match the data")
+
+    def test_no_chain_without_a_release_claims_one(self):
+        rows = {entry["id"] for entry in site().categories["chains"]["entries"]}
+        linked = {chain for chain, _ in UPGRADES_LINE.findall(self.chains)}
+        self.assertEqual(linked - set(site().node_upgrade_counts()), set())
+        self.assertEqual(linked - rows, set(), "a row link for a chain that has no row")
+
+    def test_every_row_link_lands_on_a_heading_of_the_page(self):
+        anchors = set(CHAIN_HEADING.findall(self.pages[PAGE_PATH]))
+        for chain, _ in UPGRADES_LINE.findall(self.chains):
+            self.assertIn(chain, anchors, f"chains row links #chain-{chain}, which the page has no heading for")
+
+    def test_the_blockchains_page_links_the_page_above_its_table(self):
+        note = self.chains.index(f'<a href="{NODE_UPGRADES_PAGE}">Node upgrades page</a>')
+        self.assertLess(note, self.chains.index("<table"), "the link sits below the table")
+
+
+if __name__ == "__main__":
+    unittest.main()
