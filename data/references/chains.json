@@ -3661,5 +3661,14 @@
     "url": "https://x.com/solana_devs/status/2133218288599695739",
     "kind": "x",
     "accessed": "2026-12-16"
+  },
+  {
+    "id": "CH-906",
+    "title": "Zcash Explorer: Mainnet at block 3,685,471, past NU8's activation height of 3,685,000",
+    "publisher": "zcashexplorer.app",
+    "date": "2026-12-17",
+    "url": "https://mainnet.zcashexplorer.app/",
+    "kind": "third-party",
+    "accessed": "2026-12-17"
   }
 ]
