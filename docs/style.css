@@ -7,10 +7,15 @@
   --muted: #5b616b;
   /* Deep teal, not blue (pq-plan74#D208). Everything interactive reads this one variable, so the old #0b57d0 made
      every page look like a wall of default browser links, and it was the same hex as --chart-post-quantum, which left
-     blue meaning both "interactive" and "post-quantum data". Measured 6.04:1 on --bg and 5.54:1 on --panel (AA needs
-     4.5:1), and at least 44 CIE76 delta E from all four band backgrounds under deuteranopia, protanopia and
-     tritanopia, so it never reads as a status. The dark blocks below carry its pair. */
-  --link: #0f6e6e;
+     blue meaning both "interactive" and "post-quantum data". Measured 6.75:1 on --bg and 6.19:1 on --panel (AA needs
+     4.5:1), and at least 47 CIE76 delta E from all four band backgrounds under deuteranopia, protanopia and
+     tritanopia, so it never reads as a status. The dark blocks below carry its pair.
+     Why this exact hex and not the slightly lighter #0f6e6e the plan opened with: links also sit on the green
+     --band-in-use-bg, which .references li:target paints behind a reference the reader has just jumped to, and
+     #0f6e6e read 4.37:1 there. This one reads 4.88:1 and raises every other surface too (pq-plan74#D208).
+     A deuteranope sees this teal and --muted as near the same colour (4.3 delta E), so what separates a prose link
+     from the muted text around it is its underline. Never set text-decoration: none on a link in running text. */
+  --link: #0d6666;
   --border: #d6d9de;
   --panel: #f4f5f7;
   /* Four colour bands (pq-readability-hw-staking#D6): green in use, yellow testing, blue planned or research, grey no
@@ -39,8 +44,9 @@
   --chart-neutral: #5b616b;
 }
 
-/* The dark pair of the teal accent is #5ec4c4 (pq-plan74#D208): 8.69:1 on the dark --bg and 7.72:1 on the dark
-   --panel, and at least 48 delta E from all four dark band backgrounds under the three simulated deficiencies.
+/* The dark pair of the teal accent is #69cbcb (pq-plan74#D208): 9.40:1 on the dark --bg and 8.35:1 on the dark
+   --panel, and at least 50 delta E from all four dark band backgrounds under the three simulated deficiencies.
+   It also reads 4.77:1 on the dark --band-in-use-bg, the one surface where the old #8ab4ff fell under AA at 4.36:1.
    --chart-post-quantum keeps #8ab4ff in both themes on purpose, so blue now means post-quantum data only.
    The two dark blocks hold the same declarations and nothing else (tests/test_theme.py), so this note sits outside
    them. */
@@ -50,7 +56,7 @@
     --bg: #15171b;
     --fg: #e6e8eb;
     --muted: #a2a8b2;
-    --link: #5ec4c4;
+    --link: #69cbcb;
     --border: #3a3f47;
     --panel: #1f2228;
     --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
@@ -68,7 +74,7 @@
   --bg: #15171b;
   --fg: #e6e8eb;
   --muted: #a2a8b2;
-  --link: #5ec4c4;
+  --link: #69cbcb;
   --border: #3a3f47;
   --panel: #1f2228;
   --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;

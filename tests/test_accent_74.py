@@ -35,10 +35,21 @@ BLOCKS = {
 KNOWN_RATIOS = [
     ("#000000", "#ffffff", 21.00),
     ("#ffffff", "#ffffff", 1.00),
-    ("#0f6e6e", "#ffffff", 6.04),
-    ("#5ec4c4", "#15171b", 8.69),
+    ("#0d6666", "#ffffff", 6.75),
+    ("#69cbcb", "#15171b", 9.40),
     ("#5b616b", "#1d1f23", 2.65),
 ]
+
+# The surfaces a link is drawn on. --band-in-use-bg is here because `.references li:target` paints it behind a
+# reference the reader has just jumped to, and that surface is what decided the accent's exact hex (#D208): the
+# lighter teal the plan opened with read 4.37:1 there, and the dark theme's old blue 4.36:1.
+LINK_SURFACES = ("--bg", "--panel", "--band-in-use-bg")
+
+# --muted is checked on fewer surfaces on purpose. On the dark --band-testing-bg, which `.entry li:target` paints
+# behind an entry the reader has just jumped to, it reads 4.32:1, under AA. That shortfall predates plan #74 and
+# holds for every piece of muted text, not only the markers; it is recorded in #D209 and is not this guard's to
+# hide. Adding the band here before it is settled would turn an open finding into a failing suite.
+MUTED_SURFACES = ("--bg", "--panel")
 
 
 def relative_luminance(hex_colour: str) -> float:
@@ -79,17 +90,17 @@ class ContrastFormulaTest(unittest.TestCase):
 class AccentContrastTest(unittest.TestCase):
     """#D208: the accent reaches AA on the surfaces it is drawn on, in both themes."""
 
-    def test_the_accent_passes_aa_on_the_background_and_the_panel(self) -> None:
+    def test_the_accent_passes_aa_on_every_surface_a_link_is_drawn_on(self) -> None:
         for theme in BLOCKS:
             declared = variables(theme)
-            for surface in ("--bg", "--panel"):
+            for surface in LINK_SURFACES:
                 with self.subTest(theme=theme, surface=surface):
                     self.assertGreaterEqual(contrast(declared["--link"], declared[surface]), AA_TEXT)
 
     def test_the_muted_grey_passes_aa_on_the_background_and_the_panel(self) -> None:
         for theme in BLOCKS:
             declared = variables(theme)
-            for surface in ("--bg", "--panel"):
+            for surface in MUTED_SURFACES:
                 with self.subTest(theme=theme, surface=surface):
                     self.assertGreaterEqual(contrast(declared["--muted"], declared[surface]), AA_TEXT)
 
