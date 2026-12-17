@@ -187,6 +187,7 @@ Each entry says who decided:
   - [D201 — The Quantum page is no longer "tables only" (2026-12-17)](#d201--the-quantum-page-is-no-longer-tables-only-2026-12-17)
   - [D204 — The filter box's layout shift is not fixed in plan #73, and why (2026-12-17)](#d204--the-filter-boxs-layout-shift-is-not-fixed-in-plan-73-and-why-2026-12-17)
   - [D205 — Zcash's accounts level is "live", not "partly live", because no use is cited (2026-12-17)](#d205--zcashs-accounts-level-is-live-not-partly-live-because-no-use-is-cited-2026-12-17)
+  - [D206 — A ZIP reader is a third-party source, whatever it reproduces (2026-12-17)](#d206--a-zip-reader-is-a-third-party-source-whatever-it-reproduces-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1517,6 +1518,13 @@ Each entry says who decided:
 - **Why this is not a promotion in substance:** the two levels differ on the axis of *use*, not of strength, and `live` states openly that no use was found. The limitation a reader needs - transparent addresses only, shielded pools unchanged - is in the cell either way.
 - **What would move it to "partly live":** one Bonsai-signed or version 7 transaction on Mainnet, cited and dated. That is observable and dateable exactly as the activation height is, under [D199](#d199--a-height-fixed-by-a-specification-plus-a-dated-reading-of-the-chain-satisfies-m4-2026-12-17).
 - **Decided by:** found by the validator in plan #73, which read the level definitions against the site's own data rather than against the upgrade's importance; an assistant default, awaiting the maintainer's confirmation.
+
+### D206 — A ZIP reader is a third-party source, whatever it reproduces (2026-12-17)
+
+- **Decision:** `zipreader.org` is cited with `kind: third-party`, not `official`. Zcash's own pages are `zips.z.cash` and the project's own channels, and every other ZIP reference on the site uses them.
+- **Why:** the References page defines `official` as the organisation's own blog, documentation, security page or press release, and states that a status rests on primary sources while third-party analyses are leads that never carry a status alone. A site that faithfully reproduces someone else's specifications is still not that organisation speaking, and the label is what a reader uses to judge the claim.
+- **What this does not change:** the Zcash activation does not rest on it. The project's own announcement and the dated chain reading carry it, and this reference only confirms the two heights and that the post-quantum ZIPs are still drafts.
+- **Decided by:** found by the validator in plan #73 (finding V1-12), on a reference added earlier the same day by the assistant; an assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 
