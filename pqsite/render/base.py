@@ -472,7 +472,8 @@ def section_menus(site: Site) -> list[HeaderMenu]:
             category = site.categories.get(category_id) or {}
             links.append(HeaderMenuLink(f"{category_id}.html", CATEGORY_TITLES[category_id], category.get("nav_line", "")))
             links += [
-                HeaderMenuLink(menu_page.page_path, menu_page.label) for menu_page in MENU_PAGES_IN_SECTIONS
+                HeaderMenuLink(menu_page.page_path, menu_page.label, menu_page.nav_line)
+                for menu_page in MENU_PAGES_IN_SECTIONS
                 if menu_page.section_id == section_id and menu_page.after_category == category_id
             ]
         menus.append(HeaderMenu(section_id, section_title, tuple(links)))

@@ -74,14 +74,14 @@ def category_page(category_id: str) -> str:
     return f"{category_id}.html"
 
 
-@unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
 class CategoriesMenuTest(unittest.TestCase):
     """US1 Find a category: a `<details>` menu on every page, each of the 19 category links once, under the five
     section labels in order; the current page's link has `aria-current="page"` (D7).
 
-    The person removed that menu in pq-plan73#D59: the five sections are now tabs of their own in one header bar,
-    so the four tests below assert a menu the site no longer has. They are left whole, not deleted, as the record of
-    what the old header promised; T20 of plan #73 rewrites them for the new header."""
+    The person removed that menu in pq-plan73#D59: the five sections are now tabs of their own in one header bar.
+    The four methods that read its markup are skipped, left whole as the record of what the old header promised,
+    and T20 of plan #73 rewrites them. The four that read `CATEGORY_SECTIONS` and `STATUS_NAV` still pass and still
+    guard what the new tabs are built from, the tab order among them, so they keep running."""
 
     @classmethod
     def setUpClass(cls):
@@ -116,6 +116,7 @@ class CategoriesMenuTest(unittest.TestCase):
         expected += (("guidance.html", "Guidance"), ("timeline.html", "Timeline"))
         self.assertEqual(STATUS_NAV, expected)
 
+    @unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
     def test_a_menu_on_every_page_with_each_category_once_under_its_section_in_order(self):
         expected_sections = [(section_id, title) for section_id, title, _ in CATEGORY_SECTIONS]
         expected_links = expected_menu_links()
@@ -129,6 +130,7 @@ class CategoriesMenuTest(unittest.TestCase):
                 self.assertEqual(links, expected_links)
                 self.assertEqual(len(set(links)), CATEGORY_COUNT + len(MENU_PAGES_IN_SECTIONS))
 
+    @unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
     def test_menu_link_text_is_the_category_title(self):
         page_html = self.pages["index.html"]
         texts = {site_path("index.html", href): html.unescape(text) for href, _, text in LINK.findall(menu_of(page_html))}
@@ -136,6 +138,7 @@ class CategoriesMenuTest(unittest.TestCase):
             with self.subTest(category=category_id):
                 self.assertEqual(texts[category_page(category_id)], title)
 
+    @unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
     def test_aria_current_on_the_current_categorys_link_only(self):
         for page_path, page_html in self.pages.items():
             with self.subTest(page=page_path):
@@ -144,6 +147,7 @@ class CategoriesMenuTest(unittest.TestCase):
                 in_the_menu = page_path.removesuffix(".html") in CATEGORY_TITLES or page_path in MENU_PAGE_PATHS
                 self.assertEqual(current, [page_path] if in_the_menu else [])
 
+    @unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
     def test_guidance_and_timeline_stay_outside_the_menu(self):
         # D8: Guidance and Timeline stay outside the menu, as links after it.
         page_html = self.pages["index.html"]

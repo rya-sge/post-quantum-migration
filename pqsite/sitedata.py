@@ -60,6 +60,10 @@ class MenuPageInSection:
     after_category: str  # the category of that section it is listed after
     page_path: str  # its output path, from the site root
     label: str
+    # The menu's one-line description, as a category's `nav_line` is (pq-plan73#D82). A page is not a category and
+    # has no data file to hold one, so its line sits beside its label; without it the page reads as an oversight
+    # among the described links around it.
+    nav_line: str = ""
 
 
 # Pages the menu lists beside the categories. Node upgrades is a page, not a category: it has no home row and no
@@ -67,7 +71,8 @@ class MenuPageInSection:
 # It comes third in Networks, after Bitcoin layers: D117 keeps Bitcoin layers right after Blockchains (the person,
 # 2026-12-16), so pq-plan73#D48's "right after Blockchains" yields to it.
 MENU_PAGES_IN_SECTIONS: tuple[MenuPageInSection, ...] = (
-    MenuPageInSection("networks", "bitcoin-layers", "node-upgrades.html", "Node upgrades"),
+    MenuPageInSection("networks", "bitcoin-layers", "node-upgrades.html", "Node upgrades",
+                      "Every cited post-quantum client release and network activation, newest first."),
 )
 
 

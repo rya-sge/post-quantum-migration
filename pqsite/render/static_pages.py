@@ -75,7 +75,9 @@ and works without them.</p>
 <ul>
 <li><code>site.js</code> filters the list on the search page, sorts the status tables when you click a
 heading, shows one group of rows when you pick a "Show only" button, and hides the rows that lack the words you type
-in a "Filter rows" box. It stores nothing: a chosen group is kept only in the page address
+in a "Filter rows" box. It also gives the menus at the top of the page their keyboard behaviour: Escape closes the
+open menu and puts the focus back on its name, and opening one closes the others; the menus are ordinary
+disclosures and open without it. It stores nothing: a chosen group is kept only in the page address
 (<code>#show-privacy</code>, for example), so you can link to it, and typed words are kept nowhere.</li>
 <li><code>theme.js</code> adds the theme menu at the top of each page.</li>
 </ul>
