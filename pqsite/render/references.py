@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 
 from ..sitedata import CATEGORY_TITLES, NODE_UPGRADE_GROUPS, REFERENCE_PREFIXES, Site
-from .base import REFERENCE_KIND_LABELS, PageContext, also_links, esc, external_link, page
+from .base import REFERENCE_KIND_LABELS, PageContext, also_links, esc, external_link, page, time_tag
 
 PAGE_PATH = "references.html"
 
@@ -121,13 +121,18 @@ def _section(file_name: str, ref_ids: list[str], site: Site, citing_pages: dict,
 
 
 def _reference_item(ref_id: str, ref: dict, cited_on: list[tuple[str, str]], ctx: PageContext) -> str:
+    # The source's own date and the day it was read are dates the build writes, so both take the one format
+    # (pq-plan73#D28, #D44), as the page reference lists of `base._ref_item` do.
     parts = [external_link(ref.get("url", ""), esc(ref.get("title") or ref_id))]
-    parts += [esc(ref[key]) for key in ("publisher", "date") if ref.get(key)]
+    if ref.get("publisher"):
+        parts.append(esc(ref["publisher"]))
+    if ref.get("date"):
+        parts.append(time_tag(ref["date"]))
     kind = ref.get("kind", "")
     if kind:
         parts.append(f'<span class="kind kind-{esc(kind)}">{esc(REFERENCE_KIND_LABELS.get(kind, kind))}</span>')
     if ref.get("accessed"):
-        parts.append(f"accessed {esc(ref['accessed'])}")
+        parts.append(f"accessed {time_tag(ref['accessed'])}")
     also = also_links(ref)
     if cited_on:
         links = ", ".join(
