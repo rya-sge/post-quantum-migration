@@ -104,7 +104,16 @@ def external_link(url: str, label_html: str) -> str:
 
 
 def human_date(iso: str) -> str:
-    """'2026-12-09' -> '9 December 2026'; a partial or odd date is shown as given."""
+    """The site's one date format, for every date the build writes (pq-plan73#D28, #D44).
+
+    '2026-12-09' -> '9 December 2026', '2026-12' -> 'December 2026', '2026' -> '2026'. A date the build does not
+    write is untouched: dates inside the data's own prose ("9 Dec 2026") stay as written, and the standards strip
+    keeps its short labels (log D176, `charts._shown_date`). Anything else is shown as given."""
+    if isinstance(iso, str) and re.fullmatch(r"\d{4}", iso):
+        return esc(iso)
+    if isinstance(iso, str) and re.fullmatch(r"\d{4}-\d{2}", iso):
+        month = date(int(iso[:4]), int(iso[5:7]), 1)
+        return f"{month.strftime('%B')} {month.year}"
     try:
         parsed = date.fromisoformat(iso)
     except (TypeError, ValueError):
@@ -113,6 +122,7 @@ def human_date(iso: str) -> str:
 
 
 def time_tag(iso: str) -> str:
+    """A date as a `<time>`, in the one format; a year and a month are valid `datetime` values of their own."""
     return f'<time datetime="{esc(iso)}">{human_date(iso)}</time>' if iso else ""
 
 
@@ -245,13 +255,18 @@ def ref_list(site: Site, ctx: PageContext) -> str:
 
 
 def _ref_item(ref_id: str, ref: dict) -> str:
+    # A reference's own date and the day it was read are dates the build writes, so they read in the one format and
+    # carry their machine value (pq-plan73#D28, #D44); both may be a year or a month alone.
     parts = [external_link(ref.get("url", ""), esc(ref.get("title", ref_id)))]
-    parts += [esc(ref[key]) for key in ("publisher", "date") if ref.get(key)]
+    if ref.get("publisher"):
+        parts.append(esc(ref["publisher"]))
+    if ref.get("date"):
+        parts.append(time_tag(ref["date"]))
     kind = ref.get("kind", "")
     if kind:
         parts.append(f'<span class="kind kind-{esc(kind)}">{esc(REFERENCE_KIND_LABELS.get(kind, kind))}</span>')
     if ref.get("accessed"):
-        parts.append(f"accessed {esc(ref['accessed'])}")
+        parts.append(f"accessed {time_tag(ref['accessed'])}")
     also = also_links(ref)
     return f'<li id="ref-{esc(ref_id)}">{", ".join(parts)}{also} <span class="ref-id">{esc(ref_id)}</span></li>'
 
