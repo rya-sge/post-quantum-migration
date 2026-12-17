@@ -535,12 +535,6 @@
           ]
         },
         {
-          "text": "The claim ledger names two schemes, not one: SLH-DSA-SHA2-128f ([[std:fips-205]]) \"for new keys\", and ML-DSA-65 ([[std:fips-204]]) \"for keys made before the switch\" [[SW-035]].",
-          "refs": [
-            "SW-035"
-          ]
-        },
-        {
           "text": "Installable phone builds are now in the repository, and the project says the app \"runs on Android and iPhone\" and \"starts on signet, Bitcoin's test network\"; an iPhone build has to be signed by the user, as there is no App Store or TestFlight release [[SW-042]].",
           "refs": [
             "SW-042"

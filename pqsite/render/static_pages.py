@@ -162,7 +162,8 @@ Values read on chain come from a public node such as PublicNode, by a direct cal
 <p>Each status is shown by a shape and a word as well as a colour.</p>
 <p id="bands">The nine levels share four colour bands: green for in use (in production, live, partly live), yellow for
 testing, blue-violet for planned or research, and grey for no plan (none, not covered, n/a). Inside a band, the shape, the word
-and the border tell the levels apart.</p>
+and the border tell the levels apart. In a chart, each level also carries its own texture, keyed in the legend beside
+its word, so no level is ever told apart by colour alone.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Status legend"><table class="legend-table">
 <thead><tr><th scope="col">{esc(COLOUR_BAND_HEADING)}</th><th scope="col">{esc(STATUS_HEADING)}</th><th scope="col">{esc(MEANING_HEADING)}</th></tr></thead>
 <tbody>{legend_rows}</tbody>
