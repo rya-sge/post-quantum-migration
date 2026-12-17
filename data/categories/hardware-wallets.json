@@ -233,7 +233,7 @@
       "layers": {
         "coin-keys": {"level": "none", "text": "Bitcoin-only; signs PSBTs with {{ecdsa|ECDSA}} or {{schnorr|Schnorr}} (Taproot) on secp256k1 through the embit library, single-sig or multisig [[HW-029]]; no post-quantum signing in its code or in its roadmap file, last changed in April 2025 [[HW-031]] (searched 2026-12-14)", "short": "Bitcoin-only; signs with {{ecdsa|ECDSA}} or {{schnorr|Schnorr}} on secp256k1 through embit; no post-quantum signing in code or roadmap (searched 2026-12-14)", "refs": ["HW-029", "HW-031"]},
         "integrity": {"level": "none", "text": "No signed firmware on the device: users check the release images against a manifest signed with the project's PGP key [[HW-030]] (searched 2026-12-14)", "refs": ["HW-030"]},
-        "channel": {"level": "none", "text": "QR codes only (air-gapped), no key exchange (searched 2026-12-14)", "refs": []}
+        "channel": {"level": "na", "text": "Not applicable: the device transfers data as QR codes only and runs no key exchange, so there is nothing for a post-quantum algorithm to replace. Transactions are passed as PSBTs through the camera and the screen [[HW-029]]", "short": "Not applicable: QR codes only, with no key exchange to replace.", "refs": ["HW-029"]}
       },
       "schemes": [],
       "today": ["ecdsa-secp256k1", "schnorr-secp256k1"],

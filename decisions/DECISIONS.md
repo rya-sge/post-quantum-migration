@@ -226,6 +226,7 @@ Each entry says who decided:
   - [D214 — Crossmint's Stellar signers are Live, and three smart-wallet rows name their scheme (2026-12-17)](#d214--crossmints-stellar-signers-are-live-and-three-smart-wallet-rows-name-their-scheme-2026-12-17)
   - [D215 — The wallet news refresh of 17 December 2026, and what a "nothing found" sentence must say (2026-12-17)](#d215--the-wallet-news-refresh-of-17-december-2026-and-what-a-nothing-found-sentence-must-say-2026-12-17)
   - [D216 — Claims left out of the wallet rows, and why (2026-12-17)](#d216--claims-left-out-of-the-wallet-rows-and-why-2026-12-17)
+  - [D217 — The channel layer turns on whether a key exchange exists, not on whether the device is air-gapped (2026-12-17)](#d217--the-channel-layer-turns-on-whether-a-key-exchange-exists-not-on-whether-the-device-is-air-gapped-2026-12-17)
 
 <!-- /toc -->
 
@@ -1824,3 +1825,14 @@ Each entry says who decided:
 - **Why:** the site's own source rule is that a project's status comes from the project, and the published scale decides the level. Each of these would have raised a row on evidence the row's own subject never gave.
 - **Status:** three reference dates could not be settled and are a follow-up, not a guess: a Blockstream quarterly update cited with a year only, and two release pages that show day and month without a year.
 - **Decided by:** assistant, under the project's source policy, reviewed in the run.
+
+### D217 — The channel layer turns on whether a key exchange exists, not on whether the device is air-gapped (2026-12-17)
+
+- **Decision:** a hardware wallet's channel cell is set by one question: does a key exchange exist on this device?
+  - **It exists, it is classical, and nothing is published about replacing it: None.** There is a real thing to plan, and no plan was found.
+  - **It does not exist at all: n/a.** Nothing is there for a post-quantum algorithm to replace.
+  - **SeedSigner moves from None to n/a.** Its own cell already said "QR codes only (air-gapped), no key exchange", which contradicted a level meaning "no published plan found". Transactions pass as PSBTs through the camera and the screen, so there is no channel to migrate.
+- **Why, and the counterexample that decides it:** "air-gapped" does not settle the channel layer, because **Passport is air-gapped and its channel is Live** — Passport Prime's QuantumLink is a Bluetooth link to its companion app, using ML-KEM-512 and ML-DSA-44. A rule keyed on the device's category would have moved the strongest post-quantum result in the table. The device's marketing description is not evidence about its data channels.
+- **Alternatives considered:** moving every air-gapped device to n/a as a class, refused for the reason above. Coldcard, Keystone and PQ1 were each checked instead of moved: Coldcard has USB and the Q has NFC, Keystone has USB and microSD, and PQ1 has not shipped, so its channel is not established either way. All three stay as they are.
+- **Status:** a follow-up is recorded, not applied here. None now carries two different statements in this column: "nothing published", and "a classical channel exists and is described, with no post-quantum plan". Both are no plan under the legend, so neither is wrong, but the second is better evidenced and a reader cannot tell them apart from the level alone.
+- **Decided by:** the maintainer's reviewer, on the evidence of the sixteen rows; an earlier blanket change to one row was proposed by an assistant and withdrawn before it shipped, for the same reason this entry records.
