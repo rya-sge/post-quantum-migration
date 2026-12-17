@@ -83,7 +83,11 @@ heading, shows one group of rows when you pick a "Show only" button, and hides t
 in a "Filter rows" box. It also gives the menus at the top of the page their keyboard behaviour: Escape closes the
 open menu and puts the focus back on its name, and opening one closes the others; the menus are ordinary
 disclosures and open without it. It stores nothing: a chosen group is kept only in the page address
-(<code>#show-privacy</code>, for example), so you can link to it, and typed words are kept nowhere.</li>
+(<code>#show-privacy</code>, for example), so you can link to it.</li>
+<li>On the search page, the words you type are put in your browser's address bar as well
+(<code>#q=dilithium</code>, for example), so a search can be linked or bookmarked. Typed words stay in the address bar
+only: the part after the <code>#</code> is never sent in a request, so this site's host never receives them and they
+appear in no log.</li>
 <li><code>theme.js</code> adds the theme menu at the top of each page.</li>
 </ul>
 <h2 id="theme">The theme menu</h2>
