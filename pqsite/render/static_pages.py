@@ -96,7 +96,8 @@ and your browser is asked to send them no referrer. Once there, their own privac
 <h2>Contact</h2>
 <p>Write to the author through their profiles:</p>
 {_author_list()}"""
-    return page("Privacy", body, site, ctx)
+    # "Privacy policy" in the page title, the <h1> and the footer link; the URL stays privacy.html (pq-plan73#D49).
+    return page("Privacy policy", body, site, ctx)
 
 
 def citation_line() -> str:

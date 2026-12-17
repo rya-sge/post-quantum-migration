@@ -24,7 +24,7 @@ import shutil  # noqa: E402
 
 from pqsite import checks, sitedata  # noqa: E402
 from pqsite.render import render_site  # noqa: E402
-from pqsite.render.sitemap import SITEMAP_NAME, sitemap_xml  # noqa: E402
+from pqsite.render.sitemap import ROBOTS_NAME, SITEMAP_NAME, robots_txt, sitemap_xml  # noqa: E402
 
 REPO_DIR = Path(__file__).resolve().parent
 STATIC_DIR = REPO_DIR / "static"
@@ -46,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
     # The sitemap follows the pages written by this build (D115); checks.run fails if they ever disagree.
     pages = [path.relative_to(args.out).as_posix() for path in written]
     (args.out / SITEMAP_NAME).write_text(sitemap_xml(site, pages), encoding="utf-8")
+    # robots.txt names that sitemap, so a crawler finds it without being told (pq-plan73#D16).
+    (args.out / ROBOTS_NAME).write_text(robots_txt(), encoding="utf-8")
     (args.out / BUILD_OUTPUT_MARKER).write_text("", encoding="utf-8")
     shutil.copytree(STATIC_DIR, args.out, dirs_exist_ok=True)
     if _report("output checks", checks.run(args.out)):

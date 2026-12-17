@@ -16,6 +16,7 @@ from .node_upgrades import PAGE_PATH as NODE_UPGRADES_PAGE, newest_entry_date
 # Where GitHub Pages serves the site (the repository rya-sge/post-quantum-migration, folder docs/).
 SITE_URL = "https://rya-sge.github.io/post-quantum-migration/"
 SITEMAP_NAME = "sitemap.xml"
+ROBOTS_NAME = "robots.txt"
 
 
 def page_url(relative: str) -> str:
@@ -42,6 +43,13 @@ def _node_upgrades_lastmod(site: Site) -> dict[str, str]:
     (pq-plan73#D115 and the repository's CLAUDE.md: the date comes from the data, never from the build day)."""
     newest = newest_entry_date(site)
     return {NODE_UPGRADES_PAGE: newest} if newest else {}
+
+
+def robots_txt() -> str:
+    """`robots.txt`: nothing on this site is closed to a crawler, and the sitemap is where to start (pq-plan73#D16).
+
+    Written by the build, from `SITE_URL` like every other address, so a move of the site moves this line too."""
+    return f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}{SITEMAP_NAME}\n"
 
 
 def sitemap_xml(site: Site, pages: list[str]) -> str:

@@ -182,7 +182,7 @@ def _link_problem(link: _Link, relative: str, pages: dict[str, _ParsedPage], out
     parts = urlsplit(link.url)
     scheme = parts.scheme.lower()
     if scheme in ("http", "https") or link.url.startswith("//"):
-        return _remote_link_problem(link, parts.netloc)
+        return "" if _is_own_canonical(link) else _remote_link_problem(link, parts.netloc)
     if scheme == "data":
         return "" if link.tag in ("img", "link") else "data: URL outside an image or icon"
     if scheme == "mailto":
@@ -190,6 +190,17 @@ def _link_problem(link: _Link, relative: str, pages: dict[str, _ParsedPage], out
     if scheme:
         return f"URL scheme {scheme}: not allowed"
     return _internal_link_problem(parts.path, parts.fragment, relative, pages, out_dir)
+
+
+def _is_own_canonical(link: _Link) -> bool:
+    """`<link rel="canonical">` states the page's own public address (pq-plan73#D29): the browser loads nothing from
+    it, so it is not a request to another host. It must be this site's own address; a canonical naming anywhere else
+    would hand the pages to that site, and stays an error.
+
+    `render/sitemap.py` is imported when called, as in `_check_sitemap`, so this module stays usable on its own."""
+    from .render.sitemap import SITE_URL
+
+    return link.tag == "link" and "canonical" in link.rel.lower().split() and link.url.startswith(SITE_URL)
 
 
 def _remote_link_problem(link: _Link, host: str) -> str:
