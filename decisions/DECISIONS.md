@@ -222,6 +222,7 @@ Each entry says who decided:
   - [D182 — Plan #72 run: phases, fresh seats and one rebuild (2026-12-15)](#d182--plan-72-run-phases-fresh-seats-and-one-rebuild-2026-12-15)
   - [D183 — Validator findings for plan #72, partly applied (2026-12-15)](#d183--validator-findings-for-plan-72-partly-applied-2026-12-15)
   - [D184 — The decision log's contents list is regenerated after each entry (2026-12-15)](#d184--the-decision-logs-contents-list-is-regenerated-after-each-entry-2026-12-15)
+  - [D213 — The AI-language check over the published prose, partly applied (2026-12-17)](#d213--the-ai-language-check-over-the-published-prose-partly-applied-2026-12-17)
 
 <!-- /toc -->
 
@@ -1765,3 +1766,16 @@ Each entry says who decided:
 - **Why:** the hand-kept list had drifted: 24 entries, D146 to D169, had no line.
 - **Alternatives considered:** a repository test that fails when a heading has no line; no change.
 - **Decided by:** the maintainer, from an assistant proposal.
+
+### D213 — The AI-language check over the published prose, partly applied (2026-12-17)
+
+- **Decision:** the site's published prose was read by the AI-language check and three sentences were rewritten; the remaining 61 candidates are kept, with the reasons below.
+  - Rewritten on the About page: "a cell short enough to read at a glance" became "a cell that is already short". The condition the sentence states is shortness either way.
+  - Rewritten in the Learn lesson on hybrids and agility: "whether a hybrid really mixes different assumptions" lost *really*. Deleting the word costs the sentence no fact.
+  - Rewritten in the Node upgrades intro: "a chain sits where its own newest entry puts it" became "chains are ordered by their own newest entry". The ordering rule is now named instead of implied, and the consequence the sentence already gave is unchanged.
+  - Kept: enumerations in parentheses and the paragraphs holding them, on 13 and 5 pages. They name schemes, chains, products and certificate numbers, which is the content this site carries; the three-sentence rule is enforced separately by a test.
+  - Kept: the dash in the Privacy protocols intro, because it is inside a quotation from Ethereum Research. Quoted text is not rewritten.
+  - Kept: "for instance" in the Learn lesson on separate dependencies, because it introduces a named issuer, a named product and a citation.
+- **Why:** the rewrite must not add or weaken a claim, so a candidate is fixed only when the wording, and not the fact, is what the check is objecting to. The prose covered was the seven Learn lessons, the Quantum computers page, About, Gaps, Guidance, Privacy, Terms of use, the Node upgrades intro, the glossary and all twenty category intros.
+- **Alternatives considered:** rewriting the parenthesised enumerations into sentences or bullets, which would have cost precision or repeated the three-sentence test's work; recording each kept candidate in the checking tool's own ledger, which is keyed to temporary file names and would not have survived the run.
+- **Decided by:** the maintainer asked for the pass at the end of plan #73; which candidates to fix and which to keep is an assistant judgement under that request.

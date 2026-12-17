@@ -86,7 +86,7 @@ def _intro(site: Site, ctx: PageContext) -> str:
     chains_page = esc(ctx.link(f"{CHAINS_CATEGORY}.html"))
     return (
         "<p>Node and client releases that turn post-quantum work on, grouped under the chain they belong to and "
-        "newest first inside each chain. A chain sits where its own newest entry puts it, so one whose next "
+        "newest first inside each chain. Chains are ordered by their own newest entry, so one whose next "
         "step is scheduled for next year comes above one that shipped last week.</p>\n"
         "<p>Each entry names the client and version, what the release enables, the network it ran on and the date "
         "its source gives. A release is not a migration: software that can do post-quantum work still has to be "

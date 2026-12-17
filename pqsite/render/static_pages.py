@@ -172,8 +172,8 @@ and the border tell the levels apart.</p>
 It gives the overview before the rows; it is a count, not a verdict on any row.</p>
 <p id="short-lines">A long cell shows its level and one short line. The &ldquo;more&rdquo; link opens the cell&rsquo;s
 full text in the row&rsquo;s details, with its sources.</p>
-<p>A short line restates that text in fewer words: it adds no fact, no number and no source of its own. A cell short
-enough to read at a glance shows its full text and sources in the table.</p>
+<p>A short line restates that text in fewer words: it adds no fact, no number and no source of its own. A cell that is already
+short shows its full text and sources in the table.</p>
 <p id="levels-note">The line between two levels is not always sharp. A pilot with real funds, a testnet that is
 &ldquo;partly live&rdquo;, or an announcement with a date can each sit near a boundary.</p>
 <p>A level is assigned from what
