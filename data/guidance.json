@@ -84,7 +84,7 @@
     "id": "finma",
     "authority": "FINMA",
     "country": "CH",
-    "latest": {"text": "Guidance 05/2026 \"Quantum computing\" (9 Jul 2026): board-approved strategy; post-quantum roadmap by mid-2027; cryptographic inventory including distributed ledger technology and outsourced services; {{crypto-agility|crypto-agility}} required for software and data outsourcing (new and existing contracts); {{hybrid-signature|hybrid}} for critical data [[GU-023]]. No Swiss authority reaction to the December 2026 disclosures found yet: FINMA's news, the federal cyber security centre's pages and the Federal Council's news carry nothing after 2 Dec 2026 on the subject (searched 2026-12-17).", "date": "2026-07-09", "refs": ["GU-023"]},
+    "latest": {"text": "Guidance 05/2026 \"Quantum computing\" (9 Jul 2026): board-approved strategy; post-quantum roadmap by mid-2027; cryptographic inventory including distributed ledger technology and outsourced services; {{crypto-agility|crypto-agility}} required for software and data outsourcing (new and existing contracts); {{hybrid-signature|hybrid}} for critical data [[GU-023]]. No Swiss authority reaction to the December 2026 disclosures found yet: FINMA's news, the federal cyber security centre's pages and the Federal Council's news carry nothing that answers them (searched 2026-12-17). The Federal Council's post-quantum decision of 4 Dec 2026 does not mention them [[GU-062]].", "date": "2026-07-09", "refs": ["GU-023", "GU-062"]},
     "algorithms": "NIST",
     "hybrid": "Recommended for critical data",
     "deadlines": "Board-approved post-quantum roadmap by mid-2027",
@@ -97,7 +97,7 @@
     "id": "ch-federal",
     "authority": "BACS / Federal Council",
     "country": "CH",
-    "latest": {"text": "The Council of States adopted the motion for a national post-quantum roadmap (16 Sep 2026); it asks for a risk-based migration strategy by end 2027, with cantons, academia, regulators and industry. Next: the National Council [[GU-027]] [[GU-026]].", "date": "2026-09-16", "refs": ["GU-027", "GU-026"]},
+    "latest": {"text": "On 4 Dec 2026 the Federal Council adopted the Digital Switzerland Strategy for 2027 and made post-quantum cryptography one of its four focus themes: a new federal strategy is to establish \"a framework to address these risks and systematically transition to quantum-safe cryptographic methods\", with no deadline given [[GU-062]]. Before that, the Council of States adopted the motion for a national post-quantum roadmap (16 Sep 2026), which asks for a risk-based migration strategy by end 2027, with cantons, academia, regulators and industry. Next: the National Council [[GU-027]] [[GU-026]].", "date": "2026-12-04", "refs": ["GU-062", "GU-027", "GU-026"]},
     "algorithms": "NIST",
     "hybrid": "Not stated",
     "deadlines": "Risk-based national migration strategy by end 2027 (motion)",
@@ -105,7 +105,8 @@
       {"text": "BACS technology considerations (post-quantum technology brief 8 Dec 2025; assessment 15 Nov 2024) [[GU-024]]", "refs": ["GU-024"]},
       {"text": "Swiss Government PKI and PQC (FOITT/BIT): RSA phase-out planning for the federal PKI [[GU-025]]", "refs": ["GU-025"]},
       {"text": "Motion 26.3628 Juillard, national roadmap for the transition to post-quantum cryptography: the Federal Council recommended acceptance (except point i) [[GU-026]]", "refs": ["GU-026"]},
-      {"text": "Council of States adopted the motion on 16 Sep 2026 [[GU-027]]", "refs": ["GU-027"]}
+      {"text": "Council of States adopted the motion on 16 Sep 2026 [[GU-027]]", "refs": ["GU-027"]},
+      {"text": "Federal Council, digital priorities for 2027: post-quantum cryptography one of four focus themes (4 Dec 2026) [[GU-062]]", "refs": ["GU-062"]}
     ]
   },
   {

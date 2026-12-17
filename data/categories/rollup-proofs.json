@@ -366,13 +366,15 @@
       "kind": "zkVM",
       "layers": {
         "status": {
-          "level": "research",
-          "text": "Succinct's VEIL (1 May 2026) is a compiler whose stated aim is to replace SP1's Groth16 wrapper with a hash-based one, \"putting proof systems like SP1 on the path to full post-quantum security\"; a prototype sits in the SP1 repository and is not yet integrated [[RP-040]]. SP1 Hypercube (19 Feb 2026), live on mainnet, is called \"the first general-purpose hash-based zkVM to eliminate reliance on proximity gap conjectures\" [[RP-041]]. The Ethereum verifier is still Groth16 over {{bn254}}, and no date is published for the change [[RP-020]] (searched 2026-12-17)",
-          "short": "VEIL would replace SP1's Groth16 wrapper with a hash-based one: a prototype only, not yet integrated.",
+          "level": "planned",
+          "text": "On 8 Dec 2026 Succinct said SP1 is moving \"towards complete post-quantum security in 2027\": its proof system is STARK-based and relies mostly on hashes, and the two places where elliptic curves appear are being upgraded with short-term solutions first [[RP-042]]. Those short-term steps are classical, not post-quantum: the Groth16 or PLONK wrapper used for on-chain verification moves from {{bn254}} to BLS12-381, \"which provides 128 bits of classical security\", in a pull request still open and marked a work in progress, with a trusted-setup ceremony begun on 16 Dec 2026 [[RP-042]] [[RP-043]] [[RP-044]] [[RP-045]]. The hash-based replacement for that wrapper, VEIL (1 May 2026), is a prototype in the SP1 repository and is not integrated, and no date is published for integrating it [[RP-040]] (searched 2026-12-17)",
+          "short": "Succinct targets complete post-quantum security in 2027; the wrapper change under way is classical, and VEIL stays a prototype.",
           "refs": [
-            "RP-040",
-            "RP-041",
-            "RP-020"
+            "RP-042",
+            "RP-043",
+            "RP-044",
+            "RP-045",
+            "RP-040"
           ]
         }
       },
@@ -383,8 +385,9 @@
         "bn254"
       ],
       "milestone": {
-        "text": "No date published for replacing the Groth16 wrapper (searched 2026-12-17) [[RP-040]]",
+        "text": "Complete post-quantum security targeted for 2027; no date published for the hash-based wrapper itself (searched 2026-12-17) [[RP-042]] [[RP-040]]",
         "refs": [
+          "RP-042",
           "RP-040"
         ]
       },
@@ -394,13 +397,26 @@
           "refs": [
             "RP-010"
           ]
+        },
+        {
+          "text": "SP1 Hypercube (19 Feb 2026), live on mainnet, is called \"the first general-purpose hash-based zkVM to eliminate reliance on proximity gap conjectures\" [[RP-041]].",
+          "refs": [
+            "RP-041"
+          ]
+        },
+        {
+          "text": "The move off {{bn254}} answers the Ethereum Foundation's warning of 6 Dec 2026 that the curve \"should now be treated as insecure\" against classical attackers, not the quantum threat [[RP-001]] [[RP-043]].",
+          "refs": [
+            "RP-001",
+            "RP-043"
+          ]
         }
       ],
       "as_of": "2026-12-17",
       "rollup_stage": {
         "not_listed": "2026-12-11"
       },
-      "params": "VEIL, a hash-based wrapper (prototype, not integrated). Today: the Ethereum verifier is Groth16 over BN254."
+      "params": "Target: complete post-quantum security in 2027 (Succinct, 8 Dec 2026). Today: the on-chain verifier is Groth16 or PLONK over BN254."
     },
     {
       "id": "risc-zero",
