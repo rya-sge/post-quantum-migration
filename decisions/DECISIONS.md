@@ -28,6 +28,7 @@ Each entry says who decided:
   - [D128 — New bridge families: Bitcoin, committee, IBC and zk-rollup bridges (2026-12-14)](#d128--new-bridge-families-bitcoin-committee-ibc-and-zk-rollup-bridges-2026-12-14)
   - [D174 — Terms of use page, licences and the "Glossary" name (2026-12-15)](#d174--terms-of-use-page-licences-and-the-glossary-name-2026-12-15)
   - [D191 — A proposal whose post-quantum part is unspecified is not given a row (2026-12-17)](#d191--a-proposal-whose-post-quantum-part-is-unspecified-is-not-given-a-row-2026-12-17)
+  - [D193 — The Guidance page carries no check date, for now (2026-12-17)](#d193--the-guidance-page-carries-no-check-date-for-now-2026-12-17)
 - [Levels and criteria](#levels-and-criteria)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
@@ -91,6 +92,7 @@ Each entry says who decided:
   - [D176 — A dated strip of standards on the Algorithms page (2026-12-15)](#d176--a-dated-strip-of-standards-on-the-algorithms-page-2026-12-15)
   - [D177 — Two cryptography reviews in plan #72 (2026-12-15)](#d177--two-cryptography-reviews-in-plan-72-2026-12-15)
   - [D189 — Where a source enumerates its own exposure, the row carries every item (2026-12-17)](#d189--where-a-source-enumerates-its-own-exposure-the-row-carries-every-item-2026-12-17)
+  - [D195 — Every GitHub reference names a commit, whatever its kind (2026-12-17)](#d195--every-github-reference-names-a-commit-whatever-its-kind-2026-12-17)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -146,6 +148,7 @@ Each entry says who decided:
   - [D178 — Four timeline topics, and busy months split by topic (2026-12-15)](#d178--four-timeline-topics-and-busy-months-split-by-topic-2026-12-15)
   - [D185 — Silence Laboratories' chain support at planned after its Canton demonstration (2026-12-15)](#d185--silence-laboratories-chain-support-at-planned-after-its-canton-demonstration-2026-12-15)
   - [D190 — Exposure a project inherits from a component it does not control is named as such (2026-12-17)](#d190--exposure-a-project-inherits-from-a-component-it-does-not-control-is-named-as-such-2026-12-17)
+  - [D194 — A row names the schemes in use once its code is cited, not before (2026-12-17)](#d194--a-row-names-the-schemes-in-use-once-its-code-is-cited-not-before-2026-12-17)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
@@ -173,6 +176,7 @@ Each entry says who decided:
   - [D180 — Charts made by the build (2026-12-15)](#d180--charts-made-by-the-build-2026-12-15)
   - [D181 — A forgiving row filter (2026-12-15)](#d181--a-forgiving-row-filter-2026-12-15)
   - [D186 — The header logo links to the home page (2026-12-15)](#d186--the-header-logo-links-to-the-home-page-2026-12-15)
+  - [D192 — The standards strip keeps short date labels, and this is why (2026-12-17)](#d192--the-standards-strip-keeps-short-date-labels-and-this-is-why-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -316,6 +320,13 @@ Each entry says who decided:
 - **Why:** a bundled Bitcoin soft-fork proposal of December 2026 specifies, in its first stage, a stronger classical curve, and defers its hash-based signatures to an unspecified second stage. Its drafts carry no assigned number and its pull request targets the proposers' own repository rather than Bitcoin's, so a row would have implied a standing the proposal does not yet have. It is relevant nonetheless, because it states that it replaces a proposal the site already covers.
 - **Alternatives considered:** a row at level "research", rejected because the first stage is not post-quantum at all and a row would place it on the wrong scale (see [D188](#d188--a-stronger-classical-curve-is-never-shown-as-post-quantum-progress-2026-12-17)).
 - **Decided by:** an assistant default applied in plan #73; awaiting the maintainer's confirmation.
+
+### D193 — The Guidance page carries no check date, for now (2026-12-17)
+
+- **Decision:** the Guidance page keeps no `as_of`, so it shows no "checked" date and the sitemap gives it no `<lastmod>`. Stablecoins and Rollup proofs, which are categories, both carry 2026-12-17.
+- **Why:** adding one touches both the data and the renderer, and the sitemap rule (D115) would have to say what a non-category page's `<lastmod>` comes from. That is a change of its own, not a line in this plan.
+- **Status:** open for plan #74. A test fails the day a check date is added without the rest, so the gap cannot be closed halfway in silence.
+- **Decided by:** raised by the seat writing the date tests (plan #73, T20); an assistant default, awaiting the maintainer's confirmation.
 
 ## Levels and criteria
 
@@ -794,6 +805,15 @@ Each entry says who decided:
 - **Alternatives considered:** keeping the shorter row and relying on the cited source for the remainder, rejected because the row's own sentence was then self-contradicting.
 - **Decided by:** an assistant default, applied in plan #73 after the review; awaiting the maintainer's confirmation.
 
+### D195 — Every GitHub reference names a commit, whatever its kind (2026-12-17)
+
+- **Decision:** D19's rule, that a GitHub file or folder link names a commit and never a branch, applies to every reference, not only those with `kind: "code"`.
+  - Where a cited document has not changed since the row read it, the reference is pinned to the current commit, which asserts nothing new.
+  - Where it has changed since, the reference is pinned to the version the row was written from, and the re-read is recorded as a follow-up. Pinning such a link to today's commit would move the citation to a document the row was never written against.
+- **Why:** the narrower filter exempted exactly the links most likely to move. On 17 Dec 2026 BEP-736, cited on `master`, was revised the same day BNB Chain announced its hard fork, raising ML-DSA-44 to ML-DSA-65; the site's parameter and "the specification" then disagreed under one URL, and the rule that exists to prevent this did not look at that reference.
+- **Alternatives considered:** leaving specification links unpinned so they always show the current text, rejected because a row states what it was written against and a reader must be able to see that version.
+- **Decided by:** the gap identified by the seat writing the Node upgrades tests (plan #73, T19); an assistant default, awaiting the maintainer's confirmation.
+
 ## Data and categories
 
 ### D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)
@@ -1183,6 +1203,16 @@ Each entry says who decided:
 - **Alternatives considered:** a dedicated column, deferred until more rows need it; and treating inherited exposure as the depended-on project's row only, rejected because a reader looking up the dependent project would see nothing.
 - **Decided by:** an assistant default applied in plan #73; awaiting the maintainer's confirmation.
 
+### D194 — A row names the schemes in use once its code is cited, not before (2026-12-17)
+
+- **Decision:** when a row's text says which classical schemes are in use, those schemes go in `today`, together with a detail citing the code that uses them. An empty `today` renders as "not stated", which is a claim about the sources rather than a blank.
+  - Applied to Bridges' Starknet row: `today` now names secp256k1 and P-256 (secp256r1), beside a new detail citing the blockifier's syscall table, pinned with line numbers, which dispatches both curves' syscalls.
+  - Where the sources genuinely do not state it, the row carries a dated search note instead.
+- **Why:** the cell told the reader the question had not been answered while the row's own paragraph answered it two lines above, citing StarkWare's roadmap that the secp256k1 and secp256r1 syscalls behind L1-to-L2 messaging and the Ethereum bridge are quantum-vulnerable and stay until Ethereum migrates.
+- **How the cell came to be empty, which matters:** the 14 Dec pass that gave the Bridges rows their `today` values and their cited code details filled twelve rows and emptied this one. The row's existing code reference covered StarkGate's proxy roles, not the curves, so no detail named a scheme beside pinned code and the project's own rule refused the value. Emptying it was the correct move at the time, not an oversight: the rule exists so that a statement about what secures something today points at the code that does it. What changed is the evidence, not the standard.
+- **Alternatives considered:** a dated search note, rejected because nothing was searched for in vain; adding the row to the rule's exception list, rejected because that admits a claim by weakening a test instead of evidencing it; and leaving the cell empty, rejected for the contradiction with the row's own text.
+- **Decided by:** found by the seat writing the refreshed-page tests (plan #73, T20), which held its test skipped rather than assert the wrong state, and traced to the commit that emptied it by the same seat; an assistant default, awaiting the maintainer's confirmation.
+
 ## Design, accessibility and theme
 
 ### D92 — A status is a shape and a word, never colour alone (2026-12-09)
@@ -1375,6 +1405,13 @@ Each entry says who decided:
 - **Decided by:** the maintainer; hiding the duplicate link was an assistant default.
 - **Why:** the maintainer: clicking the logo "should send to the website home page", not to the personal website.
 - **Status:** supersedes the logo link of [D20](#d20--logo-and-favicon-2026-12-10).
+
+### D192 — The standards strip keeps short date labels, and this is why (2026-12-17)
+
+- **Decision:** the dated strip of standards on the Algorithms page shows "May 2018" and "2030" rather than the site's full date format; every other date on the site keeps that format. The exception is named in the test by page, so a second page cannot take it up quietly.
+- **Why:** the behaviour was already shipped and `pqsite/render/base.py` attributed it to D176, which records the strip's content and its build rules but makes no format choice at all. A rule enforced in code and absent from the log is a rule nobody agreed to. The reason it deserves to stay is the strip itself: its items sit in one dense row where a full date crowds the label, and its target items (IR 8547's 2030 and 2035) are years with no day, which a day-bearing format cannot show honestly.
+- **Alternatives considered:** dropping the carve-out and deleting `charts._shown_date`, which would put a full date on items that have only a year; and leaving the code's citation as it stood, rejected because it pointed at a decision that does not say it.
+- **Decided by:** found by the seat writing the one-format test (plan #73, T20); an assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 

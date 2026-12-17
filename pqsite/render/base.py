@@ -108,7 +108,7 @@ def human_date(iso: str) -> str:
 
     '2026-12-09' -> '9 December 2026', '2026-12' -> 'December 2026', '2026' -> '2026'. A date the build does not
     write is untouched: dates inside the data's own prose ("9 Dec 2026") stay as written, and the standards strip
-    keeps its short labels (log D176, `charts._shown_date`). Anything else is shown as given."""
+    keeps its short labels (log D192, `charts._shown_date`). Anything else is shown as given."""
     if isinstance(iso, str) and re.fullmatch(r"\d{4}", iso):
         return esc(iso)
     if isinstance(iso, str) and re.fullmatch(r"\d{4}-\d{2}", iso):
