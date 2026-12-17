@@ -121,19 +121,29 @@ class RenderedPagesTest(unittest.TestCase):
                 self.assertEqual(set(checks.KEY_SWATCH_LEVEL.findall(self.pages[relative])), set(LEGEND))
 
     def test_the_home_page_keys_the_levels_of_its_overview_chart(self):
-        """D211: the home page carried the only chart of the twenty whose page had no legend at all."""
+        """D211: the home page carried the only chart of the twenty whose page had no legend at all.
+
+        What is asserted is the key and where it stands, never the prose or the markup around it, so that the
+        legend may be reworded, shortened or re-wrapped without failing this for the wrong reason."""
         home = self.pages["index.html"]
-        self.assertIn('<div class="legend">', home)
+        self.assertEqual(set(checks.KEY_SWATCH_LEVEL.findall(home)), set(LEGEND))
         self.assertEqual(self.drawn_levels(home), set())
-        self.assertTrue(home.index('<div class="legend">') < home.index('<figure class="chart chart-stacked">'))
+        self.assertLess(checks.KEY_SWATCH_LEVEL.search(home).start(), home.index(checks.CHART_TRACK),
+                        "the key must stand before the first bar it explains")
 
     def test_a_single_colour_bar_needs_no_key(self):
         """The Timeline and Quantum bars count rather than grade, so they name no level (`count`)."""
         for relative in ("timeline.html", "quantum.html"):
             with self.subTest(page=relative):
                 self.assertIn('class="chart-seg lvl-count"', self.pages[relative])
-                self.assertNotIn('<div class="legend">', self.pages[relative])
+                self.assertIsNone(checks.KEY_SWATCH_LEVEL.search(self.pages[relative]))
                 self.assertEqual(checks.chart_texture_problems(self.pages[relative]), [])
+
+    def test_no_page_shuts_its_key_away(self):
+        """A key behind a disclosure or a popover reads as a key to a DOM check and as nothing to a reader."""
+        for relative, html in sorted(self.pages.items()):
+            with self.subTest(page=relative):
+                self.assertEqual(checks.shut_away_key_levels(html), [])
 
 
 class TheCheckBitesTest(unittest.TestCase):
@@ -142,8 +152,17 @@ class TheCheckBitesTest(unittest.TestCase):
     def test_a_level_drawn_without_a_key_entry_is_refused(self):
         page = page_with(bar_of("planned"))
         self.assertEqual(checks.chart_texture_problems(page),
-                         ['chart draws the level "planned", which the legend key does not identify: '
-                          'give it a key entry, or keep it out of the charts'])
+                         ['chart draws the level "planned", which this page\'s legend does not key: add "planned" '
+                          'to the legend and its tile to render/level_textures.py, or keep "planned" out of the '
+                          'data this chart counts (log D92, D210)'])
+
+    def test_the_message_names_the_level_and_both_ways_out(self):
+        """Whoever trips this wrote a level in the data, so the message says what to change, not what is wrong."""
+        problem = checks.chart_texture_problems(page_with(bar_of("research")))[0]
+        self.assertIn('"research"', problem)
+        self.assertIn("add", problem)
+        self.assertIn("keep", problem)
+        self.assertIn("render/level_textures.py", problem)
 
     def test_the_same_page_with_the_key_passes(self):
         page = page_with(level_textures.texture_key_defs() + level_textures.texture_key_swatch("planned") + bar_of("planned"))
@@ -166,6 +185,48 @@ class TheCheckBitesTest(unittest.TestCase):
         page = page_with('<rect class="chart-seg-marks" fill="url(#level-texture-live)"/>')
         self.assertEqual(checks.chart_texture_problems(page),
                          ['fill="url(#level-texture-live)" with no <pattern id="level-texture-live"> on the page'])
+
+
+class TheKeyMustBeInTheOpenTest(unittest.TestCase):
+    """A legend folded away passes a check that only asks whether the key is in the markup (log D210).
+
+    This is the one shape that hides the key from a reader while every level is keyed, so it is refused by name.
+    What CSS hides is not visible to a check on the built HTML, and is not claimed here."""
+
+    def key_and_bar(self, wrapper_open: str = "", wrapper_close: str = "") -> str:
+        keyed = "".join(level_textures.texture_key_swatch(level) for level in LEGEND)
+        return page_with(level_textures.texture_key_defs() + wrapper_open + keyed + wrapper_close + bar_of("planned"))
+
+    def test_a_key_in_a_closed_details_is_refused(self):
+        problems = checks.chart_texture_problems(self.key_and_bar("<details><summary>Legend</summary>", "</details>"))
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("behind a disclosure or a popover", problems[0])
+        self.assertIn("planned", problems[0])
+
+    def test_the_same_key_in_an_open_details_passes(self):
+        self.assertEqual(checks.chart_texture_problems(
+            self.key_and_bar("<details open><summary>Legend</summary>", "</details>")), [])
+
+    def test_a_key_in_a_popover_is_refused(self):
+        problems = checks.chart_texture_problems(self.key_and_bar('<div popover id="k">', "</div>"))
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("behind a disclosure or a popover", problems[0])
+
+    def test_a_key_marked_hidden_is_refused(self):
+        self.assertEqual(checks.shut_away_key_levels(self.key_and_bar('<div hidden>', "</div>")), sorted(LEGEND))
+
+    def test_a_key_in_the_open_beside_a_closed_fold_passes(self):
+        """A page may fold anything else away; only the swatches themselves must stand in the open."""
+        page = self.key_and_bar() + "<details><summary>What they mean</summary><p>prose</p></details>"
+        self.assertEqual(checks.chart_texture_problems(page), [])
+        self.assertEqual(checks.shut_away_key_levels(page), [])
+
+    def test_a_folded_key_on_a_page_with_no_bar_is_not_refused(self):
+        """Nothing to read: with no chart on the page the key explains nothing, so it may sit anywhere."""
+        keyed = "".join(level_textures.texture_key_swatch(level) for level in LEGEND)
+        page = page_with(level_textures.texture_key_defs() + "<details>" + keyed + "</details>")
+        self.assertEqual(checks.chart_texture_problems(page), [])
+        self.assertEqual(checks.shut_away_key_levels(page), sorted(LEGEND))
 
 
 if __name__ == "__main__":

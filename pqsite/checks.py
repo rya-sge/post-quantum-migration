@@ -50,6 +50,12 @@ PATTERN_FILL = re.compile(r'fill="url\(#([\w-]+)\)"')
 PATTERN_ID = re.compile(r'<pattern id="([\w-]+)"')
 # The single-colour bar counts rather than grading, so it names no level and the legend keys nothing for it.
 UNKEYED_SEGMENTS = frozenset({"count"})
+CHART_TRACK = '<svg class="chart-track"'  # a bar: the one thing on a page that needs the key
+# A key the reader must open something to reach is not a key. These are the shapes the markup itself declares;
+# what CSS hides is beyond a check on the built HTML, and a reader's eye is the only test for it.
+SHUTTING_ATTRIBUTES = frozenset({"hidden", "popover"})
+VOID_TAGS = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source",
+                       "track", "wbr"})
 # The site's policy (templates/base.html); every page must carry exactly this one, directive by directive,
 # so a policy weakened by an added source or directive fails (pq-roadmap-site#D2).
 SITE_CONTENT_SECURITY_POLICY = (
@@ -258,15 +264,71 @@ def chart_texture_problems(page_html: str) -> list[str]:
 
     A texture that identifies no level separates the segments of a bar without naming any of them, which is what
     D92 asked the patterns to do. The levels drawn and the levels keyed are read from the same markup, so a chart
-    added to a page with no legend, or a level added to the data and not to the legend, is reported here."""
+    added to a page with no legend, or a level added to the data and not to the legend, is reported here.
+
+    The reader this protects reaches the page with a mouse, so a key is no key when it is behind something they
+    must open first; the message says what to change, since the person who trips it wrote a level in the data and
+    has no reason to know where the tiles live."""
     keyed = set(KEY_SWATCH_LEVEL.findall(page_html))
     unkeyed = sorted(set(CHART_SEGMENT_LEVEL.findall(page_html)) - keyed - UNKEYED_SEGMENTS)
-    problems = [f'chart draws the level "{level}", which the legend key does not identify: give it a key entry, '
-                "or keep it out of the charts" for level in unkeyed]
+    problems = [f'chart draws the level "{level}", which this page\'s legend does not key: add "{level}" to the '
+                f'legend and its tile to render/level_textures.py, or keep "{level}" out of the data this chart '
+                "counts (log D92, D210)" for level in unkeyed]
     tiles = set(PATTERN_ID.findall(page_html))
     problems += [f'fill="url(#{wanted})" with no <pattern id="{wanted}"> on the page'
                  for wanted in sorted(set(PATTERN_FILL.findall(page_html)) - tiles)]
+    shut_away = shut_away_key_levels(page_html)
+    if shut_away and CHART_TRACK in page_html:
+        problems.append("the legend key is behind a disclosure or a popover the reader must open first, while the "
+                        f"page draws bars in the open: {', '.join(shut_away)} (log D210)")
     return problems
+
+
+def shut_away_key_levels(page_html: str) -> list[str]:
+    """The levels whose key swatch sits inside a closed `<details>`, a popover or a hidden element.
+
+    A markup check cannot see what CSS hides, so this covers what the HTML itself says: it is the one shape that
+    would pass the key check above while leaving a reader with textures and nothing to read them by."""
+    places = _KeySwatchPlaces()
+    places.feed(page_html)
+    places.close()
+    return sorted(places.shut_away)
+
+
+class _KeySwatchPlaces(HTMLParser):
+    """Which key swatches sit behind something the reader must open: a `<details>` without `open`, a `popover`
+    element, or one marked `hidden`."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._open: list[tuple[str, bool, bool]] = []  # tag, does it shut its content away, is it a key swatch
+        self.shut_away: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = {name: value or "" for name, value in attrs}
+        self._note_swatch_rect(tag, attributes)
+        if tag not in VOID_TAGS:
+            shuts_away = (tag == "details" and "open" not in attributes) or bool(
+                SHUTTING_ATTRIBUTES & set(attributes))
+            self._open.append((tag, shuts_away, "level-texture" in attributes.get("class", "").split()))
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._note_swatch_rect(tag, {name: value or "" for name, value in attrs})
+
+    def handle_endtag(self, tag: str) -> None:
+        for position in range(len(self._open) - 1, -1, -1):
+            if self._open[position][0] == tag:
+                del self._open[position:]
+                return
+
+    def _note_swatch_rect(self, tag: str, attributes: dict[str, str]) -> None:
+        """A rect inside a key swatch names its level in a `lvl-` class; record it when an ancestor shuts it away."""
+        if tag != "rect" or not any(swatch for _, _, swatch in self._open):
+            return
+        if not any(shuts_away for _, shuts_away, _ in self._open):
+            return
+        self.shut_away.update(name.removeprefix("lvl-") for name in attributes.get("class", "").split()
+                              if name.startswith("lvl-"))
 
 
 def svg_problems(content: str) -> list[str]:

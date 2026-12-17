@@ -1560,7 +1560,8 @@ Each entry says who decided:
 - **Scope:** 20 pages draw a level, not the home page alone.
 - **Alternatives considered:** a key beside each chart, which repeats the vocabulary on every page that has one and lets the two copies drift; a key on the home page only, which leaves the 19 category pages unreadable.
 - **What is deliberately not keyed:** the single-colour bar, which counts rather than grades and names no level; and "not recorded", which is the absence of a level and is not in the legend. A chart that ever draws "not recorded" fails the build until it is keyed or kept out, which is the point.
-- **Decided by:** the gap was reported by the maintainer on 17 December; the placement is plan #74's D-74-3, an assistant default, awaiting the maintainer's confirmation.
+- **The key stays in the open:** on a page that draws bars, the build also fails when the swatches sit inside a closed `<details>`, a popover or an element marked hidden. A key a reader must open first is in the markup and not on the page, which is the one shape that satisfies a check and still leaves the textures naming nothing. What a stylesheet hides is not claimed: a check on the built HTML cannot see it.
+- **Decided by:** the gap was reported by the maintainer on 17 December; the placement is plan #74's D-74-3, an assistant default, awaiting the maintainer's confirmation. The rule that the key stays in the open was asked for by the orchestrator of plan #74, against a legend rework that may fold the block away.
 
 ### D211 — The home page carries the legend (2026-12-17)
 
