@@ -1936,8 +1936,9 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Phase 0: post-quantum verification {{precompile|precompiles}} for {{smart-account|smart accounts}} (BEP-736, draft), testnet about Jan 2027 [[CH-066]]; phase 2: opt-in post-quantum keys keeping addresses ({{hard-fork|hard fork}}) [[CH-067]]",
-          "refs": ["CH-066", "CH-067"]
+          "text": "Phase 0: post-quantum verification {{precompile|precompiles}} for {{smart-account|smart accounts}} (BEP-736, draft), activating on the Chapel testnet with the Hooke hard fork on 21 Dec 2026 at 06:30 UTC, mainnet targeted mid to late Jan 2027 [[CH-066]] [[CH-911]]; phase 2: opt-in post-quantum keys keeping addresses ({{hard-fork|hard fork}}) [[CH-067]]",
+          "refs": ["CH-066", "CH-067", "CH-911"],
+          "short": "Phase 0 verification precompiles activate on testnet 21 Dec 2026; mainnet targeted mid to late Jan 2027"
         },
         "consensus": {
           "level": "planned",
@@ -1953,11 +1954,11 @@
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "ML-DSA-44, SLH-DSA-SHA2-128s (precompiles); pqSTARK vote aggregation (tested)",
+      "params": "ML-DSA-65, SLH-DSA-SHA2-128s (precompiles); pqSTARK vote aggregation (tested)",
       "milestone": {
-        "text": "About Jan 2027: testnet; no mainnet date [[CH-067]]",
-        "date": "2027-01",
-        "refs": ["CH-067"]
+        "text": "21 Dec 2026: Hooke activates the verification precompiles on testnet; mainnet targeted mid to late Jan 2027 [[CH-911]]",
+        "date": "2026-12-21",
+        "refs": ["CH-911"]
       },
       "details": [
         {
@@ -1965,8 +1966,9 @@
           "refs": ["CH-067", "CH-069", "CH-070"]
         },
         {
-          "text": "Phase 0, verification tools: BEP-736 (draft) adds precompiles to verify {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-128s}}, so [[std:erc-4337]] smart accounts can use post-quantum signatures; testnet targeted in 4-8 weeks (about Jan 2027) [[CH-066]]",
-          "refs": ["CH-066"]
+          "text": "Phase 0, verification tools: BEP-736 (draft) adds two precompiles, {{ml-dsa|ML-DSA-65}} at 0x71 (9,000 gas) and {{slh-dsa|SLH-DSA-SHA2-128s}} at 0x72 (30,000 gas), so [[std:erc-4337]] smart accounts can require post-quantum signatures [[CH-066]] [[CH-910]]. The draft raised ML-DSA-44 to ML-DSA-65 on 17 Dec 2026, the same day the hard fork was announced [[CH-066]]. Protection is opt-in and reaches only assets in a smart account that requires such a signature; ordinary accounts, consensus, validator keys and finality voting are unchanged [[CH-910]]",
+          "refs": ["CH-066", "CH-910"],
+          "short": "BEP-736 adds opt-in {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}} verification precompiles for smart accounts only"
         },
         {
           "text": "Phase 1, network communication: post-quantum node connections and discovery via client releases (no hard fork). Phase 2, accounts and keys: opt-in registration of post-quantum keys keeping existing addresses, plus validator and node keys (hard fork) [[CH-067]]",
@@ -1989,7 +1991,7 @@
           "refs": ["CH-066"]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-17"
     },
     {
       "id": "bitcoin",

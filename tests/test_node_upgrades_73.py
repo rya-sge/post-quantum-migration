@@ -14,9 +14,11 @@ Two kinds of test, on purpose:
 - **the status-and-date rule against made-up entries**, so the build is shown to *reject* an activation dated
   tomorrow and a scheduled date that has passed, not merely to accept today's data (D43).
 
-One rule here is written and skipped, not absent: `ActivationWitnessTest` holds the plan's M4, that an `activated`
-entry cites a source dated on or after the activation. One entry fails it today and `data/` belongs to another
-seat, so the skip carries the finding and its board post; the rule's own two tests still run.
+`ActivationWitnessTest` holds the plan's M4, that an `activated` entry cites a source dated on or after the
+activation. It was written against a real fault: Canton Splice 0.10.6 was marked `activated 2026-12-15` on the
+strength of a rollout plan published on 2026-12-08 (board post #4281). The entry is now `released`, with the
+activation described as scheduled and unconfirmed, so the rule runs live rather than skipped. The same question
+returns for that chain's MainNet activation, which today is sourced only to the same plan.
 
 Deliberately not repeated here:
 
@@ -282,10 +284,6 @@ def activation_has_a_witness(groups: dict[str, list], refs: dict[str, dict]) -> 
 class ActivationWitnessTest(RuleCase):
     """M4 in the plan's *Must not claim* list: an activation needs a source that saw it happen."""
 
-    @unittest.skip("fails on one entry today: Canton Splice 0.10.6, activated 2026-12-15, cited only to NL-019 of "
-                   "2026-12-08, which is the rollout plan. Reported to the orchestrator, board post #4281; "
-                   "data/ belongs to another seat. Un-skip once the entry carries a source dated 2026-12-15 or "
-                   "later, or goes back to `scheduled`.")
     def test_every_activation_cites_a_source_dated_on_or_after_it(self):
         self.assertRuleHolds(activation_has_a_witness(site().node_upgrades, site().refs))
 

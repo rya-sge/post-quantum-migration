@@ -31,6 +31,17 @@ PHYSICAL_MODEL_COLUMN = ("physical_model", "Physical model")  # shown once any e
 EARLIER_RESULTS_MONTHS = 12  # hardware results whose date ends this long before `checked` fold (pq-plan73#D22, #D51)
 
 
+
+def _qubit_count(value: object) -> str:
+    """A qubit count as the chart writes it: grouped in thousands, so the table and the
+    figure above it never give the same number two different ways (w18's F18-3)."""
+    if isinstance(value, bool) or value is None:
+        return ""
+    try:
+        return f"{int(value):,}"
+    except (TypeError, ValueError):
+        return str(value)
+
 def render(site: Site) -> dict[str, str]:
     ctx = PageContext(PAGE_PATH)
     quantum = site.quantum
@@ -146,7 +157,7 @@ def _progress(items: list[dict], caption_notes: list[str], site: Site, ctx: Page
         bars = [charts.Bar(str(item.get("label", "")), [charts.Segment("count", int(item.get("logical_qubits", 0)), "logical qubits")])
                 for item in chosen]
         rows = [
-            [esc(item.get("label", "")), time_tag(str(item.get("date", ""))), esc(str(item.get("logical_qubits", ""))),
+            [esc(item.get("label", "")), time_tag(str(item.get("date", ""))), esc(_qubit_count(item.get("logical_qubits", ""))),
              text(str(item.get(detail_key, "")), site, ctx), text_with_refs({"text": "", "refs": item.get("refs", [])}, site, ctx)]
             for item in chosen
         ]

@@ -3,10 +3,10 @@
     "chain": "canton",
     "client": "Splice",
     "version": "0.10.6",
-    "enables": "Turns {{ml-dsa|ML-DSA-65}} signing on for node, wallet and party signing keys on the Global Synchronizer TestNet, through an extraordinary logical synchronizer upgrade. Nodes that had not upgraded to this patch version at the time of the upgrade halt until they do.",
+    "enables": "Makes {{ml-dsa|ML-DSA-65}} signing generally available for node, wallet and party signing keys on the Global Synchronizer TestNet. Turning it on is a separate step: the release notes say the next extraordinary logical synchronizer upgrade, once Super Validators have upgraded to this patch, enables ML-DSA-65 support, and nodes that have not upgraded by then halt until they do. The Canton Foundation's rollout plan of 8 Dec 2026 scheduled that TestNet activation for 15 Dec 2026, and no source published on or after that date confirms it took effect [[NL-019]] (searched 2026-12-17)",
     "network": "testnet",
     "date": "2026-12-15",
-    "status": "activated",
+    "status": "released",
     "refs": ["NL-019"]
   },
   {

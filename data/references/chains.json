@@ -577,12 +577,12 @@
   },
   {
     "id": "CH-066",
-    "title": "BEP-736: post-quantum signature verification precompiles (draft)",
+    "title": "BEP-736: post-quantum signature verification precompiles (draft, revised 17 Dec 2026)",
     "publisher": "BNB Chain",
-    "date": "",
-    "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+    "date": "2026-12-17",
+    "url": "https://github.com/bnb-chain/BEPs/blob/6900c23a1d48/BEPs/BEP-736.md",
     "kind": "official",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-17"
   },
   {
     "id": "CH-067",
@@ -3695,6 +3695,24 @@
     "publisher": "Aztec (governance)",
     "date": "2026-04-29",
     "url": "https://github.com/AztecProtocol/governance/blob/853016d0277f519cce34cc90911d0ea78dfd07bf/AZIPs/azip-10.md",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "CH-910",
+    "title": "Introducing the Hooke Hardfork: Testnet Changes and Post-Quantum Security",
+    "publisher": "BNB Chain",
+    "date": "2026-12-17",
+    "url": "https://www.bnbchain.org/en/blog/introducing-hooke-hardfork-testnet-changes-post-quantum-security",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "CH-911",
+    "title": "Upcoming Hooke Upgrade of BSC (Testnet 21 Dec 2026 06:30 UTC; Mainnet targeted mid to late January 2027)",
+    "publisher": "BNB Chain",
+    "date": "2026-12-17",
+    "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
     "kind": "official",
     "accessed": "2026-12-17"
   }
