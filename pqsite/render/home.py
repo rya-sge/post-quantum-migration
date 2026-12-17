@@ -4,22 +4,29 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date
 
 from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND, Site
 from .base import SITE_NAME, PageContext, esc, table_scroll, page, ref_list, status_badge, text_with_refs, time_tag
 from .category import LAYER_LABELS, SECONDARY_LAYERS
 from .charts import Bar, Segment, stacked_chart
+from .timeline import (
+    DATES_TO_WATCH_ID, DATES_TO_WATCH_TITLE, dates_to_watch, dates_to_watch_list, event_anchor, event_date,
+    event_date_words,
+)
 
 # LEGEND's order runs from most to least advanced; an entry is counted once, at its most advanced layer.
 LEVEL_RANK = {level: rank for rank, level in enumerate(LEGEND)}
 NOT_RECORDED = "not-recorded"
-LATEST_NEWS_COUNT = 5
+# The two lists of pq-plan73#D26 and #D70: the newest events, and the soonest announced dates.
+WHAT_CHANGED_COUNT = 8
+DATES_TO_WATCH_COUNT = 8
 # Blockchains are counted once per layer, one row for accounts and one for consensus (N7, review §5.1),
 # instead of once at the better of the two.
 PER_LAYER_CATEGORIES = {"chains": ("accounts", "consensus")}
 
 
-def render(site: Site) -> dict[str, str]:
+def render(site: Site, today: date | None = None) -> dict[str, str]:
     ctx = PageContext("index.html")
     sections = [
         _intro(site, ctx),
@@ -29,8 +36,9 @@ def render(site: Site) -> dict[str, str]:
         f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p>',
         _overview_chart(site, ctx),
         _overview_table(site, ctx),
+        _what_changed(site, ctx),
+        _dates_to_watch(site, ctx, today or date.today()),
         _more_links(ctx),
-        _latest_news(site, ctx),
         ref_list(site, ctx),
     ]
     return {ctx.path: page(SITE_NAME, "\n".join(section for section in sections if section), site, ctx)}
@@ -112,8 +120,11 @@ def _overview_chart(site: Site, ctx: PageContext) -> str:
     return stacked_chart(OVERVIEW_CAPTION, bars, "entries")
 
 
+ENTRIES_HEADING = "Entries"
+
+
 def _overview_table(site: Site, ctx: PageContext) -> str:
-    head = '<th scope="col">Category</th><th scope="col">Entries</th>'
+    head = f'<th scope="col">Category</th><th scope="col">{ENTRIES_HEADING}</th>'
     head += "".join(f'<th scope="col">{status_badge(level)}</th>' for level in LEGEND)
     groups = "\n".join(_section_body(section_id, section_title, rows, ctx) for section_id, section_title, rows in counted_rows(site))
     return (
@@ -140,26 +151,29 @@ def _overview_row(row: CountedRow, ctx: PageContext) -> str:
     link = f'<a href="{ctx.link(f"{row.category_id}.html")}">{esc(row.title)}</a>'
     heading = f"{link}: {esc(row.layer_words)}" if row.layer else link
     if row.counts is None:
-        return f'<tr><th scope="row">{link}</th><td colspan="{len(LEGEND) + 1}" class="muted">data coming</td></tr>'
+        return (f'<tr><th scope="row">{link}</th>'
+                f'<td data-label="{ENTRIES_HEADING}" colspan="{len(LEGEND) + 1}" class="muted">data coming</td></tr>')
     return _count_row(heading, row.entries, row.counts)
 
 
 def _count_row(heading: str, entries: int, counts: Counter) -> str:
+    """One row of the table; every cell carries the `data-label` its card needs below the phone breakpoint (#D47)."""
     cells = "".join(_count_cell(counts[level], LEGEND[level].word) for level in LEGEND)
     unrecorded = f' <span class="muted">({counts[NOT_RECORDED]} not recorded)</span>' if counts[NOT_RECORDED] else ""
-    return f'<tr><th scope="row">{heading}</th><td>{entries}{unrecorded}</td>{cells}</tr>'
+    return (f'<tr><th scope="row">{heading}</th>'
+            f'<td data-label="{ENTRIES_HEADING}">{entries}{unrecorded}</td>{cells}</tr>')
 
 
 def _count_cell(count: int, word: str) -> str:
     if not count:
-        return f'<td class="muted" aria-label="0 {esc(word)}">0</td>'
-    return f'<td aria-label="{count} {esc(word)}"><strong>{count}</strong></td>'
+        return f'<td data-label="{esc(word)}" class="muted" aria-label="0 {esc(word)}">0</td>'
+    return f'<td data-label="{esc(word)}" aria-label="{count} {esc(word)}"><strong>{count}</strong></td>'
 
 
 def _more_links(ctx: PageContext) -> str:
     links = (
         ("guidance.html", "Guidance and regulation", "what standards bodies and governments ask for, and by when"),
-        ("timeline.html", "Timeline", "announcements and advisories, newest first"),
+        ("timeline.html", "Timeline", "every date still ahead, then the announcements and advisories, newest first"),
         ("gaps.html", "Gaps", "what each category still lacks"),
         ("algorithms/index.html", "Algorithms", "the post-quantum schemes and the classical ones they replace"),
     )
@@ -167,13 +181,36 @@ def _more_links(ctx: PageContext) -> str:
     return f"<h2>Also on this site</h2>\n<ul>{items}</ul>"
 
 
-def _latest_news(site: Site, ctx: PageContext) -> str:
-    events = sorted(site.timeline, key=lambda event: str(event.get("date", "")), reverse=True)[:LATEST_NEWS_COUNT]
+def _what_changed(site: Site, ctx: PageContext) -> str:
+    """The newest timeline events, each date linking its group on the Timeline (pq-plan73#D26)."""
+    events = sorted(site.timeline, key=lambda event: str(event.get("date", "")), reverse=True)[:WHAT_CHANGED_COUNT]
     if not events:
         return ""
-    items = "".join(
-        f'<li>{time_tag(str(event.get("date", "")))} <strong>{esc(event.get("who", ""))}</strong>: '
-        f'{text_with_refs({"text": event.get("what", ""), "refs": event.get("refs", [])}, site, ctx)}</li>'
-        for event in events
+    items = "".join(_event_line(event, site, ctx) for event in events)
+    return (f"<h2>What changed</h2>\n<ul class=\"timeline\">{items}</ul>\n"
+            f'<p><a href="{ctx.link("timeline.html")}">The whole timeline</a></p>')
+
+
+def _event_line(event: dict, site: Site, ctx: PageContext) -> str:
+    when = str(event.get("date", ""))
+    on_timeline = ctx.link(f"timeline.html#{event_anchor(when)}")
+    dated = (f'<a href="{esc(on_timeline)}" aria-label="{esc(event_date_words(when))} on the timeline">'
+             f"{event_date(when)}</a>")
+    what = text_with_refs({"text": event.get("what", ""), "refs": event.get("refs", [])}, site, ctx)
+    return f'<li>{dated} <strong>{esc(event.get("who", ""))}</strong>: {what}</li>'
+
+
+def _dates_to_watch(site: Site, ctx: PageContext, build_day: date) -> str:
+    """The soonest announced dates, the whole list living on the Timeline (pq-plan73#D70)."""
+    items = dates_to_watch(site, build_day)
+    if not items:
+        return ""
+    shown = items[:DATES_TO_WATCH_COUNT]
+    rest = (f' <a href="{ctx.link(f"timeline.html#{DATES_TO_WATCH_ID}")}">All {len(items)} dates to watch</a>.'
+            if len(items) > len(shown) else "")
+    return (
+        f"<h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n"
+        f"<p>The {len(shown)} soonest dates a source has set: network upgrades and migrations, and the deadlines "
+        f"standards bodies have set. A company's own target for its products is not here.{rest}</p>\n"
+        + dates_to_watch_list(shown, site, ctx)
     )
-    return f'<h2>Latest news</h2>\n<ul class="timeline">{items}</ul>\n<p><a href="{ctx.link("timeline.html")}">The whole timeline</a></p>'

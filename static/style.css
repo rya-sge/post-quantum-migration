@@ -455,3 +455,14 @@ table.node-upgrades-table tr[hidden] { display: none; }
   table.node-upgrades-table tbody th, table.node-upgrades-table td { min-width: 0; border-top: 0; padding: 0.25rem 0.5rem; overflow-wrap: anywhere; }
   table.node-upgrades-table [data-label]::before { content: attr(data-label); display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 }
+
+/* T15: the folds of the Timeline's older periods and of each References section, and the "Dates to watch" list
+   (pq-plan73#D27, #D70). A summary carries the section's own heading, so the heading keeps its size and the whole
+   line is the control; the focus ring is the one the Categories menu and the glossary folds use. */
+details.timeline-period, details.ref-section { margin: 1.5rem 0; }
+details.timeline-period > summary, details.ref-section > summary { cursor: pointer; }
+details.timeline-period > summary:focus-visible, details.ref-section > summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+details.timeline-period > summary > h2, details.ref-section > summary > h2 { display: inline; }
+details.timeline-period > summary > .muted { font-size: 0.9rem; }
+.dates-to-watch { padding-left: 1.2rem; }
+.dates-to-watch li { margin: 0.4rem 0; }

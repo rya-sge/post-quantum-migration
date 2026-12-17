@@ -7,16 +7,22 @@ Search page uses it too, so its links and the page's anchors cannot drift apart.
 Every event shows its topic after its date (pq-readability-nav#D15). A month with more than `SPLIT_ABOVE` events is
 split under one `<h4 id="m-YYYY-MM-<topic>">` per topic present, with a jump line under its heading (#D16); the month
 anchor stays. A chart of events per month since January 2025 sits between the intro and the period nav (#D20).
+
+The page opens with "Dates to watch" (pq-plan73#D70), the other direction in time: every date still ahead that a
+source has set, grouped by year. `dates_to_watch` builds that list and the home page shows its first items
+(`render/home.py`), so the two cannot drift apart. Periods older than the build day's year are folded (#D27).
 """
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import date
 from itertools import groupby
 
-from ..sitedata import CATEGORY_TITLES, TIMELINE_TOPICS, Site
-from .base import PageContext, esc, page, ref_list, text_with_refs, time_tag
+from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, TIMELINE_TOPICS, Site, iso_date_fault, period_end
+from .base import PageContext, esc, external_link, human_date, page, ref_list, text_with_refs, time_tag
 from .charts import Bar, Segment, bar_chart
+from .node_upgrades import CHAINS_CATEGORY, PAGE_PATH as NODE_UPGRADES_PAGE, TITLE as NODE_UPGRADES_TITLE
 
 TITLE = "Timeline"
 
@@ -34,6 +40,176 @@ PERIODS = (
     ("p-2025", "2025", "2025", "2026"),
     ("p-before-2025", "Before 2025", "", "2025"),
 )
+
+# --- Dates to watch (pq-plan73#D70, #D51) -------------------------------------------------------
+
+DATES_TO_WATCH_TITLE = "Dates to watch"
+DATES_TO_WATCH_ID = "dates-to-watch"
+
+# D70's first kind, "network upgrades and migrations": the rows of this section of CATEGORY_SECTIONS are networks, so
+# a dated milestone on one of them is a date that network announced. Every other section holds companies and their
+# products, whose milestone is that company's own target and is left out.
+NETWORK_SECTION = "networks"
+
+# A networks-section row whose dated milestone is nonetheless one person's or one company's own target, which D70
+# leaves out, with the wording that makes it one. Keyed by (category id, row id), so the exclusion is visible and
+# can be undone when the project itself announces a date.
+TARGETS_NOT_NETWORK_DATES: dict[tuple[str, str], str] = {
+    ("chains", "tron"): "“Q1 2027 (founder target)”: one person's stated intention, not a date the network announced",
+}
+
+# The Algorithms page's standards strip (page, anchor), where a standards deadline is shown in full
+# (`render/algorithms.py`); the link test of the suite fails if either ever moves.
+STANDARDS_DATES = ("algorithms/index.html", "standards-dates")
+
+# The idea for this list, credited here and in the decision log (pq-plan73#D71). The post could not be read on
+# 16 December 2026, so it is linked and never quoted.
+IDEA_SOURCE = ("https://x.com/hosseeb/status/2133048367219691619", "a post on X by hosseeb")
+
+
+@dataclass(frozen=True)
+class DateToWatch:
+    """One date still ahead that a source has set (pq-plan73#D70), ready for the home page and the Timeline.
+
+    A row milestone's text already opens with its date in the source's own words (log D153), so `when` stays empty
+    for one; an item whose text carries no date of its own has the build write it from `when`.
+    """
+
+    period_end: str  # the last day of the date's period, which orders the list (#D51)
+    who: str  # who set the date: the network, the chain whose client it is, or the standards body
+    where: str  # the category or page it belongs to, named so one milestone on two rows reads apart (#D51)
+    page: str  # the page holding its detail
+    anchor: str  # its anchor on that page
+    text: str  # the source's own wording, markers not yet rendered
+    refs: tuple[str, ...] = ()
+    when: str = ""  # the date for the build to write, when the text does not open with it
+
+    @property
+    def year(self) -> str:
+        return self.period_end[:4]
+
+
+def dates_to_watch(site: Site, today: date | None = None) -> list[DateToWatch]:
+    """Every announced date whose period has not ended on the build day, soonest period end first (#D70, #D51).
+
+    `today` stands for the build day, as the checks of `sitedata` take it, so a test or a scratch check can pass one.
+    """
+    build_day = (today or date.today()).isoformat()
+    milestones = _network_milestones(site)
+    items = milestones + _scheduled_upgrades(site, milestones) + _standards_deadlines(site)
+    ahead = [item for item in items if item.period_end >= build_day]
+    return sorted(ahead, key=lambda item: (item.period_end, item.who, item.where))
+
+
+def network_categories() -> tuple[str, ...]:
+    """The category ids whose rows are networks, read from CATEGORY_SECTIONS rather than listed again."""
+    for section_id, _title, categories in CATEGORY_SECTIONS:
+        if section_id == NETWORK_SECTION:
+            return categories
+    raise KeyError(f"CATEGORY_SECTIONS has no {NETWORK_SECTION!r} section, which {DATES_TO_WATCH_TITLE} reads")
+
+
+def _period_end_or_blank(when: object) -> str:
+    """A date's period end, or "" for one the checks refuse, so a faulty date drops out instead of raising."""
+    return "" if iso_date_fault(when) else period_end(str(when))
+
+
+def _network_milestones(site: Site) -> list[DateToWatch]:
+    """The dated milestones of the rows in the networks section, a person's or company's own target left out."""
+    items = []
+    for category_id in network_categories():
+        for entry in (site.categories.get(category_id) or {}).get("entries", []):
+            milestone = entry.get("milestone") or {}
+            ends = _period_end_or_blank(milestone.get("date"))
+            if not ends or (category_id, entry.get("id")) in TARGETS_NOT_NETWORK_DATES:
+                continue
+            items.append(DateToWatch(
+                period_end=ends,
+                who=str(entry.get("name") or entry.get("id", "")),
+                where=CATEGORY_TITLES[category_id],
+                page=f"{category_id}.html",
+                anchor=f"row-{entry.get('id', '')}",
+                text=str(milestone.get("text") or ""),
+                refs=tuple(milestone.get("refs") or ()),
+            ))
+    return items
+
+
+def _scheduled_upgrades(site: Site, milestones: list[DateToWatch]) -> list[DateToWatch]:
+    """Every `scheduled` Node upgrades entry, except one a row milestone already shows: the same chain and the same
+    period end say the same thing twice (the orchestrator's answer on T15's Q3, 2026-12-17)."""
+    already_shown = {(item.anchor, item.period_end) for item in milestones}
+    chain_names = {entry.get("id"): entry.get("name") or entry.get("id")
+                   for entry in (site.categories.get(CHAINS_CATEGORY) or {}).get("entries", [])}
+    items = []
+    for entry in site.node_upgrades_newest_first():
+        ends = _period_end_or_blank(entry.get("date"))
+        chain_id = str(entry.get("chain", ""))
+        anchor = f"chain-{chain_id}"
+        if entry.get("status") != "scheduled" or not ends or (f"row-{chain_id}", ends) in already_shown:
+            continue
+        release = " ".join(part for part in (entry.get("client"), entry.get("version")) if part)
+        items.append(DateToWatch(
+            period_end=ends,
+            who=f"{chain_names.get(chain_id, chain_id)} — {release}" if release else str(chain_names.get(chain_id, chain_id)),
+            where=NODE_UPGRADES_TITLE,
+            page=NODE_UPGRADES_PAGE,
+            anchor=anchor,
+            text=str(entry.get("enables") or ""),
+            refs=tuple(entry.get("refs") or ()),
+            when=str(entry.get("date") or ""),
+        ))
+    return items
+
+
+def _standards_deadlines(site: Site) -> list[DateToWatch]:
+    """D70's second kind: the planned items of the standards timeline, each a deadline a standards body has set."""
+    items = []
+    for item in site.standards_timeline:
+        ends = _period_end_or_blank(item.get("date"))
+        if item.get("state") != "planned" or not ends:
+            continue
+        items.append(DateToWatch(
+            period_end=ends,
+            who=_standards_body(item, site),
+            where="Standards",
+            page=STANDARDS_DATES[0],
+            anchor=STANDARDS_DATES[1],
+            text=str(item.get("text") or ""),
+            refs=tuple(item.get("refs") or ()),
+            when=str(item.get("date") or ""),
+        ))
+    return items
+
+
+def _standards_body(item: dict, site: Site) -> str:
+    """Who set a standards deadline: the body behind the first standard the item cites."""
+    for ref_id in item.get("refs", ()):
+        standard = site.standards.get(str(ref_id).removeprefix("std:"))
+        if standard and standard.get("body"):
+            return str(standard["body"])
+    return "Standards bodies"
+
+
+def dates_to_watch_list(items: list[DateToWatch], site: Site, ctx: PageContext) -> str:
+    """The items as one list, each naming who set the date and linking its row, its releases or its standard."""
+    return '<ul class="dates-to-watch">\n' + "\n".join(_date_to_watch(item, site, ctx) for item in items) + "\n</ul>"
+
+
+def _date_to_watch(item: DateToWatch, site: Site, ctx: PageContext) -> str:
+    who = f'<a href="{esc(ctx.link(item.page))}#{esc(item.anchor)}">{esc(item.who)}</a>'
+    when = f"{event_date(item.when)}: " if item.when else ""
+    what = text_with_refs({"text": item.text, "refs": list(item.refs)}, site, ctx)
+    return f'<li>{who} <span class="muted">· {esc(item.where)}</span>: {when}{what}</li>'
+
+
+def dates_to_watch_by_year(items: list[DateToWatch], site: Site, ctx: PageContext) -> str:
+    """The whole list grouped under one `<h3>` per year (#D70), soonest first. The years carry no anchor: the
+    section's own `dates-to-watch` is what the home page and the menus link."""
+    return "\n".join(
+        f"<h3>{esc(year)}</h3>\n" + dates_to_watch_list(list(of_that_year), site, ctx)
+        for year, of_that_year in groupby(items, key=lambda item: item.year)
+    )
 
 
 def event_anchor(iso: str) -> str:
@@ -55,31 +231,65 @@ def group_label(iso: str) -> str:
     return iso[:4] if iso < MONTHS_FROM else _month_year(iso)
 
 
-def render(site: Site) -> dict[str, str]:
+def render(site: Site, today: date | None = None) -> dict[str, str]:
     ctx = PageContext("timeline.html")
     if not site.timeline:
         return {ctx.path: page(TITLE, '<p class="notice">The timeline data is coming.</p>', site, ctx)}
+    build_day = today or date.today()
     events = sorted(site.timeline, key=lambda event: str(event.get("date", "")), reverse=True)
     by_period: dict[str, list[dict]] = {}
     for event in events:
         by_period.setdefault(period_of(str(event.get("date", ""))), []).append(event)
-    present = [(anchor, heading) for anchor, heading, _start, _end in PERIODS if by_period.get(anchor)]
+    present = [(anchor, heading, first_after) for anchor, heading, _start, first_after in PERIODS if by_period.get(anchor)]
     sections = []
-    for anchor, heading in present:
+    for anchor, heading, first_after in present:
         groups = []
         for group, group_events in groupby(by_period[anchor], key=lambda event: event_anchor(str(event.get("date", "")))):
             group_events = list(group_events)
             label = group_label(str(group_events[0].get("date", "")))
             groups.append(f'<h3 id="{esc(group)}">{esc(label)}</h3>\n' + _group_body(group, group_events, site, ctx))
-        sections.append(f'<h2 id="{esc(anchor)}">{esc(heading)}</h2>\n' + "\n".join(groups))
-    links = " · ".join(f'<a href="#{esc(anchor)}">{esc(heading)}</a>' for anchor, heading in present)
+        sections.append(_period_section(anchor, heading, first_after, len(by_period[anchor]), "\n".join(groups), build_day))
+    links = " · ".join(f'<a href="#{esc(anchor)}">{esc(heading)}</a>' for anchor, heading, _ in present)
     intro = (
-        "<p>Announcements, standards and advisories on the post-quantum migration, newest first. "
-        "“Before 2025” keeps only the history needed to read the present.</p>\n"
+        "<p>Announcements, standards and advisories on the post-quantum migration: first the dates still ahead, "
+        "then what has already happened, newest first. “Before 2025” keeps only the history needed to read the "
+        f"present, and periods older than {build_day.year} open on demand.</p>"
+    )
+    past = (
         f"{_months_chart(events)}"
         f'<nav class="timeline-periods" aria-label="Periods"><p>{links}</p></nav>'
     )
-    return {ctx.path: page(TITLE, "\n".join([intro, *sections, ref_list(site, ctx)]), site, ctx)}
+    body = [intro, _dates_to_watch_section(site, ctx, build_day), past, *sections, ref_list(site, ctx)]
+    return {ctx.path: page(TITLE, "\n".join(part for part in body if part), site, ctx)}
+
+
+def _period_section(anchor: str, heading: str, first_after: str, events: int, groups: str, build_day: date) -> str:
+    """A period's heading and its groups; a period wholly before the build day's year folds closed (#D27)."""
+    heading_html = f'<h2 id="{esc(anchor)}">{esc(heading)}</h2>'
+    if first_after > f"{build_day.year:04d}":
+        return f"{heading_html}\n{groups}"
+    count = f'<span class="muted">{events} event{"" if events == 1 else "s"}</span>'
+    return f'<details class="timeline-period">\n<summary>{heading_html} {count}</summary>\n{groups}\n</details>'
+
+
+def _dates_to_watch_section(site: Site, ctx: PageContext, build_day: date) -> str:
+    """"Dates to watch" (#D70): the whole list grouped by year, with its intro and the credit of #D71."""
+    items = dates_to_watch(site, build_day)
+    credit = (f"<p>The idea of a list of dates to watch comes from "
+              f'{external_link(IDEA_SOURCE[0], esc(IDEA_SOURCE[1]))}.</p>')
+    if not items:
+        return (f'<section id="{DATES_TO_WATCH_ID}">\n<h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n'
+                '<p class="muted">No announced date is still ahead.</p>\n' + credit + "\n</section>")
+    return (
+        f'<section id="{DATES_TO_WATCH_ID}">\n<h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n'
+        f"<p>Every date still ahead that a source has set: {len(items)} of them, soonest first. "
+        "It holds network upgrades and migrations, and the deadlines standards bodies have set. "
+        "A company's own target for its products is not here.</p>\n"
+        "<p>Each entry names who set the date and links the row or the page that gives it in full. "
+        "A year or a quarter is kept as its source gives it, and ordered by the end of that period.</p>\n"
+        f"{credit}\n"
+        f"{dates_to_watch_by_year(items, site, ctx)}\n</section>"
+    )
 
 
 def _group_body(group: str, group_events: list[dict], site: Site, ctx: PageContext) -> str:
@@ -125,12 +335,17 @@ def _months_chart(events: list[dict]) -> str:
     return f'<div class="timeline-months">{chart}</div>\n'
 
 
+def event_date_words(iso: str) -> str:
+    """A full or partial date in words, with no tag around it: "9 December 2026", "November 1994", "2018"."""
+    if len(iso) == 7:
+        return _month_year(iso)
+    return iso if len(iso) == 4 else human_date(iso)
+
+
 def event_date(iso: str) -> str:
     """A `<time>` tag; a partial date reads "November 1994" or "2018"."""
-    if len(iso) == 7:
-        return f'<time datetime="{esc(iso)}">{esc(_month_year(iso))}</time>'
-    if len(iso) == 4:
-        return f'<time datetime="{esc(iso)}">{esc(iso)}</time>'
+    if len(iso) in (4, 7):
+        return f'<time datetime="{esc(iso)}">{esc(event_date_words(iso))}</time>'
     return time_tag(iso)
 
 

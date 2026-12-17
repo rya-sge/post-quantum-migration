@@ -5,7 +5,10 @@
  * item), data-filter-list, data-filter-item and data-filter-noun attributes the build writes, and the words typed in a
  * box, never page text; a marked list, such as the Glossary, gets the same "Filter" box (pq-plan73#D37).
  * A chosen group is kept only in the address (#show-<group>), so a filtered view can be linked; typed words are kept
- * nowhere. Without it, every page still reads: the full search list shows and tables keep the server order. */
+ * nowhere. It also opens the folds around the element the address names, so a link into a closed fold lands on its
+ * target (pq-plan73#D27).
+ * Without it, every page still reads: the full search list shows, tables keep the server order, and a fold holds its
+ * content, open on demand. */
 (function () {
   "use strict";
 
@@ -224,9 +227,33 @@
     });
   }
 
+  /* A link into a closed fold: open every <details> around the element the address names, then scroll to it
+   * (pq-plan73#D27). Without this the browser stops at the fold's summary and the reader sees nothing move; the
+   * content is in the page either way. A hash naming a <details> itself opens that one. */
+  function openFoldsAroundTheTarget() {
+    var hash = window.location.hash;
+    if (hash.length < 2) { return; }
+    var wanted;
+    try {
+      wanted = decodeURIComponent(hash.slice(1));
+    } catch (error) {
+      return;  /* a hash that is not valid percent-encoding */
+    }
+    var target = document.getElementById(wanted);
+    if (!target) { return; }
+    var folds = [];
+    for (var node = target; node; node = node.parentElement) {
+      if (node.tagName === "DETAILS" && !node.open) { folds.push(node); }
+    }
+    if (!folds.length) { return; }
+    folds.forEach(function (fold) { fold.open = true; });
+    target.scrollIntoView();
+  }
+
   setUpSearch();
   setUpSorting();
   setUpFilters();
   setUpRowFilter();
   setUpListFilters();
+  openFoldsAroundTheTarget();
 }());

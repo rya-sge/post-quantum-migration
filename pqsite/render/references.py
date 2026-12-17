@@ -97,20 +97,26 @@ def _intro(site: Site, ctx: PageContext) -> str:
         "<p>A status on this site rests on primary sources (official, X, code, paper). Media reports and "
         "third-party analyses are leads: they are listed when they add context, never as the only basis of a "
         "status. Links to sources leave this site.</p>\n"
+        "<p>Each section opens on its own. A link to one source opens the section that holds it.</p>\n"
         # A bar of jump links, not prose: a <nav> like the lessons' pager, so the paragraph limit does not apply
         f'<nav class="sections" aria-label="Sections">Sections: {sections}</nav>'
     )
 
 
 def _section(file_name: str, ref_ids: list[str], site: Site, citing_pages: dict, ctx: PageContext) -> str:
+    """One reference file's sources, folded closed (pq-plan73#D27).
+
+    The fold itself carries `section-<file>`, so the "Sections:" bar still reaches it and the script opens it; each
+    entry keeps its own `ref-<id>`, so a reference link from any page lands on its entry inside the open fold.
+    """
     title = SECTION_TITLES.get(file_name, file_name)
     prefix = REFERENCE_PREFIXES.get(file_name, "")
     items = "\n".join(_reference_item(ref_id, site.refs[ref_id], citing_pages.get(ref_id, []), ctx) for ref_id in ref_ids)
     prefix_note = f' <span class="ref-id">({esc(prefix)}-…, {len(ref_ids)})</span>' if prefix else ""
     listing = f"<ul>\n{items}\n</ul>" if ref_ids else '<p class="muted">No references yet.</p>'
     return (
-        f'<section class="references" id="section-{esc(file_name)}">\n'
-        f"<h2>{esc(title)}{prefix_note}</h2>\n{listing}\n</section>"
+        f'<details class="references ref-section" id="section-{esc(file_name)}">\n'
+        f"<summary><h2>{esc(title)}{prefix_note}</h2></summary>\n{listing}\n</details>"
     )
 
 
