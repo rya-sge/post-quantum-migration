@@ -179,6 +179,7 @@ Each entry says who decided:
   - [D186 — The header logo links to the home page (2026-12-15)](#d186--the-header-logo-links-to-the-home-page-2026-12-15)
   - [D192 — The standards strip keeps short date labels, and this is why (2026-12-17)](#d192--the-standards-strip-keeps-short-date-labels-and-this-is-why-2026-12-17)
   - [D196 — The category one-liner is written, not derived (2026-12-17)](#d196--the-category-one-liner-is-written-not-derived-2026-12-17)
+  - [D198 — Adjacent reference markers are separated to meet the 24 px target rule (2026-12-17)](#d198--adjacent-reference-markers-are-separated-to-meet-the-24-px-target-rule-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1431,6 +1432,14 @@ Each entry says who decided:
 - **Why:** D62 specified the derived form. What shipped is the written form with its own build check, which reads better than a truncated intro and cannot silently change when an intro is edited. Recording it so the difference does not look like drift from D62.
 - **Status:** supersedes the derivation half of D62; the rest of D62 stands.
 - **Decided by:** built this way in plan #73 and reported by the seat writing the header tests (T20); an assistant default, awaiting the maintainer's confirmation.
+
+### D198 — Adjacent reference markers are separated to meet the 24 px target rule (2026-12-17)
+
+- **Decision:** `.ref + .ref` carries a left margin, so two reference markers in a row have more than 24 px between their centres. The markers keep their size; they meet WCAG 2.2 AA 2.5.8 through the rule's spacing exception rather than by growing to 24 px.
+- **Why:** the validator found `target-size` violations (serious) on the Node upgrades and Quantum pages in all four views: adjacent markers about 19.4 by 14 px with 14.8 px of safe clickable space. It built the plan's base commit and scanned the same pages there to establish that this plan introduced the fault, which it did by putting Sources markers in the open where other pages keep them inside closed row folds.
+  - **The fix is a stylesheet rule and so covers every page, not the two that were measured.** The Blockchains page has 49 adjacent pairs inside closed folds that axe cannot measure; fixing only the measured pages would have corrected the measurement and left the fault.
+- **Alternatives considered:** growing each marker to 24 by 24 px, rejected because superscript citations would then overlap neighbouring lines and could intersect each other, trading one target-size fault for another; and spacing only the two reported pages, rejected for the reason above.
+- **Decided by:** found by the validator in plan #73 (finding V1-1); an assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 

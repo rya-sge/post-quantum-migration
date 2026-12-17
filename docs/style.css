@@ -233,6 +233,12 @@ tbody th { font-weight: 600; min-width: 9rem; }
 /* Reference markers and lists. */
 .ref { font-size: 0.75em; line-height: 0; }
 .ref a { text-decoration: none; padding: 0 0.1em; }
+/* Two reference markers in a row are each about 19 px wide, under the 24 px minimum target
+   (WCAG 2.2 AA 2.5.8). They qualify under the rule's spacing exception instead: this margin puts
+   more than 24 px between the centres of adjacent markers, so a 24 px circle centred on one does
+   not reach the next. Needed wherever markers sit in the open rather than inside a closed fold,
+   which this plan's Node upgrades and Quantum pages do (log D198, validator finding V1-1). */
+.ref + .ref { margin-left: 0.35rem; }
 .ref-missing { color: var(--none-fg); }
 .references ol { padding-left: 2rem; }
 .references li { margin: 0.3rem 0; overflow-wrap: anywhere; }
