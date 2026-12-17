@@ -1,5 +1,25 @@
 [
   {
+    "chain": "canton",
+    "client": "Splice",
+    "version": "0.10.6",
+    "enables": "Turns {{ml-dsa|ML-DSA-65}} signing on for node, wallet and party signing keys on the Global Synchronizer TestNet, through an extraordinary logical synchronizer upgrade. Nodes that had not upgraded to this patch version at the time of the upgrade halt until they do.",
+    "network": "testnet",
+    "date": "2026-12-15",
+    "status": "activated",
+    "refs": ["NL-017"]
+  },
+  {
+    "chain": "canton",
+    "client": "Canton",
+    "version": "3.7.7",
+    "enables": "Makes {{ml-dsa|ML-DSA-65}} ([[std:fips-204]]) signing generally available: its keys and signatures no longer need the experimental setting, external parties can sign with it through the Ledger API, and party authorisation tokens can be signed with it. It is not the default signing scheme, and a node's namespace root key cannot yet be rotated to it. The release notes name no network, and the Canton Foundation's rollout plan had MainNet Super Validators and validators install the Splice patch carrying this version on 14 and 15 Dec, before the MainNet activation.",
+    "network": "mainnet",
+    "date": "2026-12-08",
+    "status": "released",
+    "refs": ["NL-018", "NL-017"]
+  },
+  {
     "chain": "zcash",
     "client": "Zebra",
     "version": "8.0.0",

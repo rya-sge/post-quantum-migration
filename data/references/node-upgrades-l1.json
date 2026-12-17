@@ -135,6 +135,24 @@
     "accessed": "2026-12-16"
   },
   {
+    "id": "NL-017",
+    "title": "Accelerating Canton Network's Post-Quantum Roadmap: ML-DSA Activation in December 2026 (the dated rollout plan: TestNet activation 15 Dec, MainNet 19 Dec)",
+    "publisher": "Canton Foundation",
+    "date": "2026-12-08",
+    "url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "NL-018",
+    "title": "Canton 3.7.7 release notes: ML-DSA-65 generally available",
+    "publisher": "Canton Network",
+    "date": "2026-12-08",
+    "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
     "id": "NL-016",
     "title": "Zcash Explorer: mainnet height 3,685,471, past NU8's activation height of 3,685,000",
     "publisher": "zcashexplorer.app",
