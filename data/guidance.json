@@ -3,7 +3,7 @@
     "id": "nist",
     "authority": "NIST",
     "country": "US",
-    "latest": {"text": "Statement on recent research (3 Dec 2026): {{nist}} remains confident in its post-quantum standards, asks organisations to aggressively accelerate migration, and announces a revised, more aggressive deprecation timeline, not yet published as of 9 Dec 2026 [[GU-001]]. Before it, [[std:ir-8547]] was finalised on 27 Oct 2026 [[GU-002]]. [[std:fips-206]] ({{fn-dsa}}) and the HQC draft are still pending.", "date": "2026-12-03", "refs": ["GU-001", "GU-002"]},
+    "latest": {"text": "Statement on recent research (3 Dec 2026): {{nist}} remains confident in its post-quantum standards, asks organisations to aggressively accelerate migration, and announces a revised, more aggressive deprecation timeline, not yet published as of 17 Dec 2026 [[GU-001]]. Before it, [[std:ir-8547]] was finalised on 27 Oct 2026 [[GU-002]]. [[std:fips-206]] ({{fn-dsa}}) and the HQC draft are still pending: NIST's standardisation page still lists Falcon's standard as in development, and NIST's own news has carried no post-quantum item since 27 Oct 2026 (searched 2026-12-17) [[GU-060]] [[GU-061]].", "date": "2026-12-03", "refs": ["GU-001", "GU-002", "GU-060", "GU-061"]},
     "algorithms": "{{ml-kem}}, {{ml-dsa}}, {{slh-dsa}} (FN-DSA and HQC pending)",
     "hybrid": "Allowed",
     "deadlines": "Classical public-key cryptography deprecated after 2030, disallowed after 2035",
@@ -14,7 +14,7 @@
       {"text": "[[std:sp-800-208]], {{stateful-signature|stateful}} {{hash-based-signature|hash-based signatures}} LMS and {{xmss}}, relevant for firmware signing and hash-based blockchain designs [[GU-008]]", "refs": ["GU-008"]},
       {"text": "[[std:ir-8547]], transition to post-quantum cryptography standards (final, 27 Oct 2026): the migration timeline (2030 / 2035) [[GU-002]]", "refs": ["GU-002"]},
       {"text": "NIST will revise the [[std:sp-800-52r2]] TLS guidelines to add post-quantum algorithms (19 Nov 2026) [[GU-009]]", "refs": ["GU-009"]},
-      {"text": "Additional signatures, round 3 (9 candidates) [[GU-010]]", "refs": ["GU-010"]},
+      {"text": "Additional signatures, round 3 (8 candidates, after one withdrawal) [[GU-010]]", "refs": ["GU-010"]},
       {"text": "Related, US: NSA advisory press release (2 Dec 2026) [[GU-011]]", "refs": ["GU-011"]}
     ]
   },
@@ -84,7 +84,7 @@
     "id": "finma",
     "authority": "FINMA",
     "country": "CH",
-    "latest": {"text": "Guidance 05/2026 \"Quantum computing\" (9 Jul 2026): board-approved strategy; post-quantum roadmap by mid-2027; cryptographic inventory including distributed ledger technology and outsourced services; {{crypto-agility|crypto-agility}} required for software and data outsourcing (new and existing contracts); {{hybrid-signature|hybrid}} for critical data [[GU-023]]. No Swiss authority reaction to the December 2026 disclosures found yet (searched 2026-12-09).", "date": "2026-07-09", "refs": ["GU-023"]},
+    "latest": {"text": "Guidance 05/2026 \"Quantum computing\" (9 Jul 2026): board-approved strategy; post-quantum roadmap by mid-2027; cryptographic inventory including distributed ledger technology and outsourced services; {{crypto-agility|crypto-agility}} required for software and data outsourcing (new and existing contracts); {{hybrid-signature|hybrid}} for critical data [[GU-023]]. No Swiss authority reaction to the December 2026 disclosures found yet: FINMA's news, the federal cyber security centre's pages and the Federal Council's news carry nothing after 2 Dec 2026 on the subject (searched 2026-12-17).", "date": "2026-07-09", "refs": ["GU-023"]},
     "algorithms": "NIST",
     "hybrid": "Recommended for critical data",
     "deadlines": "Board-approved post-quantum roadmap by mid-2027",

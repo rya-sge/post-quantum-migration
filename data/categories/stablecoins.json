@@ -3,7 +3,7 @@
   "title": "Stablecoin issuers",
   "nav_line": "Stablecoin issuers, and the keys that mint, freeze and redeem each token.",
   "intro": "A stablecoin is only as safe as the keys that mint, freeze and redeem it, and the signatures that move it between chains. Those keys belong to the issuer, not to the chain: even on a chain that migrates to post-quantum signatures, an issuer's mint or attestation key that stays on elliptic curves remains a single point of failure. Issuers that run on many chains also need one migration path per chain [[ST-001]].",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-17",
   "layers": [
     "status"
   ],
@@ -19,14 +19,14 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published by Tether for USDT or its mint keys (searched 2026-12-09)",
+          "text": "No post-quantum plan published by Tether for USDT or its mint keys (searched 2026-12-17)",
           "refs": []
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17)",
         "refs": []
       },
       "details": [
@@ -37,7 +37,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "circle",
@@ -138,18 +138,18 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published for USDS, DAI or Sky's governance and {{bridge|bridge}} contracts; the Sky forum has only passing community mentions (searched 2026-12-09)",
+          "text": "No post-quantum plan published for USDS, DAI or Sky's governance and {{bridge|bridge}} contracts; the Sky forum has only passing community mentions (searched 2026-12-17)",
           "refs": []
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17)",
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "ethena",
@@ -162,14 +162,14 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published; Ethena's documentation does not mention quantum (searched 2026-12-09)",
+          "text": "No post-quantum plan published; Ethena's documentation does not mention quantum (searched 2026-12-17)",
           "refs": []
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17)",
         "refs": []
       },
       "details": [
@@ -180,7 +180,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "paxos",
@@ -192,19 +192,53 @@
       "kind": "regulated fiat-backed stablecoin issuer",
       "layers": {
         "status": {
-          "level": "none",
-          "text": "No post-quantum plan published for USDP, PYUSD or PAXG (searched 2026-12-09)",
-          "refs": []
+          "level": "planned",
+          "text": "9 Dec 2026: Paxos and Fordefi aim to migrate their own systems in the first half of 2027, brought forward from 2029, covering \"the keys and signing processes that protect client assets\", the networks they support and their vendors [[ST-012]]. The plan names no token and no mint, freeze or redemption key for USDP, PYUSD, PAXG or USDG. Already in place: {{hybrid-signature|hybrid}} post-quantum key exchange on connections to Paxos and Fordefi, and {{ml-dsa|ML-DSA}} signing of Paxos API requests by clients [[ST-012]].",
+          "short": "Paxos and Fordefi target the first half of 2027 for their own systems; no token or mint key named",
+          "refs": [
+            "ST-012"
+          ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "ml-dsa"
+      ],
       "today": [],
+      "params": "ML-DSA (client signing of Paxos API requests, available now; supported by Paxos's HSMs). No scheme named for USDP, PYUSD, PAXG or USDG themselves.",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
-        "refs": []
+        "text": "First half of 2027 (goal): Paxos and Fordefi's own systems migrated, brought forward from 2029 [[ST-012]]",
+        "date": "2027-06",
+        "refs": [
+          "ST-012"
+        ]
       },
-      "details": [],
-      "as_of": "2026-12-09"
+      "details": [
+        {
+          "text": "Paxos signs transactions with {{hsm|HSMs}}, which it says \"already support ML-DSA and can be extended to support other signature schemes as needed\"; Fordefi signs with {{mpc}}, where each scheme needs its own threshold protocol, and Paxos names {{fn-dsa|Falcon}} as the harder one to split [[ST-012]].",
+          "refs": [
+            "ST-012"
+          ]
+        },
+        {
+          "text": "On-chain signing waits on each network: Paxos says it is preparing to support Bitcoin, Ethereum and Solana as each adopts post-quantum signatures, and that it will tell clients when to use new addresses on a network [[ST-012]].",
+          "refs": [
+            "ST-012"
+          ]
+        },
+        {
+          "text": "Paxos treats today's 256-bit curves as likely affected and calls the larger P-384 and P-521 curves \"acceptable for now, as a temporary step\"; it ties the acceleration to the NSA's advisory of 2 Dec 2026 [[ST-012]].",
+          "refs": [
+            "ST-012"
+          ]
+        },
+        {
+          "text": "Paxos says most clients need to change nothing today, and that it will contact directly the clients whose own signing integrations must move [[ST-012]].",
+          "refs": [
+            "ST-012"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17"
     },
     {
       "id": "ripple",
@@ -218,14 +252,14 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published for RLUSD itself; Ripple's XRP Ledger roadmap does not mention RLUSD, and nothing was found for RLUSD on Ethereum (searched 2026-12-09)",
+          "text": "No post-quantum plan published for RLUSD itself; Ripple's XRP Ledger roadmap does not mention RLUSD, and nothing was found for RLUSD on Ethereum (searched 2026-12-17)",
           "refs": []
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17)",
         "refs": []
       },
       "details": [
@@ -236,7 +270,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     },
     {
       "id": "first-digital",
@@ -249,25 +283,26 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published for FDUSD (searched 2026-12-09)",
+          "text": "No post-quantum plan published for FDUSD (searched 2026-12-17)",
           "refs": []
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17)",
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-17"
     }
   ],
   "gaps": [
     {
-      "text": "Of the seven issuers listed, only Circle has published a post-quantum plan for its token [[ST-001]]; none of the others has said how the keys that mint, administer, freeze or redeem their token will migrate.",
+      "text": "Of the seven issuers listed, only Circle has published a post-quantum plan for its token [[ST-001]]; none of the others has said how the keys that mint, administer, freeze or redeem their token will migrate. Paxos comes closest, with a plan of 9 Dec 2026 for its own systems and \"the keys and signing processes that protect client assets\" by the first half of 2027, which names no token and no mint or freeze key [[ST-012]].",
       "refs": [
-        "ST-001"
+        "ST-001",
+        "ST-012"
       ]
     },
     {

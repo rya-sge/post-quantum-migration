@@ -7,7 +7,7 @@
     "Most zk provers are hash-based inside but end in a small {{snark}} over the {{bn254}} curve to save gas, and on 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers [[RP-001]].",
     "Optimistic rollups rely mostly on hash functions, but their signatures and blob checks are not post-quantum yet."
   ],
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "layers": [
     "status"
   ],
@@ -366,20 +366,27 @@
       "kind": "zkVM",
       "layers": {
         "status": {
-          "level": "none",
-          "text": "No post-quantum plan published by Succinct; its Ethereum verifier is Groth16 over {{bn254}} [[RP-020]] (searched 2026-12-09)",
+          "level": "research",
+          "text": "Succinct's VEIL (1 May 2026) is a compiler whose stated aim is to replace SP1's Groth16 wrapper with a hash-based one, \"putting proof systems like SP1 on the path to full post-quantum security\"; a prototype sits in the SP1 repository and is not yet integrated [[RP-040]]. SP1 Hypercube (19 Feb 2026), live on mainnet, is called \"the first general-purpose hash-based zkVM to eliminate reliance on proximity gap conjectures\" [[RP-041]]. The Ethereum verifier is still Groth16 over {{bn254}}, and no date is published for the change [[RP-020]] (searched 2026-12-17)",
+          "short": "VEIL would replace SP1's Groth16 wrapper with a hash-based one: a prototype only, not yet integrated.",
           "refs": [
+            "RP-040",
+            "RP-041",
             "RP-020"
           ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "hash-based-proofs"
+      ],
       "today": [
         "bn254"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
-        "refs": []
+        "text": "No date published for replacing the Groth16 wrapper (searched 2026-12-17) [[RP-040]]",
+        "refs": [
+          "RP-040"
+        ]
       },
       "details": [
         {
@@ -389,10 +396,11 @@
           ]
         }
       ],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-17",
       "rollup_stage": {
         "not_listed": "2026-12-11"
-      }
+      },
+      "params": "VEIL, a hash-based wrapper (prototype, not integrated). Today: the Ethereum verifier is Groth16 over BN254."
     },
     {
       "id": "risc-zero",
@@ -415,11 +423,11 @@
         "bn254"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
+        "text": "No published milestone found (searched 2026-12-17)",
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-17",
       "rollup_stage": {
         "not_listed": "2026-12-11"
       }
@@ -464,7 +472,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-17",
       "rollup_stage": {
         "stage": 2,
         "label": "No training wheels",
@@ -520,7 +528,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-17",
       "rollup_stage": {
         "stage": 1,
         "label": "Limited training wheels",
