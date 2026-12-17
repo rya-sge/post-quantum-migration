@@ -123,15 +123,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .subtitle { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .site-header a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
 .site-header [aria-current="true"] { font-weight: 700; }
-/* The theme menu, added by theme.js (absent without JavaScript). */
-.theme-switch { margin-left: auto; display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
+/* The theme menu, added by theme.js as the last item of the nav list, not in the brand line (log D212; absent
+   without JavaScript). It is a phone row only: the rule below the breakpoint block hides it on a wide screen,
+   where the header has no width problem to solve and the row cost 29 px of height and the run's only layout
+   shift. The row is still in the list at that width, so nothing a reader can see moves when the script adds it. */
+.theme-switch { display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
 .theme-switch select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.3rem; }
 /* T13: the header navigation (pq-plan73#D59-D62, #D82), replacing the Categories menu of pq-readability-nav#D7.
    One bar: Status, a tab per section, Guidance and Timeline, the Learn and About menus, Search. Every tab is a
    native <details>, so the bar works with no script; an open panel stays in the flow and pushes the page down,
    never over it (log D150), which is also why site.js does not close a menu when focus moves to another tab. */
 .site-nav { margin-top: 0.4rem; font-size: 0.9rem; }
-.nav-fold-tab { cursor: pointer; color: var(--link); font-weight: 600; padding: 0.2rem 0; }
+/* "Menu" is a button that opens the drawer popover (log D212), so it needs the browser's button look taken off. */
+.nav-fold-tab { cursor: pointer; color: var(--link); font: inherit; font-weight: 600; background: none; border: 0; padding: 0.2rem 0; }
 .nav-fold-tab:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .site-header .nav-items { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
 .nav-menu > summary { cursor: pointer; color: var(--link); font-weight: 600; }
@@ -145,13 +149,58 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 /* The description sits outside its link, so the link's name stays the page's name (pq-plan73#D82). */
 .nav-line { display: block; color: var(--muted); font-size: 0.85em; line-height: 1.35; }
 
-/* From the phone breakpoint up the "Menu" fold is only a wrapper: its summary is hidden and its content always
-   shown (menu-library-test.md). A browser without ::details-content shows a working "Menu" disclosure instead. */
+/* From the phone breakpoint up the drawer is not a drawer: the same element lays out in the flow as the bar, and
+   the "Menu" button and the drawer's own head row are hidden. A popover that is not open is `display: none` in the
+   browser's own sheet, so the rule puts the display back and undoes the fixed box that sheet gives it. */
 @media (min-width: 40.0625rem) {
-  @supports selector(::details-content) {
-    .nav-fold::details-content { content-visibility: visible; }
-    .nav-fold > .nav-fold-tab { display: none; }
+  .nav-fold:not(:popover-open) {
+    display: block; position: static; inset: auto; margin: 0; padding: 0; border: 0;
+    width: auto; height: auto; max-width: none; max-height: none; overflow: visible;
+    background: none; color: inherit;
   }
+  .nav-fold-tab, .nav-drawer-head, .nav-theme { display: none; }
+}
+/* A browser with no Popover API ignores the attribute, so the drawer is an ordinary block that is always shown and
+   the whole bar reads as a list. The two controls that would do nothing there are hidden (D93's pattern for "?"). */
+@supports not selector(:popover-open) {
+  .nav-fold-tab, .nav-close { display: none; }
+}
+
+/* The phone menu (log D212, from pq-plan74#D-74-12): a drawer over the page, one item a row, every row a reader
+   taps at least 44 px tall. 44 is WCAG 2.2's 2.5.5 (AAA); 2.5.8 (AA) asks 24, which the panel links already met.
+   The groups stay `<details>` accordions and keep the category line under each link, and the drawer fills the
+   screen, so opening a group moves nothing a reader can see underneath. */
+@media (max-width: 40rem) {
+  .nav-fold:popover-open {
+    position: fixed; inset: 0; margin: 0; padding: 0 0 2rem;
+    width: auto; height: auto; max-width: none; max-height: none;
+    border: 0; border-radius: 0; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--panel); color: var(--fg);
+  }
+  .nav-fold-tab { min-height: 44px; padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 0.3rem; }
+  .nav-drawer-head { display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border); }
+  .nav-drawer-search { flex: 1 1 auto; }
+  .nav-close {
+    flex: none; justify-content: center; min-width: 44px; cursor: pointer;
+    color: var(--link); font: inherit; font-weight: 600; background: none; border: 0;
+  }
+  .nav-close:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .site-header .nav-items { display: block; margin: 0; }
+  .nav-items > .nav-item { border-bottom: 1px solid var(--border); }
+  .nav-items > .nav-item > a,
+  .nav-drawer-search,
+  .nav-close { display: flex; align-items: center; min-height: 44px; padding: 0.6rem 0.75rem; }
+  .nav-menu > summary { min-height: 44px; padding: 0.8rem 0.75rem 0.8rem 1.6rem; }
+  /* A group's panel is the rows under its summary, indented, with no card around them. */
+  .nav-panel { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+  .site-header .nav-panel ul { display: block; }
+  .nav-panel a { display: flex; align-items: center; min-height: 44px; padding: 0.6rem 0.75rem 0.6rem 1.6rem; }
+  .nav-line { padding: 0 0.75rem 0.5rem 1.6rem; }
+  /* The drawer's head carries Search at this width, so the bar's own Search link is not shown a second time. */
+  .nav-items > .nav-item-search { display: none; }
+  .nav-theme { padding: 0 0.75rem; }
+  .nav-theme .theme-switch { min-height: 44px; }
+  .theme-switch select { min-height: 44px; }
 }
 
 /* T13: the "On this page" list (pq-plan73#D82), a closed fold the build writes on the long pages. The 24 px line

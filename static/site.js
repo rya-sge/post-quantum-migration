@@ -5,8 +5,9 @@
  * data-groups, data-filter-text (on a row's heading or a list item), data-filter-list, data-filter-item and
  * data-filter-noun attributes the build writes, and the words typed in a box; of page text it reads only the search
  * list's own items, to mark the matched letters in the name and snippet it shows (pq-plan73#D65). A marked list, such
- * as the Glossary, gets the same "Filter" box (pq-plan73#D37). The header's menus are native <details>: they open and
- * close without this script, which adds only the keyboard behaviour a menu bar is expected to have.
+ * as the Glossary, gets the same "Filter" box (pq-plan73#D37). The header's menus are native <details> and the phone
+ * drawer is a native popover (log D212): they open and close without this script, which adds only the keyboard
+ * behaviour a menu bar is expected to have.
  * A chosen group is kept only in the address (#show-<group>), so a filtered view can be linked, and a search the same
  * way (#q=<words>, #D67): typed words stay in the address bar only, reaching no server and no log. It also opens the
  * folds around the element the address names, so a link into a closed fold lands on its target (pq-plan73#D27).
@@ -677,13 +678,18 @@
    * tab, a click outside closes every one, and moving focus out of a menu closes it.
    * The exception is finding F1 of menu-library-test.md: focus moving to another tab's summary leaves this menu
    * open. An open panel sits in the page flow (log D150), so closing it on that blur moved the bar under the
-   * pointer and the click for the next tab landed on nothing. */
+   * pointer and the click for the next tab landed on nothing.
+   * The phone drawer is not handled here at all: it is a popover (log D212), so the browser answers Escape, the
+   * click outside and the focus returning to the "Menu" button. These lines only make sure the groups inside it
+   * are closed again when the drawer closes, and leave Escape to the drawer while it is open, so that focus goes
+   * back to the button rather than to a summary the drawer has just hidden. */
   function setUpNavMenus() {
     var nav = document.querySelector(".site-nav");
     if (!nav) { return; }
     var menus = Array.prototype.slice.call(nav.querySelectorAll("details.nav-menu"));
     var tabs = menus.map(function (menu) { return menu.querySelector("summary"); });
-    var phoneMenu = nav.querySelector("details.nav-fold");
+    var drawer = nav.querySelector(".nav-fold[popover]");
+    var drawerOpen = false;
 
     menus.forEach(function (menu) {
       menu.addEventListener("toggle", function () {
@@ -697,13 +703,20 @@
       });
     });
 
+    if (drawer) {
+      drawer.addEventListener("toggle", function (event) {
+        drawerOpen = event.newState === "open";
+        if (drawerOpen) { return; }
+        menus.forEach(function (menu) { menu.open = false; });
+      });
+    }
+
     nav.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape") { return; }
+      if (event.key !== "Escape" || drawerOpen) { return; }
       var open = menus.filter(function (menu) { return menu.open; })[0];
-      var closing = open || (phoneMenu && phoneMenu.open ? phoneMenu : null);
-      if (!closing) { return; }
-      closing.open = false;
-      closing.querySelector("summary").focus();
+      if (!open) { return; }
+      open.open = false;
+      open.querySelector("summary").focus();
     });
 
     document.addEventListener("click", function (event) {

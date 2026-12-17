@@ -88,7 +88,7 @@ disclosures and open without it. It stores nothing: a chosen group is kept only 
 (<code>#q=dilithium</code>, for example), so a search can be linked or bookmarked. Typed words stay in the address bar
 only: the part after the <code>#</code> is never sent in a request, so this site's host never receives them and they
 appear in no log.</li>
-<li><code>theme.js</code> adds the theme menu at the top of each page.</li>
+<li><code>theme.js</code> adds the theme menu to the site menu on each page.</li>
 </ul>
 <h2 id="theme">The theme menu</h2>
 <p>The site follows your system's light or dark setting by default, and then stores nothing. If you pick Light or

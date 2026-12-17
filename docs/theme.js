@@ -2,7 +2,8 @@
  * Auto, the default, follows the system setting through prefers-color-scheme and stores nothing.
  * Choosing Light or Dark keeps that one word in the browser's local storage under the key "pq-theme", so the next
  * page opens in the same theme; choosing Auto again deletes the key. Nothing else is stored and nothing is sent.
- * Loaded in <head> without defer, so the saved theme applies before the page is drawn. */
+ * Loaded in <head> without defer, so the saved theme applies before the page is drawn.
+ * The menu itself is added to the site menu's list, not to the brand line (log D212). */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -23,8 +24,19 @@
     } catch (ignored) { /* storage refused: the choice lasts for this page only */ }
   }
 
+  /* The row the switch is added to: the last item of the site menu's list, so the menu holds it and the brand line
+   * keeps its width (log D212). A page whose header has no menu list falls back to the brand line. */
+  function switchRow() {
+    var items = document.querySelector(".site-nav .nav-items");
+    if (!items) { return document.querySelector(".brand-line"); }
+    var row = document.createElement("li");
+    row.className = "nav-item nav-theme";
+    items.appendChild(row);
+    return row;
+  }
+
   function setUpMenu() {
-    var line = document.querySelector(".brand-line");
+    var line = switchRow();
     if (!line) { return; }
     var box = document.createElement("div");
     box.className = "theme-switch";

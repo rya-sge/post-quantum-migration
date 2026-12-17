@@ -416,7 +416,7 @@ def contents_list(body: str, ctx: PageContext, site: Site) -> str:
 def _ids_the_template_writes(site: Site) -> set[str]:
     """The ids that live outside a page's body, so a heading never takes one of them."""
     menus = section_menus(site) + [LEARN_MENU, ABOUT_MENU]
-    return {"main"} | {f"nav-{menu.menu_id}" for menu in menus}
+    return {"main", PHONE_DRAWER_ID} | {f"nav-{menu.menu_id}" for menu in menus}
 
 
 # --- layout ----------------------------------------------------------------------------------
@@ -470,6 +470,9 @@ ABOUT_MENU = HeaderMenu("about", "About", (
 STATUS_PAGE_LINK = ("index.html", "Status")
 SEARCH_PAGE_LINK = ("search.html", "Search")
 PHONE_MENU_LABEL = "Menu"  # the one disclosure the whole bar folds into below the phone breakpoint (pq-plan73#D61)
+PHONE_DRAWER_ID = "site-menu"  # what the "Menu" button's `popovertarget` names (log D212, pq-plan74#D-74-12)
+PHONE_DRAWER_CLOSE_LABEL = "Close the menu"
+SEARCH_ITEM_CLASS = "nav-item-search"  # the bar's own Search link, which the drawer head replaces on a phone
 
 
 def section_menus(site: Site) -> list[HeaderMenu]:
@@ -491,10 +494,11 @@ def section_menus(site: Site) -> list[HeaderMenu]:
     return menus
 
 
-def _bar_link(target: str, label: str, ctx: PageContext) -> str:
-    """A link that sits in the bar itself, not in a menu."""
+def _bar_link(target: str, label: str, ctx: PageContext, item_class: str = "") -> str:
+    """A link that sits in the bar itself, not in a menu. `item_class` marks the one the phone drawer replaces."""
     current = ' aria-current="page"' if target == ctx.path else ""
-    return f'<li class="nav-item"><a href="{ctx.link(target)}"{current}>{esc(label)}</a></li>'
+    classes = " ".join(name for name in ("nav-item", item_class) if name)
+    return f'<li class="{esc(classes)}"><a href="{ctx.link(target)}"{current}>{esc(label)}</a></li>'
 
 
 def _menu_tab(menu: HeaderMenu, ctx: PageContext) -> str:
@@ -515,19 +519,43 @@ def _panel_link(link: HeaderMenuLink, ctx: PageContext) -> str:
     return f'<li><a href="{ctx.link(link.target)}"{current}>{esc(link.label)}</a>{line}</li>'
 
 
+def _phone_drawer_head(ctx: PageContext) -> str:
+    """The first row inside the drawer: Search, then the button that closes it (log D212).
+
+    Search leads the drawer because a reader who opens the menu to look something up should not scroll past every
+    section to reach it; the bar's own Search link, last as pq-plan73#D59 placed it, is hidden at that width.
+    The close button exists because a drawer that fills the screen leaves no outside to click: without it a reader
+    with no keyboard could only leave by following a link."""
+    search_target, search_label = SEARCH_PAGE_LINK
+    current = ' aria-current="page"' if search_target == ctx.path else ""
+    return (
+        '<div class="nav-drawer-head">'
+        f'<a class="nav-drawer-search" href="{ctx.link(search_target)}"{current}>{esc(search_label)}</a>'
+        f'<button type="button" class="nav-close" popovertarget="{PHONE_DRAWER_ID}" popovertargetaction="hide"'
+        f' aria-label="{esc(PHONE_DRAWER_CLOSE_LABEL)}">Close</button>'
+        "</div>"
+    )
+
+
 def header_nav(site: Site, ctx: PageContext) -> str:
-    """The whole header bar. It is wrapped in one `<details>` labelled "Menu": below the phone breakpoint that is a
-    real disclosure (pq-plan73#D61), and from it up the stylesheet hides the summary and shows the content."""
+    """The whole header bar. Below the phone breakpoint it is a drawer: the "Menu" button opens the popover that
+    holds it, over the page (log D212, from pq-plan74#D-74-12, replacing the `<details>` fold of pq-plan73#D61).
+    From the breakpoint up the stylesheet lays the same element out in the flow and hides the button.
+
+    The popover is the primitive D93 already brought into this site for the "?" help, so Escape, the click outside
+    and the focus returning to the button all come from the browser; `site.js` adds no behaviour for the drawer."""
     items = [_bar_link(*STATUS_PAGE_LINK, ctx)]
     items += [_menu_tab(menu, ctx) for menu in section_menus(site)]
     items += [_bar_link(target, label, ctx) for target, label in STATUS_LINKS_OUTSIDE_SECTIONS]
     items += [_menu_tab(menu, ctx) for menu in (LEARN_MENU, ABOUT_MENU)]
-    items.append(_bar_link(*SEARCH_PAGE_LINK, ctx))
+    items.append(_bar_link(*SEARCH_PAGE_LINK, ctx, item_class=SEARCH_ITEM_CLASS))
     return (
         '<nav class="site-nav" aria-label="Site">'
-        f'<details class="nav-fold"><summary class="nav-fold-tab">{esc(PHONE_MENU_LABEL)}</summary>'
+        f'<button type="button" class="nav-fold-tab" popovertarget="{PHONE_DRAWER_ID}">{esc(PHONE_MENU_LABEL)}</button>'
+        f'<div popover id="{PHONE_DRAWER_ID}" class="nav-fold">'
+        f'{_phone_drawer_head(ctx)}'
         f'<ul class="nav-items">{"".join(items)}</ul>'
-        "</details></nav>"
+        "</div></nav>"
     )
 
 

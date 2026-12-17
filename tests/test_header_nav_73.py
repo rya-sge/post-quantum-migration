@@ -31,23 +31,30 @@ from pathlib import Path
 from pqsite import sitedata
 from pqsite.render import PAGES
 from pqsite.render.base import (
-    ABOUT_MENU, LEARN_MENU, PHONE_MENU_LABEL, SEARCH_PAGE_LINK, STATUS_LINKS_OUTSIDE_SECTIONS, STATUS_PAGE_LINK,
-    section_menus,
+    ABOUT_MENU, LEARN_MENU, PHONE_DRAWER_ID, PHONE_MENU_LABEL, SEARCH_ITEM_CLASS, SEARCH_PAGE_LINK,
+    STATUS_LINKS_OUTSIDE_SECTIONS, STATUS_PAGE_LINK, section_menus,
 )
 from pqsite.sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, MENU_PAGES_IN_SECTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_SCRIPT = ROOT / "static" / "site.js"
+THEME_SCRIPT = ROOT / "static" / "theme.js"
 STYLESHEET = ROOT / "static" / "style.css"
 # pq-plan73#D61: below this width the whole bar is one "Menu" disclosure, above it the summary is hidden. The
 # stylesheet writes the two sides as `max-width: 40rem` and `min-width: 40.0625rem` (one device pixel apart).
 PHONE_BREAKPOINT_ABOVE = "40.0625rem"
 
 NAV = re.compile(r'<nav class="site-nav" aria-label="Site">(.*?)</nav>', re.S)
-PHONE_FOLD = re.compile(
-    r'<details class="nav-fold"><summary class="nav-fold-tab">(?P<label>[^<]*)</summary>'
-    r'(?P<inside><ul class="nav-items">.*</ul>)</details>\Z', re.S)
+# The phone drawer of plan #74 (log D212): a "Menu" button whose `popovertarget` names the popover holding the bar,
+# in place of the `<details>` fold pq-plan73#D61 shipped. `head` is the drawer's own first row, Search then Close.
+PHONE_DRAWER = re.compile(
+    r'<button type="button" class="nav-fold-tab" popovertarget="(?P<target>[^"]*)">(?P<label>[^<]*)</button>'
+    r'<div popover id="(?P<drawer_id>[^"]*)" class="nav-fold">'
+    r'(?P<head><div class="nav-drawer-head">.*?</div>)'
+    r'(?P<inside><ul class="nav-items">.*</ul>)</div>\Z', re.S)
 NAV_ITEMS = re.compile(r'<ul class="nav-items">(.*)</ul>\Z', re.S)
+# An item's opening tag: "nav-item", and on the bar's own Search link the class that hides it inside the drawer.
+BAR_ITEM_START = re.compile(r'<li class="nav-item(?: [^"]*)?">')
 TAB = re.compile(
     r'<details class="nav-menu" id="nav-(?P<menu_id>[^"]+)">'
     r'<summary(?P<summary_attributes>[^>]*)>(?P<label>.*?)</summary>'
@@ -141,11 +148,11 @@ def header_of(page_path: str, page_html: str) -> str:
 def bar_items(page_path: str, page_html: str) -> list[BarItem]:
     """The bar's top-level items in order. Split on the item class rather than on `</li>`: a panel holds `<li>` of
     its own, so the item ends at the last `</li>` of its chunk."""
-    inside = PHONE_FOLD.match(header_of(page_path, page_html))
+    inside = PHONE_DRAWER.match(header_of(page_path, page_html))
     if inside is None:
-        raise AssertionError(f"{page_path}: the bar is not one 'Menu' fold around one list of items")
+        raise AssertionError(f"{page_path}: the bar is not one 'Menu' button and one drawer around one list of items")
     items_html = NAV_ITEMS.match(inside.group("inside")).group(1)
-    chunks = items_html.split('<li class="nav-item">')
+    chunks = BAR_ITEM_START.split(items_html)
     if chunks[0]:
         raise AssertionError(f"{page_path}: the item list starts with {chunks[0][:80]!r}, not with an item")
     return [BarItem(page_path, chunk[: chunk.rindex("</li>")]) for chunk in chunks[1:]]
@@ -468,54 +475,181 @@ class KeyboardOperationTest(RenderedSite):
         self.assertIn("setUpNavMenus();", source, "setUpNavMenus is never called")
 
 
-class PhoneMenuTest(RenderedSite):
-    """#D61: below about 40rem the whole bar is one "Menu" disclosure; from the breakpoint up the stylesheet hides
-    that summary and shows the content. The header is not sticky (log D150 stays)."""
+def css_block(sheet: str, opening: str) -> str:
+    """The text inside the at-rule block whose header is `opening`, braces counted so a nested block is kept."""
+    start = sheet.index(opening) + len(opening)
+    depth, at = 1, start
+    while depth:
+        depth += {"{": 1, "}": -1}.get(sheet[at], 0)
+        at += 1
+    return sheet[start:at - 1]
 
-    def test_one_menu_disclosure_wraps_the_whole_bar_on_every_page(self):
+
+def declarations_for(block: str, selector: str) -> list[str]:
+    """Every declaration list of the rules in `block` whose selector list names `selector` exactly.
+
+    The selector is matched as a whole entry of a comma-separated list, so `.nav-panel a` is never found by
+    looking for `.nav-panel`, and a rule that groups several rows is read for each of them."""
+    found = []
+    for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", block):
+        if any(part.strip() == selector for part in selectors.split(",")):
+            found.append(body)
+    return found
+
+
+class PhoneMenuTest(RenderedSite):
+    """The phone menu, rebuilt in plan #74 as a drawer (log D212, from pq-plan74#D-74-12).
+
+    **This replaces the `<details>`-fold tests of plan #73** (pq-plan73#D61). That fold expanded in the page flow,
+    its items wrapped like a sentence and its rows measured 16 to 22 px at 390 px, so the markup those tests
+    described is gone. Every promise they made is made again here, against the drawer, with nothing dropped:
+
+    - one "Menu" control wrapping the whole bar, on every page, labelled "Menu" -> `test_one_drawer_...`
+    - the menu starts closed, so a phone opens it                               -> `test_the_drawer_starts_closed...`
+    - from the breakpoint up the stylesheet lays the bar out as a bar           -> `test_the_stylesheet_lays_...`
+    - a focus ring on the "Menu" control and on the section tabs                -> `test_every_control_...`
+    - the header is not sticky                                                  -> `test_the_header_is_not_sticky`
+
+    and three the fold never made: the rows a reader taps are at least 44 px tall, Search leads the drawer, and
+    the drawer covers the page instead of pushing it down.
+
+    **What this file can and cannot see.** The suite runs no DOM, so the behaviour is asserted as the markup and
+    stylesheet contract that makes the browser's own popover behaviour apply - the button's `popovertarget`
+    naming the drawer, a bare `popover` attribute (so Escape and the click outside are the browser's), and the
+    declarations that give each row its height. The heights themselves are measured in a browser, at 390 x 844,
+    and reported with the task; `pwdock` is what sees them.
+    """
+
+    def test_one_drawer_holds_the_whole_bar_on_every_page(self):
         for page_path, page_html in self.pages.items():
             with self.subTest(page=page_path):
-                fold = PHONE_FOLD.match(header_of(page_path, page_html))
-                self.assertIsNotNone(fold, "the bar is not one fold around one list of items")
+                drawer = PHONE_DRAWER.match(header_of(page_path, page_html))
+                self.assertIsNotNone(drawer, "the bar is not one 'Menu' button and one drawer around one list")
                 # "One 'Menu' button" is the person's own word for it (#D61), so the word is written out here and
                 # not read from `PHONE_MENU_LABEL`: a test that reads the constant would accept any renaming.
-                self.assertEqual(fold.group("label"), "Menu")
+                self.assertEqual(drawer.group("label"), "Menu")
                 self.assertEqual(PHONE_MENU_LABEL, "Menu")
+                # The button has to name the drawer, or tapping "Menu" opens nothing.
+                self.assertEqual(drawer.group("target"), drawer.group("drawer_id"))
                 self.assertEqual(header_of(page_path, page_html).count('class="nav-fold"'), 1)
                 self.assertEqual(header_of(page_path, page_html).count('class="nav-items"'), 1)
 
-    def test_the_menu_fold_is_closed_so_a_phone_opens_it(self):
+    def test_the_drawer_starts_closed_and_is_an_auto_popover(self):
+        """A popover is closed until something opens it, and `popover` with no value is the auto kind: the browser
+        then answers Escape, the click outside and the focus going back to the button. `popover="manual"` would
+        give up all three and leave them to be written by hand."""
         bar = header_of("index.html", self.pages["index.html"])
-        self.assertIn('<details class="nav-fold">', bar)
-        self.assertNotIn('<details class="nav-fold" open', bar)
+        self.assertIn(f'<div popover id="{PHONE_DRAWER_ID}" class="nav-fold">', bar)
+        self.assertNotIn("popover=", bar.split('class="nav-items"')[0].replace("popovertarget=", ""))
 
-    def test_the_stylesheet_unfolds_the_bar_from_the_breakpoint_up(self):
-        """Above the phone breakpoint the "Menu" summary is hidden and the content always shown, so the bar reads
-        as a bar. A browser without `::details-content` keeps a working disclosure instead, which is why the rule
-        sits inside the `@supports`."""
+    def test_search_leads_the_drawer_and_the_bar_keeps_its_own_search_link(self):
+        """A reader who opens the menu to look something up reaches Search first, without scrolling past every
+        section; the bar's own Search link stays last, where pq-plan73#D59 put it, and the stylesheet shows one of
+        the two per width."""
+        for page_path, page_html in self.pages.items():
+            with self.subTest(page=page_path):
+                drawer = PHONE_DRAWER.match(header_of(page_path, page_html))
+                head = drawer.group("head")
+                self.assertIn('class="nav-drawer-search"', head)
+                self.assertIn(SEARCH_PAGE_LINK[1], head)
+                self.assertIn("popovertargetaction=\"hide\"", head, "the drawer has no way to close by tap")
+        # the bar's own Search link is still the last item, and carries the class the phone rules hide it by
+        items = bar_items("index.html", self.pages["index.html"])
+        self.assertEqual(items[-1].label, SEARCH_PAGE_LINK[1])
+        self.assertIn(SEARCH_ITEM_CLASS, header_of("index.html", self.pages["index.html"]))
+
+    def test_the_theme_menu_is_mounted_in_the_bar_and_not_in_the_brand_line(self):
+        """pq-plan74 moves the theme menu off the header's brand line, where it cost width on every page, into the
+        menu's own list. theme.js is what mounts it, so the mount point is read there."""
+        script = THEME_SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('querySelector(".site-nav .nav-items")', script)
+        self.assertIn('"nav-item nav-theme"', script)
+        # the brand line stays only as the fallback for a header that has no menu list
+        self.assertLess(script.index('querySelector(".site-nav .nav-items")'), script.index('".brand-line"'))
+
+    def test_the_stylesheet_lays_the_bar_out_as_a_bar_from_the_breakpoint_up(self):
+        """Above the phone breakpoint the drawer is not a drawer: the same element lays out in the flow and the
+        "Menu" button and the drawer's head are hidden. A closed popover is `display: none` in the browser's own
+        sheet, so the rule has to put the display back."""
         sheet = STYLESHEET.read_text(encoding="utf-8")
-        rule = re.search(
-            r"@media \(min-width: " + re.escape(PHONE_BREAKPOINT_ABOVE) + r"\) \{\s*"
-            r"@supports selector\(::details-content\) \{(?P<inside>.*?)\}\s*\}", sheet, re.S)
-        self.assertIsNotNone(rule, f"no min-width {PHONE_BREAKPOINT_ABOVE} rule guarded by @supports ::details-content")
-        inside = rule.group("inside")
-        self.assertIn(".nav-fold::details-content", inside)
-        self.assertIn("content-visibility: visible", inside)
-        self.assertIn(".nav-fold > .nav-fold-tab", inside)
-        self.assertIn("display: none", inside)
+        block = css_block(sheet, f"@media (min-width: {PHONE_BREAKPOINT_ABOVE}) {{")
+        self.assertIn(".nav-fold:not(:popover-open)", block)
+        self.assertIn("display: block", block)
+        self.assertIn("position: static", block)
+        for hidden in (".nav-fold-tab", ".nav-drawer-head", ".nav-theme"):
+            self.assertTrue(any("display: none" in body for body in declarations_for(block, hidden)),
+                            f"{hidden} is still shown above the breakpoint")
 
-    def test_the_menu_tab_and_the_section_tabs_show_a_focus_ring(self):
+    def test_the_theme_menu_is_a_phone_row_and_never_reaches_the_wide_bar(self):
+        """The move was taken for the 390 px header, where width is scarce, and declined for the wide one, where it
+        cost 29 px of header height and the run's only layout shift. The row stays in the list at every width, so
+        the script adding it moves nothing a reader of a wide screen can see."""
+        sheet = STYLESHEET.read_text(encoding="utf-8")
+        above = css_block(sheet, f"@media (min-width: {PHONE_BREAKPOINT_ABOVE}) {{")
+        self.assertTrue(any("display: none" in body for body in declarations_for(above, ".nav-theme")),
+                        "the theme row reaches the wide bar, where it costs header height for no gain")
+        phone = css_block(sheet, "@media (max-width: 40rem) {")
+        self.assertTrue(declarations_for(phone, ".nav-theme"), "the theme row has no rule in the phone block")
+        # and it is never pushed to the end of a wide bar's row, which is what made the bar wrap
+        self.assertNotRegex(sheet, r"\.nav-theme\s*\{[^}]*margin-left:\s*auto")
+
+    def test_a_browser_without_the_popover_api_hides_the_controls_that_would_do_nothing(self):
+        """D93 brought the Popover API into this site with a fallback beside it. Where the API is missing the
+        attribute is inert, so the drawer is an ordinary block that is always shown and the whole bar reads as a
+        list; the two buttons that could then open and close nothing are hidden instead of lying."""
+        sheet = STYLESHEET.read_text(encoding="utf-8")
+        block = css_block(sheet, "@supports not selector(:popover-open) {")
+        for hidden in (".nav-fold-tab", ".nav-close"):
+            self.assertTrue(any("display: none" in body for body in declarations_for(block, hidden)),
+                            f"{hidden} does nothing without the Popover API and is still shown")
+
+    def test_every_row_a_reader_taps_is_at_least_44_px_tall_on_a_phone(self):
+        """WCAG 2.2 asks 24 px for a target (2.5.8, AA) and 44 for the larger one (2.5.5, AAA); plan #74 asks 44.
+        At 390 px the rows measured 16 px (the bar's own links), 22 (a group's row) and 24 (a panel link), so
+        every one of them is named here. A row dropped from the phone block, or shrunk, fails this test.
+
+        The group's row is looked up under both names because the desktop task renames `<summary>` to a button in
+        the same plan; it is the row that must keep its height, not the element the markup happens to use."""
+        sheet = STYLESHEET.read_text(encoding="utf-8")
+        block = css_block(sheet, "@media (max-width: 40rem) {")
+        rows = (".nav-items > .nav-item > a", ".nav-panel a", ".nav-drawer-search", ".nav-close",
+                ".nav-fold-tab", ".theme-switch select")
+        for selector in rows:
+            with self.subTest(row=selector):
+                bodies = declarations_for(block, selector)
+                self.assertTrue(bodies, f"{selector} has no rule in the phone block")
+                self.assertTrue(any("min-height: 44px" in body for body in bodies),
+                                f"{selector} does not declare min-height: 44px")
+        group_row = [name for name in (".nav-menu > summary", ".nav-tab")
+                     if any("min-height: 44px" in body for body in declarations_for(block, name))]
+        self.assertTrue(group_row, "a group's own row declares min-height: 44px under neither name")
+
+    def test_the_open_drawer_covers_the_page_instead_of_pushing_it_down(self):
+        """The defect the drawer replaces: a `<details>` fold expands in the flow, so opening the menu moved the
+        page under it. A popover fixed to the viewport cannot, whatever it holds — which is also what lets a group
+        inside it expand without anything a reader can see moving."""
+        sheet = STYLESHEET.read_text(encoding="utf-8")
+        block = css_block(sheet, "@media (max-width: 40rem) {")
+        bodies = declarations_for(block, ".nav-fold:popover-open")
+        self.assertTrue(bodies, "the open drawer has no rule in the phone block")
+        self.assertIn("position: fixed", bodies[0])
+        self.assertIn("inset: 0", bodies[0])
+
+    def test_every_control_of_the_menu_shows_a_focus_ring(self):
         """A keyboard reader has to see where the focus is; the browser's own ring is removed by no rule here."""
         sheet = STYLESHEET.read_text(encoding="utf-8")
-        for selector in (".nav-fold-tab:focus-visible", ".nav-menu > summary:focus-visible"):
+        for selector in (".nav-fold-tab:focus-visible", ".nav-menu > summary:focus-visible",
+                         ".nav-close:focus-visible"):
             with self.subTest(selector=selector):
                 rule = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", sheet)
                 self.assertIsNotNone(rule, f"{selector} has no rule")
                 self.assertIn("outline", rule.group(1))
-        self.assertNotRegex(sheet, r"\.(nav-fold-tab|nav-menu > summary)[^{]*\{[^}]*outline:\s*none")
+        self.assertNotRegex(sheet, r"\.(nav-fold-tab|nav-close|nav-menu > summary)[^{]*\{[^}]*outline:\s*none")
 
     def test_the_header_is_not_sticky(self):
-        """log D150: an open panel pushes the page down instead of covering it, which needs a header that scrolls."""
+        """log D150: on a wide screen an open panel is still part of the header's own flow, which needs a header
+        that scrolls. The phone drawer is fixed to the viewport, but it is not the header: the rule below reads
+        the `.site-header` rules alone."""
         sheet = STYLESHEET.read_text(encoding="utf-8")
         for rule in re.findall(r"\.site-header[^{]*\{([^}]*)\}", sheet):
             self.assertNotIn("position: sticky", rule)
