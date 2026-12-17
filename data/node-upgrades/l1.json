@@ -7,7 +7,7 @@
     "network": "testnet",
     "date": "2026-12-15",
     "status": "activated",
-    "refs": ["NL-017"]
+    "refs": ["NL-019"]
   },
   {
     "chain": "canton",
@@ -17,7 +17,7 @@
     "network": "mainnet",
     "date": "2026-12-08",
     "status": "released",
-    "refs": ["NL-018", "NL-017"]
+    "refs": ["NL-018", "NL-019"]
   },
   {
     "chain": "zcash",
