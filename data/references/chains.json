@@ -3751,5 +3751,14 @@
     "url": "https://zipreader.org/upgrades/nu8/",
     "kind": "third-party",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "CH-916",
+    "title": "Post-quantum transaction signing on mainnet moves from March to February 2027 (on X)",
+    "publisher": "Anza (@anza_xyz)",
+    "date": "2026-12-17",
+    "url": "https://x.com/anza_xyz/status/2133605137499496705",
+    "kind": "x",
+    "accessed": "2026-12-17"
   }
 ]

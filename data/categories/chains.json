@@ -3,7 +3,7 @@
   "title": "Blockchains",
   "nav_line": "What each chain has published on its account and consensus signatures.",
   "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "layers": [
     "accounts",
     "consensus"
@@ -588,9 +588,9 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Phase 1, securing assets, by 31 Mar 2027 [[CH-016]] [[CH-860]]: a PQ Key Registry for all wallets, keeping the same address [[CH-016]]. Separately, [[std:simd-0759]], proposed by Blueshift and Anza, would let {{ml-dsa|ML-DSA-44}} signers sign transactions and pay fees from new addresses that users move funds to [[CH-860]] [[CH-862]]. Post-quantum test clusters (Anza, Firedancer) run privately since October [[CH-017]]",
-          "short": "Phase 1 by 31 Mar 2027: PQ Key Registry for all wallets; SIMD-0759 proposes post-quantum fee payers at new addresses",
-          "refs": ["CH-016", "CH-860", "CH-862", "CH-017"]
+          "text": "Phase 1, securing assets, by Feb 2027, brought forward from 31 Mar 2027 [[CH-916]]: a PQ Key Registry for all wallets, keeping the same address [[CH-016]]. Separately, [[std:simd-0759]], proposed by Blueshift and Anza, would let {{ml-dsa|ML-DSA-44}} signers sign transactions and pay fees from new addresses that users move funds to [[CH-860]] [[CH-862]]. Anza names ML-DSA-44 as the first scheme for post-quantum signatures in Feb 2027 [[CH-916]]. Post-quantum test clusters (Anza, Firedancer) run privately since October [[CH-017]]",
+          "short": "Phase 1 brought forward to Feb 2027 from 31 Mar: PQ Key Registry for all wallets, ML-DSA-44 first",
+          "refs": ["CH-916", "CH-016", "CH-860", "CH-862", "CH-017"]
         },
         "consensus": {
           "level": "planned",
@@ -611,17 +611,17 @@
       ],
       "params": "Falcon-512, ML-DSA-44 and SLH-DSA-128s in Solana's scheme comparison (recovery keys under several post-quantum schemes); Ax (hash-based, XMSS-like) for votes and Falcon-512 for transactions, blocks and gossip in Anza's prototype; ML-KEM for validator links; ML-DSA-44 for typed signers in SIMD-0759 (proposed)",
       "milestone": {
-        "text": "31 Mar 2027: phase 1 (assets); end 2027: phase 2 (Quantumglow consensus upgrade) [[CH-016]] [[CH-860]]",
-        "date": "2027-03-31",
-        "refs": ["CH-016", "CH-860"]
+        "text": "Feb 2027: phase 1 (assets), brought forward from 31 Mar 2027 [[CH-916]]; end 2027: phase 2 (Quantumglow consensus upgrade) [[CH-016]] [[CH-860]]",
+        "date": "2027-02",
+        "refs": ["CH-916", "CH-016", "CH-860"]
       },
       "path": [
         {
-          "text": "PQ Key Registry, a native program: wallets pre-register recovery keys under several post-quantum signature schemes and keep their address; asset security is targeted for 31 Mar 2027 [[CH-016]] [[CH-017]]. The registered keys are a fallback: accounts keep signing with {{eddsa|Ed25519}}, and the registered keys take over only when the chain stops accepting Ed25519 after a break [[CH-017]]. Anza says a registration is authorised by the wallet's current signature and can be replaced or removed at any time, so it counts only if made before a break; it does not say when registrations stop counting [[CH-017]].",
+          "text": "PQ Key Registry, a native program: wallets pre-register recovery keys under several post-quantum signature schemes and keep their address; asset security is targeted for Feb 2027, brought forward from 31 Mar 2027 [[CH-916]] [[CH-016]] [[CH-017]]. The registered keys are a fallback: accounts keep signing with {{eddsa|Ed25519}}, and the registered keys take over only when the chain stops accepting Ed25519 after a break [[CH-017]]. Anza says a registration is authorised by the wallet's current signature and can be replaced or removed at any time, so it counts only if made before a break; it does not say when registrations stop counting [[CH-017]].",
           "layer": "accounts",
           "level": "planned",
-          "date": "2027-03",
-          "refs": ["CH-016", "CH-017"]
+          "date": "2027-02",
+          "refs": ["CH-916", "CH-016", "CH-017"]
         },
         {
           "text": "A Keccak-p1600 syscall, proposed as a Solana improvement document, which Solana says halves the cost of checking post-quantum signatures in on-chain programs, in Q1 2027 [[CH-016]]",
@@ -675,6 +675,10 @@
         {
           "text": "Update of 14 Dec 2026: targets unchanged (assets by 31 Mar 2027, the Quantumglow consensus upgrade by end 2027). Three new proposals: [[std:simd-0759]], [[std:simd-0742]] and [[std:simd-0714]] [[CH-860]] [[CH-861]]",
           "refs": ["CH-860", "CH-861"]
+        },
+        {
+          "text": "Update of 17 Dec 2026 (on X): Anza says the timeline for post-quantum transaction signing on mainnet moves from March to Feb 2027, superseding the 14 Dec update above: 8,192-byte transactions ([[std:simd-0742]]) in Jan, then 12 kB transactions, post-quantum signatures starting with {{ml-dsa|ML-DSA-44}}, and post-quantum finality and consensus safety, the last three all in Feb [[CH-916]]. Anza names a further proposal for that last step, which this site has not read and does not identify here [[CH-916]]. [[std:simd-0742]], the one proposal the announcement names that this site holds, is still marked Draft and has no feature key assigned, so a January mainnet date rests on a proposal that is not yet accepted",
+          "refs": ["CH-916"]
         },
         {
           "text": "Solana says post-quantum signing already powers swaps, transfers and app upgrades on devnet, and links one devnet transaction as \"PQ DeFi\" [[CH-860]]. That signing is checked by application programs; native post-quantum transaction signers are only proposed, in [[std:simd-0759]] [[CH-862]]",
@@ -737,7 +741,7 @@
           "refs": ["CH-016"]
         }
       ],
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-17"
     },
     {
       "id": "sui",
