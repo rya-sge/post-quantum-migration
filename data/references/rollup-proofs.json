@@ -421,5 +421,23 @@
     "url": "https://github.com/risc0/risc0/blob/6b4b78dca096e7689b38faebec56f19c48afdf29/groth16_proof/groth16/verifier.sol#L25-L27",
     "kind": "code",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "RP-048",
+    "title": "Euclid upgrade: \"In the Euclid upgrade we are deprecating our halo2 circuits in favor of a new prover built on top of OpenVM\"",
+    "publisher": "Scroll (documentation)",
+    "date": "",
+    "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/overview/scroll-upgrades/euclid-upgrade.mdx#L39",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "RP-049",
+    "title": "zkvm-prover chunk circuit: an OpenVM FRI configuration (log_blowup 1, 100 queries); the aggregated proof is \"carried by babybear fields\"",
+    "publisher": "Scroll (GitHub)",
+    "date": "",
+    "url": "https://github.com/scroll-tech/zkvm-prover/blob/bf887150bb671af9b17dd53e92b7f2bbf01ec745/crates/circuits/chunk-circuit/openvm.toml",
+    "kind": "code",
+    "accessed": "2026-12-17"
   }
 ]

@@ -167,9 +167,9 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published by Scroll; its proofs are verified on Ethereum by a PLONK (halo2) verifier over {{bn254}} [[RP-013]] [[RP-014]]. Its OpenVM prover is FRI-STARK based over BabyBear, so most of the proving is already hash-based; the elliptic curve is in the final halo2/KZG wrapper (searched 2026-12-09)",
-          "refs": ["RP-013", "RP-014"],
-          "short": "No post-quantum plan published; the OpenVM prover is mostly hash-based, but the final wrapper and the on-chain verifier use BN254"
+          "text": "No post-quantum plan published by Scroll; the last on-chain step is a PLONK (halo2) verifier over {{bn254}} [[RP-013]] [[RP-014]]. That describes the wrapper, not the prover: Scroll deprecated its halo2 circuits at the Euclid upgrade for a prover built on OpenVM [[RP-048]], whose chunk, batch and bundle circuits are FRI-based over BabyBear, so most of the proving is already hash-based and the elliptic curve is in the final aggregation only [[RP-049]] (searched 2026-12-17)",
+          "refs": ["RP-013", "RP-014", "RP-048", "RP-049"],
+          "short": "No post-quantum plan; the OpenVM prover is FRI-based over BabyBear, and {{bn254}} is in the final wrapper only"
         }
       },
       "schemes": [],
@@ -181,7 +181,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-17",
       "rollup_stage": {
         "stage": 0,
         "label": "Full training wheels",
