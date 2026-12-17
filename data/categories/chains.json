@@ -1468,9 +1468,9 @@
       ],
       "params": "Bonsai (hash-based, ZIP 274); ZIP 2005 quantum recoverability",
       "milestone": {
-        "text": "17 Dec 2026: the chain passed NU8's Mainnet activation height of 3,685,000; no announcement of the activation found when checked [[CH-906]]",
+        "text": "17 Dec 2026: the chain passed NU8's Mainnet activation height of 3,685,000, and Zcash announced the same day that the upgrade had successfully activated on Mainnet [[CH-906]] [[CH-914]]",
         "date": "2026-12-17",
-        "refs": ["CH-906", "CH-165"]
+        "refs": ["CH-906", "CH-165", "CH-914"]
       },
       "details": [
         {

@@ -178,5 +178,14 @@
     "url": "https://sv-cal.canton.foundation/",
     "kind": "official",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "NL-021",
+    "title": "Zcash Network Upgrade 8 has successfully activated on mainnet (the project's own announcement)",
+    "publisher": "Zcash (@Zcash)",
+    "date": "2026-12-17",
+    "url": "https://x.com/Zcash/status/2133409720325042643",
+    "kind": "x",
+    "accessed": "2026-12-17"
   }
 ]

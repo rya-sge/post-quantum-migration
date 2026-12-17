@@ -29,14 +29,15 @@
     "chain": "zcash",
     "client": "Zebra",
     "version": "8.0.0",
-    "enables": "Activates NU8 at block 3,685,000, adding post-quantum transparent payments secured by the hash-based Bonsai signature scheme (ZIP 273, ZIP 274) and v7 transactions, and closing the Sapling pool to new value. The height is fixed and the date is the client's estimate of when the chain reaches it; on 17 Dec 2026 the mainnet chain stood at block 3,685,471, past that height, with no announcement of the activation published when this was checked. ZIP 273 and ZIP 274 are both drafts, and ZIP 274 says an external audit of the scheme is in progress and that deployment depends on its outcome.",
+    "enables": "Activates NU8 at block 3,685,000, adding post-quantum transparent payments secured by the hash-based Bonsai signature scheme (ZIP 273, ZIP 274) and v7 transactions, and closing the Sapling pool to new value. The height is fixed and the date is the client's estimate of when the chain reaches it; on 17 Dec 2026 the mainnet chain stood at block 3,685,471, past that height, and Zcash announced the same day that the upgrade had successfully activated on Mainnet [[NL-021]]. ZIP 273 and ZIP 274 are both drafts, and ZIP 274 says an external audit of the scheme is in progress and that deployment depends on its outcome.",
     "network": "mainnet",
     "date": "2026-12-17",
     "status": "activated",
     "refs": [
       "NL-006",
       "NL-007",
-      "NL-016"
+      "NL-016",
+      "NL-021"
     ]
   },
   {
@@ -49,7 +50,8 @@
     "status": "released",
     "refs": [
       "NL-006",
-      "NL-007"
+      "NL-007",
+      "NL-021"
     ]
   },
   {

@@ -14,6 +14,7 @@ Already asserted elsewhere, and reused rather than repeated here:
 from __future__ import annotations
 
 import copy
+import json
 import re
 import unittest
 
@@ -29,6 +30,13 @@ GAPS = 17  # plan #73 R12: the dormant and exposed coins gap
 # A GitHub file or folder link: github.com/<owner>/<repo>/(blob|tree)/<ref>/...
 GITHUB_LINK = re.compile(r"^https://github\.com/[^/]+/[^/]+/(?:blob|tree)/([^/?#]+)")
 COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
+
+# V1-11: a dated "we found nothing" claim, and the announcement that would retire it.
+ABSENCE_CLAIM = re.compile(r"no announcement of the activation[a-z ]*(?:found|published)[a-z ]*")
+# The announcement's own reference ids, not a sentence: the first version of this rule keyed on the wording
+# the fix happened to use ("had successfully activated") and so missed the real defect, where the corrected
+# field said "has". A reference id survives any rewrite of the prose around it.
+ANNOUNCED = re.compile(r"CH-914|NL-021")
 
 Violations = list[str]
 
@@ -96,6 +104,27 @@ def pinned_code_links(files: dict[str, list[dict]]) -> tuple[int, Violations]:
 
 
 # --- tests -------------------------------------------------------------------------------------
+
+
+def contradicted_absence_claims(files: dict[str, list[dict]]) -> tuple[int, Violations]:
+    """A field saying no announcement was found, in a row that cites one (validator V1-11).
+
+    The Zcash activation was announced by the project while three of the site's fields said no announcement
+    had been found. Only the layer text was corrected, so chains, index, timeline and Node upgrades
+    contradicted each other, and the decision log recorded a removal the data had not received. A claim that a
+    search found nothing is a dated statement about the search, so it has to go when the thing is found -- in
+    every field that carries it, not the one being edited. This reads the data as text: any file whose words
+    deny an announcement while a sibling field of the same file announces it is a contradiction.
+    """
+    checked = 0
+    violations: Violations = []
+    for name, blob in files.items():
+        text = json.dumps(blob, ensure_ascii=False)
+        checked += 1
+        denies = ABSENCE_CLAIM.findall(text)
+        if denies and ANNOUNCED.search(text):
+            violations.append(f"{name}: says {denies[0]!r} while the same file cites the announcement")
+    return checked, violations
 
 
 class RuleCase(unittest.TestCase):
@@ -178,3 +207,14 @@ class PinnedCodeLinkTest(RuleCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ContradictedAbsenceTest(RuleCase):
+    def test_no_file_denies_an_announcement_it_also_cites(self):
+        self.assertRuleHolds(contradicted_absence_claims(
+            {**category_files(), "node-upgrades/l1.json": read_json("node-upgrades/l1.json")}))
+
+    def test_the_rule_catches_the_v1_11_shape(self):
+        broken = {"chains.json": {"entries": [{"layers": {"accounts": {
+            "text": "Zcash announced it activated [[CH-914]]"}},
+            "milestone": {"text": "the chain passed the height; no announcement of the activation found when checked"}}]}}
+        self.assertRuleFails(contradicted_absence_claims(broken), "while the same file cites the announcement")
