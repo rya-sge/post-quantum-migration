@@ -27,6 +27,7 @@ Each entry says who decided:
   - [D127 — Five Guidance rows: Singapore, China, US federal, international (2026-12-14)](#d127--five-guidance-rows-singapore-china-us-federal-international-2026-12-14)
   - [D128 — New bridge families: Bitcoin, committee, IBC and zk-rollup bridges (2026-12-14)](#d128--new-bridge-families-bitcoin-committee-ibc-and-zk-rollup-bridges-2026-12-14)
   - [D174 — Terms of use page, licences and the "Glossary" name (2026-12-15)](#d174--terms-of-use-page-licences-and-the-glossary-name-2026-12-15)
+  - [D191 — A proposal whose post-quantum part is unspecified is not given a row (2026-12-17)](#d191--a-proposal-whose-post-quantum-part-is-unspecified-is-not-given-a-row-2026-12-17)
 - [Levels and criteria](#levels-and-criteria)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
@@ -59,6 +60,7 @@ Each entry says who decided:
   - [D171 — Solana stays planned after its 14 December update (2026-12-15)](#d171--solana-stays-planned-after-its-14-december-update-2026-12-15)
   - [D172 — Arc, Circle and CCTP keep their levels after Circle's 14 December targets (2026-12-15)](#d172--arc-circle-and-cctp-keep-their-levels-after-circles-14-december-targets-2026-12-15)
   - [D175 — "Ready for users": a cited checklist beside the level (2026-12-15)](#d175--ready-for-users-a-cited-checklist-beside-the-level-2026-12-15)
+  - [D188 — A stronger classical curve is never shown as post-quantum progress (2026-12-17)](#d188--a-stronger-classical-curve-is-never-shown-as-post-quantum-progress-2026-12-17)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -88,6 +90,7 @@ Each entry says who decided:
   - [D173 — Circle's whitepaper cited from the PDF itself (2026-12-15)](#d173--circles-whitepaper-cited-from-the-pdf-itself-2026-12-15)
   - [D176 — A dated strip of standards on the Algorithms page (2026-12-15)](#d176--a-dated-strip-of-standards-on-the-algorithms-page-2026-12-15)
   - [D177 — Two cryptography reviews in plan #72 (2026-12-15)](#d177--two-cryptography-reviews-in-plan-72-2026-12-15)
+  - [D189 — Where a source enumerates its own exposure, the row carries every item (2026-12-17)](#d189--where-a-source-enumerates-its-own-exposure-the-row-carries-every-item-2026-12-17)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -142,6 +145,7 @@ Each entry says who decided:
   - [D168 — Rows and fields left out in plan #71 (2026-12-15)](#d168--rows-and-fields-left-out-in-plan-71-2026-12-15)
   - [D178 — Four timeline topics, and busy months split by topic (2026-12-15)](#d178--four-timeline-topics-and-busy-months-split-by-topic-2026-12-15)
   - [D185 — Silence Laboratories' chain support at planned after its Canton demonstration (2026-12-15)](#d185--silence-laboratories-chain-support-at-planned-after-its-canton-demonstration-2026-12-15)
+  - [D190 — Exposure a project inherits from a component it does not control is named as such (2026-12-17)](#d190--exposure-a-project-inherits-from-a-component-it-does-not-control-is-named-as-such-2026-12-17)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
@@ -305,6 +309,13 @@ Each entry says who decided:
 - **Why:** the maintainer asked for a short terms section saying how to cite the site and its author, and for an MIT licence on the repository.
 - **Alternatives considered:** a section on the About page; a new page with the glossary name unchanged; MIT for everything; MIT for the code with the text reserved.
 - **Decided by:** the maintainer (licences, page, citation name); the page's five-part content and the list of places renamed were assistant defaults the maintainer accepted. Plan #72 D2–D5, D25.
+
+### D191 — A proposal whose post-quantum part is unspecified is not given a row (2026-12-17)
+
+- **Decision:** a published proposal earns an entry when its post-quantum content is specified, not when it is announced as a later stage. Until then it is recorded where it bears on an existing row, with its status stated exactly.
+- **Why:** a bundled Bitcoin soft-fork proposal of December 2026 specifies, in its first stage, a stronger classical curve, and defers its hash-based signatures to an unspecified second stage. Its drafts carry no assigned number and its pull request targets the proposers' own repository rather than Bitcoin's, so a row would have implied a standing the proposal does not yet have. It is relevant nonetheless, because it states that it replaces a proposal the site already covers.
+- **Alternatives considered:** a row at level "research", rejected because the first stage is not post-quantum at all and a row would place it on the wrong scale (see [D188](#d188--a-stronger-classical-curve-is-never-shown-as-post-quantum-progress-2026-12-17)).
+- **Decided by:** an assistant default applied in plan #73; awaiting the maintainer's confirmation.
 
 ## Levels and criteria
 
@@ -565,6 +576,13 @@ Each entry says who decided:
 - **Alternatives considered:** lenient criteria; a new table column; a separate section on the page.
 - **Decided by:** the maintainer (the strict criteria and the four rulings); "not needed" and the m count were assistant defaults the maintainer accepted. Plan #72 D17–D19.
 
+### D188 — A stronger classical curve is never shown as post-quantum progress (2026-12-17)
+
+- **Decision:** moving a curve-based component to a larger or stronger curve is recorded as classical hardening, never as movement on the post-quantum levels. Where a project announces such a move, the row says in terms that the step is classical, and the level does not change because of it.
+- **Why:** several projects answered the December 2026 BN254 advisory by migrating to BLS12-381, and one described that migration in the same breath as a 2027 post-quantum target. A reader scanning levels would otherwise read a classical repair as progress toward the thing this site tracks.
+- **Alternatives considered:** a separate "classical strength" column, rejected for now as a second scale competing with the levels (see [D44](#d44--one-scale-of-levels-not-two-2026-11-14) for why one scale is kept); and silence on classical moves, rejected because projects announce them as security news and a reader meets them anyway.
+- **Decided by:** an assistant default applied across the SP1, Scroll and Bitcoin entries in plan #73; awaiting the maintainer's confirmation.
+
 ## Sources and citations
 
 ### D82 — Every status cites a source (2026-12-09)
@@ -768,6 +786,13 @@ Each entry says who decided:
   - Left for the next plan: whether Quantus's "ML-DSA-65" is FIPS 204 or older Dilithium; no stored code settles it.
 - **Why:** the maintainer's standing rule that cryptographic claims go through the expert.
 - **Decided by:** assistant, under delegated authority. Plan #72 D23.
+
+### D189 — Where a source enumerates its own exposure, the row carries every item (2026-12-17)
+
+- **Decision:** when a project states how many places its own design is exposed, the row reports all of them or states plainly which it omits and why. A row may not quote the count and then describe a subset.
+- **Why:** the SP1 row quoted a statement that elliptic curves appear in "two places" and described only the on-chain wrapper, leaving the second — a curve inside the proof system's memory argument — unmentioned. That inverted the meaning: a reader concluded the core was hash-based and the single curve replaceable, when the proof's soundness rested on a discrete-log assumption as well. Found by the fourth expert review of plan #73.
+- **Alternatives considered:** keeping the shorter row and relying on the cited source for the remainder, rejected because the row's own sentence was then self-contradicting.
+- **Decided by:** an assistant default, applied in plan #73 after the review; awaiting the maintainer's confirmation.
 
 ## Data and categories
 
@@ -1150,6 +1175,13 @@ Each entry says who decided:
     - the expert's untested view that a threshold signature can be told apart from a single-signer one.
 - **Why:** the site's level rules, and the maintainer's rulings on the four open points.
 - **Decided by:** the maintainer, from the assistant's proposals after a cryptography review.
+
+### D190 — Exposure a project inherits from a component it does not control is named as such (2026-12-17)
+
+- **Decision:** where a row's cryptographic exposure comes from another project's component — a prover, a settlement layer, a signature scheme it builds on — the row names that dependency, so a reader can see that the row may change without the project publishing anything.
+- **Why:** three cases arrived together in plan #73. A rollup's only curve exposure lies in a prover it does not maintain, and that prover has published a migration; a payment layer and a client-side-validation protocol both rest on Bitcoin's signatures. Rows of this kind can go stale by inheritance, which the site had no way to show.
+- **Alternatives considered:** a dedicated column, deferred until more rows need it; and treating inherited exposure as the depended-on project's row only, rejected because a reader looking up the dependent project would see nothing.
+- **Decided by:** an assistant default applied in plan #73; awaiting the maintainer's confirmation.
 
 ## Design, accessibility and theme
 

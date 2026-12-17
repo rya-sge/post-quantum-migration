@@ -1449,7 +1449,7 @@
         "accounts": {
           "level": "partly-live",
           "text": "Ironwood recoverable pool live [[CH-050]]; NU8 (ZIP 280) activated on Mainnet at the fixed height 3,685,000, which the chain passed on 17 Dec 2026, adding post-quantum transparent addresses secured by the hash-based Bonsai signature scheme [[CH-163]] [[CH-164]] [[CH-165]] [[CH-906]]. Only transparent addresses are covered: the shielded pools keep their existing cryptography, and Sapling is closed to new value. ZIP 273 and ZIP 274 are both drafts, and ZIP 274 says an external audit of the scheme is in progress and that deployment depends on its outcome [[CH-164]].",
-          "short": "NU8 adds hash-based post-quantum transparent addresses, activated on Testnet; Mainnet height not yet set",
+          "short": "NU8 activated on Mainnet at height 3,685,000 (17 Dec 2026): hash-based post-quantum transparent addresses, transparent only",
           "refs": ["CH-050", "CH-163", "CH-164", "CH-165", "CH-906"]
         },
         "consensus": {

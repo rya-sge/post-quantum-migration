@@ -93,7 +93,7 @@
     "chain": "tron",
     "client": "java-tron (Nile)",
     "version": "GreatVoyage-Nile-v4.8.2-PQ1-build1",
-    "enables": "Adds Falcon-512 and {{ml-dsa|ML-DSA-44}} signing and verification for transactions, block headers and the peer handshake, five TVM {{precompile|precompiles}} and post-quantum witness keys, each scheme activated separately by committee proposal under the `VERSION_4_8_2_PQ1` hard fork ([[std:tip-899]]). TRON's core developers said on 21 October 2026 that Falcon-512 is activated on Nile and that ML-DSA-44 waits for the network to turn it on. TRON labels the first scheme `FN_DSA_512`, implemented through BouncyCastle; NIST has published no [[std:fips-206]], not even an initial public draft.",
+    "enables": "Adds Falcon-512 and {{ml-dsa|ML-DSA-44}} signing and verification for transactions, block headers and the peer handshake, five TVM {{precompile|precompiles}} and post-quantum witness keys, each scheme activated separately by committee proposal under the a dedicated hard-fork version (`VERSION_4_8_3_PQ1` in the client) hard fork ([[std:tip-899]]). TRON's core developers said on 21 October 2026 that Falcon-512 is activated on Nile and that ML-DSA-44 waits for the network to turn it on. TRON labels the first scheme `FN_DSA_512`, implemented through BouncyCastle; NIST has published no [[std:fips-206]], not even an initial public draft.",
     "network": "testnet",
     "date": "2026-06-30",
     "status": "released",

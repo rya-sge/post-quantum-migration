@@ -17,10 +17,7 @@
       "Why it matters here: the stage says who can upgrade the rollup and whether users can exit first.",
       "In ETHBEAT's Stages Framework, Stage 0 is a project \"fully controlled by few entities\" and Stage 2 one \"fully controlled by code\"; at Stage 1, \"upgrades initiated by entities outside of the Security Council are allowed if they provide at least a 7 days exit window\"; at Stage 2, users \"should be provided with at least 30 days to exit the system in case of unwanted upgrades\" [[RP-032]]."
     ],
-    "refs": [
-      "RP-031",
-      "RP-032"
-    ]
+    "refs": ["RP-031", "RP-032"]
   },
   "entries": [
     {
@@ -36,13 +33,7 @@
           "level": "partly-live",
           "text": "{{stark}} proofs rely on hash functions, not elliptic curves, so they are plausibly post-quantum: SHARP proves with S-two, verifies those proofs recursively in Cairo, and sends only the recursion root, proven with Stone, to the STARK verifier on Ethereum, with no {{snark}} wrapper [[RP-035]] [[RP-002]]. Its state tries are still hashed with Pedersen over the STARK curve [[RP-036]]. Pedersen's security rests on discrete logarithms between fixed points, so a quantum computer could find collisions and second preimages once, for every user, and forge state openings such as balance proofs. v0.14.1 moved compiled class hashes from Poseidon to Blake2s [[RP-037]], and StarkWare says v0.14.3 (8 Jul 2026) moved the OS config hash from Pedersen to BLAKE2; replacing Pedersen in the state tries and address derivation is planned for 2027 [[RP-003]].",
           "short": "{{stark}} proofs reach Ethereum without a {{snark}} wrapper, but state tries still use quantum-breakable Pedersen hashes; replacement planned for 2027.",
-          "refs": [
-            "RP-035",
-            "RP-002",
-            "RP-036",
-            "RP-037",
-            "RP-003"
-          ]
+          "refs": ["RP-035", "RP-002", "RP-036", "RP-037", "RP-003"]
         }
       },
       "schemes": [
@@ -53,23 +44,16 @@
       "milestone": {
         "text": "Targeting 2027: Pedersen to BLAKE2 for state commitment and address derivation [[RP-003]]",
         "date": "2027",
-        "refs": [
-          "RP-003"
-        ]
+        "refs": ["RP-003"]
       },
       "details": [
         {
           "text": "3 Dec 2026: StarkWare proposed a quantum-resistant, hash-based Starknet L1 with a testnet \"in 45 days\" [[RP-004]].",
-          "refs": [
-            "RP-004"
-          ]
+          "refs": ["RP-004"]
         },
         {
           "text": "StarkWare's roadmap (30 Jun 2026) calls Starknet's STARK proofs hash-based [[RP-003]]; the on-chain verifier is upgradeable through Proxy and CallProxy contracts, so its upgrade keys matter as much as the proof [[RP-038]].",
-          "refs": [
-            "RP-003",
-            "RP-038"
-          ]
+          "refs": ["RP-003", "RP-038"]
         }
       ],
       "as_of": "2026-12-13",
@@ -78,9 +62,7 @@
         "label": "Limited training wheels",
         "project": "Starknet",
         "as_of": "2026-12-11",
-        "refs": [
-          "RP-031"
-        ]
+        "refs": ["RP-031"]
       }
     },
     {
@@ -97,12 +79,7 @@
           "level": "partly-live",
           "text": "Airbender's proving is hash-based, described by Matter Labs as \"100% post-quantum proof\" [[RP-005]], but the final FRI proof is wrapped into an FFLONK/PLONK proof over {{bn254}} for verification on Ethereum [[RP-006]] [[RP-007]] [[RP-008]].",
           "short": "Airbender proving is hash-based, but the final proof is wrapped in a {{bn254}} FFLONK/PLONK proof for Ethereum.",
-          "refs": [
-            "RP-005",
-            "RP-006",
-            "RP-007",
-            "RP-008"
-          ]
+          "refs": ["RP-005", "RP-006", "RP-007", "RP-008"]
         }
       },
       "schemes": [
@@ -114,17 +91,12 @@
       "milestone": {
         "text": "By the end of 2026: Airbender Prime, a second, fully hash-based proof required on every batch, built and proposed, available to chains that upgrade [[RP-008]] [[RP-009]]",
         "date": "2026-12",
-        "refs": [
-          "RP-008",
-          "RP-009"
-        ]
+        "refs": ["RP-008", "RP-009"]
       },
       "details": [
         {
           "text": "Airbender Prime is to run on its own only after an external audit and an assessment of its formal verification [[RP-008]].",
-          "refs": [
-            "RP-008"
-          ]
+          "refs": ["RP-008"]
         }
       ],
       "as_of": "2026-12-14",
@@ -133,9 +105,7 @@
         "label": "Full training wheels",
         "project": "ZKsync Era",
         "as_of": "2026-12-11",
-        "refs": [
-          "RP-031"
-        ]
+        "refs": ["RP-031"]
       },
       "see_also": [
         {
@@ -158,10 +128,7 @@
           "level": "partly-live",
           "text": "Polygon says its proving is hash-based (Plonky3, behind SP1, which proves for Agglayer) with an outer elliptic-curve wrapper so Ethereum can check each proof cheaply [[RP-010]]; the zkEVM verifier uses {{bn254}} [[RP-012]].",
           "short": "Polygon says: hash-based proving (Plonky3, behind SP1) with an elliptic-curve wrapper for Ethereum; the zkEVM verifier uses {{bn254}}.",
-          "refs": [
-            "RP-010",
-            "RP-012"
-          ]
+          "refs": ["RP-010", "RP-012"]
         }
       },
       "schemes": [
@@ -173,16 +140,12 @@
       "milestone": {
         "text": "Early 2027: post-quantum roadmap for all Polygon products due [[RP-010]]",
         "date": "2027",
-        "refs": [
-          "RP-010"
-        ]
+        "refs": ["RP-010"]
       },
       "details": [
         {
           "text": "The Polygon zkEVM Mainnet Beta sequencer was sunset on 3 Jul 2026 [[RP-011]].",
-          "refs": [
-            "RP-011"
-          ]
+          "refs": ["RP-011"]
         }
       ],
       "as_of": "2026-12-14",
@@ -204,11 +167,9 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published by Scroll; its proofs are verified on Ethereum by a PLONK (halo2) verifier over {{bn254}} [[RP-013]] [[RP-014]] (searched 2026-12-09)",
-          "refs": [
-            "RP-013",
-            "RP-014"
-          ]
+          "text": "No post-quantum plan published by Scroll; its proofs are verified on Ethereum by a PLONK (halo2) verifier over {{bn254}} [[RP-013]] [[RP-014]]. Its OpenVM prover is FRI-STARK based over BabyBear, so most of the proving is already hash-based; the elliptic curve is in the final halo2/KZG wrapper (searched 2026-12-09)",
+          "refs": ["RP-013", "RP-014"],
+          "short": "No post-quantum plan published; the OpenVM prover is mostly hash-based, but the final wrapper and the on-chain verifier use BN254"
         }
       },
       "schemes": [],
@@ -226,9 +187,7 @@
         "label": "Full training wheels",
         "project": "Scroll",
         "as_of": "2026-12-11",
-        "refs": [
-          "RP-031"
-        ]
+        "refs": ["RP-031"]
       },
       "see_also": [
         {
@@ -249,9 +208,7 @@
         "status": {
           "level": "none",
           "text": "No post-quantum roadmap published; its Ethereum verifier is a PLONK verifier over {{bn254}} [[RP-015]] (searched 2026-12-09)",
-          "refs": [
-            "RP-015"
-          ]
+          "refs": ["RP-015"]
         }
       },
       "schemes": [],
@@ -265,22 +222,15 @@
       "details": [
         {
           "text": "6 Dec 2026: Linea acknowledged the Ethereum Foundation's BN254 guidance and said it knows of no exploit [[RP-016]].",
-          "refs": [
-            "RP-016"
-          ]
+          "refs": ["RP-016"]
         },
         {
           "text": "Linea announced a move to RISC-V proving in March 2026 [[RP-017]].",
-          "refs": [
-            "RP-017"
-          ]
+          "refs": ["RP-017"]
         },
         {
           "text": "Lineth's README says the stack is \"built on lattice-based cryptography\" [[BR-286]]. That does not reach Ethereum: the proof checked there is a PLONK proof over {{bn254}}, so a withdrawal is no more post-quantum than that pairing check [[RP-015]].",
-          "refs": [
-            "BR-286",
-            "RP-015"
-          ]
+          "refs": ["BR-286", "RP-015"]
         }
       ],
       "as_of": "2026-12-14",
@@ -289,9 +239,7 @@
         "label": "Full training wheels",
         "project": "Linea",
         "as_of": "2026-12-11",
-        "refs": [
-          "RP-031"
-        ]
+        "refs": ["RP-031"]
       },
       "see_also": [
         {
@@ -315,12 +263,9 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published by Taiko. Its mainnet verifier accepts two sub-proofs, the second a ZK proof (RISC Zero or SP1), and no TEE-only pair [[RP-018]]; Taiko says each mainnet block today carries an SGX proof and an SP1 proof, and only the SP1 proof's final on-chain step uses {{bn254}} [[RP-034]] (searched 2026-12-12)",
-          "short": "No post-quantum plan; mainnet blocks carry SGX and SP1 proofs, only SP1's final on-chain step using {{bn254}} (searched 2026-12-12)",
-          "refs": [
-            "RP-018",
-            "RP-034"
-          ]
+          "text": "No post-quantum plan published by Taiko. Its mainnet verifier accepts two sub-proofs, the second a ZK proof (RISC Zero or SP1), and no TEE-only pair [[RP-018]]; Taiko says each mainnet block today carries an SGX proof and an SP1 proof [[RP-034]]. Whichever of the two ZK proofs is used, its final on-chain step is a {{bn254}} SNARK: SP1 wraps into PLONK and RISC Zero into Groth16 [[RP-046]] [[RP-047]] (searched 2026-12-17)",
+          "short": "No post-quantum plan; either accepted ZK proof ends in a {{bn254}} SNARK",
+          "refs": ["RP-018", "RP-034", "RP-046", "RP-047"]
         }
       },
       "schemes": [],
@@ -334,26 +279,20 @@
       "details": [
         {
           "text": "Taiko says its own contracts (the inbox, bridge and vaults) do not use BN254 [[RP-034]]",
-          "refs": [
-            "RP-034"
-          ]
+          "refs": ["RP-034"]
         },
         {
           "text": "The ZK verifiers in Taiko's layer-1 contracts check Groth16 proofs over BN254 [[RP-019]]",
-          "refs": [
-            "RP-019"
-          ]
+          "refs": ["RP-019"]
         }
       ],
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-17",
       "rollup_stage": {
         "stage": 0,
         "label": "Full training wheels",
         "project": "Taiko Alethia",
         "as_of": "2026-12-11",
-        "refs": [
-          "RP-031"
-        ]
+        "refs": ["RP-031"]
       }
     },
     {
@@ -367,15 +306,9 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "On 8 Dec 2026 Succinct said SP1 is moving \"towards complete post-quantum security in 2027\": its proof system is STARK-based and relies mostly on hashes, and the two places where elliptic curves appear are being upgraded with short-term solutions first [[RP-042]]. Those short-term steps are classical, not post-quantum: the Groth16 or PLONK wrapper used for on-chain verification moves from {{bn254}} to BLS12-381, \"which provides 128 bits of classical security\", in a pull request still open and marked a work in progress, with a trusted-setup ceremony begun on 16 Dec 2026 [[RP-042]] [[RP-043]] [[RP-044]] [[RP-045]]. The hash-based replacement for that wrapper, VEIL (1 May 2026), is a prototype in the SP1 repository and is not integrated, and no date is published for integrating it [[RP-040]] (searched 2026-12-17)",
+          "text": "On 8 Dec 2026 Succinct said SP1 is moving \"towards complete post-quantum security in 2027\": its proof system is STARK-based and relies mostly on hashes, and the two places where elliptic curves appear are being upgraded with short-term solutions first [[RP-042]]. Those short-term steps are classical, not post-quantum. The Groth16 or PLONK wrapper used for on-chain verification moves from {{bn254}} to BLS12-381, which Succinct says \"provides 128 bits of classical security\" (published estimates put BLS12-381 at about 126 bits), in a pull request still open and marked a work in progress, with a trusted-setup ceremony announced for 16 Dec 2026 that builds on Filecoin’s existing ceremony [[RP-042]] [[RP-043]] [[RP-044]] [[RP-045]] [[RP-046]]. The second place is inside the proof system itself: the memory argument relies on an elliptic-curve-based hash that Succinct is \"moving to a larger curve\", and SP1’s security model assumes the discrete logarithm problem is hard on an elliptic curve over the degree-7 extension of KoalaBear, at \"at least 100 bits of security against known attacks\" [[RP-042]] [[RP-045]]. The hash-based replacement for the wrapper, VEIL (1 May 2026), is a prototype in the SP1 repository and is not integrated, and no date is published for integrating it [[RP-040]] (searched 2026-12-17)",
           "short": "Succinct targets complete post-quantum security in 2027; the wrapper change under way is classical, and VEIL stays a prototype.",
-          "refs": [
-            "RP-042",
-            "RP-043",
-            "RP-044",
-            "RP-045",
-            "RP-040"
-          ]
+          "refs": ["RP-042", "RP-043", "RP-044", "RP-045", "RP-046", "RP-040"]
         }
       },
       "schemes": [
@@ -385,31 +318,21 @@
         "bn254"
       ],
       "milestone": {
-        "text": "Complete post-quantum security targeted for 2027; no date published for the hash-based wrapper itself (searched 2026-12-17) [[RP-042]] [[RP-040]]",
-        "refs": [
-          "RP-042",
-          "RP-040"
-        ]
+        "text": "2027: Succinct targets \"complete post-quantum security\"; no date published for the hash-based wrapper itself [[RP-042]] [[RP-040]]",
+        "refs": ["RP-042", "RP-040"]
       },
       "details": [
         {
           "text": "Polygon describes Plonky3, the toolkit behind SP1, as hash-based [[RP-010]].",
-          "refs": [
-            "RP-010"
-          ]
+          "refs": ["RP-010"]
         },
         {
           "text": "SP1 Hypercube (19 Feb 2026), live on mainnet, is called \"the first general-purpose hash-based zkVM to eliminate reliance on proximity gap conjectures\" [[RP-041]].",
-          "refs": [
-            "RP-041"
-          ]
+          "refs": ["RP-041"]
         },
         {
           "text": "The move off {{bn254}} answers the Ethereum Foundation's warning of 6 Dec 2026 that the curve \"should now be treated as insecure\" against classical attackers, not the quantum threat [[RP-001]] [[RP-043]].",
-          "refs": [
-            "RP-001",
-            "RP-043"
-          ]
+          "refs": ["RP-001", "RP-043"]
         }
       ],
       "as_of": "2026-12-17",
@@ -427,9 +350,7 @@
         "status": {
           "level": "partly-live",
           "text": "RISC Zero's docs say its {{stark}} provers are quantum-safe, while the STARK-to-{{snark}} step (Groth16 over {{bn254}}) used for on-chain verification is vulnerable to {{quantum-computer|quantum computers}} [[RP-021]].",
-          "refs": [
-            "RP-021"
-          ]
+          "refs": ["RP-021"]
         }
       },
       "schemes": [
@@ -462,10 +383,7 @@
           "level": "planned",
           "text": "Full post-quantum security targeted by end 2027 (was 2030) [[RP-023]]; an internal version where the proof that settles on Ethereum is post-quantum is running, while the public rollup's Honk verifier uses {{bn254}} [[RP-024]].",
           "short": "Full post-quantum security targeted by end 2027 (was 2030); public rollup's verifier still uses {{bn254}}; internal post-quantum version running.",
-          "refs": [
-            "RP-023",
-            "RP-024"
-          ]
+          "refs": ["RP-023", "RP-024"]
         }
       },
       "schemes": [],
@@ -475,17 +393,12 @@
       "milestone": {
         "text": "By end 2027: fully post-quantum, after choosing a post-quantum signature (Mar 2027), encryption (Jul 2027) and proving system (Nov 2027) [[RP-022]] [[RP-023]]",
         "date": "2027-12",
-        "refs": [
-          "RP-022",
-          "RP-023"
-        ]
+        "refs": ["RP-022", "RP-023"]
       },
       "details": [
         {
           "text": "Aztec's open-source Oxide adds a second check so that \"a forged BN254 proof is not enough\" to release funds on Ethereum [[RP-024]].",
-          "refs": [
-            "RP-024"
-          ]
+          "refs": ["RP-024"]
         }
       ],
       "as_of": "2026-12-17",
@@ -494,9 +407,7 @@
         "label": "No training wheels",
         "project": "Aztec Network v6",
         "as_of": "2026-12-11",
-        "refs": [
-          "RP-031"
-        ]
+        "refs": ["RP-031"]
       }
     },
     {
@@ -512,9 +423,7 @@
           "level": "planned",
           "text": "Offchain Labs says Arbitrum is built mostly on hash functions; the leading candidate for post-quantum signatures is a hash-based scheme from the SPHINCS family, and it will publish a proposed roadmap aligned with Ethereum's [[RP-025]].",
           "short": "Offchain Labs: Arbitrum is mostly hash-based; a SPHINCS-family scheme leads for signatures; a proposed roadmap aligned with Ethereum's to come.",
-          "refs": [
-            "RP-025"
-          ]
+          "refs": ["RP-025"]
         }
       },
       "schemes": [
@@ -526,22 +435,16 @@
       "params": "SPHINCS family (leading candidate, signatures). Today: blob data checked with the KZG point-evaluation precompile of blob transactions.",
       "milestone": {
         "text": "Proposed roadmap aligned with Ethereum's to be published (no date) [[RP-025]]",
-        "refs": [
-          "RP-025"
-        ]
+        "refs": ["RP-025"]
       },
       "details": [
         {
           "text": "The one-step prover reads blob data through the [[std:eip-4844]] KZG point-evaluation {{precompile|precompile}} [[RP-026]].",
-          "refs": [
-            "RP-026"
-          ]
+          "refs": ["RP-026"]
         },
         {
           "text": "The {{kzg-commitment|KZG}} proof checked by that precompile is specified in Ethereum's Deneb polynomial-commitments specification, linked from [[std:eip-4844]]: its field modulus is the scalar-field modulus of BLS12-381 and the proof is verified by a pairing check [[RP-033]].",
-          "refs": [
-            "RP-033"
-          ]
+          "refs": ["RP-033"]
         }
       ],
       "as_of": "2026-12-17",
@@ -550,9 +453,7 @@
         "label": "Limited training wheels",
         "project": "Arbitrum One",
         "as_of": "2026-12-11",
-        "refs": [
-          "RP-031"
-        ]
+        "refs": ["RP-031"]
       }
     },
     {
@@ -569,10 +470,7 @@
           "level": "planned",
           "text": "OP Labs' roadmap of 16 Dec 2026 targets 2027 for the protocol (sequencer block signing and batch submission with the hash-based leanSPHINCS, native post-quantum accounts, the L1 contracts) and 2029 for wallet migration, subject to governance; its earlier roadmap set January 2036 for deprecating {{ecdsa}} externally-owned accounts [[RP-039]] [[RP-027]]. It does not cover the fault-proof system itself [[RP-039]].",
           "short": "Protocol (leanSPHINCS sequencer, batches, accounts) targeted for 2027, wallets for 2029, subject to governance; fault proofs not covered.",
-          "refs": [
-            "RP-039",
-            "RP-027"
-          ]
+          "refs": ["RP-039", "RP-027"]
         }
       },
       "schemes": [],
@@ -583,32 +481,20 @@
       "milestone": {
         "text": "2027: the protocol (sequencer, batches, native post-quantum accounts, L1 contracts); 2029: wallet migration; subject to governance [[RP-039]]. Base (built on the OP Stack, with its own proof system since May 2026) targets H1 2027 for proving and settlement [[RP-030]]",
         "date": "2027",
-        "refs": [
-          "RP-039",
-          "RP-030"
-        ]
+        "refs": ["RP-039", "RP-030"]
       },
       "details": [
         {
           "text": "The fault-proof VM traces and proves instruction steps on Ethereum [[RP-028]]; its preimage {{oracle|oracle}} reads blob data through the KZG point-evaluation {{precompile|precompile}} [[RP-029]].",
-          "refs": [
-            "RP-028",
-            "RP-029"
-          ]
+          "refs": ["RP-028", "RP-029"]
         },
         {
           "text": "Base targets H1 2027 to upgrade its core protocol, proving, networking and settlement layers [[RP-030]]. Base no longer runs the OP Stack fault-proof game: since its Azul upgrade (mainnet 28 May 2026), its withdrawals rest on its own checkpoint games, which Ethereum accepts with a TEE signature or an SP1 zero-knowledge proof (see the Base row on Cross-chain bridges) [[BR-183]] [[BR-175]].",
-          "refs": [
-            "RP-030",
-            "BR-183",
-            "BR-175"
-          ]
+          "refs": ["RP-030", "BR-183", "BR-175"]
         },
         {
           "text": "The {{kzg-commitment|KZG}} proof checked by that precompile is specified in Ethereum's Deneb polynomial-commitments specification, linked from [[std:eip-4844]]: its field modulus is the scalar-field modulus of BLS12-381 and the proof is verified by a pairing check [[RP-033]].",
-          "refs": [
-            "RP-033"
-          ]
+          "refs": ["RP-033"]
         }
       ],
       "as_of": "2026-12-16",
@@ -617,57 +503,36 @@
         "label": "Limited training wheels",
         "project": "OP Mainnet",
         "as_of": "2026-12-11",
-        "refs": [
-          "RP-031"
-        ]
+        "refs": ["RP-031"]
       }
     }
   ],
   "gaps": [
     {
       "text": "Most zk systems listed (ZKsync, Polygon zkEVM, Scroll, Linea, Taiko, SP1, RISC Zero, Aztec) end in a {{bn254}} pairing check on Ethereum, which the Ethereum Foundation now says should be treated as insecure [[RP-001]] [[RP-007]] [[RP-020]] [[RP-021]].",
-      "refs": [
-        "RP-001",
-        "RP-007",
-        "RP-020",
-        "RP-021"
-      ]
+      "refs": ["RP-001", "RP-007", "RP-020", "RP-021"]
     },
     {
       "text": "Scroll, Linea, Taiko and Succinct have published no post-quantum plan; Linea's promised roadmap was not found [[RP-016]].",
-      "refs": [
-        "RP-016"
-      ]
+      "refs": ["RP-016"]
     },
     {
       "text": "Optimistic rollups' fault proofs are hash-based, but their blob checks use KZG over BLS12-381 and no published roadmap covers the proof system itself [[RP-026]] [[RP-029]] [[RP-027]].",
-      "refs": [
-        "RP-026",
-        "RP-029",
-        "RP-027"
-      ]
+      "refs": ["RP-026", "RP-029", "RP-027"]
     }
   ],
   "takeaways": [
     {
       "text": "For each rollup or {{bridge|bridge}} you rely on, check how its proofs are verified on Ethereum: a hash-based {{stark}} verifier, or a final {{snark}} over {{bn254}} [[RP-001]].",
-      "refs": [
-        "RP-001"
-      ]
+      "refs": ["RP-001"]
     },
     {
       "text": "\"Post-quantum prover\" claims often cover the inner proof only; ask whether the final on-chain step is also post-quantum, as ZKsync and RISC Zero state it is not yet [[RP-008]] [[RP-021]].",
-      "refs": [
-        "RP-008",
-        "RP-021"
-      ]
+      "refs": ["RP-008", "RP-021"]
     },
     {
       "text": "Watch for second, hash-based proofs required alongside the {{bn254}} one (ZKsync Airbender Prime, Aztec Oxide) as the near-term mitigation [[RP-008]] [[RP-024]].",
-      "refs": [
-        "RP-008",
-        "RP-024"
-      ]
+      "refs": ["RP-008", "RP-024"]
     }
   ]
 }
