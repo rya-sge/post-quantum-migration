@@ -416,7 +416,7 @@ def contents_list(body: str, ctx: PageContext, site: Site) -> str:
 def _ids_the_template_writes(site: Site) -> set[str]:
     """The ids that live outside a page's body, so a heading never takes one of them."""
     menus = section_menus(site) + [LEARN_MENU, ABOUT_MENU]
-    return {"main", PHONE_DRAWER_ID} | {f"nav-{menu.menu_id}" for menu in menus}
+    return {"main", PHONE_DRAWER_ID, THEME_SELECT_ID} | {f"nav-{menu.menu_id}" for menu in menus}
 
 
 # --- layout ----------------------------------------------------------------------------------
@@ -473,6 +473,15 @@ PHONE_MENU_LABEL = "Menu"  # the one disclosure the whole bar folds into below t
 PHONE_DRAWER_ID = "site-menu"  # what the "Menu" button's `popovertarget` names (log D212, pq-plan74#D-74-12)
 PHONE_DRAWER_CLOSE_LABEL = "Close the menu"
 SEARCH_ITEM_CLASS = "nav-item-search"  # the bar's own Search link, which the drawer head replaces on a phone
+
+# The theme control, rendered here rather than built by `theme.js` (log D212). Built by the script it landed after
+# the page was first drawn, which moved everything below it once; rendered here it is laid out with the rest and
+# nothing moves. `theme.js` runs in <head> without defer, so it marks the page before that first paint and the
+# stylesheet reveals the control only on a marked page: with no JavaScript the control never appears, rather than
+# appearing and doing nothing.
+THEME_SELECT_ID = "theme-select"
+THEME_LABEL = "Theme"
+THEME_CHOICES = (("auto", "Auto (system)"), ("light", "Light"), ("dark", "Dark"))
 
 
 def section_menus(site: Site) -> list[HeaderMenu]:
@@ -537,6 +546,19 @@ def _phone_drawer_head(ctx: PageContext) -> str:
     )
 
 
+def _theme_row() -> str:
+    """The theme control as the last row of the menu's list. The `<select>` carries no value here: which one is
+    chosen lives in the reader's browser, so `theme.js` sets it; rendering a choice would show "Auto" to someone
+    whose stored choice is "Dark" until the script ran."""
+    options = "".join(f'<option value="{esc(value)}">{esc(label)}</option>' for value, label in THEME_CHOICES)
+    return (
+        '<li class="nav-item nav-theme"><div class="theme-switch">'
+        f'<label for="{THEME_SELECT_ID}">{esc(THEME_LABEL)}</label>'
+        f'<select id="{THEME_SELECT_ID}">{options}</select>'
+        "</div></li>"
+    )
+
+
 def header_nav(site: Site, ctx: PageContext) -> str:
     """The whole header bar. Below the phone breakpoint it is a drawer: the "Menu" button opens the popover that
     holds it, over the page (log D212, from pq-plan74#D-74-12, replacing the `<details>` fold of pq-plan73#D61).
@@ -549,6 +571,7 @@ def header_nav(site: Site, ctx: PageContext) -> str:
     items += [_bar_link(target, label, ctx) for target, label in STATUS_LINKS_OUTSIDE_SECTIONS]
     items += [_menu_tab(menu, ctx) for menu in (LEARN_MENU, ABOUT_MENU)]
     items.append(_bar_link(*SEARCH_PAGE_LINK, ctx, item_class=SEARCH_ITEM_CLASS))
+    items.append(_theme_row())
     return (
         '<nav class="site-nav" aria-label="Site">'
         f'<button type="button" class="nav-fold-tab" popovertarget="{PHONE_DRAWER_ID}">{esc(PHONE_MENU_LABEL)}</button>'

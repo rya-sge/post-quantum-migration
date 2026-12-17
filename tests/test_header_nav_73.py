@@ -23,6 +23,7 @@ The site is loaded and rendered once per class, with no rank file.
 from __future__ import annotations
 
 import html
+from html.parser import HTMLParser
 import posixpath
 import re
 import unittest
@@ -32,7 +33,7 @@ from pqsite import sitedata
 from pqsite.render import PAGES
 from pqsite.render.base import (
     ABOUT_MENU, LEARN_MENU, PHONE_DRAWER_ID, PHONE_MENU_LABEL, SEARCH_ITEM_CLASS, SEARCH_PAGE_LINK,
-    STATUS_LINKS_OUTSIDE_SECTIONS, STATUS_PAGE_LINK, section_menus,
+    STATUS_LINKS_OUTSIDE_SECTIONS, STATUS_PAGE_LINK, THEME_SELECT_ID, section_menus,
 )
 from pqsite.sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, MENU_PAGES_IN_SECTIONS
 
@@ -55,6 +56,73 @@ PHONE_DRAWER = re.compile(
 NAV_ITEMS = re.compile(r'<ul class="nav-items">(.*)</ul>\Z', re.S)
 # An item's opening tag: "nav-item", and on the bar's own Search link the class that hides it inside the drawer.
 BAR_ITEM_START = re.compile(r'<li class="nav-item(?: [^"]*)?">')
+THEME_ROW_START = '<div class="theme-switch">'  # the one row of the list that is a control, not a destination
+TAPPABLE = frozenset({"a", "button", "summary", "select", "input", "textarea"})
+TARGET_HEIGHT = "min-height: 44px"
+
+
+class _Controls(HTMLParser):
+    """Every element inside the drawer a reader can tap, each with the ancestors it sits in.
+
+    The list is read from the built page rather than written down, so a control added to the menu later is checked
+    the day it is added -- and a control renamed does not quietly leave a hard-coded selector matching nothing."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[tuple[str, frozenset[str]]] = []
+        self.controls: list[list[tuple[str, frozenset[str]]]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        classes = frozenset((dict(attrs).get("class") or "").split())
+        self.stack.append((tag, classes))
+        if tag in TAPPABLE:
+            self.controls.append(list(self.stack))
+        if tag in ("input", "br", "img", "hr"):  # void: never closed
+            self.stack.pop()
+
+    def handle_endtag(self, tag: str) -> None:
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                return
+
+
+def _selector_matches(selector: str, path: list[tuple[str, frozenset[str]]]) -> bool:
+    """Whether a selector matches a control's path. Only the shapes this stylesheet uses: tag and class components
+    joined by a space or `>`.
+
+    `>` is read as the parent and a space as any ancestor. Treating them alike is not a harmless simplification:
+    it made `.nav-items > .nav-item > a` cover a link deep inside a panel, so shrinking `.nav-panel a` to 32 px
+    passed this check. A matcher that is too generous reports nothing wrong with a menu that has a short row."""
+    if not selector or ":" in selector or "," in selector:
+        return False
+    tokens = [token for token in re.split(r"\s*(>)\s*|\s+", selector.strip()) if token]
+    parts = [token for token in tokens if token != ">"]
+    # joins[i] is True when parts[i] is tied to the part before it by `>`; the first part is tied to nothing
+    joins = [index > 0 and tokens[index - 1] == ">"
+             for index, token in enumerate(tokens) if token != ">"]
+
+    def fits(part: str, element: tuple[str, frozenset[str]]) -> bool:
+        tag = re.match(r"^[a-z]*", part).group(0)
+        classes = frozenset(re.findall(r"\.([A-Za-z0-9_-]+)", part))
+        return (not tag or tag == element[0]) and classes <= element[1]
+
+    if not fits(parts[-1], path[-1]):  # the last component is the control itself
+        return False
+    position = len(path) - 1
+    for part, is_child in zip(reversed(parts[:-1]), reversed(joins[1:])):
+        if is_child:  # `>`: it must be the element directly above
+            position -= 1
+            if position < 0 or not fits(part, path[position]):
+                return False
+            continue
+        while position > 0:  # a space: any ancestor will do
+            position -= 1
+            if fits(part, path[position]):
+                break
+        else:
+            return False
+    return True
 TAB = re.compile(
     r'<details class="nav-menu" id="nav-(?P<menu_id>[^"]+)">'
     r'<summary(?P<summary_attributes>[^>]*)>(?P<label>.*?)</summary>'
@@ -155,7 +223,13 @@ def bar_items(page_path: str, page_html: str) -> list[BarItem]:
     chunks = BAR_ITEM_START.split(items_html)
     if chunks[0]:
         raise AssertionError(f"{page_path}: the item list starts with {chunks[0][:80]!r}, not with an item")
-    return [BarItem(page_path, chunk[: chunk.rindex("</li>")]) for chunk in chunks[1:]]
+    items = [chunk[: chunk.rindex("</li>")] for chunk in chunks[1:]]
+    # The theme control is a row of the same list but is not a place to navigate to, so the bar's own tests do not
+    # see it; `test_the_theme_menu_is_in_the_built_html_and_the_script_only_wires_it` is what reads it.
+    navigation = [item for item in items if not item.startswith(THEME_ROW_START)]
+    if len(navigation) != len(items) - 1:
+        raise AssertionError(f"{page_path}: expected exactly one theme row in the list, found {len(items) - len(navigation)}")
+    return [BarItem(page_path, item) for item in navigation]
 
 
 def expected_panel_targets(section_id: str, categories: tuple[str, ...]) -> list[str]:
@@ -489,7 +563,11 @@ def declarations_for(block: str, selector: str) -> list[str]:
     """Every declaration list of the rules in `block` whose selector list names `selector` exactly.
 
     The selector is matched as a whole entry of a comma-separated list, so `.nav-panel a` is never found by
-    looking for `.nav-panel`, and a rule that groups several rows is read for each of them."""
+    looking for `.nav-panel`, and a rule that groups several rows is read for each of them.
+
+    Comments are dropped first: a rule that a comment explains carries that comment into its selector text, and the
+    rule for the theme row -- the one the comment is longest about -- was invisible to this helper until it did."""
+    block = re.sub(r"/\*.*?\*/", "", block, flags=re.S)
     found = []
     for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", block):
         if any(part.strip() == selector for part in selectors.split(",")):
@@ -558,14 +636,47 @@ class PhoneMenuTest(RenderedSite):
         self.assertEqual(items[-1].label, SEARCH_PAGE_LINK[1])
         self.assertIn(SEARCH_ITEM_CLASS, header_of("index.html", self.pages["index.html"]))
 
-    def test_the_theme_menu_is_mounted_in_the_bar_and_not_in_the_brand_line(self):
+    def test_the_theme_menu_is_in_the_built_html_and_the_script_only_wires_it(self):
         """pq-plan74 moves the theme menu off the header's brand line, where it cost width on every page, into the
-        menu's own list. theme.js is what mounts it, so the mount point is read there."""
+        menu's own list -- and out of the script, which used to build it after the first paint and move everything
+        below it once. Rendered here it is laid out with the header: measured 0.000 against 0.019 before."""
+        for page_path, page_html in self.pages.items():
+            with self.subTest(page=page_path):
+                items = PHONE_DRAWER.match(header_of(page_path, page_html)).group("inside")
+                self.assertIn('<li class="nav-item nav-theme"><div class="theme-switch">', items)
+                self.assertIn(f'<select id="{THEME_SELECT_ID}">', items)
+                self.assertGreater(items.index("nav-theme"), items.index(SEARCH_ITEM_CLASS),
+                                   "the theme row leads the bar instead of closing it")
+                # no choice is rendered: which one is chosen lives in the reader's browser, so the script sets it
+                self.assertNotIn("selected", items)
         script = THEME_SCRIPT.read_text(encoding="utf-8")
-        self.assertIn('querySelector(".site-nav .nav-items")', script)
-        self.assertIn('"nav-item nav-theme"', script)
-        # the brand line stays only as the fallback for a header that has no menu list
-        self.assertLess(script.index('querySelector(".site-nav .nav-items")'), script.index('".brand-line"'))
+        self.assertIn('getElementById("theme-select")', script)
+        self.assertNotIn("createElement", script)  # it wires the rendered control; it does not build one
+        self.assertIn("select.value = savedChoice()", script)
+
+    def test_the_theme_menu_is_never_drawn_on_a_page_the_script_did_not_reach(self):
+        """The control ships in every page, so without the script it would be a menu that changes nothing -- the
+        reserved-control fault D204 leaves to the maintainer for the filter box. The stylesheet draws it only once
+        theme.js has marked the page, and theme.js is in <head> without defer so the mark lands before the first
+        paint: measured display `none` with JavaScript off, `block` with it on, and 0.000 of layout shift."""
+        sheet = STYLESHEET.read_text(encoding="utf-8")
+        self.assertTrue(any("display: none" in body for body in declarations_for(sheet, ".nav-theme")),
+                        "the theme row is drawn before the script has marked the page")
+        self.assertTrue(declarations_for(sheet, ".js .nav-theme"), "nothing ever reveals the theme row")
+        script = THEME_SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('" js"', script.replace("'", '"'))
+        # the mark is set at the top level, not on DOMContentLoaded: after first paint it would move the page
+        mark_line = [line for line in script.splitlines() if "root.className" in line]
+        self.assertEqual(len(mark_line), 1, "the mark is set in more than one place")
+        # two spaces: the top level of the script's own function, so it runs as the script is parsed. Inside a
+        # DOMContentLoaded handler it would land after the first paint and move the page, which is the fault it
+        # exists to avoid -- and that handler is below it, for the wiring, which does belong there.
+        self.assertTrue(mark_line[0].startswith("  ") and not mark_line[0].startswith("   "),
+                        f"the mark is nested, so it does not run before the first paint: {mark_line[0]!r}")
+        self.assertLess(script.index("root.className"), script.index("DOMContentLoaded"))
+        template = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
+        self.assertIn('<script src="${root}theme.js"></script>', template)  # in <head>, and not deferred
+        self.assertLess(template.index("theme.js"), template.index("</head>"))
 
     def test_the_stylesheet_lays_the_bar_out_as_a_bar_from_the_breakpoint_up(self):
         """Above the phone breakpoint the drawer is not a drawer: the same element lays out in the flow and the
@@ -576,22 +687,21 @@ class PhoneMenuTest(RenderedSite):
         self.assertIn(".nav-fold:not(:popover-open)", block)
         self.assertIn("display: block", block)
         self.assertIn("position: static", block)
-        for hidden in (".nav-fold-tab", ".nav-drawer-head", ".nav-theme"):
+        for hidden in (".nav-fold-tab", ".nav-drawer-head"):
             self.assertTrue(any("display: none" in body for body in declarations_for(block, hidden)),
                             f"{hidden} is still shown above the breakpoint")
 
-    def test_the_theme_menu_is_a_phone_row_and_never_reaches_the_wide_bar(self):
-        """The move was taken for the 390 px header, where width is scarce, and declined for the wide one, where it
-        cost 29 px of header height and the run's only layout shift. The row stays in the list at every width, so
-        the script adding it moves nothing a reader of a wide screen can see."""
+    def test_the_theme_menu_is_a_row_of_the_menu_at_every_width(self):
+        """It was moved off the brand line for the 390 px header, where width is scarce, and it was briefly taken
+        off the wide bar as well, for 29 px of header height. It is back there on design grounds: a reader of the
+        long tables is the one most likely to want to override their system theme for this site, and a wide screen
+        is where those tables are read. The height is paid once the bar is short enough to hold it on one line."""
         sheet = STYLESHEET.read_text(encoding="utf-8")
         above = css_block(sheet, f"@media (min-width: {PHONE_BREAKPOINT_ABOVE}) {{")
-        self.assertTrue(any("display: none" in body for body in declarations_for(above, ".nav-theme")),
-                        "the theme row reaches the wide bar, where it costs header height for no gain")
+        self.assertFalse(any("display: none" in body for body in declarations_for(above, ".nav-theme")),
+                         "the theme row is hidden above the breakpoint: a wide screen cannot override the theme")
         phone = css_block(sheet, "@media (max-width: 40rem) {")
         self.assertTrue(declarations_for(phone, ".nav-theme"), "the theme row has no rule in the phone block")
-        # and it is never pushed to the end of a wide bar's row, which is what made the bar wrap
-        self.assertNotRegex(sheet, r"\.nav-theme\s*\{[^}]*margin-left:\s*auto")
 
     def test_a_browser_without_the_popover_api_hides_the_controls_that_would_do_nothing(self):
         """D93 brought the Popover API into this site with a fallback beside it. Where the API is missing the
@@ -605,24 +715,30 @@ class PhoneMenuTest(RenderedSite):
 
     def test_every_row_a_reader_taps_is_at_least_44_px_tall_on_a_phone(self):
         """WCAG 2.2 asks 24 px for a target (2.5.8, AA) and 44 for the larger one (2.5.5, AAA); plan #74 asks 44.
-        At 390 px the rows measured 16 px (the bar's own links), 22 (a group's row) and 24 (a panel link), so
-        every one of them is named here. A row dropped from the phone block, or shrunk, fails this test.
+        At 390 px the rows measured 16 px (the bar's own links), 22 (a group's row) and 24 (a panel link); none of
+        them reached 44. A row dropped from the phone block, or shrunk, fails this test.
 
-        The group's row is looked up under both names because the desktop task renames `<summary>` to a button in
-        the same plan; it is the row that must keep its height, not the element the markup happens to use."""
-        sheet = STYLESHEET.read_text(encoding="utf-8")
-        block = css_block(sheet, "@media (max-width: 40rem) {")
-        rows = (".nav-items > .nav-item > a", ".nav-panel a", ".nav-drawer-search", ".nav-close",
-                ".nav-fold-tab", ".theme-switch select")
-        for selector in rows:
-            with self.subTest(row=selector):
-                bodies = declarations_for(block, selector)
-                self.assertTrue(bodies, f"{selector} has no rule in the phone block")
-                self.assertTrue(any("min-height: 44px" in body for body in bodies),
-                                f"{selector} does not declare min-height: 44px")
-        group_row = [name for name in (".nav-menu > summary", ".nav-tab")
-                     if any("min-height: 44px" in body for body in declarations_for(block, name))]
-        self.assertTrue(group_row, "a group's own row declares min-height: 44px under neither name")
+        The list of controls is **read from the built page**, not written down here. A hard-coded list checks the
+        markup of the day it was written: when the desktop task renames the group's row, a selector naming the old
+        name matches nothing and the check passes on a menu that has a short row in it. Reading the page means a
+        control added to the drawer later is checked the day it is added, and one renamed fails until its new name
+        carries the height. The browser measurement is in the Playwright spec; this is what the suite can hold."""
+        block = css_block(STYLESHEET.read_text(encoding="utf-8"), "@media (max-width: 40rem) {")
+        covering = [selectors.strip() for selectors, body in
+                    re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", block, flags=re.S))
+                    if TARGET_HEIGHT in body]
+        selectors = [part.strip() for group in covering for part in group.split(",")]
+        for page_path, page_html in self.pages.items():
+            parser = _Controls()
+            parser.feed(PHONE_DRAWER.match(header_of(page_path, page_html)).group(0))
+            parser.close()
+            self.assertTrue(parser.controls, f"{page_path}: no tappable control found in the drawer at all")
+            for path in parser.controls:
+                shown = " > ".join(f"{tag}{''.join('.' + name for name in sorted(classes))}" for tag, classes in path)
+                with self.subTest(page=page_path, control=shown[-90:]):
+                    self.assertTrue(any(_selector_matches(selector, path) for selector in selectors),
+                                    f"{page_path}: no rule in the phone block gives this control "
+                                    f"{TARGET_HEIGHT}: {shown[-200:]}")
 
     def test_the_open_drawer_covers_the_page_instead_of_pushing_it_down(self):
         """The defect the drawer replaces: a `<details>` fold expands in the flow, so opening the menu moved the

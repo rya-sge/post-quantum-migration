@@ -24,44 +24,25 @@
     } catch (ignored) { /* storage refused: the choice lasts for this page only */ }
   }
 
-  /* The row the switch is added to: the last item of the site menu's list, so the menu holds it and the brand line
-   * keeps its width (log D212). A page whose header has no menu list falls back to the brand line. */
-  function switchRow() {
-    var items = document.querySelector(".site-nav .nav-items");
-    if (!items) { return document.querySelector(".brand-line"); }
-    var row = document.createElement("li");
-    row.className = "nav-item nav-theme";
-    items.appendChild(row);
-    return row;
-  }
-
+  /* The control is in the built HTML (render/base.py), so this only wires it up: it is laid out with the rest of
+   * the header and moves nothing, where the switch this script used to build landed after the first paint and
+   * pushed the page down once (log D212). The stored choice is set here and not rendered, because it lives in the
+   * reader's browser: a rendered "Auto" would be wrong for anyone whose stored choice is Light or Dark. */
   function setUpMenu() {
-    var line = switchRow();
-    if (!line) { return; }
-    var box = document.createElement("div");
-    box.className = "theme-switch";
-    var label = document.createElement("label");
-    label.setAttribute("for", "theme-select");
-    label.textContent = "Theme";
-    var select = document.createElement("select");
-    select.id = "theme-select";
-    [["auto", "Auto (system)"], ["light", "Light"], ["dark", "Dark"]].forEach(function (pair) {
-      var option = document.createElement("option");
-      option.value = pair[0];
-      option.textContent = pair[1];
-      select.appendChild(option);
-    });
+    var select = document.getElementById("theme-select");
+    if (!select) { return; }
     select.value = savedChoice();
     select.addEventListener("change", function () {
       apply(select.value);
       store(select.value);
     });
-    box.appendChild(label);
-    box.appendChild(select);
-    line.appendChild(box);
   }
 
   apply(savedChoice());
+  /* Marks the page as scripted before it is first drawn, which is why this script is in <head> without defer. The
+   * stylesheet shows the control only on a marked page, so with no JavaScript it never appears rather than
+   * appearing and doing nothing - the reserved-control fault D204 leaves to the maintainer for the filter box. */
+  root.className = root.className ? root.className + " js" : "js";
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", setUpMenu);
   } else {

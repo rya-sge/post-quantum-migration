@@ -123,10 +123,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .subtitle { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .site-header a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
 .site-header [aria-current="true"] { font-weight: 700; }
-/* The theme menu, added by theme.js as the last item of the nav list, not in the brand line (log D212; absent
-   without JavaScript). It is a phone row only: the rule below the breakpoint block hides it on a wide screen,
-   where the header has no width problem to solve and the row cost 29 px of height and the run's only layout
-   shift. The row is still in the list at that width, so nothing a reader can see moves when the script adds it. */
+/* The theme menu, the last item of the nav list rather than of the brand line, which it used to share with the
+   site name (log D212). It is in the built HTML, so it is laid out with the header and moves nothing; it is shown
+   only once `theme.js` has marked the page, so with no JavaScript it is never drawn instead of being drawn inert.
+   `theme.js` runs in <head> without defer, which is what puts the mark there before the first paint. */
+.nav-theme { display: none; }
+.js .nav-theme { display: block; }
 .theme-switch { display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
 .theme-switch select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.3rem; }
 /* T13: the header navigation (pq-plan73#D59-D62, #D82), replacing the Categories menu of pq-readability-nav#D7.
@@ -158,7 +160,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
     width: auto; height: auto; max-width: none; max-height: none; overflow: visible;
     background: none; color: inherit;
   }
-  .nav-fold-tab, .nav-drawer-head, .nav-theme { display: none; }
+  .nav-fold-tab, .nav-drawer-head { display: none; }
+  .nav-theme { margin-left: auto; }
 }
 /* A browser with no Popover API ignores the attribute, so the drawer is an ordinary block that is always shown and
    the whole bar reads as a list. The two controls that would do nothing there are hidden (D93's pattern for "?"). */
