@@ -188,6 +188,8 @@ Each entry says who decided:
   - [D204 — The filter box's layout shift is not fixed in plan #73, and why (2026-12-17)](#d204--the-filter-boxs-layout-shift-is-not-fixed-in-plan-73-and-why-2026-12-17)
   - [D205 — Zcash's accounts level is "live", not "partly live", because no use is cited (2026-12-17)](#d205--zcashs-accounts-level-is-live-not-partly-live-because-no-use-is-cited-2026-12-17)
   - [D206 — A ZIP reader is a third-party source, whatever it reproduces (2026-12-17)](#d206--a-zip-reader-is-a-third-party-source-whatever-it-reproduces-2026-12-17)
+  - [D208 — The accent is deep teal, and blue is left to the charts (2026-12-17)](#d208--the-accent-is-deep-teal-and-blue-is-left-to-the-charts-2026-12-17)
+  - [D209 — The reference markers read the muted grey (2026-12-17)](#d209--the-reference-markers-read-the-muted-grey-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1526,6 +1528,26 @@ Each entry says who decided:
 - **Why:** the References page defines `official` as the organisation's own blog, documentation, security page or press release, and states that a status rests on primary sources while third-party analyses are leads that never carry a status alone. A site that faithfully reproduces someone else's specifications is still not that organisation speaking, and the label is what a reader uses to judge the claim.
 - **What this does not change:** the Zcash activation does not rest on it. The project's own announcement and the dated chain reading carry it, and this reference only confirms the two heights and that the post-quantum ZIPs are still drafts.
 - **Decided by:** found by the validator in plan #73 (finding V1-12), on a reference added earlier the same day by the assistant; an assistant default, awaiting the maintainer's confirmation.
+
+### D208 — The accent is deep teal, and blue is left to the charts (2026-12-17)
+
+- **Decision:** `--link` becomes `#0f6e6e` in the light theme and `#5ec4c4` in the dark one, in place of `#0b57d0` and `#8ab4ff`. `--chart-post-quantum` keeps the two blues it had.
+- **Why the accent moves at all:** the maintainer read the shipped layout and found the blue ugly. Everything interactive on the site reads this one variable, in bold or underlined, so every page read as a wall of default browser links.
+- **Why blue in particular had to go:** `--chart-post-quantum` was the same hex as `--link` in both themes, so blue meant "interactive" and "post-quantum data" at once. Leaving the chart colour where it is and moving the accent separates the two meanings, which is a correctness gain and not only a matter of taste.
+- **Measured, not assumed:** 6.04:1 on the light background and 5.54:1 on the light panel; 8.69:1 and 7.72:1 on the dark pair. WCAG 2.2 AA asks 4.5:1 for text. Against the four status-band backgrounds the accent stands at least 44 CIE76 delta E in every one of normal vision, deuteranopia, protanopia and tritanopia, so it never reads as a status.
+- **What the measurement also showed:** the teal and the muted grey are 3.2 delta E apart under deuteranopia, so a link and the muted text around it look the same colour to a red-green colour-blind reader. Prose links keep the browser's underline, which is what tells them apart; a future change that removes that underline would break it.
+- **A gap this leaves, measured:** against the green band that `.references li:target` paints behind a reference the reader has just jumped to, the accent reads 4.37:1, under AA. The dark theme already had this gap before the change (4.36:1) and the light theme did not (4.62:1). `#0d6666` with `#69cbcb` clears it on both sides, at 4.88:1 and 4.77:1, with no other ratio lowered.
+- **Alternatives considered:** keeping the blue and changing only the weights and underlines, which leaves the two meanings of blue joined; and moving `--chart-post-quantum` instead, which would re-open the chart palette and its own measurements.
+- **Decided by:** the move off blue is the maintainer's feedback of 17 December; the hex pair is an assistant default from plan #74, awaiting the maintainer's confirmation.
+
+### D209 — The reference markers read the muted grey (2026-12-17)
+
+- **Decision:** `.ref a` sets `color: var(--muted)` and gains an underline on hover and on focus. The markers kept no colour of their own before, so all 4,454 of them inherited the accent.
+- **Why:** the markers are the densest interactive thing on the site, and in the accent colour they pulled the eye away from the prose they annotate. The maintainer's feedback named them; it put their number at roughly 770, and the built site carries 4,454.
+- **Why this does not weaken WCAG 1.4.1:** colour never distinguished a marker in the first place. In the accent a marker stood 2.58:1 from the body text it sits in, under the 3:1 that WCAG technique G183 asks of a link set apart by colour alone, so the bracket notation `[n]` and the superscript position have always been what identify it. In grey a marker stands 2.65:1 from the same text, marginally further, and the new hover and focus underline adds a cue the markers did not have.
+- **Checked:** axe-core 4.14.1 over all 65 pages at 390 and 1280 px in both schemes, 260 runs, 0 violations, and no marker in any needs-review item; Lighthouse accessibility 100 on the five pages plan #73 measured, mobile and desktop.
+- **Alternatives considered:** a permanent underline on every marker, which at 0.75em crowds the superscript against the line above; and leaving the markers on the accent, which is what made the pages read as a wall of links.
+- **Decided by:** the maintainer's feedback of 17 December, carried into plan #74; the grey and the hover underline are an assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 

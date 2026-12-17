@@ -5,7 +5,12 @@
   --bg: #ffffff;
   --fg: #1d1f23;
   --muted: #5b616b;
-  --link: #0b57d0;
+  /* Deep teal, not blue (pq-plan74#D208). Everything interactive reads this one variable, so the old #0b57d0 made
+     every page look like a wall of default browser links, and it was the same hex as --chart-post-quantum, which left
+     blue meaning both "interactive" and "post-quantum data". Measured 6.04:1 on --bg and 5.54:1 on --panel (AA needs
+     4.5:1), and at least 44 CIE76 delta E from all four band backgrounds under deuteranopia, protanopia and
+     tritanopia, so it never reads as a status. The dark blocks below carry its pair. */
+  --link: #0f6e6e;
   --border: #d6d9de;
   --panel: #f4f5f7;
   /* Four colour bands (pq-readability-hw-staking#D6): green in use, yellow testing, blue planned or research, grey no
@@ -34,13 +39,18 @@
   --chart-neutral: #5b616b;
 }
 
+/* The dark pair of the teal accent is #5ec4c4 (pq-plan74#D208): 8.69:1 on the dark --bg and 7.72:1 on the dark
+   --panel, and at least 48 delta E from all four dark band backgrounds under the three simulated deficiencies.
+   --chart-post-quantum keeps #8ab4ff in both themes on purpose, so blue now means post-quantum data only.
+   The two dark blocks hold the same declarations and nothing else (tests/test_theme.py), so this note sits outside
+   them. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #15171b;
     --fg: #e6e8eb;
     --muted: #a2a8b2;
-    --link: #8ab4ff;
+    --link: #5ec4c4;
     --border: #3a3f47;
     --panel: #1f2228;
     --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
@@ -58,7 +68,7 @@
   --bg: #15171b;
   --fg: #e6e8eb;
   --muted: #a2a8b2;
-  --link: #8ab4ff;
+  --link: #5ec4c4;
   --border: #3a3f47;
   --panel: #1f2228;
   --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
@@ -232,7 +242,13 @@ tbody th { font-weight: 600; min-width: 9rem; }
 
 /* Reference markers and lists. */
 .ref { font-size: 0.75em; line-height: 0; }
-.ref a { text-decoration: none; padding: 0 0.1em; }
+/* The 4,454 markers read the muted grey, not the accent (pq-plan74#D209). What tells a marker from the text around it
+   is never its colour: at the old #0b57d0 a marker stood 2.58:1 from the body text, under the 3:1 that WCAG technique
+   G183 asks of a link set apart by colour, so the bracket notation and the superscript have always carried it. Grey
+   stands 2.65:1 from the same text, so nothing about 1.4.1 changes, and the hover and focus underline below adds a
+   cue the markers did not have. */
+.ref a { color: var(--muted); text-decoration: none; padding: 0 0.1em; }
+.ref a:hover, .ref a:focus-visible { text-decoration: underline; }
 /* Two reference markers in a row are each about 19 px wide, under the 24 px minimum target
    (WCAG 2.2 AA 2.5.8). They qualify under the rule's spacing exception instead: this margin puts
    more than 24 px between the centres of adjacent markers, so a 24 px circle centred on one does
