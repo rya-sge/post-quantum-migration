@@ -253,7 +253,9 @@ class LegendNoteTest(RenderedSite):
     def test_the_note_stands_with_the_legend_on_every_category_page(self):
         note = words_of(in_use_levels_note())
         pages_with_legend = [path for path, page_html in self.pages.items() if '<div class="legend">' in page_html]
-        self.assertEqual(len(pages_with_legend), len(sitedata.CATEGORY_TITLES))
+        # Every category page, and the home page, which carries the legend as the key to its chart (log D211).
+        self.assertEqual(set(pages_with_legend),
+                         {f"{category_id}.html" for category_id in sitedata.CATEGORY_TITLES} | {"index.html"})
         for page_path in pages_with_legend:
             with self.subTest(page=page_path):
                 self.assertIn(note, words_of(self.pages[page_path]))

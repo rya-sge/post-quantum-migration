@@ -7,7 +7,9 @@ from dataclasses import dataclass
 from datetime import date
 
 from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND, Site
-from .base import SITE_NAME, PageContext, esc, table_scroll, page, ref_list, status_badge, text_with_refs, time_tag
+from .base import (
+    SITE_NAME, PageContext, esc, legend_line, table_scroll, page, ref_list, status_badge, text_with_refs, time_tag,
+)
 from .category import LAYER_LABELS, SECONDARY_LAYERS
 from .charts import Bar, Segment, stacked_chart
 from .timeline import (
@@ -32,8 +34,10 @@ def render(site: Site, today: date | None = None) -> dict[str, str]:
         _intro(site, ctx),
         "<h2>Where each category stands</h2>",
         "<p>Each entry is counted once, at the most advanced status of its layers; a TLS transport layer is not counted. "
-        "Blockchains are counted per layer: one row for accounts and one for consensus. The category page gives every layer. "
-        f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p>',
+        "Blockchains are counted per layer: one row for accounts and one for consensus. The category page gives every layer.</p>",
+        # The legend is the key to the bars below as well as to the table's columns (log D211); it carries the
+        # "levels can be hard to tell apart" link the paragraph above used to repeat.
+        legend_line(ctx),
         _overview_chart(site, ctx),
         _overview_table(site, ctx),
         _what_changed(site, ctx),

@@ -190,6 +190,8 @@ Each entry says who decided:
   - [D206 — A ZIP reader is a third-party source, whatever it reproduces (2026-12-17)](#d206--a-zip-reader-is-a-third-party-source-whatever-it-reproduces-2026-12-17)
   - [D208 — The accent is deep teal, and blue is left to the charts (2026-12-17)](#d208--the-accent-is-deep-teal-and-blue-is-left-to-the-charts-2026-12-17)
   - [D209 — The reference markers read the muted grey (2026-12-17)](#d209--the-reference-markers-read-the-muted-grey-2026-12-17)
+  - [D210 — The legend is the key to the charts: each level carries its texture (2026-12-17)](#d210--the-legend-is-the-key-to-the-charts-each-level-carries-its-texture-2026-12-17)
+  - [D211 — The home page carries the legend (2026-12-17)](#d211--the-home-page-carries-the-legend-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1549,6 +1551,23 @@ Each entry says who decided:
 - **One surface left open, measured:** `.entry li:target` paints `--band-testing-bg` behind an entry the reader has just reached from a "more" link. On the dark theme's band, `--muted` reads 4.32:1, under AA, where the accent read 4.95:1, so the markers lose on that one transient surface what they gain everywhere else. The shortfall is not the markers': every piece of muted text in a targeted entry has read 4.32:1 there since before this plan. Fixing it means lightening the dark `--muted` itself, which is a site-wide variable with its own measured history, so it is recorded here rather than changed in passing. Lightening it to `#a8aeb8` would read 4.63:1 on that band and raise every other muted ratio.
 - **Alternatives considered:** a permanent underline on every marker, which at 0.75em crowds the superscript against the line above; and leaving the markers on the accent, which is what made the pages read as a wall of links.
 - **Decided by:** the maintainer's feedback of 17 December, carried into plan #74; the grey and the hover underline are an assistant default, awaiting the maintainer's confirmation.
+### D210 — The legend is the key to the charts: each level carries its texture (2026-12-17)
+
+- **Decision:** in the page legend, every level shows the texture its chart bars are drawn with, beside the shape and the word it already had. One legend keys the table and every chart on the page; a chart gets no legend of its own.
+- **How it is held:** the bars and the key are drawn from one set of tiles, so they cannot show a level differently. The build fails when a page draws a level in a chart that its legend does not key.
+- **Why:** [D92](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09) gave every level a pattern so that colour is never the only cue, but nothing on the site said which texture meant which level. The textures therefore told a bar's segments apart without naming any of them, which is not what D92 asked for.
+- **What was not lost:** each bar is followed by a line naming every level and its count, in the same order as the segments. Nothing said so, so a reader looking at the diagram could not read it.
+- **Scope:** 20 pages draw a level, not the home page alone.
+- **Alternatives considered:** a key beside each chart, which repeats the vocabulary on every page that has one and lets the two copies drift; a key on the home page only, which leaves the 19 category pages unreadable.
+- **What is deliberately not keyed:** the single-colour bar, which counts rather than grades and names no level; and "not recorded", which is the absence of a level and is not in the legend. A chart that ever draws "not recorded" fails the build until it is keyed or kept out, which is the point.
+- **Decided by:** the gap was reported by the maintainer on 17 December; the placement is plan #74's D-74-3, an assistant default, awaiting the maintainer's confirmation.
+
+### D211 — The home page carries the legend (2026-12-17)
+
+- **Decision:** the overview page shows the same legend as a category page, above its chart. The sentence "Levels can be hard to tell apart" leaves the paragraph above, since the legend already carries that link.
+- **Why:** of the 20 pages that draw a level, the home page was the only one with no legend at all, and its chart is the one that shows all nine. Under [D210](#d210--the-legend-is-the-key-to-the-charts-each-level-carries-its-texture-2026-12-17) the key lives in the legend, so the page cannot key its chart without one.
+- **Alternatives considered:** a key of its own above the home chart, which is the second vocabulary D210 rejects; the texture inside every status badge, which would put it in the nine columns of every table on the site.
+- **Decided by:** plan #74's D-74-2, where the maintainer scoped the home page to cheap fixes and named the chart legend among them; the placement above the chart is an assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 

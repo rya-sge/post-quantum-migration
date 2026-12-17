@@ -4,7 +4,8 @@ Every page carries the CSP and referrer meta tags; internal links and their #fra
 loaded from another host (only a plain `<a href>` may point there, with rel="noopener noreferrer"); no
 inline script, style or event handler; no cookie or browser-storage call in any shipped file, except the theme
 choice that theme.js keeps under one localStorage key; the main script,
-`site.js`, makes no network request and writes no HTML (pq-roadmap-site-v2 §3.1, #D2).
+`site.js`, makes no network request and writes no HTML (pq-roadmap-site-v2 §3.1, #D2). Every level a chart draws is
+identified by the page's legend key, so its texture names a level and not only a neighbour (log D92, D210).
 """
 
 from __future__ import annotations
@@ -41,6 +42,14 @@ SVG_FORBIDDEN = re.compile(
 )
 SVG_REFERENCE = re.compile(r"""\b(?:xlink:)?href\s*=\s*["']([^"']*)["']|url\(\s*['"]?([^)'"]*)""", re.IGNORECASE)
 CSS_REMOTE = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.-]*:)?//|@import", re.IGNORECASE)
+# A chart bar and the legend's key swatch are drawn from the same tiles (render/level_textures.py), so a page that
+# draws a level in a chart must also key it: the texture tells a reader nothing otherwise (log D92, D210).
+CHART_SEGMENT_LEVEL = re.compile(r'<rect class="chart-seg lvl-([\w-]+)"')
+KEY_SWATCH_LEVEL = re.compile(r'<svg class="level-texture"[^>]*><rect class="chart-seg lvl-([\w-]+)"')
+PATTERN_FILL = re.compile(r'fill="url\(#([\w-]+)\)"')
+PATTERN_ID = re.compile(r'<pattern id="([\w-]+)"')
+# The single-colour bar counts rather than grading, so it names no level and the legend keys nothing for it.
+UNKEYED_SEGMENTS = frozenset({"count"})
 # The site's policy (templates/base.html); every page must carry exactly this one, directive by directive,
 # so a policy weakened by an added source or directive fails (pq-roadmap-site#D2).
 SITE_CONTENT_SECURITY_POLICY = (
@@ -236,8 +245,27 @@ def _check_shipped_file(path: Path, out_dir: Path) -> list[Problem]:
         problems.append(error(relative, "CSS url() to another host, or an @import"))
     if path.suffix.lower() == ".svg":
         problems += [error(relative, message) for message in svg_problems(content)]
+    if path.suffix.lower() == ".html":
+        problems += [error(relative, message) for message in chart_texture_problems(content)]
     if path.suffix.lower() == ".js":
         problems += [error(relative, f"forbidden call in a shipped script: {match.group(0)}") for match in SCRIPT_FORBIDDEN_CALL.finditer(content)]
+    return problems
+
+
+def chart_texture_problems(page_html: str) -> list[str]:
+    """Why a reader cannot read this page's chart textures: a level drawn with no entry in the legend's key, or a
+    patterned fill whose tile is missing (log D92, D210).
+
+    A texture that identifies no level separates the segments of a bar without naming any of them, which is what
+    D92 asked the patterns to do. The levels drawn and the levels keyed are read from the same markup, so a chart
+    added to a page with no legend, or a level added to the data and not to the legend, is reported here."""
+    keyed = set(KEY_SWATCH_LEVEL.findall(page_html))
+    unkeyed = sorted(set(CHART_SEGMENT_LEVEL.findall(page_html)) - keyed - UNKEYED_SEGMENTS)
+    problems = [f'chart draws the level "{level}", which the legend key does not identify: give it a key entry, '
+                "or keep it out of the charts" for level in unkeyed]
+    tiles = set(PATTERN_ID.findall(page_html))
+    problems += [f'fill="url(#{wanted})" with no <pattern id="{wanted}"> on the page'
+                 for wanted in sorted(set(PATTERN_FILL.findall(page_html)) - tiles)]
     return problems
 
 

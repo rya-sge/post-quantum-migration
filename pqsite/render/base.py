@@ -20,6 +20,7 @@ from ..sitedata import (
     CATEGORY_SECTIONS, CATEGORY_TITLES, FIG_MARKER, LEGEND, LEVEL_BANDS, MENU_PAGES_IN_SECTIONS, REF_MARKER, STD_MARKER,
     TERM_MARKER, Site, plain_join, section_of,
 )
+from .level_textures import texture_key_defs, texture_key_swatch
 
 SITE_NAME = "Post-quantum migration tracker"  # pq-roadmap-site-v2#D13
 SITE_SUBTITLE = "Blockchains, wallets, custody and infrastructure: what each project has published"
@@ -280,12 +281,17 @@ def also_links(ref: dict) -> str:
     return f'. <span class="also">Also: {links}</span>'
 
 
-def status_badge(level: str) -> str:
+def status_badge(level: str, texture_key: bool = False) -> str:
+    """The level as a badge: its shape and its word beside the colour, so colour is never the only cue (log D92).
+
+    `texture_key=True` puts the texture the level's chart bars carry inside the badge, which is how the legend
+    identifies the levels of every chart on the page (log D210). Elsewhere a badge keeps the shape and the word."""
     entry = LEGEND.get(level)
     if entry is None:
         return f'<span class="status">{esc(level)}</span>'
     return (
         f'<span class="status status-{esc(level)}" title="{esc(entry.meaning)}">'
+        f'{texture_key_swatch(level) if texture_key else ""}'
         f'<span class="shape" aria-hidden="true">{entry.shape}</span> {esc(entry.word)}</span>'
     )
 
@@ -303,15 +309,20 @@ def in_use_levels_note() -> str:
 
 def legend_line(ctx: PageContext, provider: bool = False) -> str:
     """The legend, a link to the note that levels can be hard to tell apart and, on a provider category
-    (`"provider": true` in its JSON), the note that levels and placement may differ from the provider's own view."""
+    (`"provider": true` in its JSON), the note that levels and placement may differ from the provider's own view.
+
+    It is also the key to the page's charts: each level carries the texture its bars are drawn with, so one key
+    serves the table and every chart (log D210). `charts.py` draws from the same tiles, in `level_textures`."""
     # The nine levels in four colour bands, each level keeping its shape and word (pq-readability-hw-staking#D6).
     bands = "".join(
         f'<li class="band band-{esc(band.band_id)}"><span class="band-name">{esc(band.name)}:</span> '
-        + " ".join(status_badge(level) for level in band.levels) + "</li>"
+        + " ".join(status_badge(level, texture_key=True) for level in band.levels) + "</li>"
         for band in LEVEL_BANDS
     )
     line = (
-        f'<div class="legend"><p class="legend-title">Legend, in four colour bands:</p><ul class="legend-bands">{bands}</ul>'
+        f'<div class="legend">{texture_key_defs()}<p class="legend-title">Legend, in four colour bands:</p>'
+        f'<ul class="legend-bands">{bands}</ul>'
+        f'<p class="legend-note">Each level shows the texture its bars carry in this page\'s charts.</p>'
         f"{in_use_levels_note()}"
         f'<p class="legend-links"><a href="{ctx.link("about.html#legend")}">What they mean</a>. '
         f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p></div>'

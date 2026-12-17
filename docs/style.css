@@ -394,6 +394,9 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 .legend-bands li, .level-summary li { margin: 0.25rem 0; }
 .legend-bands .status, .level-summary .status { margin: 0.1rem 0.15rem; }
 .band-name { font-weight: 600; }
+/* The chart key (log D210): a legend badge carries the texture its bars are drawn with, from the same tiles
+   (render/level_textures.py), so the key and the bars cannot drift apart. */
+.level-texture { width: 1.75em; height: 0.9em; margin-right: 0.3em; vertical-align: -0.05em; }
 .legend-links { margin: 0.3rem 0 0.75rem; font-size: 0.9rem; }
 .level-summary { margin: 1rem 0; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--panel); }
 .rank-source { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0; }
