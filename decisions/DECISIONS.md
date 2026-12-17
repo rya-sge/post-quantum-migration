@@ -66,6 +66,7 @@ Each entry says who decided:
   - [D172 — Arc, Circle and CCTP keep their levels after Circle's 14 December targets (2026-12-15)](#d172--arc-circle-and-cctp-keep-their-levels-after-circles-14-december-targets-2026-12-15)
   - [D175 — "Ready for users": a cited checklist beside the level (2026-12-15)](#d175--ready-for-users-a-cited-checklist-beside-the-level-2026-12-15)
   - [D188 — A stronger classical curve is never shown as post-quantum progress (2026-12-17)](#d188--a-stronger-classical-curve-is-never-shown-as-post-quantum-progress-2026-12-17)
+  - [D221 — How a "none" channel cell is written when the mechanism is known (2026-12-17)](#d221--how-a-none-channel-cell-is-written-when-the-mechanism-is-known-2026-12-17)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -664,6 +665,19 @@ Each entry says who decided:
 - **Why:** several projects answered the December 2026 BN254 advisory by migrating to BLS12-381, and one described that migration in the same breath as a 2027 post-quantum target. A reader scanning levels would otherwise read a classical repair as progress toward the thing this site tracks.
 - **Alternatives considered:** a separate "classical strength" column, rejected for now as a second scale competing with the levels, of which the site keeps one ([D71](#d71--the-first-level-scale-and-a-dated-none-2026-12-09) and the entries that extend it); and silence on classical moves, rejected because projects announce them as security news and a reader meets them anyway.
 - **Decided by:** an assistant default applied across the SP1, Scroll and Bitcoin entries in plan #73; awaiting the maintainer's confirmation.
+
+### D221 — How a "none" channel cell is written when the mechanism is known (2026-12-17)
+
+- **Decision:** a channel or transport cell at `none` names the classical mechanism where the project documents it, cited to the project's own source pinned at a commit. Where nothing is published about the mechanism, the bare "nothing published" form stays, with the date it was searched.
+  - **Two rows already read this way.** Bitkey records an NFC secure channel using X25519 and an app-to-server Noise channel using P-256, and GridPlus records requests encrypted with AES-256-CBC under an elliptic-curve Diffie-Hellman key on P-256. Each is cited to the project's own code at a pinned commit.
+  - **The standard is that source, not a marketing page.** A sentence calling a link "securely encrypted" is not the same claim and does not satisfy this.
+- **Why:** the level alone cannot separate the two statements it carries. Both are "no published plan found" under the legend, but one means a classical key exchange exists, is described, and has no post-quantum plan, while the other means nothing is published at all. A reader cannot tell them apart from the level, and the better-evidenced of the two looks identical to the vaguer one.
+- **What has not been reviewed, stated so this entry does not claim a reach it has not got:** the convention governs cells written from here on. **12** `none` cells sit in the Hardware wallets channel column, and **47** more in the transport columns of Custody (17), Exchanges (15), HSM and cloud KMS (7), MPC wallets (6), Enclaves (1) and Software key management (1). **None of the 59 has been reviewed against this convention.**
+- **Promoting a row is research, not rewording.** The two rows above read correctly because someone read those projects' source and cited a file at a commit; every other `none` channel cell cites nothing at all. Six rows are researchable the same way — Trezor, Jade, BitBox, Coldcard, Tangem and Keystone — and each promotion would add a new positive cryptographic claim to a public tracker, so they are a named task rather than a tail-end edit.
+- **Interaction with [D219](#d219--the-channel-layer-turns-on-whether-a-key-exchange-exists-not-on-whether-the-device-is-air-gapped-2026-12-17):** a cell cannot be promoted before settling whether the device has a channel at all. NGRAVE Zero and SafePal S1 pass transactions by QR, and Tangem's cards work over NFC, so some may belong at `na` rather than `none`. D219 requires that to be checked per device and never inferred from the device's marketing category.
+- **Alternatives considered:** a tenth level splitting the two meanings, refused because it would make every category carry a distinction only one column needs, and because both cases genuinely are "no plan"; and rewording the 12 in-scope cells now, refused because six of them need a source that does not yet exist in the data.
+- **Decided by:** the maintainer's reviewer, under the standing latitude to change a rule where that improves the site. The scoping to one column with the remainder recorded as unreviewed is an assistant judgement, made after a survey of all 59 cells.
+
 
 ## Sources and citations
 
