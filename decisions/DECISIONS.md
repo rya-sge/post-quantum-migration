@@ -94,6 +94,7 @@ Each entry says who decided:
   - [D177 — Two cryptography reviews in plan #72 (2026-12-15)](#d177--two-cryptography-reviews-in-plan-72-2026-12-15)
   - [D189 — Where a source enumerates its own exposure, the row carries every item (2026-12-17)](#d189--where-a-source-enumerates-its-own-exposure-the-row-carries-every-item-2026-12-17)
   - [D195 — Every GitHub reference names a commit, whatever its kind (2026-12-17)](#d195--every-github-reference-names-a-commit-whatever-its-kind-2026-12-17)
+  - [D199 — A height fixed by a specification, plus a dated reading of the chain, satisfies M4 (2026-12-17)](#d199--a-height-fixed-by-a-specification-plus-a-dated-reading-of-the-chain-satisfies-m4-2026-12-17)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -826,6 +827,15 @@ Each entry says who decided:
 - **Why:** the narrower filter exempted exactly the links most likely to move. On 17 Dec 2026 BEP-736, cited on `master`, was revised the same day BNB Chain announced its hard fork, raising ML-DSA-44 to ML-DSA-65; the site's parameter and "the specification" then disagreed under one URL, and the rule that exists to prevent this did not look at that reference.
 - **Alternatives considered:** leaving specification links unpinned so they always show the current text, rejected because a row states what it was written against and a reader must be able to see that version.
 - **Decided by:** the gap identified by the seat writing the Node upgrades tests (plan #73, T19); an assistant default, awaiting the maintainer's confirmation.
+
+### D199 — A height fixed by a specification, plus a dated reading of the chain, satisfies M4 (2026-12-17)
+
+- **Decision:** where an upgrade activates at a block height fixed by the project's own specification, an activation may be stated once the chain has passed that height, cited to a dated reading of the chain, even when the project has published no announcement. The row must say that no announcement was found, with the date it was checked.
+  - Applied to Zcash NU8: ZIP 280 fixes height 3,685,000, the chain passed it on 17 Dec 2026, and the row now carries both the dated reading and the absence of an announcement. The level stays `partly-live`.
+- **Why:** the chain is the primary source here, and an explorer is the instrument that reads it, not a third party making a claim about the project. The specification supplies the rule and the chain supplies the fact; together they are stronger evidence than a press release, which is why holding the level at `testing` while the chain has demonstrably passed the activation height would make the site less accurate rather than more careful.
+- **How this differs from the Canton entry decided the same day (D-note below), which went the other way:** Canton's activation is an operation someone performs and reports, with no height to observe and no reading that showed it had happened, so its status went back to `released`. The test is not "official or third-party" but **whether the activating event is publicly observable and was observed on a stated date**. A deterministic height passing is observable; an operator action is not.
+- **Alternatives considered:** waiting for an official announcement, rejected because the activation is already true and the site would be silently behind; and leaving the row without the caveat, rejected because the Node upgrades entry carried it while the chain row, which is what justifies the level, did not.
+- **Decided by:** found by the validator in plan #73 (finding V1-3), which reported that the entry was candid and the row was not; an assistant default, awaiting the maintainer's confirmation.
 
 ## Data and categories
 
