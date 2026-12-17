@@ -531,7 +531,8 @@ def _milestone_sort(milestone: dict | None) -> str:
 def _milestone(milestone: dict | None, site: Site, ctx: PageContext) -> str:
     if not milestone:
         return '<span class="muted">none published</span>'
-    when = f' <span class="when">({esc(milestone["date"])})</span>' if milestone.get("date") else ""
+    # pq-plan73#R4, D28, D44: the build writes this date, so it goes through `time_tag` like every other.
+    when = f' <span class="when">({time_tag(milestone["date"])})</span>' if milestone.get("date") else ""
     return text_with_refs(milestone, site, ctx) + when
 
 
