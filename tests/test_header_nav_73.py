@@ -1,21 +1,27 @@
-"""The header navigation rebuilt in plan #73 (pq-plan73#D59-#D62, #D82): section tabs, the Learn and About menus,
-the phone "Menu", `aria-current`, and every page reachable from the bar.
+"""The header navigation: the Categories mega menu, the Learn and About menus, the phone "Menu", `aria-current`,
+and every page reachable from the bar.
 
 **This replaces the Categories-menu tests of plan #72** (`test_nav_72.py`, pq-readability-nav#D7). The person removed
 that menu in pq-plan73#D59 and the header was rebuilt around five section tabs, so those four tests described a header
 that no longer exists. Every promise they made is made again here, against the new bar, with nothing dropped:
 
-- a menu on every page, each category once, under its section, in order -> `HeaderBarTest`, `SectionTabsTest`
-- the link text is the category's title                                -> `SectionTabsTest`
+- a menu on every page, each category once, under its section, in order -> `HeaderBarTest`, `CategoryColumnsTest`
+- the link text is the category's title                                -> `CategoryColumnsTest`
 - `aria-current="page"` on the current page's link alone               -> `AriaCurrentTest`, which also checks the
                                                                           tab holding it (new in #D59)
 - Guidance and Timeline outside the menu                               -> `HeaderBarTest`
 
-**What "operable by keyboard" is tested as.** The bar is native `<details>`/`<summary>`: the browser opens, closes and
-announces it, and `static/site.js` only adds the W3C APG extras on top. The suite runs no DOM, so this file asserts
-the markup contract that makes the native behaviour apply — a `<summary>` in the tab order, a panel inside its
-`<details>`, no script-only attribute, every panel's links present while the fold is closed — and asserts that the
-script never cancels the native activation. It does not drive a browser; `KeyboardOperationTest` says so per test.
+**The five section tabs are one tab now** (pq-plan74#D217): the sections became the five columns of a single
+Categories panel. Every promise #73's tests made about a section tab is made here about its column — the same
+categories, in the same order, with the same one-line descriptions — so the rename cost no coverage.
+
+**What "operable by keyboard" is tested as.** Each tab is a `<button popovertarget>` and its panel a native popover
+(pq-plan74#D207): the browser opens it, closes the others, closes it on Escape and on a click outside, announces its
+state, and keeps it in the top layer so the page below does not move. The suite runs no DOM, so this file asserts the
+markup contract that makes that behaviour apply — a `<button>` in the tab order, a `popovertarget` naming its own
+panel's `id`, no script-only attribute, every panel's links present while nothing is open — and asserts that
+`static/site.js` has stopped doing by hand what the primitive now does. It does not drive a browser;
+`KeyboardOperationTest` says so per test.
 
 The site is loaded and rendered once per class, with no rank file.
 """
@@ -32,8 +38,9 @@ from pathlib import Path
 from pqsite import sitedata
 from pqsite.render import PAGES
 from pqsite.render.base import (
-    ABOUT_MENU, LEARN_MENU, PHONE_DRAWER_ID, PHONE_MENU_LABEL, SEARCH_ITEM_CLASS, SEARCH_PAGE_LINK,
-    STATUS_LINKS_OUTSIDE_SECTIONS, STATUS_PAGE_LINK, THEME_SELECT_ID, section_menus,
+    ABOUT_MENU, CATEGORIES_MENU_LABEL, LEARN_MENU, PHONE_DRAWER_ID, PHONE_MENU_LABEL, SEARCH_ITEM_CLASS,
+    SEARCH_PAGE_LINK, STATUS_LINKS_OUTSIDE_SECTIONS, STATUS_PAGE_LINK, THEME_SELECT_ID, categories_menu,
+    category_columns, column_heading_id,
 )
 from pqsite.sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, MENU_PAGES_IN_SECTIONS
 
@@ -124,9 +131,16 @@ def _selector_matches(selector: str, path: list[tuple[str, frozenset[str]]]) -> 
             return False
     return True
 TAB = re.compile(
-    r'<details class="nav-menu" id="nav-(?P<menu_id>[^"]+)">'
-    r'<summary(?P<summary_attributes>[^>]*)>(?P<label>.*?)</summary>'
-    r'<div class="nav-panel"><ul>(?P<panel>.*)</ul></div></details>\Z', re.S)
+    r'<button type="button" class="nav-tab" popovertarget="nav-(?P<menu_id>[^"]+)"(?P<tab_attributes>[^>]*)>'
+    r'(?P<label>.*?)</button>'
+    r'<div class="nav-panel(?P<wide> nav-panel-wide)?" popover id="nav-(?P=menu_id)">'
+    r'<p class="nav-panel-name">(?P<panel_name>.*?)</p>'
+    r'<ul class="nav-columns">(?P<panel>.*)</ul></div>\Z', re.S)
+# One column of a panel: its heading and the list the heading names. A one-column panel writes neither.
+COLUMN = re.compile(
+    r'<li class="nav-column">'
+    r'(?:<p class="nav-column-name" id="(?P<heading_id>[^"]+)">(?P<heading>.*?)</p>)?'
+    r'<ul(?: aria-labelledby="(?P<labelled_by>[^"]+)")?>(?P<links>.*?)</ul></li>', re.S)
 BAR_LINK = re.compile(r'<a href="(?P<href>[^"]*)"(?P<attributes>[^>]*)>(?P<label>.*?)</a>\Z', re.S)
 PANEL_ITEM = re.compile(
     r'<li><a href="(?P<href>[^"]*)"(?P<attributes>[^>]*)>(?P<label>.*?)</a>'
@@ -134,9 +148,11 @@ PANEL_ITEM = re.compile(
 ANY_LINK = re.compile(r'href="([^"]*)"')
 TAGS = re.compile(r"<[^>]+>")
 DIGITS = re.compile(r"\d+")
-# An attribute a tab must not carry: each one would either take the summary out of the tab order, rename the
-# control the browser already names, or state an open/closed state the browser does not keep in step.
-SCRIPT_ONLY_ON_A_TAB = ("tabindex", "role=", "aria-expanded", "aria-haspopup", "hidden")
+# An attribute a tab must not carry: each one would either take the button out of the tab order, rename the
+# control the browser already names, or state an open/closed state the browser does not keep in step. A button
+# with `popovertarget` is given `aria-expanded` and the link to its panel by the browser (pq-plan74#D207), so
+# writing either here would be a second, stale copy of what the browser maintains.
+SCRIPT_ONLY_ON_A_TAB = ("tabindex", "role=", "aria-expanded", "aria-haspopup", "aria-controls", "hidden")
 
 
 def load_site() -> sitedata.Site:
@@ -190,19 +206,36 @@ class BarItem:
 
     @property
     def holds_current(self) -> bool:
-        return 'aria-current="true"' in self.tab.group("summary_attributes")
+        return 'aria-current="true"' in self.tab.group("tab_attributes")
+
+    def columns(self) -> list[dict]:
+        """The panel's columns in order: the heading's id and words, what its list says it is named by, and that
+        column's links. A one-column panel (Learn, About) has an empty heading and names nothing."""
+        panel = self.tab.group("panel")
+        found = list(COLUMN.finditer(panel))
+        if len(found) != panel.count('<li class="nav-column">'):
+            raise AssertionError(f"{self.page_path}: panel {self.menu_id} has a column this test cannot read")
+        columns = []
+        for column in found:
+            items = list(PANEL_ITEM.finditer(column.group("links")))
+            if len(items) != column.group("links").count("<li>"):
+                raise AssertionError(f"{self.page_path}: panel {self.menu_id} has an item this test cannot read")
+            columns.append({
+                "heading_id": column.group("heading_id") or "",
+                "heading": words_of(column.group("heading") or ""),
+                "labelled_by": column.group("labelled_by") or "",
+                "links": [{
+                    "target": site_path(self.page_path, item.group("href")),
+                    "label": words_of(item.group("label")),
+                    "nav_line": words_of(item.group("nav_line") or ""),
+                    "attributes": item.group("attributes"),
+                } for item in items],
+            })
+        return columns
 
     def panel_links(self) -> list[dict]:
-        """The tab's panel, one entry per link: its target from the site root, its words and its description."""
-        items = list(PANEL_ITEM.finditer(self.tab.group("panel")))
-        if len(items) != self.tab.group("panel").count("<li>"):
-            raise AssertionError(f"{self.page_path}: panel {self.menu_id} has an item this test cannot read")
-        return [{
-            "target": site_path(self.page_path, item.group("href")),
-            "label": words_of(item.group("label")),
-            "nav_line": words_of(item.group("nav_line") or ""),
-            "attributes": item.group("attributes"),
-        } for item in items]
+        """Every link of the tab's panel, in reading order, whatever column it sits in."""
+        return [link for column in self.columns() for link in column["links"]]
 
 
 def header_of(page_path: str, page_html: str) -> str:
@@ -243,10 +276,9 @@ def expected_panel_targets(section_id: str, categories: tuple[str, ...]) -> list
 
 
 def expected_bar() -> list[tuple[str, str]]:
-    """The bar's items in order, as ("link"|"tab", label): Status, the five section tabs, Guidance and Timeline,
-    Learn, About, Search (#D59, #D60)."""
-    items = [("link", STATUS_PAGE_LINK[1])]
-    items += [("tab", section_title) for _, section_title, _ in CATEGORY_SECTIONS]
+    """The bar's items in order, as ("link"|"tab", label): Status, Categories, Guidance and Timeline, Learn,
+    About, Search (#D60, pq-plan74#D217)."""
+    items = [("link", STATUS_PAGE_LINK[1]), ("tab", CATEGORIES_MENU_LABEL)]
     items += [("link", label) for _, label in STATUS_LINKS_OUTSIDE_SECTIONS]
     items += [("tab", LEARN_MENU.tab_label), ("tab", ABOUT_MENU.tab_label)]
     items.append(("link", SEARCH_PAGE_LINK[1]))
@@ -264,6 +296,22 @@ def every_page_in_the_bar() -> list[str]:
     return targets
 
 
+def the_cards_own_rule() -> str:
+    """The declarations of the first `.nav-panel { }` rule, with its comments taken out.
+
+    The card's own rule, not every `.nav-panel` rule in the file: the no-popover fallback sets `box-shadow: none`
+    and `max-height: none` on purpose, so a search of all of them joined would accept a card with no shadow and no
+    cap. The comments go because a declaration this file explains on its own line is preceded by `*/` and not by
+    `;`, and a test that reads a property as absent because a comment sits in front of it fails whatever the
+    stylesheet says — including when the stylesheet is right.
+    """
+    sheet = STYLESHEET.read_text(encoding="utf-8")
+    rules = re.findall(r"(?<![\w-])\.nav-panel\s*\{([^}]*)\}", sheet)
+    if not rules:
+        raise AssertionError(".nav-panel has no rule")
+    return re.sub(r"/\*.*?\*/", "", rules[0], flags=re.S)
+
+
 class RenderedSite(unittest.TestCase):
     """The site rendered once, shared by the tests of this file."""
 
@@ -274,16 +322,17 @@ class RenderedSite(unittest.TestCase):
 
 
 class HeaderBarTest(RenderedSite):
-    """#D59, #D60: one bar on every page — Status, a tab per section of `CATEGORY_SECTIONS`, Guidance and Timeline
-    as links of their own, the Learn and About menus, Search. This is the old test "a menu on every page", and the
-    old "Guidance and Timeline stay outside the menu", retargeted at the new bar."""
+    """#D60, pq-plan74#D217: one bar on every page — Status, the Categories tab, Guidance and Timeline as links of
+    their own, the Learn and About menus, Search. This is the old test "a menu on every page", and the old
+    "Guidance and Timeline stay outside the menu", retargeted at the new bar."""
 
-    def test_the_bar_reads_as_d59_and_d60_wrote_it(self):
-        """The words themselves, not the constants they are built from: a renamed tab would otherwise pass."""
+    def test_the_bar_reads_as_d217_wrote_it(self):
+        """The words themselves, not the constants they are built from: a renamed tab would otherwise pass. The
+        five section tabs #D59 put here are one Categories tab since pq-plan74#D217; their sections are the
+        columns of its panel, which `CategoryColumnsTest` holds to the same promises."""
         self.assertEqual([(kind, label) for kind, label in expected_bar()], [
             ("link", "Status"),
-            ("tab", "Networks"), ("tab", "Cross-chain & data"), ("tab", "Assets & staking"),
-            ("tab", "Wallets"), ("tab", "Custody, keys & exchanges"),
+            ("tab", "Categories"),
             ("link", "Guidance"), ("link", "Timeline"),
             ("tab", "Learn"), ("tab", "About"),
             ("link", "Search"),
@@ -309,29 +358,64 @@ class HeaderBarTest(RenderedSite):
                 for target in outside:
                     self.assertNotIn(target, in_a_tab)
 
-    def test_the_tab_ids_are_the_section_ids_then_learn_and_about(self):
+    def test_the_tab_ids_are_categories_then_learn_and_about(self):
         items = bar_items("index.html", self.pages["index.html"])
-        expected = [section_id for section_id, _, _ in CATEGORY_SECTIONS] + [LEARN_MENU.menu_id, ABOUT_MENU.menu_id]
-        self.assertEqual([item.menu_id for item in items if item.is_tab], expected)
+        self.assertEqual([item.menu_id for item in items if item.is_tab],
+                         ["categories", LEARN_MENU.menu_id, ABOUT_MENU.menu_id])
 
-    def test_section_menus_are_built_from_category_sections_and_nothing_else(self):
-        menus = section_menus(self.site)
-        self.assertEqual([(menu.menu_id, menu.tab_label) for menu in menus],
+    def test_the_columns_are_built_from_category_sections_and_nothing_else(self):
+        columns = category_columns(self.site)
+        self.assertEqual([(column.column_id, column.heading) for column in columns],
                          [(section_id, title) for section_id, title, _ in CATEGORY_SECTIONS])
+        self.assertEqual(categories_menu(self.site).columns, tuple(columns))
 
 
-class SectionTabsTest(RenderedSite):
-    """#D59, #D62, #D82: each tab lists its own section's categories in order, by the category's title, each with a
-    one-line description outside its link; no status count in the header. This is the old tests "each category once
-    under its section in order" and "menu link text is the category title"."""
+class CategoryColumnsTest(RenderedSite):
+    """#D62, #D82, pq-plan74#D217: the Categories panel holds one column per section, in order, each listing its
+    own section's categories by title with a one-line description outside the link; no status count in the header.
+    This is #73's "each category once under its section in order" and "menu link text is the category title",
+    retargeted from the section tabs at the columns that replaced them."""
 
-    def test_each_tab_lists_its_sections_categories_in_order(self):
+    def categories_panel(self, page_path: str, page_html: str):
+        return next(item for item in bar_items(page_path, page_html) if item.is_tab and item.menu_id == "categories")
+
+    def test_each_column_lists_its_sections_categories_in_order(self):
         for page_path, page_html in self.pages.items():
             with self.subTest(page=page_path):
-                tabs = {item.menu_id: item for item in bar_items(page_path, page_html) if item.is_tab}
-                for section_id, _, categories in CATEGORY_SECTIONS:
-                    targets = [link["target"] for link in tabs[section_id].panel_links()]
+                columns = {column["heading"]: column for column in self.categories_panel(page_path, page_html).columns()}
+                for section_id, section_title, categories in CATEGORY_SECTIONS:
+                    targets = [link["target"] for link in columns[section_title]["links"]]
                     self.assertEqual(targets, expected_panel_targets(section_id, categories))
+
+    def test_the_columns_are_the_five_sections_in_order(self):
+        columns = self.categories_panel("index.html", self.pages["index.html"]).columns()
+        self.assertEqual([column["heading"] for column in columns],
+                         [section_title for _, section_title, _ in CATEGORY_SECTIONS])
+
+    def test_every_column_names_its_own_list_for_a_screen_reader(self):
+        """Five lists in one panel run together without it. The name is a paragraph and not a heading, because a
+        heading here would sit above the page's own `<h1>`; `aria-labelledby` gives the list the name instead."""
+        for page_path, page_html in self.pages.items():
+            with self.subTest(page=page_path):
+                for column in self.categories_panel(page_path, page_html).columns():
+                    with self.subTest(column=column["heading"]):
+                        self.assertTrue(column["heading"], "a column of the Categories panel has no name")
+                        self.assertEqual(column["labelled_by"], column["heading_id"],
+                                         "the column's list is not named by its own heading")
+
+    def test_a_columns_heading_id_is_one_the_build_keeps_for_itself(self):
+        """A page heading taking the same id would steal the column's name. The build reserves these ids, so this
+        checks the markup uses the reserved spelling and nothing else."""
+        reserved = {column_heading_id(section_id) for section_id, _, _ in CATEGORY_SECTIONS}
+        shown = {column["heading_id"] for column in self.categories_panel("index.html", self.pages["index.html"]).columns()}
+        self.assertEqual(shown, reserved)
+
+    def test_the_panel_of_five_columns_is_the_wide_card_and_the_others_are_not(self):
+        for item in bar_items("index.html", self.pages["index.html"]):
+            if not item.is_tab:
+                continue
+            with self.subTest(tab=item.menu_id):
+                self.assertEqual(bool(item.tab.group("wide")), item.menu_id == "categories")
 
     def test_every_category_is_in_exactly_one_tab_and_every_one_is_there(self):
         items = bar_items("index.html", self.pages["index.html"])
@@ -349,17 +433,15 @@ class SectionTabsTest(RenderedSite):
             with self.subTest(category=category_id):
                 self.assertEqual(shown[f"{category_id}.html"], title)
 
-    def test_every_link_of_a_section_tab_carries_a_one_line_description_outside_the_link(self):
+    def test_every_link_of_a_category_column_carries_a_one_line_description_outside_the_link(self):
         """#D62, #D82: the description sits beside the link, never inside it, so the link's name stays the page's
         name. The Learn and About menus (#D60) carry none: those pages have no data file to hold one, and the
-        decision asks for a description inside a *section* tab."""
-        section_ids = {section_id for section_id, _, _ in CATEGORY_SECTIONS}
-        for item in bar_items("index.html", self.pages["index.html"]):
-            if not item.is_tab or item.menu_id not in section_ids:
-                continue
-            for link in item.panel_links():
-                with self.subTest(tab=item.menu_id, link=link["target"]):
-                    self.assertTrue(link["nav_line"], f"{link['target']} has no description in the {item.menu_id} tab")
+        decision asks for a description beside a *category*."""
+        for column in self.categories_panel("index.html", self.pages["index.html"]).columns():
+            for link in column["links"]:
+                with self.subTest(column=column["heading"], link=link["target"]):
+                    self.assertTrue(link["nav_line"],
+                                    f"{link['target']} has no description in the {column['heading']} column")
                     self.assertNotIn(link["nav_line"], link["label"])
 
     def test_the_learn_and_about_menus_show_a_page_name_alone(self):
@@ -483,27 +565,90 @@ class AriaCurrentTest(RenderedSite):
 
 
 class KeyboardOperationTest(RenderedSite):
-    """#D59, #D61: the bar opens with a keyboard. The browser does that for a `<details>`/`<summary>`; these tests
-    assert the markup contract that makes it apply, and that nothing in the bar needs a script.
+    """#D59, #D61, pq-plan74#D207: the bar opens with a keyboard. The browser does that for a `<button>` that
+    carries `popovertarget`; these tests assert the markup contract that makes it apply, and that nothing in the
+    bar needs a script.
 
     None of this drives a browser: the suite runs no DOM. What a browser does with the markup is not re-tested here;
     what is tested is that the markup stays the markup a browser operates.
     """
 
-    def test_every_tab_is_a_summary_inside_its_own_details(self):
-        """A `<summary>` is focusable and activated by Enter and Space by the browser itself; a `<div>` with a
-        handler is not. Each panel sits inside the same `<details>`, so the browser shows and hides it."""
+    def test_every_tab_is_a_button_that_names_its_own_panel(self):
+        """A `<button>` is focusable and activated by Enter and Space by the browser itself; a `<div>` with a
+        handler is not. `popovertarget` must name that tab's own panel: the `TAB` pattern matches the id in the
+        attribute against the id on the panel, so a tab wired to another tab's panel does not match at all."""
         for page_path, page_html in self.pages.items():
             with self.subTest(page=page_path):
                 for item in bar_items(page_path, page_html):
                     if not item.is_tab:
                         continue
                     whole = item.html
-                    self.assertTrue(whole.startswith('<details class="nav-menu" '), whole[:80])
-                    self.assertTrue(whole.endswith("</details>"), whole[-80:])
-                    opening = whole[: whole.index(">") + 1]
-                    self.assertTrue(whole[len(opening):].startswith("<summary"),
-                                    "the summary is not the first child of its details")
+                    self.assertTrue(whole.startswith('<button type="button" class="nav-tab" popovertarget="'),
+                                    whole[:80])
+                    wide = item.tab.group("wide") or ""
+                    self.assertIn(f'<div class="nav-panel{wide}" popover id="nav-{item.menu_id}">', whole)
+                    self.assertTrue(whole.endswith("</div>"), whole[-80:])
+
+    def test_a_panel_is_a_popover_and_nothing_in_the_bar_is_a_details_any_more(self):
+        """#D207: a `<details>` panel expands in the document flow, which is what pushed the page down by about
+        200 px. Not one `<details>` is left in the bar — the phone "Menu" fold became a popover too (log D212),
+        so the whole header is now the one primitive."""
+        for page_path, page_html in self.pages.items():
+            with self.subTest(page=page_path):
+                bar = header_of(page_path, page_html)
+                self.assertEqual(bar.count("<details"), 0, "the bar still holds a <details>")
+                # Counted on the opening tag. `class="nav-panel"` exactly would skip the wide card, which
+                # spells it `class="nav-panel nav-panel-wide"`, and `class="nav-panel` alone also counts each
+                # `<p class="nav-panel-name">`, which is how this line first read 6 panels where there are 3.
+                self.assertEqual(bar.count('<div class="nav-panel'), bar.count('popover id="nav-'),
+                                 "a panel is not a popover")
+                self.assertNotIn("nav-menu", bar, "the retired nav-menu class is still written")
+
+    def test_every_panel_names_its_section_for_the_browsers_without_popover(self):
+        """Where `popover` is unsupported the attribute is ignored and the stylesheet shows the panels in the flow
+        with their tabs hidden, so each panel carries its section's name itself; otherwise those lists would stand
+        open with nothing saying what each one is."""
+        for item in bar_items("index.html", self.pages["index.html"]):
+            if not item.is_tab:
+                continue
+            with self.subTest(tab=item.menu_id):
+                self.assertEqual(words_of(item.tab.group("panel_name")), item.label)
+
+    def test_the_stylesheet_takes_the_panel_out_of_the_flow_and_makes_it_a_card(self):
+        """The done-when of #D207 is that nothing below a panel moves, which holds only while the panel is
+        positioned: a `position: static` panel would be back in the flow even as a popover."""
+        card = the_cards_own_rule()
+        self.assertRegex(card, r"position:\s*(fixed|absolute)")
+        # The card's own rule, not every `.nav-panel` rule in the file: the no-popover fallback below sets
+        # `box-shadow: none`, so a search of all of them together would accept a card with no shadow at all.
+        for wanted in ("box-shadow", "border-radius", "background"):
+            with self.subTest(property=wanted):
+                found = re.search(rf"(?:^|;)\s*{wanted}:\s*([^;]+)", card)
+                self.assertIsNotNone(found, f".nav-panel sets no {wanted}, so it is not a floating card")
+                self.assertNotEqual(found.group(1).strip(), "none", f".nav-panel sets {wanted} to none")
+
+    def test_the_stylesheet_keeps_the_card_inside_the_window(self):
+        """Measured at 390 px, the five columns stack to a card 1,473 px tall, in all three engines. The card
+        follows the bar, so without a cap its last rows sit below the window where no scrolling reaches them: the
+        card has to scroll inside itself. The fallback rule below puts the panel back in the flow, so the cap is
+        read from the card's own rule and not from every `.nav-panel` rule joined."""
+        card = the_cards_own_rule()
+        height = re.search(r"(?:^|;)\s*max-height:\s*([^;]+)", card)
+        self.assertIsNotNone(height, ".nav-panel sets no max-height, so a tall card runs past the window")
+        self.assertNotEqual(height.group(1).strip(), "none", ".nav-panel lifts its own height cap")
+        self.assertRegex(card, r"(?:^|;)\s*overflow-y:\s*(auto|scroll)",
+                         "the card is capped but does not scroll, so the rows past the cap are unreachable")
+
+    def test_the_stylesheet_marks_the_current_section_with_an_accent_bar(self):
+        """#D207: the tab of the section the reader is in carries a bar in the accent colour, which is read from
+        `var(--link)` and never written as a value here."""
+        sheet = STYLESHEET.read_text(encoding="utf-8")
+        rule = re.search(r'\.nav-tab\[aria-current="true"\]\s*\{([^}]*)\}', sheet)
+        self.assertIsNotNone(rule, 'no rule for .nav-tab[aria-current="true"]')
+        self.assertRegex(rule.group(1), r"border-bottom-color:\s*var\(--link\)")
+        thickness = re.search(r"\.nav-tab\s*\{(?:[^}]*?)border-bottom:\s*(\d+)px", sheet)
+        self.assertIsNotNone(thickness, ".nav-tab reserves no room for the accent bar")
+        self.assertIn(int(thickness.group(1)), (2, 3), "the accent bar is not 2-3 px")
 
     def test_no_tab_overrides_what_the_browser_already_gives_it(self):
         for page_path, page_html in self.pages.items():
@@ -511,7 +656,7 @@ class KeyboardOperationTest(RenderedSite):
                 for item in bar_items(page_path, page_html):
                     if not item.is_tab:
                         continue
-                    attributes = item.tab.group("summary_attributes")
+                    attributes = item.tab.group("tab_attributes")
                     for attribute in SCRIPT_ONLY_ON_A_TAB:
                         self.assertNotIn(attribute, attributes,
                                          f"the {item.menu_id} tab carries {attribute}, which the browser handles")
@@ -524,7 +669,7 @@ class KeyboardOperationTest(RenderedSite):
                 for handler in re.findall(r'\son[a-z]+="', bar):
                     self.fail(f"the header of {page_path} carries {handler.strip()} …")
 
-    def test_every_panel_link_is_in_the_page_with_every_fold_closed(self):
+    def test_every_panel_link_is_in_the_page_with_nothing_open(self):
         """No `open` and no `hidden`: a reader with no script, and a search of the page's text, still has the links."""
         for page_path, page_html in self.pages.items():
             with self.subTest(page=page_path):
@@ -537,26 +682,44 @@ class KeyboardOperationTest(RenderedSite):
                     reachable += [item.target] if not item.is_tab else [link["target"] for link in item.panel_links()]
                 self.assertEqual(reachable, every_page_in_the_bar())
 
-    def test_the_script_adds_the_apg_extras_and_cancels_no_native_activation(self):
-        """Read from `static/site.js`, not from a browser: `setUpNavMenus` must keep Escape and must never call
-        `preventDefault`, which is what would stop Enter or Space from opening a tab."""
+    def test_the_script_does_nothing_for_the_header_at_all(self):
+        """Read from `static/site.js`, not from a browser. #D207 moved four behaviours to the primitive -- one
+        panel open at a time, Escape, the click outside, the focus coming back -- and log D212 made the phone
+        drawer a popover as well, which took the last two: Escape on the drawer, and closing the inner panel
+        before the drawer that holds it. So the script owes the header nothing, and the right assertion is that
+        it touches none of it. A behaviour added back here should first be shown missing in all three engines."""
         source = SITE_SCRIPT.read_text(encoding="utf-8")
-        start = source.index("function setUpNavMenus()")
-        body = source[start: source.index("\n  }\n", start)]
-        self.assertIn('"Escape"', body, "Escape no longer closes an open menu")
-        self.assertIn(".focus()", body, "Escape no longer gives focus back to the tab")
-        self.assertNotIn("preventDefault", body, "the script cancels an activation the browser handles")
-        self.assertIn("setUpNavMenus();", source, "setUpNavMenus is never called")
+        retired = ("closeThePhoneMenuOnEscape", "setUpNavMenus", "details.nav-menu", "details.nav-fold",
+                   "showPopover", "hidePopover", ":popover-open", ".nav-panel", ".nav-tab", ".nav-fold",
+                   ".site-nav")
+        for name in retired:
+            with self.subTest(retired=name):
+                self.assertNotIn(name, source, f"the script still works the header by hand ({name})")
+
+
+def css_blocks(sheet: str, opening: str) -> list[str]:
+    """The text inside every at-rule block whose header is `opening`, braces counted so a nested block is kept.
+
+    Every one of them, not the first: the stylesheet carries three `@supports not selector(:popover-open)` blocks
+    -- the nav's, the drawer's and the help's -- and a test that read only the first would report a rule missing
+    because another block holds it. That is how this file's own fallback test failed the day the nav gained a
+    block of its own, ahead of the drawer's."""
+    blocks, at = [], 0
+    while True:
+        try:
+            start = sheet.index(opening, at) + len(opening)
+        except ValueError:
+            return blocks
+        depth, at = 1, start
+        while depth:
+            depth += {"{": 1, "}": -1}.get(sheet[at], 0)
+            at += 1
+        blocks.append(sheet[start:at - 1])
 
 
 def css_block(sheet: str, opening: str) -> str:
-    """The text inside the at-rule block whose header is `opening`, braces counted so a nested block is kept."""
-    start = sheet.index(opening) + len(opening)
-    depth, at = 1, start
-    while depth:
-        depth += {"{": 1, "}": -1}.get(sheet[at], 0)
-        at += 1
-    return sheet[start:at - 1]
+    """The first such block, for a header the stylesheet writes once."""
+    return css_blocks(sheet, opening)[0]
 
 
 def declarations_for(block: str, selector: str) -> list[str]:
@@ -708,9 +871,10 @@ class PhoneMenuTest(RenderedSite):
         attribute is inert, so the drawer is an ordinary block that is always shown and the whole bar reads as a
         list; the two buttons that could then open and close nothing are hidden instead of lying."""
         sheet = STYLESHEET.read_text(encoding="utf-8")
-        block = css_block(sheet, "@supports not selector(:popover-open) {")
+        blocks = css_blocks(sheet, "@supports not selector(:popover-open) {")
         for hidden in (".nav-fold-tab", ".nav-close"):
-            self.assertTrue(any("display: none" in body for body in declarations_for(block, hidden)),
+            shown = [body for block in blocks for body in declarations_for(block, hidden)]
+            self.assertTrue(any("display: none" in body for body in shown),
                             f"{hidden} does nothing without the Popover API and is still shown")
 
     def test_every_row_a_reader_taps_is_at_least_44_px_tall_on_a_phone(self):
@@ -724,10 +888,16 @@ class PhoneMenuTest(RenderedSite):
         control added to the drawer later is checked the day it is added, and one renamed fails until its new name
         carries the height. The browser measurement is in the Playwright spec; this is what the suite can hold."""
         block = css_block(STYLESHEET.read_text(encoding="utf-8"), "@media (max-width: 40rem) {")
-        covering = [selectors.strip() for selectors, body in
-                    re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", block, flags=re.S))
-                    if TARGET_HEIGHT in body]
-        selectors = [part.strip() for group in covering for part in group.split(",")]
+        rules = re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", block, flags=re.S))
+        selectors = [part.strip() for group, body in rules if TARGET_HEIGHT in body
+                     for part in group.split(",")]
+        # A control this block hides is not a target, so it is not asked for a height. The tabs are hidden here
+        # under pq-plan74#D217 option A -- each panel is part of the drawer, so there is nothing to open -- and
+        # they stay in the markup, because the same markup serves the wide bar. The exemption is deliberately
+        # narrow: only a selector naming the control itself counts, never one naming an ancestor, and what is
+        # left visible is measured in a browser by `drawer-rows.spec.mjs` in all three engines.
+        hidden = [part.strip() for group, body in rules if "display: none" in body
+                  for part in group.split(",")]
         for page_path, page_html in self.pages.items():
             parser = _Controls()
             parser.feed(PHONE_DRAWER.match(header_of(page_path, page_html)).group(0))
@@ -736,9 +906,33 @@ class PhoneMenuTest(RenderedSite):
             for path in parser.controls:
                 shown = " > ".join(f"{tag}{''.join('.' + name for name in sorted(classes))}" for tag, classes in path)
                 with self.subTest(page=page_path, control=shown[-90:]):
+                    if any(_selector_matches(selector, path) for selector in hidden):
+                        continue
                     self.assertTrue(any(_selector_matches(selector, path) for selector in selectors),
                                     f"{page_path}: no rule in the phone block gives this control "
-                                    f"{TARGET_HEIGHT}: {shown[-200:]}")
+                                    f"{TARGET_HEIGHT}, and none hides it: {shown[-200:]}")
+
+    def test_a_panel_is_part_of_the_drawer_on_a_phone_and_not_a_card_over_it(self):
+        """pq-plan74#D217 option A. A panel shown in the top layer inside the drawer was measured, at 390 px, to
+        cost two things no reader should pay: Escape left the focus off its tab in Chromium, Firefox and WebKit,
+        and in Firefox the open card covered the next row so it could not be tapped. In the drawer's flow neither
+        is possible — a block cannot overlap its siblings, and there is one popover left to close, the drawer.
+
+        Read from the stylesheet, because the suite runs no browser; the behaviour itself is measured by
+        `nav-popover.spec.mjs`, whose phone test asserts the computed `position` and the focus return."""
+        sheet = STYLESHEET.read_text(encoding="utf-8")
+        block = css_block(sheet, "@media (max-width: 40rem) {")
+        in_the_flow = declarations_for(block, ".nav-panel:not(:popover-open)")
+        self.assertTrue(in_the_flow, "the phone block does not show the closed panels in the drawer's flow")
+        for wanted in ("display: block", "position: static"):
+            with self.subTest(declaration=wanted):
+                self.assertTrue(any(wanted in body for body in in_the_flow),
+                                f"a panel in the drawer does not declare {wanted}, so it floats over the drawer")
+        # The tabs are hidden here, so each panel's own name is the only thing that says which section it is.
+        name = declarations_for(block, ".nav-panel-name")
+        self.assertTrue(name, "the phone block says nothing about the panels' names")
+        self.assertFalse(any("display: none" in body for body in name),
+                         "the section names are hidden on a phone, leaving the rows with no section at all")
 
     def test_the_open_drawer_covers_the_page_instead_of_pushing_it_down(self):
         """The defect the drawer replaces: a `<details>` fold expands in the flow, so opening the menu moved the
@@ -754,18 +948,17 @@ class PhoneMenuTest(RenderedSite):
     def test_every_control_of_the_menu_shows_a_focus_ring(self):
         """A keyboard reader has to see where the focus is; the browser's own ring is removed by no rule here."""
         sheet = STYLESHEET.read_text(encoding="utf-8")
-        for selector in (".nav-fold-tab:focus-visible", ".nav-menu > summary:focus-visible",
-                         ".nav-close:focus-visible"):
+        for selector in (".nav-fold-tab:focus-visible", ".nav-tab:focus-visible", ".nav-close:focus-visible"):
             with self.subTest(selector=selector):
                 rule = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", sheet)
                 self.assertIsNotNone(rule, f"{selector} has no rule")
                 self.assertIn("outline", rule.group(1))
-        self.assertNotRegex(sheet, r"\.(nav-fold-tab|nav-close|nav-menu > summary)[^{]*\{[^}]*outline:\s*none")
+        self.assertNotRegex(sheet, r"\.(nav-fold-tab|nav-close|nav-tab)[^{]*\{[^}]*outline:\s*none")
 
     def test_the_header_is_not_sticky(self):
-        """log D150: on a wide screen an open panel is still part of the header's own flow, which needs a header
-        that scrolls. The phone drawer is fixed to the viewport, but it is not the header: the rule below reads
-        the `.site-header` rules alone."""
+        """log D150 keeps the header scrolling with the page. Since pq-plan74#D207 an open panel covers the page
+        instead of pushing it down, so the decision no longer rests on that; it stands on its own. The phone
+        drawer is fixed to the viewport, but it is not the header: this reads the `.site-header` rules alone."""
         sheet = STYLESHEET.read_text(encoding="utf-8")
         for rule in re.findall(r"\.site-header[^{]*\{([^}]*)\}", sheet):
             self.assertNotIn("position: sticky", rule)

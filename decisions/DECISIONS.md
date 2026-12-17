@@ -190,11 +190,15 @@ Each entry says who decided:
   - [D204 — The filter box's layout shift is not fixed in plan #73, and why (2026-12-17)](#d204--the-filter-boxs-layout-shift-is-not-fixed-in-plan-73-and-why-2026-12-17)
   - [D205 — Zcash's accounts level is "live", not "partly live", because no use is cited (2026-12-17)](#d205--zcashs-accounts-level-is-live-not-partly-live-because-no-use-is-cited-2026-12-17)
   - [D206 — A ZIP reader is a third-party source, whatever it reproduces (2026-12-17)](#d206--a-zip-reader-is-a-third-party-source-whatever-it-reproduces-2026-12-17)
+  - [D207 — The header's section panels are popovers, not folds (2026-12-17)](#d207--the-headers-section-panels-are-popovers-not-folds-2026-12-17)
   - [D208 — The accent is deep teal, and blue is left to the charts (2026-12-17)](#d208--the-accent-is-deep-teal-and-blue-is-left-to-the-charts-2026-12-17)
   - [D209 — The reference markers read the muted grey (2026-12-17)](#d209--the-reference-markers-read-the-muted-grey-2026-12-17)
   - [D210 — The legend is the key to the charts: each level carries its texture (2026-12-17)](#d210--the-legend-is-the-key-to-the-charts-each-level-carries-its-texture-2026-12-17)
   - [D211 — The home page carries the legend (2026-12-17)](#d211--the-home-page-carries-the-legend-2026-12-17)
   - [D212 — The phone menu is a drawer, one item a row, every row 44 px (2026-12-17)](#d212--the-phone-menu-is-a-drawer-one-item-a-row-every-row-44-px-2026-12-17)
+  - [D217 — One Categories tab, five columns (2026-12-17)](#d217--one-categories-tab-five-columns-2026-12-17)
+  - [D225 — On a phone a panel is part of the menu, not a card over it (2026-12-18)](#d225--on-a-phone-a-panel-is-part-of-the-menu-not-a-card-over-it-2026-12-18)
+  - [D218 — Four parts of the mega-menu mockup are not built (2026-12-17)](#d218--four-parts-of-the-mega-menu-mockup-are-not-built-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1560,6 +1564,20 @@ Each entry says who decided:
 - **What this does not change:** the Zcash activation does not rest on it. The project's own announcement and the dated chain reading carry it, and this reference only confirms the two heights and that the post-quantum ZIPs are still drafts.
 - **Decided by:** found by the validator in plan #73 (finding V1-12), on a reference added earlier the same day by the assistant; an assistant default, awaiting the maintainer's confirmation.
 
+### D207 — The header's section panels are popovers, not folds (2026-12-17)
+
+- **Decision:** each section tab is a button that opens its panel as a native popover, so the panel floats over the page in the browser's top layer. The tab loses its leading triangle and gains a chevron after the label, drawn in CSS; the panel is a card with its own background, a soft shadow and rounded corners; its links lose their underline, which returns on hover and on focus; the tab of the section the reader is in carries a 3 px bar in the accent colour, from `aria-current`.
+- **Why:** a `<details>` element expands **in the document flow**, so opening a panel pushed the page down. Measured on the built site before the change, at 1280 px in Chromium: opening a tab moved `<main>` down by 105 to 258 px, depending on how many rows the panel holds. Measured after it, in Chromium 156, Firefox 162 and WebKit 27.2 at 390 and 1280 px: 0 px, for all seven tabs, on the home page and on a category page.
+- **Why no library:** the popover is already in this site, for the "?" help of [D93](#d93---help-as-a-native-popover-2026-12-09). The browser gives Escape, the click outside, one panel open at a time, the `aria-expanded` state and the focus returning to the tab, so four behaviours written by hand in `site.js` were deleted rather than kept beside the primitive.
+- **What the stylesheet had to say out loud:** a popover's invoker is its implicit anchor, but `position-anchor: auto` must be written out. With it left to its initial value, all three engines placed the card at a corner of the window instead of under its tab.
+- **Where popover is unsupported:** the attribute is ignored, so the tabs are hidden and the panels read as lists in the flow, each naming its own section. That is the shape the "?" help already falls back to.
+- **Alternatives considered:** a menu library (Floating UI, accessible-menu, a11y-dialog), declined in plan #74 as a dependency bought for a defect the primitive already answers; and keeping `<details>` with an absolutely positioned panel, which stops the page moving but leaves Escape, the click outside and one-at-a-time as hand-written script.
+- **Status:** answers the layout shift [D150](#d150--no-sticky-table-header-2026-12-14) lived with. The header still scrolls with the page, and D150 stands on its own reasons.
+- **What the chevrons cost, and what it changed about a rule that already passed:** the seven items plus the chevrons wrapped the bar to two rows at 1280 px and took the header from 103 px to 145 px, so the space between the tabs was spent instead — the gap between items, the tabs' own padding, and the space before each chevron. The header came back to 111 px and the tabs to 30 px.
+  - Each tab therefore clears the 24 px target rule of [D198](#d198--adjacent-reference-markers-are-separated-to-meet-the-24-px-target-rule-2026-12-17) **by its own size**, where before it cleared it partly through the space around it. The rule still passes, for a different reason.
+  - Anyone restoring that spacing later should know the size is now load-bearing: a smaller tab with generous gaps was acceptable before and is not now.
+- **Decided by:** the maintainer, whose feedback was that the tabs read badly and that opening one moved the page; the popover as the means, the drawn chevron and the unsupported-popover fallback are assistant defaults, awaiting the maintainer's confirmation. Plan #74, D-74-9 and D-74-12.
+
 ### D208 — The accent is deep teal, and blue is left to the charts (2026-12-17)
 
 - **Decision:** `--link` becomes `#0d6666` in the light theme and `#69cbcb` in the dark one, in place of `#0b57d0` and `#8ab4ff`. `--chart-post-quantum` keeps the two blues it had.
@@ -1580,6 +1598,7 @@ Each entry says who decided:
 - **One surface left open, measured:** `.entry li:target` paints `--band-testing-bg` behind an entry the reader has just reached from a "more" link. On the dark theme's band, `--muted` reads 4.32:1, under AA, where the accent read 4.95:1, so the markers lose on that one transient surface what they gain everywhere else. The shortfall is not the markers': every piece of muted text in a targeted entry has read 4.32:1 there since before this plan. Fixing it means lightening the dark `--muted` itself, which is a site-wide variable with its own measured history, so it is recorded here rather than changed in passing. Lightening it to `#a8aeb8` would read 4.63:1 on that band and raise every other muted ratio.
 - **Alternatives considered:** a permanent underline on every marker, which at 0.75em crowds the superscript against the line above; and leaving the markers on the accent, which is what made the pages read as a wall of links.
 - **Decided by:** the maintainer's feedback of 17 December, carried into plan #74; the grey and the hover underline are an assistant default, awaiting the maintainer's confirmation.
+
 ### D210 — The legend is the key to the charts: each level carries its texture (2026-12-17)
 
 - **Decision:** in the page legend, every level shows the texture its chart bars are drawn with, beside the shape and the word it already had. One legend keys the table and every chart on the page; a chart gets no legend of its own.
@@ -1619,6 +1638,43 @@ Each entry says who decided:
 - **Alternatives considered:** a text field in the menu instead of a Search link, declined because the search index lives on the Search page and a field would do nothing without JavaScript, which the plan did not ask for; a menu library for the drawer, declined by the plan's own D-74-12 after the proposal was checked against this codebase; keeping the theme menu in the brand line, declined because that is the width the plan set out to recover; and hiding the theme menu above the breakpoint, taken and then reversed, because 29 px of header height is not worth a reader of the wide tables losing the override.
 - **Decided by:** the plan's phase-one task for the phone menu, from the design review of 17 December re-measured under D-74-4. The theme menu is in the menu on the maintainer's phone mockup of 17 December; its return to the wide bar is the orchestrator's design ruling, made after the maintainer handed the choice over on design grounds, and awaiting the maintainer's confirmation. The drawer's close button, the duplicate Search link and the 44 px figure are assistant defaults, awaiting the maintainer's confirmation. The review itself was prepared with Claude and is a proposal, not a source.
 
+### D217 — One Categories tab, five columns (2026-12-17)
+
+- **Decision:** the five section tabs of [D202](#d202--what-plan-73-shipped-2026-12-17) are one **Categories** tab. Its panel is a card of five columns, one per section, in the order the data lists them.
+  - Each column is headed by its section's name and lists that section's categories, each with the one-line description the menu already gave it.
+  - The bar is Status, Categories, Guidance, Timeline, Learn, About, Search: seven items where it held eleven.
+  - The column headings carry the accent colour through its variable; the tabs' own words stay in the ordinary text colour.
+- **Why:** the maintainer's mockup of a desktop mega menu, which puts all nineteen categories one click away instead of asking a reader to guess which of five sections holds the one they want.
+- **Why it does not move the page:** the panel is the popover of [D207](#d207--the-headers-section-panels-are-popovers-not-folds-2026-12-17), so that entry's measurement holds for it — 0 px of movement below the bar, in three engines at 390 and 1280 px.
+- **What this costs:** the bar no longer says which section the current page belongs to, only that the page is a category page. The accent bar under Categories carries that much; the breadcrumb and the "In this section" list carry the rest.
+- **What this restores:** [D179](#d179--a-categories-menu-a-breadcrumb-and-a-grouped-home-page-2026-12-15) had one "Categories" menu over the same five sections. This is that shape again, with the sections side by side instead of stacked, and with a panel that overlays rather than expands.
+- **Alternatives considered:** keeping the five tabs and widening their panels, which leaves the guessing in place; a two-level menu, which needs a second interaction before anything is readable.
+- **Decided by:** the maintainer, in a mockup. The column order, the reserved heading ids and the wide card are assistant defaults, awaiting the maintainer's confirmation. Plan #74.
+
+### D225 — On a phone a panel is part of the menu, not a card over it (2026-12-18)
+
+- **Decision:** below the phone breakpoint the Categories, Learn and About panels are shown in the menu's own flow, each with its name above its rows, and the tabs that open them are hidden. Above the breakpoint they stay the cards of [D217](#d217--one-categories-tab-five-columns-2026-12-17).
+  - The same markup serves both widths: the browser's rule that hides a closed panel is overridden here rather than a second copy of the links being written.
+  - The menu scrolls, so no panel can run past the bottom of the window.
+- **Why:** a panel opened over the menu that holds it is two layers to dismiss, and at 390 px it cost two faults measured in three browser engines — pressing Escape left the focus away from the control that had opened the panel, and in one engine the open card covered the next row, so that row could not be tapped. Neither is possible for a block in the flow: it cannot overlap the rows beside it, and one layer is left to close.
+- **What it costs:** the menu is long — thirty-four links on one scroll, where tapping a tab would have shown one section at a time. The section names are what a reader scans instead.
+- **Alternatives considered, all three measured or costed:** keeping each section a fold that opens in place, which is the shape [D212](#d212--the-phone-menu-is-a-drawer-one-item-a-row-every-row-44-px-2026-12-17) replaced; opening only the current section; and keeping the folds open above the breakpoint through a newer CSS property, which adds five stops to the keyboard path of every page and was declined for that.
+- **Measured after the change:** every control in the menu at least 44 px tall, thirty-four links reachable, and Escape closing the menu and returning the focus to the button that opened it — in all three engines at 390 px.
+- **What the tests can and cannot say about that 44 px, which the next person should not have to rediscover:** the test suite reads the stylesheet, so it can only say that a rule giving 44 px exists and matches every control the built page holds. It cannot say the control *is* 44 px, because a later rule may override the height and the asserted rule still exists and still matches.
+  - A guard that matches nothing is caught by deleting the rule it names. A guard that reads a declaration a later rule overrides survives that test too, because the rule genuinely exists — so no mutation of the stylesheet exposes it.
+  - **The browser measurement is therefore load-bearing, not a confirmation of the suite.** The rows that measured 30 px while this project's own check stayed green were found by measuring them in three engines, and only there.
+- **Decided by:** the maintainer's plan asked for the panels not to move the page; the choice between the four shapes was an assistant default that the maintainer accepted. Plan #74.
+
+### D218 — Four parts of the mega-menu mockup are not built (2026-12-17)
+
+- **Decision:** the colour strip beside a category, the four-level legend under the panel, the single "data as of" date and the keyboard-shortcut badge are **not** built. The mockup is an illustration, and its author said its colours stand for nothing. Each of the four contradicts a decision this log already holds, and the measurement behind each is written here so a later reader does not re-propose it.
+- **The colour strip:** four squares of about 12 px, with no number and no word. Plan #74's D-74-14 and D-74-15 require an entry count beside a bar for this reason, and [D14](#d14--plain-layout-checked-for-colour-blindness-2026-12-10) holds that nothing on the site may rest on colour alone. A proportional bar without a number also says nothing about how much data it stands for. If a strip is wanted later it carries a count and a word, and it is built from the category's own entries.
+- **The legend:** the mockup teaches four levels; the site has nine, in four bands. The nine-level legend is where the levels and their textures are explained ([D210](#d210--the-legend-is-the-key-to-the-charts-each-level-carries-its-texture-2026-12-17), [D211](#d211--the-home-page-carries-the-legend-2026-12-17)), so a second and smaller scheme in the header would contradict the one the pages carry.
+- **The date:** the mockup reads one date for all nineteen categories. The data holds six different `as_of` dates, from 2026-12-12 to 2026-12-17, so one date in the header would be wrong for most of them. If the header ever carries one it is the **oldest** and is worded as the oldest, never the newest; until then the honest place for it stays each page's own `as_of`.
+- **The shortcut badge:** it shows a Mac modifier glyph, which is wrong for most visitors, and the shortcut it advertises does not exist. The header keeps a Search **link** and not a search field: a field there would need the script to reach the search page, and [D2](#d2--one-small-local-script-2026-12-10) holds that every page works without it.
+- **Node upgrades, in passing:** it sits in the Networks column after Blockchains, where [D203](#d203--the-node-upgrades-page-groups-by-chain-and-a-scheduled-step-can-lead-it-2026-12-17)'s page put it, and it is a page and not a category. No column in the panel states how many items it holds, so nothing there can state a count that is wrong. If a count is ever added it counts categories and says so.
+- **Decided by:** the maintainer, who measured the mockup against the data and the log before passing it on.
+- **Why:** each of the four would put a claim on the page that the data does not support.
 ## Privacy and security of the site
 
 ### D96 — Privacy by construction (2026-12-09)

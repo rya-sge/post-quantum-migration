@@ -672,61 +672,15 @@
     target.scrollIntoView();
   }
 
-  /* T13, the header's menus (pq-plan73#D59-D61): the W3C APG disclosure-navigation behaviour on native <details>.
-   * The tabs open, close and read without it; these lines only add what a keyboard reader expects of a menu bar:
-   * opening one closes the others, Escape closes the open one (then the phone "Menu") and gives focus back to its
-   * tab, a click outside closes every one, and moving focus out of a menu closes it.
-   * The exception is finding F1 of menu-library-test.md: focus moving to another tab's summary leaves this menu
-   * open. An open panel sits in the page flow (log D150), so closing it on that blur moved the bar under the
-   * pointer and the click for the next tab landed on nothing.
-   * The phone drawer is not handled here at all: it is a popover (log D212), so the browser answers Escape, the
-   * click outside and the focus returning to the "Menu" button. These lines only make sure the groups inside it
-   * are closed again when the drawer closes, and leave Escape to the drawer while it is open, so that focus goes
-   * back to the button rather than to a summary the drawer has just hidden. */
-  function setUpNavMenus() {
-    var nav = document.querySelector(".site-nav");
-    if (!nav) { return; }
-    var menus = Array.prototype.slice.call(nav.querySelectorAll("details.nav-menu"));
-    var tabs = menus.map(function (menu) { return menu.querySelector("summary"); });
-    var drawer = nav.querySelector(".nav-fold[popover]");
-    var drawerOpen = false;
-
-    menus.forEach(function (menu) {
-      menu.addEventListener("toggle", function () {
-        if (!menu.open) { return; }
-        menus.forEach(function (other) { if (other !== menu) { other.open = false; } });
-      });
-      menu.addEventListener("focusout", function (event) {
-        var taking = event.relatedTarget;
-        if (!menu.open || !taking || menu.contains(taking) || tabs.indexOf(taking) !== -1) { return; }
-        menu.open = false;
-      });
-    });
-
-    if (drawer) {
-      drawer.addEventListener("toggle", function (event) {
-        drawerOpen = event.newState === "open";
-        if (drawerOpen) { return; }
-        menus.forEach(function (menu) { menu.open = false; });
-      });
-    }
-
-    nav.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape" || drawerOpen) { return; }
-      var open = menus.filter(function (menu) { return menu.open; })[0];
-      if (!open) { return; }
-      open.open = false;
-      open.querySelector("summary").focus();
-    });
-
-    document.addEventListener("click", function (event) {
-      if (nav.contains(event.target)) { return; }
-      menus.forEach(function (menu) { menu.open = false; });
-    });
-  }
+  /* T13, the header's menus: there is no code here any more, and that is the point.
+   * The section panels are native popovers (pq-plan74#D207) and the phone drawer is one too (log D212), so the
+   * browser opens one panel, closes the others, closes the open one on Escape, closes on a click outside, gives
+   * focus back to the control that opened it, and closes the inner panel before the drawer that holds it. Those
+   * six behaviours were written by hand here until this plan. They are deleted rather than kept beside the
+   * primitive, because a hand-written copy of a browser behaviour is a second answer that can disagree with it.
+   * Anything added back here should first be shown to be missing in Chromium, Firefox and WebKit. */
 
   setUpSearch();
-  setUpNavMenus();
   setUpSorting();
   setUpFilters();
   setUpRowFilter();

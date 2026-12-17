@@ -38,7 +38,7 @@ from pathlib import Path
 
 from pqsite import sitedata
 from pqsite.render import PAGES
-from pqsite.render.base import section_menus
+from pqsite.render.base import category_columns
 from pqsite.render.category import NODE_UPGRADES_PAGE
 from pqsite.render.node_upgrades import COLUMNS, PAGE_PATH, newest_entry_date
 from pqsite.render.sitemap import page_url, sitemap_xml
@@ -484,8 +484,9 @@ class ReachingThePageTest(unittest.TestCase):
         block = xml.split(f"<loc>{page_url(PAGE_PATH)}</loc>")[1].split("</url>")[0]
         self.assertIn(f"<lastmod>{newest}</lastmod>", block)
 
-    def test_the_networks_menu_lists_the_page_after_blockchains(self):
-        networks = next(menu for menu in section_menus(site()) if menu.menu_id == NETWORKS_SECTION)
+    def test_the_networks_column_of_the_menu_lists_the_page_after_blockchains(self):
+        # The Networks section was a tab of its own until pq-plan74#D217 made it a column of the Categories panel.
+        networks = next(column for column in category_columns(site()) if column.column_id == NETWORKS_SECTION)
         targets = [link.target for link in networks.links]
         self.assertIn(PAGE_PATH, targets)
         self.assertGreater(targets.index(PAGE_PATH), targets.index(CHAINS_PAGE))

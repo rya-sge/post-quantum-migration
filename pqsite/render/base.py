@@ -414,9 +414,15 @@ def contents_list(body: str, ctx: PageContext, site: Site) -> str:
 
 
 def _ids_the_template_writes(site: Site) -> set[str]:
-    """The ids that live outside a page's body, so a heading never takes one of them."""
-    menus = section_menus(site) + [LEARN_MENU, ABOUT_MENU]
-    return {"main", PHONE_DRAWER_ID, THEME_SELECT_ID} | {f"nav-{menu.menu_id}" for menu in menus}
+    """The ids that live outside a page's body, so a heading never takes one of them: the theme control
+    (pq-plan74#D212), the phone drawer, the panels the tabs open, and the heading of every column inside them
+    (pq-plan74#D217)."""
+    menus = [categories_menu(site), LEARN_MENU, ABOUT_MENU]
+    return (
+        {"main", PHONE_DRAWER_ID, THEME_SELECT_ID}
+        | {f"nav-{menu.menu_id}" for menu in menus}
+        | {column_heading_id(column.column_id) for menu in menus for column in menu.columns}
+    )
 
 
 # --- layout ----------------------------------------------------------------------------------
@@ -427,11 +433,14 @@ def _template() -> string.Template:
     return string.Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
 
 
-# --- the header navigation (pq-plan73#D59-D62, #D82, #D83) -----------------------------------
+# --- the header navigation (pq-plan73#D59-D62, #D82, #D83; pq-plan74#D207, #D217) -------------
 #
-# One bar: Status, a tab per section of CATEGORY_SECTIONS, Guidance and Timeline, the Learn and About menus, Search.
-# Every tab is a native `<details>`, so the whole bar works with no script (menu-library-test.md, the no-library
-# baseline the test recommends); `setUpNavMenus` in `static/site.js` adds only the W3C APG keyboard behaviour.
+# One bar: Status, the Categories tab, Guidance and Timeline, the Learn and About menus, Search. Categories opens
+# one panel of five columns, one per section of CATEGORY_SECTIONS (pq-plan74#D217, which folded the five section
+# tabs of pq-plan73#D59 into it).
+# Every tab is a button that opens its panel as a native popover, the primitive the "?" help already uses
+# (pq-plan74#D207). The browser alone opens one panel, closes the others, closes on Escape and on a click outside,
+# and keeps the panel in the top layer, so an open panel floats over the page instead of pushing it down.
 
 
 @dataclass(frozen=True)
@@ -444,31 +453,52 @@ class HeaderMenuLink:
 
 
 @dataclass(frozen=True)
-class HeaderMenu:
-    """One tab of the header bar: the word on its `<summary>` and the links its panel lists."""
+class HeaderMenuColumn:
+    """One column of a panel: the links under one heading. A panel of several columns is the Categories mega menu
+    (pq-plan74#D217); the Learn and About panels hold one column and write no heading."""
 
-    menu_id: str
-    tab_label: str
+    column_id: str
+    heading: str
     links: tuple[HeaderMenuLink, ...]
 
 
+@dataclass(frozen=True)
+class HeaderMenu:
+    """One tab of the header bar: the word on its button and the columns its panel lists."""
+
+    menu_id: str
+    tab_label: str
+    columns: tuple[HeaderMenuColumn, ...]
+
+    @property
+    def links(self) -> tuple[HeaderMenuLink, ...]:
+        """Every link the panel holds, in reading order, whatever column it sits in."""
+        return tuple(link for column in self.columns for link in column.links)
+
+
+def _one_column(menu_id: str, links: tuple[HeaderMenuLink, ...]) -> tuple[HeaderMenuColumn, ...]:
+    """A panel that is a plain list: one column, no heading, because its tab is already that heading."""
+    return (HeaderMenuColumn(menu_id, "", links),)
+
+
 # The pages that track nothing, in two menus (pq-plan73#D60); every URL is unchanged.
-LEARN_MENU = HeaderMenu("learn", "Learn", (
+LEARN_MENU = HeaderMenu("learn", "Learn", _one_column("learn", (
     HeaderMenuLink("learn/index.html", "Lessons"),
     HeaderMenuLink("quantum.html", "Quantum computers"),  # pq-roadmap-site-v3#D34
     HeaderMenuLink("algorithms/index.html", "Algorithms"),
     HeaderMenuLink("terms.html", "Glossary"),  # the glossary keeps its URL (pq-readability-nav#D25)
-))
-ABOUT_MENU = HeaderMenu("about", "About", (
+)))
+ABOUT_MENU = HeaderMenu("about", "About", _one_column("about", (
     HeaderMenuLink("gaps.html", "Gaps"),
     HeaderMenuLink("references.html", "References"),
     HeaderMenuLink("about.html", "About"),
     HeaderMenuLink("terms-of-use.html", "Terms of use"),  # pq-readability-nav#D4
     HeaderMenuLink("privacy.html", "Privacy policy"),  # pq-plan73#D49
-))
+)))
 # The links that stand on their own in the bar, the first and the last of it.
 STATUS_PAGE_LINK = ("index.html", "Status")
 SEARCH_PAGE_LINK = ("search.html", "Search")
+CATEGORIES_MENU_LABEL = "Categories"  # the one tab the five sections fold into (pq-plan74#D217)
 PHONE_MENU_LABEL = "Menu"  # the one disclosure the whole bar folds into below the phone breakpoint (pq-plan73#D61)
 PHONE_DRAWER_ID = "site-menu"  # what the "Menu" button's `popovertarget` names (log D212, pq-plan74#D-74-12)
 PHONE_DRAWER_CLOSE_LABEL = "Close the menu"
@@ -484,11 +514,13 @@ THEME_LABEL = "Theme"
 THEME_CHOICES = (("auto", "Auto (system)"), ("light", "Light"), ("dark", "Dark"))
 
 
-def section_menus(site: Site) -> list[HeaderMenu]:
-    """One tab per section of CATEGORY_SECTIONS, in order (pq-plan73#D59): that section's categories with their
-    `nav_line`, each followed by the pages MENU_PAGES_IN_SECTIONS lists after it. Networks therefore reads
-    Blockchains, Bitcoin layers, Node upgrades (pq-plan73#D83, which keeps D117's slot for Bitcoin layers)."""
-    menus = []
+def category_columns(site: Site) -> list[HeaderMenuColumn]:
+    """One column per section of CATEGORY_SECTIONS, in order: that section's categories with their `nav_line`, each
+    followed by the pages MENU_PAGES_IN_SECTIONS lists after it. Networks therefore reads Blockchains, Bitcoin
+    layers, Node upgrades (pq-plan73#D83, which keeps D117's slot for Bitcoin layers).
+
+    These were five tabs of their own until pq-plan74#D217 made them the five columns of one panel."""
+    columns = []
     for section_id, section_title, categories in CATEGORY_SECTIONS:
         links: list[HeaderMenuLink] = []
         for category_id in categories:
@@ -499,8 +531,13 @@ def section_menus(site: Site) -> list[HeaderMenu]:
                 for menu_page in MENU_PAGES_IN_SECTIONS
                 if menu_page.section_id == section_id and menu_page.after_category == category_id
             ]
-        menus.append(HeaderMenu(section_id, section_title, tuple(links)))
-    return menus
+        columns.append(HeaderMenuColumn(section_id, section_title, tuple(links)))
+    return columns
+
+
+def categories_menu(site: Site) -> HeaderMenu:
+    """The one Categories tab and the five columns behind it (pq-plan74#D217)."""
+    return HeaderMenu("categories", CATEGORIES_MENU_LABEL, tuple(category_columns(site)))
 
 
 def _bar_link(target: str, label: str, ctx: PageContext, item_class: str = "") -> str:
@@ -511,14 +548,39 @@ def _bar_link(target: str, label: str, ctx: PageContext, item_class: str = "") -
 
 
 def _menu_tab(menu: HeaderMenu, ctx: PageContext) -> str:
-    """A tab and its panel. The tab holding the current page carries `aria-current="true"`, its link `"page"`."""
+    """A tab and the panel it opens (pq-plan74#D207). The tab is the popover's invoker, which is what gives the
+    panel its position and gives the button the `aria-expanded` state, so neither is written here. The tab holding
+    the current page carries `aria-current="true"`, its link `"page"`."""
+    panel_id = f"nav-{esc(menu.menu_id)}"
+    wide = " nav-panel-wide" if len(menu.columns) > 1 else ""
     holds_current = ' aria-current="true"' if any(link.target == ctx.path for link in menu.links) else ""
-    items = "".join(_panel_link(link, ctx) for link in menu.links)
+    columns = "".join(_panel_column(column, ctx) for column in menu.columns)
     return (
-        f'<li class="nav-item"><details class="nav-menu" id="nav-{esc(menu.menu_id)}">'
-        f'<summary{holds_current}>{esc(menu.tab_label)}</summary>'
-        f'<div class="nav-panel"><ul>{items}</ul></div></details></li>'
+        f'<li class="nav-item">'
+        f'<button type="button" class="nav-tab" popovertarget="{panel_id}"{holds_current}>{esc(menu.tab_label)}</button>'
+        f'<div class="nav-panel{wide}" popover id="{panel_id}">'
+        f'<p class="nav-panel-name">{esc(menu.tab_label)}</p>'
+        f'<ul class="nav-columns">{columns}</ul></div></li>'
     )
+
+
+def _panel_column(column: HeaderMenuColumn, ctx: PageContext) -> str:
+    """One column of a panel. A column with a heading names its own list through `aria-labelledby`, so a reader
+    hears "Networks, list" rather than five lists running together; a heading element would sit above the page's
+    own `<h1>` and break the heading order, which is why the name is a paragraph."""
+    items = "".join(_panel_link(link, ctx) for link in column.links)
+    if not column.heading:
+        return f'<li class="nav-column"><ul>{items}</ul></li>'
+    heading_id = column_heading_id(column.column_id)
+    return (
+        f'<li class="nav-column"><p class="nav-column-name" id="{heading_id}">{esc(column.heading)}</p>'
+        f'<ul aria-labelledby="{heading_id}">{items}</ul></li>'
+    )
+
+
+def column_heading_id(column_id: str) -> str:
+    """The id of a column's heading paragraph, which its list points at and no page heading may take."""
+    return f"nav-column-{esc(column_id)}"
 
 
 def _panel_link(link: HeaderMenuLink, ctx: PageContext) -> str:
@@ -567,7 +629,7 @@ def header_nav(site: Site, ctx: PageContext) -> str:
     The popover is the primitive D93 already brought into this site for the "?" help, so Escape, the click outside
     and the focus returning to the button all come from the browser; `site.js` adds no behaviour for the drawer."""
     items = [_bar_link(*STATUS_PAGE_LINK, ctx)]
-    items += [_menu_tab(menu, ctx) for menu in section_menus(site)]
+    items.append(_menu_tab(categories_menu(site), ctx))
     items += [_bar_link(target, label, ctx) for target, label in STATUS_LINKS_OUTSIDE_SECTIONS]
     items += [_menu_tab(menu, ctx) for menu in (LEARN_MENU, ABOUT_MENU)]
     items.append(_bar_link(*SEARCH_PAGE_LINK, ctx, item_class=SEARCH_ITEM_CLASS))

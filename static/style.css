@@ -132,24 +132,124 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .theme-switch { display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
 .theme-switch select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.3rem; }
 /* T13: the header navigation (pq-plan73#D59-D62, #D82), replacing the Categories menu of pq-readability-nav#D7.
-   One bar: Status, a tab per section, Guidance and Timeline, the Learn and About menus, Search. Every tab is a
-   native <details>, so the bar works with no script; an open panel stays in the flow and pushes the page down,
-   never over it (log D150), which is also why site.js does not close a menu when focus moves to another tab. */
+   One bar: Status, a tab per section, Guidance and Timeline, the Learn and About menus, Search. Each tab is a
+   button that opens its panel as a native popover (pq-plan74#D207): the panel is in the top layer while it is
+   open, so it floats over the page and nothing below it moves. Before #D207 the panel was a <details> in the
+   flow, which pushed the page down by about 200 px (log D150, now answered rather than lived with). */
 .site-nav { margin-top: 0.4rem; font-size: 0.9rem; }
 /* "Menu" is a button that opens the drawer popover (log D212), so it needs the browser's button look taken off. */
 .nav-fold-tab { cursor: pointer; color: var(--link); font: inherit; font-weight: 600; background: none; border: 0; padding: 0.2rem 0; }
 .nav-fold-tab:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-.site-header .nav-items { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
-.nav-menu > summary { cursor: pointer; color: var(--link); font-weight: 600; }
-.nav-menu > summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-/* An open panel takes the whole row, so it reads as a panel under the bar and not as a squeezed column. */
-.nav-items > .nav-item:has(> .nav-menu[open]) { flex: 1 1 100%; }
-.nav-panel { margin: 0.4rem 0 0.2rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg); }
-.site-header .nav-panel ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.4rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.site-header .nav-items { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; margin: 0.4rem 0 0; padding: 0; list-style: none; anchor-name: --nav-bar; }
+/* A tab and a bar link read as the same control: the same box, and room under both for the current-section bar.
+   A bar link drops its underline too, so Status and Search read as the tabs' equals; the accent bar and the bold
+   say which one is the page, and the underline returns on hover and on focus. */
+.site-header .nav-items > .nav-item > a {
+  display: inline-block;
+  padding: 0.15rem 0.3rem;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+}
+.site-header .nav-items > .nav-item > a:hover,
+.site-header .nav-items > .nav-item > a:focus-visible { text-decoration: underline; }
+.nav-tab {
+  font: inherit;
+  font-weight: 600;
+  color: var(--link);
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.15rem 0.3rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+/* The chevron is drawn, not written: a character here would be one more thing for a screen reader to read out. */
+.nav-tab::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
+}
+.nav-tab:hover { background: var(--panel); }
+.nav-tab:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+/* The section the reader is in, and the bar link that is the page itself: a 3 px bar in the accent colour. */
+.site-header .nav-items > .nav-item > a[aria-current="page"],
+.nav-tab[aria-current="true"] { border-bottom-color: var(--link); }
+/* A floating card: its own background, a soft shadow and rounded corners, over the page and not in it. The top and
+   left here are the card's place where the browser cannot anchor it to a tab: near the top of the window. Either
+   way the card is in the top layer, so nothing below it moves, which is what #D207 is for. */
+.nav-panel {
+  position: fixed;
+  inset: auto;
+  top: 1.5rem;
+  left: 1rem;
+  margin: 0;
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
+  /* The card follows the bar, so a card taller than the window keeps its last rows where scrolling cannot reach
+     them: at 390 px the five columns stack to 1,473 px. It scrolls inside itself instead, and the scroll stays
+     in the card rather than passing to the page under it. */
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* The five-column card is wider than the window is at the narrow widths, so it takes what there is. */
+.nav-panel-wide { width: min(70rem, calc(100vw - 2rem)); padding: 0.9rem 1.1rem; }
+/* Where it can, the card hangs under the bar, in line with its own tab, and follows it as the page scrolls. */
+@supports (top: anchor(bottom)) {
+  .nav-panel {
+    position: absolute;
+    /* Written out, and not left to the initial value: measured in Chromium 156, Firefox 162 and WebKit 27.2, all
+       three place the card at a corner of the window until `position-anchor` names the invoker in so many words. */
+    position-anchor: auto;
+    /* Under the whole bar, not under the tab's own lower edge, and in line with the tab it belongs to. Measured at
+       390 px, where the bar wraps to four rows: a card hung from the tab covers the rows below it, and the next tab
+       cannot be tapped until the card is dismissed. Hung from the bar, every tab stays reachable, and on a bar of
+       one row the two edges are the same place. */
+    top: anchor(--nav-bar bottom);
+    left: anchor(left);
+    margin-top: 0.3rem;
+    position-try-fallbacks: flip-block, flip-inline;
+    /* No `bottom` and no self-alignment here, though both were tried: a top-layer box whose height comes from its
+       content ignores `bottom` as over-constrained, and `align-self: start` places such a box without clamping it.
+       Measured in all three engines, the card stayed 780 px tall either way. The cap above is therefore measured
+       from the top of the window, which is right while the bar is near it. */
+  }
+  /* The five-column card starts where the bar starts: hung from its own tab it would run off the right edge. */
+  .nav-panel-wide { left: anchor(--nav-bar left); }
+}
+/* The Categories panel is five columns, one per section (pq-plan74#D217); the Learn and About panels are one
+   column and take the narrow card. A column that does not fit wraps to the next row rather than overflowing. */
+.site-header .nav-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.site-header .nav-column > ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.nav-column-name { margin: 0 0 0.4rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--link); }
 .nav-panel li { margin: 0; }
-.nav-panel a { display: inline-block; min-height: 24px; line-height: 24px; }
+/* No underline on a menu item: inside a card the list is plainly a list of links, and the underlines made a thicket
+   of it (pq-plan74#D207). It comes back on hover and on focus, so the pointer and the keyboard still see a link. */
+.nav-panel a { display: inline-block; min-height: 24px; line-height: 24px; text-decoration: none; }
+.nav-panel a:hover, .nav-panel a:focus-visible { text-decoration: underline; }
 /* The description sits outside its link, so the link's name stays the page's name (pq-plan73#D82). */
 .nav-line { display: block; color: var(--muted); font-size: 0.85em; line-height: 1.35; }
+/* The panel names its own section, for the fallback below; where popover works, the tab is that name already. */
+.nav-panel-name { display: none; }
+/* Where popover is unsupported the attribute is ignored, so the panels would all stand open with dead buttons
+   above them. The buttons go instead and each panel shows its own name, so the bar reads as every section's list,
+   the way the "?" help falls back to a plain link. */
+@supports not selector(:popover-open) {
+  .nav-tab { display: none; }
+  /* In the flow the panel is part of the page, so it neither floats nor scrolls inside itself. */
+  .nav-panel { position: static; width: auto; margin: 0.4rem 0 0.2rem; box-shadow: none; max-height: none; overflow: visible; }
+  .nav-panel-name { display: block; margin: 0 0 0.3rem; font-weight: 600; }
+}
 
 /* From the phone breakpoint up the drawer is not a drawer: the same element lays out in the flow as the bar, and
    the "Menu" button and the drawer's own head row are hidden. A popover that is not open is `display: none` in the
@@ -193,8 +293,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
   .nav-items > .nav-item > a,
   .nav-drawer-search,
   .nav-close { display: flex; align-items: center; min-height: 44px; padding: 0.6rem 0.75rem; }
-  .nav-menu > summary { min-height: 44px; padding: 0.8rem 0.75rem 0.8rem 1.6rem; }
-  /* A group's panel is the rows under its summary, indented, with no card around them. */
+  /* In the drawer a panel is not opened at all: it is part of the drawer, with its section name above its rows.
+     The browser's own `[popover]:not(:popover-open) { display: none }` is author-overridable, so the same markup
+     serves both widths with no second copy of the links — and the tabs go, because a control that opened a card
+     over a drawer is what gave two dismiss layers, an Escape that did not return focus to its tab in any of the
+     three engines, and a card that covered the Learn row in Firefox. The drawer scrolls, so nothing here can run
+     past the bottom edge. This replaces the `.nav-menu > summary` rule: that selector named the five section
+     folds the Categories tab replaced (pq-plan74#D217), and a rule matching nothing kept log D212's 44 px guard
+     green while the rows a reader taps measured 30 px. */
+  .nav-tab { display: none; }
+  .nav-panel:not(:popover-open) {
+    display: block; position: static; inset: auto; margin: 0; width: auto; height: auto;
+    max-width: none; max-height: none; overflow: visible; box-shadow: none;
+  }
+  .nav-panel-name { display: block; min-height: 44px; margin: 0; padding: 0.8rem 0.75rem 0.4rem; font-weight: 700; }
+  /* A panel is the rows under its name, indented, with no card around them. */
   .nav-panel { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
   .site-header .nav-panel ul { display: block; }
   .nav-panel a { display: flex; align-items: center; min-height: 44px; padding: 0.6rem 0.75rem 0.6rem 1.6rem; }
