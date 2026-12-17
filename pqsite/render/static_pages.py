@@ -7,6 +7,11 @@ from ..sitedata import CATEGORY_TITLES, LEGEND, LEVEL_BANDS, Site
 from .base import AUTHOR_LINKS, CONTACT_URL, LOGO_LINK, SITE_NAME, PageContext, contact_note, esc, external_link, page, status_badge, time_tag
 from .sitemap import SITE_URL
 
+# The status legend's columns on About. Each heading is printed in the heading row and repeated in every cell's
+# `data-label`, which is what names the value once the row reads as a card below 40rem (pq-plan73#D47).
+COLOUR_BAND_HEADING = "Colour band"
+STATUS_HEADING = "Status"
+MEANING_HEADING = "Meaning"
 # The author's other projects, on About only; the footer is unchanged.
 OTHER_PROJECTS = (
     (
@@ -130,7 +135,9 @@ def _about(site: Site) -> str:
         for category_id, title in CATEGORY_TITLES.items()
     )
     legend_rows = "".join(
-        f"<tr><td>{esc(band.name)}</td><td>{status_badge(level)}</td><td>{esc(LEGEND[level].meaning)}</td></tr>"
+        f'<tr><td data-label="{esc(COLOUR_BAND_HEADING)}">{esc(band.name)}</td>'
+        f'<td data-label="{esc(STATUS_HEADING)}">{status_badge(level)}</td>'
+        f'<td data-label="{esc(MEANING_HEADING)}">{esc(LEGEND[level].meaning)}</td></tr>'
         for band in LEVEL_BANDS for level in band.levels
     )
     snapshot = f"The data is a snapshot as of {time_tag(site.snapshot)}; " if site.snapshot else ""
@@ -153,7 +160,7 @@ Values read on chain come from a public node such as PublicNode, by a direct cal
 testing, blue-violet for planned or research, and grey for no plan (none, not covered, n/a). Inside a band, the shape, the word
 and the border tell the levels apart.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Status legend"><table class="legend-table">
-<thead><tr><th scope="col">Colour band</th><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+<thead><tr><th scope="col">{esc(COLOUR_BAND_HEADING)}</th><th scope="col">{esc(STATUS_HEADING)}</th><th scope="col">{esc(MEANING_HEADING)}</th></tr></thead>
 <tbody>{legend_rows}</tbody>
 </table></div>
 <h3 id="reading-tables">Reading a category table</h3>

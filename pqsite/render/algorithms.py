@@ -99,6 +99,23 @@ def _assumptions_link(site: Site, ctx: PageContext, label: str, algo_id: str = "
 # --- signature sizes (pq-roadmap-site-v3#D37) -------------------------------------------------
 
 ECDSA_SIGNATURE_BYTES = 64  # the baseline of the ratio column: ECDSA's 64-byte signature (US17)
+# Each size column has its heading in one place: the heading row prints it, and every cell of the column repeats it in
+# `data-label`, which is what names the value once the row reads as a card below 40rem (pq-plan73#D47).
+SCHEME_HEADING = "Scheme"
+PARAMETER_SET_HEADING = "Parameter set"
+SECURITY_LEVEL_HEADING = "Security level"
+PUBLIC_KEY_HEADING = "Public key (bytes)"
+SIGNATURE_HEADING = "Signature (bytes)"
+SIGNATURE_RATIO_HEADING = f"Signature vs ECDSA ({ECDSA_SIGNATURE_BYTES} B)"
+QUANTUM_SAFE_HEADING = "Quantum-safe"
+STATEFUL_HEADING = "Stateful (signatures per key)"
+
+
+def _heading_cells(columns: tuple[str, ...]) -> str:
+    """The heading row's cells, in the order the rows below write their own."""
+    return "".join(f'<th scope="col">{esc(heading)}</th>' for heading in columns)
+
+
 SIZES_INTRO = [  # paragraphs (#D60)
     "Public-key and signature sizes in bytes, each as the cited standard or specification gives it. The ratio compares "
     f"each signature with ECDSA's {ECDSA_SIGNATURE_BYTES}-byte signature [[AL-027]].",
@@ -116,9 +133,9 @@ def _sizes_compared(site: Site, ctx: PageContext) -> str:
     rows = signature_rows(site)
     if not rows:
         return ""
-    head = "".join(f'<th scope="col">{label}</th>' for label in (
-        "Scheme", "Parameter set", "Security level", "Public key (bytes)", "Signature (bytes)",
-        f"Signature vs ECDSA ({ECDSA_SIGNATURE_BYTES} B)", "Quantum-safe", "Stateful (signatures per key)"))
+    head = _heading_cells((
+        SCHEME_HEADING, PARAMETER_SET_HEADING, SECURITY_LEVEL_HEADING, PUBLIC_KEY_HEADING, SIGNATURE_HEADING,
+        SIGNATURE_RATIO_HEADING, QUANTUM_SAFE_HEADING, STATEFUL_HEADING))
     body = "".join(_size_row(algo_id, algorithm, row, site, ctx) for algo_id, algorithm, row in rows)
     return (
         '<h2 id="signature-sizes">Signature sizes compared</h2>\n'
@@ -140,6 +157,15 @@ def signature_rows(site: Site) -> list[tuple[str, dict, dict]]:
 # --- key-exchange (KEM) sizes (the person's "key sizes for the different algorithms", 2026-12-12) ----------
 
 X25519_PUBLIC_KEY_BYTES = 32  # the baseline of the ratio column: X25519's 32-byte public value
+KEM_KEY_HEADING = "Encapsulation (public) key (bytes)"
+CIPHERTEXT_HEADING = "Ciphertext (bytes)"
+SHARED_SECRET_HEADING = "Shared secret (bytes)"
+KEM_RATIO_HEADING = f"Key vs X25519 ({X25519_PUBLIC_KEY_BYTES} B)"
+# On one algorithm's own page the first column holds either a parameter set or, for a hybrid, a scheme name.
+KEM_SET_HEADING = "Parameter set or scheme"
+# The free-text "Notes on sizes" table on one algorithm's page.
+SIZE_ITEM_HEADING = "Parameter set or item"
+SIZE_HEADING = "Size"
 KEM_KIND_ORDER = {"classical": 0, "post-quantum": 1, "hybrid": 2}
 KEM_INTRO = [  # paragraphs (#D60)
     "Encapsulation (public) key, ciphertext and shared-secret sizes in bytes, as the cited standard or specification "
@@ -163,9 +189,9 @@ def _kem_sizes_compared(site: Site, ctx: PageContext) -> str:
     rows = kem_rows(site)
     if not rows:
         return ""
-    head = "".join(f'<th scope="col">{label}</th>' for label in (
-        "Scheme", "Parameter set", "Security level", "Encapsulation (public) key (bytes)", "Ciphertext (bytes)",
-        "Shared secret (bytes)", f"Key vs X25519 ({X25519_PUBLIC_KEY_BYTES} B)", "Quantum-safe"))
+    head = _heading_cells((
+        SCHEME_HEADING, PARAMETER_SET_HEADING, SECURITY_LEVEL_HEADING, KEM_KEY_HEADING, CIPHERTEXT_HEADING,
+        SHARED_SECRET_HEADING, KEM_RATIO_HEADING, QUANTUM_SAFE_HEADING))
     body = "".join(_kem_row(algo_id, algorithm, row, site, ctx, scheme_column=True) for algo_id, algorithm, row in rows)
     return (
         '<h2 id="kem-sizes">Key exchange (KEM) sizes</h2>\n'
@@ -309,34 +335,34 @@ def _kem_row(algo_id: str, algorithm: dict, row: dict, site: Site, ctx: PageCont
         else:
             label = row.get("scheme") or algorithm.get("name", algo_id)
             name = f'<a href="{ctx.link(f"algorithms/{esc(algo_id)}.html")}">{esc(label)}</a>'
-        cells.append(f'<th scope="row">{name}</th>')
-        cells.append(f"<td>{_set_cell(row, site, ctx)}</td>")
+        cells.append(f'<th scope="row" data-label="{esc(SCHEME_HEADING)}">{name}</th>')
+        cells.append(f'<td data-label="{esc(PARAMETER_SET_HEADING)}">{_set_cell(row, site, ctx)}</td>')
     else:
-        cells.append(f'<th scope="row">{_set_cell(row, site, ctx)}</th>')
+        cells.append(f'<th scope="row" data-label="{esc(KEM_SET_HEADING)}">{_set_cell(row, site, ctx)}</th>')
     public_key = row.get("public_key")
     cells += [
-        f"<td>{level_text(row)}</td>",
-        f'<td class="num">{_bytes(public_key)}</td>',
-        f'<td class="num">{_bytes(row.get("ciphertext"))}</td>',
-        f'<td class="num">{_bytes(row.get("shared_secret"))}</td>',
-        f'<td class="num">{kem_key_ratio(public_key)}</td>',
+        f'<td data-label="{esc(SECURITY_LEVEL_HEADING)}">{level_text(row)}</td>',
+        f'<td class="num" data-label="{esc(KEM_KEY_HEADING)}">{_bytes(public_key)}</td>',
+        f'<td class="num" data-label="{esc(CIPHERTEXT_HEADING)}">{_bytes(row.get("ciphertext"))}</td>',
+        f'<td class="num" data-label="{esc(SHARED_SECRET_HEADING)}">{_bytes(row.get("shared_secret"))}</td>',
+        f'<td class="num" data-label="{esc(KEM_RATIO_HEADING)}">{kem_key_ratio(public_key)}</td>',
     ]
     if scheme_column:
-        cells.append(f'<td>{KEM_QUANTUM_SAFE.get(row.get("kind", "post-quantum"), "")}</td>')
+        cells.append(f'<td data-label="{esc(QUANTUM_SAFE_HEADING)}">{KEM_QUANTUM_SAFE.get(row.get("kind", "post-quantum"), "")}</td>')
     return f"<tr>{''.join(cells)}</tr>"
 
 
 def _size_row(algo_id: str, algorithm: dict, row: dict, site: Site, ctx: PageContext) -> str:
     name = f'<a href="{ctx.link(f"algorithms/{esc(algo_id)}.html")}">{esc(algorithm.get("name", algo_id))}</a>'
     cells = [
-        f'<th scope="row">{name}</th>',
-        f"<td>{_set_cell(row, site, ctx)}</td>",
-        f"<td>{level_text(row)}</td>",
-        f'<td class="num">{_bytes(row.get("public_key"))}</td>',
-        f'<td class="num">{_bytes(row.get("signature"))}</td>',
-        f'<td class="num">{signature_ratio(row.get("signature"))}</td>',
-        f'<td>{"No" if algorithm.get("classical") else "Yes"}</td>',
-        f"<td>{stateful_text(row)}</td>",
+        f'<th scope="row" data-label="{esc(SCHEME_HEADING)}">{name}</th>',
+        f'<td data-label="{esc(PARAMETER_SET_HEADING)}">{_set_cell(row, site, ctx)}</td>',
+        f'<td data-label="{esc(SECURITY_LEVEL_HEADING)}">{level_text(row)}</td>',
+        f'<td class="num" data-label="{esc(PUBLIC_KEY_HEADING)}">{_bytes(row.get("public_key"))}</td>',
+        f'<td class="num" data-label="{esc(SIGNATURE_HEADING)}">{_bytes(row.get("signature"))}</td>',
+        f'<td class="num" data-label="{esc(SIGNATURE_RATIO_HEADING)}">{signature_ratio(row.get("signature"))}</td>',
+        f'<td data-label="{esc(QUANTUM_SAFE_HEADING)}">{"No" if algorithm.get("classical") else "Yes"}</td>',
+        f'<td data-label="{esc(STATEFUL_HEADING)}">{stateful_text(row)}</td>',
     ]
     return f"<tr>{''.join(cells)}</tr>"
 
@@ -495,9 +521,9 @@ def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:
         return ""
     parts = ['<h2 id="sizes">Sizes</h2>']
     if kem:
-        head = "".join(f'<th scope="col">{label}</th>' for label in (
-            "Parameter set or scheme", "Security level", "Encapsulation (public) key (bytes)", "Ciphertext (bytes)",
-            "Shared secret (bytes)", f"Key vs X25519 ({X25519_PUBLIC_KEY_BYTES} B)"))
+        head = _heading_cells((
+            KEM_SET_HEADING, SECURITY_LEVEL_HEADING, KEM_KEY_HEADING, CIPHERTEXT_HEADING, SHARED_SECRET_HEADING,
+            KEM_RATIO_HEADING))
         body = "".join(_kem_row("", algorithm, row, site, ctx, scheme_column=False) for row in kem)
         link = f'<a href="{ctx.link("algorithms/index.html")}#kem-sizes">all key-exchange schemes compared</a>'
         parts.append(table_scroll(f"Key exchange sizes of {algorithm.get('name', '')}") + f'<table class="sizes-compared"><thead><tr>{head}</tr></thead>'
@@ -506,25 +532,30 @@ def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:
     else:
         structured_or_kem = bool(structured)
     if structured:
-        head = "".join(f'<th scope="col">{label}</th>' for label in (
-            "Parameter set", "Security level", "Public key (bytes)", "Signature (bytes)",
-            f"Signature vs ECDSA ({ECDSA_SIGNATURE_BYTES} B)", "Stateful (signatures per key)"))
+        head = _heading_cells((
+            PARAMETER_SET_HEADING, SECURITY_LEVEL_HEADING, PUBLIC_KEY_HEADING, SIGNATURE_HEADING,
+            SIGNATURE_RATIO_HEADING, STATEFUL_HEADING))
         body = "".join(
-            f'<tr><th scope="row">{_set_cell(row, site, ctx)}</th><td>{level_text(row)}</td>'
-            f'<td class="num">{_bytes(row.get("public_key"))}</td><td class="num">{_bytes(row.get("signature"))}</td>'
-            f'<td class="num">{signature_ratio(row.get("signature"))}</td><td>{stateful_text(row)}</td></tr>'
+            f'<tr><th scope="row" data-label="{esc(PARAMETER_SET_HEADING)}">{_set_cell(row, site, ctx)}</th>'
+            f'<td data-label="{esc(SECURITY_LEVEL_HEADING)}">{level_text(row)}</td>'
+            f'<td class="num" data-label="{esc(PUBLIC_KEY_HEADING)}">{_bytes(row.get("public_key"))}</td>'
+            f'<td class="num" data-label="{esc(SIGNATURE_HEADING)}">{_bytes(row.get("signature"))}</td>'
+            f'<td class="num" data-label="{esc(SIGNATURE_RATIO_HEADING)}">{signature_ratio(row.get("signature"))}</td>'
+            f'<td data-label="{esc(STATEFUL_HEADING)}">{stateful_text(row)}</td></tr>'
             for row in structured
         )
         link = f'<a href="{ctx.link("algorithms/index.html")}#signature-sizes">all schemes compared</a>'
         parts.append(table_scroll(f"Signature sizes of {algorithm.get('name', '')}") + f'<table class="sizes-compared"><thead><tr>{head}</tr></thead>'
                      f"<tbody>{body}</tbody></table></div>\n<p>See also {link}.</p>")
     if sizes:
-        rows = "".join(f'<tr><th scope="row">{text(label, site, ctx)}</th><td>{text(value, site, ctx)}</td></tr>'
-                       for label, value in sizes.items())
+        rows = "".join(
+            f'<tr><th scope="row" data-label="{esc(SIZE_ITEM_HEADING)}">{text(label, site, ctx)}</th>'
+            f'<td data-label="{esc(SIZE_HEADING)}">{text(value, site, ctx)}</td></tr>'
+            for label, value in sizes.items())
         parts.append(
             ('<h3>Notes on sizes</h3>\n' if structured_or_kem else "")
             + table_scroll(f"Notes on sizes of {algorithm.get('name', '')}") + '<table class="sizes">'
-            '<thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead>'
+            f"<thead><tr>{_heading_cells((SIZE_ITEM_HEADING, SIZE_HEADING))}</tr></thead>"
             f"<tbody>{rows}</tbody></table></div>"
         )
     return "\n".join(parts)

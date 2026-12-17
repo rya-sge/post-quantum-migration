@@ -11,6 +11,9 @@ from .base import PageContext, esc, table_scroll, human_date, page, ref_list, te
 
 PATH = "algorithms/assumptions.html"
 TITLE = "What the classical schemes rest on"
+ALGORITHM_HEADING = "Algorithm"
+# Each column's heading, printed in the heading row and repeated in every cell's `data-label`, which is what names the
+# value once the row reads as a card below 40rem (pq-plan73#D47).
 CELL_HEADINGS = {
     "rests_on": "Rests on",
     "designed": "Designed level",
@@ -43,7 +46,7 @@ def render(site: Site) -> str:
 def _table(rows: list[dict], site: Site, ctx: PageContext) -> str:
     if not rows:
         return '<p class="notice">The comparison is being written.</p>'
-    head = '<th scope="col">Algorithm</th>' + "".join(f'<th scope="col">{esc(CELL_HEADINGS[key])}</th>' for key in ASSUMPTION_CELLS)
+    head = f'<th scope="col">{esc(ALGORITHM_HEADING)}</th>' + "".join(f'<th scope="col">{esc(CELL_HEADINGS[key])}</th>' for key in ASSUMPTION_CELLS)
     body = "".join(_row(row, site, ctx) for row in rows if isinstance(row, dict))
     return (
         table_scroll("Assumptions compared") + '<table class="assumptions">'
@@ -57,8 +60,8 @@ def _row(row: dict, site: Site, ctx: PageContext) -> str:
     algorithm = site.algorithms.get(algo_id, {})
     name = esc(row.get("label") or algorithm.get("name") or algo_id)
     link = f'<a href="{ctx.link(f"algorithms/{esc(algo_id)}.html")}">{name}</a>' if algorithm else name
-    cells = "".join(f"<td>{_cell(row.get(key), site, ctx)}</td>" for key in ASSUMPTION_CELLS)
-    return f'<tr id="{esc(anchor(algo_id))}"><th scope="row">{link}</th>{cells}</tr>'
+    cells = "".join(f'<td data-label="{esc(CELL_HEADINGS[key])}">{_cell(row.get(key), site, ctx)}</td>' for key in ASSUMPTION_CELLS)
+    return f'<tr id="{esc(anchor(algo_id))}"><th scope="row" data-label="{esc(ALGORITHM_HEADING)}">{link}</th>{cells}</tr>'
 
 
 def _cell(cell: object, site: Site, ctx: PageContext) -> str:
