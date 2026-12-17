@@ -185,7 +185,7 @@ differently.</p>
 <ul>
 <li><strong>In production</strong>: in use now, with cited proof beyond the provider&rsquo;s own announcement or press
 release: a named client or user confirming production use; a post-quantum transaction, account or key on mainnet that
-anyone can check (an explorer link, a dated on-chain read, or the chain&rsquo;s own data or code); or public
+anyone can check, such as an explorer link, a dated on-chain read, or the chain&rsquo;s own data or code; or public
 documentation, an API or SDK, or a released product that anyone can use now (dated release notes or a download
 page). On mainnet, the chain must check the account&rsquo;s or transaction&rsquo;s authorisation with a post-quantum
 signature. Opt-in is enough: the scheme must be available on mainnet to anyone, and at least one post-quantum
@@ -216,7 +216,7 @@ commitment is a public statement that the project will ship, with a date or a na
 commitment and a proof of concept is planned.</li>
 <li><strong>None (searched date)</strong>: nothing of the above found on the date given. This covers statements of intent
 that name no scheme, component or date, general awareness posts, and proposals made outside the project&rsquo;s own
-process (a paper or a vendor design), and outside work (a proof of concept or a benchmark by another team) that the project has not taken up. A search that finds nothing is not a claim that no work exists.</li>
+process, such as a paper or a vendor design, and outside work the project has not taken up, such as a proof of concept or a benchmark by another team. A search that finds nothing is not a claim that no work exists.</li>
 <li><strong>Not covered</strong> and <strong>n/a</strong>: as in the table above.</li>
 </ul>
 <p id="chains-rule">For blockchains, a feature flag or released tools alone give live (announced). In production
@@ -232,8 +232,8 @@ production is still in production.</p>
 <p>A row&rsquo;s summary, as counted on the home page, is its most advanced counted layer; blockchains are counted per
 layer instead, one line for accounts and one for consensus. Some categories add a note under their legend where a level needs a word more for that kind
 of product (for example, what &ldquo;live&rdquo; means for a chip).</p>
-<p id="provider-columns">Provider pages (custody, MPC, exchanges, HSM and cloud KMS, enclaves, software key
-management) rate keys and transport apart. Keys covers what protects the provider&rsquo;s keys: signing, key
+<p id="provider-columns">Provider pages rate keys and transport apart: custody, MPC, exchanges, HSM and cloud KMS,
+enclaves and software key management. Keys covers what protects the provider&rsquo;s keys: signing, key
 generation, storage, wrapping and backups; a key exchange never counts for it. TLS transport covers a post-quantum key
 exchange on the provider&rsquo;s own connections: it is shown, but not counted in the row&rsquo;s summary.</p>
 <p id="providers-note">For providers (wallets, custodians, MPC, HSM, enclave and exchange providers), both the level

@@ -203,7 +203,7 @@
     "id": "cn-sca",
     "authority": "SCA and ICCS (commercial cryptography)",
     "country": "CN",
-    "latest": {"text": "NGCC first round (20 Sep 2026): ICCS listed 84 public-key candidates (34 digital signature, 41 key encapsulation and 9 key exchange algorithms) and 35 hash candidates. The first-round evaluation is expected to be completed by June 2027 [[GU-051]] [[GU-052]].", "date": "2026-09-20", "refs": ["GU-051", "GU-052"]},
+    "latest": {"text": "NGCC first round (20 Sep 2026): ICCS listed 84 public-key candidates and 35 hash candidates. The public-key set is 34 digital signature, 41 key encapsulation and 9 key exchange algorithms. The first-round evaluation is expected to be completed by June 2027 [[GU-051]] [[GU-052]].", "date": "2026-09-20", "refs": ["GU-051", "GU-052"]},
     "algorithms": "Current commercial algorithm system (ICCS): ZUC, SM4, SM2, SM3, SM9 [[GU-054]]. Own next-generation program (NGCC: public-key, hash and block cipher algorithms), launched \"in response to the threat of quantum computing\" [[GU-053]]; its public-key and hash candidates are in round 1, to June 2027 [[GU-051]]",
     "hybrid": "Not stated (searched 2026-12-13)",
     "deadlines": "No migration deadline: none published (searched 2026-12-13) in ICCS's NGCC notices or in the State Cryptography Administration's announcements of 2025–2026",
