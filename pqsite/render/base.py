@@ -339,6 +339,75 @@ def canonical_url(ctx: PageContext) -> str:
     return page_url(ctx.path)
 
 
+# --- "On this page" (pq-plan73#D82) ----------------------------------------------------------
+#
+# The long pages, where a reader scrolls past several sections before finding the one they came for. The list is a
+# closed fold written here, from the page's own `<h2>` headings: no page module and no script are involved, and
+# the Docker test (menu-library-test.md §6) measured this against Tocbot and kept it. Main sections only — on a
+# page whose status table already indexes the entries, the table is the index of those.
+
+PAGES_WITH_CONTENTS = frozenset({
+    "references.html", "chains.html", "bridges.html", "timeline.html", "gaps.html", "custody.html", "about.html",
+})
+LEAST_SECTIONS_FOR_CONTENTS = 3  # two headings are not a contents list
+# A heading, with the `<section id>` wrapping it when it has one: that id is the anchor the reader already has.
+CONTENTS_HEADING = re.compile(
+    r'(?P<section><section\b[^>]*\bid="(?P<section_id>[^"]+)"[^>]*>\s*)?<h2(?P<attributes>[^>]*)>(?P<inner>.*?)</h2>',
+    re.S,
+)
+HEADING_ID = re.compile(r'\bid="([^"]*)"')
+ANY_ID = re.compile(r'\bid="([^"]+)"')
+NOT_IN_A_SLUG = re.compile(r"[^a-z0-9]+")
+
+
+def heading_words(inner_html: str) -> str:
+    """A heading's words, its markup dropped and its entities read back, for the contents list's link text."""
+    return " ".join(html.unescape(HTML_TAG.sub(" ", inner_html)).split())
+
+
+def _free_id(wanted: str, taken: set[str]) -> str:
+    """`wanted`, or `wanted-2`, `wanted-3`… when the page already uses it."""
+    slug = NOT_IN_A_SLUG.sub("-", wanted.lower()).strip("-") or "section"
+    if slug not in taken:
+        return slug
+    return next(f"{slug}-{n}" for n in range(2, len(taken) + 3) if f"{slug}-{n}" not in taken)
+
+
+def contents_list(body: str, ctx: PageContext, site: Site) -> str:
+    """`body` with an "On this page" fold before it, and an id on every heading the fold links that lacked one.
+
+    A heading keeps its own id where it has one, and takes its `<section>`'s where that has one, so every anchor
+    the site already publishes keeps working and no link in the list is new to the page."""
+    if ctx.path not in PAGES_WITH_CONTENTS:
+        return body
+    taken = set(ANY_ID.findall(body)) | _ids_the_template_writes(site)
+    entries: list[tuple[str, str]] = []
+
+    def anchored(match: re.Match) -> str:
+        attributes, inner = match.group("attributes"), match.group("inner")
+        own = HEADING_ID.search(attributes)
+        heading_id = own.group(1) if own else match.group("section_id") or _free_id(heading_words(inner), taken)
+        taken.add(heading_id)
+        entries.append((heading_id, heading_words(inner)))
+        if own or match.group("section_id"):
+            return match.group(0)
+        return f'{match.group("section") or ""}<h2 id="{esc(heading_id)}"{attributes}>{inner}</h2>'
+
+    with_anchors = CONTENTS_HEADING.sub(anchored, body)
+    if len(entries) < LEAST_SECTIONS_FOR_CONTENTS:
+        return body
+    items = "".join(f'<li><a href="#{esc(anchor)}">{esc(words)}</a></li>' for anchor, words in entries)
+    return (
+        f'<details class="page-toc"><summary>On this page</summary><ol>{items}</ol></details>\n{with_anchors}'
+    )
+
+
+def _ids_the_template_writes(site: Site) -> set[str]:
+    """The ids that live outside a page's body, so a heading never takes one of them."""
+    menus = section_menus(site) + [LEARN_MENU, ABOUT_MENU]
+    return {"main"} | {f"nav-{menu.menu_id}" for menu in menus}
+
+
 # --- layout ----------------------------------------------------------------------------------
 
 
@@ -511,6 +580,6 @@ def page(title: str, body: str, site: Site, ctx: PageContext, above_title: str =
         canonical_url=esc(canonical_url(ctx)),
         site_nav=header_nav(site, ctx),
         above_title=above_title,
-        body=body,
+        body=contents_list(body, ctx, site),
         footer=_footer(site, ctx),
     )

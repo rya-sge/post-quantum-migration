@@ -27,10 +27,12 @@ class LevelsNoteTest(unittest.TestCase):
     def test_about_has_both_notes_right_after_the_legend(self):
         about = render(copy.deepcopy(minimal_data_files()))["about.html"]
         legend, general, providers = about.index('id="legend"'), about.index('id="levels-note"'), about.index('id="providers-note"')
+        # The "On this page" list gives every heading an id (pq-plan73#D82), so match the heading's words, not its tag.
+        sources = about.index(">Sources</h2>")
         self.assertLess(legend, general)
         self.assertLess(general, providers)
-        self.assertLess(providers, about.index("<h2>Sources</h2>"))
-        self.assertIn('href="#contact"', about[providers:about.index("<h2>Sources</h2>")])
+        self.assertLess(providers, sources)
+        self.assertIn('href="#contact"', about[providers:sources])
 
     def test_every_category_page_links_the_general_note(self):
         site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=ROOT / "no-rank-file.json")
