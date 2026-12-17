@@ -13,11 +13,11 @@
     "chain": "near",
     "client": "nearcore",
     "version": "protocol version 86",
-    "enables": "{{ml-dsa|ML-DSA-65}} transaction signatures and access keys on mainnet; voting for the version opened on 20 July 2026 and the upgrade followed 7 to 14 hours after the voting epoch",
+    "enables": "{{ml-dsa|ML-DSA-65}} transaction signatures and access keys on mainnet: voting for protocol version 86 opened on 20 July 2026, and a read of the chain's own protocol version by block puts the switch between 19 and 21 July 2026.",
     "network": "mainnet",
     "date": "2026-07",
     "status": "activated",
-    "refs": ["NP-001"]
+    "refs": ["NP-001", "NP-030"]
   },
   {
     "chain": "near",
@@ -33,11 +33,11 @@
     "chain": "near",
     "client": "nearcore",
     "version": "protocol version 88",
-    "enables": "contract-side {{ml-dsa|ML-DSA-65}} verification on mainnet; voting for version 87 opened on 4 November 2026 and for 88 on 6 November",
+    "enables": "contract-side {{ml-dsa|ML-DSA-65}} verification on mainnet: voting for protocol version 87 opened on 4 November 2026 and for 88 on 6 November, and a read of the chain's own protocol version by block puts the switch to 88 between 5 and 6 November 2026.",
     "network": "mainnet",
     "date": "2026-11",
     "status": "activated",
-    "refs": ["NP-002"]
+    "refs": ["NP-002", "NP-030"]
   },
   {
     "chain": "near",
@@ -93,7 +93,7 @@
     "chain": "algorand",
     "client": "go-algorand",
     "version": "v4.3.0-stable (consensus version v41)",
-    "enables": "the `falcon_verify` opcode in AVM v12 and SHA-512 hashing in the block header; accounts backed by LogicSignatures used the opcode to sign with Falcon from November 2025",
+    "enables": "the `falcon_verify` opcode in AVM v12 and SHA-512 hashing in the block header; Algorand says accounts backed by LogicSignatures have used Falcon on mainnet since November 2025, the program checking the signature with this opcode",
     "network": "mainnet",
     "date": "2025-09-16",
     "status": "released",
