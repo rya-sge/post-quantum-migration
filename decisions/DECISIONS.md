@@ -29,6 +29,7 @@ Each entry says who decided:
   - [D174 — Terms of use page, licences and the "Glossary" name (2026-12-15)](#d174--terms-of-use-page-licences-and-the-glossary-name-2026-12-15)
   - [D191 — A proposal whose post-quantum part is unspecified is not given a row (2026-12-17)](#d191--a-proposal-whose-post-quantum-part-is-unspecified-is-not-given-a-row-2026-12-17)
   - [D193 — The Guidance page carries no check date, for now (2026-12-17)](#d193--the-guidance-page-carries-no-check-date-for-now-2026-12-17)
+  - [D197 — Two quantum-hardware vendors the plan named are not in the roadmap table, for different reasons (2026-12-17)](#d197--two-quantum-hardware-vendors-the-plan-named-are-not-in-the-roadmap-table-for-different-reasons-2026-12-17)
 - [Levels and criteria](#levels-and-criteria)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
@@ -177,6 +178,7 @@ Each entry says who decided:
   - [D181 — A forgiving row filter (2026-12-15)](#d181--a-forgiving-row-filter-2026-12-15)
   - [D186 — The header logo links to the home page (2026-12-15)](#d186--the-header-logo-links-to-the-home-page-2026-12-15)
   - [D192 — The standards strip keeps short date labels, and this is why (2026-12-17)](#d192--the-standards-strip-keeps-short-date-labels-and-this-is-why-2026-12-17)
+  - [D196 — The category one-liner is written, not derived (2026-12-17)](#d196--the-category-one-liner-is-written-not-derived-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -327,6 +329,16 @@ Each entry says who decided:
 - **Why:** adding one touches both the data and the renderer, and the sitemap rule (D115) would have to say what a non-category page's `<lastmod>` comes from. That is a change of its own, not a line in this plan.
 - **Status:** open for plan #74. A test fails the day a check date is added without the rest, so the gap cannot be closed halfway in silence.
 - **Decided by:** raised by the seat writing the date tests (plan #73, T20); an assistant default, awaiting the maintainer's confirmation.
+
+### D197 — Two quantum-hardware vendors the plan named are not in the roadmap table, for different reasons (2026-12-17)
+
+- **Decision:** the quantum page's roadmap table carries QuEra's rows and not PsiQuantum's or Rigetti's. The two absences are not the same and are reported separately.
+  - **PsiQuantum** is on the page, with two hardware rows; only the roadmap table lacks it, because its own pages state no year. D79 refuses a roadmap row with no published year.
+  - **Rigetti** appears nowhere on the site: no row, no hardware result, no reference, checked against a fresh build. Its pages answered 503 and 403 when read, so nothing was ever sourced.
+- **Why:** a roadmap row needs a year published by the vendor, and neither vendor supplies one; inventing a year from press coverage is the aggregator behaviour this site refuses (see the primary-source rule).
+- **Alternatives considered:** a test asserting that every vendor the plan names is visible somewhere, rejected because it passes for PsiQuantum and fails for Rigetti; and carrying Rigetti as a named exception in a test, rejected because that freezes its absence as if it were intended.
+- **Status:** Rigetti stays a re-read for a later plan, since the failure was the site refusing automated reads, not an absence of published material.
+- **Decided by:** found by the seat writing the quantum-page tests (plan #73, T18), which wrote no test asserting either absence; an assistant default, awaiting the maintainer's confirmation.
 
 ## Levels and criteria
 
@@ -1412,6 +1424,13 @@ Each entry says who decided:
 - **Why:** the behaviour was already shipped and `pqsite/render/base.py` attributed it to D176, which records the strip's content and its build rules but makes no format choice at all. A rule enforced in code and absent from the log is a rule nobody agreed to. The reason it deserves to stay is the strip itself: its items sit in one dense row where a full date crowds the label, and its target items (IR 8547's 2030 and 2035) are years with no day, which a day-bearing format cannot show honestly.
 - **Alternatives considered:** dropping the carve-out and deleting `charts._shown_date`, which would put a full date on items that have only a year; and leaving the code's citation as it stood, rejected because it pointed at a decision that does not say it.
 - **Decided by:** found by the seat writing the one-format test (plan #73, T20); an assistant default, awaiting the maintainer's confirmation.
+
+### D196 — The category one-liner is written, not derived (2026-12-17)
+
+- **Decision:** each category's one-line description under the header is a hand-written `nav_line` in the data, checked by the build, rather than a sentence the build takes from the category's intro or its `short`.
+- **Why:** D62 specified the derived form. What shipped is the written form with its own build check, which reads better than a truncated intro and cannot silently change when an intro is edited. Recording it so the difference does not look like drift from D62.
+- **Status:** supersedes the derivation half of D62; the rest of D62 stands.
+- **Decided by:** built this way in plan #73 and reported by the seat writing the header tests (T20); an assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 
