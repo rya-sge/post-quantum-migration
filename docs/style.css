@@ -237,8 +237,12 @@ tbody th { font-weight: 600; min-width: 9rem; }
    (WCAG 2.2 AA 2.5.8). They qualify under the rule's spacing exception instead: this margin puts
    more than 24 px between the centres of adjacent markers, so a 24 px circle centred on one does
    not reach the next. Needed wherever markers sit in the open rather than inside a closed fold,
-   which this plan's Node upgrades and Quantum pages do (log D198, validator finding V1-1). */
-.ref + .ref { margin-left: 0.35rem; }
+   which this plan's Node upgrades and Quantum pages do (log D198, validator finding V1-1).
+   0.45rem, not 0.35rem: the validator measured the closest same-line centres at 23.0 px in the
+   `PQ schemes` cells of software-kms, hardware-wallets and enclaves, where the marker renders at
+   17.4 px rather than 19.4 px, so the smaller margin fell 1 px short of the exception it exists to
+   satisfy. 0.45rem clears every page measured. */
+.ref + .ref { margin-left: 0.45rem; }
 .ref-missing { color: var(--none-fg); }
 .references ol { padding-left: 2rem; }
 .references li { margin: 0.3rem 0; overflow-wrap: anywhere; }

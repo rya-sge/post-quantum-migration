@@ -185,6 +185,7 @@ Each entry says who decided:
   - [D198 — Adjacent reference markers are separated to meet the 24 px target rule (2026-12-17)](#d198--adjacent-reference-markers-are-separated-to-meet-the-24-px-target-rule-2026-12-17)
   - [D200 — A robots.txt is shipped, even though crawlers read it only at a host's root (2026-12-17)](#d200--a-robotstxt-is-shipped-even-though-crawlers-read-it-only-at-a-hosts-root-2026-12-17)
   - [D201 — The Quantum page is no longer "tables only" (2026-12-17)](#d201--the-quantum-page-is-no-longer-tables-only-2026-12-17)
+  - [D204 — The filter box's layout shift is not fixed in plan #73, and why (2026-12-17)](#d204--the-filter-boxs-layout-shift-is-not-fixed-in-plan-73-and-why-2026-12-17)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1480,6 +1481,8 @@ Each entry says who decided:
 - **Why:** the validator found `target-size` violations (serious) on the Node upgrades and Quantum pages in all four views: adjacent markers about 19.4 by 14 px with 14.8 px of safe clickable space. It built the plan's base commit and scanned the same pages there to establish that this plan introduced the fault, which it did by putting Sources markers in the open where other pages keep them inside closed row folds.
   - **The fix is a stylesheet rule and so covers every page, not the two that were measured.** The Blockchains page has 49 adjacent pairs inside closed folds that axe cannot measure; fixing only the measured pages would have corrected the measurement and left the fault.
 - **Alternatives considered:** growing each marker to 24 by 24 px, rejected because superscript citations would then overlap neighbouring lines and could intersect each other, trading one target-size fault for another; and spacing only the two reported pages, rejected for the reason above.
+- **The number is 0.45rem, not 0.35rem, and it was measured rather than chosen.** With every fold opened the validator measured the closest same-line centre-to-centre distance on each page: 30.1 px on Blockchains over 169 pairs, 25.0 px on Node upgrades, 28.8 px on Quantum. But three pages it had not scanned - Software KMS, Hardware wallets and Enclaves - hold 12 pairs at 23.0 px in their "PQ schemes" cells, where the marker renders at 17.4 px instead of 19.4 px, so 0.35rem fell 1 px short of the exception it exists to satisfy. 0.45rem clears every page measured.
+- **Why that 1 px was worth a change** even though axe reports no violation on those three pages, most likely because markers follow text there and the rule's inline exception applies: the margin is the whole justification for leaving the markers under 24 px, so a page where it does not reach 24 px is a page where the reasoning does not hold. A rule kept for a reason has to meet that reason everywhere.
 - **Decided by:** found by the validator in plan #73 (finding V1-1); an assistant default, awaiting the maintainer's confirmation.
 
 ### D200 — A robots.txt is shipped, even though crawlers read it only at a host's root (2026-12-17)
@@ -1495,6 +1498,14 @@ Each entry says who decided:
 - **Why:** the maintainer asked for the "tables only" rule to be lifted where another structure serves the reader better. The page now carries two figure-and-table pairs, where the figure shows the shape and the table carries the dates and the citations.
 - **Status:** supersedes the "tables only" words of [D34](#d34--a-quantum-computers-page-2026-12-11); the rest of D34 stands.
 - **Decided by:** the maintainer, Q23 ("Remove the table only rule to propose other structure if it is best in terms of user experience").
+
+### D204 — The filter box's layout shift is not fixed in plan #73, and why (2026-12-17)
+
+- **Decision:** the layout shift caused by the filter box is left for plan #74, recorded rather than patched.
+- **What it is:** `site.js` builds the "Filter" box and inserts it above the list, so the list moves down when the script runs. The validator measured a mobile layout shift of 0.206 on Node upgrades in one run and 0.202 on Glossary in another, with the other page at 0 each time: **one fault on every page with that box, landing on whichever page a run catches at the wrong moment.** It affects the status tables' box too, not only the two pages measured.
+- **Why it is not fixed here:** every clean fix touches a stated principle or a guess. Reserving the space needs the box, or an empty slot, in the built HTML, and the site's rule is that the box is absent without the script and the page is complete without it. Sizing a reserved space by hand cannot match a box whose hint sentence wraps to a different number of lines on each width, so it would trade a shift for a gap. Running the script before first paint would mean a blocking script, against the page-weight and policy choices already recorded.
+- **What plan #74 should decide:** whether the filter box may be built into the HTML and merely wired by the script, which removes the shift and keeps the page working without the script, at the cost of a box that does nothing when the script is absent. That is a change to a principle, so it is the maintainer's call, not a fix to be slipped in at a plan's close.
+- **Decided by:** found by the validator in plan #73 (finding V1-2, corrected by it from a single-page fault to a general one); the deferral is an assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 

@@ -570,6 +570,21 @@ class ProposedNotAdoptedTest(unittest.TestCase):
         self.assertNotRegex(self.written, r"(?i)Ethereum (?:has )?adopted 160|Ethereum now uses 160|"
                                           r"the new security level is|160 bits is Ethereum's")
 
+    def test_it_says_the_schemes_own_parameters_were_merged_and_cites_them(self):
+        """The other direction of the same claim, which the two assertions above do not guard (validator V1-10).
+
+        Those two forbid stating the network-wide level as adopted. They do not require the entry to say that the
+        schemes' *own* parameters were adopted, so restoring the pre-correction sentence "This is a proposed
+        direction, not adopted parameters" left the whole suite green: it contains "proposed direction" and none
+        of the forbidden phrases. The correction of 2026-12-17 would have regressed silently. This grips the
+        citation rather than a sentence, so a rewrite that keeps the fact keeps passing."""
+        cited = cited_ids(self.entry)
+        for ref in ("CH-912", "CH-913"):
+            self.assertIn(ref, cited,
+                          f"the entry must cite {ref}, the merged pull request its parameter claim rests on")
+        self.assertRegex(self.written, r"(?i)merged|20-byte",
+                         "the entry must say the schemes' own parameters changed, not only that the level is proposed")
+
     def test_the_schemes_are_not_called_a_finished_standard(self):
         # M6: a draft of Ethereum's own is never FIPS 203, 204, 205 or 206.
         self.assertNotRegex(self.written, r"(?i)FIPS\s?20[3-6]")
