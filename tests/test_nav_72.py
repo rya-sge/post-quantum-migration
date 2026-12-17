@@ -1,14 +1,19 @@
 """Navigation and the home page (plan pq-readability-nav #72: US1, US2, US3; D6, D7, D8, D10).
 
-The header's Categories menu on every page, the breadcrumb and "In this section" line on the 19 category pages, and
-the home page grouped in the five sections with one stacked bar per table row. The site is loaded and rendered once,
-with no rank file; every count is read from the rendered table, never typed here.
+The breadcrumb and "In this section" line on the 19 category pages, the home page grouped in the five sections with
+one stacked bar per table row, and the sections the header is built from. The site is loaded and rendered once, with
+no rank file; every count is read from the rendered table, never typed here.
+
+**The header itself moved.** The person removed the Categories menu in pq-plan73#D59 and the header was rebuilt
+around five section tabs, so the four tests here that read the old menu's markup described a header that no longer
+exists. T20 of plan #73 rewrote each of them against the new bar, in `tests/test_header_nav_73.py`, whose docstring
+maps the old promise to the new test; they are gone from here rather than left skipped. What stays is what the new
+tabs are still built from: the five sections, their members, and `STATUS_NAV`'s order.
 """
 
 from __future__ import annotations
 
 import html
-import posixpath
 import re
 import unittest
 from pathlib import Path
@@ -24,23 +29,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SECTION_COUNT = 5
 CATEGORY_COUNT = 19
 NOT_RECORDED_WORD = "not recorded"
-# Pages the menu lists beside the categories, each after the category of its section it follows (pq-plan73#D48):
-# today Node upgrades, third in Networks (the person, 2026-12-16: Blockchains, Bitcoin layers, Node upgrades).
+# Pages the header lists in a section beside its categories, each after the category it follows (pq-plan73#D48):
+# today Node upgrades, third in Networks (the person, 2026-12-16: Blockchains, Bitcoin layers, Node upgrades). Such
+# a page carries the same breadcrumb as a category page and never the "In this section" line.
 MENU_PAGE_PATHS = frozenset(menu_page.page_path for menu_page in MENU_PAGES_IN_SECTIONS)
 
-
-def expected_menu_links() -> list[str]:
-    """Every link of the menu, in order: each section's categories, each followed by the pages listed after it."""
-    links = []
-    for section_id, _, members in CATEGORY_SECTIONS:
-        for category in members:
-            links.append(category_page(category))
-            links += [menu_page.page_path for menu_page in MENU_PAGES_IN_SECTIONS
-                      if menu_page.section_id == section_id and menu_page.after_category == category]
-    return links
-
-MENU = re.compile(r'<details class="cat-menu"><summary>Categories</summary>(.*?)</details>', re.S)
-MENU_SECTION = re.compile(r'<p class="cat-menu-head" id="cm-([^"]+)">(.*?)</p><ul aria-labelledby="cm-([^"]+)">(.*?)</ul>', re.S)
 LINK = re.compile(r'<a href="([^"]+)"([^>]*)>(.*?)</a>', re.S)
 BREADCRUMB = re.compile(r'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>(.*?)</ol></nav>', re.S)
 SIBLINGS = re.compile(r'<p class="section-siblings">In this section: (.*?)</p>', re.S)
@@ -58,34 +51,17 @@ def render_all(site: sitedata.Site) -> dict[str, str]:
     return pages
 
 
-def site_path(page_path: str, href: str) -> str:
-    """A link as written on `page_path`, as a path from the site root ("../chains.html" on learn/x.html -> chains.html)."""
-    return posixpath.normpath(posixpath.join(posixpath.dirname(page_path), href))
-
-
-def menu_of(page_html: str) -> str:
-    found = MENU.findall(page_html)
-    if len(found) != 1:
-        raise AssertionError(f"{len(found)} Categories menus on the page; expected 1")
-    return found[0]
-
-
 def category_page(category_id: str) -> str:
     return f"{category_id}.html"
 
 
-class CategoriesMenuTest(unittest.TestCase):
-    """US1 Find a category: a `<details>` menu on every page, each of the 19 category links once, under the five
-    section labels in order; the current page's link has `aria-current="page"` (D7).
+class SectionsBehindTheHeaderTest(unittest.TestCase):
+    """US1 Find a category, the part that outlived the Categories menu: the five sections, their 19 categories and
+    the order `STATUS_NAV` gives them.
 
-    The person removed that menu in pq-plan73#D59: the five sections are now tabs of their own in one header bar.
-    The four methods that read its markup are skipped, left whole as the record of what the old header promised,
-    and T20 of plan #73 rewrites them. The four that read `CATEGORY_SECTIONS` and `STATUS_NAV` still pass and still
-    guard what the new tabs are built from, the tab order among them, so they keep running."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.pages = render_all(load_site())
+    The header's own markup is tested in `tests/test_header_nav_73.py` (pq-plan73#D59-#D62). These four read
+    `CATEGORY_SECTIONS` and `STATUS_NAV`, which the section tabs are built from, so they guard the tabs' membership
+    and order whatever the header's markup becomes."""
 
     def test_the_plan_fixes_19_categories_in_5_sections(self):
         self.assertEqual(len(CATEGORY_SECTIONS), SECTION_COUNT)
@@ -115,48 +91,6 @@ class CategoriesMenuTest(unittest.TestCase):
         expected = tuple((category_page(category_id), title) for category_id, title in CATEGORY_TITLES.items())
         expected += (("guidance.html", "Guidance"), ("timeline.html", "Timeline"))
         self.assertEqual(STATUS_NAV, expected)
-
-    @unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
-    def test_a_menu_on_every_page_with_each_category_once_under_its_section_in_order(self):
-        expected_sections = [(section_id, title) for section_id, title, _ in CATEGORY_SECTIONS]
-        expected_links = expected_menu_links()
-        for page_path, page_html in self.pages.items():
-            with self.subTest(page=page_path):
-                sections = MENU_SECTION.findall(menu_of(page_html))
-                self.assertEqual([(head_id, html.unescape(label)) for head_id, label, _, _ in sections], expected_sections)
-                for head_id, _, list_label, _ in sections:
-                    self.assertEqual(list_label, head_id, "each list is labelled by its section's name")
-                links = [site_path(page_path, href) for _, _, _, items in sections for href, _, _ in LINK.findall(items)]
-                self.assertEqual(links, expected_links)
-                self.assertEqual(len(set(links)), CATEGORY_COUNT + len(MENU_PAGES_IN_SECTIONS))
-
-    @unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
-    def test_menu_link_text_is_the_category_title(self):
-        page_html = self.pages["index.html"]
-        texts = {site_path("index.html", href): html.unescape(text) for href, _, text in LINK.findall(menu_of(page_html))}
-        for category_id, title in CATEGORY_TITLES.items():
-            with self.subTest(category=category_id):
-                self.assertEqual(texts[category_page(category_id)], title)
-
-    @unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
-    def test_aria_current_on_the_current_categorys_link_only(self):
-        for page_path, page_html in self.pages.items():
-            with self.subTest(page=page_path):
-                current = [site_path(page_path, href) for href, attributes, _ in LINK.findall(menu_of(page_html))
-                           if 'aria-current="page"' in attributes]
-                in_the_menu = page_path.removesuffix(".html") in CATEGORY_TITLES or page_path in MENU_PAGE_PATHS
-                self.assertEqual(current, [page_path] if in_the_menu else [])
-
-    @unittest.skip("the Categories menu is gone, pq-plan73#D59; T20 rewrites these")
-    def test_guidance_and_timeline_stay_outside_the_menu(self):
-        # D8: Guidance and Timeline stay outside the menu, as links after it.
-        page_html = self.pages["index.html"]
-        menu = menu_of(page_html)
-        self.assertNotIn("guidance.html", menu)
-        self.assertNotIn("timeline.html", menu)
-        after_menu = page_html[page_html.index("</details>"):]
-        self.assertRegex(after_menu, r'^</details><ul><li><a href="guidance.html">Guidance</a></li>'
-                                     r'<li><a href="timeline.html">Timeline</a></li></ul>')
 
 
 class BreadcrumbTest(unittest.TestCase):
