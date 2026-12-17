@@ -133,5 +133,14 @@
     "url": "https://github.com/circlefin/arc-node/releases",
     "kind": "code",
     "accessed": "2026-12-16"
+  },
+  {
+    "id": "NL-016",
+    "title": "Zcash Explorer: mainnet height 3,685,471, past NU8's activation height of 3,685,000",
+    "publisher": "zcashexplorer.app",
+    "date": "2026-12-17",
+    "url": "https://mainnet.zcashexplorer.app/",
+    "kind": "third-party",
+    "accessed": "2026-12-17"
   }
 ]
