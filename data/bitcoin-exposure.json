@@ -1,0 +1,587 @@
+{
+ "as_of": "2026-12-18",
+ "chain_height": 980700,
+ "supply_btc": 20126820,
+ "rules": [
+  {
+   "type": "P2PK",
+   "name": "pay to public key",
+   "address_form": "no address; mostly 2009-2010 mining rewards",
+   "when": "always: the key is the output script itself",
+   "exposed": "always"
+  },
+  {
+   "type": "P2TR",
+   "name": "Taproot",
+   "address_form": "bc1p…",
+   "when": "always: the output carries a tweaked public key",
+   "exposed": "always"
+  },
+  {
+   "type": "P2PKH",
+   "name": "pay to public-key hash",
+   "address_form": "1…",
+   "when": "once the address has spent: the key is in the input it signed",
+   "exposed": "after one spend"
+  },
+  {
+   "type": "P2WPKH",
+   "name": "native SegWit, single key",
+   "address_form": "bc1q…, 42 characters",
+   "when": "once the address has spent: the key is in the witness",
+   "exposed": "after one spend"
+  },
+  {
+   "type": "P2SH",
+   "name": "pay to script hash",
+   "address_form": "3…",
+   "when": "once the address has spent: the redeem script names every key in it",
+   "exposed": "after one spend"
+  },
+  {
+   "type": "P2WSH",
+   "name": "native SegWit, script",
+   "address_form": "bc1q…, 62 characters",
+   "when": "once the address has spent: the witness script names every key in it",
+   "exposed": "after one spend"
+  }
+ ],
+ "top100": {
+  "checked": 100,
+  "checked_btc": 3118272.48,
+  "exposed_addresses": 49,
+  "exposed_btc": 1550544.09,
+  "exposed_still_holding": 45,
+  "not_exposed_addresses": 51,
+  "not_exposed_btc": 1567728.39
+ },
+ "by_type": [
+  {
+   "type": "P2WSH",
+   "addresses": 13,
+   "btc": 564712.26
+  },
+  {
+   "type": "P2WPKH",
+   "addresses": 17,
+   "btc": 517721.05
+  },
+  {
+   "type": "P2PKH",
+   "addresses": 9,
+   "btc": 242426.74
+  },
+  {
+   "type": "P2SH",
+   "addresses": 9,
+   "btc": 213042.04
+  },
+  {
+   "type": "P2TR",
+   "addresses": 1,
+   "btc": 12642.0
+  }
+ ],
+ "addresses": [
+  {
+   "address": "bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97",
+   "type": "P2WSH",
+   "balance_btc": 157010.08,
+   "spent_outputs": 296,
+   "why": "spent"
+  },
+  {
+   "address": "bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v2",
+   "type": "P2WPKH",
+   "balance_btc": 140849.99,
+   "spent_outputs": 600,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qjasf9z3h7w3jspkhtgatgpyvvzgpa2wwd2lr0eh5tx44reyn2k7sfc27a4",
+   "type": "P2WSH",
+   "balance_btc": 96932.41,
+   "spent_outputs": 204,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qd4ysezhmypwty5dnw7c8nqy5h5nxg0xqsvaefd0qn5kq32vwnwqqgv4rzr",
+   "type": "P2WSH",
+   "balance_btc": 91850.12,
+   "spent_outputs": 242,
+   "why": "spent"
+  },
+  {
+   "address": "bc1q0ymzksy046tv4z88ts5nmu7s574umnwmdev3rt",
+   "type": "P2WPKH",
+   "balance_btc": 72657.51,
+   "spent_outputs": 4,
+   "why": "spent"
+  },
+  {
+   "address": "3LYJfcfHPXYJreMsASk2jkn69LWEYKzexb",
+   "type": "P2SH",
+   "balance_btc": 68200.01,
+   "spent_outputs": 59,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qy3uw2kk45uj9vsy52rjfhydm2tnd6hreu8vha3",
+   "type": "P2WPKH",
+   "balance_btc": 54316.18,
+   "spent_outputs": 8,
+   "why": "spent"
+  },
+  {
+   "address": "3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+   "type": "P2SH",
+   "balance_btc": 54304.67,
+   "spent_outputs": 452,
+   "why": "spent"
+  },
+  {
+   "address": "bc1q0j55cut9nd2c88tnnsfultdx696c8lt6n4n0su",
+   "type": "P2WPKH",
+   "balance_btc": 48649.97,
+   "spent_outputs": 59,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qukw69mjxwp30adfqddv6gcyva26laxz562rhlk",
+   "type": "P2WPKH",
+   "balance_btc": 46466.6,
+   "spent_outputs": 20,
+   "why": "spent"
+  },
+  {
+   "address": "bc1q4j7fcl8zx5yl56j00nkqez9zf3f6ggqchwzzcs5hjxwqhsgxvavq3qfgpr",
+   "type": "P2WSH",
+   "balance_btc": 42815.08,
+   "spent_outputs": 3784,
+   "why": "spent"
+  },
+  {
+   "address": "1EoGpcfUVYtLqptk2C8y31brTGfow3PJFM",
+   "type": "P2PKH",
+   "balance_btc": 42413.09,
+   "spent_outputs": 22,
+   "why": "spent"
+  },
+  {
+   "address": "1Pzaqw98PeRfyHypfqyEgg5yycJRsENrE7",
+   "type": "P2PKH",
+   "balance_btc": 42118.04,
+   "spent_outputs": 500,
+   "why": "spent"
+  },
+  {
+   "address": "1PJiGp2yDLvUgqeBsuZVCBADArNsk6XEiw",
+   "type": "P2PKH",
+   "balance_btc": 41074.58,
+   "spent_outputs": 80,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qa2eu6p5rl9255e3xz7fcgm6snn4wl5kdfh7zpt05qp5fad9dmsys0qjg0e",
+   "type": "P2WSH",
+   "balance_btc": 38194.37,
+   "spent_outputs": 27,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qx9t2l3pyny2spqpqlye8svce70nppwtaxwdrp4",
+   "type": "P2WPKH",
+   "balance_btc": 31643.4,
+   "spent_outputs": 1,
+   "why": "spent"
+  },
+  {
+   "address": "12ib7dApVFvg82TXKycWBNpN8kFyiAN1dr",
+   "type": "P2PKH",
+   "balance_btc": 31000.08,
+   "spent_outputs": 4,
+   "why": "spent"
+  },
+  {
+   "address": "bc1q8taf2eca7pn9wu4czt8fgftqm288xtfxdyt33syzxuexxty733xsszghzk",
+   "type": "P2WSH",
+   "balance_btc": 30800.0,
+   "spent_outputs": 34,
+   "why": "spent"
+  },
+  {
+   "address": "39eYrpgAgDhp4tTjrSb1ppZ5kdAc1ikBYw",
+   "type": "P2SH",
+   "balance_btc": 26062.38,
+   "spent_outputs": 3,
+   "why": "spent"
+  },
+  {
+   "address": "15cHRgVrGKz7qp2JL2N5mkB2MCFGLcnHxv",
+   "type": "P2PKH",
+   "balance_btc": 24996.85,
+   "spent_outputs": 4,
+   "why": "spent"
+  },
+  {
+   "address": "bc1q6h2v33qt0jjvpr2hxxtwhtvdvtn086g0n2qu06",
+   "type": "P2WPKH",
+   "balance_btc": 24875.77,
+   "spent_outputs": 25,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+   "type": "P2WPKH",
+   "balance_btc": 24612.45,
+   "spent_outputs": 110901,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qcpflj68s3ahy4xajez4d8v3vk28pvf7qte2jmlftvxzfke2u6mqsge3gvh",
+   "type": "P2WSH",
+   "balance_btc": 23866.33,
+   "spent_outputs": 443,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qx2x5cqhymfcnjtg902ky6u5t5htmt7fvqztdsm028hkrvxcl4t2sjtpd9l",
+   "type": "P2WSH",
+   "balance_btc": 21676.1,
+   "spent_outputs": 10512,
+   "why": "spent"
+  },
+  {
+   "address": "17rm2dvb439dZqyMe2d4D6AQJSgg6yeNRn",
+   "type": "P2PKH",
+   "balance_btc": 20008.0,
+   "spent_outputs": 1,
+   "why": "spent"
+  },
+  {
+   "address": "bc1q88zfnu6wjqqpxyaksmc3mcgakwaqt7z68tkw0jx87gdn25fhfkuqy23psm",
+   "type": "P2WSH",
+   "balance_btc": 18000.16,
+   "spent_outputs": 1353,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qyecppu8r0g5q633krm47h9kg5qn2932kshzctr",
+   "type": "P2WPKH",
+   "balance_btc": 16100.0,
+   "spent_outputs": 1,
+   "why": "spent"
+  },
+  {
+   "address": "35Uf66xQuAyha4HwACSLEWrjfANiQGvQub",
+   "type": "P2SH",
+   "balance_btc": 16087.4,
+   "spent_outputs": 4,
+   "why": "spent"
+  },
+  {
+   "address": "12VuUfQHTGqWDvBzm8TBad1mZBm4hjGEzN",
+   "type": "P2PKH",
+   "balance_btc": 15770.4,
+   "spent_outputs": 657,
+   "why": "spent"
+  },
+  {
+   "address": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+   "type": "P2PKH",
+   "balance_btc": 14568.07,
+   "spent_outputs": 917,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qlt5nm3kflne7rht4alsnzdzad878ld5rcu4na0",
+   "type": "P2WPKH",
+   "balance_btc": 13429.56,
+   "spent_outputs": 50604,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qvzgrkefd8v536de2vqhx4d25e5rly7lgk3p2vp",
+   "type": "P2WPKH",
+   "balance_btc": 13394.15,
+   "spent_outputs": 218,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qx9n80t5q7tfmutzaj0ramzzzsvtveara68zntc",
+   "type": "P2WPKH",
+   "balance_btc": 13169.2,
+   "spent_outputs": 35478,
+   "why": "spent"
+  },
+  {
+   "address": "39gUvGynQ7Re3i15G3J2gp9DEB9LnLFPMN",
+   "type": "P2SH",
+   "balance_btc": 13102.28,
+   "spent_outputs": 375,
+   "why": "spent"
+  },
+  {
+   "address": "3FM9vDYsN2iuMPKWjAcqgyahdwdrUxhbJ3",
+   "type": "P2SH",
+   "balance_btc": 12682.54,
+   "spent_outputs": 368,
+   "why": "spent"
+  },
+  {
+   "address": "bc1pdwu79dady576y3fupmm82m3g7p2p9f6hgyeqy0tdg7ztxg7xrayqlkl8j9",
+   "type": "P2TR",
+   "balance_btc": 12642.0,
+   "spent_outputs": 49067,
+   "why": "taproot"
+  },
+  {
+   "address": "3FsnCQKoqVESiKaXbtE3cgxrtCfGcq5aq8",
+   "type": "P2SH",
+   "balance_btc": 11792.06,
+   "spent_outputs": 42,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qxe6nlda4y4h6ekj7jm9klr6vn6h9pmy8pn6yzycceqzj08532z4qxxrlza",
+   "type": "P2WSH",
+   "balance_btc": 11287.98,
+   "spent_outputs": 108,
+   "why": "spent"
+  },
+  {
+   "address": "bc1q2tmtz7fje4qh3prfa3hjmghnh7c9fsyndlzf96w5rycw55jyxwnshqpgtd",
+   "type": "P2WSH",
+   "balance_btc": 10898.95,
+   "spent_outputs": 63,
+   "why": "spent"
+  },
+  {
+   "address": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+   "type": "P2SH",
+   "balance_btc": 10810.7,
+   "spent_outputs": 5992,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qj32qetrlx24ylt0h2m87ef2hhuzc9w2d5vn0zdc4tefm69rxe07s238mxv",
+   "type": "P2WSH",
+   "balance_btc": 10706.17,
+   "spent_outputs": 30,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qdpjlmemwdvgmyj02eh97myu7pkxyqdwsmcq56dmdg468f2lag0yq7hg60d",
+   "type": "P2WSH",
+   "balance_btc": 10674.51,
+   "spent_outputs": 20,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qmcktr3a5977le0dw632ka3agj53eclxgzhzlu5",
+   "type": "P2WPKH",
+   "balance_btc": 10666.68,
+   "spent_outputs": 10,
+   "why": "spent"
+  },
+  {
+   "address": "1LVYbnSX6f6vE2Zn4zs2oZ4eKyBgzkqaay",
+   "type": "P2PKH",
+   "balance_btc": 10477.63,
+   "spent_outputs": 12,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qumvs45e69rvfd9vqknzyz9wg0xzvnhmx6mt3cc",
+   "type": "P2WPKH",
+   "balance_btc": 6889.59,
+   "spent_outputs": 143,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qyur7y9ryxcn628p2vxheaxklt9l40w9dz9wujd",
+   "type": "P2WPKH",
+   "balance_btc": 0.0,
+   "spent_outputs": 2,
+   "why": "spent"
+  },
+  {
+   "address": "38vgJYnab9swa5Bfz75JiKcZNxGekJw1dN",
+   "type": "P2SH",
+   "balance_btc": 0.0,
+   "spent_outputs": 1,
+   "why": "spent"
+  },
+  {
+   "address": "bc1q5vv5ecwkywy6xscwtyfecduz5wxwumzedhvysa",
+   "type": "P2WPKH",
+   "balance_btc": 0.0,
+   "spent_outputs": 616,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qns6zyws6uq9kwl7fnn0fg3qmpnw3gul3nk88qx",
+   "type": "P2WPKH",
+   "balance_btc": 0.0,
+   "spent_outputs": 3,
+   "why": "spent"
+  }
+ ],
+ "proofs": [
+  {
+   "type": "P2WPKH",
+   "address": "bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v2",
+   "where": "input 0 of transaction 7ba962a9…04e16fce",
+   "revealed": "the public key 03ef77c7…f2f6c4a7, in the witness"
+  },
+  {
+   "type": "P2WSH",
+   "address": "bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97",
+   "where": "input 0 of transaction 7910fdb3…2ac944a4",
+   "revealed": "a 3-of-n witness script naming each of its public keys"
+  },
+  {
+   "type": "P2SH",
+   "address": "3LYJfcfHPXYJreMsASk2jkn69LWEYKzexb",
+   "where": "input 0 of transaction 54030597…7b71e9bc",
+   "revealed": "a redeem script wrapping one key, 02dc957b…d93c598c"
+  },
+  {
+   "type": "P2PKH",
+   "address": "1LVYbnSX6f6vE2Zn4zs2oZ4eKyBgzkqaay",
+   "where": "input 0 of transaction 7d5c629f…1d40d075",
+   "revealed": "the public key 02d7e9ba…292dec76e, last item of the signature script"
+  },
+  {
+   "type": "P2TR",
+   "address": "bc1pdwu79dady576y3fupmm82m3g7p2p9f6hgyeqy0tdg7ztxg7xrayqlkl8j9",
+   "where": "its own output script, with no spend needed",
+   "revealed": "the x-only key 6bb9e2b7…323c61f48"
+  }
+ ],
+ "p2pk_sample": [
+  {
+   "blocks": "1 to 300",
+   "coinbases": 300,
+   "p2pk": 300,
+   "unspent": 295,
+   "btc": 14750
+  },
+  {
+   "blocks": "10,000 to 10,039",
+   "coinbases": 40,
+   "p2pk": 40,
+   "unspent": 36,
+   "btc": 1800
+  },
+  {
+   "blocks": "50,000 to 50,039",
+   "coinbases": 40,
+   "p2pk": 40,
+   "unspent": 5,
+   "btc": 250
+  },
+  {
+   "blocks": "100,000 to 100,039",
+   "coinbases": 40,
+   "p2pk": 40,
+   "unspent": 3,
+   "btc": 150
+  },
+  {
+   "blocks": "150,000 to 150,039",
+   "coinbases": 40,
+   "p2pk": 40,
+   "unspent": 0,
+   "btc": 0
+  },
+  {
+   "blocks": "200,000 to 200,039",
+   "coinbases": 40,
+   "p2pk": 15,
+   "unspent": 0,
+   "btc": 0
+  }
+ ],
+ "p2pk_estimate": {
+  "low_btc": 1600000,
+  "high_btc": 1900000,
+  "sampled_blocks": 500,
+  "over_blocks": "1 to 210,000"
+ },
+ "comparison": [
+  {
+   "source": "DefiLlama, Quantum Readiness by Chain",
+   "source_as_of": "2026-12-17",
+   "figure": "28.5% of supply, 5,730,255 BTC: reused addresses 3,864,321 BTC, P2PK 1,694,269 BTC, Taproot 168,987 BTC, other 2,678 BTC",
+   "refs": [
+    "BX-004"
+   ],
+   "difference": "A whole-chain count, against our 100 addresses. Its P2PK figure sits inside our sampled range, and its reused-address total is the one our 1,537,902 BTC is a floor under."
+  },
+  {
+   "source": "Chainalysis, on X",
+   "source_as_of": "2026-12-11",
+   "figure": "$30 billion of quantum-vulnerable BTC moved to safer addresses",
+   "refs": [
+    "CH-166"
+   ],
+   "difference": "An amount moved, not a share held, and the only one of the three stated in dollars. A 35.9% to 33% fall attributed to Chainalysis elsewhere sits in a linked article we could not read, so this page does not carry it."
+  },
+  {
+   "source": "This page",
+   "source_as_of": "2026-12-18",
+   "figure": "7.7% of supply, 1,550,544 BTC, in 49 of the 100 largest addresses",
+   "refs": [],
+   "difference": "A floor from a hand-checkable list, not a total. Every row can be re-read from the chain in one request, which none of the network-wide figures can be."
+  }
+ ],
+ "method": [
+  {
+   "text": "The candidate list is the published rich list of the 100 largest addresses [[BX-001]]. It decides which addresses are checked and nothing else: every figure on this page was read again from the chain.",
+   "refs": []
+  },
+  {
+   "text": "Each address was read through an Esplora API [[BX-002]][[BX-003]], one request each: /api/address/<address> gives the funded and spent amounts, whose difference is the balance, and spent_txo_count, which is how often the address has spent.",
+   "refs": []
+  },
+  {
+   "text": "The rule is then one line: an address is exposed when it begins bc1p, or when its spent-output count is above zero. The proofs above were read the same way, by asking /api/address/<address>/txs for a transaction the address signed and printing the witness or signature script of that input.",
+   "refs": []
+  },
+  {
+   "text": "The early mining rewards were read block by block: /api/block-height/<height>, then the block's first transaction, then its output type and whether that output has since been spent. Five hundred blocks were read this way, in the six bands above.",
+   "refs": []
+  },
+  {
+   "text": "A network-wide total needs a full node: no public API can list every unspent output. The route is a chainstate snapshot [[BX-005]] turned into a table of outputs and their types [[BX-006]]. The exposed total is then every P2PK and Taproot output, plus every output whose address appears as an input anywhere in the chain.",
+   "refs": []
+  }
+ ],
+ "caveats": [
+  {
+   "text": "This is the 100 largest addresses, not the network. The figure it gives is a floor: the coins it finds are exposed, and an unknown larger amount outside the list is exposed too.",
+   "refs": []
+  },
+  {
+   "text": "An address is not an owner. Many large addresses are held by exchanges and custodians on behalf of other people, and this page attributes none of them; an explorer's label is not verification.",
+   "refs": []
+  },
+  {
+   "text": "Exposure attaches to the address, not to the coin. Once an address has spent once, every coin still sitting there is behind a key anyone can read, including coins paid in afterwards.",
+   "refs": []
+  },
+  {
+   "text": "Balances move block by block, and four of the 49 held nothing when the chain was read because they had already spent everything. They stay listed: their keys are public whatever the balance is.",
+   "refs": []
+  },
+  {
+   "text": "The P2PK figure is an extrapolation from 500 sampled blocks, not a count. Most of its mass lies between blocks 10,000 and 50,000, where the unspent share falls from 90% to 12.5% and only 80 blocks were read, so the band is wide and the middle of it is not more likely than its edges.",
+   "refs": []
+  },
+  {
+   "text": "A falling share is not a falling risk for any one holder. The share drops only because coins move to fresh addresses; a key that has been published stays published.",
+   "refs": []
+  }
+ ]
+}

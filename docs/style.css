@@ -448,6 +448,13 @@ table.facts td { overflow-wrap: anywhere; }
 /* v3: the assumptions table has seven text columns; the sizes table aligns its numbers (pq-roadmap-site-v3#D29, #D37). */
 table.assumptions { min-width: 72rem; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* The Bitcoin exposed-keys page (D258). An address is up to 62 characters with no space in it: left to itself it
+   would push every other column out of the scroll box, so it wraps inside its own cell. It is a value and not a
+   label, so the row heading it sits in is not bold. */
+.btc-address { overflow-wrap: anywhere; }
+table.exposed-addresses tbody th.btc-address { min-width: 14rem; font-weight: 400; }
+/* The spelled-out name beside an output type's abbreviation, quieter than the abbreviation itself. */
+.type-spelled-out { font-size: 0.85rem; color: var(--muted); }
 .size-note { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
 /* The sizes tables keep their notes readable on a phone: the table scrolls, the note column keeps a width. */
 table.sizes-compared { min-width: 52rem; }

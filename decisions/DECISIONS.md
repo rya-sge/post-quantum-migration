@@ -167,6 +167,7 @@ Each entry says who decided:
   - [D194 — A row names the schemes in use once its code is cited, not before (2026-12-17)](#d194--a-row-names-the-schemes-in-use-once-its-code-is-cited-not-before-2026-12-17)
   - [D226 — A channel that was checked and found not to exist says so (2026-12-18)](#d226--a-channel-that-was-checked-and-found-not-to-exist-says-so-2026-12-18)
   - [D234 — Twelve priority chains added, and the four claims that had to be checked first (2026-12-18)](#d234--twelve-priority-chains-added-and-the-four-claims-that-had-to-be-checked-first-2026-12-18)
+  - [D258 — Bitcoin's exposed public keys are a page with its own data file, not a category, and no row names an owner (2026-12-19)](#d258--bitcoins-exposed-public-keys-are-a-page-with-its-own-data-file-not-a-category-and-no-row-names-an-owner-2026-12-19)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
@@ -1516,6 +1517,43 @@ Each entry says who decided:
 - **Five tests carry the new scope**, all of them figures or name lists, under [D26](#d26--test-edits-counts-and-fixtures-need-no-question-2026-12-11): the chain count in `tests/test_data.py` and `tests/test_coverage_data.py` (78 to 90), the ready-checklist row list and the post-quantum-production filter's members, and `DEFERRED_PROJECTS` in `tests/test_chain_rechecks_73.py`, which now holds X Layer alone. **No assertion was weakened**: the deferred list still stops a re-check from growing a row, for the one project that still has none.
 - **Alternatives considered:** fewer rows researched more deeply, which is how the work was scoped in case it did not fit; and repeating the surveyed claims with the trackers attributed as a detail, refused because D63 allows that only beside a primary source, and for Pharos there is none.
 - **Decided by:** the maintainer asked for the eleven and added Alephium. Which level each row takes, and the decision to publish "nothing found" for Pharos rather than the surveyed claim, are assistant judgements made on the sources read.
+
+### D258 — Bitcoin's exposed public keys are a page with its own data file, not a category, and no row names an owner (2026-12-19)
+
+**Decision.** The site gains `bitcoin-exposure.html`, "Bitcoin: exposed public keys": which of the 100 largest Bitcoin addresses already have their public key on the chain, and so which coins a quantum computer able to break secp256k1 would reach first.
+
+It is a page and not a category. It has its own data file `data/bitcoin-exposure.json`, its own renderer, its own reference file with the prefix `BX-`, and one link in the Networks column, fourth, after Node upgrades.
+
+**Why a page and not a category.** The nine levels of the legend say how far a project has carried its migration. An address has no migration state, so no level could be assigned to a row here, and no home-page count could be made from one. The plan decision pq-plan73#D48 already allows a page beside the categories for exactly this, and Node upgrades is the precedent.
+
+**The exposure rules are on the page, above the results.** A reader who does not know that P2PK and Taproot publish the key from the moment they are funded, while the other four publish it on the first spend, cannot read the numbers at all. The rules table therefore comes before the figures, and a test asserts that order.
+
+**No row names an owner.** The page publishes addresses, balances and spend counts and attributes none of them; an explorer's label is a guess, not a verification. This is enforced in the loader rather than left to a reviewer: a row of `addresses` or `proofs` carrying `owner`, `entity`, `label`, `name`, `exchange`, `wallet`, `attribution` or `holder` is a build error, and a test spoils a row with each of those eight words in turn to prove the check runs.
+
+**The rich list is a starting point and nothing else.** A third-party aggregator chose which 100 addresses to check; every balance and spend count was read again from the chain. The table is therefore ordered by the balance this project read, not by the aggregator's rank, and no rank column is published — ordering by someone else's rank would give the aggregator authority over something it is not the source of ([D63](#d63--rows-from-the-projects-own-sources-not-aggregators-2026-12-12)).
+
+**Three published counts are shown side by side, and none is named "the" number.** They measure different things, and the page says so: DefiLlama counts the whole chain (28.5% of supply, 17 December 2026), Chainalysis published an amount that moved ($30 billion, 11 December 2026), and this page is a floor from 100 addresses (7.7% of supply, 1,550,544 BTC, 18 December 2026).
+
+- **The 35.9%-to-33% figure attributed to Chainalysis is not published here.** It sits in an article linked from the Chainalysis post, which could not be read; the post itself states only the dollar amount. The page says that, rather than repeating a figure whose source was not seen.
+- **A falling share is not a falling risk**, and the page says so twice. The share drops only because coins move to addresses that have never spent; a key that has been published stays published.
+
+**The P2PK figure is given as a range in millions, with where its uncertainty lives.** 1.6 to 1.9 million BTC, extrapolated from 500 sampled blocks. Most of that mass lies between blocks 10,000 and 50,000, where only 80 blocks were read and the unspent share falls from 90% to 12.5%, so the page says the middle of the band is not more likely than its edges.
+
+**The figures check each other at build time.** `exposed_addresses`, `exposed_still_holding`, `exposed_btc`, the `checked_btc` total and every line of the by-type split are recomputed from the address rows. A total edited without its rows, or a row dropped without its total, fails the build instead of shipping a page whose own two numbers disagree.
+
+**The page's `<lastmod>` is the day the chain was read**, from `as_of` in the data, as [D115](#d115--a-sitemap-for-search-engines-written-by-the-build-2026-12-13) requires; it is never the build day.
+
+**Four of the 49 exposed addresses held nothing** when the chain was read, having spent everything. They stay listed, with that said in words beside the table, because their keys are public whatever the balance is.
+
+**Alternatives considered:**
+
+- a category under `data/categories/`, refused because every row would need a level the data cannot support;
+- publishing the rich list's rank as a column, refused above;
+- the full 100 rows rather than the 49 exposed ones, refused because the 51 that have never spent are the page's negative space and are given as a count, not as 51 rows that say "nothing to see";
+- naming the owners that explorers label, refused outright: a wrong attribution of 157,010 BTC is a serious harm and the chain supports no attribution at all;
+- re-reading the chain on 19 December for the page, refused because the dataset is coherent as one snapshot; a spot-check of five addresses that day found four unchanged and the one Taproot address moved, which is why the caveat about balances moving block by block is on the page.
+
+**Decided by:** the maintainer asked for the page. That it is a page rather than a category was the run orchestrator's reading, checked against `pqsite/` before building. The owner-name check in the loader, the ordering by read balance, the withdrawal of the unverified Chainalysis figure and the wording of the P2PK uncertainty are assistant judgements made on the sources read.
 
 
 ## Design, accessibility and theme
