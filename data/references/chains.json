@@ -4311,6 +4311,15 @@
     "accessed": "2026-12-18"
   },
   {
+    "id": "CH-995",
+    "title": "Waystone: Bitcoin cryptography upgrade proposal",
+    "publisher": "Delving Bitcoin (Bitcoin developers)",
+    "date": "2026-12-17",
+    "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
     "id": "CH-996",
     "title": "Post-quantum transactions are live on edgenet, a public test cluster running Agave; a v2 transaction signed by an ML-DSA-44 key needs no Ed25519 fee payer (on X)",
     "publisher": "Anza (@anza_xyz)",

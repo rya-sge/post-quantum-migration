@@ -2771,13 +2771,14 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Design published 7 Dec (P2MR-like output, SHRINCS + optional P-521) [[CH-071]] [[CH-072]]; the SHRINCS BIP ([[std:bip-363]]) submitted 10 Dec and numbered on 15 Dec (draft, pull request open) [[CH-140]]; a smaller competing design, Hashcover (P2MR and a SHRINCS opcode only), posted 11 Dec [[CH-822]]; no activation date published",
-          "short": "Design published 7 Dec; SHRINCS draft BIP (number 363) submitted 10 Dec; rival Hashcover design 11 Dec; no activation date",
+          "text": "Design first published 7 Dec, revised and renamed Waystone on 17 Dec (P2MR-like output, one leaf type, a prefix byte selecting secp256k1, P-521 or SHRINCS keys and hybrids of them) [[CH-071]] [[CH-995]]; the SHRINCS BIP ([[std:bip-363]]) submitted 10 Dec and numbered on 15 Dec (draft, pull request open) [[CH-140]]; a smaller competing design, Hashcover (P2MR and a SHRINCS opcode only), posted 11 Dec [[CH-822]]; Waystone has no BIP of its own, no code and no activation date published",
+          "short": "Waystone (17 Dec) revises the 7 Dec design: one leaf type, no forced SHRINCS path, no activation date",
           "refs": [
             "CH-071",
             "CH-072",
             "CH-140",
-            "CH-822"
+            "CH-822",
+            "CH-995"
           ]
         },
         "consensus": {
@@ -2917,6 +2918,9 @@
           "refs": [
             "CH-849"
           ]
+        },
+        {
+          "text": "17 Dec: the same group revised the design and renamed it Waystone. The Tripwire and the expected disabling of the elliptic-curve path are dropped after push-back, so backup SHRINCS branches \"will no longer be required, though they will still be possible\"; the authors say this prioritises adoption of secp521r1. There is now one leaf type rather than two, with a prefix byte (from the CHECKSIGMUX proposal) selecting the key type. There is no standalone secp256k1 option, so an address in the new output is safe against a weakened secp256k1. One supported combination is secp521r1 alone, which carries no post-quantum protection, so the proposal covers a classical break of secp256k1 as well as a quantum one. Lattice schemes are still avoided, citing \"the recent breakthrough in lattice-based cryptography\" [[CH-995]]"
         }
       ],
       "see_also": [
@@ -2925,7 +2929,7 @@
           "id": "q-proof"
         }
       ],
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-18"
     },
     {
       "id": "cardano",

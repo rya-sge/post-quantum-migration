@@ -69,6 +69,7 @@ Each entry says who decided:
   - [D188 — A stronger classical curve is never shown as post-quantum progress (2026-12-17)](#d188--a-stronger-classical-curve-is-never-shown-as-post-quantum-progress-2026-12-17)
   - [D221 — How a "none" channel cell is written when the mechanism is known (2026-12-17)](#d221--how-a-none-channel-cell-is-written-when-the-mechanism-is-known-2026-12-17)
   - [D235 — Level calls on the twelve chains added on 18 December 2026 (2026-12-18)](#d235--level-calls-on-the-twelve-chains-added-on-18-december-2026-2026-12-18)
+  - [D247 — The Bitcoin row follows the proposal to Waystone, and keeps the superseded design as dated history (2026-12-18)](#d247--the-bitcoin-row-follows-the-proposal-to-waystone-and-keeps-the-superseded-design-as-dated-history-2026-12-18)
   - [D239 — Nervos stays In production after the call was re-tested on the code (2026-12-18)](#d239--nervos-stays-in-production-after-the-call-was-re-tested-on-the-code-2026-12-18)
   - [D238 — Eight chain rows checked against a missing-announcements report, and the five claims it got wrong (2026-12-18)](#d238--eight-chain-rows-checked-against-a-missing-announcements-report-and-the-five-claims-it-got-wrong-2026-12-18)
   - [D246 — Solana stays planned after edgenet, and the tag is the reason (2026-12-18)](#d246--solana-stays-planned-after-edgenet-and-the-tag-is-the-reason-2026-12-18)
@@ -732,6 +733,17 @@ Each entry says who decided:
 - **The Nervos call was re-opened and re-tested on the code**, which is recorded separately in [D239](#d239--nervos-stays-in-production-after-the-call-was-re-tested-on-the-code-2026-12-18).
 - **Decided by:** an assistant, applying D62, D76, D80, D81, D122 and D214 to evidence read from each project's own sources. The SKALE and Nervos calls are flagged above for the maintainer.
 
+
+### D247 — The Bitcoin row follows the proposal to Waystone, and keeps the superseded design as dated history (2026-12-18)
+
+- **Decision:** the Bitcoin `accounts` cell now records Waystone, the 17 December revision of the 7 December design, and cites the authors' own thread as `CH-995`. The cell names what the revision changed: one leaf type rather than two, a prefix byte selecting the key type, no standalone secp256k1 option, and no activation date.
+- **The detail dated "7 Dec" was deliberately left unchanged.** It is an accurate record of the design as published that day, and the row now carries both, each with its date. Rewriting it would have erased the history the revision is a revision *of*.
+- **Why:** the authors dropped the Tripwire and the expected disabling of the elliptic-curve path after push-back, so backup post-quantum branches became optional where they had been required. A reader deciding whether Bitcoin has a migration path needs the current shape of the proposal, not the first one.
+- **One supported combination carries no post-quantum protection at all** (secp521r1 alone), so the proposal covers a classical break of secp256k1 as well as a quantum one. The cell says so, because a reader who assumes every option in a post-quantum proposal is post-quantum would be wrong.
+- **`as_of` moved to 2026-12-18 under [D220](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17):** the project's own channel was read again on that date and what was found is recorded. This is the positive case D220 states, not a metadata correction.
+- **Citation checked.** The earlier thread's edit points at a topic id that does not resolve, while the thread cited here resolves, carries the matching title and date, and links back to the earlier design thread. The citation was verified against the live thread rather than taken from the link.
+- **Alternatives considered:** replacing the 7 December detail with the new one, refused because the row would then assert that the current design was published on a date it was not; and waiting for a Bitcoin Improvement Proposal before recording anything, refused because the row states that Waystone has no proposal of its own, no code and no activation date, which is itself the finding.
+- Decided by an assistant from sources the maintainer supplied, and accepted.
 
 ### D239 — Nervos stays In production after the call was re-tested on the code (2026-12-18)
 
