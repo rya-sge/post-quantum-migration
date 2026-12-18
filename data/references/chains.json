@@ -3778,5 +3778,410 @@
     "url": "https://scroll.io",
     "kind": "official",
     "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-919",
+    "title": "Native Quantum Resistance (What Makes CKB Unique)",
+    "publisher": "Nervos CKB documentation",
+    "date": "2026-11-10",
+    "url": "https://docs.nervos.org/docs/ckb-features/native-quantum-resistance",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-920",
+    "title": "quantum-resistant-lock-script: the three implementations, parameter sets, ScaleBit audit and the mainnet and testnet deployment parameters (README)",
+    "publisher": "Nervos Network",
+    "date": "2026-12-15",
+    "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/README.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-921",
+    "title": "Mainnet deployment review guide: the code cell is locked by a 3-of-5 multisig of named community members",
+    "publisher": "Nervos Network",
+    "date": "2026-12-15",
+    "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/deployment/mainnet/README.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-922",
+    "title": "Quantum Purse: a CKB quantum-safe wallet signing with FIPS 205 SPHINCS+, desktop app and demo site, audited, \"use at your own risk\" (README)",
+    "publisher": "Quantum Purse",
+    "date": "2026-09-27",
+    "url": "https://github.com/quantumpurse/quantum-purse/blob/f467b0894bdbf4e87e9d2c56718eb722d85a097f/README.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-923",
+    "title": "RFC 0024: CKB genesis script list, including the default SECP256K1/blake160 lock and its code hash",
+    "publisher": "Nervos Network (CKB RFCs)",
+    "date": "2020-05-21",
+    "url": "https://github.com/nervosnetwork/rfcs/blob/0c945451c24194f4d34d81195c0159df0a67581a/rfcs/0024-ckb-genesis-script-list/0024-ckb-genesis-script-list.md",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-924",
+    "title": "RFC 0010: Eaglesong, CKB's proof-of-work function",
+    "publisher": "Nervos Network (CKB RFCs)",
+    "date": "2019",
+    "url": "https://github.com/nervosnetwork/rfcs/blob/0c945451c24194f4d34d81195c0159df0a67581a/rfcs/0010-eaglesong/0010-eaglesong.md",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-925",
+    "title": "Pearl xmss: Go bindings for the XMSS library behind OP_CHECKXMSSSIG, 32 signatures per key, 2,340-byte signatures, stubbed out without the build tag (README)",
+    "publisher": "Pearl Research Labs",
+    "date": "2026-12-17",
+    "url": "https://github.com/pearl-research-labs/pearl/blob/18ef9a0f796bba988ff2ce7220854aa8ae09af6f/xmss/README.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-926",
+    "title": "Pearl node, txscript/standard.go: the P2MR (BIP 360) output type, witness version 2",
+    "publisher": "Pearl Research Labs",
+    "date": "2026-12-17",
+    "url": "https://github.com/pearl-research-labs/pearl/blob/18ef9a0f796bba988ff2ce7220854aa8ae09af6f/node/txscript/standard.go#L32-L48",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-927",
+    "title": "Pearl node, txscript/opcode.go: OP_CHECKXMSSSIG (0xde), valid in tapscript context only",
+    "publisher": "Pearl Research Labs",
+    "date": "2026-12-17",
+    "url": "https://github.com/pearl-research-labs/pearl/blob/18ef9a0f796bba988ff2ce7220854aa8ae09af6f/node/txscript/opcode.go#L2020-L2098",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-928",
+    "title": "Pearl Taskfile.yml: pearld, prlctl and oyster are built with the xmss and zkpow tags",
+    "publisher": "Pearl Research Labs",
+    "date": "2026-12-17",
+    "url": "https://github.com/pearl-research-labs/pearl/blob/18ef9a0f796bba988ff2ce7220854aa8ae09af6f/Taskfile.yml#L33-L62",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-929",
+    "title": "Pearl wallet, txauthor/author.go: a P2MR input is spent from a witness held in the script database",
+    "publisher": "Pearl Research Labs",
+    "date": "2026-12-17",
+    "url": "https://github.com/pearl-research-labs/pearl/blob/18ef9a0f796bba988ff2ce7220854aa8ae09af6f/wallet/wallet/txauthor/author.go#L296-L340",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-930",
+    "title": "Pearl monorepo: proof-of-useful-work L1, node, Oyster wallet, SPV client and the xmss module (README)",
+    "publisher": "Pearl Research Labs",
+    "date": "2026-12-17",
+    "url": "https://github.com/pearl-research-labs/pearl/blob/18ef9a0f796bba988ff2ce7220854aa8ae09af6f/README.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-931",
+    "title": "skaled pull request #2574, \"Add MLDSA precompiles\": three ML-DSA precompiles gated by MlDsaPrecompilePatch, merged into develop on 16 December 2026",
+    "publisher": "SKALE Network",
+    "date": "2026-12-16",
+    "url": "https://github.com/skalenetwork/skaled/pull/2574",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-932",
+    "title": "skaled, docs/features/mldsa-precompiles.md: addresses, gas, and the activation patch that keeps the three addresses empty until a chain sets its timestamp",
+    "publisher": "SKALE Network",
+    "date": "2026-12-16",
+    "url": "https://github.com/skalenetwork/skaled/blob/8f49f2b3c52461df7df15bba8ea755ab6cde1129/docs/features/mldsa-precompiles.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-933",
+    "title": "skaled release 5.4.0-develop.0 (pre-release)",
+    "publisher": "SKALE Network",
+    "date": "2026-12-16",
+    "url": "https://github.com/skalenetwork/skaled/releases/tag/5.4.0-develop.0",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-934",
+    "title": "mldsa-solidity: FIPS 204 ML-DSA-44/65/87 verification in Solidity behind IPQVerifier, ACVP-tested and unaudited (README)",
+    "publisher": "SKALE Network",
+    "date": "2026-10-08",
+    "url": "https://github.com/skalenetwork/mldsa-solidity/blob/088fee22dcacfc788fbf79bcc1b62daf4f26a5cf/README.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-935",
+    "title": "SKALE consensus specification: a block carries the proposer's ECDSA signature and a BLS supermajority threshold signature",
+    "publisher": "SKALE Network",
+    "date": "2026-12-15",
+    "url": "https://github.com/skalenetwork/skale-consensus/blob/ed4fbeaf91de454c4d64c10c0f89508d19596457/docs/consensus-spec.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-936",
+    "title": "What is the QAN TestNet: \"the world's first quantum-resistant and Ethereum-compatible blockchain testnet\", with CRYSTALS-Dilithium in QAN XLINK",
+    "publisher": "QANplatform documentation",
+    "date": "2026-04-17",
+    "url": "https://github.com/QANplatform/docs/blob/86e989de7ddee89ae737a5d191f7f806ba6c8e1a/testnet/what-is-the-qan-testnet.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-937",
+    "title": "QAN XLINK desktop app: a provable link between a secp256k1 key and an ML-DSA-65 key, with a cross-signature valid for 24 hours and renewed every 12",
+    "publisher": "QANplatform documentation",
+    "date": "2026-04-17",
+    "url": "https://github.com/QANplatform/docs/blob/86e989de7ddee89ae737a5d191f7f806ba6c8e1a/testnet/setup/qan-xlink/desktop-app.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-938",
+    "title": "QAN TestNet validation: proof of authority with dedicated validators, proof of stake \"in upcoming versions\"",
+    "publisher": "QANplatform documentation",
+    "date": "2026-04-17",
+    "url": "https://github.com/QANplatform/docs/blob/86e989de7ddee89ae737a5d191f7f806ba6c8e1a/testnet/validation.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-939",
+    "title": "Gnosis Beacon Chain specifications: it follows the Ethereum proof-of-stake consensus specifications with different preset values",
+    "publisher": "Gnosis Chain",
+    "date": "2026-05-07",
+    "url": "https://github.com/gnosischain/specs/blob/045d46d6db96a39b4d91485f9783474c13546ac9/beacon_chain.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-940",
+    "title": "Glamsterdam upgrade specification: it activates all EIPs also activated on Ethereum mainnet; no mainnet date set",
+    "publisher": "Gnosis Chain",
+    "date": "2026-05-07",
+    "url": "https://github.com/gnosischain/specs/blob/045d46d6db96a39b4d91485f9783474c13546ac9/network-upgrades/glamsterdam.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-941",
+    "title": "Fraxtal node, mainnet/rollup.json: an OP Stack rollup settling on Ethereum (L1 chain 1, L2 chain 252), with the OP Stack forks up to Isthmus",
+    "publisher": "Frax Finance",
+    "date": "2026-11-06",
+    "url": "https://github.com/FraxFinance/fraxtal-node/blob/f734725f5989eda3891722822885d15e7f5c66bb/mainnet/rollup.json",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-942",
+    "title": "Lighter's Post-Quantum Roadmap (article on X)",
+    "publisher": "Lighter (@Lighter_xyz)",
+    "date": "2026-12-04",
+    "url": "https://x.com/Lighter_xyz/status/2128639083140583875",
+    "kind": "x",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-943",
+    "title": "API keys: an API key is either ECgFp5 Schnorr or secp256k1 ECDSA, registered with an L1 wallet signature; the ECgFp5 Schnorr keys are to be deprecated",
+    "publisher": "Lighter documentation",
+    "date": "2026-12-18",
+    "url": "https://docs.lighter.xyz/developers/integration-guides/api-keys",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-944",
+    "title": "Pacific Mainnet: chain id 1672, PROS, RPC and explorer",
+    "publisher": "Pharos documentation",
+    "date": "2026-12-18",
+    "url": "https://docs.pharos.xyz/getting-started/network/pacific-mainnet",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-945",
+    "title": "Pharos node configuration: a validator node reads a domain key and a stabilizing key from its keys directory; no signature scheme is named",
+    "publisher": "Pharos documentation",
+    "date": "2026-12-18",
+    "url": "https://docs.pharos.xyz/node-and-validator-guide/validator-node-deployment/node-configuration",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-946",
+    "title": "\"CONFIRMED: Celo will be PQAI ready by the end of H1 2027\" (on X)",
+    "publisher": "Celo (@Celo)",
+    "date": "2026-12-14",
+    "url": "https://x.com/Celo/status/2132607830213714405",
+    "kind": "x",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-947",
+    "title": "Quantum Readiness (forum thread)",
+    "publisher": "Celo Forum",
+    "date": "2026-11-30",
+    "url": "https://forum.celo.org/t/quantum-readiness/14357",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-948",
+    "title": "Quantum-safe accounts on Celo: ML-DSA-65 precompile and launch partnership (grant proposal, draft)",
+    "publisher": "Celo Forum",
+    "date": "2026-12-14",
+    "url": "https://forum.celo.org/t/quantum-safe-accounts-on-celo-ml-dsa-65-precompile-and-launch-partnership/14432",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-949",
+    "title": "BeaconKit, primitives/constants/bls12_381.go: the BLS12-381 sizes its validator keys and signatures use",
+    "publisher": "Berachain",
+    "date": "2026-12-14",
+    "url": "https://github.com/berachain/beacon-kit/blob/bde089a0331ea00af859361451ad950b93d4bbdd/primitives/constants/bls12_381.go",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-950",
+    "title": "Becoming a Validator: the CometBFT identity in priv_validator_key.json and its 48-byte compressed beacon public key",
+    "publisher": "Berachain documentation",
+    "date": "2026-12-18",
+    "url": "https://docs.berachain.com/nodes/guides/become-a-validator",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-951",
+    "title": "Pi Network white paper: the Stellar Consensus Protocol and Federated Byzantine Agreements",
+    "publisher": "Pi Network",
+    "date": "2026-12-18",
+    "url": "https://minepi.com/white-paper/",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-952",
+    "title": "Pi Platform documentation: the Pi Apps SDK, authentication and payments; no description of the blockchain's signatures (README)",
+    "publisher": "Pi Network",
+    "date": "2026-06-28",
+    "url": "https://github.com/pi-apps/pi-platform-docs/blob/cc86064e5c2a83dc1c2815eb1d845a925a066675/README.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-953",
+    "title": "Pearl node, txscript/taproot.go: a Taproot spend is checked with the node's secp256k1 Schnorr package",
+    "publisher": "Pearl Research Labs",
+    "date": "2026-12-17",
+    "url": "https://github.com/pearl-research-labs/pearl/blob/18ef9a0f796bba988ff2ce7220854aa8ae09af6f/node/txscript/taproot.go",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-954",
+    "title": "What is Berachain?: an execution environment \"identical to the Ethereum Virtual Machine as used on Ethereum Mainnet\", run by Bera-Reth, a lightly modified fork of Reth",
+    "publisher": "Berachain documentation",
+    "date": "2026-12-18",
+    "url": "https://docs.berachain.com/general/introduction/what-is-berachain",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-955",
+    "title": "Discover Celo: \"Celo is an Ethereum Layer 2 on the OP Stack with 1-second blocks\"",
+    "publisher": "Celo documentation",
+    "date": "2026-12-18",
+    "url": "https://docs.celo.org/what-is-celo",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-956",
+    "title": "Quantum Resistant Lock Script Audit Report: the C lock reviewed 26 October to 21 November 2025, one Minor finding, acknowledged",
+    "publisher": "ScaleBit (BitsLab)",
+    "date": "2025-11-21",
+    "url": "https://scalebit.xyz/reports/20251216-Quantum-Resistant-Lock-Script-Final-Audit-Report.pdf",
+    "kind": "third-party",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-957",
+    "title": "Quantum Purse Audit Report",
+    "publisher": "ScaleBit (BitsLab)",
+    "date": "2025-12-15",
+    "url": "https://scalebit.xyz/reports/Quantum-Purse-Audit-Report-12-15-2025.pdf",
+    "kind": "third-party",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-958",
+    "title": "Mainnet deployment record: the code cell's transaction hash, data hash and type id, dated 13 January 2026",
+    "publisher": "Nervos Network",
+    "date": "2026-01-13",
+    "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/deployment/mainnet/migrations/2026-01-13-005758.json",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-959",
+    "title": "Frequently Asked Questions: \"Is Alephium quantum resistant?\"",
+    "publisher": "Alephium documentation",
+    "date": "2023-05-10",
+    "url": "https://docs.alephium.org/frequently-asked-questions",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-960",
+    "title": "PublicKeyLike.scala: the one-byte public-key type registry for P2PK addresses, and the error for any unregistered tag",
+    "publisher": "Alephium",
+    "date": "2026-12-10",
+    "url": "https://github.com/alephium/alephium/blob/29da7fe23ccf8e7a07e2c008aa53082c487e264c/protocol/src/main/scala/org/alephium/protocol/vm/PublicKeyLike.scala#L36-L68",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-961",
+    "title": "BlockHeader.scala: the block header's fields, and the proof-of-work hash that stands in for a signature",
+    "publisher": "Alephium",
+    "date": "2026-12-10",
+    "url": "https://github.com/alephium/alephium/blob/29da7fe23ccf8e7a07e2c008aa53082c487e264c/protocol/src/main/scala/org/alephium/protocol/model/BlockHeader.scala#L28-L38",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-962",
+    "title": "LockupScript.scala and UnlockScript.scala: P2PKH and P2MPKH commit to key hashes and reveal at spend, while P2PK carries the public key itself",
+    "publisher": "Alephium",
+    "date": "2026-12-10",
+    "url": "https://github.com/alephium/alephium/blob/29da7fe23ccf8e7a07e2c008aa53082c487e264c/protocol/src/main/scala/org/alephium/protocol/vm/LockupScript.scala#L171-L253",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-963",
+    "title": "The Danube upgrade: groupless addresses and native passkey authentication through a new address type",
+    "publisher": "Alephium",
+    "date": "2026-12-10",
+    "url": "https://github.com/alephium/alephium/blob/29da7fe23ccf8e7a07e2c008aa53082c487e264c/docs/danube-upgrade.md",
+    "kind": "code",
+    "accessed": "2026-12-18"
   }
 ]

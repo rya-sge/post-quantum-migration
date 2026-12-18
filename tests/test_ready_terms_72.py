@@ -23,7 +23,7 @@ from tests.test_checks_v2 import built_site
 ROOT = Path(__file__).resolve().parents[1]
 SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 # US8: the nine chains whose accounts are live or in production (the plan fixes the number and the rows).
-READY_ROWS = {"near", "bittensor", "sui", "algorand", "qrl", "quantus", "abelian", "mochimo", "cellframe"}
+READY_ROWS = {"near", "bittensor", "sui", "algorand", "qrl", "quantus", "abelian", "mochimo", "cellframe", "nervos", "pearl"}  # D234
 # US9, D3: the citation line, word for word.
 CITATION = ("Post-quantum migration tracker, by Ryan S. (@ADCDIII on X), "
             "https://rya-sge.github.io/post-quantum-migration/, accessed <date>")

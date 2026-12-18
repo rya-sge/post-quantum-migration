@@ -58,7 +58,7 @@ RECHECKED_ROWS = {
 # Plan #73 closed its scope at D1, D7, D8 and the Alchemy line (D10), and sent these findings to plan #74 (D35):
 # their rows were deliberately not created. Babylon is not among them: it has a `staking` row already, and it is
 # its *re-check* that waits, gated on 31 Dec 2026 (D5, D45), so its row is simply dated before the re-check day.
-DEFERRED_PROJECTS = ("x-layer", "qanplatform", "nervos")
+DEFERRED_PROJECTS = ("x-layer",)  # D234 gave Nervos and QANplatform rows; X Layer is still missing
 
 # The 160-bit figure of D8, and the words that mark it as a direction and not as parameters Ethereum has taken.
 CLAIM_160_BITS = re.compile(r"160[\s-]bits?\b")

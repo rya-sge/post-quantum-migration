@@ -68,6 +68,8 @@ Each entry says who decided:
   - [D175 — "Ready for users": a cited checklist beside the level (2026-12-15)](#d175--ready-for-users-a-cited-checklist-beside-the-level-2026-12-15)
   - [D188 — A stronger classical curve is never shown as post-quantum progress (2026-12-17)](#d188--a-stronger-classical-curve-is-never-shown-as-post-quantum-progress-2026-12-17)
   - [D221 — How a "none" channel cell is written when the mechanism is known (2026-12-17)](#d221--how-a-none-channel-cell-is-written-when-the-mechanism-is-known-2026-12-17)
+  - [D235 — Level calls on the twelve chains added on 18 December 2026 (2026-12-18)](#d235--level-calls-on-the-twelve-chains-added-on-18-december-2026-2026-12-18)
+  - [D239 — Nervos stays In production after the call was re-tested on the code (2026-12-18)](#d239--nervos-stays-in-production-after-the-call-was-re-tested-on-the-code-2026-12-18)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -159,6 +161,7 @@ Each entry says who decided:
   - [D190 — Exposure a project inherits from a component it does not control is named as such (2026-12-17)](#d190--exposure-a-project-inherits-from-a-component-it-does-not-control-is-named-as-such-2026-12-17)
   - [D194 — A row names the schemes in use once its code is cited, not before (2026-12-17)](#d194--a-row-names-the-schemes-in-use-once-its-code-is-cited-not-before-2026-12-17)
   - [D226 — A channel that was checked and found not to exist says so (2026-12-18)](#d226--a-channel-that-was-checked-and-found-not-to-exist-says-so-2026-12-18)
+  - [D234 — Twelve priority chains added, and the four claims that had to be checked first (2026-12-18)](#d234--twelve-priority-chains-added-and-the-four-claims-that-had-to-be-checked-first-2026-12-18)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
@@ -703,6 +706,36 @@ Each entry says who decided:
 - **Interaction with [D219](#d219--the-channel-layer-turns-on-whether-a-key-exchange-exists-not-on-whether-the-device-is-air-gapped-2026-12-17):** a cell cannot be promoted before settling whether the device has a channel at all. NGRAVE Zero and SafePal S1 pass transactions by QR, and Tangem's cards work over NFC, so some may belong at `na` rather than `none`. D219 requires that to be checked per device and never inferred from the device's marketing category.
 - **Alternatives considered:** a tenth level splitting the two meanings, refused because it would make every category carry a distinction only one column needs, and because both cases genuinely are "no plan"; and rewording the 12 in-scope cells now, refused because six of them need a source that does not yet exist in the data.
 - **Decided by:** the maintainer's reviewer, under the standing latitude to change a rule where that improves the site. The scoping to one column with the remainder recorded as unreviewed is an assistant judgement, made after a survey of all 59 cells.
+
+
+### D235 — Level calls on the twelve chains added on 18 December 2026 (2026-12-18)
+
+- **Decision:** the cases the existing rules did not settle on their own were decided as follows.
+  - **Nervos (CKB) accounts: In production.** The SPHINCS+ lock script is deployed on CKB mainnet, opt-in, and a wallet anyone can install creates addresses that use it. That is [D81](#d81--production-needs-real-use-opt-in-is-enough-2026-12-13)'s bar met the way Algorand's row meets it: a released product beyond the chain's own announcement, not one demonstration account.
+  - **SKALE accounts: Testing, tagged "released, not enabled".** The ML-DSA precompiles are merged and shipped in a `5.4.0-develop.0` pre-release, inert until a chain sets its activation timestamp.
+  - **Celo accounts: None.** Celo's own post says it "will be PQAI ready by the end of H1 2027" and names no scheme, layer or mechanism, which [D122](#d122--four-levels-settled-after-the-expert-review-2026-12-13) already settles: a word such as "ready" is not a level.
+  - **Alephium accounts: None, as a stated position.** Its FAQ answers the question outright and names no scheme and no date, so the level is the same as a searched negative, but the row says a position was published rather than that nothing was found.
+- **Why the SKALE call is the weakest of the four, stated so a reader can disagree with it:** the legend's Testing covers "released software not yet switched on", and the two rows that carry that tag today (Cosmos SDK v0.55, Canton 3.7.7) are stable releases, not development pre-releases. Merged code with tests, documentation and an activation switch is more than "on a roadmap", which is what Planned says, so Testing was chosen as the nearer of the two. **This one is the maintainer's to confirm or overturn.**
+- **Why Celo keeps no dated milestone:** entering "end of H1 2027" as a date would put Celo in the dates to watch with no mechanism behind it, which is the overstatement [D214](#d214--crossmints-stellar-signers-are-live-and-three-smart-wallet-rows-name-their-scheme-2026-12-17) refused for a company target. The statement is recorded in the milestone's text and in a detail, without a date.
+
+- **Alternatives considered:** Partly live for Nervos, refused because [D80](#d80--partial-split-into-partly-live-and-testing-2026-12-13)'s "limited" describes a scheme in restricted use rather than an opt-in one with a wallet, and D81 says opt-in is enough; Planned for SKALE, as above; and Planned for Celo, refused under D122.
+- **The Nervos call was re-opened and re-tested on the code**, which is recorded separately in [D239](#d239--nervos-stays-in-production-after-the-call-was-re-tested-on-the-code-2026-12-18).
+- **Decided by:** an assistant, applying D62, D76, D80, D81, D122 and D214 to evidence read from each project's own sources. The SKALE and Nervos calls are flagged above for the maintainer.
+
+
+### D239 — Nervos stays In production after the call was re-tested on the code (2026-12-18)
+
+- **Decision:** the Nervos accounts row keeps **In production**, and it no longer rests on the documentation page's "Live on Mainnet" table. It now cites the repository's own dated deployment record and the external audit of the code that was built for mainnet.
+- **Why the call was re-opened:** a deployment a project announces about itself is what [D62](#d62--in-production-versus-live-announced-2026-12-12) asks for proof *beyond*, and no announcement post was ever linked, so the row was re-opened rather than left resting on a self-published "Live on Mainnet" table.
+
+- The row now cites the repository's **dated deployment record** — the transaction hash, data hash and type id, recorded 13 January 2026 — so the code cell can be checked against a mainnet node without taking the project's word for anything.
+- It also cites the **external audit** of the sources built for mainnet, one Minor finding, acknowledged. An audit shows the code exists and was reviewed; it is not proof of use.
+- **The level therefore rests on the wallet**, a released desktop application for three operating systems with a public demo and its own external audit, under [D76](#d76--chains-released-tools-give-live-announced-2026-12-12).
+- **One piece of evidence was deliberately left out.** An on-chain query of our own found live cells under the lock, which would settle the question directly; D62 says only cited sources count, never tests of our own, so it is neither cited nor relied on.
+- **Where this could still be wrong:** no cited source names a user or a spend. A reader who reads D81's "at least one checkable post-quantum account" as needing a citation of its own, rather than a wallet that makes such accounts, should read this row as Live (announced). **It is the second call on this change that is the maintainer's to overturn**, after SKALE.
+- **A figure that looked inconsistent is not.** The lock supports all 12 parameter sets while the project's benchmark table has six columns; the 12 are two hash functions by three security lengths by two optimisations, and the table's rows are three implementations rather than parameter sets.
+- **The row's `as_of` is the date the sources were read**, not the documentation page's "last updated", which carries no publication date to anchor it.
+- **Decided by:** an assistant, re-testing its own earlier call at the maintainer's request. The reversal paragraph above is written so the call can be overturned without re-doing the research. Level context is in [D235](#d235--level-calls-on-the-twelve-chains-added-on-18-december-2026-2026-12-18).
 
 
 ## Sources and citations
@@ -1374,6 +1407,24 @@ Each entry says who decided:
 - **The ten rows marked, all read on 2026-12-18:** `chains::bitcoin`, `chains::bitcoin-cash`, `chains::litecoin`, `chains::ethereum-classic`, `chains::kaspa`, `chains::lightning`, `bitcoin-layers::lightning`, `rollup-proofs::risc-zero`, `hsm-kms::crypto4a`, `software-kms::openbao`. Eight of the nine sites carry no X link at all; `kaspa.org` links an X **search**, not an account, which is why it counts as none.
 - **Alternatives considered:** a `null` or empty value in `channels`, refused because the validator requires a non-empty object and a null says nothing about when; a free-text note in the row, refused because nothing would keep it in step or stop it rotting; and rendering the fact on the page, refused because a reader gains nothing from being told an account does not exist.
 - **Decided by:** the maintainer approved recording the rule; the key, its validation and the refusal to render it are an assistant default.
+
+
+### D234 — Twelve priority chains added, and the four claims that had to be checked first (2026-12-18)
+
+- **Decision:** Blockchains gains twelve rows, taking it from 78 to 90: Nervos (CKB), Pearl, SKALE, QANplatform, Gnosis Chain, Fraxtal, zkLighter, Pharos, Celo, Berachain, Pi Network and Alephium. Every one is built from the project's own repositories, specifications, documentation, forum or posts, under [D63](#d63--rows-from-the-projects-own-sources-not-aggregators-2026-12-12).
+- **Why these twelve:** eleven were the priority list of an internal survey of chains with no row. **X Layer, the twelfth on that list, is still missing**: an automated cross-reference reported it as present, and it is not in the data. It is a recorded follow-up, not part of this change.
+- **Alephium is the twelfth row and came from the other direction.** It is in neither the survey nor the data, so nobody had assessed it. Its FAQ answers the question outright — quantum computers are "not an immediate concern", to be addressed "when it becomes a more significant threat" — which names no scheme and no date, so the row is None. That is a **stated position rather than a searched negative**, and the row says so; the key-type registry the protocol enforces holds four classical types and no post-quantum one.
+- **Four claims in that survey came from other trackers and were checked against the projects themselves.** Each is recorded because the outcome differed from the claim:
+  - **Nervos, "SPHINCS+ lock script deployed on mainnet": confirmed, and with a caveat the survey missed.** The deployment is real and checkable. But the deployed code cell is replaceable or freezable by a classical 3-of-5 secp256k1 multisig, so the post-quantum protection sits behind a classical gate. That belongs in the cell, not in a footnote, and it is there.
+  - **Pearl, "P2MR spends with XMSS working on mainnet, no wallet support": partly confirmed.** The node does implement BIP-360 outputs and an XMSS opcode, and release binaries carry it. No mainnet spend through that path was found, so the row is Live, not Partly live. "No wallet support" is too strong: the wallet can spend such an output from a witness built elsewhere, but generates no XMSS keys.
+  - **SKALE, "ML-DSA precompiles in review, Q1 2027 target": half right.** The precompiles were merged on 16 December 2026, which is past review. **No SKALE source for any date was found**, so the row carries no milestone and the Q1 2027 figure is not repeated.
+  - **Pharos, "SLH-DSA planned, internal proof of concept": not found at all.** The word quantum does not appear anywhere in Pharos's documentation or in its operations repository. The row is None and says what was read.
+- **Celo is the fifth correction.** The survey called it a "community thread only". The thread is real, but Celo's own X account also made a dated claim, and a third party has a working prototype on Celo Sepolia; the row separates the three and rests its level on none of the latter two. Level reasoning is in [D235](#d235--level-calls-on-the-twelve-chains-added-on-18-december-2026-2026-12-18).
+- **The five signers of the Nervos multisig are not named.** The upstream file lists them with contact details; they are private individuals and this repository is public, so the row records that the gate exists and who controls it in the abstract, never who they are.
+- **No row carries an X handle.** Only two of the twelve projects are in the verified account graph the channel test checks against, and neither has a handle recorded there. Under [D111](#d111--a-row-with-no-checked-channel-leaves-the-field-out-2026-12-13) the field is left out rather than guessed, and `x_none` ([D226](#d226--a-channel-that-was-checked-and-found-not-to-exist-says-so-2026-12-18)) would be false, since these projects do have accounts.
+- **Five tests carry the new scope**, all of them figures or name lists, under [D26](#d26--test-edits-counts-and-fixtures-need-no-question-2026-12-11): the chain count in `tests/test_data.py` and `tests/test_coverage_data.py` (78 to 90), the ready-checklist row list and the post-quantum-production filter's members, and `DEFERRED_PROJECTS` in `tests/test_chain_rechecks_73.py`, which now holds X Layer alone. **No assertion was weakened**: the deferred list still stops a re-check from growing a row, for the one project that still has none.
+- **Alternatives considered:** fewer rows researched more deeply, which is how the work was scoped in case it did not fit; and repeating the surveyed claims with the trackers attributed as a detail, refused because D63 allows that only beside a primary source, and for Pharos there is none.
+- **Decided by:** the maintainer asked for the eleven and added Alephium. Which level each row takes, and the decision to publish "nothing found" for Pharos rather than the surveyed claim, are assistant judgements made on the sources read.
 
 
 ## Design, accessibility and theme

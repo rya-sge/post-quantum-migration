@@ -5009,6 +5009,772 @@
         }
       ],
       "as_of": "2026-12-15"
+    },
+    {
+      "id": "nervos",
+      "name": "Nervos (CKB)",
+      "url": "https://www.nervos.org",
+      "kind": "L1 (cell model, proof of work)",
+      "layers": {
+        "accounts": {
+          "level": "production",
+          "text": "An opt-in {{slh-dsa|SPHINCS+}} ([[std:fips-205]]) lock script is deployed on CKB mainnet, and Nervos's own docs give its status as \"Live on Mainnet\" [[CH-919]]; the repository publishes the mainnet code hash and deployment transaction, and ScaleBit audited the C lock that was built for it, reporting one Minor finding, acknowledged [[CH-956]] [[CH-958]]. Quantum Purse, the community wallet Nervos's docs name, creates such addresses and ships as a Windows, macOS and Linux app [[CH-919]] [[CH-922]]. The deployed code cell is itself locked by a classical 3-of-5 secp256k1 multisig, so the post-quantum protection sits behind a classical gate [[CH-921]]",
+          "short": "An opt-in SPHINCS+ lock script is live on CKB mainnet, but a classical multisig can replace or freeze it",
+          "refs": [
+            "CH-919",
+            "CH-920",
+            "CH-921",
+            "CH-922",
+            "CH-956",
+            "CH-958"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: proof-of-work (Eaglesong) [[CH-924]]",
+          "refs": [
+            "CH-924"
+          ]
+        }
+      },
+      "schemes": [
+        "slh-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "slh-dsa"
+      ],
+      "params": "SPHINCS+, all 12 FIPS 205 parameter sets",
+      "milestone": {
+        "text": "No dated milestone published beyond the mainnet deployment (searched 2026-12-18: docs.nervos.org, the lock script repository and the CKB RFCs repository) [[CH-919]] [[CH-920]]",
+        "refs": [
+          "CH-919",
+          "CH-920"
+        ]
+      },
+      "details": [
+        {
+          "text": "CKB puts cryptography in lock scripts rather than in consensus rules, so a new scheme is deployed as a script and adopted address by address. The docs give the path as deploy, adopt, migrate: a user creates an address referencing the new script's code hash and transfers assets to it, old addresses keep working, and the network does not fork [[CH-919]]",
+          "refs": [
+            "CH-919"
+          ]
+        },
+        {
+          "text": "The repository gives the mainnet deployment as code hash 0x302d3598…ff7cedf with hash type \"type\", from transaction 0x4598d00d…a60f500a, recorded on 13 January 2026, and a separate testnet deployment [[CH-920]] [[CH-958]]. The deployed code cell is locked by a 3-of-5 multisig of five named community members, who can therefore replace or freeze the script every one of its users depends on; those keys are classical secp256k1 keys [[CH-921]]",
+          "refs": [
+            "CH-920",
+            "CH-921",
+            "CH-958"
+          ]
+        },
+        {
+          "text": "The lock script supports all 12 SPHINCS+ parameter sets, with public keys of 32 to 64 bytes and signatures of 7,856 to 49,856 bytes [[CH-919]] [[CH-920]]. A large signature sits in the transaction's witness rather than in the lock, and inputs sharing one lock script are verified together, so moving 100 cells can need no more signature data than moving one [[CH-919]]",
+          "refs": [
+            "CH-919",
+            "CH-920"
+          ]
+        },
+        {
+          "text": "CKB's default lock script, in the genesis block, is SECP256K1/blake160: the address commits to a 20-byte hash of the public key, which \"shields the real public key till the first spend\" [[CH-923]]",
+          "refs": [
+            "CH-923"
+          ]
+        },
+        {
+          "text": "Quantum Purse signs with [[std:fips-205]] SPHINCS+ and runs its own CKB light client; ScaleBit audited it too, and its own disclaimer calls the work pioneering and says to use it at your own risk. It is a community project, not a Nervos product [[CH-919]] [[CH-922]] [[CH-957]]",
+          "refs": [
+            "CH-919",
+            "CH-922",
+            "CH-957"
+          ]
+        }
+      ],
+      "ready": {
+        "as_of": "2026-12-18",
+        "wallet": {
+          "state": "yes",
+          "text": "Quantum Purse creates CKB addresses that the SPHINCS+ lock script protects, in a desktop app for Windows, macOS and Linux and in a demo site. Nervos's docs name it as a community application of the script.",
+          "refs": [
+            "CH-919",
+            "CH-922"
+          ]
+        },
+        "explorer": {
+          "state": "not-found",
+          "text": "No Nervos or explorer page was found saying that a CKB explorer names this lock script or marks a transaction as quantum-resistant. Read: docs.nervos.org, the lock script repository and the Quantum Purse repository; explorer.nervos.org itself answered the check with a rate limit, so this criterion was not settled there and is worth re-checking.",
+          "searched": "2026-12-18"
+        },
+        "migration": {
+          "state": "yes",
+          "text": "The docs' own path: a user creates an address referencing the new script and transfers assets to it. It is a move to a new address, not an in-place key change, and old addresses keep working.",
+          "refs": [
+            "CH-919"
+          ]
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "No exchange or custodian on this site says it supports deposits, withdrawals or custody for CKB addresses locked by this script. Read: docs.nervos.org and the two repositories; none names a custodian or an exchange.",
+          "searched": "2026-12-18"
+        }
+      },
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "pearl",
+      "name": "Pearl",
+      "url": "https://github.com/pearl-research-labs/pearl",
+      "kind": "L1 (proof of useful work)",
+      "layers": {
+        "accounts": {
+          "level": "live",
+          "text": "Pearl's node implements [[std:bip-360]] pay-to-merkle-root outputs [[CH-926]] and the opcode OP_CHECKXMSSSIG, which checks an {{xmss|XMSS}} ([[std:rfc-8391]]) signature inside a tapscript and so gives a post-quantum spend path for {{taproot|Taproot}} addresses [[CH-925]] [[CH-927]]. Released binaries are built with the xmss tag [[CH-928]]. No mainnet spend through that path was found (searched 2026-12-18: the monorepo, its node and wallet code and its documentation folders)",
+          "short": "The node checks XMSS signatures in tapscript, giving a post-quantum spend path; no mainnet use found",
+          "refs": [
+            "CH-925",
+            "CH-926",
+            "CH-927",
+            "CH-928"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: proof-of-useful-work, where mining is a by-product of matrix multiplication [[CH-930]]",
+          "refs": [
+            "CH-930"
+          ]
+        }
+      },
+      "schemes": [
+        "xmss"
+      ],
+      "today": [
+        "schnorr-secp256k1",
+        "xmss"
+      ],
+      "params": "XMSS, 2,340-byte signatures, 32 signatures per key",
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-18: the monorepo README, its node and wallet documentation folders and the xmss module)",
+        "refs": [
+          "CH-925",
+          "CH-930"
+        ]
+      },
+      "details": [
+        {
+          "text": "Pearl is a proof-of-useful-work L1 whose node, wallet and light client are forks of btcd, btcwallet and neutrino [[CH-930]]. Its scripts are Taproot and P2MR only: the output types it recognises are OP_RETURN, pay-to-Taproot and pay-to-merkle-root [[CH-926]]",
+          "refs": [
+            "CH-926",
+            "CH-930"
+          ]
+        },
+        {
+          "text": "A Taproot key-path spend is checked with a {{schnorr|Schnorr}} signature over secp256k1, from the node's own schnorr package [[CH-953]]",
+          "refs": [
+            "CH-953"
+          ]
+        },
+        {
+          "text": "XMSS here is {{stateful-signature|stateful}}: each key signs at most 32 messages, and the module's own warning says that reusing a message index under one key lets an attacker forge signatures [[CH-925]]",
+          "refs": [
+            "CH-925"
+          ]
+        },
+        {
+          "text": "Without the xmss build tag a stub returns errors for every XMSS operation; the release tasks for pearld, prlctl and oyster all set the tag, so shipped binaries carry the real implementation [[CH-925]] [[CH-928]]",
+          "refs": [
+            "CH-925",
+            "CH-928"
+          ]
+        },
+        {
+          "text": "The Oyster wallet can spend a P2MR input, but from a witness already held in its script database, and no part of the wallet generates XMSS keys or signs with them; the interactive client is built without the xmss toolchain at all [[CH-929]]",
+          "refs": [
+            "CH-929"
+          ]
+        }
+      ],
+      "ready": {
+        "as_of": "2026-12-18",
+        "wallet": {
+          "state": "no",
+          "text": "The shipped wallet does not generate XMSS keys or sign with them. It can spend a P2MR input only from a witness built elsewhere and stored in its script database.",
+          "refs": [
+            "CH-929"
+          ]
+        },
+        "explorer": {
+          "state": "not-found",
+          "text": "No Pearl page was found naming an explorer that marks a P2MR output or an XMSS spend. Read: the monorepo README, its node and wallet documentation folders; none names an explorer.",
+          "searched": "2026-12-18"
+        },
+        "migration": {
+          "state": "not-found",
+          "text": "No Pearl document describes moving an existing Taproot address to the XMSS spend path. Read: the monorepo README, the xmss module README and the node documentation folder.",
+          "searched": "2026-12-18"
+        },
+        "custody": {
+          "state": "not-found",
+          "text": "No exchange or custodian on this site says it supports Pearl at all, let alone its XMSS spend path. Read: the project's own repository only, which names none.",
+          "searched": "2026-12-18"
+        }
+      },
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "skale",
+      "name": "SKALE",
+      "url": "https://skale.space",
+      "kind": "Network of EVM chains",
+      "layers": {
+        "accounts": {
+          "level": "testing",
+          "where": "released-off",
+          "text": "Three {{ml-dsa|ML-DSA}} ([[std:fips-204]]) verification {{precompile|precompiles}} were merged into skaled on 16 December 2026, following the interface of draft EIP-8355 at different addresses [[CH-931]], and they are in the 5.4.0-develop.0 pre-release of the same day [[CH-933]]. They behave like empty accounts until a chain sets mlDsaPrecompilePatchTimestamp, and no SKALE chain config was found that sets it [[CH-932]]",
+          "short": "ML-DSA verification precompiles are merged and in a development pre-release, inert until a chain switches them on",
+          "refs": [
+            "CH-931",
+            "CH-932",
+            "CH-933"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "A SKALE block carries the proposer's {{ecdsa|ECDSA}} signature and a {{bls|BLS}} supermajority threshold signature [[CH-935]]. The ML-DSA precompiles let a contract check a signature and change nothing in consensus [[CH-932]]. The skalenetwork repositories, their issues and pull requests and the consensus specification were read; no post-quantum plan for SKALE's consensus or node keys was found (searched 2026-12-18)",
+          "short": "ECDSA proposer signatures and a BLS threshold signature; no post-quantum plan for consensus found",
+          "refs": [
+            "CH-932",
+            "CH-935"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "ML-DSA-44, ML-DSA-65 and ML-DSA-87",
+      "milestone": {
+        "text": "No milestone or date published by SKALE for switching the precompiles on (searched 2026-12-18: the skalenetwork organisation's repositories, their issues and pull requests, and the merged feature's own documentation) [[CH-931]] [[CH-932]]",
+        "refs": [
+          "CH-931",
+          "CH-932"
+        ]
+      },
+      "details": [
+        {
+          "text": "The precompiles verify ML-DSA-44, ML-DSA-65 and ML-DSA-87 at addresses 0x1012 to 0x1014, because the ones that draft interface names are already taken in skaled. Each chain binds them in its own config, and a node refuses to start if the activation timestamp is set while a binding is missing [[CH-932]]",
+          "refs": [
+            "CH-932"
+          ]
+        },
+        {
+          "text": "The issue the work closed asks for them \"so skaled chains can verify post-quantum signatures from EVM contracts\", because verifying ML-DSA in EVM bytecode is too expensive, and its acceptance criteria include a security review of the verifier before merge [[CH-931]]",
+          "refs": [
+            "CH-931"
+          ]
+        },
+        {
+          "text": "SKALE also publishes Solidity verifiers that any EVM chain can deploy, for ML-DSA, SLH-DSA, FN-DSA, LMS and XMSS, behind one shared interface. The ML-DSA one passes the NIST ACVP vectors and its README says plainly that no third party has reviewed it [[CH-934]]",
+          "refs": [
+            "CH-934"
+          ]
+        }
+      ],
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "qanplatform",
+      "name": "QANplatform",
+      "url": "https://docs.qanplatform.com",
+      "kind": "L1 (TestNet; no mainnet)",
+      "layers": {
+        "accounts": {
+          "level": "testing",
+          "where": "testnet",
+          "text": "A QAN TestNet account is an ordinary secp256k1 EVM account; the QAN XLINK client holds a second key and cross-signs the account, and a receiving node checks that the account is currently cross-signed [[CH-937]]. One docs page names that key {{ml-dsa|ML-DSA-65}} ([[std:fips-204]]), two others call it CRYSTALS-Dilithium [[CH-936]] [[CH-937]]. XLINK ships as a closed Docker image and closed desktop binaries [[CH-937]]",
+          "short": "A secp256k1 TestNet account that a closed XLINK client cross-signs with a second, post-quantum key",
+          "refs": [
+            "CH-936",
+            "CH-937"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "The QAN TestNet runs proof of authority with dedicated validators, with proof of stake \"in upcoming versions\" [[CH-938]]. All 38 files of the TestNet documentation were read at commit 86e989d; no post-quantum plan for {{validator|validator}} keys was found (searched 2026-12-18)",
+          "short": "Proof of authority with dedicated validators; no post-quantum plan for validator keys found",
+          "refs": [
+            "CH-938"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "ml-dsa"
+      ],
+      "params": "ML-DSA-65 on one docs page; CRYSTALS-Dilithium on two others",
+      "milestone": {
+        "text": "No MainNet date or parameter published; the TestNet is described as \"a precursor to the QAN MainNet Beta\" (searched 2026-12-18: the TestNet documentation in full) [[CH-936]]",
+        "refs": [
+          "CH-936"
+        ]
+      },
+      "details": [
+        {
+          "text": "The cross-signature is valid for 24 hours and the app renews it on launch and after 12 hours; past 24 hours offline, an account needs re-validation before it can transact again. The transaction itself still carries the wallet's secp256k1 signature [[CH-937]]",
+          "refs": [
+            "CH-937"
+          ]
+        },
+        {
+          "text": "Which name is right matters: [[std:fips-204]] changed the algorithm, so an ML-DSA-65 signature does not verify under round-3 Dilithium3 or the other way round. The docs give no signature size, and the implementation is closed, so the parameter set cannot be checked from the outside [[CH-936]] [[CH-937]]",
+          "refs": [
+            "CH-936",
+            "CH-937"
+          ]
+        },
+        {
+          "text": "QANplatform describes \"quantum-safe 'designated survivor' keys to be used once Elliptic Curve Cryptography becomes obsolete\" and \"a 100%-guaranteed safe migration path\", without naming a mechanism or a date for the switch [[CH-937]]",
+          "refs": [
+            "CH-937"
+          ]
+        },
+        {
+          "text": "The docs say a QAN Private or Enterprise Blockchain launched in September 2023, after an implementation by an unnamed European Union member state; nothing in them describes that chain's cryptography [[CH-936]]",
+          "refs": [
+            "CH-936"
+          ]
+        }
+      ],
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "gnosis-chain",
+      "name": "Gnosis Chain",
+      "url": "https://docs.gnosischain.com",
+      "kind": "L1 (Ethereum-compatible)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Accounts are Ethereum's, so an {{eoa|EOA}} signs with secp256k1 {{ecdsa|ECDSA}}; the Glamsterdam specification activates all EIPs also activated on Ethereum mainnet, with the differences listed and post-quantum signatures not among them [[CH-940]]. The specs repository, its issues and the network-upgrade specifications were read; no Gnosis Chain plan of its own was found (searched 2026-12-18)",
+          "short": "Ethereum-style ECDSA accounts; Gnosis activates Ethereum's EIPs, and no Gnosis plan was found",
+          "refs": [
+            "CH-940"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "The Gnosis Beacon Chain \"follows the Ethereum Proof-of-Stake consensus specifications with different preset values\" [[CH-939]], so its {{validator|validator}} keys are the {{bls|BLS12-381}} keys Ethereum is working to replace. The specs repository, its issues and the network-upgrade specifications were read; no Gnosis Chain plan of its own was found (searched 2026-12-18)",
+          "short": "A beacon chain that follows Ethereum's consensus specs, so BLS12-381 validator keys; no Gnosis plan found",
+          "refs": [
+            "CH-939"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "bls12-381"
+      ],
+      "milestone": {
+        "text": "No published milestone found; the Glamsterdam upgrade has no Gnosis mainnet or Chiado date (searched 2026-12-18: the specs repository and the network-upgrade specifications) [[CH-940]]",
+        "refs": [
+          "CH-940"
+        ]
+      },
+      "details": [
+        {
+          "text": "Gnosis's preset differs from Ethereum's in slot time, epoch length and churn, but not in the signature schemes; a client built with the Ethereum mainnet preset cannot even deserialize a Gnosis Beacon Chain state [[CH-939]]",
+          "refs": [
+            "CH-939"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "ethereum"
+        }
+      ],
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "fraxtal",
+      "name": "Fraxtal",
+      "url": "https://github.com/FraxFinance/fraxtal-node",
+      "kind": "L2 (OP Stack rollup)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "An OP Stack rollup settling on Ethereum (L1 chain 1, L2 chain 252), whose config carries the OP Stack forks up to Isthmus and nothing of its own about signatures [[CH-941]], so accounts are Ethereum's secp256k1 {{ecdsa|ECDSA}} accounts. The fraxtal-node repository, its releases and its issues were read; no Fraxtal post-quantum plan was found (searched 2026-12-18)",
+          "short": "An OP Stack rollup on Ethereum with Ethereum's ECDSA accounts; no Fraxtal plan found",
+          "refs": [
+            "CH-941"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Blocks are posted to a batch inbox on Ethereum and the chain follows the OP Stack's fork schedule [[CH-941]]; the sequencer and batcher sign as Ethereum addresses. The fraxtal-node repository, its releases and its issues were read; no Fraxtal plan for those keys was found (searched 2026-12-18)",
+          "short": "An OP Stack sequencer and batcher signing as Ethereum addresses; no Fraxtal plan found",
+          "refs": [
+            "CH-941"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-18: the fraxtal-node repository, its releases and its issues)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The repository that Frax tells node operators to watch holds only the network settings and the compose files for a node, with no document about cryptography [[CH-941]]",
+          "refs": [
+            "CH-941"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "optimism"
+        }
+      ],
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "zklighter",
+      "name": "zkLighter (Lighter)",
+      "url": "https://docs.lighter.xyz",
+      "kind": "L2 (zk rollup)",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Lighter says it is \"evaluating several post-quantum signature schemes in parallel\" and that once it selects one it will roll out post-quantum signing for API keys, then phase out the {{ecdsa|ECDSA}} keys; no scheme and no date are given [[CH-942]]. An API key today is either ECgFp5 {{schnorr|Schnorr}} or secp256k1 ECDSA, registered with a signature from the owner's Ethereum wallet [[CH-943]]",
+          "short": "Lighter says post-quantum API-key signing follows once it picks a scheme; no scheme and no date given",
+          "refs": [
+            "CH-942",
+            "CH-943"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "Each batch already has a hash-based proof built from FRI and Merkle commitments, but Ethereum verifies \"a compact, pairing-based wrapper\" around it, which Lighter says it is working to retire by verifying the hash-based proof directly on Ethereum; no date is given [[CH-942]]",
+          "short": "Batch proofs are hash-based, but Ethereum still checks a pairing-based wrapper Lighter plans to retire",
+          "refs": [
+            "CH-942"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No date published for any step of the roadmap (searched 2026-12-18: Lighter's roadmap article and its documentation) [[CH-942]]",
+        "refs": [
+          "CH-942"
+        ]
+      },
+      "details": [
+        {
+          "text": "The roadmap's four parts are the proof, the data, the signatures and governance. Lighter publishes batch data in Ethereum blobs, \"which use elliptic-curve commitments\", and says it already supports calldata instead and can switch entirely to it if needed [[CH-942]]",
+          "refs": [
+            "CH-942"
+          ]
+        },
+        {
+          "text": "Lighter says it is already moving the multisigs that govern upgrades to its contracts to post-quantum multisigs, verified in a smart contract, so it need not wait for an Ethereum protocol upgrade; it names no scheme [[CH-942]]",
+          "refs": [
+            "CH-942"
+          ]
+        },
+        {
+          "text": "The secp256k1 ECDSA API keys added beside the older ECgFp5 Schnorr keys are, in Lighter's own words, \"an interim step\", since both are elliptic-curve schemes; the cutoff date for the Schnorr keys is to be announced [[CH-942]] [[CH-943]]",
+          "refs": [
+            "CH-942",
+            "CH-943"
+          ]
+        },
+        {
+          "text": "Lighter's post says plainly that \"nothing here requires action from traders today\" [[CH-942]]",
+          "refs": [
+            "CH-942"
+          ]
+        }
+      ],
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "pharos",
+      "name": "Pharos",
+      "url": "https://docs.pharos.xyz",
+      "kind": "L1 (EVM)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Pacific Mainnet is an EVM chain, chain id 1672 [[CH-944]], so accounts are secp256k1 {{ecdsa|ECDSA}} accounts. The whole documentation index, the mainnet, staking, validator and node pages and the PharosNetwork/ops repository were read, and none of them uses the word quantum; no Pharos plan or proof of concept was found (searched 2026-12-18)",
+          "short": "An EVM mainnet with ECDSA accounts; no Pharos post-quantum plan found",
+          "refs": [
+            "CH-944"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "A Pharos validator node reads a domain key and a stabilizing key from its keys directory, and the docs name no signature scheme for either [[CH-945]]. The documentation index, the validator and node pages and the PharosNetwork/ops repository were read; no Pharos plan for {{validator|validator}} keys was found (searched 2026-12-18)",
+          "short": "Validator nodes load a domain key and a stabilizing key, with no scheme named; no plan found",
+          "refs": [
+            "CH-945"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-18: the whole documentation index and the PharosNetwork/ops repository)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Pharos's documentation covers the network, staking, validators and node operation in detail and says nothing about which signature schemes the chain uses, so this row reports what the docs state rather than what the chain does [[CH-944]] [[CH-945]]",
+          "refs": [
+            "CH-944",
+            "CH-945"
+          ]
+        }
+      ],
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "celo",
+      "name": "Celo",
+      "url": "https://docs.celo.org",
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Celo says it \"will be PQAI ready by the end of H1 2027\", naming no scheme, no layer and no mechanism [[CH-946]]. A word such as \"ready\" is not a plan a level can rest on, so this row stays at none. Celo's X account, its forum including the Quantum Readiness thread and its governance posts were read; no Celo document setting out a design for accounts was found (searched 2026-12-18)",
+          "short": "Celo says it will be \"PQAI ready\" by the end of H1 2027, naming no scheme, layer or mechanism",
+          "refs": [
+            "CH-946",
+            "CH-947"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Celo's docs call it \"an Ethereum Layer 2 on the OP Stack\" [[CH-955]]. Answers in Celo's own forum thread name what would have to move: the sequencer's block signing key, the batcher, and the Safes that can upgrade Celo's contracts on Ethereum, all {{ecdsa|ECDSA}} [[CH-947]]. Celo's X account, its forum and its governance posts were read; no Celo plan for rotating those keys was found (searched 2026-12-18)",
+          "short": "An OP Stack L2; its forum names the sequencer, batcher and upgrade Safes as the ECDSA keys to move",
+          "refs": [
+            "CH-955",
+            "CH-947"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "Celo's \"PQAI ready by the end of H1 2027\" names no scheme or mechanism, so it is not a dated milestone here [[CH-946]]",
+        "refs": [
+          "CH-946"
+        ]
+      },
+      "details": [
+        {
+          "text": "The statement came after an AMA with Celo's co-founders on 14 December 2026; no Celo blog post, documentation page or governance proposal setting out what it covers was found [[CH-946]]",
+          "refs": [
+            "CH-946"
+          ]
+        },
+        {
+          "text": "Celo's forum thread \"Quantum Readiness\" (opened 30 November 2026) is a community discussion, not a Celo plan. Its answers note that settlement inherits whatever Ethereum does, while accounts do not, since Celo verifies secp256k1 signatures itself [[CH-947]]",
+          "refs": [
+            "CH-947"
+          ]
+        },
+        {
+          "text": "A grant proposal on the same forum asks Celo to add an {{ml-dsa|ML-DSA-65}} verification {{precompile|precompile}} and describes a {{smart-account|smart account}} on Celo Sepolia that requires both an ECDSA and an ML-DSA-65 signature. It is a third party's draft, open for feedback, not Celo's own work [[CH-948]]",
+          "refs": [
+            "CH-948"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "optimism"
+        }
+      ],
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "berachain",
+      "name": "Berachain",
+      "url": "https://docs.berachain.com",
+      "kind": "L1 (EVM, BeaconKit)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Berachain's execution environment is \"identical to the Ethereum Virtual Machine as used on Ethereum Mainnet\", run by Bera-Reth, a lightly modified fork of Reth [[CH-954]], so accounts are secp256k1 {{ecdsa|ECDSA}} accounts. The whole documentation index, which does not use the word quantum, and the beacon-kit repository with its issues and pull requests were read; no Berachain plan for accounts was found (searched 2026-12-18)",
+          "short": "An EVM-identical L1 with Ethereum's ECDSA accounts; no Berachain plan found",
+          "refs": [
+            "CH-954"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "BeaconKit wraps CometBFT, and a validator's identity is a 48-byte compressed beacon public key held in priv_validator_key.json [[CH-950]]; the client's constants are {{bls|BLS12-381}}'s [[CH-949]]. The documentation index and the beacon-kit repository with its issues and pull requests were read; no Berachain plan for {{validator|validator}} keys was found (searched 2026-12-18)",
+          "short": "BeaconKit over CometBFT with BLS12-381 validator keys; no Berachain plan found",
+          "refs": [
+            "CH-949",
+            "CH-950"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "bls12-381"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-18: the documentation index and the beacon-kit repository)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A deposit registers the CometBFT public key with a signature over the deposit's own parameters, so a validator key is bound to its deposit and changing it means a new deposit [[CH-950]]",
+          "refs": [
+            "CH-950"
+          ]
+        }
+      ],
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "pi-network",
+      "name": "Pi Network",
+      "url": "https://minepi.com",
+      "kind": "L1 (Stellar Consensus Protocol)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Pi's published developer documentation covers the apps SDK, authentication and payments and never says which signature scheme the Pi Blockchain's accounts use [[CH-952]]; the node software is not public. The white paper, which does not use the word quantum, and the pi-platform-docs repository were read in full; no Pi Network plan was found (searched 2026-12-18)",
+          "short": "Pi publishes no statement of which signatures its accounts use, and no post-quantum plan was found",
+          "refs": [
+            "CH-952"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Pi's white paper says it uses the Stellar Consensus Protocol, whose Federated Byzantine Agreements decide which updates enter the ledger [[CH-951]]. It names no signature scheme for nodes. The white paper and the pi-platform-docs repository were read in full; no Pi Network plan was found (searched 2026-12-18)",
+          "short": "The white paper names the Stellar Consensus Protocol but no node signature scheme; no plan found",
+          "refs": [
+            "CH-951"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-18: the white paper and the pi-platform-docs repository)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The white paper describes a wallet as an address and a private key that signs transactions, without naming the scheme, and the word quantum does not appear in it [[CH-951]]",
+          "refs": [
+            "CH-951"
+          ]
+        },
+        {
+          "text": "Because the node software is not published, nothing in this row rests on Pi's code; it reports only what Pi's own documents state [[CH-951]] [[CH-952]]",
+          "refs": [
+            "CH-951",
+            "CH-952"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "stellar"
+        }
+      ],
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "alephium",
+      "name": "Alephium",
+      "url": "https://alephium.org",
+      "kind": "L1 (sharded proof of work, stateful UTXO)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Alephium's FAQ answers the question directly: the project \"does not view quantum computers as an immediate concern\" and will address the issue \"when it becomes a more significant threat\", naming no scheme and no date [[CH-959]]. The public-key types the protocol accepts are secp256k1, NIST P-256, Ed25519 and a P-256 key used through WebAuthn; any other tag is rejected [[CH-960]] (searched 2026-12-18)",
+          "short": "The FAQ says quantum computers are not an immediate concern, and names no scheme or date",
+          "refs": [
+            "CH-959",
+            "CH-960"
+          ]
+        },
+        "consensus": {
+          "level": "na",
+          "text": "Not applicable: proof-of-work, and the block header carries a nonce, version, dependencies, two hashes, a timestamp and a target, with no signature field [[CH-961]]",
+          "refs": [
+            "CH-961"
+          ]
+        }
+      },
+      "today": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256",
+        "eddsa-ed25519"
+      ],
+      "milestone": {
+        "text": "No dated milestone published (searched 2026-12-18: the documentation site, the node repository's upgrade documents and its release log) [[CH-959]] [[CH-963]]",
+        "refs": [
+          "CH-959",
+          "CH-963"
+        ]
+      },
+      "details": [
+        {
+          "text": "The key-type registry is a single tagged byte with four values in use, so the wire format has room for a post-quantum type. None is registered, and adding one would be a consensus change rather than a configuration flag [[CH-960]]",
+          "refs": [
+            "CH-960"
+          ]
+        },
+        {
+          "text": "Whether the public key is exposed before a spend depends on the address type, and Alephium has both kinds. P2PKH and P2MPKH commit only to key hashes and reveal the key at spend time, the Bitcoin-like pattern; P2PK carries the public key itself, so it is on chain from the moment the address is funded [[CH-962]]",
+          "refs": [
+            "CH-962"
+          ]
+        },
+        {
+          "text": "The Danube upgrade introduces \"groupless addresses\" and native passkey authentication through a new address type, which are the P2PK family. The user-facing direction of travel is therefore towards the address type that publishes the key [[CH-963]] [[CH-962]]",
+          "refs": [
+            "CH-963",
+            "CH-962"
+          ]
+        },
+        {
+          "text": "There is no numbered improvement-proposal series and no governance document in either repository: changes ship as named network upgrades, each with its own document in the node repository. A post-quantum change would appear there, as a new tag in the key-type registry, and as an edit to the FAQ answer [[CH-963]] [[CH-960]]",
+          "refs": [
+            "CH-963",
+            "CH-960"
+          ]
+        }
+      ],
+      "as_of": "2026-12-18"
     }
   ],
   "gaps": [

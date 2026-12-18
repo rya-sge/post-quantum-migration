@@ -42,7 +42,7 @@ class TableFilterTest(unittest.TestCase):
             self.assertRegex(self.chains, rf'data-filter="{group}" aria-pressed="false">[^<]+ \({count}\)</button>')
 
     def test_production_group_is_the_accounts_in_production(self):
-        self.assertEqual(self.members("pq-production"), {"qrl", "algorand", "quantus", "abelian", "mochimo", "cellframe"})
+        self.assertEqual(self.members("pq-production"), {"qrl", "algorand", "quantus", "abelian", "mochimo", "cellframe", "nervos"})
 
     def test_privacy_group_is_the_chains_the_privacy_page_links(self):
         self.assertEqual(
