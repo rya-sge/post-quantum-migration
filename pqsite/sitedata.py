@@ -816,6 +816,7 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
     for layer in layers:
         if layer not in (entry.get("layers") or {}):
             problems.append(warning(where, f"no cell for layer {layer!r}"))
+    problems += _check_milestone_words(entry.get("milestone"), where, site.standards)
     problems += _check_channels(entry, where)
     problems += _check_algorithm_ids(entry, where, site)
     if "key_tech" in entry and entry["key_tech"] not in KEY_TECH_VALUES:
@@ -1107,6 +1108,26 @@ def _check_cell(cell: dict, where: str, standards: dict[str, dict] | None = None
     if level == "none" and not SEARCHED_SUFFIX.search(cell_text):
         return [error(where, "a 'none' cell's text must end with \"(searched YYYY-MM-DD)\"")]
     return _check_short(cell, where, standards)
+
+
+def _check_milestone_words(milestone: object, where: str, standards: dict[str, dict] | None = None) -> list[Problem]:
+    """The milestone cell carries the same visible-word budget as a layer cell, and for a harder reason (log D243).
+
+    A layer cell over the budget folds: it keeps a `short` line in the table and its full text goes to the row's
+    details list. The milestone has no such fold — the details list holds the layer texts and not the milestone — so
+    the only remedy here is to tighten the sentence, and the budget says when one needs tightening.
+
+    Why it is worth checking at all: a row is as tall as its tallest cell, and on the Blockchains table at 1280 px the
+    milestone sets the height of 13 rows of 90 while averaging 112 px of content against the tallest cell's 317 px.
+    The same number as the layer cells, not a second one, so the site has one idea of too long for a cell.
+    """
+    if not isinstance(milestone, dict):
+        return []
+    words = visible_words(milestone.get("text", ""), standards)
+    if words <= SHORT_NEEDED_OVER_WORDS:
+        return []
+    return [warning(where, f"milestone has {words} visible words (over {SHORT_NEEDED_OVER_WORDS}); this column has no "
+                           "short line to fold into, so the sentence itself is what shortens")]
 
 
 def _check_short(cell: dict, where: str, standards: dict[str, dict] | None = None) -> list[Problem]:

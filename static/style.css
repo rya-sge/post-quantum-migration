@@ -354,6 +354,14 @@ main { max-width: 72rem; margin: 0 auto; padding: 1rem; }
   main:has(table.node-upgrades-table),
   main:has(table.quantum-table),
   main:has(table.sizes-compared) { max-width: 90rem; }
+  /* From this width every status table fits its box, so the wrapper stops being a scroll container and the heading
+     row sticks to the window as the reader scrolls 90 rows (log D244). The widest table, Blockchains, needs a
+     1,117 px viewport; this breakpoint leaves 163 px of headroom. `overflow-x: clip` clips without creating a
+     scrollport, which is what `auto` prevented and what D150 recorded. Checked in Chromium, Firefox and WebKit.
+     The clip hides anything wider with no scrollbar to reveal it, so `tests/pw/tables.spec.mjs` asserts at this
+     width that no sticky-headed table is cut. */
+  .table-scroll:has(> table.status-table) { overflow-x: clip; }
+  table.status-table thead th { position: sticky; top: 0; z-index: 2; }
 }
 h1 { font-size: 1.8rem; line-height: 1.2; }
 h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.2rem; }
@@ -390,7 +398,12 @@ table.sizes-compared { min-width: 52rem; }
 table.sizes-compared .size-note { display: inline-block; min-width: 15rem; }
 caption { text-align: left; padding: 0.5rem; font-weight: 600; }
 th, td { border-top: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
-/* No sticky header: inside the sideways scroll box it never stuck (pq-readability-hw-staking#D11, checked at 1280 px). */
+/* A 1 px rule is too thin to separate rows 215 px tall: on the 90-row table two rows read as one block of prose.
+   The card layout already uses 2 px between rows on a phone, so this is the same separation at table widths
+   (log D242). Measured at 1280 px: a row's median height is 215 px and 4.2 fit on one screen. */
+table.status-table tbody tr > th, table.status-table tbody tr > td { border-top-width: 2px; }
+/* No sticky header below the wide breakpoint: inside the sideways scroll box it never sticks
+   (pq-readability-hw-staking#D11, D150). Above it the box stops scrolling sideways and the heading can stick (D244). */
 thead th { background: var(--panel); }
 tbody th { font-weight: 600; min-width: 9rem; }
 .to-details { font-size: 0.8rem; font-weight: 400; }
@@ -550,6 +563,19 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 .where { font-size: 0.85em; color: var(--muted); white-space: nowrap; }
 
 /* Group filter above a status table (site.js; hidden without the script, when every row shows). */
+/* D204's shift, answered: `site.js` reveals these two boxes after the first paint, which pushed the table down by
+   234 px at 1280 px and 472 px at 390 px, the same in Chromium and Firefox. On a page `theme.js` has marked — the
+   mark is set in <head> before the first paint, as it is for the theme control of D212 — the box keeps its own box
+   in the layout while still hidden, so revealing it moves nothing. The space reserved is the element itself, so no
+   height is guessed and nothing has to be deterministic. With no script there is no mark, no reservation and no
+   box: the page stays complete without one (log D245). `visibility: hidden` keeps the box out of the tab order and
+   out of the accessibility tree until it is revealed. */
+.js .table-filter[hidden], .js .row-filter[hidden] { display: block; visibility: hidden; }
+/* The box's own height is not quite all of it: both count lines are empty until the script writes "Showing 90 of
+   90" into them, and an empty paragraph has no line box. Measured before this rule: the table still moved 56 px,
+   28 px for each count line, in all three engines. One line of their own font is reserved instead, so filling them
+   changes nothing (log D245). */
+.table-filter-count:empty, .row-filter-count:empty { min-height: 1lh; }
 .table-filter { margin: 1rem 0 0.5rem; }
 .table-filter-label { margin: 0 0 0.3rem; font-weight: 600; }
 .table-filter [role="group"] { display: flex; flex-wrap: wrap; gap: 0.4rem; }
