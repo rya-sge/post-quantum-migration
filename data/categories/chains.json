@@ -1887,6 +1887,9 @@
       "cmc_id": 1831,
       "name": "Bitcoin Cash",
       "url": "https://bitcoincash.org",
+      "channels": {
+        "x_none": "2026-12-18"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -2002,6 +2005,9 @@
       "cmc_id": 1,
       "name": "Bitcoin",
       "url": "https://bitcoin.org",
+      "channels": {
+        "x_none": "2026-12-18"
+      },
       "layers": {
         "accounts": {
           "level": "planned",
@@ -2834,6 +2840,9 @@
       "cmc_id": 2,
       "name": "Litecoin",
       "url": "https://litecoin.org",
+      "channels": {
+        "x_none": "2026-12-18"
+      },
       "layers": {
         "accounts": {
           "level": "none",
@@ -3615,6 +3624,9 @@
       "id": "lightning",
       "name": "Lightning Network",
       "url": "https://github.com/lightning/bolts",
+      "channels": {
+        "x_none": "2026-12-18"
+      },
       "kind": "Bitcoin layer",
       "layers": {
         "accounts": {
@@ -3779,6 +3791,9 @@
       "cmc_id": 20396,
       "name": "Kaspa",
       "url": "https://kaspa.org",
+      "channels": {
+        "x_none": "2026-12-18"
+      },
       "layers": {
         "accounts": {
           "level": "research",
@@ -3877,6 +3892,9 @@
       "cmc_id": 1321,
       "name": "Ethereum Classic",
       "url": "https://ethereumclassic.org",
+      "channels": {
+        "x_none": "2026-12-18"
+      },
       "layers": {
         "accounts": {
           "level": "planned",

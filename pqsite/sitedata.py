@@ -293,8 +293,11 @@ SEARCHED_SUFFIX = re.compile(r"\(searched \d{4}-\d{2}-\d{2}\)\s*$")
 # Typed market figures are refused: the rank is derived, never typed; no price, market cap or volume (D5).
 # A row's own channels (N5, "verified only, per row"): an X handle from the x-twitter account graph, and the blog it
 # already cites; text links only, no logos (#D46).
-CHANNEL_KEYS = ("x", "blog")
+CHANNEL_KEYS = ("x", "blog", "x_none")
 X_HANDLE = re.compile(r"^@[A-Za-z0-9_]{1,15}$")
+# `x_none` says the project's own properties were read on this date and carried no X account, so that a row with no
+# handle is not read as one nobody checked (#D226). It never sits beside `x`, and nothing renders it.
+X_NONE_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MARKET_FIELD = re.compile(r"(^|_)(price|market|volume|rank)", re.IGNORECASE)
 LESSON_FILE = re.compile(r"^(\d+)-([a-z0-9-]+)\.html$")
 LESSON_TITLE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
@@ -927,6 +930,11 @@ def check_channels(channels: object) -> list[str]:
         blog = channels["blog"]
         if not (isinstance(blog, str) and urlsplit(blog).scheme == "https" and urlsplit(blog).netloc):
             messages.append(f"channels blog {blog!r} is not an https URL")
+    if "x_none" in channels:
+        if not (isinstance(channels["x_none"], str) and X_NONE_DATE.fullmatch(channels["x_none"])):
+            messages.append(f"channels x_none {channels['x_none']!r} is not a YYYY-MM-DD date the account was looked for")
+        if "x" in channels:
+            messages.append("channels has both x and x_none: a row cannot have a handle and no account at once")
     return messages
 
 

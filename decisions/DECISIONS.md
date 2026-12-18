@@ -156,6 +156,7 @@ Each entry says who decided:
   - [D185 — Silence Laboratories' chain support at planned after its Canton demonstration (2026-12-15)](#d185--silence-laboratories-chain-support-at-planned-after-its-canton-demonstration-2026-12-15)
   - [D190 — Exposure a project inherits from a component it does not control is named as such (2026-12-17)](#d190--exposure-a-project-inherits-from-a-component-it-does-not-control-is-named-as-such-2026-12-17)
   - [D194 — A row names the schemes in use once its code is cited, not before (2026-12-17)](#d194--a-row-names-the-schemes-in-use-once-its-code-is-cited-not-before-2026-12-17)
+  - [D226 — A channel that was checked and found not to exist says so (2026-12-18)](#d226--a-channel-that-was-checked-and-found-not-to-exist-says-so-2026-12-18)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
@@ -1323,6 +1324,17 @@ Each entry says who decided:
 - **How the cell came to be empty, which matters:** the 14 Dec pass that gave the Bridges rows their `today` values and their cited code details filled twelve rows and emptied this one. The row's existing code reference covered StarkGate's proxy roles, not the curves, so no detail named a scheme beside pinned code and the project's own rule refused the value. Emptying it was the correct move at the time, not an oversight: the rule exists so that a statement about what secures something today points at the code that does it. What changed is the evidence, not the standard.
 - **Alternatives considered:** a dated search note, rejected because nothing was searched for in vain; adding the row to the rule's exception list, rejected because that admits a claim by weakening a test instead of evidencing it; and leaving the cell empty, rejected for the contradiction with the row's own text.
 - **Decided by:** found by the seat writing the refreshed-page tests (plan #73, T20), which held its test skipped rather than assert the wrong state, and traced to the commit that emptied it by the same seat; an assistant default, awaiting the maintainer's confirmation.
+
+### D226 — A channel that was checked and found not to exist says so (2026-12-18)
+
+- **Decision:** a row whose X account was looked for on the project's own properties, and not found, records `channels.x_none` with the date it was looked for. A row that carries no handle and no `x_none` has simply not been checked.
+  - [D111](#d111--a-row-with-no-checked-channel-leaves-the-field-out-2026-12-13) stands: a handle still goes in only when it was checked, and a guess never does. This entry fills the gap D111 leaves, which is that leaving the field out makes "checked, the project has none" look exactly like "nobody has looked".
+  - **The mechanism is a validated key, not a note.** `x_none` must be a `YYYY-MM-DD` date and may never sit beside `x`, so the two statements cannot contradict each other. Nothing renders it: the reader it serves is the next person to maintain the row, who would otherwise redo the research.
+- **Why:** several rows have no X account because no organisation exists that could hold one. Bitcoin, Bitcoin Cash, Litecoin, Ethereum Classic and the Lightning BOLTs have no company behind them, so the absence is the correct answer rather than a missing field. Without a record, each of them invites the same fruitless search again.
+- **The ten rows marked, all read on 2026-12-18:** `chains::bitcoin`, `chains::bitcoin-cash`, `chains::litecoin`, `chains::ethereum-classic`, `chains::kaspa`, `chains::lightning`, `bitcoin-layers::lightning`, `rollup-proofs::risc-zero`, `hsm-kms::crypto4a`, `software-kms::openbao`. Eight of the nine sites carry no X link at all; `kaspa.org` links an X **search**, not an account, which is why it counts as none.
+- **Alternatives considered:** a `null` or empty value in `channels`, refused because the validator requires a non-empty object and a null says nothing about when; a free-text note in the row, refused because nothing would keep it in step or stop it rotting; and rendering the fact on the page, refused because a reader gains nothing from being told an account does not exist.
+- **Decided by:** the maintainer approved recording the rule; the key, its validation and the refusal to render it are an assistant default.
+
 
 ## Design, accessibility and theme
 

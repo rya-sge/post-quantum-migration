@@ -350,6 +350,9 @@
       "id": "risc-zero",
       "name": "RISC Zero",
       "url": "https://risczero.com",
+      "channels": {
+        "x_none": "2026-12-18"
+      },
       "kind": "zkVM",
       "layers": {
         "status": {

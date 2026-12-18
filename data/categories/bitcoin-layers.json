@@ -25,6 +25,9 @@
       "id": "lightning",
       "name": "Lightning Network",
       "url": "https://github.com/lightning/bolts",
+      "channels": {
+        "x_none": "2026-12-18"
+      },
       "kind": "Payment channels on Bitcoin",
       "layers": {
         "user-funds": {

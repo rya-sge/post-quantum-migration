@@ -199,7 +199,8 @@
       "name": "OpenBao",
       "url": "https://openbao.org",
       "channels": {
-        "blog": "https://openbao.org/blog"
+        "blog": "https://openbao.org/blog",
+        "x_none": "2026-12-18"
       },
       "kind": "secrets manager, encryption service and CA (open-source fork of Vault, MPL-2.0)",
       "layers": {

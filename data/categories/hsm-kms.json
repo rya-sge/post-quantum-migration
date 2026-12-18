@@ -573,6 +573,9 @@
       "id": "crypto4a",
       "name": "Crypto4A",
       "url": "https://crypto4a.com",
+      "channels": {
+        "x_none": "2026-12-18"
+      },
       "kind": "HSM maker (QxHSM, built on its QASM module)",
       "layers": {
         "keys": {
