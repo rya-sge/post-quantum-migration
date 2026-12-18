@@ -10,7 +10,7 @@ called {{public-key-exposure|public-key exposure}}.</p>
 <h2>Bitcoin: it depends on the output type</h2>
 
 <p>Bitcoin uses the {{utxo}} model: coins sit in outputs, each locked by a small script. The script type decides what
-the world can see [[LE-003]]:</p>
+the world can see [[LE-0003]]:</p>
 
 <ul>
 <li><strong>Pay to public key (P2PK)</strong>, used by the earliest coins, writes the public key itself into the
@@ -19,16 +19,16 @@ output. Those keys are exposed from the moment the coins were created.</li>
 appears only when the coins are spent. An address used once and emptied reveals nothing that still guards funds; an
 address that receives again after a spend has its key on display.</li>
 <li><strong>{{taproot}} (P2TR)</strong> outputs carry a public key directly, a design choice that makes them compact and
-private against today's observers [[LE-004]]. Against a quantum attacker, every Taproot output is exposed from the
+private against today's observers [[LE-0004]]. Against a quantum attacker, every Taproot output is exposed from the
 start.</li>
 </ul>
 
 <p>Bitcoin developers are discussing new output types that keep keys hidden and allow post-quantum signatures, such
-as [[std:bip-360]] [[CH-073]]. The <a href="../chains.html">blockchains page</a> follows where they stand.</p>
+as [[std:bip-360]] [[CH-0073]]. The <a href="../chains.html">blockchains page</a> follows where they stand.</p>
 
 <h2>Account chains: the first transaction reveals the key</h2>
 
-<p>On Ethereum, an {{eoa}} address is derived from a hash of the account's public key [[LE-005]]. Before the account
+<p>On Ethereum, an {{eoa}} address is derived from a hash of the account's public key [[LE-0005]]. Before the account
 sends anything, only the hash is known. But an ECDSA signature lets anyone recover the public key that made it, so the
 first outgoing transaction reveals the key for good.</p>
 
@@ -40,7 +40,7 @@ keep it in the chain's state: see <a href="../chains.html#e-solana">Solana</a>,
 <a href="../chains.html#e-ton">TON</a>.</p>
 
 <p>Some chains skip the hash entirely. A Solana address is the account's Ed25519 public key, written in base 58
-[[LE-006]]: every Solana account is exposed from its creation, used or not.</p>
+[[LE-0006]]: every Solana account is exposed from its creation, used or not.</p>
 
 <h2>The window during a transaction</h2>
 
@@ -59,7 +59,7 @@ has sent a transaction on an account chain, every Solana account.</li>
 spent in a world with quantum computers.</li>
 <li>Chains can prepare a last resort. One Ethereum proposal describes an emergency {{hard-fork|hard fork}} that would freeze
 ordinary transactions and let users prove, with a quantum-safe proof, that they know the seed their key came from,
-before moving their funds to a new kind of account [[LE-007]].</li>
+before moving their funds to a new kind of account [[LE-0007]].</li>
 </ul>
 
 <p>The next lesson explains why this signature threat matters more to blockchains than the better-known risk to

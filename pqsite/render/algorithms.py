@@ -43,7 +43,7 @@ def _index_page(site: Site) -> str:
         "what a quantum computer does to the scheme, and which projects use it, taken from the status data.</p>",
         prose(
             "NIST's nine additional signature candidates (round 3, about two years of analysis) are on the timeline "
-            "[[TL-107]]; no project on this site uses one. What the agencies tell organisations to use is on the "
+            "[[TL-0107]]; no project on this site uses one. What the agencies tell organisations to use is on the "
             "guidance page.",
             site,
             ctx,
@@ -61,7 +61,7 @@ def _index_page(site: Site) -> str:
                 "These rest on factoring or on discrete logarithms, which Shor's algorithm solves on a large enough "
                 "quantum computer.",
                 "In December 2026, OpenAI and Anthropic said they had found weaknesses in some deployed cryptography "
-                "without naming the algorithms [[TL-034]].",
+                "without naming the algorithms [[TL-0034]].",
             ],
             site,
             ctx,
@@ -118,12 +118,12 @@ def _heading_cells(columns: tuple[str, ...]) -> str:
 
 SIZES_INTRO = [  # paragraphs (#D60)
     "Public-key and signature sizes in bytes, each as the cited standard or specification gives it. The ratio compares "
-    f"each signature with ECDSA's {ECDSA_SIGNATURE_BYTES}-byte signature [[AL-027]].",
+    f"each signature with ECDSA's {ECDSA_SIGNATURE_BYTES}-byte signature [[AL-0027]].",
     "For post-quantum schemes the level is "
     "NIST's security category: 1 is as hard to break as a key search on AES-128, 2 as a collision search on SHA-256, "
-    "3 as a key search on AES-192 and 5 as a key search on AES-256 [[AL-024]].",
+    "3 as a key search on AES-192 and 5 as a key search on AES-256 [[AL-0024]].",
     "In a stateful scheme a private key is a "
-    "large set of one-time keys, and none of them may ever sign twice [[AL-011]]: the last column gives how many "
+    "large set of one-time keys, and none of them may ever sign twice [[AL-0011]]: the last column gives how many "
     "signatures one key allows.",
 ]
 

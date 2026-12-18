@@ -121,7 +121,7 @@ class SecondaryLayerTest(unittest.TestCase):
         entry = copy.deepcopy(self.site.categories["custody"]["entries"][0])
         for layer in ("keys", "chain-support"):
             entry["layers"][layer] = {"level": "none", "text": "Nothing found (searched 2026-12-15)"}
-        entry["layers"][TRANSPORT] = {"level": "production", "text": "Hybrid TLS [[CU-005]]", "refs": ["CU-005"]}
+        entry["layers"][TRANSPORT] = {"level": "production", "text": "Hybrid TLS [[CU-0005]]", "refs": ["CU-0005"]}
         self.assertEqual(entry_level(entry), "none")
         entry["layers"]["keys"]["level"] = "planned"
         self.assertEqual(entry_level(entry), "planned")

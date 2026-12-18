@@ -1,6 +1,6 @@
 [
   {
-    "id": "NP-001",
+    "id": "NP-0001",
     "title": "nearcore 2.13.0 release notes (ML-DSA-65 stabilised, protocol version 86)",
     "publisher": "NEAR (near/nearcore)",
     "date": "2026-07-09",
@@ -9,7 +9,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-002",
+    "id": "NP-0002",
     "title": "nearcore 2.14.0 release notes (ml_dsa_verify host function, protocol versions 87 and 88)",
     "publisher": "NEAR (near/nearcore)",
     "date": "2026-10-26",
@@ -18,7 +18,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-003",
+    "id": "NP-0003",
     "title": "NEAR accelerates its post-quantum roadmap: hybrid consensus in nearcore 2.16, enforced with 2.18 (on X)",
     "publisher": "NEAR Protocol (@NEARProtocol)",
     "date": "2026-12-08",
@@ -27,7 +27,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-004",
+    "id": "NP-0004",
     "title": "Subtensor release v488 (runtime 488): Gamma and quantum-resistant wallets",
     "publisher": "Opentensor Foundation (opentensor/subtensor)",
     "date": "2026-11-05",
@@ -36,7 +36,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-005",
+    "id": "NP-0005",
     "title": "Subtensor pull request #3220: add quantum-resistant wallets and key rotation (ML-DSA-65, Falcon-512, Falcon-1024)",
     "publisher": "Opentensor Foundation (opentensor/subtensor)",
     "date": "2026-10-27",
@@ -45,7 +45,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-006",
+    "id": "NP-0006",
     "title": "Subtensor release v499 (runtime 499): hardened post-quantum and hashed-account admission",
     "publisher": "Opentensor Foundation (opentensor/subtensor)",
     "date": "2026-12-05",
@@ -54,7 +54,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-007",
+    "id": "NP-0007",
     "title": "Subtensor release v501 (runtime 501): post-quantum gas estimation and follow-up fixes",
     "publisher": "Opentensor Foundation (opentensor/subtensor)",
     "date": "2026-12-10",
@@ -63,7 +63,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-008",
+    "id": "NP-0008",
     "title": "go-algorand v4.3.0-stable release notes (falcon_verify opcode, AVM v12, consensus version v41)",
     "publisher": "Algorand Foundation (algorand/go-algorand)",
     "date": "2025-09-16",
@@ -72,7 +72,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-009",
+    "id": "NP-0009",
     "title": "go-algorand v5.0.0-stable release notes (native Falcon-1024 account signatures, post-quantum delegated LogicSigs)",
     "publisher": "Algorand Foundation (algorand/go-algorand)",
     "date": "2026-08-12",
@@ -81,7 +81,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-010",
+    "id": "NP-0010",
     "title": "How Algorand uses post-quantum signatures (native Falcon-1024 accounts live on mainnet as of August 2026)",
     "publisher": "Algorand Foundation",
     "date": "2026-11-16",
@@ -90,7 +90,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-011",
+    "id": "NP-0011",
     "title": "go-algorand v5.1.1-stable release notes (Falcon-512 and the ls post-quantum LogicSig scheme)",
     "publisher": "Algorand Foundation (algorand/go-algorand)",
     "date": "2026-11-19",
@@ -99,7 +99,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-012",
+    "id": "NP-0012",
     "title": "go-algorand v5.1.2-stable release notes (groundwork for ML-DSA accounts, not yet enabled)",
     "publisher": "Algorand Foundation (algorand/go-algorand)",
     "date": "2026-12-14",
@@ -108,7 +108,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-013",
+    "id": "NP-0013",
     "title": "go-algorand crypto/falconWrapper.go at v5.0.0-stable (commit da5946a): the account path calls github.com/algorand/falcon",
     "publisher": "Algorand Foundation (algorand/go-algorand)",
     "date": "2026-08-12",
@@ -117,7 +117,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-014",
+    "id": "NP-0014",
     "title": "algorand/falcon v0.1.0, falcon.go (commit ce15e75): \"Package falcon implements a deterministic variant of the Falcon signature scheme\" (falcon_det1024 calls)",
     "publisher": "Algorand (algorand/falcon)",
     "date": "2026",
@@ -126,7 +126,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-015",
+    "id": "NP-0015",
     "title": "go-qrl v0.3.0 release notes (Dilithium 5 replaced by ML-DSA-87, Zond testnet v2 genesis)",
     "publisher": "The QRL Foundation (theQRL/go-zond)",
     "date": "2026-04-02",
@@ -135,7 +135,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-016",
+    "id": "NP-0016",
     "title": "go-qrl v0.3.1 release notes (fix of the qrl_sign API corrupting an ML-DSA-87 signature)",
     "publisher": "The QRL Foundation (theQRL/go-zond)",
     "date": "2026-04-08",
@@ -144,7 +144,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-017",
+    "id": "NP-0017",
     "title": "QRL node v4.0.13 release (preserve legacy XMSS compatibility, enhance fork recovery)",
     "publisher": "The QRL Foundation (theQRL/QRL)",
     "date": "2026-11-19",
@@ -153,7 +153,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-018",
+    "id": "NP-0018",
     "title": "Sui mainnet-v1.82.3 release notes (SignatureScheme::MLDSA65 = 7 in the API and the Rust SDK)",
     "publisher": "Mysten Labs (MystenLabs/sui)",
     "date": "2026-10-21",
@@ -162,7 +162,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-019",
+    "id": "NP-0019",
     "title": "Sui mainnet-v1.83.1 release notes (the mldsa65_auth protocol feature flag reported, and enforced by full nodes)",
     "publisher": "Mysten Labs (MystenLabs/sui)",
     "date": "2026-11-04",
@@ -171,7 +171,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-020",
+    "id": "NP-0020",
     "title": "Sui testnet-v1.85.2 release notes (ML-DSA-65 account signatures enabled on testnet in protocol version 143)",
     "publisher": "Mysten Labs (MystenLabs/sui)",
     "date": "2026-12-01",
@@ -180,7 +180,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-021",
+    "id": "NP-0021",
     "title": "Sui mainnet-v1.85.3 release notes (protocol version 145 enables ML-DSA-65 account signatures on mainnet)",
     "publisher": "Mysten Labs (MystenLabs/sui)",
     "date": "2026-12-07",
@@ -189,7 +189,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-022",
+    "id": "NP-0022",
     "title": "Sui launches post-quantum signatures on Mainnet and outlines the roadmap (devnet October, testnet November, mainnet 9 December 2026)",
     "publisher": "Sui Foundation",
     "date": "2026-12-09",
@@ -198,7 +198,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-023",
+    "id": "NP-0023",
     "title": "Quantus v0.7.1-q-day-2 release notes (litep2p with ML-DSA-87 node identity and an ML-KEM-768 Noise handshake)",
     "publisher": "Quantus Network (Quantus-Network/chain)",
     "date": "2026-06-11",
@@ -207,7 +207,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-024",
+    "id": "NP-0024",
     "title": "Quantus v1.0.0-gm release notes: the mainnet golden master and the source of the mainnet genesis runtime (spec_version 152)",
     "publisher": "Quantus Network (Quantus-Network/chain)",
     "date": "2026-09-09",
@@ -216,7 +216,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-025",
+    "id": "NP-0025",
     "title": "Quantus Weekly: Mainnet Is Live (genesis Wednesday 9 September 2026)",
     "publisher": "Quantus Network",
     "date": "2026-09-16",
@@ -225,7 +225,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-026",
+    "id": "NP-0026",
     "title": "Abelian application release history: abec v3.0.1 (pseudo-CT addresses, transaction version 3, the Aconcagua fork at block 464,000)",
     "publisher": "Abelian",
     "date": "2026-01-01",
@@ -234,7 +234,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-027",
+    "id": "NP-0027",
     "title": "Abelian Completes Major Network Upgrade at Block Height 464,000 (the Aconcagua fork of 1 January 2026, Cloaked AUT)",
     "publisher": "Abelian",
     "date": "2026-01-05",
@@ -243,7 +243,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-028",
+    "id": "NP-0028",
     "title": "Mochimo v3.0.0, production release of the Mochimo network (hash-based ledger addresses, room for further signature algorithms)",
     "publisher": "Mochimo (mochimodev/mochimo)",
     "date": "2025-02-02",
@@ -252,7 +252,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-029",
+    "id": "NP-0029",
     "title": "Cellframe changelog: node 5.3-277 (Kyber-512 in the DAP SDK) and SDK 5.3-284 (ECDSA with CRYSTALS-Dilithium multi-signature)",
     "publisher": "Demlabs (Cellframe)",
     "date": "2024-09-28",
@@ -261,7 +261,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NP-030",
+    "id": "NP-0030",
     "title": "NEAR mainnet protocol version by block (archival RPC `block` reads): 84 at block 207,700,000 and 86 at block 207,850,000, read 14 Dec 2026; 87 at block 223,190,000 (5 Nov 2026) and 88 at block 223,240,000 (6 Nov 2026), read 17 Dec 2026",
     "publisher": "NEAR (archival RPC)",
     "date": "2026-12-17",
@@ -270,7 +270,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "NP-031",
+    "id": "NP-0031",
     "title": "Mochimo src/wots.h: WOTS+ address, signature and verification support, derived from the XMSS reference implementation",
     "publisher": "Mochimo (source code)",
     "date": "2026-12-17",

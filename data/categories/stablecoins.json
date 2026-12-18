@@ -2,7 +2,7 @@
   "id": "stablecoins",
   "title": "Stablecoin issuers",
   "nav_line": "Stablecoin issuers, and the keys that mint, freeze and redeem each token.",
-  "intro": "A stablecoin is only as safe as the keys that mint, freeze and redeem it, and the signatures that move it between chains. Those keys belong to the issuer, not to the chain: even on a chain that migrates to post-quantum signatures, an issuer's mint or attestation key that stays on elliptic curves remains a single point of failure. Issuers that run on many chains also need one migration path per chain [[ST-001]].",
+  "intro": "A stablecoin is only as safe as the keys that mint, freeze and redeem it, and the signatures that move it between chains. Those keys belong to the issuer, not to the chain: even on a chain that migrates to post-quantum signatures, an issuer's mint or attestation key that stays on elliptic curves remains a single point of failure. Issuers that run on many chains also need one migration path per chain [[ST-0001]].",
   "as_of": "2026-12-17",
   "layers": [
     "status"
@@ -31,9 +31,9 @@
       },
       "details": [
         {
-          "text": "4 Dec 2026: media paraphrased Tether's CEO saying the industry is advancing post-quantum upgrades on a strict timeline; the remarks were about Bitcoin, not USDT [[ST-008]].",
+          "text": "4 Dec 2026: media paraphrased Tether's CEO saying the industry is advancing post-quantum upgrades on a strict timeline; the remarks were about Bitcoin, not USDT [[ST-0008]].",
           "refs": [
-            "ST-008"
+            "ST-0008"
           ]
         }
       ],
@@ -51,11 +51,11 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "14 Dec 2026: Circle targets 31 Mar 2027 to harden its most sensitive keys, for high-value administration, minting and custody, across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC and USYC [[ST-010]]. Its upgradeable contracts, USDC among them, will initially accept classical and post-quantum signatures together, chain by chain [[ST-001]]. Arc mainnet already verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures [[ST-001]].",
+          "text": "14 Dec 2026: Circle targets 31 Mar 2027 to harden its most sensitive keys, for high-value administration, minting and custody, across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC and USYC [[ST-0010]]. Its upgradeable contracts, USDC among them, will initially accept classical and post-quantum signatures together, chain by chain [[ST-0001]]. Arc mainnet already verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures [[ST-0001]].",
           "short": "Target 31 Mar 2027 for Circle's most sensitive keys (administration, minting, custody); USDC contracts to accept classical and post-quantum signatures",
           "refs": [
-            "ST-010",
-            "ST-001"
+            "ST-0010",
+            "ST-0001"
           ]
         }
       },
@@ -65,63 +65,63 @@
       "today": [],
       "params": "SLH-DSA-SHA2-128s (on-chain verification on Arc mainnet); no scheme named yet for USDC or CCTP. Today: CCTP attestations in ECDSA signature format, Arc transactions in ECDSA (curve not named by Circle).",
       "milestone": {
-        "text": "31 Mar 2027 (target): Circle's most sensitive keys hardened across its products. The goal to move all USDC to post-quantum keys has no date, and no date is given for the contracts' on-chain checks [[ST-010]]",
+        "text": "31 Mar 2027 (target): Circle's most sensitive keys hardened across its products. The goal to move all USDC to post-quantum keys has no date, and no date is given for the contracts' on-chain checks [[ST-0010]]",
         "date": "2027-03-31",
         "refs": [
-          "ST-010"
+          "ST-0010"
         ]
       },
       "details": [
         {
-          "text": "CCTP attestations are 65-byte signatures in {{ecdsa}} signature format (r, s, v), per Circle's developer docs [[ST-004]].",
+          "text": "CCTP attestations are 65-byte signatures in {{ecdsa}} signature format (r, s, v), per Circle's developer docs [[ST-0004]].",
           "refs": [
-            "ST-004"
+            "ST-0004"
           ]
         },
         {
-          "text": "Arc uses ECDSA for transaction signatures and has not selected a final post-quantum signature for signing transactions (31 Aug 2026); native post-quantum transaction signing is next (4 Dec 2026) [[ST-002]] [[ST-001]].",
+          "text": "Arc uses ECDSA for transaction signatures and has not selected a final post-quantum signature for signing transactions (31 Aug 2026); native post-quantum transaction signing is next (4 Dec 2026) [[ST-0002]] [[ST-0001]].",
           "refs": [
-            "ST-002",
-            "ST-001"
+            "ST-0002",
+            "ST-0001"
           ]
         },
         {
-          "text": "Circle's May 2026 whitepaper is phased: readiness ({{slh-dsa}} verification on Arc, a privacy layer), a hybrid transition in which USDC contracts keep {{ecdsa}} while also enabling post-quantum signatures, then a final switch with no date [[ST-003]]. Its announcement put a post-quantum signature scheme in beta at Arc mainnet launch [[ST-011]] [[ST-005]].",
+          "text": "Circle's May 2026 whitepaper is phased: readiness ({{slh-dsa}} verification on Arc, a privacy layer), a hybrid transition in which USDC contracts keep {{ecdsa}} while also enabling post-quantum signatures, then a final switch with no date [[ST-0003]]. Its announcement put a post-quantum signature scheme in beta at Arc mainnet launch [[ST-0011]] [[ST-0005]].",
           "refs": [
-            "ST-003",
-            "ST-011",
-            "ST-005"
+            "ST-0003",
+            "ST-0011",
+            "ST-0005"
           ]
         },
         {
-          "text": "The whitepaper says that if a host blockchain lacks adequate post-quantum protections within timelines Circle may set, Circle \"may need to consider withdrawing support or pausing certain contract functionality\" [[ST-003]].",
+          "text": "The whitepaper says that if a host blockchain lacks adequate post-quantum protections within timelines Circle may set, Circle \"may need to consider withdrawing support or pausing certain contract functionality\" [[ST-0003]].",
           "refs": [
-            "ST-003"
+            "ST-0003"
           ]
         },
         {
-          "text": "Circle's principles: verification that accepts any approved algorithm; keys and signatures tagged with their scheme; new verifiers added through modules or contract upgrades. Circle also says it uses hybrid verification for critical, high-value operations, naming no scheme or operation, and supports an ecrecover change ([[std:eip-8151]], a draft) meant to keep immutable contracts working [[ST-010]].",
+          "text": "Circle's principles: verification that accepts any approved algorithm; keys and signatures tagged with their scheme; new verifiers added through modules or contract upgrades. Circle also says it uses hybrid verification for critical, high-value operations, naming no scheme or operation, and supports an ecrecover change ([[std:eip-8151]], a draft) meant to keep immutable contracts working [[ST-0010]].",
           "refs": [
-            "ST-010"
+            "ST-0010"
           ]
         },
         {
-          "text": "PQ Key Registry, announced 14 Dec 2026 and not yet live: an account signs a transaction with its current key on a supported chain to register a post-quantum record of ownership. Circle says other issuers can rely on the records. A record protects an asset only if that asset's issuer or chain uses it in a recovery process, which is not yet described [[ST-010]].",
+          "text": "PQ Key Registry, announced 14 Dec 2026 and not yet live: an account signs a transaction with its current key on a supported chain to register a post-quantum record of ownership. Circle says other issuers can rely on the records. A record protects an asset only if that asset's issuer or chain uses it in a recovery process, which is not yet described [[ST-0010]].",
           "refs": [
-            "ST-010"
+            "ST-0010"
           ]
         },
         {
-          "text": "Circle says USDC and EURC holders need to do nothing today [[ST-010]].",
+          "text": "Circle says USDC and EURC holders need to do nothing today [[ST-0010]].",
           "refs": [
-            "ST-010"
+            "ST-0010"
           ]
         },
         {
-          "text": "Circle says it will never ask for private keys or recovery phrases, including for a post-quantum upgrade [[ST-001]]. Media first reported the USDC/CCTP extension on 3 Dec 2026 [[ST-006]].",
+          "text": "Circle says it will never ask for private keys or recovery phrases, including for a post-quantum upgrade [[ST-0001]]. Media first reported the USDC/CCTP extension on 3 Dec 2026 [[ST-0006]].",
           "refs": [
-            "ST-001",
-            "ST-006"
+            "ST-0001",
+            "ST-0006"
           ]
         }
       ],
@@ -174,9 +174,9 @@
       },
       "details": [
         {
-          "text": "Mint and redeem orders are signed as [[std:eip-712]] orders ([[std:erc-1271]] for smart-contract wallets), per Ethena's docs [[ST-009]].",
+          "text": "Mint and redeem orders are signed as [[std:eip-712]] orders ([[std:erc-1271]] for smart-contract wallets), per Ethena's docs [[ST-0009]].",
           "refs": [
-            "ST-009"
+            "ST-0009"
           ]
         }
       ],
@@ -193,10 +193,10 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "9 Dec 2026: Paxos and Fordefi aim to migrate their own systems in the first half of 2027, brought forward from 2029, covering \"the keys and signing processes that protect client assets\", the networks they support and their vendors [[ST-012]]. The plan names no token and no mint, freeze or redemption key for USDP, PYUSD, PAXG or USDG. Already in place: {{hybrid-signature|hybrid}} post-quantum key exchange on connections to Paxos and Fordefi, and {{ml-dsa|ML-DSA}} signing of Paxos API requests by clients [[ST-012]].",
+          "text": "9 Dec 2026: Paxos and Fordefi aim to migrate their own systems in the first half of 2027, brought forward from 2029, covering \"the keys and signing processes that protect client assets\", the networks they support and their vendors [[ST-0012]]. The plan names no token and no mint, freeze or redemption key for USDP, PYUSD, PAXG or USDG. Already in place: {{hybrid-signature|hybrid}} post-quantum key exchange on connections to Paxos and Fordefi, and {{ml-dsa|ML-DSA}} signing of Paxos API requests by clients [[ST-0012]].",
           "short": "Paxos and Fordefi target the first half of 2027 for their own systems; no token or mint key named",
           "refs": [
-            "ST-012"
+            "ST-0012"
           ]
         }
       },
@@ -206,35 +206,35 @@
       "today": [],
       "params": "ML-DSA (client signing of Paxos API requests, available now; supported by Paxos's HSMs). No scheme named for USDP, PYUSD, PAXG or USDG themselves.",
       "milestone": {
-        "text": "First half of 2027 (goal): Paxos and Fordefi's own systems migrated, brought forward from 2029 [[ST-012]]",
+        "text": "First half of 2027 (goal): Paxos and Fordefi's own systems migrated, brought forward from 2029 [[ST-0012]]",
         "date": "2027-06",
         "refs": [
-          "ST-012"
+          "ST-0012"
         ]
       },
       "details": [
         {
-          "text": "Paxos signs transactions with {{hsm|HSMs}}, which it says \"already support ML-DSA and can be extended to support other signature schemes as needed\"; Fordefi signs with {{mpc}}, where each scheme needs its own threshold protocol, and Paxos names {{fn-dsa|Falcon}} as the harder one to split [[ST-012]].",
+          "text": "Paxos signs transactions with {{hsm|HSMs}}, which it says \"already support ML-DSA and can be extended to support other signature schemes as needed\"; Fordefi signs with {{mpc}}, where each scheme needs its own threshold protocol, and Paxos names {{fn-dsa|Falcon}} as the harder one to split [[ST-0012]].",
           "refs": [
-            "ST-012"
+            "ST-0012"
           ]
         },
         {
-          "text": "On-chain signing waits on each network: Paxos says it is preparing to support Bitcoin, Ethereum and Solana as each adopts post-quantum signatures, and that it will tell clients when to use new addresses on a network [[ST-012]].",
+          "text": "On-chain signing waits on each network: Paxos says it is preparing to support Bitcoin, Ethereum and Solana as each adopts post-quantum signatures, and that it will tell clients when to use new addresses on a network [[ST-0012]].",
           "refs": [
-            "ST-012"
+            "ST-0012"
           ]
         },
         {
-          "text": "Paxos treats today's 256-bit curves as likely affected and calls the larger P-384 and P-521 curves \"acceptable for now, as a temporary step\"; it ties the acceleration to the NSA's advisory of 2 Dec 2026 [[ST-012]].",
+          "text": "Paxos treats today's 256-bit curves as likely affected and calls the larger P-384 and P-521 curves \"acceptable for now, as a temporary step\"; it ties the acceleration to the NSA's advisory of 2 Dec 2026 [[ST-0012]].",
           "refs": [
-            "ST-012"
+            "ST-0012"
           ]
         },
         {
-          "text": "Paxos says most clients need to change nothing today, and that it will contact directly the clients whose own signing integrations must move [[ST-012]].",
+          "text": "Paxos says most clients need to change nothing today, and that it will contact directly the clients whose own signing integrations must move [[ST-0012]].",
           "refs": [
-            "ST-012"
+            "ST-0012"
           ]
         }
       ],
@@ -264,9 +264,9 @@
       },
       "details": [
         {
-          "text": "Chain context: Ripple's XRP Ledger roadmap (20 Apr 2026) integrates candidate post-quantum schemes alongside elliptic-curve signatures on Devnet, with {{ml-dsa}} proof-of-concept work on AlphaNet, targeting full transition no later than 2028 [[ST-007]].",
+          "text": "Chain context: Ripple's XRP Ledger roadmap (20 Apr 2026) integrates candidate post-quantum schemes alongside elliptic-curve signatures on Devnet, with {{ml-dsa}} proof-of-concept work on AlphaNet, targeting full transition no later than 2028 [[ST-0007]].",
           "refs": [
-            "ST-007"
+            "ST-0007"
           ]
         }
       ],
@@ -299,25 +299,25 @@
   ],
   "gaps": [
     {
-      "text": "Of the seven issuers listed, only Circle has published a post-quantum plan for its token [[ST-001]]; none of the others has said how the keys that mint, administer, freeze or redeem their token will migrate. Paxos comes closest, with a plan of 9 Dec 2026 for its own systems and \"the keys and signing processes that protect client assets\" by the first half of 2027, which names no token and no mint or freeze key [[ST-012]].",
+      "text": "Of the seven issuers listed, only Circle has published a post-quantum plan for its token [[ST-0001]]; none of the others has said how the keys that mint, administer, freeze or redeem their token will migrate. Paxos comes closest, with a plan of 9 Dec 2026 for its own systems and \"the keys and signing processes that protect client assets\" by the first half of 2027, which names no token and no mint or freeze key [[ST-0012]].",
       "refs": [
-        "ST-001",
-        "ST-012"
+        "ST-0001",
+        "ST-0012"
       ]
     },
     {
-      "text": "CCTP attestations are {{ecdsa}}-format signatures today and no post-quantum replacement scheme or date has been named [[ST-004]] [[ST-001]].",
+      "text": "CCTP attestations are {{ecdsa}}-format signatures today and no post-quantum replacement scheme or date has been named [[ST-0004]] [[ST-0001]].",
       "refs": [
-        "ST-004",
-        "ST-001"
+        "ST-0004",
+        "ST-0001"
       ]
     },
     {
-      "text": "Tokens issued on Ethereum [[CH-054]], TRON [[CH-040]] and other chains depend on each chain's own migration; Circle notes that each network needs its own path to post-quantum signatures [[ST-001]], and no issuer says what it will do on chains that have no post-quantum plan.",
+      "text": "Tokens issued on Ethereum [[CH-0054]], TRON [[CH-0040]] and other chains depend on each chain's own migration; Circle notes that each network needs its own path to post-quantum signatures [[ST-0001]], and no issuer says what it will do on chains that have no post-quantum plan.",
       "refs": [
-        "CH-054",
-        "CH-040",
-        "ST-001"
+        "CH-0054",
+        "CH-0040",
+        "ST-0001"
       ]
     }
   ],
@@ -327,9 +327,9 @@
       "refs": []
     },
     {
-      "text": "Circle plans contracts that accept classical and post-quantum signatures together, chain by chain; watch Circle's official channels for holder guidance rather than third-party messages, and never share a recovery phrase for an \"upgrade\" [[ST-001]].",
+      "text": "Circle plans contracts that accept classical and post-quantum signatures together, chain by chain; watch Circle's official channels for holder guidance rather than third-party messages, and never share a recovery phrase for an \"upgrade\" [[ST-0001]].",
       "refs": [
-        "ST-001"
+        "ST-0001"
       ]
     },
     {

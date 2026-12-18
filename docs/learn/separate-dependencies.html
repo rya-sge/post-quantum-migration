@@ -57,11 +57,11 @@ happened on the source chain. In many bridges that attestation is a set of signa
 
 <p>If those keys can be
 forged, the bridge can be told to release tokens that were never locked. A chain whose own accounts are post-quantum
-can still hold bridged tokens that depend on a classical committee <sup class="ref"><a href="#ref-BR-016" aria-label="Reference 1">[1]</a></sup>.</p>
+can still hold bridged tokens that depend on a classical committee <sup class="ref"><a href="#ref-BR-0016" aria-label="Reference 1">[1]</a></sup>.</p>
 
 <p>Issuers that move their own tokens across chains depend on a classical committee in the same way:
 Circle's cross-chain transfer attestations are signed with ECDSA today
-<sup class="ref"><a href="#ref-ST-004" aria-label="Reference 2">[2]</a></sup>. See the <a href="../bridges.html">bridges page</a>.</p>
+<sup class="ref"><a href="#ref-ST-0004" aria-label="Reference 2">[2]</a></sup>. See the <a href="../bridges.html">bridges page</a>.</p>
 
 <h2>Oracles</h2>
 
@@ -70,7 +70,7 @@ a report when enough valid signatures are present. A forged report can trigger l
 price.</p>
 
 <p>Oracle networks therefore need post-quantum signatures for their reports, and the contracts that read them must
-be able to verify those signatures <sup class="ref"><a href="#ref-OR-001" aria-label="Reference 3">[3]</a></sup>. See the <a href="../oracles.html">oracles page</a>.</p>
+be able to verify those signatures <sup class="ref"><a href="#ref-OR-0001" aria-label="Reference 3">[3]</a></sup>. See the <a href="../oracles.html">oracles page</a>.</p>
 
 <h2>Wallets</h2>
 
@@ -79,7 +79,7 @@ wallets must run them inside a <span class="term">secure element<button type="bu
 this large.</p>
 
 <p>Hardware wallets also have their own firmware signatures and their own encrypted channel to protect. Some
-vendors now ship devices described as quantum-ready <sup class="ref"><a href="#ref-HW-002" aria-label="Reference 4">[4]</a></sup>. See the
+vendors now ship devices described as quantum-ready <sup class="ref"><a href="#ref-HW-0002" aria-label="Reference 4">[4]</a></sup>. See the
 <a href="../hardware-wallets.html">hardware wallets</a> and <a href="../software-wallets.html">software wallets</a>
 pages.</p>
 
@@ -87,8 +87,8 @@ pages.</p>
 
 <p>Institutional custody often splits keys between several parties with <span class="term">MPC<button type="button" class="help" popovertarget="t-mpc-6" aria-label="What is MPC?">?</button><a class="help-link" href="../terms.html#mpc" aria-label="What is MPC?">?</a><span popover id="t-mpc-6" class="help-pop"><strong>MPC</strong>: Multi-party computation: several parties compute together on secrets without any of them seeing the others&#x27; inputs. <a href="../terms.html#mpc">More on MPC</a></span></span> or a <span class="term">TSS<button type="button" class="help" popovertarget="t-tss-7" aria-label="What is TSS?">?</button><a class="help-link" href="../terms.html#tss" aria-label="What is TSS?">?</a><span popover id="t-tss-7" class="help-pop"><strong>TSS</strong>: A threshold signature scheme: a signing key split among parties, a set number of whom must cooperate to sign. <a href="../terms.html#tss">More on TSS</a></span></span>, so that no single machine
 holds a whole key. Those protocols were designed for ECDSA and EdDSA; post-quantum threshold signing is a new research
-and engineering field, and the first results are a simulation by a regulated custodian <sup class="ref"><a href="#ref-CU-003" aria-label="Reference 5">[5]</a></sup> and an offer
-to select design partners <sup class="ref"><a href="#ref-CU-030" aria-label="Reference 6">[6]</a></sup>.</p>
+and engineering field, and the first results are a simulation by a regulated custodian <sup class="ref"><a href="#ref-CU-0003" aria-label="Reference 5">[5]</a></sup> and an offer
+to select design partners <sup class="ref"><a href="#ref-CU-0030" aria-label="Reference 6">[6]</a></sup>.</p>
 
 <p>Custody also relies on <span class="term">HSM<button type="button" class="help" popovertarget="t-hsm-8" aria-label="What is HSM?">?</button><a class="help-link" href="../terms.html#hsm" aria-label="What is HSM?">?</a><span popover id="t-hsm-8" class="help-pop"><strong>HSM</strong>: A hardware security module: a tamper-resistant device that stores keys and performs cryptographic operations. <a href="../terms.html#hsm">More on HSM</a></span></span> devices, which
 need firmware that supports the new algorithms. See the <a href="../custody.html">custody providers</a>,
@@ -102,11 +102,11 @@ Ethereum check a <span class="term">SNARK<button type="button" class="help" popo
 <p>On 6 December 2026 the Ethereum
 Foundation warned that "BN254 should now be treated as insecure, including against classical, non-quantum
 attackers", and that "rollups, bridges and applications using BN254 proofs, on any chain, should re-examine their
-defence in depth" <sup class="ref"><a href="#ref-BR-001" aria-label="Reference 7">[7]</a></sup>.</p>
+defence in depth" <sup class="ref"><a href="#ref-BR-0001" aria-label="Reference 7">[7]</a></sup>.</p>
 
 <p>A <span class="term">STARK<button type="button" class="help" popovertarget="t-stark-12" aria-label="What is STARK?">?</button><a class="help-link" href="../terms.html#stark" aria-label="What is STARK?">?</a><span popover id="t-stark-12" class="help-pop"><strong>STARK</strong>: A scalable transparent argument of knowledge: a proof system relying on hash functions only, considered post-quantum. <a href="../terms.html#stark">More on STARK</a></span></span> relies on hash
 functions instead and is considered post-quantum, but only if the chain verifies the STARK itself: many provers wrap
-the final proof in a BN254 SNARK for Ethereum <sup class="ref"><a href="#ref-RP-005" aria-label="Reference 8">[8]</a></sup>. See the <a href="../rollup-proofs.html">rollup proofs page</a>.</p>
+the final proof in a BN254 SNARK for Ethereum <sup class="ref"><a href="#ref-RP-0005" aria-label="Reference 8">[8]</a></sup>. See the <a href="../rollup-proofs.html">rollup proofs page</a>.</p>
 
 <h2>Reading across categories</h2>
 
@@ -118,14 +118,14 @@ The <a href="../gaps.html">gaps page</a> collects the links that have no publish
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
-<li id="ref-BR-016"><a href="https://crypto.news/can-a-quantum-safe-blockchain-still-depend-on-a-vulnerable-bridge/" target="_blank" rel="noopener noreferrer">Can a quantum-safe blockchain still depend on a vulnerable bridge?<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, crypto.news, <time datetime="2026-12">December 2026</time>, <span class="kind kind-media">media</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">BR-016</span></li>
-<li id="ref-ST-004"><a href="https://developers.circle.com/cctp/references/attestation-verification" target="_blank" rel="noopener noreferrer">CCTP attestation verification<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Circle Developer Docs, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">ST-004</span></li>
-<li id="ref-OR-001"><a href="https://chain.link/blog/post-quantum-security" target="_blank" rel="noopener noreferrer">Chainlink&#x27;s Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Chainlink, <time datetime="2026-12-07">7 December 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-10">10 December 2026</time> <span class="ref-id">OR-001</span></li>
-<li id="ref-HW-002"><a href="https://trezor.io/guides/trezor-devices/trezor-safe-7/the-first-quantum-ready-hardware-wallet" target="_blank" rel="noopener noreferrer">Trezor Safe 7: the first quantum-ready hardware wallet<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Trezor, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">HW-002</span></li>
-<li id="ref-CU-003"><a href="https://investors.bitgo.com/news/news-details/2026/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian/default.aspx" target="_blank" rel="noopener noreferrer">BitGo and Silence Laboratories Complete First Post-Quantum MPC Transaction Simulation by a Regulated Custodian<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, BitGo, <time datetime="2026-05-26">26 May 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-15">15 December 2026</time> <span class="ref-id">CU-003</span></li>
-<li id="ref-CU-030"><a href="https://silencelaboratories.com/blog/silence-laboratories-launches-first-quantum-safe-mpc-enterprise-wallet-infrastructure" target="_blank" rel="noopener noreferrer">Quantum-Safe MPC Enterprise Wallet Launch<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Silence Laboratories, <time datetime="2026-05-14">14 May 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-11">11 December 2026</time> <span class="ref-id">CU-030</span></li>
-<li id="ref-BR-001"><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener noreferrer">BN254 security warning<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Ethereum Foundation, <time datetime="2026-12-06">6 December 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">BR-001</span></li>
-<li id="ref-RP-005"><a href="https://forum.zknation.io/t/matter-labs-q1-2026-deliverables-report/972" target="_blank" rel="noopener noreferrer">Matter Labs Q1 2026 deliverables report<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Matter Labs (ZK Nation forum), <time datetime="2026-04-17">17 April 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">RP-005</span></li>
+<li id="ref-BR-0016"><a href="https://crypto.news/can-a-quantum-safe-blockchain-still-depend-on-a-vulnerable-bridge/" target="_blank" rel="noopener noreferrer">Can a quantum-safe blockchain still depend on a vulnerable bridge?<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, crypto.news, <time datetime="2026-12">December 2026</time>, <span class="kind kind-media">media</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">BR-0016</span></li>
+<li id="ref-ST-0004"><a href="https://developers.circle.com/cctp/references/attestation-verification" target="_blank" rel="noopener noreferrer">CCTP attestation verification<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Circle Developer Docs, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">ST-0004</span></li>
+<li id="ref-OR-0001"><a href="https://chain.link/blog/post-quantum-security" target="_blank" rel="noopener noreferrer">Chainlink&#x27;s Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Chainlink, <time datetime="2026-12-07">7 December 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-10">10 December 2026</time> <span class="ref-id">OR-0001</span></li>
+<li id="ref-HW-0002"><a href="https://trezor.io/guides/trezor-devices/trezor-safe-7/the-first-quantum-ready-hardware-wallet" target="_blank" rel="noopener noreferrer">Trezor Safe 7: the first quantum-ready hardware wallet<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Trezor, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">HW-0002</span></li>
+<li id="ref-CU-0003"><a href="https://investors.bitgo.com/news/news-details/2026/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian/default.aspx" target="_blank" rel="noopener noreferrer">BitGo and Silence Laboratories Complete First Post-Quantum MPC Transaction Simulation by a Regulated Custodian<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, BitGo, <time datetime="2026-05-26">26 May 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-15">15 December 2026</time> <span class="ref-id">CU-0003</span></li>
+<li id="ref-CU-0030"><a href="https://silencelaboratories.com/blog/silence-laboratories-launches-first-quantum-safe-mpc-enterprise-wallet-infrastructure" target="_blank" rel="noopener noreferrer">Quantum-Safe MPC Enterprise Wallet Launch<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Silence Laboratories, <time datetime="2026-05-14">14 May 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-11">11 December 2026</time> <span class="ref-id">CU-0030</span></li>
+<li id="ref-BR-0001"><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener noreferrer">BN254 security warning<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Ethereum Foundation, <time datetime="2026-12-06">6 December 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">BR-0001</span></li>
+<li id="ref-RP-0005"><a href="https://forum.zknation.io/t/matter-labs-q1-2026-deliverables-report/972" target="_blank" rel="noopener noreferrer">Matter Labs Q1 2026 deliverables report<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Matter Labs (ZK Nation forum), <time datetime="2026-04-17">17 April 2026</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">RP-0005</span></li>
 </ol>
 </section>
 </main>

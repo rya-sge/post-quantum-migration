@@ -59,7 +59,7 @@ class RollupStageTest(unittest.TestCase):
     def test_validator_wants_a_stage_on_every_row(self):
         category = json.loads((ROOT / "data/categories/rollup-proofs.json").read_text(encoding="utf-8"))
         del category["entries"][0]["rollup_stage"]
-        category["entries"][1]["rollup_stage"] = {"stage": 1, "label": "Full training wheels", "project": "x", "as_of": "2026-12-11", "refs": ["RP-031"]}
+        category["entries"][1]["rollup_stage"] = {"stage": 1, "label": "Full training wheels", "project": "x", "as_of": "2026-12-11", "refs": ["RP-0031"]}
         problems = sitedata._check_rollup_stages(category, "categories/rollup-proofs.json")
         self.assertEqual(len(problems), 2)
 

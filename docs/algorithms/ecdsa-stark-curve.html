@@ -45,8 +45,8 @@
 <h2 id="security-research">Security research</h2>
 <p>No published security result found (searched 2026-12-11).</p>
 <h2>In short</h2>
-<p>Starknet&#x27;s default account contracts sign with ECDSA over the STARK curve, an elliptic curve defined over Starknet&#x27;s 252-bit prime field <sup class="ref"><a href="#ref-AL-037" aria-label="Reference 1">[1]</a></sup>. Its security rests on the elliptic-curve discrete logarithm problem on that curve.</p>
-<p>Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-021" aria-label="Reference 2">[2]</a></sup>. Starknet&#x27;s proofs are hash-based, but accounts signing with this curve still have to migrate; account abstraction lets them change scheme.</p>
+<p>Starknet&#x27;s default account contracts sign with ECDSA over the STARK curve, an elliptic curve defined over Starknet&#x27;s 252-bit prime field <sup class="ref"><a href="#ref-AL-0037" aria-label="Reference 1">[1]</a></sup>. Its security rests on the elliptic-curve discrete logarithm problem on that curve.</p>
+<p>Shor&#x27;s algorithm on a large enough quantum computer recovers the private key from the public key <sup class="ref"><a href="#ref-AL-0021" aria-label="Reference 2">[2]</a></sup>. Starknet&#x27;s proofs are hash-based, but accounts signing with this curve still have to migrate; account abstraction lets them change scheme.</p>
 <h2 id="sizes">Sizes</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Notes on sizes of ECDSA (STARK curve)"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row" data-label="Parameter set or item">public key</th><td data-label="Size">one field element of about 252 bits (32 B)</td></tr><tr><th scope="row" data-label="Parameter set or item">signature</th><td data-label="Size">two field elements (r, s), 64 B</td></tr></tbody></table></div>
 <h2>Who uses it</h2>
@@ -60,8 +60,8 @@
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
-<li id="ref-AL-037"><a href="https://docs.starknet.io/learn/protocol/cryptography" target="_blank" rel="noopener noreferrer">Starknet documentation: cryptography (the STARK field and the STARK curve)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Starknet, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">AL-037</span></li>
-<li id="ref-AL-021"><a href="https://arxiv.org/abs/quant-ph/9508027" target="_blank" rel="noopener noreferrer">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (Shor)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, arXiv, <time datetime="1995">1995</time>, <span class="kind kind-paper">paper</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">AL-021</span></li>
+<li id="ref-AL-0037"><a href="https://docs.starknet.io/learn/protocol/cryptography" target="_blank" rel="noopener noreferrer">Starknet documentation: cryptography (the STARK field and the STARK curve)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Starknet, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">AL-0037</span></li>
+<li id="ref-AL-0021"><a href="https://arxiv.org/abs/quant-ph/9508027" target="_blank" rel="noopener noreferrer">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (Shor)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, arXiv, <time datetime="1995">1995</time>, <span class="kind kind-paper">paper</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">AL-0021</span></li>
 </ol>
 </section>
 </main>

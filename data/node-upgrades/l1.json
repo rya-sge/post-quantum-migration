@@ -3,13 +3,13 @@
     "chain": "canton",
     "client": "Splice",
     "version": "0.10.6",
-    "enables": "Makes {{ml-dsa|ML-DSA-65}} signing generally available for node, wallet and party signing keys on the Global Synchronizer TestNet. Turning it on is a separate step: the release notes say the next extraordinary logical synchronizer upgrade, once Super Validators have upgraded to this patch, enables ML-DSA-65 support, and nodes that have not upgraded by then halt until they do. The Canton Foundation's rollout plan of 8 Dec 2026 scheduled that TestNet activation for 15 Dec 2026, and no source published on or after that date confirms it took effect: the project's blog, its release notes, its news index, its X account and its own operations calendar all give the schedule rather than the event [[NL-019]] [[NL-020]] (searched 2026-12-17)",
+    "enables": "Makes {{ml-dsa|ML-DSA-65}} signing generally available for node, wallet and party signing keys on the Global Synchronizer TestNet. Turning it on is a separate step: the release notes say the next extraordinary logical synchronizer upgrade, once Super Validators have upgraded to this patch, enables ML-DSA-65 support, and nodes that have not upgraded by then halt until they do. The Canton Foundation's rollout plan of 8 Dec 2026 scheduled that TestNet activation for 15 Dec 2026, and no source published on or after that date confirms it took effect: the project's blog, its release notes, its news index, its X account and its own operations calendar all give the schedule rather than the event [[NL-0019]] [[NL-0020]] (searched 2026-12-17)",
     "network": "testnet",
     "date": "2026-12-15",
     "status": "released",
     "refs": [
-      "NL-019",
-      "NL-020"
+      "NL-0019",
+      "NL-0020"
     ]
   },
   {
@@ -21,23 +21,23 @@
     "date": "2026-12-08",
     "status": "released",
     "refs": [
-      "NL-018",
-      "NL-019"
+      "NL-0018",
+      "NL-0019"
     ]
   },
   {
     "chain": "zcash",
     "client": "Zebra",
     "version": "8.0.0",
-    "enables": "Activates NU8 at block 3,685,000, adding post-quantum transparent payments secured by the hash-based Bonsai signature scheme (ZIP 273, ZIP 274) and v7 transactions, and closing the Sapling pool to new value. The height is fixed and the date is the client's estimate of when the chain reaches it; on 17 Dec 2026 the mainnet chain stood at block 3,685,471, past that height, and Zcash announced the same day that the upgrade had successfully activated on Mainnet [[NL-021]]. ZIP 273 and ZIP 274 are both drafts, and ZIP 274 says an external audit of the scheme is in progress and that deployment depends on its outcome.",
+    "enables": "Activates NU8 at block 3,685,000, adding post-quantum transparent payments secured by the hash-based Bonsai signature scheme (ZIP 273, ZIP 274) and v7 transactions, and closing the Sapling pool to new value. The height is fixed and the date is the client's estimate of when the chain reaches it; on 17 Dec 2026 the mainnet chain stood at block 3,685,471, past that height, and Zcash announced the same day that the upgrade had successfully activated on Mainnet [[NL-0021]]. ZIP 273 and ZIP 274 are both drafts, and ZIP 274 says an external audit of the scheme is in progress and that deployment depends on its outcome.",
     "network": "mainnet",
     "date": "2026-12-17",
     "status": "activated",
     "refs": [
-      "NL-006",
-      "NL-007",
-      "NL-016",
-      "NL-021"
+      "NL-0006",
+      "NL-0007",
+      "NL-0016",
+      "NL-0021"
     ]
   },
   {
@@ -49,9 +49,9 @@
     "date": "2026-12-10",
     "status": "released",
     "refs": [
-      "NL-006",
-      "NL-007",
-      "NL-021"
+      "NL-0006",
+      "NL-0007",
+      "NL-0021"
     ]
   },
   {
@@ -63,8 +63,8 @@
     "date": "2026-12-08",
     "status": "activated",
     "refs": [
-      "NL-013",
-      "NL-014"
+      "NL-0013",
+      "NL-0014"
     ]
   },
   {
@@ -76,7 +76,7 @@
     "date": "2026-11-23",
     "status": "activated",
     "refs": [
-      "NL-001"
+      "NL-0001"
     ]
   },
   {
@@ -88,7 +88,7 @@
     "date": "2026-11-03",
     "status": "activated",
     "refs": [
-      "NL-001"
+      "NL-0001"
     ]
   },
   {
@@ -100,10 +100,10 @@
     "date": "2026-09-16",
     "status": "activated",
     "refs": [
-      "NL-008",
-      "NL-009",
-      "NL-010",
-      "NL-015"
+      "NL-0008",
+      "NL-0009",
+      "NL-0010",
+      "NL-0015"
     ]
   },
   {
@@ -115,7 +115,7 @@
     "date": "2026-09-24",
     "status": "activated",
     "refs": [
-      "NL-005"
+      "NL-0005"
     ]
   },
   {
@@ -127,9 +127,9 @@
     "date": "2026-06-30",
     "status": "released",
     "refs": [
-      "NL-011",
-      "NL-012",
-      "NL-017"
+      "NL-0011",
+      "NL-0012",
+      "NL-0017"
     ]
   },
   {
@@ -141,9 +141,9 @@
     "date": "2026-06-30",
     "status": "activated",
     "refs": [
-      "NL-002",
-      "NL-003",
-      "NL-004"
+      "NL-0002",
+      "NL-0003",
+      "NL-0004"
     ]
   }
 ]

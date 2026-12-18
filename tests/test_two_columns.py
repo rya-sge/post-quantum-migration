@@ -76,7 +76,7 @@ class TwoColumnTest(unittest.TestCase):
         self.assertIn({"category": "exchanges", "id": "coinbase"}, custody["see_also"])
         self.assertIn({"category": "custody", "id": "coinbase-custody"}, exchange["see_also"])
         # One fact, one row (#D45): CoreKMS stays in the custody row.
-        self.assertNotIn("CU-006", json.dumps(exchange))
+        self.assertNotIn("CU-0006", json.dumps(exchange))
 
     def test_fireblocks_rows_link_each_other(self):
         custody = next(e for e in self.cats["custody"]["entries"] if e["id"] == "fireblocks-trust")

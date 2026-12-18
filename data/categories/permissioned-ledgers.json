@@ -3,9 +3,9 @@
   "title": "Permissioned ledgers",
   "nav_line": "Ledgers run by approved operators, and what each has published so far.",
   "intro": [
-    "This page lists permissioned ledgers, where approved operators order and confirm transactions. In Besu's QBFT protocol, \"approved accounts, known as validators, validate transactions and blocks\" [[PL-003]].",
+    "This page lists permissioned ledgers, where approved operators order and confirm transactions. In Besu's QBFT protocol, \"approved accounts, known as validators, validate transactions and blocks\" [[PL-0003]].",
     "As on the Blockchains page, each row has two layers: the keys parties sign transactions with, and the keys of the nodes that order or confirm them. Each row rests on the project's own documentation, code and posts.",
-    "Not yet assessed, for further analysis later: Hyperledger Fabric, a permissioned distributed ledger platform [[PL-010]], and GoQuorum, which Consensys says is no longer actively maintained; its repository was archived on 5 June 2026 [[PL-011]]."
+    "Not yet assessed, for further analysis later: Hyperledger Fabric, a permissioned distributed ledger platform [[PL-0010]], and GoQuorum, which Consensys says is no longer actively maintained; its repository was archived on 5 June 2026 [[PL-0011]]."
   ],
   "legend_note": [
     "Two columns, as on the Blockchains page.",
@@ -31,22 +31,22 @@
       "layers": {
         "accounts": {
           "level": "research",
-          "text": "Besu's hegota-devnet-0 branch follows [[std:eip-8141]]'s leanSPHINCS verifier (pull request merged 11 Dec 2026, \"a devnet-only EIP change\") [[PL-004]]; the latest release is 26.11.3 (27 Nov 2026) [[PL-006]]. Today keys are secp256k1, or secp256r1 on a private network configured for it [[PL-002]]",
+          "text": "Besu's hegota-devnet-0 branch follows [[std:eip-8141]]'s leanSPHINCS verifier (pull request merged 11 Dec 2026, \"a devnet-only EIP change\") [[PL-0004]]; the latest release is 26.11.3 (27 Nov 2026) [[PL-0006]]. Today keys are secp256k1, or secp256r1 on a private network configured for it [[PL-0002]]",
           "short": "A devnet-only branch follows Ethereum's leanSPHINCS verifier proposal; today keys are secp256k1 or secp256r1.",
           "refs": [
-            "PL-004",
-            "PL-006",
-            "PL-002"
+            "PL-0004",
+            "PL-0006",
+            "PL-0002"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "QBFT {{validator|validators}} sign each block with their node key [[PL-003]], on the network's curve, secp256k1 or secp256r1 [[PL-002]]. Besu's code for Ethereum's post-quantum key registration of validators and builders ([[std:eip-8483]]) keeps the no-op request coordinator on proof-of-authority chains without the system contract addresses [[PL-005]]. No post-quantum plan for QBFT or IBFT 2.0 found (searched 2026-12-12)",
+          "text": "QBFT {{validator|validators}} sign each block with their node key [[PL-0003]], on the network's curve, secp256k1 or secp256r1 [[PL-0002]]. Besu's code for Ethereum's post-quantum key registration of validators and builders ([[std:eip-8483]]) keeps the no-op request coordinator on proof-of-authority chains without the system contract addresses [[PL-0005]]. No post-quantum plan for QBFT or IBFT 2.0 found (searched 2026-12-12)",
           "short": "QBFT validators sign blocks with secp256k1 or secp256r1 node keys; no post-quantum plan for QBFT or IBFT 2.0.",
           "refs": [
-            "PL-003",
-            "PL-002",
-            "PL-005"
+            "PL-0003",
+            "PL-0002",
+            "PL-0005"
           ]
         }
       },
@@ -60,27 +60,27 @@
       "params": "leanSPHINCS (devnet branch only)",
       "details": [
         {
-          "text": "Besu's documentation says it uses \"the Ethereum standard secp256k1 elliptic curve\" by default; a private network can set secp256r1 instead in its genesis file, an early access feature, and all nodes must use the same curve [[PL-002]]",
+          "text": "Besu's documentation says it uses \"the Ethereum standard secp256k1 elliptic curve\" by default; a private network can set secp256r1 instead in its genesis file, an early access feature, and all nodes must use the same curve [[PL-0002]]",
           "refs": [
-            "PL-002"
+            "PL-0002"
           ]
         },
         {
-          "text": "The leanSPHINCS change (11 Dec 2026) checks a 36-byte public key and a 5,646-byte signature, through the lean-pq library (0.23.0-beta.3, a beta release), on the hegota-devnet-0 branch [[PL-004]]",
+          "text": "The leanSPHINCS change (11 Dec 2026) checks a 36-byte public key and a 5,646-byte signature, through the lean-pq library (0.23.0-beta.3, a beta release), on the hegota-devnet-0 branch [[PL-0004]]",
           "refs": [
-            "PL-004"
+            "PL-0004"
           ]
         },
         {
-          "text": "The same branch adds Ethereum's post-quantum registration requests for {{validator|validators}} and builders ([[std:eip-8483]], 36-byte leanXMSS keys); proof-of-authority chains without the system contracts keep a no-op request coordinator [[PL-005]]",
+          "text": "The same branch adds Ethereum's post-quantum registration requests for {{validator|validators}} and builders ([[std:eip-8483]], 36-byte leanXMSS keys); proof-of-authority chains without the system contracts keep a no-op request coordinator [[PL-0005]]",
           "refs": [
-            "PL-005"
+            "PL-0005"
           ]
         },
         {
-          "text": "QBFT is \"the recommended enterprise-grade consensus protocol for private networks\"; a validator's node key can be kept in a hardware security module through a plugin [[PL-003]]",
+          "text": "QBFT is \"the recommended enterprise-grade consensus protocol for private networks\"; a validator's node key can be kept in a hardware security module through a plugin [[PL-0003]]",
           "refs": [
-            "PL-003"
+            "PL-0003"
           ]
         }
       ],
@@ -96,21 +96,21 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Open-source Corda 4.15 supports four signature schemes, RSA, {{ecdsa|ECDSA}} on secp256k1 and on P-256, and Ed25519 (the default), plus composite keys built from them [[PL-007]]; SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-009]], was removed in April 2024, from Corda 4.12 on [[PL-008]]. No post-quantum signing plan found (searched 2026-12-12)",
+          "text": "Open-source Corda 4.15 supports four signature schemes, RSA, {{ecdsa|ECDSA}} on secp256k1 and on P-256, and Ed25519 (the default), plus composite keys built from them [[PL-0007]]; SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-0009]], was removed in April 2024, from Corda 4.12 on [[PL-0008]]. No post-quantum signing plan found (searched 2026-12-12)",
           "short": "Corda 4.15 signs with RSA, ECDSA or Ed25519; experimental SPHINCS-256 removed from 4.12 on; no post-quantum plan.",
           "refs": [
-            "PL-007",
-            "PL-009",
-            "PL-008"
+            "PL-0007",
+            "PL-0009",
+            "PL-0008"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "Corda's Crypto object lists every signature scheme Corda supports: RSA, {{ecdsa|ECDSA}} on secp256k1 and P-256, Ed25519, and composite keys [[PL-007]]; the post-quantum algorithms were removed in April 2024 [[PL-008]]. No post-quantum plan for notary signatures found (searched 2026-12-12)",
+          "text": "Corda's Crypto object lists every signature scheme Corda supports: RSA, {{ecdsa|ECDSA}} on secp256k1 and P-256, Ed25519, and composite keys [[PL-0007]]; the post-quantum algorithms were removed in April 2024 [[PL-0008]]. No post-quantum plan for notary signatures found (searched 2026-12-12)",
           "short": "Corda supports RSA, ECDSA and Ed25519; post-quantum algorithms removed in April 2024; no post-quantum plan.",
           "refs": [
-            "PL-007",
-            "PL-008"
+            "PL-0007",
+            "PL-0008"
           ]
         }
       },
@@ -123,15 +123,15 @@
       ],
       "details": [
         {
-          "text": "Corda 4.3's list of cipher suites described SPHINCS-256 as experimental, \"a post-quantum secure algorithm that relies only on hash functions\", included \"as a hedge\" against a future quantum computer, and not usable for TLS [[PL-009]]",
+          "text": "Corda 4.3's list of cipher suites described SPHINCS-256 as experimental, \"a post-quantum secure algorithm that relies only on hash functions\", included \"as a hedge\" against a future quantum computer, and not usable for TLS [[PL-0009]]",
           "refs": [
-            "PL-009"
+            "PL-0009"
           ]
         },
         {
-          "text": "The April 2024 change moved Corda to the long-term-support version of the Bouncy Castle library and removed the post-quantum algorithms, which that version did not support [[PL-008]]",
+          "text": "The April 2024 change moved Corda to the long-term-support version of the Bouncy Castle library and removed the post-quantum algorithms, which that version did not support [[PL-0008]]",
           "refs": [
-            "PL-008"
+            "PL-0008"
           ]
         }
       ],
@@ -140,26 +140,26 @@
   ],
   "gaps": [
     {
-      "text": "No ledger here offers post-quantum signing for its consensus nodes: Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-003]] [[PL-002]], and Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-007]].",
+      "text": "No ledger here offers post-quantum signing for its consensus nodes: Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-0003]] [[PL-0002]], and Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-0007]].",
       "refs": [
-        "PL-003",
-        "PL-002",
-        "PL-007"
+        "PL-0003",
+        "PL-0002",
+        "PL-0007"
       ]
     },
     {
-      "text": "Corda removed SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-009]], in April 2024 [[PL-008]]; no post-quantum scheme has replaced it (searched 2026-12-12).",
+      "text": "Corda removed SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-0009]], in April 2024 [[PL-0008]]; no post-quantum scheme has replaced it (searched 2026-12-12).",
       "refs": [
-        "PL-009",
-        "PL-008"
+        "PL-0009",
+        "PL-0008"
       ]
     }
   ],
   "takeaways": [
     {
-      "text": "On a private Besu network, the genesis file sets the curve, secp256k1 or secp256r1, and all nodes must use the same one [[PL-002]]: check which one yours sets.",
+      "text": "On a private Besu network, the genesis file sets the curve, secp256k1 or secp256r1, and all nodes must use the same one [[PL-0002]]: check which one yours sets.",
       "refs": [
-        "PL-002"
+        "PL-0002"
       ]
     }
   ],

@@ -5,7 +5,7 @@
     "group": "post-quantum",
     "description": [
       "These schemes rest on problems over structured lattices: ML-KEM on module learning-with-errors (MLWE), ML-DSA on MLWE and a variant of module short-integer-solution (MSIS), and FN-DSA on short vectors in NTRU lattices. No practical classical or quantum attack is known on the standardised parameters.",
-      "In November 2026 Anthropic published a quantum quasi-polynomial-time algorithm for certain module-lattice problems; the cryptographers of the CIRG call its scale 'galactic' when applied to ML-KEM and ML-DSA, and Anthropic said it found no improvement in classical attacks on mainstream lattice cryptosystems [[TL-007]] [[TL-004]].",
+      "In November 2026 Anthropic published a quantum quasi-polynomial-time algorithm for certain module-lattice problems; the cryptographers of the CIRG call its scale 'galactic' when applied to ML-KEM and ML-DSA, and Anthropic said it found no improvement in classical attacks on mainstream lattice cryptosystems [[TL-0007]] [[TL-0004]].",
       "NIST standardised ML-KEM ([[std:fips-203]]) and ML-DSA ([[std:fips-204]]) in August 2024; FN-DSA ([[std:fips-206]]) is pending. Keys, ciphertexts and signatures are about 0.7 to 5 KB, against 32 to 64 bytes for elliptic curves, while computation stays fast."
     ]
   },
@@ -30,7 +30,7 @@
     "group": "post-quantum",
     "description": [
       "Proof systems such as STARKs commit to data with Merkle trees and check it with hash-based protocols (FRI and its successors), with no elliptic-curve or pairing assumption, so they are believed to resist quantum attacks. There is no standard.",
-      "Their proofs are tens to hundreds of kilobytes, against a few hundred bytes for pairing-based SNARKs, so many systems wrap the final proof in a pairing-based SNARK for cheap on-chain checks, and that wrapper is quantum-vulnerable; where it runs over BN254, the Ethereum Foundation said on 6 Dec 2026 to treat that curve as insecure even against classical attackers [[AL-032]]."
+      "Their proofs are tens to hundreds of kilobytes, against a few hundred bytes for pairing-based SNARKs, so many systems wrap the final proof in a pairing-based SNARK for cheap on-chain checks, and that wrapper is quantum-vulnerable; where it runs over BN254, the Ethereum Foundation said on 6 Dec 2026 to treat that curve as insecure even against classical attackers [[AL-0032]]."
     ]
   },
   {
@@ -58,7 +58,7 @@
     "description": [
       "Pairing-friendly curves such as BN254 and BLS12-381 carry BLS signatures, which aggregate many signatures into one, and pairing-based proof systems and commitments (Groth16, PLONK with KZG). They rest on discrete logarithms in the curve groups, which Shor's algorithm solves.",
       "A quantum attacker could then forge BLS signatures and, by recovering the setup secret from the public parameters, forge proofs and commitment openings.",
-      "For BN254, the extended tower number field sieve lowered the classical estimate to about 100 bits [[AL-031]] [[AL-045]]. On 6 Dec 2026 the Ethereum Foundation said BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\", without giving a reason or a cost estimate [[AL-032]]."
+      "For BN254, the extended tower number field sieve lowered the classical estimate to about 100 bits [[AL-0031]] [[AL-0045]]. On 6 Dec 2026 the Ethereum Foundation said BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\", without giving a reason or a cost estimate [[AL-0032]]."
     ]
   },
   {

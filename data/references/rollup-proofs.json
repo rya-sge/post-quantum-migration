@@ -1,6 +1,6 @@
 [
   {
-    "id": "RP-001",
+    "id": "RP-0001",
     "title": "BN254 security warning",
     "publisher": "Ethereum Foundation",
     "date": "2026-12-06",
@@ -9,7 +9,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-002",
+    "id": "RP-0002",
     "title": "SHARP",
     "publisher": "Starknet documentation",
     "date": "",
@@ -18,7 +18,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-003",
+    "id": "RP-0003",
     "title": "The architecture advantage: Starknet's quantum-readiness roadmap",
     "publisher": "StarkWare",
     "date": "2026-06-30",
@@ -27,7 +27,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-004",
+    "id": "RP-0004",
     "title": "Starknet L1 testnet in 45 days (on X)",
     "publisher": "Eli Ben-Sasson (@EliBenSasson), StarkWare",
     "date": "2026-12-03",
@@ -36,7 +36,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-005",
+    "id": "RP-0005",
     "title": "Matter Labs Q1 2026 deliverables report",
     "publisher": "Matter Labs (ZK Nation forum)",
     "date": "2026-04-17",
@@ -45,7 +45,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-006",
+    "id": "RP-0006",
     "title": "Airbender overview",
     "publisher": "ZKsync documentation",
     "date": "",
@@ -54,7 +54,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-007",
+    "id": "RP-0007",
     "title": "ZKsyncOSVerifierPlonk.sol (era-contracts L1 verifier): BN254 pairing precompile call",
     "publisher": "Matter Labs (GitHub)",
     "date": "2026-12-09",
@@ -63,7 +63,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-008",
+    "id": "RP-0008",
     "title": "Beyond BN254: Airbender Prime",
     "publisher": "ZKsync",
     "date": "2026-12-08",
@@ -72,7 +72,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-009",
+    "id": "RP-0009",
     "title": "Airbender Prime: two proofs on every batch (on X)",
     "publisher": "ZKsync (@zksync)",
     "date": "2026-12-07",
@@ -81,7 +81,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-010",
+    "id": "RP-0010",
     "title": "Polygon post-quantum readiness",
     "publisher": "Polygon",
     "date": "2026-12-03",
@@ -90,7 +90,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-011",
+    "id": "RP-0011",
     "title": "Polygon zkEVM",
     "publisher": "Polygon",
     "date": "",
@@ -99,7 +99,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-012",
+    "id": "RP-0012",
     "title": "FflonkVerifier_12.sol",
     "publisher": "Polygon (GitHub)",
     "date": "",
@@ -108,7 +108,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-013",
+    "id": "RP-0013",
     "title": "scroll-sc-tools",
     "publisher": "Scroll (GitHub)",
     "date": "",
@@ -117,7 +117,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-014",
+    "id": "RP-0014",
     "title": "OpenVM SDK",
     "publisher": "OpenVM documentation",
     "date": "",
@@ -126,7 +126,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-015",
+    "id": "RP-0015",
     "title": "PlonkVerifierFull.sol",
     "publisher": "Consensys (GitHub)",
     "date": "",
@@ -135,7 +135,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-016",
+    "id": "RP-0016",
     "title": "Response to the BN254 guidance (on X)",
     "publisher": "Linea (@LineaBuild)",
     "date": "2026-12-06",
@@ -144,7 +144,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-017",
+    "id": "RP-0017",
     "title": "Linea is moving to RISC-V (on X)",
     "publisher": "Linea (@LineaBuild)",
     "date": "2026-03-29",
@@ -153,7 +153,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-018",
+    "id": "RP-0018",
     "title": "Proving system",
     "publisher": "Taiko documentation",
     "date": "",
@@ -162,7 +162,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-019",
+    "id": "RP-0019",
     "title": "taiko-mono Risc0Verifier.sol: calls the RISC Zero Groth16 verifier",
     "publisher": "Taiko (GitHub)",
     "date": "",
@@ -171,7 +171,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-020",
+    "id": "RP-0020",
     "title": "Groth16Verifier.sol v6.0.0",
     "publisher": "Succinct (GitHub)",
     "date": "",
@@ -180,7 +180,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-021",
+    "id": "RP-0021",
     "title": "Security model",
     "publisher": "RISC Zero documentation",
     "date": "",
@@ -189,7 +189,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-022",
+    "id": "RP-0022",
     "title": "Post-quantum Aztec",
     "publisher": "Aztec",
     "date": "2026-10-15",
@@ -198,7 +198,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-023",
+    "id": "RP-0023",
     "title": "Accelerating Post-Quantum Aztec",
     "publisher": "Aztec",
     "date": "2026-12-03",
@@ -207,7 +207,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-024",
+    "id": "RP-0024",
     "title": "Post-Quantum Aztec Running Internally",
     "publisher": "Aztec",
     "date": "2026-12-07",
@@ -216,7 +216,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-025",
+    "id": "RP-0025",
     "title": "Preparing Arbitrum for Post-Quantum Cryptography",
     "publisher": "Offchain Labs",
     "date": "2026-12-04",
@@ -225,7 +225,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-026",
+    "id": "RP-0026",
     "title": "OneStepProverHostIo.sol",
     "publisher": "Offchain Labs (GitHub)",
     "date": "",
@@ -234,7 +234,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-027",
+    "id": "RP-0027",
     "title": "A post-quantum roadmap for the Superchain",
     "publisher": "Optimism",
     "date": "2026-01-14",
@@ -243,7 +243,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-028",
+    "id": "RP-0028",
     "title": "Fault proof specification",
     "publisher": "Optimism",
     "date": "",
@@ -252,7 +252,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-029",
+    "id": "RP-0029",
     "title": "PreimageOracle.sol",
     "publisher": "Optimism (GitHub)",
     "date": "",
@@ -261,7 +261,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-030",
+    "id": "RP-0030",
     "title": "Post-quantum roadmap",
     "publisher": "Base",
     "date": "2026-12-04",
@@ -270,7 +270,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "RP-031",
+    "id": "RP-0031",
     "title": "Layer 2s: summary (Stages column)",
     "publisher": "ETHBEAT (formerly L2BEAT)",
     "date": "",
@@ -279,7 +279,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "RP-032",
+    "id": "RP-0032",
     "title": "The Stages Framework",
     "publisher": "ETHBEAT (formerly L2BEAT)",
     "date": "2025-07-23",
@@ -288,7 +288,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "RP-033",
+    "id": "RP-0033",
     "title": "Deneb: polynomial commitments (the KZG specification linked from EIP-4844)",
     "publisher": "Ethereum consensus-specs",
     "date": "",
@@ -297,7 +297,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "RP-034",
+    "id": "RP-0034",
     "title": "Where Taiko depends on BN254 (on X)",
     "publisher": "Taiko (@taikoxyz)",
     "date": "2026-12-07",
@@ -306,7 +306,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "RP-035",
+    "id": "RP-0035",
     "title": "SHARP: S-two proves all but the recursion roots, which Stone proves; the last proof goes to the Solidity verifier",
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
@@ -315,7 +315,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-036",
+    "id": "RP-0036",
     "title": "State: the state commitment's Merkle-Patricia tries use the Pedersen hash",
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
@@ -324,7 +324,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-037",
+    "id": "RP-0037",
     "title": "Version notes, v0.14.1: compiled class hashes computed with Blake2s instead of Poseidon",
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
@@ -333,7 +333,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-038",
+    "id": "RP-0038",
     "title": "SHARP: the on-chain GpsStatementVerifier, upgradeable through Proxy and CallProxy contracts",
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
@@ -342,25 +342,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "RP-040",
-    "title": "VEIL: Adding Zero-Knowledge to Hash-based Proof Systems (\"A Post Quantum SP1\": VEIL will replace the Groth16 wrapper with a hash-based one once integrated; prototype in the SP1 repository)",
-    "publisher": "Succinct",
-    "date": "2026-05-01",
-    "url": "https://blog.succinct.xyz/veil/",
-    "kind": "official",
-    "accessed": "2026-12-17"
-  },
-  {
-    "id": "RP-041",
-    "title": "SP1 Hypercube Is Now Live on Mainnet (\"the first general-purpose hash-based zkVM to eliminate reliance on proximity gap conjectures\")",
-    "publisher": "Succinct",
-    "date": "2026-02-19",
-    "url": "https://blog.succinct.xyz/sp1-hypercube-is-now-live-on-mainnet/",
-    "kind": "official",
-    "accessed": "2026-12-17"
-  },
-  {
-    "id": "RP-039",
+    "id": "RP-0039",
     "title": "Accelerating the Post-Quantum Roadmap for OP Stack Chains",
     "publisher": "Optimism (Karl Floersch)",
     "date": "2026-12-16",
@@ -369,7 +351,25 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "RP-042",
+    "id": "RP-0040",
+    "title": "VEIL: Adding Zero-Knowledge to Hash-based Proof Systems (\"A Post Quantum SP1\": VEIL will replace the Groth16 wrapper with a hash-based one once integrated; prototype in the SP1 repository)",
+    "publisher": "Succinct",
+    "date": "2026-05-01",
+    "url": "https://blog.succinct.xyz/veil/",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "RP-0041",
+    "title": "SP1 Hypercube Is Now Live on Mainnet (\"the first general-purpose hash-based zkVM to eliminate reliance on proximity gap conjectures\")",
+    "publisher": "Succinct",
+    "date": "2026-02-19",
+    "url": "https://blog.succinct.xyz/sp1-hypercube-is-now-live-on-mainnet/",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "RP-0042",
     "title": "SP1 and the BN254 advisory: \"We are upgrading both with short-term solutions as we move towards complete post-quantum security in 2027\" (on X)",
     "publisher": "Succinct (@SuccinctLabs)",
     "date": "2026-12-08",
@@ -378,7 +378,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-043",
+    "id": "RP-0043",
     "title": "feat(gnark): migrate groth16 and PLONK from bn254 to bls12-381 (pull request 3086, open, \"Still a work in progress\")",
     "publisher": "Succinct (GitHub)",
     "date": "2026-12-07",
@@ -387,7 +387,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-044",
+    "id": "RP-0044",
     "title": "A new trusted setup ceremony as SP1's Groth16 and PLONK wrappers move from BN254 to BLS12-381: Phase 1 starts 16 Dec 2026 (on X)",
     "publisher": "Succinct (@SuccinctLabs)",
     "date": "2026-12-14",
@@ -396,7 +396,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-045",
+    "id": "RP-0045",
     "title": "SP1 security model: \"SP1 utilizes Gnark's implementation of Groth16 or PLONK over the BN254 curve\"",
     "publisher": "Succinct (SP1 documentation)",
     "date": "",
@@ -405,7 +405,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-046",
+    "id": "RP-0046",
     "title": "sp1-contracts v6.1.0: Groth16Verifier.sol and PlonkVerifier.sol ship side by side, both over BN254 (PlonkVerifier.sol sets P_MOD to the BN254 base field modulus)",
     "publisher": "Succinct (GitHub)",
     "date": "",
@@ -414,7 +414,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-047",
+    "id": "RP-0047",
     "title": "RISC Zero's generated Solidity verifier is a Groth16 over BN254 (scalar field r equals the BN254 scalar modulus)",
     "publisher": "RISC Zero (GitHub)",
     "date": "",
@@ -423,7 +423,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-048",
+    "id": "RP-0048",
     "title": "Euclid upgrade: \"In the Euclid upgrade we are deprecating our halo2 circuits in favor of a new prover built on top of OpenVM\"",
     "publisher": "Scroll (documentation)",
     "date": "",
@@ -432,7 +432,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-049",
+    "id": "RP-0049",
     "title": "zkvm-prover chunk circuit: an OpenVM FRI configuration (log_blowup 1, 100 queries); the aggregated proof is \"carried by babybear fields\"",
     "publisher": "Scroll (GitHub)",
     "date": "",
@@ -441,7 +441,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-050",
+    "id": "RP-0050",
     "title": "aztec-packages at the 15 Dec 2026 commit: no post-quantum implementation in any source file, eight days after the internal-testnet announcement",
     "publisher": "Aztec (GitHub)",
     "date": "2026-12-15",
@@ -450,7 +450,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-051",
+    "id": "RP-0051",
     "title": "RollupCore.sol: the epoch proof verifier is `immutable`, set once in the constructor, with no setter — replacing it needs a new Rollup adopted through governance",
     "publisher": "Aztec (GitHub)",
     "date": "",
@@ -459,7 +459,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "RP-052",
+    "id": "RP-0052",
     "title": "Arbitrum Roadmap for Post-Quantum and AI-Resistant Security in 2027",
     "publisher": "Offchain Labs (Daniel Lumi, Santiago Semino)",
     "date": "2026-12-17",
@@ -468,7 +468,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "RP-053",
+    "id": "RP-0053",
     "title": "\"SP1's path to purely hash-based proving\", an X article by Ron Rothblum (@ronrothblum) posted by Succinct: \"With VEIL replacing the wrap, a hash-based memory argument and standard hashes throughout, SP1 will be purely hash-based without any reliance on elliptic curves\"",
     "publisher": "Succinct (@SuccinctLabs)",
     "date": "2026-12-18",

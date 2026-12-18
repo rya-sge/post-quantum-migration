@@ -1,6 +1,6 @@
 [
   {
-    "id": "AL-001",
+    "id": "AL-0001",
     "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
     "publisher": "NIST",
     "date": "2024-08-13",
@@ -9,7 +9,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-002",
+    "id": "AL-0002",
     "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
     "publisher": "NIST",
     "date": "2024-08-13",
@@ -18,7 +18,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-003",
+    "id": "AL-0003",
     "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
     "publisher": "NIST",
     "date": "2024-08-13",
@@ -27,7 +27,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-004",
+    "id": "AL-0004",
     "title": "The SPHINCS+ Signature Framework (Bernstein, Hülsing, Kölbl et al.), ACM CCS 2019, IACR ePrint 2019/1086",
     "publisher": "Bernstein et al.",
     "date": "2019-09-23",
@@ -42,7 +42,7 @@
     ]
   },
   {
-    "id": "AL-005",
+    "id": "AL-0005",
     "title": "A fast quantum mechanical algorithm for database search (Grover)",
     "publisher": "arXiv",
     "date": "1996",
@@ -51,7 +51,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-006",
+    "id": "AL-0006",
     "title": "Falcon: Fast-Fourier Lattice-based Compact Signatures over NTRU (specification v1.2)",
     "publisher": "Falcon team (Fouque et al.)",
     "date": "2020-10-01",
@@ -60,7 +60,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-007",
+    "id": "AL-0007",
     "title": "Post-Quantum Cryptography project",
     "publisher": "NIST",
     "date": "",
@@ -69,7 +69,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-008",
+    "id": "AL-0008",
     "title": "NIST IR 8545: Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process",
     "publisher": "NIST",
     "date": "2025-03",
@@ -78,7 +78,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-009",
+    "id": "AL-0009",
     "title": "HQC (Hamming Quasi-Cyclic): specification and sizes",
     "publisher": "HQC team",
     "date": "",
@@ -87,7 +87,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-010",
+    "id": "AL-0010",
     "title": "RFC 8391: XMSS: eXtended Merkle Signature Scheme",
     "publisher": "IRTF (RFC Editor)",
     "date": "2018-05",
@@ -96,7 +96,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-011",
+    "id": "AL-0011",
     "title": "SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes",
     "publisher": "NIST",
     "date": "2020-10",
@@ -105,7 +105,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-012",
+    "id": "AL-0012",
     "title": "Ethereum post-quantum (EF Post-Quantum team)",
     "publisher": "Ethereum Foundation",
     "date": "",
@@ -114,7 +114,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-013",
+    "id": "AL-0013",
     "title": "RFC 8554: Leighton-Micali Hash-Based Signatures",
     "publisher": "IRTF (RFC Editor)",
     "date": "2019-04",
@@ -123,7 +123,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-014",
+    "id": "AL-0014",
     "title": "Hash-Based Signature Schemes for Bitcoin (Kudinov, Nick), IACR ePrint 2025/2203",
     "publisher": "Blockstream Research",
     "date": "2025-12-05",
@@ -132,7 +132,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-015",
+    "id": "AL-0015",
     "title": "Design for a Bitcoin cryptography upgrade",
     "publisher": "Delving Bitcoin (Bitcoin developers)",
     "date": "2026-12-07",
@@ -141,7 +141,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-016",
+    "id": "AL-0016",
     "title": "Scalable, transparent, and post-quantum secure computational integrity (STARK), IACR ePrint 2018/046",
     "publisher": "Ben-Sasson, Bentov, Horesh, Riabzev",
     "date": "2018",
@@ -150,7 +150,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-017",
+    "id": "AL-0017",
     "title": "TFHE: Fast Fully Homomorphic Encryption over the Torus (Chillotti, Gama, Georgieva, Izabachène), Journal of Cryptology 33(1), 2020, IACR ePrint 2018/421",
     "publisher": "Chillotti, Gama, Georgieva, Izabachène",
     "date": "2018",
@@ -165,7 +165,7 @@
     ]
   },
   {
-    "id": "AL-018",
+    "id": "AL-0018",
     "title": "TFHE-rs documentation",
     "publisher": "Zama",
     "date": "",
@@ -174,7 +174,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-019",
+    "id": "AL-0019",
     "title": "SEC 2: Recommended Elliptic Curve Domain Parameters, version 2.0",
     "publisher": "Standards for Efficient Cryptography Group",
     "date": "2010-01-27",
@@ -183,7 +183,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-020",
+    "id": "AL-0020",
     "title": "FIPS 186-5: Digital Signature Standard (DSS)",
     "publisher": "NIST",
     "date": "2023-02-03",
@@ -192,7 +192,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-021",
+    "id": "AL-0021",
     "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (Shor)",
     "publisher": "arXiv",
     "date": "1995",
@@ -201,7 +201,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-022",
+    "id": "AL-0022",
     "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (Babbush et al.), arXiv 2603.28846 (v1 30 Mar 2026; v2 15 Apr 2026); zero-knowledge proof and code on Zenodo",
     "publisher": "Google Quantum AI et al.",
     "date": "2026-03-30",
@@ -216,7 +216,7 @@
     ]
   },
   {
-    "id": "AL-023",
+    "id": "AL-0023",
     "title": "SP 800-186: Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
     "publisher": "NIST",
     "date": "2023-02",
@@ -225,7 +225,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-024",
+    "id": "AL-0024",
     "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
     "publisher": "NIST",
     "date": "2026-10-27",
@@ -234,7 +234,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-025",
+    "id": "AL-0025",
     "title": "RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)",
     "publisher": "IRTF (RFC Editor)",
     "date": "2017-01",
@@ -243,7 +243,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-026",
+    "id": "AL-0026",
     "title": "BIP-340: Schnorr Signatures for secp256k1",
     "publisher": "Bitcoin BIPs repository",
     "date": "2020-01-19",
@@ -252,7 +252,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-027",
+    "id": "AL-0027",
     "title": "BLS Signatures (draft-irtf-cfrg-bls-signature-07)",
     "publisher": "IRTF CFRG",
     "date": "2026-07-06",
@@ -261,7 +261,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-028",
+    "id": "AL-0028",
     "title": "Pairing-Friendly Curves (draft-irtf-cfrg-pairing-friendly-curves)",
     "publisher": "IRTF CFRG",
     "date": "",
@@ -270,7 +270,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-029",
+    "id": "AL-0029",
     "title": "EIP-196: Precompiled contracts for addition and scalar multiplication on the elliptic curve alt_bn128",
     "publisher": "Ethereum Improvement Proposals",
     "date": "2017-02-02",
@@ -279,7 +279,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-030",
+    "id": "AL-0030",
     "title": "EIP-197: Precompiled contracts for optimal ate pairing check on the elliptic curve alt_bn128",
     "publisher": "Ethereum Improvement Proposals",
     "date": "2017-02-06",
@@ -288,7 +288,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-031",
+    "id": "AL-0031",
     "title": "Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case (Kim, Barbulescu), CRYPTO 2016, IACR ePrint 2015/1027",
     "publisher": "Kim, Barbulescu",
     "date": "2016",
@@ -307,7 +307,7 @@
     ]
   },
   {
-    "id": "AL-032",
+    "id": "AL-0032",
     "title": "BN254 security warning",
     "publisher": "Ethereum Foundation",
     "date": "2026-12-06",
@@ -316,7 +316,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-033",
+    "id": "AL-0033",
     "title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2",
     "publisher": "IETF (RFC Editor)",
     "date": "2016-11",
@@ -325,7 +325,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-034",
+    "id": "AL-0034",
     "title": "schnorrkel: Schnorr VRFs and signatures on the Ristretto group (sr25519)",
     "publisher": "Web3 Foundation",
     "date": "",
@@ -334,7 +334,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-035",
+    "id": "AL-0035",
     "title": "The Ristretto group",
     "publisher": "Ristretto authors",
     "date": "",
@@ -343,7 +343,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-036",
+    "id": "AL-0036",
     "title": "Zexe: Enabling Decentralized Private Computation (Bowe, Chiesa, Green et al.), IEEE S&P 2020, IACR ePrint 2018/962",
     "publisher": "Bowe, Chiesa, Green, Miers, Mishra, Wu",
     "date": "2018",
@@ -358,7 +358,7 @@
     ]
   },
   {
-    "id": "AL-037",
+    "id": "AL-0037",
     "title": "Starknet documentation: cryptography (the STARK field and the STARK curve)",
     "publisher": "Starknet",
     "date": "",
@@ -367,7 +367,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-038",
+    "id": "AL-0038",
     "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
     "publisher": "IETF (Kwiatkowski, Kampanakis, Westerbaan, Stebila)",
     "date": "2026-08",
@@ -376,7 +376,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-039",
+    "id": "AL-0039",
     "title": "State of the post-quantum Internet in 2025",
     "publisher": "Cloudflare",
     "date": "2025-10-28",
@@ -385,7 +385,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-041",
+    "id": "AL-0041",
     "title": "PQAI #2: cryptographic war mode",
     "publisher": "Ethereum Foundation",
     "date": "2026-12-08",
@@ -394,7 +394,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-042",
+    "id": "AL-0042",
     "title": "Solana's post-quantum path in the AI era",
     "publisher": "Anza",
     "date": "2026-12-03",
@@ -403,7 +403,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-043",
+    "id": "AL-0043",
     "title": "Scribe: Schnorr signature scheme specification (docs/Schnorr.md)",
     "publisher": "Chronicle Protocol",
     "date": "",
@@ -412,7 +412,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-044",
+    "id": "AL-0044",
     "title": "Avalanche Warp Messaging overview",
     "publisher": "Avalanche (Ava Labs)",
     "date": "",
@@ -421,7 +421,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-045",
+    "id": "AL-0045",
     "title": "Updating key size estimations for pairings (Barbulescu, Duquesne), Journal of Cryptology 32(4), 2019, IACR ePrint 2017/334",
     "publisher": "Barbulescu, Duquesne",
     "date": "2017",
@@ -440,7 +440,7 @@
     ]
   },
   {
-    "id": "AL-046",
+    "id": "AL-0046",
     "title": "Loopring 3.6 design and circuit audit report, Issue A: the BN254 curve provides insufficient security",
     "publisher": "Least Authority",
     "date": "",
@@ -449,7 +449,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-047",
+    "id": "AL-0047",
     "title": "Aleo documentation: accounts",
     "publisher": "Aleo",
     "date": "",
@@ -458,7 +458,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "AL-048",
+    "id": "AL-0048",
     "title": "Quantum resource estimates for computing elliptic curve discrete logarithms (Roetteler, Naehrig, Svore, Lauter), arXiv 1706.06752",
     "publisher": "Microsoft Research (arXiv)",
     "date": "2017-06-21",
@@ -467,7 +467,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-049",
+    "id": "AL-0049",
     "title": "ECDSA.Fail: Open Autoresearch for Optimizing Elliptic-Curve Point Addition in Shor's Algorithm (Long et al.), arXiv 2609.09582",
     "publisher": "arXiv",
     "date": "2026-09-09",
@@ -476,7 +476,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-050",
+    "id": "AL-0050",
     "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Gidney, Ekerå), arXiv 1905.09749",
     "publisher": "arXiv",
     "date": "2019-05-23",
@@ -485,7 +485,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-051",
+    "id": "AL-0051",
     "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits (Gidney), arXiv 2505.15917",
     "publisher": "arXiv",
     "date": "2025-05-21",
@@ -494,7 +494,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-052",
+    "id": "AL-0052",
     "title": "ed25519-unsafe-libs: Double Public Key Signing Function Oracle Attack on Ed25519",
     "publisher": "Mysten Labs",
     "date": "2023-05-04",
@@ -503,7 +503,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-053",
+    "id": "AL-0053",
     "title": "Grafting Trees: a Fault Attack against the SPHINCS framework (Castelnovi, Martinelli, Prest), PQCrypto 2018, author's copy",
     "publisher": "Thales (T. Prest)",
     "date": "2018",
@@ -512,7 +512,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-054",
+    "id": "AL-0054",
     "title": "Breaking Category Five SPHINCS+ with SHA-256 (Perlner, Kelsey, Cooper), PQCrypto 2022",
     "publisher": "NIST",
     "date": "2022-09-28",
@@ -521,7 +521,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-055",
+    "id": "AL-0055",
     "title": "The Quantum Resistant Ledger, go-qrllib Library, Code Review: Final Comprehensive Report with Fix Review",
     "publisher": "Trail of Bits",
     "date": "2026-07",
@@ -530,7 +530,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-056",
+    "id": "AL-0056",
     "title": "On Reed-Solomon Proximity Gaps Conjectures (Crites, Stewart), CRYPTO 2026, IACR ePrint 2025/2046",
     "publisher": "Crites, Stewart (Web3 Foundation)",
     "date": "2025-12-19",
@@ -545,7 +545,7 @@
     ]
   },
   {
-    "id": "AL-057",
+    "id": "AL-0057",
     "title": "Counterexamples to Beyond-Johnson Proximity Gaps over Binary Fields (Dao, Kominers, Thaler, Zheng), IACR ePrint 2026/2424",
     "publisher": "Dao, Kominers, Thaler, Zheng",
     "date": "2026-11-02",
@@ -554,7 +554,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-058",
+    "id": "AL-0058",
     "title": "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations (Bernstein et al.), TCHES 2025",
     "publisher": "KyberSlash authors",
     "date": "2025-01-15",
@@ -563,7 +563,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-059",
+    "id": "AL-0059",
     "title": "CVE-2024-37880: timing side channel in the Kyber reference implementation compiled by Clang (Clangover)",
     "publisher": "NIST NVD",
     "date": "2024-06-10",
@@ -572,7 +572,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-060",
+    "id": "AL-0060",
     "title": "clangover: proof of concept for the Clang-introduced branch in ML-KEM",
     "publisher": "Antoon Purnal (PQShield)",
     "date": "2024-06",
@@ -581,7 +581,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-061",
+    "id": "AL-0061",
     "title": "The Hidden Risk of Side-Channel Attacks on Post Quantum Cryptography",
     "publisher": "Ledger Donjon",
     "date": "2026-04-29",
@@ -590,7 +590,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-062",
+    "id": "AL-0062",
     "title": "Single-Trace Side-Channel Attacks on CRYSTALS-Dilithium: Myth or Reality? (Wang, Ngo, Gärtner, Dubrova), NIST Fifth PQC Standardization Conference",
     "publisher": "KTH (NIST conference paper)",
     "date": "2024-04",
@@ -599,7 +599,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-063",
+    "id": "AL-0063",
     "title": "FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks (Karabulut, Aysu), NIST presentation",
     "publisher": "NC State (NIST CSRC)",
     "date": "2022-11-29",
@@ -608,7 +608,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-064",
+    "id": "AL-0064",
     "title": "FIPS 206: FN-DSA (Falcon), status update (Perlner), Sixth PQC Standardization Conference",
     "publisher": "NIST",
     "date": "2025-09-25",
@@ -617,7 +617,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-065",
+    "id": "AL-0065",
     "title": "When Masking Multiplication Isn't Enough: Exploiting Floating-Point Leakage in Falcon's Pre-Image Computation (Chen, Ching, Chen, Yang), TCHES 2026, authors' copy",
     "publisher": "Academia Sinica",
     "date": "2026",
@@ -626,7 +626,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-066",
+    "id": "AL-0066",
     "title": "Don't Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE (Guo, Hlauschek, Johansson, Lahr, Nilsson, Schröder), TCHES 2022",
     "publisher": "Lund University (repository record)",
     "date": "2022",
@@ -635,7 +635,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-067",
+    "id": "AL-0067",
     "title": "Divide and Surrender: Exploiting Variable Division Instruction Timing in HQC Key Recovery Attacks (Schröder, Gast, Guo), USENIX Security 2024",
     "publisher": "USENIX",
     "date": "2024-08",
@@ -644,7 +644,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-068",
+    "id": "AL-0068",
     "title": "CVE-2025-48946: liboqs, theoretical design flaw in HQC",
     "publisher": "NIST NVD",
     "date": "2025-05-30",
@@ -653,7 +653,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-069",
+    "id": "AL-0069",
     "title": "HQC specifications, version 2025/08/22",
     "publisher": "HQC team",
     "date": "2025-08-22",
@@ -662,7 +662,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-070",
+    "id": "AL-0070",
     "title": "On the Security of Homomorphic Encryption on Approximate Numbers (Li, Micciancio), EUROCRYPT 2021",
     "publisher": "NSF Public Access Repository",
     "date": "2021",
@@ -671,7 +671,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-071",
+    "id": "AL-0071",
     "title": "On the practical CPAD security of \"exact\" and threshold FHE schemes and libraries (Checri, Sirdey, Boudguiga, Bultel), CRYPTO 2024",
     "publisher": "CEA List (Zenodo)",
     "date": "2024",
@@ -680,7 +680,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-072",
+    "id": "AL-0072",
     "title": "Key Recovery Attacks on Approximate Homomorphic Encryption with Non-Worst-Case Noise Flooding Countermeasures (Guo, Nabokov, Suvanto, Johansson), USENIX Security 2024",
     "publisher": "USENIX",
     "date": "2024-08",
@@ -689,7 +689,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-073",
+    "id": "AL-0073",
     "title": "Mbed TLS security advisory 2025-06-3: unchecked return value in LMS verification allows signature bypass (CVE-2025-49600)",
     "publisher": "Mbed TLS (Trusted Firmware)",
     "date": "2025-06-30",
@@ -698,7 +698,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-074",
+    "id": "AL-0074",
     "title": "LM-OTS key reuse and signature forgery in LMS stateful signing due to fail-open lock handling (GHSA-xv6c-h66p-6mfq)",
     "publisher": "Open Quantum Safe (liboqs)",
     "date": "2026-10-06",
@@ -707,7 +707,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-075",
+    "id": "AL-0075",
     "title": "SHRINCS: an efficient hash-based signature scheme for Bitcoin (first draft), bitcoindev mailing list",
     "publisher": "SHRINCS Working Group (conduition)",
     "date": "2026-08-26",
@@ -716,7 +716,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-076",
+    "id": "AL-0076",
     "title": "Bonsai (technical proposal)",
     "publisher": "Valar Group / Zakura",
     "date": "2026-12",
@@ -725,7 +725,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-077",
+    "id": "AL-0077",
     "title": "winternitz-shield: Solana Foundation researcher releases tool for the missing checksum in solana-winternitz v0.1",
     "publisher": "Solana Compass",
     "date": "2026-12-01",
@@ -734,7 +734,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-078",
+    "id": "AL-0078",
     "title": "Proximity Gaps Conjecture Fails Near Capacity over Prime Fields (Kambiré), arXiv 2604.09724",
     "publisher": "arXiv",
     "date": "2026-04-09",
@@ -743,7 +743,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-079",
+    "id": "AL-0079",
     "title": "A survey of elliptic curves for proof systems (Aranha, El Housni, Guillevic), Designs, Codes and Cryptography 91, 2023, author accepted manuscript",
     "publisher": "Aarhus University (Pure)",
     "date": "2023",
@@ -758,7 +758,7 @@
     ]
   },
   {
-    "id": "AL-080",
+    "id": "AL-0080",
     "title": "A quantum adversary shrinks Tornado Cash anonymity set by 7x",
     "publisher": "ethresear.ch",
     "date": "2026-12-03",
@@ -767,7 +767,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-081",
+    "id": "AL-0081",
     "title": "SafeCurves: the rho method (Bernstein, Lange)",
     "publisher": "Bernstein, Lange",
     "date": "",
@@ -776,7 +776,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-082",
+    "id": "AL-0082",
     "title": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (Cain et al.), arXiv 2603.28627",
     "publisher": "arXiv",
     "date": "2026-03-30",
@@ -785,7 +785,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-083",
+    "id": "AL-0083",
     "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management (Table 2, comparable security strengths)",
     "publisher": "NIST",
     "date": "2020-05",
@@ -794,7 +794,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-084",
+    "id": "AL-0084",
     "title": "SHRINCS security analysis, first version (bitcoindev mailing list, Mikhail Kudinov)",
     "publisher": "SHRINCS Working Group (Mikhail Kudinov)",
     "date": "2026-11-24",
@@ -803,7 +803,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-085",
+    "id": "AL-0085",
     "title": "BIP 363: a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407)",
     "publisher": "conduition (SHRINCS Working Group)",
     "date": "2026-12-10",
@@ -812,7 +812,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-086",
+    "id": "AL-0086",
     "title": "The Exact Bit Security of Hash-Based Signatures (Kudinov, Wagner, Wambsgans), IACR ePrint 2026/2626",
     "publisher": "Kudinov, Wagner, Wambsgans",
     "date": "2026-11",
@@ -821,7 +821,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-087",
+    "id": "AL-0087",
     "title": "Mikhail Kudinov on the exact bit security of hash-based schemes (on X)",
     "publisher": "Mikhail Kudinov (@kudinov_mikhail)",
     "date": "2026-11-04",
@@ -830,34 +830,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-100",
-    "title": "How we avoided side-channels in our new post-quantum Go cryptography libraries",
-    "publisher": "Trail of Bits (Scott Arciszewski)",
-    "date": "2025-11-14",
-    "url": "https://blog.trailofbits.com/2025/11/14/how-we-avoided-side-channels-in-our-new-post-quantum-go-cryptography-libraries/",
-    "kind": "third-party",
-    "accessed": "2026-12-11"
-  },
-  {
-    "id": "AL-101",
-    "title": "The KyberSlash vulnerability and the crystals-go library: a retrospective story",
-    "publisher": "Kudelski Security",
-    "date": "2024-02-01",
-    "url": "https://kudelskisecurity.com/research/the-kyberslash-vulnerability-and-the-crystals-go-library-a-retrospective-story",
-    "kind": "third-party",
-    "accessed": "2026-12-11"
-  },
-  {
-    "id": "AL-102",
-    "title": "Fast and secure implementations of the Falcon post-quantum signature algorithm",
-    "publisher": "NCC Group (Thomas Pornin)",
-    "date": "2019-09-18",
-    "url": "https://cryptoservices.github.io/blog/2019-09-18-new-falcon-impl/",
-    "kind": "third-party",
-    "accessed": "2026-12-11"
-  },
-  {
-    "id": "AL-090",
+    "id": "AL-0090",
     "title": "EIP-7951: Precompile for secp256r1 Curve Support",
     "publisher": "Ethereum Improvement Proposals",
     "date": "2025-05-27",
@@ -866,7 +839,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-091",
+    "id": "AL-0091",
     "title": "Biased Nonce Sense: Lattice Attacks against Weak ECDSA Signatures in Cryptocurrencies (Breitner, Heninger), Financial Cryptography 2019",
     "publisher": "Breitner, Heninger",
     "date": "2019",
@@ -875,7 +848,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-092",
+    "id": "AL-0092",
     "title": "ROBOT: Return Of Bleichenbacher's Oracle Threat (Böck, Somorovsky, Young), USENIX Security 2018",
     "publisher": "Böck, Somorovsky, Young",
     "date": "2018",
@@ -884,7 +857,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-093",
+    "id": "AL-0093",
     "title": "Comparing the difficulty of factorization and discrete logarithm: a 240-digit experiment (Boudot, Gaudry, Guillevic, Heninger, Thomé, Zimmermann), arXiv 2006.06197",
     "publisher": "Boudot et al.",
     "date": "2020-06-11",
@@ -893,7 +866,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-094",
+    "id": "AL-0094",
     "title": "On the Size of Pairing-based Non-interactive Arguments (Groth), EUROCRYPT 2016",
     "publisher": "Jens Groth",
     "date": "2016",
@@ -902,7 +875,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-095",
+    "id": "AL-0095",
     "title": "Constant-Size Commitments to Polynomials and Their Applications (Kate, Zaverucha, Goldberg), ASIACRYPT 2010",
     "publisher": "Kate, Zaverucha, Goldberg",
     "date": "2010",
@@ -911,7 +884,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-096",
+    "id": "AL-0096",
     "title": "Ethereum consensus specifications, phase 0: the beacon chain (BLS signatures, ciphersuite BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_)",
     "publisher": "Ethereum consensus-specs",
     "date": "2026-10-23",
@@ -920,7 +893,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "AL-097",
+    "id": "AL-0097",
     "title": "RFC 7748: Elliptic Curves for Security (X25519 and X448)",
     "publisher": "IRTF CFRG (RFC Editor)",
     "date": "2016-01",
@@ -929,7 +902,34 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "AL-103",
+    "id": "AL-0100",
+    "title": "How we avoided side-channels in our new post-quantum Go cryptography libraries",
+    "publisher": "Trail of Bits (Scott Arciszewski)",
+    "date": "2025-11-14",
+    "url": "https://blog.trailofbits.com/2025/11/14/how-we-avoided-side-channels-in-our-new-post-quantum-go-cryptography-libraries/",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-0101",
+    "title": "The KyberSlash vulnerability and the crystals-go library: a retrospective story",
+    "publisher": "Kudelski Security",
+    "date": "2024-02-01",
+    "url": "https://kudelskisecurity.com/research/the-kyberslash-vulnerability-and-the-crystals-go-library-a-retrospective-story",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-0102",
+    "title": "Fast and secure implementations of the Falcon post-quantum signature algorithm",
+    "publisher": "NCC Group (Thomas Pornin)",
+    "date": "2019-09-18",
+    "url": "https://cryptoservices.github.io/blog/2019-09-18-new-falcon-impl/",
+    "kind": "third-party",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "AL-0103",
     "title": "reddsa: a minimal RedDSA implementation for use in Zcash (README, commit 4ab3f7f)",
     "publisher": "Zcash Foundation (ZcashFoundation/reddsa, GitHub)",
     "date": "2026-11-13",
@@ -938,7 +938,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-104",
+    "id": "AL-0104",
     "title": "ZIP 225: Version 5 Transaction Format",
     "publisher": "Zcash (zips.z.cash)",
     "date": "2021-02-28",
@@ -947,7 +947,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-105",
+    "id": "AL-0105",
     "title": "ZIP 312: FROST for Spend Authorization Multisignatures (Draft)",
     "publisher": "Zcash (zips.z.cash)",
     "date": "",
@@ -956,7 +956,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-106",
+    "id": "AL-0106",
     "title": "ZIP 2005: Ironwood Quantum Recoverability",
     "publisher": "Zcash (zips.z.cash)",
     "date": "2025-03-31",
@@ -965,7 +965,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-107",
+    "id": "AL-0107",
     "title": "solana-winternitz README: versions 0.2 and later are a new scheme; 0.1.x has no checksum and must not be used",
     "publisher": "Blueshift (GitHub)",
     "date": "",
@@ -974,7 +974,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-108",
+    "id": "AL-0108",
     "title": "Zcash Protocol Specification, version v2026.9.1-67-g242ed3 [NU7], §5.4.7 RedDSA, RedJubjub, and RedPallas",
     "publisher": "Electric Coin Company and Zcash Foundation",
     "date": "2026-12-01",
@@ -983,7 +983,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-109",
+    "id": "AL-0109",
     "title": "Octez documentation: the baker, support for tz4 (BLS) keys",
     "publisher": "Tezos (Octez)",
     "date": "",
@@ -992,7 +992,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-110",
+    "id": "AL-0110",
     "title": "BIP-137: Signatures of Messages using Private Keys (public keys, compressed and uncompressed)",
     "publisher": "Bitcoin Improvement Proposals",
     "date": "",
@@ -1001,7 +1001,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-111",
+    "id": "AL-0111",
     "title": "BIP-66: Strict DER signatures",
     "publisher": "Bitcoin Improvement Proposals",
     "date": "",
@@ -1010,7 +1010,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "AL-112",
+    "id": "AL-0112",
     "title": "ECDLP LIVE: daily elliptic curve key recovery challenges (live state, read from /api/overview)",
     "publisher": "cryptography.consulting",
     "date": "",
@@ -1019,7 +1019,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "AL-113",
+    "id": "AL-0113",
     "title": "Efficient Threshold ML-DSA (Celi, Delerue, del Pino, Espitau, Niot, Prest), USENIX Security 2026, IACR ePrint 2026/013",
     "publisher": "Celi et al.",
     "date": "2026-01-05",
@@ -1028,7 +1028,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "AL-114",
+    "id": "AL-0114",
     "title": "Pebble: Normal Threshold ML-DSA (Kondi, Lapiha, Leontiadis, Sen)",
     "publisher": "Silence Laboratories",
     "date": "2026-07-28",
@@ -1037,7 +1037,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "AL-115",
+    "id": "AL-0115",
     "title": "Elliptic Curve Discrete Logarithms in L[1/2] Time (Zhang), research preprint, primarily AI-generated",
     "publisher": "Kaiyi Zhang (Tsinghua University), kzoacn/math",
     "date": "2026-12-16",
@@ -1046,7 +1046,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "AL-116",
+    "id": "AL-0116",
     "title": "A machine-checked subexponential algorithm for elliptic curve discrete logarithms (Zhang): Lean 4 proof of an L[1/2, c] bound with c unspecified",
     "publisher": "Kaiyi Zhang (Tsinghua University), kzoacn/math",
     "date": "2026-12-16",

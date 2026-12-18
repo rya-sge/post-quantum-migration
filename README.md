@@ -76,7 +76,7 @@ for each one is still needed.
    `TL` timeline, `AL` algorithms, `LE` learn, `TE` terms, `PR` privacy
    protocols, `QC` quantum computers; the Quantum computers page reads
    `data/quantum.json`).
-3. Cite it inside the text as `[[CH-012]]`, and list it in the cell's `refs`.
+3. Cite it inside the text as `[[CH-0012]]`, and list it in the cell's `refs`.
    `{{ml-dsa}}` adds the "?" help of a term from `data/terms.json`.
 4. Set the entry's `as_of` to the date you checked it (see below).
 

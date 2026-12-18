@@ -1058,7 +1058,7 @@ def visible_words(cell_text: str, standards: dict[str, dict] | None = None) -> i
     standards at hand its words are counted; without them it counts as the one word a bare marker does.
 
     Punctuation stuck to a marker joins its word, as the reader sees it: `({{ml-dsa}})` is one word, and so is
-    `accounts [[CH-001]].`, where the full stop follows a dropped reference. A marker touching a letter or a digit
+    `accounts [[CH-0001]].`, where the full stop follows a dropped reference. A marker touching a letter or a digit
     stays a word of its own, so two words never merge."""
     shown = _shown_in_place(STD_MARKER, lambda match: _standard_shown_as(match, standards), cell_text or "")
     shown = _shown_in_place(ANY_MARKER, lambda match: DROPPED_MARKER, shown)

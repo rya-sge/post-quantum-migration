@@ -1,7 +1,7 @@
-"""Provider rows of plan pq-provider-split-paths (#71): Fireblocks rewritten from CU-038 (D9, D10), the Turnkey row
-(D11), the Exchanges gaps and MEXC's EX-028 (D13), the person's P3 level picks, and no transport placeholder.
+"""Provider rows of plan pq-provider-split-paths (#71): Fireblocks rewritten from CU-0038 (D9, D10), the Turnkey row
+(D11), the Exchanges gaps and MEXC's EX-0028 (D13), the person's P3 level picks, and no transport placeholder.
 
-Already pinned elsewhere, not repeated here: the Coinbase rows' see_also links and CU-006 absent from Coinbase's
+Already pinned elsewhere, not repeated here: the Coinbase rows' see_also links and CU-0006 absent from Coinbase's
 exchange row, and `fireblocks-trust` following Fireblocks on Keys and Chain support (tests/test_two_columns.py); the
 "infrastructure gap" count against the Keys levels (test_two_columns.py); the form of every transport cell (`na`,
 the exact `none` sentence, or a cited level) and the D5 check (tests/test_split_71.py).
@@ -62,10 +62,10 @@ class ProviderRowsTest(unittest.TestCase):
     def levels(self, category_id: str, entry_id: str) -> dict:
         return {layer: cell["level"] for layer, cell in entry(self.cats[category_id], entry_id)["layers"].items()}
 
-    # plan #71 D9, US3: nothing cites CU-038 for a trusted dealer or an on-chain multisig.
+    # plan #71 D9, US3: nothing cites CU-0038 for a trusted dealer or an on-chain multisig.
     def test_no_cu038_dealer_or_multisig_text(self):
         for category_id in ("mpc-wallets", "custody"):
-            citing = list(texts_citing(self.cats[category_id], "CU-038"))
+            citing = list(texts_citing(self.cats[category_id], "CU-0038"))
             self.assertTrue(citing, category_id)
             for text in citing:
                 with self.subTest(category=category_id, text=text[:60]):
@@ -75,17 +75,17 @@ class ProviderRowsTest(unittest.TestCase):
             self.assertNotIn("dealer", row, entry_id)
             self.assertNotIn("multisig", row, entry_id)
 
-    # plan #71 D9, D10: Fireblocks' three levels as rewritten from CU-038, and the key backup detail (M6).
+    # plan #71 D9, D10: Fireblocks' three levels as rewritten from CU-0038, and the key backup detail (M6).
     def test_fireblocks_levels_and_backup_detail(self):
         self.assertEqual(self.levels("mpc-wallets", "fireblocks"),
                          {"keys": "planned", "chain-support": "planned", "transport": "planned"})
         fireblocks = entry(self.cats["mpc-wallets"], "fireblocks")
-        self.assertEqual(fireblocks["layers"]["transport"]["refs"], ["CU-038"])
+        self.assertEqual(fireblocks["layers"]["transport"]["refs"], ["CU-0038"])
         backup = [d for d in fireblocks["details"] if "key backup" in d["text"]]
         self.assertEqual(len(backup), 1)
         self.assertIn("API secrets", backup[0]["text"])
-        self.assertEqual(backup[0]["refs"], ["CU-038"])
-        self.assertEqual(self.refs["CU-038"]["accessed"], "2026-12-15")
+        self.assertEqual(backup[0]["refs"], ["CU-0038"])
+        self.assertEqual(self.refs["CU-0038"]["accessed"], "2026-12-15")
 
     # plan #71 D10, log D77: the custody arm follows its platform on transport too (Keys and Chain support: test_two_columns).
     def test_fireblocks_trust_follows_on_transport(self):
@@ -95,15 +95,15 @@ class ProviderRowsTest(unittest.TestCase):
         self.assertEqual(trust["refs"], platform["refs"])
         self.assertEqual(self.levels("custody", "fireblocks-trust")["chain-support"], "planned")
 
-    # plan #71 D11, US3: the Turnkey row, planned on all three layers from its own post CU-140, with no date.
+    # plan #71 D11, US3: the Turnkey row, planned on all three layers from its own post CU-0140, with no date.
     def test_turnkey_row(self):
         turnkey = entry(self.cats["mpc-wallets"], "turnkey")
         self.assertEqual(self.levels("mpc-wallets", "turnkey"),
                          {"keys": "planned", "chain-support": "planned", "transport": "planned"})
         for layer, cell in turnkey["layers"].items():
-            self.assertEqual(cell["refs"], ["CU-140"], layer)
-            self.assertIn("[[CU-140]]", cell["text"], layer)
-        self.assertEqual((self.refs["CU-140"]["publisher"], self.refs["CU-140"]["kind"]), ("Turnkey", "official"))
+            self.assertEqual(cell["refs"], ["CU-0140"], layer)
+            self.assertIn("[[CU-0140]]", cell["text"], layer)
+        self.assertEqual((self.refs["CU-0140"]["publisher"], self.refs["CU-0140"]["kind"]), ("Turnkey", "official"))
         self.assertNotIn("date", turnkey["milestone"])
         self.assertIn("No date", turnkey["milestone"]["text"])
         self.assertIn("ML-KEM-1024", turnkey["layers"]["transport"]["text"])
@@ -127,17 +127,17 @@ class ProviderRowsTest(unittest.TestCase):
         self.assertEqual([u["status"] for u in transport_uses], ["testing"])
         self.assertEqual(kucoin["layers"]["keys"]["level"], "none")
 
-    # plan #71 P3 picks (C7, C8a): Google Confidential Space, Keys planned and transport production from SE-024 or SE-025.
+    # plan #71 P3 picks (C7, C8a): Google Confidential Space, Keys planned and transport production from SE-0024 or SE-0025.
     def test_google_confidential_space_picks(self):
         cell = entry(self.cats["enclaves"], "google-confidential-space")["layers"]
         self.assertEqual(cell["keys"]["level"], "planned")
         self.assertEqual(cell["transport"]["level"], "production")
-        self.assertTrue({"SE-024", "SE-025"} & set(cell["transport"]["refs"]))
+        self.assertTrue({"SE-0024", "SE-0025"} & set(cell["transport"]["refs"]))
 
-    # plan #71 D45: CoreKMS (CU-006) stays on the custody row; not cited anywhere on the Exchanges page.
+    # plan #71 D45: CoreKMS (CU-0006) stays on the custody row; not cited anywhere on the Exchanges page.
     def test_cu006_absent_from_exchanges(self):
         text = (ROOT / "data" / "categories" / "exchanges.json").read_text(encoding="utf-8")
-        self.assertNotIn("CU-006", text)
+        self.assertNotIn("CU-0006", text)
 
     # plan #71 C13 picks: gap 1 counts 4 of the 19 and names the four exchanges whose Keys are planned.
     def test_exchanges_keys_gap_names_the_four(self):
@@ -155,7 +155,7 @@ class ProviderRowsTest(unittest.TestCase):
         exchanges = self.cats["exchanges"]
         gap = two_columns.gap_text(exchanges, "public keys are already public")
         item = next(g for g in exchanges["gaps"] if g["text"] == gap)
-        self.assertEqual(set(item["refs"]), {"EX-003", "EX-025", "EX-009"})
+        self.assertEqual(set(item["refs"]), {"EX-0003", "EX-0025", "EX-0009"})
         for name in ("Binance", "Upbit", "Bybit", "Taproot"):
             self.assertIn(name, gap)
         for g in exchanges["gaps"]:
@@ -167,21 +167,21 @@ class ProviderRowsTest(unittest.TestCase):
         gap = two_columns.gap_text(self.cats["exchanges"], "own systems post-quantum")
         self.assertIn("each blockchain", gap)
         self.assertIn("no classical key left", gap)
-        self.assertIn("[[EX-002]]", gap)
-        self.assertIn("[[EX-009]]", gap)
+        self.assertIn("[[EX-0002]]", gap)
+        self.assertIn("[[EX-0009]]", gap)
 
     # plan #71 C2: the Exchanges legend no longer says a key exchange does not protect logins.
     def test_exchanges_legend_without_logins(self):
         self.assertNotIn("login", json.dumps(self.cats["exchanges"]["legend_note"]).casefold())
 
-    # plan #71 D13 (E6), US4: MEXC stays live and cites Abelian's pause post EX-028 (kind x).
+    # plan #71 D13 (E6), US4: MEXC stays live and cites Abelian's pause post EX-0028 (kind x).
     def test_mexc_cites_ex028(self):
         cell = entry(self.cats["exchanges"], "mexc")["layers"]["chain-support"]
         self.assertEqual(cell["level"], "live")
-        self.assertIn("EX-028", cell["refs"])
-        self.assertIn("[[EX-028]]", cell["text"])
+        self.assertIn("EX-0028", cell["refs"])
+        self.assertIn("[[EX-0028]]", cell["text"])
         self.assertRegex(cell["text"], r"no MEXC notice was found \(searched \d{4}-\d{2}-\d{2}\)")
-        ref = self.refs["EX-028"]
+        ref = self.refs["EX-0028"]
         self.assertEqual(ref["kind"], "x")
         self.assertIn("Abelian", ref["publisher"])
         self.assertEqual(ref["date"], "2026-12-03")

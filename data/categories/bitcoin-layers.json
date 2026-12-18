@@ -32,21 +32,21 @@
       "layers": {
         "user-funds": {
           "level": "planned",
-          "text": "Channel funds sit in a 2-of-2 multisig Bitcoin output signed with secp256k1 keys [[BL-001]], or a {{taproot}} output with a MuSig2 ({{schnorr|Schnorr}}) key [[BL-003]]. Blockstream, whose products include the Core Lightning implementation [[HW-003]], says its post-quantum signing will extend to Lightning channels through a channel commitment upgrade that needs BOLT-spec coordination; no date [[BL-006]]. This is one implementer's plan, not a BOLT, and it first needs a post-quantum output type on Bitcoin [[CH-073]]; no BOLT proposal found (searched 2026-12-13)",
+          "text": "Channel funds sit in a 2-of-2 multisig Bitcoin output signed with secp256k1 keys [[BL-0001]], or a {{taproot}} output with a MuSig2 ({{schnorr|Schnorr}}) key [[BL-0003]]. Blockstream, whose products include the Core Lightning implementation [[HW-0003]], says its post-quantum signing will extend to Lightning channels through a channel commitment upgrade that needs BOLT-spec coordination; no date [[BL-0006]]. This is one implementer's plan, not a BOLT, and it first needs a post-quantum output type on Bitcoin [[CH-0073]]; no BOLT proposal found (searched 2026-12-13)",
           "short": "Channel keys are secp256k1 or MuSig2; Blockstream plans a post-quantum commitment upgrade needing BOLT coordination; no date or BOLT proposal.",
           "refs": [
-            "BL-001",
-            "BL-003",
-            "HW-003",
-            "BL-006",
-            "CH-073"
+            "BL-0001",
+            "BL-0003",
+            "HW-0003",
+            "BL-0006",
+            "CH-0073"
           ]
         },
         "peg": {
           "level": "na",
-          "text": "Not applicable: no peg; channel funds stay Bitcoin outputs held by the two channel parties [[BL-001]]",
+          "text": "Not applicable: no peg; channel funds stay Bitcoin outputs held by the two channel parties [[BL-0001]]",
           "refs": [
-            "BL-001"
+            "BL-0001"
           ]
         }
       },
@@ -61,25 +61,25 @@
       },
       "details": [
         {
-          "text": "Every channel's funding output is a Bitcoin output: a P2WSH `2 <pubkey1> <pubkey2> 2 OP_CHECKMULTISIG` [[BL-001]], or in simple taproot channels a MuSig2 key [[BL-003]]. A post-quantum channel first needs a post-quantum output type on Bitcoin, such as [[std:bip-360]] [[CH-073]].",
+          "text": "Every channel's funding output is a Bitcoin output: a P2WSH `2 <pubkey1> <pubkey2> 2 OP_CHECKMULTISIG` [[BL-0001]], or in simple taproot channels a MuSig2 key [[BL-0003]]. A post-quantum channel first needs a post-quantum output type on Bitcoin, such as [[std:bip-360]] [[CH-0073]].",
           "refs": [
-            "BL-001",
-            "BL-003",
-            "CH-073"
+            "BL-0001",
+            "BL-0003",
+            "CH-0073"
           ]
         },
         {
-          "text": "Node identities are secp256k1 public keys, and the transport between nodes is the Noise_XK handshake over secp256k1 with ChaCha20-Poly1305 [[BL-002]]. Channel announcements carry node and bitcoin signatures [[BL-004]]. Public channels announce both funding keys in gossip [[BL-004]], and taproot channels put the output key on chain, so a quantum attacker would not need to wait for a channel to close ([[std:bip-360]] lists P2TR as exposed [[CH-073]]).",
+          "text": "Node identities are secp256k1 public keys, and the transport between nodes is the Noise_XK handshake over secp256k1 with ChaCha20-Poly1305 [[BL-0002]]. Channel announcements carry node and bitcoin signatures [[BL-0004]]. Public channels announce both funding keys in gossip [[BL-0004]], and taproot channels put the output key on chain, so a quantum attacker would not need to wait for a channel to close ([[std:bip-360]] lists P2TR as exposed [[CH-0073]]).",
           "refs": [
-            "BL-002",
-            "BL-004",
-            "CH-073"
+            "BL-0002",
+            "BL-0004",
+            "CH-0073"
           ]
         },
         {
-          "text": "May 2026: a design analysis on Delving Bitcoin goes layer by layer: a new channel type once Bitcoin has a post-quantum opcode, {{ml-dsa|ML-DSA-44}} for gossip, a post-quantum Noise handshake with a {{kem}}, and invoices that outgrow BOLT 11. It is a proposal, with no code [[BL-005]].",
+          "text": "May 2026: a design analysis on Delving Bitcoin goes layer by layer: a new channel type once Bitcoin has a post-quantum opcode, {{ml-dsa|ML-DSA-44}} for gossip, a post-quantum Noise handshake with a {{kem}}, and invoices that outgrow BOLT 11. It is a proposal, with no code [[BL-0005]].",
           "refs": [
-            "BL-005"
+            "BL-0005"
           ]
         }
       ],
@@ -102,23 +102,23 @@
       "layers": {
         "user-funds": {
           "level": "planned",
-          "text": "Opt-in today: a Simplicity contract on Liquid mainnet checks a SHRINCS ({{hash-based-signature|hash-based}}) signature, shown in two mainnet transactions by Blockstream Research on 3 Mar 2026; the code still needs an audit and no wallet supports it [[BL-007]]. Next: a BIP for hash-based signature verification, then a contract implementing it [[BL-006]]. The contract is a taproot script leaf [[BL-023]], so its coins keep a taproot key path that a quantum computer could still spend; protecting them needs an output without a key path, such as [[std:bip-360]] [[CH-073]]",
+          "text": "Opt-in today: a Simplicity contract on Liquid mainnet checks a SHRINCS ({{hash-based-signature|hash-based}}) signature, shown in two mainnet transactions by Blockstream Research on 3 Mar 2026; the code still needs an audit and no wallet supports it [[BL-0007]]. Next: a BIP for hash-based signature verification, then a contract implementing it [[BL-0006]]. The contract is a taproot script leaf [[BL-0023]], so its coins keep a taproot key path that a quantum computer could still spend; protecting them needs an output without a key path, such as [[std:bip-360]] [[CH-0073]]",
           "short": "Opt-in: a Simplicity contract checks SHRINCS signatures on Liquid mainnet, unaudited, no wallet; its taproot key path stays quantum-exposed.",
           "refs": [
-            "BL-007",
-            "BL-006",
-            "BL-023",
-            "CH-073"
+            "BL-0007",
+            "BL-0006",
+            "BL-0023",
+            "CH-0073"
           ]
         },
         "peg": {
           "level": "none",
-          "text": "The BTC behind L-BTC sits in a multisig of secp256k1 keys on Bitcoin (P2SH-wrapped P2WSH at launch, P2WSH under dynamic federations): 11 of the federation's 15 keys, or 2 of 3 emergency keys once a peg output is 4,032 blocks (about four weeks) old. The launch script in Elements' LiquidV1 parameters has this shape [[BL-009]], as does the script proposed in a January 2023 block under dynamic federations, with one federation key replaced [[BL-024]]. Blockstream Research says it \"continues work on\" quantum-resistant peg mechanisms, with no scheme or date [[BL-007]]; no plan for post-quantum peg keys found (searched 2026-12-13)",
+          "text": "The BTC behind L-BTC sits in a multisig of secp256k1 keys on Bitcoin (P2SH-wrapped P2WSH at launch, P2WSH under dynamic federations): 11 of the federation's 15 keys, or 2 of 3 emergency keys once a peg output is 4,032 blocks (about four weeks) old. The launch script in Elements' LiquidV1 parameters has this shape [[BL-0009]], as does the script proposed in a January 2023 block under dynamic federations, with one federation key replaced [[BL-0024]]. Blockstream Research says it \"continues work on\" quantum-resistant peg mechanisms, with no scheme or date [[BL-0007]]; no plan for post-quantum peg keys found (searched 2026-12-13)",
           "short": "BTC held by 11-of-15 federation secp256k1 keys, or 2-of-3 emergency keys after 4,032 blocks; no post-quantum peg plan (searched 2026-12-13)",
           "refs": [
-            "BL-009",
-            "BL-024",
-            "BL-007"
+            "BL-0009",
+            "BL-0024",
+            "BL-0007"
           ]
         }
       },
@@ -131,55 +131,55 @@
       ],
       "params": "SHRINCS. The Mar 2026 demonstration used an earlier design (324-byte stateful signatures); the current design gives signatures as small as 548 bytes (stateful) and up to 5,777 bytes (stateless)",
       "milestone": {
-        "text": "A BIP for hash-based signature verification is the next step; no date [[BL-006]]",
+        "text": "A BIP for hash-based signature verification is the next step; no date [[BL-0006]]",
         "refs": [
-          "BL-006"
+          "BL-0006"
         ]
       },
       "details": [
         {
-          "text": "3 Mar 2026: Blockstream Research broadcast two Liquid mainnet transactions spent with a SHRINCS variant, one in its stateful mode and one in its stateless fallback, through a Simplicity verifier that needs no consensus change. Users opt in by locking assets in that contract; Blockstream says it \"does not make Liquid fully quantum-resistant\" [[BL-007]].",
+          "text": "3 Mar 2026: Blockstream Research broadcast two Liquid mainnet transactions spent with a SHRINCS variant, one in its stateful mode and one in its stateless fallback, through a Simplicity verifier that needs no consensus change. Users opt in by locking assets in that contract; Blockstream says it \"does not make Liquid fully quantum-resistant\" [[BL-0007]].",
           "refs": [
-            "BL-007"
+            "BL-0007"
           ]
         },
         {
-          "text": "The Mar 2026 demonstration used an earlier SHRINCS design, with 324-byte signatures [[HW-003]]; the Dec 2026 design gives signatures as small as 548 bytes for signers that keep state, and up to 5,777 bytes otherwise [[CH-071]]",
+          "text": "The Mar 2026 demonstration used an earlier SHRINCS design, with 324-byte signatures [[HW-0003]]; the Dec 2026 design gives signatures as small as 548 bytes for signers that keep state, and up to 5,777 bytes otherwise [[CH-0071]]",
           "refs": [
-            "HW-003",
-            "CH-071"
+            "HW-0003",
+            "CH-0071"
           ]
         },
         {
-          "text": "Blockstream's planned work also names post-quantum Confidential Assets and quantum-resistant consensus; the peg, Confidential Assets and block signing stay classical today [[BL-007]].",
+          "text": "Blockstream's planned work also names post-quantum Confidential Assets and quantum-resistant consensus; the peg, Confidential Assets and block signing stay classical today [[BL-0007]].",
           "refs": [
-            "BL-007"
+            "BL-0007"
           ]
         },
         {
-          "text": "Confidential Transactions hide amounts and asset types in Pedersen commitments, with range proofs and surjection proofs [[BL-010]]. A quantum computer would break Confidential Transactions twice: it could open commitments to other amounts, so inflation would go unseen, and it could recover the ECDH keys that let each receiver unblind an output, so past amounts and assets would become visible [[BL-010]] [[BL-025]].",
+          "text": "Confidential Transactions hide amounts and asset types in Pedersen commitments, with range proofs and surjection proofs [[BL-0010]]. A quantum computer would break Confidential Transactions twice: it could open commitments to other amounts, so inflation would go unseen, and it could recover the ECDH keys that let each receiver unblind an output, so past amounts and assets would become visible [[BL-0010]] [[BL-0025]].",
           "refs": [
-            "BL-010",
-            "BL-025"
+            "BL-0010",
+            "BL-0025"
           ]
         },
         {
-          "text": "Liquid also has {{taproot}}, with {{schnorr|Schnorr}} signatures (BIPs 340-342), with signalling to activate it starting in November 2021 [[BL-022]].",
+          "text": "Liquid also has {{taproot}}, with {{schnorr|Schnorr}} signatures (BIPs 340-342), with signalling to activate it starting in November 2021 [[BL-0022]].",
           "refs": [
-            "BL-022"
+            "BL-0022"
           ]
         },
         {
-          "text": "With dynamic federations, active on Liquid since block 1,517,040 [[BL-024]], the federation can change its fedpeg script and keys; a new script becomes current after 4/5 of an epoch's blocks agree on it [[BL-011]].",
+          "text": "With dynamic federations, active on Liquid since block 1,517,040 [[BL-0024]], the federation can change its fedpeg script and keys; a new script becomes current after 4/5 of an epoch's blocks agree on it [[BL-0011]].",
           "refs": [
-            "BL-024",
-            "BL-011"
+            "BL-0024",
+            "BL-0011"
           ]
         },
         {
-          "text": "Its emergency branch needs only 2 of 3 keys, whose public keys are published in the node's code, once a peg output is 4,032 blocks old [[BL-009]].",
+          "text": "Its emergency branch needs only 2 of 3 keys, whose public keys are published in the node's code, once a peg output is 4,032 blocks old [[BL-0009]].",
           "refs": [
-            "BL-009"
+            "BL-0009"
           ]
         }
       ],
@@ -202,20 +202,20 @@
       "layers": {
         "user-funds": {
           "level": "planned",
-          "text": "Accounts sign with {{ecdsa}} on secp256k1 [[BL-017]]. Rootstock's roadmap: an RSKIP and precompiles for {{ml-dsa|Dilithium}} and {{slh-dsa|SPHINCS+}} in 2026, both on mainnet through a network upgrade in 2027, and assisted migration of existing accounts in 2028 [[BL-012]]",
+          "text": "Accounts sign with {{ecdsa}} on secp256k1 [[BL-0017]]. Rootstock's roadmap: an RSKIP and precompiles for {{ml-dsa|Dilithium}} and {{slh-dsa|SPHINCS+}} in 2026, both on mainnet through a network upgrade in 2027, and assisted migration of existing accounts in 2028 [[BL-0012]]",
           "short": "{{ecdsa}} accounts today; roadmap: Dilithium and SPHINCS+ precompiles in 2026, mainnet upgrade in 2027, assisted account migration in 2028.",
           "refs": [
-            "BL-017",
-            "BL-012"
+            "BL-0017",
+            "BL-0012"
           ]
         },
         "peg": {
           "level": "planned",
-          "text": "The PowPeg holds BTC in a 5-of-9 multisig whose keys stay in Ledger {{hsm|HSMs}} [[BL-014]]. Roadmap: a signer specification and a firmware proof of concept for hash-based signing in the HSMs in 2026, a rollout plan for signers in 2027 [[BL-012]]",
+          "text": "The PowPeg holds BTC in a 5-of-9 multisig whose keys stay in Ledger {{hsm|HSMs}} [[BL-0014]]. Roadmap: a signer specification and a firmware proof of concept for hash-based signing in the HSMs in 2026, a rollout plan for signers in 2027 [[BL-0012]]",
           "short": "PowPeg: 5-of-9 multisig with keys in Ledger HSMs; hash-based signing proof of concept in 2026, signer rollout plan in 2027.",
           "refs": [
-            "BL-014",
-            "BL-012"
+            "BL-0014",
+            "BL-0012"
           ]
         }
       },
@@ -228,37 +228,37 @@
       ],
       "params": "Rootstock names \"Dilithium\" and \"SPHINCS+\" without a parameter set; mapped here to their FIPS 204/205 standards (ML-DSA, SLH-DSA), as the plan dates from after August 2024; a hybrid ECDSA + Dilithium smart account planned for 2027",
       "milestone": {
-        "text": "2027: both post-quantum signature schemes on mainnet through a network upgrade [[BL-012]]",
+        "text": "2027: both post-quantum signature schemes on mainnet through a network upgrade [[BL-0012]]",
         "date": "2027",
         "refs": [
-          "BL-012"
+          "BL-0012"
         ]
       },
       "details": [
         {
-          "text": "If most PowPeg signers stop, a 3-of-4 emergency multisig can spend the peg's coins after they have been inactive for one year [[BL-014]]. The mainnet code sets four emergency keys and a delay of 52,560 Bitcoin blocks [[BL-015]] [[BL-016]]. Its emergency branch needs only 3 of 4 keys, whose public keys are published in the node's code, once the timelock has passed [[BL-015]] [[BL-016]].",
+          "text": "If most PowPeg signers stop, a 3-of-4 emergency multisig can spend the peg's coins after they have been inactive for one year [[BL-0014]]. The mainnet code sets four emergency keys and a delay of 52,560 Bitcoin blocks [[BL-0015]] [[BL-0016]]. Its emergency branch needs only 3 of 4 keys, whose public keys are published in the node's code, once the timelock has passed [[BL-0015]] [[BL-0016]].",
           "refs": [
-            "BL-014",
-            "BL-015",
-            "BL-016"
+            "BL-0014",
+            "BL-0015",
+            "BL-0016"
           ]
         },
         {
-          "text": "Rootstock's roadmap also adds Bitcoin-side mitigations for the peg in 2027 (UTXO rotation and exposure windows), and will adopt a Bitcoin post-quantum primitive if one is activated [[BL-012]].",
+          "text": "Rootstock's roadmap also adds Bitcoin-side mitigations for the peg in 2027 (UTXO rotation and exposure windows), and will adopt a Bitcoin post-quantum primitive if one is activated [[BL-0012]].",
           "refs": [
-            "BL-012"
+            "BL-0012"
           ]
         },
         {
-          "text": "No RSKIP for a post-quantum scheme found in the RSKIPs repository at its 2 Dec 2026 commit; a 2017 draft already suggested a second, quantum-resistant signature standard such as Merkle-Winternitz [[BL-018]].",
+          "text": "No RSKIP for a post-quantum scheme found in the RSKIPs repository at its 2 Dec 2026 commit; a 2017 draft already suggested a second, quantum-resistant signature standard such as Merkle-Winternitz [[BL-0018]].",
           "refs": [
-            "BL-018"
+            "BL-0018"
           ]
         },
         {
-          "text": "The PowPeg is to grow to about 60 independent members in 2027 [[BL-013]].",
+          "text": "The PowPeg is to grow to about 60 independent members in 2027 [[BL-0013]].",
           "refs": [
-            "BL-013"
+            "BL-0013"
           ]
         }
       ],
@@ -281,21 +281,21 @@
       "layers": {
         "user-funds": {
           "level": "planned",
-          "text": "Accounts sign with recoverable secp256k1 {{ecdsa}} [[CH-206]]. Next post-quantum upgrades targeted for April 2027, after a Lamport-signature vault test on mainnet (contract level) [[CH-120]] [[CH-088]]",
+          "text": "Accounts sign with recoverable secp256k1 {{ecdsa}} [[CH-0206]]. Next post-quantum upgrades targeted for April 2027, after a Lamport-signature vault test on mainnet (contract level) [[CH-0120]] [[CH-0088]]",
           "refs": [
-            "CH-206",
-            "CH-120",
-            "CH-088"
+            "CH-0206",
+            "CH-0120",
+            "CH-0088"
           ]
         },
         "peg": {
           "level": "none",
-          "text": "The BTC behind sBTC is held in a taproot address controlled by the sBTC signers through threshold signatures [[BL-021]] [[BL-020]]; at launch 15 signers, and an operation needs 11 of them [[BL-020]]. A community forum proposal lists post-quantum planning for BTC bridges with the sBTC teams, with no scheme or date [[CH-089]]. No plan for post-quantum signer keys found (searched 2026-12-13)",
+          "text": "The BTC behind sBTC is held in a taproot address controlled by the sBTC signers through threshold signatures [[BL-0021]] [[BL-0020]]; at launch 15 signers, and an operation needs 11 of them [[BL-0020]]. A community forum proposal lists post-quantum planning for BTC bridges with the sBTC teams, with no scheme or date [[CH-0089]]. No plan for post-quantum signer keys found (searched 2026-12-13)",
           "short": "sBTC's BTC sits in a taproot address held by threshold signers, 11-of-15 at launch; no post-quantum signer plan (searched 2026-12-13)",
           "refs": [
-            "BL-021",
-            "BL-020",
-            "CH-089"
+            "BL-0021",
+            "BL-0020",
+            "CH-0089"
           ]
         }
       },
@@ -307,30 +307,30 @@
       ],
       "params": "Lamport one-time signature (vault test)",
       "milestone": {
-        "text": "April 2027: next post-quantum upgrades [[CH-120]]",
+        "text": "April 2027: next post-quantum upgrades [[CH-0120]]",
         "date": "2027-04",
         "refs": [
-          "CH-120"
+          "CH-0120"
         ]
       },
       "details": [
         {
-          "text": "Stacks Labs tested a mainnet sBTC transfer authorised by a Lamport one-time signature checked in a Clarity contract (Nov 2026): a proof of concept, not a network upgrade [[CH-120]] [[CH-088]].",
+          "text": "Stacks Labs tested a mainnet sBTC transfer authorised by a Lamport one-time signature checked in a Clarity contract (Nov 2026): a proof of concept, not a network upgrade [[CH-0120]] [[CH-0088]].",
           "refs": [
-            "CH-120",
-            "CH-088"
+            "CH-0120",
+            "CH-0088"
           ]
         },
         {
-          "text": "If the signers stay offline, a depositor can take back BTC not yet swept after a fixed number of Bitcoin blocks; if more than 30% of the signers (5 of 15) go offline for good, the BTC in the peg wallet is locked [[BL-020]].",
+          "text": "If the signers stay offline, a depositor can take back BTC not yet swept after a fixed number of Bitcoin blocks; if more than 30% of the signers (5 of 15) go offline for good, the BTC in the peg wallet is locked [[BL-0020]].",
           "refs": [
-            "BL-020"
+            "BL-0020"
           ]
         },
         {
-          "text": "The peg's taproot output key is public on Bitcoin, so the BTC behind sBTC is exposed to a quantum attacker for as long as it stays there ([[std:bip-360]] [[CH-073]]).",
+          "text": "The peg's taproot output key is public on Bitcoin, so the BTC behind sBTC is exposed to a quantum attacker for as long as it stays there ([[std:bip-360]] [[CH-0073]]).",
           "refs": [
-            "CH-073"
+            "CH-0073"
           ]
         }
       ],

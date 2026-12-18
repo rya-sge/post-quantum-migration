@@ -1,9 +1,9 @@
 {
   "checked": "2026-12-16",
   "notes": [
-    "This page covers quantum attacks only. In December 2026, OpenAI and Anthropic said their models had found weaknesses in some deployed cryptography, without naming the algorithms, and stated that the NIST post-quantum standards are not affected [[TL-034]].",
-    "The Ethereum Foundation said the pairing curve BN254 should be treated as insecure even against classical attackers [[AL-032]].",
-    "The estimates below concern Shor's algorithm. {{grover-algorithm|Grover's algorithm}} speeds up a brute-force search, such as for a hash preimage, only quadratically. Babbush et al. judge Grover-based attacks on Bitcoin mining not practically relevant: error-correction overheads all but consume the speed-up, and the algorithm does not parallelise well [[AL-022]]."
+    "This page covers quantum attacks only. In December 2026, OpenAI and Anthropic said their models had found weaknesses in some deployed cryptography, without naming the algorithms, and stated that the NIST post-quantum standards are not affected [[TL-0034]].",
+    "The Ethereum Foundation said the pairing curve BN254 should be treated as insecure even against classical attackers [[AL-0032]].",
+    "The estimates below concern Shor's algorithm. {{grover-algorithm|Grover's algorithm}} speeds up a brute-force search, such as for a hash preimage, only quadratically. Babbush et al. judge Grover-based attacks on Bitcoin mining not practically relevant: error-correction overheads all but consume the speed-up, and the algorithm does not parallelise well [[AL-0022]]."
   ],
   "hardware": [
     {
@@ -12,7 +12,7 @@
       "modality": "superconducting",
       "kind": "paper",
       "finding": "Willow (105 qubits) runs a distance-7 {{surface-code|surface code}} below the {{error-threshold|threshold}}: 0.143% logical error per cycle, the error cut by about 2.14 each time the code distance grows by two; mean two-qubit gate error 0.33%.",
-      "refs": ["QC-002", "QC-001"]
+      "refs": ["QC-0002", "QC-0001"]
     },
     {
       "date": "2025-02-19",
@@ -20,7 +20,7 @@
       "modality": "topological (claimed)",
       "kind": "vendor",
       "finding": "Majorana 1: Microsoft presents a chip of eight {{topological-qubit|topological qubits}}, with single-shot parity readout at about 1% error.",
-      "refs": ["QC-019"]
+      "refs": ["QC-0019"]
     },
     {
       "date": "2025-02",
@@ -28,7 +28,7 @@
       "modality": "photonic",
       "kind": "paper",
       "finding": "Omega chipset: 99.22% two-qubit fusion fidelity and 99.72% chip-to-chip fidelity, not counting photon loss.",
-      "refs": ["QC-024"]
+      "refs": ["QC-0024"]
     },
     {
       "date": "2025-02-27",
@@ -36,7 +36,7 @@
       "modality": "cat qubits",
       "kind": "paper",
       "finding": "Ocelot protects one logical qubit with {{cat-qubit|cat qubits}} and a repetition code: logical error per cycle 1.75% at distance 3 and 1.65% at distance 5.",
-      "refs": ["QC-022", "QC-021"]
+      "refs": ["QC-0022", "QC-0021"]
     },
     {
       "date": "2025-09",
@@ -44,7 +44,7 @@
       "modality": "neutral atoms",
       "kind": "paper",
       "finding": "More than 6,100 atoms trapped with 12.6 s coherence; no error correction in this work.",
-      "refs": ["QC-015"]
+      "refs": ["QC-0015"]
     },
     {
       "date": "2025-10-21",
@@ -52,7 +52,7 @@
       "modality": "trapped ions",
       "kind": "paper",
       "finding": "A two-qubit gate with an estimated 99.99% fidelity on a prototype.",
-      "refs": ["QC-011", "QC-012"]
+      "refs": ["QC-0011", "QC-0012"]
     },
     {
       "date": "2025-11-05",
@@ -60,7 +60,7 @@
       "modality": "trapped ions",
       "kind": "vendor",
       "finding": "Helios: 98 qubits, 99.921% two-qubit fidelity across all pairs, 48 error-corrected {{logical-qubit|logical qubits}} at a 2:1 encoding.",
-      "refs": ["QC-008"]
+      "refs": ["QC-0008"]
     },
     {
       "date": "2025-11-12",
@@ -68,7 +68,7 @@
       "modality": "neutral atoms",
       "kind": "university",
       "finding": "A 448-atom fault-tolerant architecture that detects and removes errors below a key performance threshold (Nature).",
-      "refs": ["QC-014"]
+      "refs": ["QC-0014"]
     },
     {
       "date": "2025-12-22",
@@ -76,7 +76,7 @@
       "modality": "superconducting",
       "kind": "paper",
       "finding": "Zuchongzhi 3.2 (the chip's name as reported by the press) runs a distance-7 {{surface-code|surface code}} below threshold, the logical error cut by a factor of 1.40 each time the code distance grows by two, using microwave pulses to suppress leakage (Physical Review Letters).",
-      "refs": ["QC-042", "QC-027"]
+      "refs": ["QC-0042", "QC-0027"]
     },
     {
       "date": "2026-03-24",
@@ -84,7 +84,7 @@
       "modality": "neutral atoms",
       "kind": "vendor",
       "finding": "Google adds a neutral-atom hardware programme alongside its superconducting work.",
-      "refs": ["QC-004"]
+      "refs": ["QC-0004"]
     },
     {
       "date": "2026-05-21",
@@ -92,7 +92,7 @@
       "modality": "neutral atoms",
       "kind": "vendor",
       "finding": "Two error-detected (not error-corrected) logical qubits beat physical ones on a differential-equation task; gate fidelity 99.4%.",
-      "refs": ["QC-025"]
+      "refs": ["QC-0025"]
     },
     {
       "date": "2026-06-02",
@@ -100,7 +100,7 @@
       "modality": "neutral atoms",
       "kind": "paper",
       "finding": "A toric-code memory runs up to 90 cycles with atoms reloaded during operation; the larger code is better over the first 8 rounds only.",
-      "refs": ["QC-016", "QC-017"]
+      "refs": ["QC-0016", "QC-0017"]
     },
     {
       "date": "2026-06-04",
@@ -108,7 +108,7 @@
       "modality": "topological (claimed)",
       "kind": "paper",
       "finding": "Majorana 2 preprint, not peer reviewed: a parity lifetime of about 20 s in one measurement basis (Z); no gate reported.",
-      "refs": ["QC-020", "QC-018"]
+      "refs": ["QC-0020", "QC-0018"]
     },
     {
       "date": "2026-09-08",
@@ -116,7 +116,7 @@
       "modality": "trapped ions",
       "kind": "vendor",
       "finding": "First ions trapped in 256-qubit Superion prototypes; break-even error correction with {{qldpc-code|qLDPC codes}} reported without published figures.",
-      "refs": ["QC-013"]
+      "refs": ["QC-0013"]
     },
     {
       "date": "2026-10-07",
@@ -124,7 +124,7 @@
       "modality": "several",
       "kind": "official",
       "finding": "Atom Computing, Diraq, IBM and IonQ join Microsoft and PsiQuantum in the final stage of the Quantum Benchmarking Initiative, which asks whether a utility-scale quantum computer can be built by 2033.",
-      "refs": ["QC-026"]
+      "refs": ["QC-0026"]
     },
     {
       "date": "2026-10-15",
@@ -132,7 +132,7 @@
       "modality": "superconducting",
       "kind": "paper",
       "finding": "{{magic-state|Magic-state}} cultivation on Willow: keeping only the attempts with no detected error (about 8%), the T state's error fell about 40-fold, to a fidelity of 0.9999 (an error of at most about 1 in 10,000); moving the state into a distance-5 surface code worked as a proof of principle, limited by that code's idle error (Science).",
-      "refs": ["QC-003", "QC-044"]
+      "refs": ["QC-0003", "QC-0044"]
     },
     {
       "date": "2026-10-19",
@@ -140,7 +140,7 @@
       "modality": "trapped ions",
       "kind": "vendor paper",
       "finding": "{{color-code|Color codes}} of distance 3, 5 and 7 below threshold on Helios: a memory error as low as about 5 × 10⁻⁶ (between 3 and 9 × 10⁻⁶) per round of syndrome extraction at distance 7, cut about 12 times at each step in code distance; 7 × 10⁻⁵ per logical two-qubit Clifford gate at distance 5.",
-      "refs": ["QC-045", "QC-010", "QC-009"]
+      "refs": ["QC-0045", "QC-0010", "QC-0009"]
     },
     {
       "date": "2026-11-11",
@@ -148,7 +148,7 @@
       "modality": "superconducting",
       "kind": "vendor",
       "finding": "Nighthawk r2 (120 qubits) and the Loon chip with the ingredients of a qLDPC error-correcting processor; no logical error rate published.",
-      "refs": ["QC-005", "QC-006"]
+      "refs": ["QC-0005", "QC-0006"]
     }
   ],
   "targets": [
@@ -157,63 +157,63 @@
       "year": "2027",
       "kind": "target",
       "target": "Full fault tolerance in a lab setting; a manufacturable, commercial system in 2028.",
-      "refs": ["QC-013"]
+      "refs": ["QC-0013"]
     },
     {
       "who": "IBM",
       "year": "2029",
       "kind": "target",
       "target": "Starling: 100 million quantum operations on 200 logical qubits.",
-      "refs": ["QC-007", "QC-006"]
+      "refs": ["QC-0007", "QC-0006"]
     },
     {
       "who": "Quantinuum",
       "year": "2029",
       "kind": "target",
       "target": "Apollo: a universal, fully fault-tolerant quantum computer (Sol before it, in 2027).",
-      "refs": ["QC-009"]
+      "refs": ["QC-0009"]
     },
     {
       "who": "Microsoft",
       "year": "2029",
       "kind": "target",
       "target": "A scalable, practical quantum computer (\"cut our timeline in half\").",
-      "refs": ["QC-018"]
+      "refs": ["QC-0018"]
     },
     {
       "who": "Google Quantum AI",
       "year": "by 2030",
       "kind": "target",
       "target": "Commercially relevant superconducting quantum computers \"by the end of this decade\".",
-      "refs": ["QC-004"]
+      "refs": ["QC-0004"]
     },
     {
       "who": "Alice & Bob",
       "year": "2030",
       "kind": "target",
       "target": "100 high-fidelity logical qubits.",
-      "refs": ["QC-023"]
+      "refs": ["QC-0023"]
     },
     {
       "who": "IBM",
       "year": "2033+",
       "kind": "target",
       "target": "Blue Jay: 1 billion quantum operations over 2,000 logical qubits.",
-      "refs": ["QC-007", "QC-043"]
+      "refs": ["QC-0007", "QC-0043"]
     },
     {
       "who": "QuEra",
       "year": "2028",
       "kind": "target",
       "target": "Libra: a fault-tolerant system on Amazon Braket with 256 logical qubits and a target logical error rate of 10⁻⁶.",
-      "refs": ["QC-050"]
+      "refs": ["QC-0050"]
     },
     {
       "who": "QuEra",
       "year": "2028–2029",
       "kind": "target",
       "target": "A next-generation system with more than 1,000 logical qubits.",
-      "refs": ["QC-050"]
+      "refs": ["QC-0050"]
     }
   ],
   "estimates": [
@@ -227,7 +227,7 @@
       "runtime": "1.1 days",
       "physical_model": "yes",
       "error_model": "0.1% gate error, 1 µs cycle, planar surface code",
-      "refs": ["QC-028", "AL-050"]
+      "refs": ["QC-0028", "AL-0050"]
     },
     {
       "target": "RSA-2048",
@@ -239,7 +239,7 @@
       "runtime": "8 hours",
       "physical_model": "yes",
       "error_model": "0.1% gate error, 1 µs cycle, 10 µs reaction time, planar",
-      "refs": ["AL-050"]
+      "refs": ["AL-0050"]
     },
     {
       "target": "RSA-2048",
@@ -251,7 +251,7 @@
       "runtime": "less than a week (4.96 days)",
       "physical_model": "yes",
       "error_model": "0.1% uniform gate error, 1 µs surface-code cycle, 10 µs reaction time, square grid with nearest-neighbour connections",
-      "refs": ["AL-051"]
+      "refs": ["AL-0051"]
     },
     {
       "target": "RSA-2048",
@@ -263,7 +263,7 @@
       "runtime": null,
       "physical_model": "yes",
       "error_model": "0.1%, 1 µs, 10 µs; qLDPC codes with long-range connections",
-      "refs": ["QC-032"]
+      "refs": ["QC-0032"]
     },
     {
       "target": "RSA-2048",
@@ -275,7 +275,7 @@
       "runtime": "about 97 days",
       "physical_model": "yes",
       "error_model": "neutral atoms, about 0.1% error, 1 ms cycle",
-      "refs": ["AL-082"]
+      "refs": ["AL-0082"]
     },
     {
       "target": "RSA-2048",
@@ -287,7 +287,7 @@
       "runtime": "about 1 month",
       "physical_model": "yes",
       "error_model": "0.1%, 1 µs, 10 µs; fixed degree-8 connectivity",
-      "refs": ["QC-035"]
+      "refs": ["QC-0035"]
     },
     {
       "target": "RSA-2048",
@@ -299,7 +299,7 @@
       "runtime": "3.14 days",
       "physical_model": "yes",
       "error_model": "cat qubits, phase-flip error 5 × 10⁻⁴, no bit flips, 1 µs cycle, 10 µs reaction time",
-      "refs": ["QC-036"]
+      "refs": ["QC-0036"]
     },
     {
       "target": "RSA-2048",
@@ -311,7 +311,7 @@
       "runtime": null,
       "physical_model": "logical only",
       "error_model": "logical only (gate counts; no physical model)",
-      "refs": ["QC-038"]
+      "refs": ["QC-0038"]
     },
     {
       "target": "RSA-2048",
@@ -323,7 +323,7 @@
       "runtime": "2.7 days",
       "physical_model": "yes",
       "error_model": "Gidney's 2025 surface-code model",
-      "refs": ["QC-037"]
+      "refs": ["QC-0037"]
     },
     {
       "target": "ECC-256",
@@ -335,7 +335,7 @@
       "runtime": null,
       "physical_model": "logical only",
       "error_model": "logical only (no physical model)",
-      "refs": ["AL-048"]
+      "refs": ["AL-0048"]
     },
     {
       "target": "ECC-256",
@@ -347,7 +347,7 @@
       "runtime": "1 day or 1 hour",
       "physical_model": "yes",
       "error_model": "surface code, 0.1%, 1 µs cycle, 10 µs reaction time",
-      "refs": ["QC-029"]
+      "refs": ["QC-0029"]
     },
     {
       "target": "ECC-256",
@@ -359,7 +359,7 @@
       "runtime": "9 hours",
       "physical_model": "yes",
       "error_model": "cat qubits, single- to two-photon loss ratio 10⁻⁵, 500 ns cycle",
-      "refs": ["QC-030"]
+      "refs": ["QC-0030"]
     },
     {
       "target": "ECC-256",
@@ -371,7 +371,7 @@
       "runtime": "10 minutes per key",
       "physical_model": "yes",
       "error_model": "active-volume architecture with non-local connections, surface code, 10 µs cycle",
-      "refs": ["QC-031"]
+      "refs": ["QC-0031"]
     },
     {
       "target": "ECC-256",
@@ -383,7 +383,7 @@
       "runtime": "about 10 days (P-256, about 26,000 atoms, 1 ms cycle)",
       "physical_model": "yes",
       "error_model": "neutral atoms, about 0.1% error, 1 ms cycle",
-      "refs": ["AL-082"]
+      "refs": ["AL-0082"]
     },
     {
       "target": "ECC-256",
@@ -395,7 +395,7 @@
       "runtime": "18 or 23 minutes for a whole run; about 9 or 12 minutes per key from a primed state",
       "physical_model": "yes",
       "error_model": "0.1% error, planar superconducting; circuits withheld; a zero-knowledge proof attests that a secret point-addition circuit gives correct results on 9,024 pseudo-random inputs, and the paper derives the full cost from it",
-      "refs": ["AL-022"]
+      "refs": ["AL-0022"]
     },
     {
       "target": "ECC-256",
@@ -407,7 +407,7 @@
       "runtime": null,
       "physical_model": "logical only",
       "error_model": "logical only (circuits published as code)",
-      "refs": ["QC-046"]
+      "refs": ["QC-0046"]
     },
     {
       "target": "ECC-256",
@@ -419,7 +419,7 @@
       "runtime": null,
       "physical_model": "logical only",
       "error_model": "logical only (no physical model)",
-      "refs": ["QC-033"]
+      "refs": ["QC-0033"]
     },
     {
       "target": "ECC-256",
@@ -431,7 +431,7 @@
       "runtime": "about 25.7 days per attempt, succeeding with probability 63%",
       "physical_model": "yes",
       "error_model": "trapped ions with loss correction; for one run the paper gives 63.3% success using Ekerå's heuristic estimate of the classical post-processing and 40.7% from Mosca's rigorous lower bound, which holds with confidence at least 1 − 2⁻¹²⁸; both include a 26.45% chance of a logical error",
-      "refs": ["QC-034"]
+      "refs": ["QC-0034"]
     },
     {
       "target": "ECC-256",
@@ -443,7 +443,7 @@
       "runtime": null,
       "physical_model": "logical only",
       "error_model": "one point addition only, not a full attack",
-      "refs": ["AL-049"]
+      "refs": ["AL-0049"]
     }
   ],
   "survey": {
@@ -455,38 +455,38 @@
     "findings": [
       {
         "text": "Within 10 years: an average likelihood between 28% and 49%, depending on how the answer bins are read.",
-        "refs": ["QC-039"]
+        "refs": ["QC-0039"]
       },
       {
         "text": "Within 15 years: between 51% and 70%.",
-        "refs": ["QC-039"]
+        "refs": ["QC-0039"]
       },
       {
         "text": "The previous report (December 2024, 32 experts) gave 19% to 34% within 10 years.",
-        "refs": ["QC-040"]
+        "refs": ["QC-0040"]
       }
     ],
     "framing": "These are averages of expert opinions, not measurements. The report frames the risk with {{mosca-inequality|Mosca's inequality}}: data is at risk if x (the years it must stay protected) plus y (the years a migration takes) exceeds z (the years until a quantum computer can break its cryptography). Example: records secret for 10 years, in a system needing 5 years to migrate, are at risk if such a machine exists within 15 years; no one knows z.",
-    "refs": ["QC-039"]
+    "refs": ["QC-0039"]
   },
   "deadlines": [
     {
       "who": "NIST (United States)",
-      "text": "Quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. On 3 Dec 2026 NIST said it will soon release a revised, more aggressive deprecation timeline; it was not published when this page was last checked [[GU-001]].",
-      "refs": ["GU-002", "GU-001"]
+      "text": "Quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. On 3 Dec 2026 NIST said it will soon release a revised, more aggressive deprecation timeline; it was not published when this page was last checked [[GU-0001]].",
+      "refs": ["GU-0002", "GU-0001"]
     },
     {
       "who": "EU Member States (NIS Cooperation Group)",
       "text": "The coordinated roadmap recommends national roadmaps and first steps by the end of 2026, high-risk use cases migrated by the end of 2030, and medium-risk ones by the end of 2035.",
-      "refs": ["QC-041"]
+      "refs": ["QC-0041"]
     }
   ],
   "estimate_notes": {
     "ECC-256": [
-      "Babbush et al. say their estimates are sensitive to curve parameters and do not apply unchanged to all elliptic curves used in blockchain cryptography; they expect the cost on many curves over finite fields with a 256-bit modulus and 256-bit group order to be of the same order of magnitude [[AL-022]].",
+      "Babbush et al. say their estimates are sensitive to curve parameters and do not apply unchanged to all elliptic curves used in blockchain cryptography; they expect the cost on many curves over finite fields with a 256-bit modulus and 256-bit group order to be of the same order of magnitude [[AL-0022]].",
       "No estimate for Ed25519 or Curve25519 specifically was found (searched 2026-12-13).",
-      "Schrottenloher published logical circuits for secp256k1 close to the costs that Babbush et al. attested without revealing their circuits, with the code in the open; Häner et al. build their trapped-ion estimate on them [[QC-046]] [[QC-034]].",
-      "Most estimates since 2025 that include a physical model assume magic-state cultivation, which Google tested on hardware in December 2025 at small scale [[QC-044]]. Those estimates are Gidney 2025, both Pinnacle papers, Cain et al., Babbush et al., and Sharma and Lau through Gidney's model. Häner et al. (trapped ions) use distillation, and Alice & Bob's cat-qubit estimate uses its own factories."
+      "Schrottenloher published logical circuits for secp256k1 close to the costs that Babbush et al. attested without revealing their circuits, with the code in the open; Häner et al. build their trapped-ion estimate on them [[QC-0046]] [[QC-0034]].",
+      "Most estimates since 2025 that include a physical model assume magic-state cultivation, which Google tested on hardware in December 2025 at small scale [[QC-0044]]. Those estimates are Gidney 2025, both Pinnacle papers, Cain et al., Babbush et al., and Sharma and Lau through Gidney's model. Häner et al. (trapped ions) use distillation, and Alice & Bob's cat-qubit estimate uses its own factories."
     ]
   },
   "progress": [
@@ -496,7 +496,7 @@
       "logical_qubits": 1,
       "date": "2024-08-24",
       "code": "Error-corrected: one logical memory qubit in a distance-7 surface code (101 qubits).",
-      "refs": ["QC-002"]
+      "refs": ["QC-0002"]
     },
     {
       "label": "AWS Ocelot",
@@ -504,7 +504,7 @@
       "logical_qubits": 1,
       "date": "2024-09-19",
       "code": "Error-corrected, phase flips only: cat qubits with a distance-5 repetition code.",
-      "refs": ["QC-022"]
+      "refs": ["QC-0022"]
     },
     {
       "label": "Harvard, MIT, QuEra",
@@ -512,7 +512,7 @@
       "logical_qubits": 96,
       "date": "2025-06-25",
       "code": "Distance 4 with post-selection: 16 blocks of the ⟦16,6,4⟧ code in a cluster-state experiment.",
-      "refs": ["QC-048", "QC-014"]
+      "refs": ["QC-0048", "QC-0014"]
     },
     {
       "label": "Quantinuum Helios (iceberg code)",
@@ -520,7 +520,7 @@
       "logical_qubits": 48,
       "date": "2026-02-25",
       "code": "Distance 4 with post-selection: ⟦80,48,4⟧ concatenated iceberg code; corrects one error, discards runs with larger detected errors (62% kept in the memory test).",
-      "refs": ["QC-047", "QC-008"]
+      "refs": ["QC-0047", "QC-0008"]
     },
     {
       "label": "Atom Computing (toric code)",
@@ -528,7 +528,7 @@
       "logical_qubits": 1,
       "date": "2026-06-02",
       "code": "Error-corrected: one logical qubit in a ⟦32,1,(6,4)⟧ toric code, up to 90 cycles.",
-      "refs": ["QC-016"]
+      "refs": ["QC-0016"]
     },
     {
       "label": "Quantinuum Helios (colour code)",
@@ -536,7 +536,7 @@
       "logical_qubits": 1,
       "date": "2026-10-16",
       "code": "Error-corrected, no post-selection: one logical qubit in a distance-7 colour code.",
-      "refs": ["QC-045"]
+      "refs": ["QC-0045"]
     },
     {
       "label": "Roetteler et al. (P-256)",
@@ -544,7 +544,7 @@
       "logical_qubits": 2330,
       "date": "2017-06-21",
       "error_model": "Logical only (no physical model).",
-      "refs": ["AL-048"]
+      "refs": ["AL-0048"]
     },
     {
       "label": "Häner et al. 2020's depth-optimised circuit, used by Webber et al.",
@@ -552,7 +552,7 @@
       "logical_qubits": 2871,
       "date": "2021-08-27",
       "error_model": "Surface code, 0.1% error, 1 µs cycle, 10 µs reaction time.",
-      "refs": ["QC-029"]
+      "refs": ["QC-0029"]
     },
     {
       "label": "Gouzien et al. (secp256k1)",
@@ -560,7 +560,7 @@
       "logical_qubits": 2326,
       "date": "2023-02-13",
       "error_model": "Cat qubits, single- to two-photon loss ratio 10⁻⁵, 500 ns cycle.",
-      "refs": ["QC-030"]
+      "refs": ["QC-0030"]
     },
     {
       "label": "Babbush et al. (secp256k1)",
@@ -568,7 +568,7 @@
       "logical_qubits": 1200,
       "date": "2026-03-30",
       "error_model": "At most 1,200 (or at most 1,450 with fewer Toffolis); 0.1% error, planar superconducting; circuits withheld, attested by a zero-knowledge proof.",
-      "refs": ["AL-022"]
+      "refs": ["AL-0022"]
     },
     {
       "label": "Schrottenloher (secp256k1)",
@@ -576,7 +576,7 @@
       "logical_qubits": 1208,
       "date": "2026-06-01",
       "error_model": "Logical only (space-optimised circuit, full run; circuits published as code).",
-      "refs": ["QC-046"]
+      "refs": ["QC-0046"]
     },
     {
       "label": "Luo et al. (256-bit prime curve)",
@@ -584,7 +584,7 @@
       "logical_qubits": 835,
       "date": "2026-07-15",
       "error_model": "Logical only (no physical model).",
-      "refs": ["QC-033"]
+      "refs": ["QC-0033"]
     },
     {
       "label": "Häner et al. (secp256k1)",
@@ -592,34 +592,34 @@
       "logical_qubits": 1450,
       "date": "2026-09-04",
       "error_model": "About 1,450; trapped ions with loss correction.",
-      "refs": ["QC-034"]
+      "refs": ["QC-0034"]
     }
   ],
   "milestones": [
     {
       "measure": "Logical qubits",
-      "latest": "48 logical qubits in a distance-4 code, beyond break-even, with post-selection (Quantinuum, Feb 2026) [[QC-047]] [[QC-008]]; Harvard, MIT and QuEra had up to 96 distance-4 logical qubits active at once in an entanglement experiment, also with post-selection (Nature 2025) [[QC-048]]. The latest found (searched 2026-12-16).",
-      "refs": ["QC-047", "QC-008", "QC-048"]
+      "latest": "48 logical qubits in a distance-4 code, beyond break-even, with post-selection (Quantinuum, Feb 2026) [[QC-0047]] [[QC-0008]]; Harvard, MIT and QuEra had up to 96 distance-4 logical qubits active at once in an entanglement experiment, also with post-selection (Nature 2025) [[QC-0048]]. The latest found (searched 2026-12-16).",
+      "refs": ["QC-0047", "QC-0008", "QC-0048"]
     },
     {
       "measure": "Logical error rate",
       "latest": "About 5 × 10⁻⁶ per round of syndrome extraction, a memory figure for a distance-7 colour code, error-corrected without post-selection; 7 × 10⁻⁵ per logical two-qubit Clifford gate at distance 5 (Quantinuum, Oct 2026).",
-      "refs": ["QC-045"]
+      "refs": ["QC-0045"]
     },
     {
       "measure": "Magic-state quality",
-      "latest": "Lowest reported error of a cultivated T state: about 2 × 10⁻⁵ before it leaves the small code, keeping about three times as many attempts as Google's 8% [[QC-044]]; after moving into a surface code, fidelity stayed above 0.99 ten rounds later at about 5% of attempts kept (Liao et al., on IBM's Nighthawk processor, preprint, Nov 2026) [[QC-049]]. No experiment reports a production rate; the estimates assume millions to billions of magic states in one run.",
-      "refs": ["QC-049", "QC-044"]
+      "latest": "Lowest reported error of a cultivated T state: about 2 × 10⁻⁵ before it leaves the small code, keeping about three times as many attempts as Google's 8% [[QC-0044]]; after moving into a surface code, fidelity stayed above 0.99 ten rounds later at about 5% of attempts kept (Liao et al., on IBM's Nighthawk processor, preprint, Nov 2026) [[QC-0049]]. No experiment reports a production rate; the estimates assume millions to billions of magic states in one run.",
+      "refs": ["QC-0049", "QC-0044"]
     },
     {
       "measure": "Attack runtime",
       "latest": "Lowest estimated runtime: about 9 minutes per key once the first half of the computation has been run in advance (\"primed\"), or 18–23 minutes for a whole run, on fewer than 500,000 physical qubits at 0.1% error with a 10 µs reaction time (Babbush et al., secp256k1; circuits withheld, attested by a zero-knowledge proof). This is an estimate for hardware that does not exist, not a date.",
-      "refs": ["AL-022"]
+      "refs": ["AL-0022"]
     }
   ],
   "progress_notes": [
     "A demonstrated logical qubit is not the same as one an attack needs: the estimates assume logical qubits that run tens of millions to billions of gates in one computation without a logical error, far beyond the short runs demonstrated.",
-    "Fewer logical qubits often cost many more gates: 835 logical qubits need about 2 billion Toffoli gates, against 70–90 million at 1,200–1,450 [[QC-033]] [[AL-022]].",
-    "The chart keeps results whose code can correct at least one error (distance 4 or more). Results that can only detect them (distance 2, every detected error discarded), such as up to 94 logical qubits on Quantinuum's Helios, are left off [[QC-047]]. Litinski's 3,000 memory qubits are a stated overestimate, not a computed count, and are left off too [[QC-031]]."
+    "Fewer logical qubits often cost many more gates: 835 logical qubits need about 2 billion Toffoli gates, against 70–90 million at 1,200–1,450 [[QC-0033]] [[AL-0022]].",
+    "The chart keeps results whose code can correct at least one error (distance 4 or more). Results that can only detect them (distance 2, every detected error discarded), such as up to 94 logical qubits on Quantinuum's Helios, are left off [[QC-0047]]. Litinski's 3,000 memory qubits are a stated overestimate, not a computed count, and are left off too [[QC-0031]]."
   ]
 }

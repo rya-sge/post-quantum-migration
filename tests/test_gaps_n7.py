@@ -50,7 +50,7 @@ class GapsN7Test(unittest.TestCase):
     def test_key_derivation_drafts_are_called_drafts(self):
         text = gap(self.cross, "Deriving post-quantum keys")
         refs = {ref["id"]: ref for ref in read("references/chains.json")}
-        for ref_id in ("CH-230", "CH-231", "CH-232"):
+        for ref_id in ("CH-0230", "CH-0231", "CH-0232"):
             with self.subTest(ref=ref_id):
                 self.assertIn(f"[[{ref_id}]]", text)
                 self.assertIn("(Draft", refs[ref_id]["title"])

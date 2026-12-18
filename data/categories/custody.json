@@ -5,19 +5,19 @@
   "provider": true,
   "intro": [
     "This page lists custody providers, firms that hold digital assets for clients; their keys sit in {{mpc}} platforms or hardware security modules ({{hsm|HSMs}}). MPC and wallet-infrastructure vendors, and HSMs and cloud key-management services, have their own pages.",
-    "DFNS, an MPC and wallet-infrastructure vendor, says it \"does not hold or control digital assets\" and is not a custodian under the EU's MiCA rules [[CU-054]]; its French custody registration was struck off on 2 July 2026 [[CU-055]]. It is listed on the MPC & wallet infrastructure page, not here.",
+    "DFNS, an MPC and wallet-infrastructure vendor, says it \"does not hold or control digital assets\" and is not a custodian under the EU's MiCA rules [[CU-0054]]; its French custody registration was struck off on 2 July 2026 [[CU-0055]]. It is listed on the MPC & wallet infrastructure page, not here.",
     "A chain can only be used with post-quantum accounts once the custody layer can generate, store and sign with the new keys. That depends on the key technology:",
     [
-      "Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware version, while MPC needs a new threshold protocol for each family, recent (2025–2026) for {{ml-dsa}} [[CU-009]].",
-      "DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme, and that post-quantum keys will sign inside HSMs and enclaves until threshold protocols mature [[CU-040]]."
+      "Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware version, while MPC needs a new threshold protocol for each family, recent (2025–2026) for {{ml-dsa}} [[CU-0009]].",
+      "DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme, and that post-quantum keys will sign inside HSMs and enclaves until threshold protocols mature [[CU-0040]]."
     ],
-    "In January 2026 {{nist}} published its First Call for Multi-Party Threshold Schemes (IR 8214C) [[CU-043]], whose scope covers threshold signing for NIST-standardised signatures, ML-DSA, SLH-DSA and LMS/XMSS among them (FN-DSA only once standardised); complete submissions, with an open-source reference implementation, were due on 19 Oct 2026; the call commits NIST to no standard; it plans an initial report around 2027 to inform future recommendations [[CU-044]]."
+    "In January 2026 {{nist}} published its First Call for Multi-Party Threshold Schemes (IR 8214C) [[CU-0043]], whose scope covers threshold signing for NIST-standardised signatures, ML-DSA, SLH-DSA and LMS/XMSS among them (FN-DSA only once standardised); complete submissions, with an open-source reference implementation, were due on 19 Oct 2026; the call commits NIST to no standard; it plans an initial report around 2027 to inform future recommendations [[CU-0044]]."
   ],
   "legend_note": [
     "Three columns.",
     [
       "Keys (signing & encryption): the post-quantum cryptography the product uses or offers for its keys ({{hsm}} firmware, {{mpc}} protocols, signing, key generation, storage, wrapping and backups), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, MPC + TEE, or not disclosed) taken from the provider's own source; a key exchange never counts here.",
-      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement. A pilot needs a named customer: a demonstration on the provider's own account, such as Fireblocks' NEAR account, is not testing, while Taurus's transfers with Swissquote are [[CU-001]] [[CU-149]].",
+      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement. A pilot needs a named customer: a demonstration on the provider's own account, such as Fireblocks' NEAR account, is not testing, while Taurus's transfers with Swissquote are [[CU-0001]] [[CU-0149]].",
       "TLS transport: a post-quantum or hybrid key exchange on the provider's own connections (TLS, SSH, its API, internal links); it protects the recorded traffic of that connection only, not signatures or stored keys, and it is shown but not counted in the row's summary."
     ]
   ],
@@ -40,25 +40,25 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "Anchorage says it is deploying post-quantum cryptography within its {{hsm}} infrastructure and \"running post-quantum algorithms in production environments today\", and that it is developing new HSM hardware [[CU-005]]. It names no algorithm, HSM vendor, use or date, so no post-quantum algorithm in use for its keys can be counted.",
+          "text": "Anchorage says it is deploying post-quantum cryptography within its {{hsm}} infrastructure and \"running post-quantum algorithms in production environments today\", and that it is developing new HSM hardware [[CU-0005]]. It names no algorithm, HSM vendor, use or date, so no post-quantum algorithm in use for its keys can be counted.",
           "short": "Post-quantum cryptography being deployed in its HSM infrastructure and new HSM hardware in development; no algorithm, vendor, use or date.",
           "refs": [
-            "CU-005"
+            "CU-0005"
           ]
         },
         "chain-support": {
           "level": "none",
-          "text": "Anchorage does not describe signing clients' on-chain assets with post-quantum schemes; it would migrate them once a chain adds a post-quantum upgrade [[CU-005]] (searched 2026-12-15)",
+          "text": "Anchorage does not describe signing clients' on-chain assets with post-quantum schemes; it would migrate them once a chain adds a post-quantum upgrade [[CU-0005]] (searched 2026-12-15)",
           "refs": [
-            "CU-005"
+            "CU-0005"
           ]
         },
         "transport": {
           "level": "live",
-          "text": "Anchorage says it has deployed \"quantum-resistant TLS\" across its internal systems, and that hybrid post-quantum key encapsulation is active by default on its managed ChromeOS devices; it names no scheme [[CU-005]]. These are its internal connections and staff devices, not client connections. A post-quantum key exchange protects the recorded traffic of those connections only, not signatures, authentication or stored keys.",
+          "text": "Anchorage says it has deployed \"quantum-resistant TLS\" across its internal systems, and that hybrid post-quantum key encapsulation is active by default on its managed ChromeOS devices; it names no scheme [[CU-0005]]. These are its internal connections and staff devices, not client connections. A post-quantum key exchange protects the recorded traffic of those connections only, not signatures, authentication or stored keys.",
           "short": "Post-quantum TLS on internal systems and hybrid key encapsulation on managed ChromeOS devices; no scheme named.",
           "refs": [
-            "CU-005"
+            "CU-0005"
           ]
         }
       },
@@ -71,21 +71,21 @@
       },
       "details": [
         {
-          "text": "Anchorage argues HSM-based custody can adopt new standards faster than {{mpc}}-based approaches [[CU-005]].",
+          "text": "Anchorage argues HSM-based custody can adopt new standards faster than {{mpc}}-based approaches [[CU-0005]].",
           "refs": [
-            "CU-005"
+            "CU-0005"
           ]
         },
         {
-          "text": "Anchorage proposes a \"Post-Quantum Turnstile\", a STARK-based zero-knowledge proof with which owners of legacy keys prove ownership and move signing authority to post-quantum schemes, naming Bitcoin as its first application; it gives no date, and it is a proposal, not a service [[CU-005]].",
+          "text": "Anchorage proposes a \"Post-Quantum Turnstile\", a STARK-based zero-knowledge proof with which owners of legacy keys prove ownership and move signing authority to post-quantum schemes, naming Bitcoin as its first application; it gives no date, and it is a proposal, not a service [[CU-0005]].",
           "refs": [
-            "CU-005"
+            "CU-0005"
           ]
         },
         {
-          "text": "Anchorage has open-sourced sqisign-rs, a Rust implementation of the SQIsign isogeny signature, a candidate in NIST's additional-signatures process, not a standard [[CU-005]].",
+          "text": "Anchorage has open-sourced sqisign-rs, a Rust implementation of the SQIsign isogeny signature, a candidate in NIST's additional-signatures process, not a standard [[CU-0005]].",
           "refs": [
-            "CU-005"
+            "CU-0005"
           ]
         }
       ],
@@ -97,7 +97,7 @@
           "purpose": "key exchange / transport",
           "status": "live",
           "refs": [
-            "CU-005"
+            "CU-0005"
           ]
         }
       ]
@@ -113,18 +113,18 @@
       "layers": {
         "keys": {
           "level": "research",
-          "text": "26 May 2026: with Silence Laboratories [[CU-028]], an {{mpc}} protocol producing {{ml-dsa}} signatures (threshold ML-DSA is not a NIST standard) used in a transaction simulation on BitGo's MPC wallet infrastructure [[CU-003]].",
+          "text": "26 May 2026: with Silence Laboratories [[CU-0028]], an {{mpc}} protocol producing {{ml-dsa}} signatures (threshold ML-DSA is not a NIST standard) used in a transaction simulation on BitGo's MPC wallet infrastructure [[CU-0003]].",
           "short": "26 May 2026: an {{mpc}} protocol producing {{ml-dsa}} signatures, used in a transaction simulation; threshold ML-DSA not a NIST standard.",
           "refs": [
-            "CU-003",
-            "CU-028"
+            "CU-0003",
+            "CU-0028"
           ]
         },
         "chain-support": {
           "level": "research",
-          "text": "The same 26 May 2026 simulation, the first post-quantum transaction simulation by a regulated custodian according to BitGo; no production support announced [[CU-003]].",
+          "text": "The same 26 May 2026 simulation, the first post-quantum transaction simulation by a regulated custodian according to BitGo; no production support announced [[CU-0003]].",
           "refs": [
-            "CU-003"
+            "CU-0003"
           ]
         },
         "transport": {
@@ -139,22 +139,22 @@
       ],
       "today": [],
       "milestone": {
-        "text": "Continued development and testing with select customers; no general-availability date [[CU-003]]",
+        "text": "Continued development and testing with select customers; no general-availability date [[CU-0003]]",
         "refs": [
-          "CU-003"
+          "CU-0003"
         ]
       },
       "details": [
         {
-          "text": "9 Jul 2026: Bitcoin quantum-risk tools (risk score, {{utxo}} selection, moving funds off exposed addresses); BitGo says they are not a substitute for a protocol-level post-quantum signature upgrade [[CU-004]].",
+          "text": "9 Jul 2026: Bitcoin quantum-risk tools (risk score, {{utxo}} selection, moving funds off exposed addresses); BitGo says they are not a substitute for a protocol-level post-quantum signature upgrade [[CU-0004]].",
           "refs": [
-            "CU-004"
+            "CU-0004"
           ]
         },
         {
-          "text": "28 Apr 2026: named by Silence Laboratories as a design partner for its {{ml-dsa}} {{mpc}} wallet infrastructure [[CU-156]].",
+          "text": "28 Apr 2026: named by Silence Laboratories as a design partner for its {{ml-dsa}} {{mpc}} wallet infrastructure [[CU-0156]].",
           "refs": [
-            "CU-156"
+            "CU-0156"
           ]
         }
       ],
@@ -169,7 +169,7 @@
           "purpose": "transaction signing",
           "status": "research",
           "refs": [
-            "CU-003"
+            "CU-0003"
           ]
         }
       ]
@@ -185,25 +185,25 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "CoreKMS, which protects about 99.9% of the assets Coinbase custodies, runs on {{mpc}}; a post-quantum version (PQ-CoreKMS) combining secure enclaves, secret sharing and threshold cryptography is to be delivered within a year of 23 Jul 2026, with full {{lattice|lattice-based}} MPC over the following two to three years [[CU-006]].",
+          "text": "CoreKMS, which protects about 99.9% of the assets Coinbase custodies, runs on {{mpc}}; a post-quantum version (PQ-CoreKMS) combining secure enclaves, secret sharing and threshold cryptography is to be delivered within a year of 23 Jul 2026, with full {{lattice|lattice-based}} MPC over the following two to three years [[CU-0006]].",
           "short": "PQ-CoreKMS, a post-quantum version of its {{mpc}} key system, is due within a year of 23 Jul 2026.",
           "refs": [
-            "CU-006"
+            "CU-0006"
           ]
         },
         "chain-support": {
           "level": "none",
-          "text": "On 10 Dec 2026 Coinbase said its vaults are being upgraded to support the post-quantum signature schemes major blockchains will adopt, and that it will support upgraded chains once they migrate; it names no scheme, chain or date [[CU-114]] (searched 2026-12-15)",
+          "text": "On 10 Dec 2026 Coinbase said its vaults are being upgraded to support the post-quantum signature schemes major blockchains will adopt, and that it will support upgraded chains once they migrate; it names no scheme, chain or date [[CU-0114]] (searched 2026-12-15)",
           "short": "Vaults to support the signature schemes chains adopt, once they migrate; no scheme, chain or date.",
           "refs": [
-            "CU-114"
+            "CU-0114"
           ]
         },
         "transport": {
           "level": "none",
-          "text": "On 10 Dec 2026 Coinbase said it is accelerating post-quantum upgrade timelines for encryption, authentication and \"secure Internet connections\", naming no scheme, connection or date [[CU-114]]. No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "text": "On 10 Dec 2026 Coinbase said it is accelerating post-quantum upgrade timelines for encryption, authentication and \"secure Internet connections\", naming no scheme, connection or date [[CU-0114]]. No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
           "refs": [
-            "CU-114"
+            "CU-0114"
           ],
           "short": "Coinbase says it is speeding up post-quantum work on secure Internet connections; no scheme, connection or date."
         }
@@ -212,35 +212,35 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "2027: within the next year (from 23 Jul 2026), the PQ-CoreKMS signing pipeline; full post-quantum MPC two to three years later [[CU-006]]",
+        "text": "2027: within the next year (from 23 Jul 2026), the PQ-CoreKMS signing pipeline; full post-quantum MPC two to three years later [[CU-0006]]",
         "date": "2027-07",
         "refs": [
-          "CU-006"
+          "CU-0006"
         ]
       },
       "details": [
         {
-          "text": "13 Oct 2026: Coinbase asked that Bitcoin's post-quantum options be MPC-friendly [[CU-007]].",
+          "text": "13 Oct 2026: Coinbase asked that Bitcoin's post-quantum options be MPC-friendly [[CU-0007]].",
           "refs": [
-            "CU-007"
+            "CU-0007"
           ]
         },
         {
-          "text": "3 Dec 2026: Coinbase's CEO wrote on X that the system upgrades are already well underway [[CU-008]].",
+          "text": "3 Dec 2026: Coinbase's CEO wrote on X that the system upgrades are already well underway [[CU-0008]].",
           "refs": [
-            "CU-008"
+            "CU-0008"
           ]
         },
         {
-          "text": "8 Dec 2026: Coinbase Institutional quoted its CFO, Alesia Haas: \"Most of our assets are already stored in a post-quantum way\"; the post names no algorithm or system [[CU-045]].",
+          "text": "8 Dec 2026: Coinbase Institutional quoted its CFO, Alesia Haas: \"Most of our assets are already stored in a post-quantum way\"; the post names no algorithm or system [[CU-0045]].",
           "refs": [
-            "CU-045"
+            "CU-0045"
           ]
         },
         {
-          "text": "10 Dec 2026: Coinbase is moving the BTC it stores from reusable to single-use addresses by about 19 Jan 2027, and most other assets by the end of February 2027. It calls them resistant to quantum attacks because the public key stays hidden behind a hash until the address spends. Coinbase says this is a mitigation without post-quantum cryptography [[CU-114]].",
+          "text": "10 Dec 2026: Coinbase is moving the BTC it stores from reusable to single-use addresses by about 19 Jan 2027, and most other assets by the end of February 2027. It calls them resistant to quantum attacks because the public key stays hidden behind a hash until the address spends. Coinbase says this is a mitigation without post-quantum cryptography [[CU-0114]].",
           "refs": [
-            "CU-114"
+            "CU-0114"
           ]
         },
         {
@@ -262,7 +262,7 @@
           "purpose": "transaction signing",
           "status": "planned",
           "refs": [
-            "CU-006"
+            "CU-0006"
           ]
         }
       ]
@@ -314,31 +314,31 @@
       "layers": {
         "keys": {
           "level": "testing",
-          "text": "Taurus says the {{slh-dsa}} key of its Dec 2026 Arc pilot was generated and used inside \"FIPS certified\" Thales {{hsm|HSMs}} \"enhanced by Taurus's own security engine\", without {{mpc}} [[CU-149]] [[CU-151]]. The chain shows that the key signs, not where it is held; Taurus does not name the HSM model, and the Thales Luna certificate #5450 lists ML-DSA, ML-KEM and LMS but not {{slh-dsa}} [[CU-150]] [[CU-013]]. Its key management and cryptography policy also defines {{ml-dsa}}, {{ml-kem}} and hybrid modes, and long-term backups \"rely only on quantum-safe cryptography\", with the algorithm not named [[CU-009]].",
+          "text": "Taurus says the {{slh-dsa}} key of its Dec 2026 Arc pilot was generated and used inside \"FIPS certified\" Thales {{hsm|HSMs}} \"enhanced by Taurus's own security engine\", without {{mpc}} [[CU-0149]] [[CU-0151]]. The chain shows that the key signs, not where it is held; Taurus does not name the HSM model, and the Thales Luna certificate #5450 lists ML-DSA, ML-KEM and LMS but not {{slh-dsa}} [[CU-0150]] [[CU-0013]]. Its key management and cryptography policy also defines {{ml-dsa}}, {{ml-kem}} and hybrid modes, and long-term backups \"rely only on quantum-safe cryptography\", with the algorithm not named [[CU-0009]].",
           "short": "Taurus says its Arc pilot's {{slh-dsa}} key is in Thales HSMs (unshown); SLH-DSA is not on the Luna FIPS certificate.",
           "refs": [
-            "CU-149",
-            "CU-151",
-            "CU-150",
-            "CU-013",
-            "CU-009"
+            "CU-0149",
+            "CU-0151",
+            "CU-0150",
+            "CU-0013",
+            "CU-0009"
           ]
         },
         "chain-support": {
           "level": "testing",
-          "text": "On 15 Dec 2026 Taurus said it had executed, with Swissquote, transactions on Arc mainnet through Taurus-PROTECT; on 14 and 15 Dec one [[std:erc-4337]] smart account sent 0.1 and 10 USDC, each user operation checked with an {{slh-dsa|SLH-DSA-SHA2-128s}} signature by Arc's built-in verifier [[CU-149]] [[CU-150]]. Parts stay classical: each operation reached the chain in an {{ecdsa}}-signed transaction from a relayer that cannot alter it, the contract's source is not published, and a single administrator address without contract code (in practice a classical key) can replace the account's code at any time, without delay [[CU-150]]. Taurus says it ran similar flows on Ethereum's Sepolia testnet, without publishing a transaction, and that Taurus-PROTECT clients can use post-quantum signatures today; no use beyond this pilot is shown [[CU-149]] [[CU-151]].",
+          "text": "On 15 Dec 2026 Taurus said it had executed, with Swissquote, transactions on Arc mainnet through Taurus-PROTECT; on 14 and 15 Dec one [[std:erc-4337]] smart account sent 0.1 and 10 USDC, each user operation checked with an {{slh-dsa|SLH-DSA-SHA2-128s}} signature by Arc's built-in verifier [[CU-0149]] [[CU-0150]]. Parts stay classical: each operation reached the chain in an {{ecdsa}}-signed transaction from a relayer that cannot alter it, the contract's source is not published, and a single administrator address without contract code (in practice a classical key) can replace the account's code at any time, without delay [[CU-0150]]. Taurus says it ran similar flows on Ethereum's Sepolia testnet, without publishing a transaction, and that Taurus-PROTECT clients can use post-quantum signatures today; no use beyond this pilot is shown [[CU-0149]] [[CU-0151]].",
           "short": "Mainnet pilot with Swissquote (Dec 2026): one Arc smart account's transfers checked with {{slh-dsa|SLH-DSA-SHA2-128s}}; relay and upgrade key classical.",
           "refs": [
-            "CU-149",
-            "CU-150",
-            "CU-151"
+            "CU-0149",
+            "CU-0150",
+            "CU-0151"
           ]
         },
         "transport": {
           "level": "none",
-          "text": "Taurus's cryptography policy defines {{ml-kem}} and hybrid modes, and its pages advise deploying hybrid transport where available, but they do not say Taurus's own connections use a post-quantum key exchange [[CU-009]]. No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "text": "Taurus's cryptography policy defines {{ml-kem}} and hybrid modes, and its pages advise deploying hybrid transport where available, but they do not say Taurus's own connections use a post-quantum key exchange [[CU-0009]]. No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
           "refs": [
-            "CU-009"
+            "CU-0009"
           ],
           "short": "Its policy defines {{ml-kem}} and hybrid modes; its pages do not say its own connections use them."
         }
@@ -351,29 +351,29 @@
       ],
       "today": [],
       "milestone": {
-        "text": "By or before 2029: blockchains expected to migrate (an expectation for chains, not a Taurus delivery date) [[CU-009]]",
+        "text": "By or before 2029: blockchains expected to migrate (an expectation for chains, not a Taurus delivery date) [[CU-0009]]",
         "date": "2029",
         "refs": [
-          "CU-009"
+          "CU-0009"
         ]
       },
       "details": [
         {
-          "text": "Taurus notes that tier-1 {{hsm|HSMs}} already support every post-quantum signature family, while {{mpc}} needs a new threshold protocol for each family [[CU-009]].",
+          "text": "Taurus notes that tier-1 {{hsm|HSMs}} already support every post-quantum signature family, while {{mpc}} needs a new threshold protocol for each family [[CU-0009]].",
           "refs": [
-            "CU-009"
+            "CU-0009"
           ]
         },
         {
-          "text": "Taurus says it did not use {{mpc}} for this signing because threshold protocols for {{slh-dsa}} are still at the research stage [[CU-149]].",
+          "text": "Taurus says it did not use {{mpc}} for this signing because threshold protocols for {{slh-dsa}} are still at the research stage [[CU-0149]].",
           "refs": [
-            "CU-149"
+            "CU-0149"
           ]
         },
         {
-          "text": "{{slh-dsa|SLH-DSA-SHA2-128s}} is the small-signature parameter set of [[std:fips-205]] at NIST security category 1: 32-byte public key, 7,856-byte signature, no state to track. It is the only set Arc's built-in verifier accepts [[CH-859]].",
+          "text": "{{slh-dsa|SLH-DSA-SHA2-128s}} is the small-signature parameter set of [[std:fips-205]] at NIST security category 1: 32-byte public key, 7,856-byte signature, no state to track. It is the only set Arc's built-in verifier accepts [[CH-0859]].",
           "refs": [
-            "CH-859"
+            "CH-0859"
           ]
         }
       ],
@@ -385,7 +385,7 @@
           "purpose": "data or backup encryption",
           "status": "live",
           "refs": [
-            "CU-009"
+            "CU-0009"
           ]
         },
         {
@@ -394,7 +394,7 @@
           "purpose": "purpose not stated",
           "status": "planned",
           "refs": [
-            "CU-009"
+            "CU-0009"
           ]
         },
         {
@@ -403,8 +403,8 @@
           "purpose": "transaction signing",
           "status": "testing",
           "refs": [
-            "CU-149",
-            "CU-150"
+            "CU-0149",
+            "CU-0150"
           ]
         },
         {
@@ -413,7 +413,7 @@
           "purpose": "purpose not stated",
           "status": "planned",
           "refs": [
-            "CU-009"
+            "CU-0009"
           ]
         }
       ]
@@ -429,10 +429,10 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "Ledger group plan, not specific to Ledger Enterprise: the signed-update process and Genuine Check will migrate to quantum-resistant algorithms, with no algorithm named; {{ml-kem}} and {{ml-dsa}} are experimental Ledger SDK APIs [[CU-010]].",
+          "text": "Ledger group plan, not specific to Ledger Enterprise: the signed-update process and Genuine Check will migrate to quantum-resistant algorithms, with no algorithm named; {{ml-kem}} and {{ml-dsa}} are experimental Ledger SDK APIs [[CU-0010]].",
           "short": "Ledger group plan: signed updates and Genuine Check to migrate, no algorithm named; {{ml-kem}} and {{ml-dsa}} experimental in its SDK.",
           "refs": [
-            "CU-010"
+            "CU-0010"
           ]
         },
         "chain-support": {
@@ -442,10 +442,10 @@
         },
         "transport": {
           "level": "planned",
-          "text": "Ledger group plan, not specific to Ledger Enterprise: in 2027 a hybrid Secure Channel \"with post-quantum algorithms built in\"; Secure Channels are the encrypted communication between Ledger products and Ledger {{hsm|HSMs}}, and no scheme is named [[CU-010]]. It would protect the recorded traffic of that link, not signatures or stored keys.",
+          "text": "Ledger group plan, not specific to Ledger Enterprise: in 2027 a hybrid Secure Channel \"with post-quantum algorithms built in\"; Secure Channels are the encrypted communication between Ledger products and Ledger {{hsm|HSMs}}, and no scheme is named [[CU-0010]]. It would protect the recorded traffic of that link, not signatures or stored keys.",
           "short": "Ledger group plan: a hybrid post-quantum Secure Channel between its products and its {{hsm|HSMs}} in 2027.",
           "refs": [
-            "CU-010"
+            "CU-0010"
           ]
         }
       },
@@ -456,10 +456,10 @@
       ],
       "today": [],
       "milestone": {
-        "text": "2027: Ledger Atom, secure-element accelerators for post-quantum algorithms [[CU-010]]",
+        "text": "2027: Ledger Atom, secure-element accelerators for post-quantum algorithms [[CU-0010]]",
         "date": "2027",
         "refs": [
-          "CU-010"
+          "CU-0010"
         ]
       },
       "details": [],
@@ -471,7 +471,7 @@
           "purpose": "key exchange / transport",
           "status": "planned",
           "refs": [
-            "CU-010"
+            "CU-0010"
           ]
         },
         {
@@ -480,7 +480,7 @@
           "purpose": "firmware or code signing",
           "status": "planned",
           "refs": [
-            "CU-010"
+            "CU-0010"
           ]
         }
       ]
@@ -496,10 +496,10 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "A 7 Jul 2026 article sets out a post-quantum roadmap of six governance priorities (monitor, identify critical systems, assess exposure, prepare crypto-agile migration paths, review suppliers, maintain governance); it names no algorithm, product change or date [[CU-042]] (searched 2026-12-11)",
+          "text": "A 7 Jul 2026 article sets out a post-quantum roadmap of six governance priorities (monitor, identify critical systems, assess exposure, prepare crypto-agile migration paths, review suppliers, maintain governance); it names no algorithm, product change or date [[CU-0042]] (searched 2026-12-11)",
           "short": "A 7 Jul 2026 roadmap of six governance priorities; no algorithm, product change or date.",
           "refs": [
-            "CU-042"
+            "CU-0042"
           ]
         },
         "chain-support": {
@@ -551,16 +551,16 @@
       },
       "details": [
         {
-          "text": "Wallet seeds and custody keys are generated and used only inside [[std:fips-140-2]] Level 3 {{hsm|HSMs}} and never leave the HSM boundary; quorum approvals, address allowlists and spending limits are checked before any hardware signature, with an automated co-signer (TCSS) [[CU-046]].",
+          "text": "Wallet seeds and custody keys are generated and used only inside [[std:fips-140-2]] Level 3 {{hsm|HSMs}} and never leave the HSM boundary; quorum approvals, address allowlists and spending limits are checked before any hardware signature, with an automated co-signer (TCSS) [[CU-0046]].",
           "refs": [
-            "CU-046"
+            "CU-0046"
           ]
         },
         {
-          "text": "Offered custodial (multi-tenant or dedicated) or non-custodial on premises, online or air-gapped, for Bitcoin, Ethereum, Solana, BNB Smart Chain and EVM layer-2 networks [[CU-046]]. Bitpanda Enterprise is the former Bitpanda Technology Solutions [[CU-047]].",
+          "text": "Offered custodial (multi-tenant or dedicated) or non-custodial on premises, online or air-gapped, for Bitcoin, Ethereum, Solana, BNB Smart Chain and EVM layer-2 networks [[CU-0046]]. Bitpanda Enterprise is the former Bitpanda Technology Solutions [[CU-0047]].",
           "refs": [
-            "CU-046",
-            "CU-047"
+            "CU-0046",
+            "CU-0047"
           ]
         }
       ],
@@ -575,29 +575,29 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "Fireblocks' platform-wide roadmap, which its custody business runs on: 3 Dec 2026, building post-quantum signing ({{ml-dsa|ML-DSA}} and hash-based schemes) [[CU-002]]; 9 Dec 2026, post-quantum {{mpc}} implementations rolling out through 2027 aligned with each chain, external {{hsm|HSMs}} following their vendors' roadmaps, and a new post-quantum encrypted key backup for customers [[CU-038]]. Neither post names Fireblocks Trust Company itself.",
+          "text": "Fireblocks' platform-wide roadmap, which its custody business runs on: 3 Dec 2026, building post-quantum signing ({{ml-dsa|ML-DSA}} and hash-based schemes) [[CU-0002]]; 9 Dec 2026, post-quantum {{mpc}} implementations rolling out through 2027 aligned with each chain, external {{hsm|HSMs}} following their vendors' roadmaps, and a new post-quantum encrypted key backup for customers [[CU-0038]]. Neither post names Fireblocks Trust Company itself.",
           "short": "Fireblocks' platform roadmap: post-quantum MPC through 2027, per chain; neither post names Fireblocks Trust Company.",
           "refs": [
-            "CU-002",
-            "CU-038"
+            "CU-0002",
+            "CU-0038"
           ]
         },
         "chain-support": {
           "level": "planned",
-          "text": "Fireblocks' platform plan moves wallet signing to post-quantum schemes through 2027, chain by chain [[CU-038]]; no statement names Fireblocks Trust Company itself. On 1 Oct 2026 it rotated one funded NEAR mainnet account to {{ml-dsa|ML-DSA-65}} as its own demonstration, with no customer named [[CU-001]]. That keeps it planned while Taurus is testing: Taurus reports a mainnet pilot with a named bank customer, Swissquote [[CU-149]].",
+          "text": "Fireblocks' platform plan moves wallet signing to post-quantum schemes through 2027, chain by chain [[CU-0038]]; no statement names Fireblocks Trust Company itself. On 1 Oct 2026 it rotated one funded NEAR mainnet account to {{ml-dsa|ML-DSA-65}} as its own demonstration, with no customer named [[CU-0001]]. That keeps it planned while Taurus is testing: Taurus reports a mainnet pilot with a named bank customer, Swissquote [[CU-0149]].",
           "short": "Platform plan: wallet signing to post-quantum through 2027, per chain; one NEAR demonstration account on {{ml-dsa|ML-DSA-65}}.",
           "refs": [
-            "CU-038",
-            "CU-001",
-            "CU-149"
+            "CU-0038",
+            "CU-0001",
+            "CU-0149"
           ]
         },
         "transport": {
           "level": "planned",
-          "text": "Fireblocks' platform-wide plan: all internal systems, communications and client software to move to post-quantum algorithms by the end of 2027, high-risk components first in Q1 2027; no algorithm is named, and the post does not name Fireblocks Trust Company [[CU-038]].",
+          "text": "Fireblocks' platform-wide plan: all internal systems, communications and client software to move to post-quantum algorithms by the end of 2027, high-risk components first in Q1 2027; no algorithm is named, and the post does not name Fireblocks Trust Company [[CU-0038]].",
           "short": "Platform plan: internal systems, communications and client software by end-2027; no algorithm named.",
           "refs": [
-            "CU-038"
+            "CU-0038"
           ]
         }
       },
@@ -608,18 +608,18 @@
       ],
       "today": [],
       "milestone": {
-        "text": "Q1 2027, platform-wide: API keys and other harvest-now-decrypt-later exposed components first; all internal systems, communications and client software by end-2027 [[CU-038]]",
+        "text": "Q1 2027, platform-wide: API keys and other harvest-now-decrypt-later exposed components first; all internal systems, communications and client software by end-2027 [[CU-0038]]",
         "date": "2027",
         "refs": [
-          "CU-038"
+          "CU-0038"
         ]
       },
       "details": [
         {
-          "text": "Fireblocks Trust Company, LLC holds a limited purpose trust charter from the New York State Department of Financial Services, granted in August 2024 [[CU-056]]; Fireblocks says it \"is authorized to offer digital asset custody services to its clients\" [[CU-057]].",
+          "text": "Fireblocks Trust Company, LLC holds a limited purpose trust charter from the New York State Department of Financial Services, granted in August 2024 [[CU-0056]]; Fireblocks says it \"is authorized to offer digital asset custody services to its clients\" [[CU-0057]].",
           "refs": [
-            "CU-056",
-            "CU-057"
+            "CU-0056",
+            "CU-0057"
           ]
         }
       ],
@@ -637,7 +637,7 @@
           "purpose": "transaction signing",
           "status": "research",
           "refs": [
-            "CU-001"
+            "CU-0001"
           ]
         },
         {
@@ -646,7 +646,7 @@
           "purpose": "purpose not stated",
           "status": "planned",
           "refs": [
-            "CU-002"
+            "CU-0002"
           ]
         },
         {
@@ -655,7 +655,7 @@
           "purpose": "purpose not stated",
           "status": "planned",
           "refs": [
-            "CU-002"
+            "CU-0002"
           ]
         }
       ]
@@ -671,18 +671,18 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "Its key-management documentation lists ECDSA and EdDSA keys only [[CU-071]]; Ripple Custody offers Securosys HSMs, whose maker describes them as offering post-quantum readiness, but Ripple names no post-quantum algorithm in use [[CU-070]] (searched 2026-12-13)",
+          "text": "Its key-management documentation lists ECDSA and EdDSA keys only [[CU-0071]]; Ripple Custody offers Securosys HSMs, whose maker describes them as offering post-quantum readiness, but Ripple names no post-quantum algorithm in use [[CU-0070]] (searched 2026-12-13)",
           "short": "ECDSA and EdDSA keys only; Ripple names no post-quantum algorithm in use, though it offers Securosys HSMs.",
           "refs": [
-            "CU-071",
-            "CU-070"
+            "CU-0071",
+            "CU-0070"
           ]
         },
         "chain-support": {
           "level": "research",
-          "text": "Ripple says it is working with Project Eleven on early custody prototypes, including a post-quantum custody wallet prototype for the XRP Ledger [[ST-007]].",
+          "text": "Ripple says it is working with Project Eleven on early custody prototypes, including a post-quantum custody wallet prototype for the XRP Ledger [[ST-0007]].",
           "refs": [
-            "ST-007"
+            "ST-0007"
           ]
         },
         "transport": {
@@ -698,10 +698,10 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No later than 2028: XRP Ledger full post-quantum transition targeted (a chain target, not a Ripple Custody delivery date) [[ST-007]]",
+        "text": "No later than 2028: XRP Ledger full post-quantum transition targeted (a chain target, not a Ripple Custody delivery date) [[ST-0007]]",
         "date": "2028",
         "refs": [
-          "ST-007"
+          "ST-0007"
         ]
       },
       "details": [],
@@ -719,9 +719,9 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "No post-quantum plan for its own custody systems published by Fidelity Digital Assets; its research covers Bitcoin's options only [[CU-073]] (searched 2026-12-13)",
+          "text": "No post-quantum plan for its own custody systems published by Fidelity Digital Assets; its research covers Bitcoin's options only [[CU-0073]] (searched 2026-12-13)",
           "refs": [
-            "CU-073"
+            "CU-0073"
           ]
         },
         "chain-support": {
@@ -744,10 +744,10 @@
       },
       "details": [
         {
-          "text": "A founding member of the Bitcoin Security Consortium, launched in July 2026 with $15 million pledged over three years for Bitcoin security research [[CU-072]]; on 7 Dec 2026 the consortium said it will help fund, review and test proposals for post-quantum signatures on Bitcoin (media) [[CU-074]].",
+          "text": "A founding member of the Bitcoin Security Consortium, launched in July 2026 with $15 million pledged over three years for Bitcoin security research [[CU-0072]]; on 7 Dec 2026 the consortium said it will help fund, review and test proposals for post-quantum signatures on Bitcoin (media) [[CU-0074]].",
           "refs": [
-            "CU-072",
-            "CU-074"
+            "CU-0072",
+            "CU-0074"
           ]
         }
       ],
@@ -765,9 +765,9 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "Sygnum says its Sygnum Cryo cold storage \"is designed to evolve with security standards, including post-quantum cryptography\", naming no algorithm, component or date [[CU-075]] (searched 2026-12-13)",
+          "text": "Sygnum says its Sygnum Cryo cold storage \"is designed to evolve with security standards, including post-quantum cryptography\", naming no algorithm, component or date [[CU-0075]] (searched 2026-12-13)",
           "refs": [
-            "CU-075"
+            "CU-0075"
           ]
         },
         "chain-support": {
@@ -790,10 +790,10 @@
       },
       "details": [
         {
-          "text": "Keys are generated and kept offline (air-gapped), with [[std:fips-140-2]] Level 3 HSMs [[CU-075]]; its CISO's comment after the NSA warning (2 Dec 2026) describes no Sygnum deployment [[CU-076]].",
+          "text": "Keys are generated and kept offline (air-gapped), with [[std:fips-140-2]] Level 3 HSMs [[CU-0075]]; its CISO's comment after the NSA warning (2 Dec 2026) describes no Sygnum deployment [[CU-0076]].",
           "refs": [
-            "CU-075",
-            "CU-076"
+            "CU-0075",
+            "CU-0076"
           ]
         }
       ],
@@ -955,18 +955,18 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "Private keys sit in FIPS 140-3 Level 3 Securosys Primus {{hsm|HSMs}} in an air-gapped environment [[CU-101]]; Hex Trust's custody and Trust Center pages describe no post-quantum cryptography [[CU-100]] [[CU-101]] (searched 2026-12-13)",
+          "text": "Private keys sit in FIPS 140-3 Level 3 Securosys Primus {{hsm|HSMs}} in an air-gapped environment [[CU-0101]]; Hex Trust's custody and Trust Center pages describe no post-quantum cryptography [[CU-0100]] [[CU-0101]] (searched 2026-12-13)",
           "short": "Keys in FIPS 140-3 Level 3 Securosys {{hsm|HSMs}}; no post-quantum cryptography described.",
           "refs": [
-            "CU-100",
-            "CU-101"
+            "CU-0100",
+            "CU-0101"
           ]
         },
         "chain-support": {
           "level": "none",
-          "text": "Hex Trust describes no custody on post-quantum chains or post-quantum transaction signing [[CU-100]] (searched 2026-12-13)",
+          "text": "Hex Trust describes no custody on post-quantum chains or post-quantum transaction signing [[CU-0100]] (searched 2026-12-13)",
           "refs": [
-            "CU-100"
+            "CU-0100"
           ]
         },
         "transport": {
@@ -987,9 +987,9 @@
       },
       "details": [
         {
-          "text": "Hex Trust holds the keys for its clients in segregated cold storage, and says client assets are legally separate from its own [[CU-100]].",
+          "text": "Hex Trust holds the keys for its clients in segregated cold storage, and says client assets are legally separate from its own [[CU-0100]].",
           "refs": [
-            "CU-100"
+            "CU-0100"
           ]
         }
       ],
@@ -1007,17 +1007,17 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "Custodial wallets keep 95% of assets in cold wallets, with keys in FIPS 140-2 {{hsm|HSMs}}, beside an {{mpc}} wallet product [[CU-102]]; Cobo's custody page describes no post-quantum cryptography [[CU-102]] (searched 2026-12-13)",
+          "text": "Custodial wallets keep 95% of assets in cold wallets, with keys in FIPS 140-2 {{hsm|HSMs}}, beside an {{mpc}} wallet product [[CU-0102]]; Cobo's custody page describes no post-quantum cryptography [[CU-0102]] (searched 2026-12-13)",
           "short": "95% of assets in cold wallets, keys in FIPS 140-2 {{hsm|HSMs}}; no post-quantum cryptography described.",
           "refs": [
-            "CU-102"
+            "CU-0102"
           ]
         },
         "chain-support": {
           "level": "none",
-          "text": "Cobo describes no custody on post-quantum chains or post-quantum transaction signing [[CU-102]] (searched 2026-12-13)",
+          "text": "Cobo describes no custody on post-quantum chains or post-quantum transaction signing [[CU-0102]] (searched 2026-12-13)",
           "refs": [
-            "CU-102"
+            "CU-0102"
           ]
         },
         "transport": {
@@ -1035,9 +1035,9 @@
       },
       "details": [
         {
-          "text": "Cobo's custodial wallets let clients hold assets without managing private keys; Cobo says it is licensed in three jurisdictions, which the page does not name [[CU-102]].",
+          "text": "Cobo's custodial wallets let clients hold assets without managing private keys; Cobo says it is licensed in three jurisdictions, which the page does not name [[CU-0102]].",
           "refs": [
-            "CU-102"
+            "CU-0102"
           ]
         }
       ],
@@ -1055,18 +1055,18 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "Key shares of its {{mpc}} wallets sit on air-gapped FIPS 140-3 devices, and M of N shares must sign [[CU-104]]; Ceffu's pages describe no post-quantum cryptography [[CU-103]] [[CU-104]] (searched 2026-12-13)",
+          "text": "Key shares of its {{mpc}} wallets sit on air-gapped FIPS 140-3 devices, and M of N shares must sign [[CU-0104]]; Ceffu's pages describe no post-quantum cryptography [[CU-0103]] [[CU-0104]] (searched 2026-12-13)",
           "short": "{{mpc}} key shares on air-gapped FIPS 140-3 devices; no post-quantum cryptography described.",
           "refs": [
-            "CU-103",
-            "CU-104"
+            "CU-0103",
+            "CU-0104"
           ]
         },
         "chain-support": {
           "level": "none",
-          "text": "Ceffu describes no custody on post-quantum chains or post-quantum transaction signing [[CU-103]] (searched 2026-12-13)",
+          "text": "Ceffu describes no custody on post-quantum chains or post-quantum transaction signing [[CU-0103]] (searched 2026-12-13)",
           "refs": [
-            "CU-103"
+            "CU-0103"
           ]
         },
         "transport": {
@@ -1084,10 +1084,10 @@
       },
       "details": [
         {
-          "text": "Ceffu says it powers custody for hundreds of institutions, with segregated on-chain cold wallets for each client [[CU-103]] [[CU-104]].",
+          "text": "Ceffu says it powers custody for hundreds of institutions, with segregated on-chain cold wallets for each client [[CU-0103]] [[CU-0104]].",
           "refs": [
-            "CU-103",
-            "CU-104"
+            "CU-0103",
+            "CU-0104"
           ]
         }
       ],
@@ -1105,18 +1105,18 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "5 Oct 2026: Liminal says its recovery kit is \"PQC-ready today\" with \"quantum-resistant protection … already in place\", but names no algorithm or mechanism, so this row cannot count a post-quantum algorithm in use [[CU-106]] (searched 2026-12-13)",
+          "text": "5 Oct 2026: Liminal says its recovery kit is \"PQC-ready today\" with \"quantum-resistant protection … already in place\", but names no algorithm or mechanism, so this row cannot count a post-quantum algorithm in use [[CU-0106]] (searched 2026-12-13)",
           "short": "5 Oct 2026: its recovery kit is called \"PQC-ready today\", but no algorithm or mechanism is named.",
           "refs": [
-            "CU-106"
+            "CU-0106"
           ]
         },
         "chain-support": {
           "level": "none",
-          "text": "Liminal says blockchains must adopt quantum-safe signatures before a custodian can sign on-chain with them, and that it tracks proposals such as Bitcoin's BIP 360 [[CU-106]]; it describes no post-quantum chain support (searched 2026-12-13)",
+          "text": "Liminal says blockchains must adopt quantum-safe signatures before a custodian can sign on-chain with them, and that it tracks proposals such as Bitcoin's BIP 360 [[CU-0106]]; it describes no post-quantum chain support (searched 2026-12-13)",
           "short": "Waits for blockchains to adopt quantum-safe signatures and tracks proposals such as BIP 360; no post-quantum chain support.",
           "refs": [
-            "CU-106"
+            "CU-0106"
           ]
         },
         "transport": {
@@ -1134,15 +1134,15 @@
       },
       "details": [
         {
-          "text": "Liminal calls itself a secure, compliant and insured custodian, and also sells {{mpc}} and multisig wallet infrastructure and a hybrid MPC and HSM vault for banks [[CU-105]].",
+          "text": "Liminal calls itself a secure, compliant and insured custodian, and also sells {{mpc}} and multisig wallet infrastructure and a hybrid MPC and HSM vault for banks [[CU-0105]].",
           "refs": [
-            "CU-105"
+            "CU-0105"
           ]
         },
         {
-          "text": "It says it is building its post-quantum roadmap around what the industry converges on, tracking NIST's standardised algorithms [[CU-106]].",
+          "text": "It says it is building its post-quantum roadmap around what the industry converges on, tracking NIST's standardised algorithms [[CU-0106]].",
           "refs": [
-            "CU-106"
+            "CU-0106"
           ]
         }
       ],
@@ -1152,68 +1152,68 @@
   ],
   "gaps": [
     {
-      "text": "None of the 5 custody providers here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: BitGo has run a transaction simulation and Coinbase describes a plan [[CU-003]] [[CU-006]]; Liminal's claimed quantum-resistant protection names no algorithm and covers its recovery kit, not signing [[CU-106]], and Ceffu and Cobo have published none (searched 2026-12-13).",
+      "text": "None of the 5 custody providers here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: BitGo has run a transaction simulation and Coinbase describes a plan [[CU-0003]] [[CU-0006]]; Liminal's claimed quantum-resistant protection names no algorithm and covers its recovery kit, not signing [[CU-0106]], and Ceffu and Cobo have published none (searched 2026-12-13).",
       "refs": [
-        "CU-003",
-        "CU-006",
-        "CU-106"
+        "CU-0003",
+        "CU-0006",
+        "CU-0106"
       ]
     },
     {
-      "text": "No custody provider here has post-quantum chain support in production with customer assets. Taurus, the 1 testing entry, ran a mainnet pilot with Swissquote in which one Arc smart account's transfers were checked with {{slh-dsa}} [[CU-149]] [[CU-150]]; of the 2 research entries, BitGo has run a transaction simulation [[CU-003]], and Ripple Custody describes a post-quantum custody wallet prototype for the XRP Ledger with Project Eleven [[ST-007]]. Fireblocks Trust Company (planned) follows Fireblocks' plan to roll out post-quantum {{mpc}} signing through 2027, aligned with each chain, beside a NEAR demonstration [[CU-038]] [[CU-001]].",
+      "text": "No custody provider here has post-quantum chain support in production with customer assets. Taurus, the 1 testing entry, ran a mainnet pilot with Swissquote in which one Arc smart account's transfers were checked with {{slh-dsa}} [[CU-0149]] [[CU-0150]]; of the 2 research entries, BitGo has run a transaction simulation [[CU-0003]], and Ripple Custody describes a post-quantum custody wallet prototype for the XRP Ledger with Project Eleven [[ST-0007]]. Fireblocks Trust Company (planned) follows Fireblocks' plan to roll out post-quantum {{mpc}} signing through 2027, aligned with each chain, beside a NEAR demonstration [[CU-0038]] [[CU-0001]].",
       "refs": [
-        "CU-149",
-        "CU-150",
-        "CU-003",
-        "ST-007",
-        "CU-038",
-        "CU-001"
+        "CU-0149",
+        "CU-0150",
+        "CU-0003",
+        "ST-0007",
+        "CU-0038",
+        "CU-0001"
       ]
     },
     {
-      "text": "The 16 other custody providers here (AMINA Bank, Anchorage Digital, Bitpanda Enterprise Custody, BNY, Ceffu, Cobo, Coinbase Custody / Prime, Copper, Crypto Finance, Fidelity Digital Assets, Hex Trust, Komainu, Ledger Enterprise, Liminal Custody, Sygnum Bank and Zodia Custody) have published no post-quantum chain support (each row gives its search date), and Ledger's plan is not specific to Ledger Enterprise [[CU-010]].",
+      "text": "The 16 other custody providers here (AMINA Bank, Anchorage Digital, Bitpanda Enterprise Custody, BNY, Ceffu, Cobo, Coinbase Custody / Prime, Copper, Crypto Finance, Fidelity Digital Assets, Hex Trust, Komainu, Ledger Enterprise, Liminal Custody, Sygnum Bank and Zodia Custody) have published no post-quantum chain support (each row gives its search date), and Ledger's plan is not specific to Ledger Enterprise [[CU-0010]].",
       "refs": [
-        "CU-010"
+        "CU-0010"
       ]
     },
     {
-      "text": "FINMA's Guidance 05/2026 expects a board-approved post-quantum roadmap by mid-2027, with a cryptographic inventory that includes distributed ledger technology [[GU-023]] [[CH-112]]. Several chains tracked here have published no mainnet activation date, for example Cardano [[CH-078]], Avalanche [[CH-096]] and Tezos [[CH-043]]; Litecoin has published no post-quantum plan, and Dogecoin only a draft proposal (each row gives its search date).",
+      "text": "FINMA's Guidance 05/2026 expects a board-approved post-quantum roadmap by mid-2027, with a cryptographic inventory that includes distributed ledger technology [[GU-0023]] [[CH-0112]]. Several chains tracked here have published no mainnet activation date, for example Cardano [[CH-0078]], Avalanche [[CH-0096]] and Tezos [[CH-0043]]; Litecoin has published no post-quantum plan, and Dogecoin only a draft proposal (each row gives its search date).",
       "refs": [
-        "GU-023",
-        "CH-112",
-        "CH-078",
-        "CH-096",
-        "CH-043"
+        "GU-0023",
+        "CH-0112",
+        "CH-0078",
+        "CH-0096",
+        "CH-0043"
       ]
     }
   ],
   "takeaways": [
     {
-      "text": "Ask your custodian which post-quantum signature families it can sign with (lattice: {{ml-dsa|ML-DSA}} or Falcon; hash-based: {{slh-dsa|SLH-DSA}} or a chain’s own scheme), on which chains, and by when; the answer differs between {{hsm}} and {{mpc}} set-ups [[CU-009]].",
+      "text": "Ask your custodian which post-quantum signature families it can sign with (lattice: {{ml-dsa|ML-DSA}} or Falcon; hash-based: {{slh-dsa|SLH-DSA}} or a chain’s own scheme), on which chains, and by when; the answer differs between {{hsm}} and {{mpc}} set-ups [[CU-0009]].",
       "refs": [
-        "CU-009"
+        "CU-0009"
       ]
     },
     {
-      "text": "If your custodian signs with {{mpc}}, ask which threshold protocol it will use for the post-quantum signature your chains adopt, and how keys are held until that protocol is in production. Coinbase plans an interim system combining secure enclaves, secret sharing and threshold cryptography [[CU-006]], and DFNS says post-quantum keys will sign inside HSMs and enclaves until threshold protocols mature [[CU-040]]. If it signs in {{hsm|HSMs}}, ask which HSM and whether its firmware offers that signature [[CU-009]].",
+      "text": "If your custodian signs with {{mpc}}, ask which threshold protocol it will use for the post-quantum signature your chains adopt, and how keys are held until that protocol is in production. Coinbase plans an interim system combining secure enclaves, secret sharing and threshold cryptography [[CU-0006]], and DFNS says post-quantum keys will sign inside HSMs and enclaves until threshold protocols mature [[CU-0040]]. If it signs in {{hsm|HSMs}}, ask which HSM and whether its firmware offers that signature [[CU-0009]].",
       "refs": [
-        "CU-006",
-        "CU-040",
-        "CU-009"
+        "CU-0006",
+        "CU-0040",
+        "CU-0009"
       ]
     },
     {
-      "text": "Key-exchange protection ({{ml-kem}} in TLS or internal links, the TLS transport column) and post-quantum keys for signing and on-chain assets are different milestones: check which one a custodian's announcement covers [[CU-009]] [[CU-005]]. A hybrid key exchange protects the recorded traffic of one connection, not signatures, authentication or stored keys.",
+      "text": "Key-exchange protection ({{ml-kem}} in TLS or internal links, the TLS transport column) and post-quantum keys for signing and on-chain assets are different milestones: check which one a custodian's announcement covers [[CU-0009]] [[CU-0005]]. A hybrid key exchange protects the recorded traffic of one connection, not signatures, authentication or stored keys.",
       "refs": [
-        "CU-009",
-        "CU-005"
+        "CU-0009",
+        "CU-0005"
       ]
     },
     {
-      "text": "If you rely on an {{hsm}} or a cloud KMS, check that the exact parameter set a chain uses is supported, and whether it is validated or only available [[CU-013]] [[CU-021]].",
+      "text": "If you rely on an {{hsm}} or a cloud KMS, check that the exact parameter set a chain uses is supported, and whether it is validated or only available [[CU-0013]] [[CU-0021]].",
       "refs": [
-        "CU-013",
-        "CU-021"
+        "CU-0013",
+        "CU-0021"
       ]
     }
   ]

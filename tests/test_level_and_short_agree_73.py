@@ -138,7 +138,7 @@ class LevelAndShortAgreeTest(RuleCase):
 
     def test_a_deferring_short_line_on_a_running_cell_is_caught(self):
         categories = {"chains": {"entries": [{"id": "alpha", "layers": {
-            "accounts": {"level": "live", "text": "Activated on mainnet at height 1 [[CH-001]]",
+            "accounts": {"level": "live", "text": "Activated on mainnet at height 1 [[CH-0001]]",
                          "short": "Activated on Testnet; Mainnet height not yet set"},
         }}]}}
         _, violations = short_line_defers_a_running_step(categories)
@@ -149,7 +149,7 @@ class LevelAndShortAgreeTest(RuleCase):
     def test_the_same_short_line_on_a_testing_cell_is_left_alone(self):
         """`testing` and `planned` mean the step is ahead, so deferring language is correct there."""
         categories = {"chains": {"entries": [{"id": "alpha", "layers": {
-            "accounts": {"level": "testing", "where": "testnet", "text": "On the test network [[CH-001]]",
+            "accounts": {"level": "testing", "where": "testnet", "text": "On the test network [[CH-0001]]",
                          "short": "Activated on Testnet; Mainnet height not yet set"},
         }}]}}
         self.assertEqual(short_line_defers_a_running_step(categories), (0, []))

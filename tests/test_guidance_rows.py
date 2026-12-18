@@ -29,7 +29,7 @@ NO_DEADLINE_ROW = "cn-sca"  # D3: no migration deadline published, with the date
 NEW_ROW_IDS = (*DEADLINE_FORCE, NO_DEADLINE_ROW)
 FORCE_WORDS = re.compile(r"\b(required|proposed|encouraged)\b", re.IGNORECASE)
 NONE_PUBLISHED = re.compile(r"none published \(searched \d{4}-\d{2}-\d{2}\)")
-GUIDANCE_OR_TIMELINE_REF = re.compile(r"^(GU|TL)-\d{3}$")
+GUIDANCE_OR_TIMELINE_REF = re.compile(r"^(GU|TL)-\d{4,}$")
 TEXT_FIELDS = ("algorithms", "hybrid", "deadlines")
 
 
@@ -117,7 +117,7 @@ class GuidanceRowsTest(unittest.TestCase):
 
 class GuidanceTimelineEventsTest(unittest.TestCase):
     """The Timeline side of plan D40: the CSA advisory and NGCC round 1 as events (citing their GU references, the
-    TL-214 and TL-215 ids of the plan were not created), and the EO 14412 sentence that had carried M-26-15's words."""
+    TL-0214 and TL-0215 ids of the plan were not created), and the EO 14412 sentence that had carried M-26-15's words."""
 
     @classmethod
     def setUpClass(cls):
@@ -138,16 +138,16 @@ class GuidanceTimelineEventsTest(unittest.TestCase):
 
     # Guards: the CSA advisory event dropped, redated or cut loose from its reference.
     def test_csa_advisory_event(self):
-        self.assert_one_event("2026-12-04", {"GU-045"}, ("AD-2026-020", "end-2031", "2035"))
+        self.assert_one_event("2026-12-04", {"GU-0045"}, ("AD-2026-020", "end-2031", "2035"))
 
     # Guards: the NGCC round-1 event dropped, redated, or citing only one of the two candidate lists.
     def test_ngcc_round_one_event(self):
-        self.assert_one_event("2026-09-20", {"GU-051", "GU-052"}, ("NGCC", "84 public-key", "35 hash"))
+        self.assert_one_event("2026-09-20", {"GU-0051", "GU-0052"}, ("NGCC", "84 public-key", "35 hash"))
 
     # Guards: M-26-15's "as much quantum risk as feasible by 31 Dec 2030" put back on the EO 14412 event (D40),
     # or the EO's own 2030 and 2031 dates lost.
     def test_eo_14412_event_gives_its_own_dates_not_the_memorandum_sentence(self):
-        events = self.event_citing("TL-212")
+        events = self.event_citing("TL-0212")
         self.assertEqual(len(events), 1)
         what = events[0]["what"]
         self.assertNotIn("as much quantum risk as feasible", what)
@@ -156,7 +156,7 @@ class GuidanceTimelineEventsTest(unittest.TestCase):
 
     # Guards: the memorandum's own event losing its name, the one place on the Timeline that names it.
     def test_the_memorandum_event_names_m_26_15(self):
-        events = self.event_citing("TL-213")
+        events = self.event_citing("TL-0213")
         self.assertEqual(len(events), 1)
         self.assertIn("M-26-15", events[0]["what"])
 

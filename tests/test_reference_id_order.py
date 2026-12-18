@@ -47,9 +47,12 @@ class IdOrderTest(unittest.TestCase):
                 with self.subTest(file=file_name, ref=row["id"]):
                     self.assertRegex(row["id"], r"\A[A-Za-z]+-\d+\Z")
 
-    # There is deliberately no test that a reference file is stored in id order. Five of them are not
-    # (algorithms, bridges, node-upgrades-l1, rollup-proofs, timeline), because an id added later is sometimes
-    # put beside the entry it belongs with. The page sorts at render time, so file order is free.
+    # The file order is tested, in tests/test_reference_ids.py, since D256 padded every id to four digits and
+    # reordered the five files that held an entry out of sequence (algorithms, bridges, node-upgrades-l1,
+    # rollup-proofs, timeline). This file still tests only the page, the other end of the same defect: id_order
+    # settles what a reader sees, the padding settles what the files hold, and neither replaces the other.
+    # The ids written in this file stay unpadded on purpose. They are illustrations of the defect and of
+    # id_order's tolerance of either width, not citations, so padding them would delete what they demonstrate.
 
 
 class ReferencesPageOrderTest(unittest.TestCase):

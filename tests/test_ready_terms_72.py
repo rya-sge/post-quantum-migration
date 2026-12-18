@@ -258,8 +258,8 @@ def live_chain_row(**ready_overrides: dict) -> dict:
     """A chain row with live accounts and a valid checklist; each override replaces one criterion."""
     ready = {
         "as_of": "2026-12-15",
-        "wallet": {"state": "yes", "text": "A wallet signs.", "refs": ["CH-001"]},
-        "explorer": {"state": "no", "text": "No explorer names it.", "refs": ["CH-001"]},
+        "wallet": {"state": "yes", "text": "A wallet signs.", "refs": ["CH-0001"]},
+        "explorer": {"state": "no", "text": "No explorer names it.", "refs": ["CH-0001"]},
         "migration": {"state": "not-needed", "text": "Post-quantum from genesis."},
         "custody": {"state": "not-found", "text": "None found.", "searched": "2026-12-15"},
     }
@@ -296,11 +296,11 @@ class ReadyCheckRefusesTest(unittest.TestCase):
                 self.assertIn("not-needed is allowed for migration only", messages(entry))
 
     def test_unknown_state(self):
-        self.assertIn("state 'maybe' is not one of", messages(live_chain_row(wallet={"state": "maybe", "text": "?", "refs": ["CH-001"]})))
+        self.assertIn("state 'maybe' is not one of", messages(live_chain_row(wallet={"state": "maybe", "text": "?", "refs": ["CH-0001"]})))
 
     def test_unknown_criterion(self):
         entry = live_chain_row()
-        entry["ready"]["bridge"] = {"state": "yes", "text": "A bridge.", "refs": ["CH-001"]}
+        entry["ready"]["bridge"] = {"state": "yes", "text": "A bridge.", "refs": ["CH-0001"]}
         self.assertIn("ready key 'bridge' is not as_of or one of", messages(entry))
 
     def test_missing_criterion(self):

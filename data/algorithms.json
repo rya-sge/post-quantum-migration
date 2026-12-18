@@ -14,15 +14,15 @@
       "shared secret": "32 B (all parameter sets)"
     },
     "summary": [
-      "ML-KEM lets two parties agree on a shared secret key over an open network; it replaces elliptic-curve Diffie-Hellman, not signatures [[AL-001]]. Its security rests on the module learning-with-errors (MLWE) problem over structured lattices; no practical classical or quantum attack is known on its parameter sets [[AL-001]] [[TL-004]].",
-      "Its hybrid form X25519MLKEM768 is defined for TLS 1.3 [[AL-038]] and already widely deployed [[AL-039]]. NIST recommends ML-KEM-768 as the default parameter set [[AL-024]]. On blockchains it protects links between nodes and the infrastructure around wallets and custody, not transactions."
+      "ML-KEM lets two parties agree on a shared secret key over an open network; it replaces elliptic-curve Diffie-Hellman, not signatures [[AL-0001]]. Its security rests on the module learning-with-errors (MLWE) problem over structured lattices; no practical classical or quantum attack is known on its parameter sets [[AL-0001]] [[TL-0004]].",
+      "Its hybrid form X25519MLKEM768 is defined for TLS 1.3 [[AL-0038]] and already widely deployed [[AL-0039]]. NIST recommends ML-KEM-768 as the default parameter set [[AL-0024]]. On blockchains it protects links between nodes and the infrastructure around wallets and custody, not transactions."
     ],
     "refs": [
-      "AL-001",
-      "AL-038",
-      "AL-039",
-      "AL-024",
-      "TL-004"
+      "AL-0001",
+      "AL-0038",
+      "AL-0039",
+      "AL-0024",
+      "TL-0004"
     ],
     "classical": false,
     "security": [
@@ -31,7 +31,7 @@
         "kind": "blog",
         "finding": "Kudelski Security reported that its crystals-go library (Go Kyber and Dilithium) was affected by KyberSlash: a secret value was divided by a constant in variable time. It replaced the divisions with multiply-and-shift sequences using precomputed constants, issued a security advisory and archived the library, which should not be used in production.",
         "refs": [
-          "AL-101"
+          "AL-0101"
         ]
       },
       {
@@ -39,8 +39,8 @@
         "kind": "advisory",
         "finding": "Clang 15 to 18 can compile a constant-time function of the Kyber reference code into a secret-dependent branch, and timing decapsulation then recovers an ML-KEM-512 secret key in minutes; the flaw is in compiled implementations, not the scheme, and the reference code was fixed.",
         "refs": [
-          "AL-059",
-          "AL-060"
+          "AL-0059",
+          "AL-0060"
         ]
       },
       {
@@ -48,7 +48,7 @@
         "kind": "paper",
         "finding": "KyberSlash shows that several Kyber implementations, the reference code included, divided a secret value by the modulus with a variable-time instruction, which let attackers recover keys in minutes to hours on some processors; the affected libraries were patched.",
         "refs": [
-          "AL-058"
+          "AL-0058"
         ]
       },
       {
@@ -56,7 +56,7 @@
         "kind": "blog",
         "finding": "Ledger Donjon recovered secret-key coefficients of an unprotected open-source ML-KEM implementation on a Cortex-M4 microcontroller from about 40 electromagnetic traces, a physical side channel on an unmasked implementation, not a weakness of the scheme.",
         "refs": [
-          "AL-061"
+          "AL-0061"
         ]
       }
     ],
@@ -69,9 +69,9 @@
         "public_key": 32,
         "ciphertext": 32,
         "shared_secret": 32,
-        "note": "Inputs and outputs are 32-byte strings; the ciphertext column is the other party's 32-byte public value, and the security level is \"slightly under the standard 128-bit level\" [[AL-097]].",
+        "note": "Inputs and outputs are 32-byte strings; the ciphertext column is the other party's 32-byte public value, and the security level is \"slightly under the standard 128-bit level\" [[AL-0097]].",
         "refs": [
-          "AL-097"
+          "AL-0097"
         ]
       },
       {
@@ -80,9 +80,9 @@
         "public_key": 800,
         "ciphertext": 768,
         "shared_secret": 32,
-        "note": "Sizes from Table 3 of [[std:fips-203]]; category from its section 8 [[AL-001]].",
+        "note": "Sizes from Table 3 of [[std:fips-203]]; category from its section 8 [[AL-0001]].",
         "refs": [
-          "AL-001"
+          "AL-0001"
         ]
       },
       {
@@ -92,7 +92,7 @@
         "ciphertext": 1088,
         "shared_secret": 32,
         "refs": [
-          "AL-001"
+          "AL-0001"
         ]
       },
       {
@@ -102,7 +102,7 @@
         "ciphertext": 1568,
         "shared_secret": 32,
         "refs": [
-          "AL-001"
+          "AL-0001"
         ]
       },
       {
@@ -113,9 +113,9 @@
         "public_key": 1216,
         "ciphertext": 1120,
         "shared_secret": 64,
-        "note": "The client share is 1,216 bytes (1,184 for ML-KEM, 32 for X25519), the server share 1,120 bytes (1,088 and 32), and the shared secret the 64-byte concatenation of both secrets [[AL-038]].",
+        "note": "The client share is 1,216 bytes (1,184 for ML-KEM, 32 for X25519), the server share 1,120 bytes (1,088 and 32), and the shared secret the 64-byte concatenation of both secrets [[AL-0038]].",
         "refs": [
-          "AL-038"
+          "AL-0038"
         ]
       }
     ]
@@ -140,10 +140,10 @@
         "public_key": 1312,
         "signature": 2420,
         "refs": [
-          "AL-002",
-          "AL-024"
+          "AL-0002",
+          "AL-0024"
         ],
-        "note": "Category 1 if the random bit generator gives less than 192 bits of security [[AL-024]]."
+        "note": "Category 1 if the random bit generator gives less than 192 bits of security [[AL-0024]]."
       },
       {
         "set": "ML-DSA-65",
@@ -151,7 +151,7 @@
         "public_key": 1952,
         "signature": 3309,
         "refs": [
-          "AL-002"
+          "AL-0002"
         ]
       },
       {
@@ -160,22 +160,22 @@
         "public_key": 2592,
         "signature": 4627,
         "refs": [
-          "AL-002"
+          "AL-0002"
         ]
       }
     ],
     "summary": [
-      "ML-DSA is NIST's general-purpose post-quantum signature scheme, built with the Fiat-Shamir-with-aborts technique [[AL-002]]. Its security rests on module lattice problems (MLWE and a variant of module SIS); no practical classical or quantum attack is known on its parameter sets [[AL-002]] [[TL-004]].",
-      "Its keys and signatures are tens of times larger than ECDSA's 33-byte keys and 64-byte signatures, which costs block space and fees on a chain. The three parameter sets target NIST security categories 2, 3 and 5 [[AL-002]].",
-      "No NIST standard defines a threshold version. NIST's first call for multi-party threshold schemes, published in January 2026, covers ML-DSA and SLH-DSA signing; complete submissions were due on 19 October 2026, and NIST has set no date for a standard [[CU-044]].",
-      "Published threshold ML-DSA schemes include Mithril (Celi et al., USENIX Security 2026: up to six signers, three rounds per signing attempt) and Silence Laboratories' Pebble, a 2026 paper on its own website [[AL-113]] [[AL-114]]. Both are designed so that an unmodified ML-DSA verifier accepts their signatures, but the signing itself is a multi-party protocol, not the signing [[std:fips-204]] specifies."
+      "ML-DSA is NIST's general-purpose post-quantum signature scheme, built with the Fiat-Shamir-with-aborts technique [[AL-0002]]. Its security rests on module lattice problems (MLWE and a variant of module SIS); no practical classical or quantum attack is known on its parameter sets [[AL-0002]] [[TL-0004]].",
+      "Its keys and signatures are tens of times larger than ECDSA's 33-byte keys and 64-byte signatures, which costs block space and fees on a chain. The three parameter sets target NIST security categories 2, 3 and 5 [[AL-0002]].",
+      "No NIST standard defines a threshold version. NIST's first call for multi-party threshold schemes, published in January 2026, covers ML-DSA and SLH-DSA signing; complete submissions were due on 19 October 2026, and NIST has set no date for a standard [[CU-0044]].",
+      "Published threshold ML-DSA schemes include Mithril (Celi et al., USENIX Security 2026: up to six signers, three rounds per signing attempt) and Silence Laboratories' Pebble, a 2026 paper on its own website [[AL-0113]] [[AL-0114]]. Both are designed so that an unmodified ML-DSA verifier accepts their signatures, but the signing itself is a multi-party protocol, not the signing [[std:fips-204]] specifies."
     ],
     "refs": [
-      "AL-002",
-      "TL-004",
-      "CU-044",
-      "AL-113",
-      "AL-114"
+      "AL-0002",
+      "TL-0004",
+      "CU-0044",
+      "AL-0113",
+      "AL-0114"
     ],
     "classical": false,
     "security": [
@@ -184,7 +184,7 @@
         "kind": "standard",
         "finding": "The message representative was lengthened from 384 to 512 bits in Dilithium version 3.1, as [[std:fips-204]] Appendix D.1 records, because a collision attack on SHAKE256 with a 384-bit output meant the parameters aimed at security category 5 reached only category 4.",
         "refs": [
-          "AL-002"
+          "AL-0002"
         ]
       },
       {
@@ -192,7 +192,7 @@
         "kind": "standard",
         "finding": "The draft [[std:fips-204]] pseudocode omitted a malformed-input check when unpacking the hint, which made the scheme as written not strongly unforgeable; the final standard restores the check.",
         "refs": [
-          "AL-002"
+          "AL-0002"
         ]
       },
       {
@@ -200,7 +200,7 @@
         "kind": "paper",
         "finding": "A profiled power-analysis attack on the secret-key unpacking of a Cortex-M4 Dilithium-2 implementation recovers the secret vector s1 from a single trace with 9% probability, and with close to 100% from several traces.",
         "refs": [
-          "AL-062"
+          "AL-0062"
         ]
       },
       {
@@ -208,7 +208,7 @@
         "kind": "blog",
         "finding": "Trail of Bits released pure Go ML-DSA and SLH-DSA libraries written to avoid timing side channels: constant-time selection instead of data-dependent branches, and no division, which was the root cause of KyberSlash in early Kyber implementations; a fixed divisor is handled with Barrett reduction.",
         "refs": [
-          "AL-100"
+          "AL-0100"
         ]
       }
     ]
@@ -233,7 +233,7 @@
         "public_key": 32,
         "signature": 7856,
         "refs": [
-          "AL-003"
+          "AL-0003"
         ]
       },
       {
@@ -242,7 +242,7 @@
         "public_key": 32,
         "signature": 17088,
         "refs": [
-          "AL-003"
+          "AL-0003"
         ]
       },
       {
@@ -251,7 +251,7 @@
         "public_key": 48,
         "signature": 16224,
         "refs": [
-          "AL-003"
+          "AL-0003"
         ]
       },
       {
@@ -260,7 +260,7 @@
         "public_key": 48,
         "signature": 35664,
         "refs": [
-          "AL-003"
+          "AL-0003"
         ]
       },
       {
@@ -269,7 +269,7 @@
         "public_key": 64,
         "signature": 29792,
         "refs": [
-          "AL-003"
+          "AL-0003"
         ]
       },
       {
@@ -278,20 +278,20 @@
         "public_key": 64,
         "signature": 49856,
         "refs": [
-          "AL-003"
+          "AL-0003"
         ]
       }
     ],
     "summary": [
-      "SLH-DSA is a stateless hash-based signature: a hypertree of Merkle trees of one-time and few-time keys, so the signer keeps no counter [[AL-003]] [[AL-004]]. Its security rests only on properties of the hash function (SHA-2 or SHAKE), the most conservative assumption among the standards [[AL-003]].",
-      "A quantum computer only speeds up generic hash search (Grover), which the parameter sets already account for [[AL-005]]. The price is size: keys are tiny but signatures run from about 7.9 KB to 50 KB; the \"s\" sets are small and slow to sign, the \"f\" sets fast and larger [[AL-003]].",
-      "No NIST standard defines a threshold version. NIST's first call for multi-party threshold schemes, published in January 2026, covers ML-DSA and SLH-DSA signing; complete submissions were due on 19 October 2026, and NIST has set no date for a standard [[CU-044]]."
+      "SLH-DSA is a stateless hash-based signature: a hypertree of Merkle trees of one-time and few-time keys, so the signer keeps no counter [[AL-0003]] [[AL-0004]]. Its security rests only on properties of the hash function (SHA-2 or SHAKE), the most conservative assumption among the standards [[AL-0003]].",
+      "A quantum computer only speeds up generic hash search (Grover), which the parameter sets already account for [[AL-0005]]. The price is size: keys are tiny but signatures run from about 7.9 KB to 50 KB; the \"s\" sets are small and slow to sign, the \"f\" sets fast and larger [[AL-0003]].",
+      "No NIST standard defines a threshold version. NIST's first call for multi-party threshold schemes, published in January 2026, covers ML-DSA and SLH-DSA signing; complete submissions were due on 19 October 2026, and NIST has set no date for a standard [[CU-0044]]."
     ],
     "refs": [
-      "AL-003",
-      "AL-004",
-      "AL-005",
-      "CU-044"
+      "AL-0003",
+      "AL-0004",
+      "AL-0005",
+      "CU-0044"
     ],
     "classical": false,
     "security": [
@@ -300,8 +300,8 @@
         "kind": "paper",
         "finding": "A fault attack on the SPHINCS framework, SPHINCS+ included, forges a signature on any message from one faulted signature, whatever the hash function; [[std:fips-205]] lists such fault attacks among those implementations must guard against.",
         "refs": [
-          "AL-053",
-          "AL-003"
+          "AL-0053",
+          "AL-0003"
         ]
       },
       {
@@ -309,7 +309,7 @@
         "kind": "paper",
         "finding": "A forgery attack on the SHA-256 instantiation of SPHINCS+ cuts the concrete classical security of several category-5 parameter sets by about 40 bits.",
         "refs": [
-          "AL-054"
+          "AL-0054"
         ]
       },
       {
@@ -317,7 +317,7 @@
         "kind": "standard",
         "finding": "[[std:fips-205]] replaces SHA-256 with SHA-512 in several functions of the category 3 and 5 SHA2 parameter sets because of the weaknesses found with SHA-256 at category 5, and adds inputs to the message hash against multi-target long-message second-preimage attacks.",
         "refs": [
-          "AL-003"
+          "AL-0003"
         ]
       },
       {
@@ -325,7 +325,7 @@
         "kind": "paper",
         "finding": "Draft papers by the SHRINCS authors (not yet sufficiently peer reviewed) give a new classical bound for interleaved target subset resilience and a quadratic quantum bound for multi-target undetectability, results they state apply to SPHINCS+ and SLH-DSA. They also note that the reductions of the tight SPHINCS+ theorem build the whole virtual hypertree, more than 2^72 hash evaluations at the h = 63 parameter sets of [[std:fips-205]]; charging that work alone would set a bound of about 2^-52, even against classical adversaries. They fix the accounting with a collection oracle and restate the SPHINCS+ bound under it.",
         "refs": [
-          "AL-084"
+          "AL-0084"
         ]
       },
       {
@@ -333,8 +333,8 @@
         "kind": "paper",
         "finding": "Kudinov, Wagner and Wambsgans study exact definitions of bit security; according to Kudinov, depending on how the adversary's work is counted, hash-based schemes get slightly but noticeably different security levels (the post does not name specific schemes).",
         "refs": [
-          "AL-086",
-          "AL-087"
+          "AL-0086",
+          "AL-0087"
         ]
       }
     ]
@@ -357,9 +357,9 @@
         "category": 1,
         "public_key": 897,
         "signature": 666,
-        "note": "Signature at its padded length; unpadded signatures have no fixed size and are on average slightly shorter [[AL-006]]. The FN-DSA standard, [[std:fips-206]], is not final yet.",
+        "note": "Signature at its padded length; unpadded signatures have no fixed size and are on average slightly shorter [[AL-0006]]. The FN-DSA standard, [[std:fips-206]], is not final yet.",
         "refs": [
-          "AL-006"
+          "AL-0006"
         ]
       },
       {
@@ -367,19 +367,19 @@
         "category": 5,
         "public_key": 1793,
         "signature": 1280,
-        "note": "Padded length, as for Falcon-512 [[AL-006]].",
+        "note": "Padded length, as for Falcon-512 [[AL-0006]].",
         "refs": [
-          "AL-006"
+          "AL-0006"
         ]
       }
     ],
     "summary": [
-      "FN-DSA is the NIST name for Falcon, a hash-and-sign signature over NTRU lattices [[AL-006]]. It has the smallest public key plus signature of the selected post-quantum signatures, which makes it attractive for blockchains [[AL-006]].",
-      "Its security rests on the short integer solution problem over NTRU lattices; signing needs Gaussian sampling with floating-point arithmetic, which is hard to implement in constant time [[AL-006]]. The [[std:fips-206]] standard was still not public on 9 Dec 2026 [[AL-007]]."
+      "FN-DSA is the NIST name for Falcon, a hash-and-sign signature over NTRU lattices [[AL-0006]]. It has the smallest public key plus signature of the selected post-quantum signatures, which makes it attractive for blockchains [[AL-0006]].",
+      "Its security rests on the short integer solution problem over NTRU lattices; signing needs Gaussian sampling with floating-point arithmetic, which is hard to implement in constant time [[AL-0006]]. The [[std:fips-206]] standard was still not public on 9 Dec 2026 [[AL-0007]]."
     ],
     "refs": [
-      "AL-006",
-      "AL-007"
+      "AL-0006",
+      "AL-0007"
     ],
     "classical": false,
     "security": [
@@ -388,7 +388,7 @@
         "kind": "blog",
         "finding": "Thomas Pornin (NCC Group) published new MIT-licensed Falcon implementations in which key pair generation and signature generation were modified for constant-time behaviour, with a new Gaussian sampler designed by Prest, Ricosset and Rossi; two bugs found later in that sampler were fixed.",
         "refs": [
-          "AL-102"
+          "AL-0102"
         ]
       },
       {
@@ -396,7 +396,7 @@
         "kind": "paper",
         "finding": "FALCON Down (DAC 2021), an electromagnetic side-channel attack on Falcon, extracts the whole signing key from about 10,000 measurements of the floating-point operations of NIST's reference software on a Cortex-M4.",
         "refs": [
-          "AL-063"
+          "AL-0063"
         ]
       },
       {
@@ -404,7 +404,7 @@
         "kind": "standard",
         "finding": "NIST says Falcon's floating-point arithmetic makes validation and side-channel protection hard. The planned [[std:fips-206]] allows only randomized signing, because with deterministic signing a floating-point implementation mistake could produce two different signatures for the same hash; it also adds the BUFF transform and forbids exporting seeds.",
         "refs": [
-          "AL-064"
+          "AL-0064"
         ]
       },
       {
@@ -412,7 +412,7 @@
         "kind": "paper",
         "finding": "A power-analysis attack on Falcon's pre-image computation recovers the secret key from about 1,000 traces even when floating-point multiplication is masked, so masking must cover floating-point addition too.",
         "refs": [
-          "AL-065"
+          "AL-0065"
         ]
       }
     ]
@@ -432,13 +432,13 @@
       "shared secret": "32 B"
     },
     "summary": [
-      "HQC is a key-encapsulation mechanism that NIST selected as a backup to ML-KEM [[AL-008]]. Its security rests on decoding random quasi-cyclic codes, a different mathematical family from lattices, so a break of ML-KEM would not carry over [[AL-008]] [[AL-009]].",
-      "Its keys and ciphertexts are larger than ML-KEM's [[AL-069]]. No project on this site uses it yet."
+      "HQC is a key-encapsulation mechanism that NIST selected as a backup to ML-KEM [[AL-0008]]. Its security rests on decoding random quasi-cyclic codes, a different mathematical family from lattices, so a break of ML-KEM would not carry over [[AL-0008]] [[AL-0009]].",
+      "Its keys and ciphertexts are larger than ML-KEM's [[AL-0069]]. No project on this site uses it yet."
     ],
     "refs": [
-      "AL-008",
-      "AL-009",
-      "AL-069"
+      "AL-0008",
+      "AL-0009",
+      "AL-0069"
     ],
     "classical": false,
     "security": [
@@ -447,7 +447,7 @@
         "kind": "paper",
         "finding": "Rejection sampling seeded with secret-dependent data leaks timing in HQC and BIKE decapsulation, allowing key recovery for HQC-128 with about 866,000 idealized timing-oracle queries.",
         "refs": [
-          "AL-066"
+          "AL-0066"
         ]
       },
       {
@@ -455,7 +455,7 @@
         "kind": "paper",
         "finding": "A compiler-emitted variable-time division on secret data in the round-4 optimized HQC implementation lets an attacker sharing the same processor core recover HQC-128 keys in under 2 minutes on AMD Zen2.",
         "refs": [
-          "AL-067"
+          "AL-0067"
         ]
       },
       {
@@ -463,8 +463,8 @@
         "kind": "advisory",
         "finding": "A design flaw made many malformed HQC ciphertexts share one implicit-rejection value, so liboqs disabled HQC by default; the HQC specification of 22 August 2025 changes the key-encapsulation transform to fix it.",
         "refs": [
-          "AL-068",
-          "AL-069"
+          "AL-0068",
+          "AL-0069"
         ]
       }
     ],
@@ -475,9 +475,9 @@
         "public_key": 2241,
         "ciphertext": 4433,
         "shared_secret": 32,
-        "note": "Encapsulation key, ciphertext and shared key sizes from Table 6 of the HQC specification of 22 Aug 2025 [[AL-069]].",
+        "note": "Encapsulation key, ciphertext and shared key sizes from Table 6 of the HQC specification of 22 Aug 2025 [[AL-0069]].",
         "refs": [
-          "AL-069"
+          "AL-0069"
         ]
       },
       {
@@ -487,7 +487,7 @@
         "ciphertext": 8978,
         "shared_secret": 32,
         "refs": [
-          "AL-069"
+          "AL-0069"
         ]
       },
       {
@@ -497,7 +497,7 @@
         "ciphertext": 14421,
         "shared_secret": 32,
         "refs": [
-          "AL-069"
+          "AL-0069"
         ]
       }
     ]
@@ -522,10 +522,10 @@
         "signature": 2500,
         "per_key": 1024,
         "stateful": true,
-        "note": "Signature sizes from Table 3 of [[std:rfc-8391]] [[AL-010]]. The public key is given only as a format: a 32-bit algorithm identifier, then the root and the seed, n = 32 bytes each [[AL-010]]. Category of XMSS with SHA-256 [[AL-024]].",
+        "note": "Signature sizes from Table 3 of [[std:rfc-8391]] [[AL-0010]]. The public key is given only as a format: a 32-bit algorithm identifier, then the root and the seed, n = 32 bytes each [[AL-0010]]. Category of XMSS with SHA-256 [[AL-0024]].",
         "refs": [
-          "AL-010",
-          "AL-024"
+          "AL-0010",
+          "AL-0024"
         ]
       },
       {
@@ -536,20 +536,20 @@
         "per_key": 1048576,
         "stateful": true,
         "refs": [
-          "AL-010",
-          "AL-024"
+          "AL-0010",
+          "AL-0024"
         ],
-        "note": "Signature size from Table 3 of [[std:rfc-8391]]; public-key format as above [[AL-010]]."
+        "note": "Signature size from Table 3 of [[std:rfc-8391]]; public-key format as above [[AL-0010]]."
       }
     ],
     "summary": [
-      "XMSS signs with WOTS+ one-time keys whose public keys are the leaves of a Merkle tree; the tree's root is the public key [[AL-010]]. Its security rests only on the hash function [[AL-010]].",
-      "It is stateful: the signer must never use a one-time key twice, so the key's state must be stored and protected against rollback or cloning [[AL-011]]. QRL has used XMSS since 2018, and Ethereum's validator plan uses an XMSS variant (leanXMSS) [[AL-012]]."
+      "XMSS signs with WOTS+ one-time keys whose public keys are the leaves of a Merkle tree; the tree's root is the public key [[AL-0010]]. Its security rests only on the hash function [[AL-0010]].",
+      "It is stateful: the signer must never use a one-time key twice, so the key's state must be stored and protected against rollback or cloning [[AL-0011]]. QRL has used XMSS since 2018, and Ethereum's validator plan uses an XMSS variant (leanXMSS) [[AL-0012]]."
     ],
     "refs": [
-      "AL-010",
-      "AL-011",
-      "AL-012"
+      "AL-0010",
+      "AL-0011",
+      "AL-0012"
     ],
     "classical": false,
     "security": [
@@ -558,7 +558,7 @@
         "kind": "standard",
         "finding": "NIST [[std:sp-800-208]] allows XMSS key generation and signing only in validated hardware modules that store the updated key state before releasing a signature, because two signatures from one one-time key make forgeries computationally feasible.",
         "refs": [
-          "AL-011"
+          "AL-0011"
         ]
       },
       {
@@ -566,7 +566,7 @@
         "kind": "advisory",
         "finding": "Trail of Bits found that QRL's go-qrllib accepted an unsupported XMSS hash-function value and left buffers at zero, so distinct keys produced signatures that verified under each other's public keys (severity High, fixed).",
         "refs": [
-          "AL-055"
+          "AL-0055"
         ]
       },
       {
@@ -574,8 +574,8 @@
         "kind": "paper",
         "finding": "Kudinov, Wagner and Wambsgans study exact definitions of bit security; according to Kudinov, depending on how the adversary's work is counted, hash-based schemes get slightly but noticeably different security levels (the post does not name specific schemes).",
         "refs": [
-          "AL-086",
-          "AL-087"
+          "AL-0086",
+          "AL-0087"
         ]
       }
     ]
@@ -600,10 +600,10 @@
         "signature": "not printed",
         "per_key": 1024,
         "stateful": true,
-        "note": "[[std:rfc-8554]] gives the LMS sizes only as formulas: public key 24 + m bytes, signature 12 + n(p + 1) + m·h bytes; for LMOTS_SHA256_N32_W8 its Table 1 gives p = 34 [[AL-013]]. W8 is shown as an example, not a recommendation: it gives the smallest LMS signature at the highest signing cost. Category of LMS with SHA-256 [[AL-024]].",
+        "note": "[[std:rfc-8554]] gives the LMS sizes only as formulas: public key 24 + m bytes, signature 12 + n(p + 1) + m·h bytes; for LMOTS_SHA256_N32_W8 its Table 1 gives p = 34 [[AL-0013]]. W8 is shown as an example, not a recommendation: it gives the smallest LMS signature at the highest signing cost. Category of LMS with SHA-256 [[AL-0024]].",
         "refs": [
-          "AL-013",
-          "AL-024"
+          "AL-0013",
+          "AL-0024"
         ]
       },
       {
@@ -614,19 +614,19 @@
         "per_key": 1048576,
         "stateful": true,
         "refs": [
-          "AL-013",
-          "AL-024"
+          "AL-0013",
+          "AL-0024"
         ],
-        "note": "Sizes by the same formulas as above [[AL-013]]. For a one-level HSS signature with height 20 and W=8, Table 3 of [[std:rfc-8554]] prints 1,776 bytes, measured with the hash-sigs implementation: an HSS signature, not a bare LMS signature [[AL-013]]."
+        "note": "Sizes by the same formulas as above [[AL-0013]]. For a one-level HSS signature with height 20 and W=8, Table 3 of [[std:rfc-8554]] prints 1,776 bytes, measured with the hash-sigs implementation: an HSS signature, not a bare LMS signature [[AL-0013]]."
       }
     ],
     "summary": [
-      "LMS is a stateful hash-based signature, a Merkle tree of Leighton-Micali one-time keys, standardised alongside XMSS [[AL-013]] [[AL-011]]. Its security rests only on the hash function: [[std:rfc-8554]] defines SHA-256 parameter sets [[AL-013]], and [[std:sp-800-208]] adds SHAKE256 and 192-bit sets [[AL-011]].",
-      "Like XMSS it needs careful state management, so NIST recommends it mainly for uses such as firmware signing, where the signer is a controlled device [[AL-011]]. On this site it appears in hardware security modules and secure firmware."
+      "LMS is a stateful hash-based signature, a Merkle tree of Leighton-Micali one-time keys, standardised alongside XMSS [[AL-0013]] [[AL-0011]]. Its security rests only on the hash function: [[std:rfc-8554]] defines SHA-256 parameter sets [[AL-0013]], and [[std:sp-800-208]] adds SHAKE256 and 192-bit sets [[AL-0011]].",
+      "Like XMSS it needs careful state management, so NIST recommends it mainly for uses such as firmware signing, where the signer is a controlled device [[AL-0011]]. On this site it appears in hardware security modules and secure firmware."
     ],
     "refs": [
-      "AL-013",
-      "AL-011"
+      "AL-0013",
+      "AL-0011"
     ],
     "classical": false,
     "security": [
@@ -635,7 +635,7 @@
         "kind": "standard",
         "finding": "NIST [[std:sp-800-208]] allows LMS key generation and signing only in validated hardware modules that store the updated leaf index before releasing a signature, because two signatures from one one-time key make forgeries computationally feasible.",
         "refs": [
-          "AL-011"
+          "AL-0011"
         ]
       },
       {
@@ -643,7 +643,7 @@
         "kind": "advisory",
         "finding": "Mbed TLS 3.3.0 to 3.6.3 ignored the return values of internal hash calls in LMS verification, so fault injection against a hardware hash accelerator could bypass verification; software hashing was not affected, and 3.6.4 fixes it.",
         "refs": [
-          "AL-073"
+          "AL-0073"
         ]
       },
       {
@@ -651,7 +651,7 @@
         "kind": "advisory",
         "finding": "In liboqs 0.11.0 to 0.16.0, LMS signing ignored the result of the application's lock callbacks, so a one-time key could be reused and a forgery was demonstrated; it needs non-default build flags and is fixed in 0.17.0.",
         "refs": [
-          "AL-074"
+          "AL-0074"
         ]
       },
       {
@@ -659,8 +659,8 @@
         "kind": "paper",
         "finding": "Kudinov, Wagner and Wambsgans study exact definitions of bit security; according to Kudinov, depending on how the adversary's work is counted, hash-based schemes get slightly but noticeably different security levels (the post does not name specific schemes).",
         "refs": [
-          "AL-086",
-          "AL-087"
+          "AL-0086",
+          "AL-0087"
         ]
       }
     ]
@@ -684,9 +684,9 @@
         "public_key": 48,
         "signature": 548,
         "stateful": true,
-        "note": "Draft version 0.2.0. Stateful signatures grow with use; the signer chooses the shape of the tree, which sets how many stateful signatures a key can make [[AL-085]].",
+        "note": "Draft version 0.2.0. Stateful signatures grow with use; the signer chooses the shape of the tree, which sets how many stateful signatures a key can make [[AL-0085]].",
         "refs": [
-          "AL-085"
+          "AL-0085"
         ]
       },
       {
@@ -696,7 +696,7 @@
         "signature": 4619,
         "stateful": true,
         "refs": [
-          "AL-085"
+          "AL-0085"
         ]
       },
       {
@@ -706,21 +706,21 @@
         "signature": 5777,
         "per_key": 1099511627776,
         "stateful": false,
-        "note": "Used when the signing state is unavailable; at most 2^40 signatures per public key [[AL-085]].",
+        "note": "Used when the signing state is unavailable; at most 2^40 signatures per public key [[AL-0085]].",
         "refs": [
-          "AL-085"
+          "AL-0085"
         ]
       }
     ],
     "summary": [
-      "SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-014]].",
-      "It has two paths: a compact stateful path, with signatures as small as 548 bytes [[AL-085]] for signers that can reliably manage state, and a stateless fallback that uses the [[std:fips-205]] algorithms with a parameter set outside [[std:fips-205]]; its signatures go up to 5,777 bytes, below the 7,856 bytes of the smallest [[std:fips-205]] parameter set [[AL-015]].",
-      "A signer using the compact path must keep state and never reuse a one-time key [[AL-015]]. The 7 Dec 2026 \"Design for a Bitcoin cryptography upgrade\" makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 [[AL-015]]. It is not a NIST standard."
+      "SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-0014]].",
+      "It has two paths: a compact stateful path, with signatures as small as 548 bytes [[AL-0085]] for signers that can reliably manage state, and a stateless fallback that uses the [[std:fips-205]] algorithms with a parameter set outside [[std:fips-205]]; its signatures go up to 5,777 bytes, below the 7,856 bytes of the smallest [[std:fips-205]] parameter set [[AL-0015]].",
+      "A signer using the compact path must keep state and never reuse a one-time key [[AL-0015]]. The 7 Dec 2026 \"Design for a Bitcoin cryptography upgrade\" makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 [[AL-0015]]. It is not a NIST standard."
     ],
     "refs": [
-      "AL-014",
-      "AL-015",
-      "AL-085"
+      "AL-0014",
+      "AL-0015",
+      "AL-0085"
     ],
     "classical": false,
     "security": [
@@ -729,7 +729,7 @@
         "kind": "paper",
         "finding": "Kudinov and Nick show that capping the number of signatures per key, for example at 2^40, shrinks SPHINCS+-style signatures well below SLH-DSA's, while security degrades as more signatures are made under one key, so the cap must hold.",
         "refs": [
-          "AL-014"
+          "AL-0014"
         ]
       },
       {
@@ -737,7 +737,7 @@
         "kind": "blog",
         "finding": "The first SHRINCS draft warns that if a wallet reuses a state counter, anyone who saw both signatures can forge a new one, and lists a security proof among the work still missing.",
         "refs": [
-          "AL-075"
+          "AL-0075"
         ]
       },
       {
@@ -745,7 +745,7 @@
         "kind": "paper",
         "finding": "The first version of the SHRINCS security analysis (drafts its authors say are not yet sufficiently peer reviewed) gives an EU-CMA proof reducing SHRINCS to the properties of its tweakable hash functions, message-digest functions and PRFs. For the proposed parameters, the classical bounds give 121.4 to 122.7 bits (counting queries, as defined in the paper); the quantum bounds reach 1, the largest value a forger's success probability can take, at 2^58.0 to 2^59.2 hash queries. The figures rest on three conjectures. A Lean 4 formalisation is in progress.",
         "refs": [
-          "AL-084"
+          "AL-0084"
         ]
       },
       {
@@ -753,8 +753,8 @@
         "kind": "paper",
         "finding": "Kudinov, Wagner and Wambsgans study exact definitions of bit security; according to Kudinov, depending on how the adversary's work is counted, hash-based schemes get slightly but noticeably different security levels (the post does not name specific schemes).",
         "refs": [
-          "AL-086",
-          "AL-087"
+          "AL-0086",
+          "AL-0087"
         ]
       }
     ]
@@ -773,15 +773,15 @@
       "others": "depend on the design; see each chain's page"
     },
     "summary": [
-      "This group collects hash-based signatures that are not XMSS, LMS, SLH-DSA or SHRINCS: one-time schemes such as Lamport and Winternitz (WOTS+), and chain-specific variants such as Zcash's Bonsai [[AL-076]], Ethereum's leanSPHINCS and leanXMSS [[AL-041]], and Solana's Ax, modelled on XMSS [[AL-042]]. The one-time building blocks are surveyed in [[AL-014]].",
-      "Hash-based signatures rest only on properties of the hash function; quantum computers attack those only through generic search, which gives a polynomial speed-up (Grover's square root for preimages) and is offset by a larger output [[AL-014]]. A one-time key must never sign twice, so one-time schemes serve as building blocks of larger trees [[AL-011]]. The parameters of each variant are on the chain's own page."
+      "This group collects hash-based signatures that are not XMSS, LMS, SLH-DSA or SHRINCS: one-time schemes such as Lamport and Winternitz (WOTS+), and chain-specific variants such as Zcash's Bonsai [[AL-0076]], Ethereum's leanSPHINCS and leanXMSS [[AL-0041]], and Solana's Ax, modelled on XMSS [[AL-0042]]. The one-time building blocks are surveyed in [[AL-0014]].",
+      "Hash-based signatures rest only on properties of the hash function; quantum computers attack those only through generic search, which gives a polynomial speed-up (Grover's square root for preimages) and is offset by a larger output [[AL-0014]]. A one-time key must never sign twice, so one-time schemes serve as building blocks of larger trees [[AL-0011]]. The parameters of each variant are on the chain's own page."
     ],
     "refs": [
-      "AL-076",
-      "AL-041",
-      "AL-042",
-      "AL-014",
-      "AL-011"
+      "AL-0076",
+      "AL-0041",
+      "AL-0042",
+      "AL-0014",
+      "AL-0011"
     ],
     "classical": false,
     "security": [
@@ -790,7 +790,7 @@
         "kind": "standard",
         "finding": "For the one-time signatures inside hash-based schemes, NIST states that signatures on two different messages from the same one-time key make forgeries computationally feasible, so a one-time key must never sign twice.",
         "refs": [
-          "AL-011"
+          "AL-0011"
         ]
       },
       {
@@ -798,7 +798,7 @@
         "kind": "blog",
         "finding": "Zcash's proposed Bonsai signature is a SPHINCS variant outside [[std:fips-205]], and its authors state that the construction has not had an independent cryptographic review.",
         "refs": [
-          "AL-076"
+          "AL-0076"
         ]
       },
       {
@@ -806,8 +806,8 @@
         "kind": "news",
         "finding": "Versions 0.1.x of the solana-winternitz crate omit the Winternitz checksum, so one observed signature lets an attacker forge signatures on some other messages; versions 0.2 and later are a new scheme, not compatible with 0.1.x.",
         "refs": [
-          "AL-107",
-          "AL-077"
+          "AL-0107",
+          "AL-0077"
         ]
       }
     ]
@@ -824,15 +824,15 @@
       "proof": "tens to a few hundred KB, depending on the statement and the parameters"
     },
     "summary": [
-      "STARK-style proof systems prove that a computation was done correctly using only hash functions and error-correcting codes, with no trusted setup [[AL-016]]. Because they need no elliptic curves or pairings, they are believed to resist quantum computers, up to the generic Grover speed-up on hashing [[AL-016]] [[AL-005]].",
-      "Rollups use them to prove their state to Ethereum, and several chains plan to use them to aggregate many post-quantum signatures into one proof, as Ethereum's validator plan does [[AL-012]] [[AL-041]]. A STARK verified on Ethereum inside an elliptic-curve SNARK wrapper (often over BN254) loses that property at the wrapper, and BN254 is now also a classical concern: the Ethereum Foundation said on 6 Dec 2026 to treat it as insecure even against classical attackers [[AL-032]]."
+      "STARK-style proof systems prove that a computation was done correctly using only hash functions and error-correcting codes, with no trusted setup [[AL-0016]]. Because they need no elliptic curves or pairings, they are believed to resist quantum computers, up to the generic Grover speed-up on hashing [[AL-0016]] [[AL-0005]].",
+      "Rollups use them to prove their state to Ethereum, and several chains plan to use them to aggregate many post-quantum signatures into one proof, as Ethereum's validator plan does [[AL-0012]] [[AL-0041]]. A STARK verified on Ethereum inside an elliptic-curve SNARK wrapper (often over BN254) loses that property at the wrapper, and BN254 is now also a classical concern: the Ethereum Foundation said on 6 Dec 2026 to treat it as insecure even against classical attackers [[AL-0032]]."
     ],
     "refs": [
-      "AL-016",
-      "AL-005",
-      "AL-012",
-      "AL-041",
-      "AL-032"
+      "AL-0016",
+      "AL-0005",
+      "AL-0012",
+      "AL-0041",
+      "AL-0032"
     ],
     "classical": false,
     "security": [
@@ -841,7 +841,7 @@
         "kind": "paper",
         "finding": "Crites and Stewart disprove the conjectures that Reed-Solomon proximity gaps hold up to capacity, which FRI-, STIR- and WHIR-based proof systems used to set smaller parameters; the result shows the conjectured bounds are false but gives no concrete attack.",
         "refs": [
-          "AL-056"
+          "AL-0056"
         ]
       },
       {
@@ -849,7 +849,7 @@
         "kind": "paper",
         "finding": "Dao, Kominers, Thaler and Zheng show that proximity gaps beyond the Johnson bound fail on the binary-field domains used by some fast proof systems, while noting that the systems they discuss do not rely on those gaps as currently configured.",
         "refs": [
-          "AL-057"
+          "AL-0057"
         ]
       },
       {
@@ -857,7 +857,7 @@
         "kind": "paper",
         "finding": "For a family of Reed-Solomon codes over prime fields, proximity gaps fail at radii O(1/log n) below capacity, a further counterexample to the up-to-capacity conjectures; no attack on a deployed system is given.",
         "refs": [
-          "AL-078"
+          "AL-0078"
         ]
       }
     ]
@@ -874,12 +874,12 @@
       "note": "keys and ciphertexts far larger than classical ones; they depend on the parameter set"
     },
     "summary": [
-      "Fully homomorphic encryption lets a node compute on encrypted data without decrypting it; TFHE is a fast scheme for it based on the torus [[AL-017]]. Its security rests on the learning-with-errors problem over lattices, so data it encrypts today is not known to be exposed to quantum attack [[AL-017]] [[AL-018]].",
+      "Fully homomorphic encryption lets a node compute on encrypted data without decrypting it; TFHE is a fast scheme for it based on the torus [[AL-0017]]. Its security rests on the learning-with-errors problem over lattices, so data it encrypts today is not known to be exposed to quantum attack [[AL-0017]] [[AL-0018]].",
       "On this site it appears through Zama, whose confidential smart contracts use it; the signatures of the host chain remain a separate question."
     ],
     "refs": [
-      "AL-017",
-      "AL-018"
+      "AL-0017",
+      "AL-0018"
     ],
     "classical": false,
     "security": [
@@ -888,7 +888,7 @@
         "kind": "paper",
         "finding": "Li and Micciancio recover CKKS secret keys from decryptions of computed results in several open-source libraries, and show that the usual IND-CPA notion does not capture security for approximate homomorphic encryption, leading to the stronger notion IND-CPA-D.",
         "refs": [
-          "AL-070"
+          "AL-0070"
         ]
       },
       {
@@ -896,7 +896,7 @@
         "kind": "paper",
         "finding": "Checri and co-authors show that the exact schemes BFV, BGV and TFHE are not IND-CPA-D secure in their basic form, with key-recovery attacks built on decryption failures, and that threshold variants need extra noise after partial decryption.",
         "refs": [
-          "AL-071"
+          "AL-0071"
         ]
       },
       {
@@ -904,7 +904,7 @@
         "kind": "paper",
         "finding": "In CKKS, noise flooding sized from average-case rather than worst-case noise estimates does not stop key recovery: against OpenFHE the authors recover the secret key from one shared decryption output.",
         "refs": [
-          "AL-072"
+          "AL-0072"
         ]
       }
     ]
@@ -927,24 +927,24 @@
         "category": "128 bits",
         "public_key": 33,
         "signature": 64,
-        "note": "Public key in the 33-byte compressed encoding common in Bitcoin [[AL-110]]; signature as the pair (r, s), 64 B [[AL-020]]. Bitcoin's DER encoding of the signature is variable, up to 72 B [[AL-111]].",
+        "note": "Public key in the 33-byte compressed encoding common in Bitcoin [[AL-0110]]; signature as the pair (r, s), 64 B [[AL-0020]]. Bitcoin's DER encoding of the signature is variable, up to 72 B [[AL-0111]].",
         "refs": [
-          "AL-019",
-          "AL-020",
-          "AL-110",
-          "AL-111"
+          "AL-0019",
+          "AL-0020",
+          "AL-0110",
+          "AL-0111"
         ]
       }
     ],
     "summary": [
-      "ECDSA over the secp256k1 curve signs transactions on Bitcoin, Ethereum and most EVM chains [[AL-019]] [[AL-020]]. Its security rests on the elliptic-curve discrete logarithm problem, designed for 128-bit classical security (the best generic attack takes about 2^128 elliptic-curve additions; 2^127.8 in SafeCurves' count) [[AL-081]].",
-      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]; a 2026 estimate puts that at about 1,200-1,450 logical qubits (under half a million physical qubits) for secp256k1 [[AL-022]]. Any coin whose public key is visible on-chain is therefore exposed once such a machine exists."
+      "ECDSA over the secp256k1 curve signs transactions on Bitcoin, Ethereum and most EVM chains [[AL-0019]] [[AL-0020]]. Its security rests on the elliptic-curve discrete logarithm problem, designed for 128-bit classical security (the best generic attack takes about 2^128 elliptic-curve additions; 2^127.8 in SafeCurves' count) [[AL-0081]].",
+      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-0021]]; a 2026 estimate puts that at about 1,200-1,450 logical qubits (under half a million physical qubits) for secp256k1 [[AL-0022]]. Any coin whose public key is visible on-chain is therefore exposed once such a machine exists."
     ],
     "refs": [
-      "AL-019",
-      "AL-020",
-      "AL-021",
-      "AL-022"
+      "AL-0019",
+      "AL-0020",
+      "AL-0021",
+      "AL-0022"
     ],
     "classical": true,
     "security": [
@@ -953,7 +953,7 @@
         "kind": "paper",
         "finding": "Google Quantum AI and co-authors estimate (figures from version 2 of the paper, 15 Apr 2026) that Shor's algorithm can solve the 256-bit elliptic-curve discrete logarithm behind these keys with at most 1,200 logical qubits and 90 million Toffoli gates, or at most 1,450 logical qubits and 70 million Toffoli gates. On fewer than half a million physical superconducting qubits, assuming a 10-microsecond control reaction time, one run takes about 23 minutes with the 1,200-qubit circuit or 18 minutes with the 1,450-qubit one, or about 12 or 9 minutes from a precomputed (\"primed\") state.",
         "refs": [
-          "AL-022"
+          "AL-0022"
         ]
       },
       {
@@ -961,7 +961,7 @@
         "kind": "paper",
         "finding": "An open benchmark of secp256k1 point-addition circuits, the costliest step of Shor's algorithm, reached 1,151 logical qubits and about 1.3 million Toffoli gates per addition, with one input supplied classically. Its authors put the product of qubits and gates more than 50% below Google's published point-addition thresholds, while noting that different interfaces and accounting conventions rule out a strict comparison.",
         "refs": [
-          "AL-049"
+          "AL-0049"
         ]
       }
     ]
@@ -984,22 +984,22 @@
         "category": "128 bits",
         "public_key": 64,
         "signature": 64,
-        "note": "Public key as its two 32-byte coordinates and signature as r and s, the input format of the [[std:eip-7951]] precompile [[AL-090]].",
+        "note": "Public key as its two 32-byte coordinates and signature as r and s, the input format of the [[std:eip-7951]] precompile [[AL-0090]].",
         "refs": [
-          "AL-019",
-          "AL-090"
+          "AL-0019",
+          "AL-0090"
         ]
       }
     ],
     "summary": [
-      "ECDSA over NIST's P-256 curve is the elliptic-curve signature standardised by NIST [[AL-020]] [[AL-023]]. Its security rests on the elliptic-curve discrete logarithm problem. On Ethereum, passkey smart wallets verify it through the P256VERIFY precompile of [[std:eip-7951]].",
-      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. NIST plans to deprecate quantum-vulnerable signatures such as this one after 2030 and disallow them after 2035 [[AL-024]]."
+      "ECDSA over NIST's P-256 curve is the elliptic-curve signature standardised by NIST [[AL-0020]] [[AL-0023]]. Its security rests on the elliptic-curve discrete logarithm problem. On Ethereum, passkey smart wallets verify it through the P256VERIFY precompile of [[std:eip-7951]].",
+      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-0021]]. NIST plans to deprecate quantum-vulnerable signatures such as this one after 2030 and disallow them after 2035 [[AL-0024]]."
     ],
     "refs": [
-      "AL-020",
-      "AL-023",
-      "AL-021",
-      "AL-024"
+      "AL-0020",
+      "AL-0023",
+      "AL-0021",
+      "AL-0024"
     ],
     "classical": true,
     "security": [
@@ -1008,7 +1008,7 @@
         "kind": "paper",
         "finding": "Resource estimates for Shor's algorithm on the NIST prime curves estimate the attack on P-256 at 2,330 logical qubits and about 1.3 × 10^11 Toffoli gates, and find elliptic curves an easier quantum target than RSA at comparable classical security.",
         "refs": [
-          "AL-048"
+          "AL-0048"
         ]
       },
       {
@@ -1016,7 +1016,7 @@
         "kind": "paper",
         "finding": "Google Quantum AI and co-authors, after estimating the cost for secp256k1, expect the cost on many curves with a 256-bit modulus and 256-bit group order to be of the same order of magnitude; P-256 has these sizes, though the paper does not name it.",
         "refs": [
-          "AL-022"
+          "AL-0022"
         ]
       },
       {
@@ -1024,7 +1024,7 @@
         "kind": "paper",
         "finding": "A neutral-atom architecture study finds that Shor's algorithm could run at cryptographically relevant scale with as few as 10,000 reconfigurable atomic qubits, and that a discrete logarithm on P-256 could take just a few days on 26,000 physical qubits, under plausible assumptions.",
         "refs": [
-          "AL-082"
+          "AL-0082"
         ]
       }
     ]
@@ -1042,14 +1042,14 @@
       "signature": "96 B (r, s)"
     },
     "summary": [
-      "ECDSA over NIST's P-384 curve is the elliptic-curve signature standardised by NIST on its 384-bit prime curve [[AL-020]] [[AL-023]]. Its security rests on the elliptic-curve discrete logarithm problem.",
-      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. NIST plans to deprecate quantum-vulnerable signatures such as this one after 2030 and disallow them after 2035 [[AL-024]]."
+      "ECDSA over NIST's P-384 curve is the elliptic-curve signature standardised by NIST on its 384-bit prime curve [[AL-0020]] [[AL-0023]]. Its security rests on the elliptic-curve discrete logarithm problem.",
+      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-0021]]. NIST plans to deprecate quantum-vulnerable signatures such as this one after 2030 and disallow them after 2035 [[AL-0024]]."
     ],
     "refs": [
-      "AL-020",
-      "AL-023",
-      "AL-021",
-      "AL-024"
+      "AL-0020",
+      "AL-0023",
+      "AL-0021",
+      "AL-0024"
     ],
     "classical": true,
     "security": [
@@ -1058,7 +1058,7 @@
         "kind": "paper",
         "finding": "Resource estimates for Shor's algorithm on the NIST prime curves estimate the attack on P-384 at 3,484 logical qubits and about 4.5 × 10^11 Toffoli gates, against 2,330 logical qubits and about 1.3 × 10^11 Toffoli gates for P-256.",
         "refs": [
-          "AL-048"
+          "AL-0048"
         ]
       }
     ]
@@ -1081,21 +1081,21 @@
         "category": "about 128 bits",
         "public_key": 32,
         "signature": 64,
-        "note": "A 32-octet public key; the signature is R and S, 32 octets each [[AL-025]].",
+        "note": "A 32-octet public key; the signature is R and S, 32 octets each [[AL-0025]].",
         "refs": [
-          "AL-025"
+          "AL-0025"
         ]
       }
     ],
     "summary": [
-      "Ed25519 is the EdDSA signature over the Edwards form of Curve25519 [[AL-025]]. On this site it is used by Solana, Stellar, Algorand, Cardano, TON, Sui, Hedera and Cosmos validators, among others listed below.",
-      "It is deterministic and easy to implement safely; its security rests on the elliptic-curve discrete logarithm problem, at around the 128-bit level (the best generic attack takes about 2^126 elliptic-curve additions in SafeCurves' count) [[AL-025]] [[AL-020]] [[AL-081]].",
-      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. On chains where the address is the Ed25519 public key itself, every account is exposed from its creation."
+      "Ed25519 is the EdDSA signature over the Edwards form of Curve25519 [[AL-0025]]. On this site it is used by Solana, Stellar, Algorand, Cardano, TON, Sui, Hedera and Cosmos validators, among others listed below.",
+      "It is deterministic and easy to implement safely; its security rests on the elliptic-curve discrete logarithm problem, at around the 128-bit level (the best generic attack takes about 2^126 elliptic-curve additions in SafeCurves' count) [[AL-0025]] [[AL-0020]] [[AL-0081]].",
+      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-0021]]. On chains where the address is the Ed25519 public key itself, every account is exposed from its creation."
     ],
     "refs": [
-      "AL-025",
-      "AL-020",
-      "AL-021"
+      "AL-0025",
+      "AL-0020",
+      "AL-0021"
     ],
     "classical": true,
     "security": [
@@ -1104,7 +1104,7 @@
         "kind": "advisory",
         "finding": "Dozens of Ed25519 libraries (45 listed) let the caller pass the public key separately from the private key when signing; if an attacker can get one message signed under two different public keys, the two signatures reveal the private key.",
         "refs": [
-          "AL-052"
+          "AL-0052"
         ]
       }
     ]
@@ -1127,21 +1127,21 @@
         "category": "128 bits",
         "public_key": 32,
         "signature": 64,
-        "note": "The [[std:bip-340]] encoding: 32-byte public keys and 64-byte signatures [[AL-026]].",
+        "note": "The [[std:bip-340]] encoding: 32-byte public keys and 64-byte signatures [[AL-0026]].",
         "refs": [
-          "AL-026"
+          "AL-0026"
         ]
       }
     ],
     "summary": [
-      "Schnorr signatures over secp256k1 come in several variants. [[std:bip-340]] is the one that signs Bitcoin's Taproot spends; it is compatible with multi-signature protocols such as MuSig2 that aggregate keys [[AL-026]]. Chronicle's Scribe oracle uses its own Schnorr variant, with a Keccak-256 challenge, verified on Ethereum through a trick with the ecrecover precompile [[AL-043]].",
-      "Their security rests on the elliptic-curve discrete logarithm problem on secp256k1, designed for 128-bit classical security (the best generic attack takes about 2^128 elliptic-curve additions; 2^127.8 in SafeCurves' count) [[AL-026]] [[AL-081]]. Unlike ECDSA, whose best known security proofs rest on stronger assumptions, [[std:bip-340]] Schnorr signatures are proven strongly unforgeable from this problem in the random-oracle model [[AL-026]].",
-      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent."
+      "Schnorr signatures over secp256k1 come in several variants. [[std:bip-340]] is the one that signs Bitcoin's Taproot spends; it is compatible with multi-signature protocols such as MuSig2 that aggregate keys [[AL-0026]]. Chronicle's Scribe oracle uses its own Schnorr variant, with a Keccak-256 challenge, verified on Ethereum through a trick with the ecrecover precompile [[AL-0043]].",
+      "Their security rests on the elliptic-curve discrete logarithm problem on secp256k1, designed for 128-bit classical security (the best generic attack takes about 2^128 elliptic-curve additions; 2^127.8 in SafeCurves' count) [[AL-0026]] [[AL-0081]]. Unlike ECDSA, whose best known security proofs rest on stronger assumptions, [[std:bip-340]] Schnorr signatures are proven strongly unforgeable from this problem in the random-oracle model [[AL-0026]].",
+      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-0021]]. Taproot outputs put the (tweaked) public key on-chain, so they are exposed even before they are spent."
     ],
     "refs": [
-      "AL-026",
-      "AL-043",
-      "AL-021"
+      "AL-0026",
+      "AL-0043",
+      "AL-0021"
     ],
     "classical": true,
     "security": [
@@ -1150,7 +1150,7 @@
         "kind": "paper",
         "finding": "Google Quantum AI and co-authors estimate that Shor's algorithm can solve the 256-bit elliptic-curve discrete logarithm of secp256k1, on which these Schnorr keys rest as ECDSA keys do, with at most 1,200 logical qubits and 90 million Toffoli gates, or at most 1,450 logical qubits and 70 million (version 2 of the paper, 15 Apr 2026).",
         "refs": [
-          "AL-022"
+          "AL-0022"
         ]
       }
     ]
@@ -1173,9 +1173,9 @@
         "category": "about 126 bits",
         "public_key": 48,
         "signature": 96,
-        "note": "The draft targets 126 bits of security; one aggregate signature can authenticate many messages and public keys [[AL-027]].",
+        "note": "The draft targets 126 bits of security; one aggregate signature can authenticate many messages and public keys [[AL-0027]].",
         "refs": [
-          "AL-027"
+          "AL-0027"
         ]
       },
       {
@@ -1183,25 +1183,25 @@
         "category": "about 126 bits",
         "public_key": 96,
         "signature": 48,
-        "note": "The same scheme with the two groups swapped [[AL-027]].",
+        "note": "The same scheme with the two groups swapped [[AL-0027]].",
         "refs": [
-          "AL-027"
+          "AL-0027"
         ]
       }
     ],
     "summary": [
-      "BLS signatures over the pairing-friendly BLS12-381 curve can be aggregated: thousands of validator signatures fold into one [[AL-027]] [[AL-028]]. That is why Ethereum [[AL-012]] and Tezos [[AL-109]] use them for consensus votes; Avalanche uses aggregated BLS signatures for its cross-chain Warp messages [[AL-044]].",
-      "Their security rests on discrete-logarithm problems in the curve's groups and in the pairing's target group, designed for 128 bits and now estimated at about 126 bits [[AL-028]] [[AL-079]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]], and post-quantum signatures do not aggregate this easily, which makes consensus the harder migration.",
-      "The same curve also carries KZG polynomial commitments, such as the blob commitments of [[std:eip-4844]] that optimistic rollups check through Ethereum's point-evaluation precompile; they are evaluation-binding under the t-strong Diffie-Hellman assumption and need a trusted setup [[AL-095]]."
+      "BLS signatures over the pairing-friendly BLS12-381 curve can be aggregated: thousands of validator signatures fold into one [[AL-0027]] [[AL-0028]]. That is why Ethereum [[AL-0012]] and Tezos [[AL-0109]] use them for consensus votes; Avalanche uses aggregated BLS signatures for its cross-chain Warp messages [[AL-0044]].",
+      "Their security rests on discrete-logarithm problems in the curve's groups and in the pairing's target group, designed for 128 bits and now estimated at about 126 bits [[AL-0028]] [[AL-0079]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-0021]], and post-quantum signatures do not aggregate this easily, which makes consensus the harder migration.",
+      "The same curve also carries KZG polynomial commitments, such as the blob commitments of [[std:eip-4844]] that optimistic rollups check through Ethereum's point-evaluation precompile; they are evaluation-binding under the t-strong Diffie-Hellman assumption and need a trusted setup [[AL-0095]]."
     ],
     "refs": [
-      "AL-027",
-      "AL-028",
-      "AL-012",
-      "AL-044",
-      "AL-021",
-      "AL-095",
-      "AL-109"
+      "AL-0027",
+      "AL-0028",
+      "AL-0012",
+      "AL-0044",
+      "AL-0021",
+      "AL-0095",
+      "AL-0109"
     ],
     "classical": true,
     "security": [
@@ -1210,7 +1210,7 @@
         "kind": "paper",
         "finding": "The IRTF draft on pairing-friendly curves, citing later number-field-sieve estimates, puts BLS12-381 at approximately 126 bits, close to but less than 128 bits.",
         "refs": [
-          "AL-028"
+          "AL-0028"
         ]
       }
     ]
@@ -1226,24 +1226,24 @@
     "sizes": {
       "G1 point": "two 32-byte field elements (x, y), uncompressed [[std:eip-196]]",
       "G2 point": "two coordinates in F_p², each encoded as two 32-byte F_p elements [[std:eip-197]]",
-      "Groth16 proof": "two G1 points and one G2 point [[AL-094]]"
+      "Groth16 proof": "two G1 points and one G2 point [[AL-0094]]"
     },
     "summary": [
-      "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-029]] [[AL-030]].",
-      "It was designed for about 128-bit security, but advances in the number field sieve (the extended tower variant) lowered its classical security estimate to about 100 bits (100 to 103 bits depending on the cost model; 110 bits in an older estimate) [[AL-031]] [[AL-045]] [[AL-046]].",
-      "A 2023 survey puts the discrete logarithm in the target field at about 2^103 for Ethereum's own curve parameter [[AL-079]]. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers, without publishing the reason or a cost estimate [[AL-032]].",
-      "For a SNARK curve the risk is forged proofs: Shor's algorithm on a large enough quantum computer would recover the secret behind the proof system's public setup, letting an attacker produce proofs that verify for false statements [[AL-021]] [[AL-046]].",
-      "Groth16 proofs themselves reveal nothing [[AL-094]], but in Tornado Cash a quantum attacker able to compute discrete logarithms on its commitment curve (Baby Jubjub, built over BN254's scalar field) could link past deposits to withdrawals; a 2026 analysis estimates that a simple version of this attack shrinks the anonymity set about sevenfold [[AL-080]]."
+      "BN254 is the pairing-friendly curve behind Ethereum's pairing precompiles, so most SNARK verifiers on Ethereum (rollups, bridges, privacy pools) use it [[AL-0029]] [[AL-0030]].",
+      "It was designed for about 128-bit security, but advances in the number field sieve (the extended tower variant) lowered its classical security estimate to about 100 bits (100 to 103 bits depending on the cost model; 110 bits in an older estimate) [[AL-0031]] [[AL-0045]] [[AL-0046]].",
+      "A 2023 survey puts the discrete logarithm in the target field at about 2^103 for Ethereum's own curve parameter [[AL-0079]]. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers, without publishing the reason or a cost estimate [[AL-0032]].",
+      "For a SNARK curve the risk is forged proofs: Shor's algorithm on a large enough quantum computer would recover the secret behind the proof system's public setup, letting an attacker produce proofs that verify for false statements [[AL-0021]] [[AL-0046]].",
+      "Groth16 proofs themselves reveal nothing [[AL-0094]], but in Tornado Cash a quantum attacker able to compute discrete logarithms on its commitment curve (Baby Jubjub, built over BN254's scalar field) could link past deposits to withdrawals; a 2026 analysis estimates that a simple version of this attack shrinks the anonymity set about sevenfold [[AL-0080]]."
     ],
     "refs": [
-      "AL-029",
-      "AL-030",
-      "AL-031",
-      "AL-045",
-      "AL-046",
-      "AL-032",
-      "AL-021",
-      "AL-094"
+      "AL-0029",
+      "AL-0030",
+      "AL-0031",
+      "AL-0045",
+      "AL-0046",
+      "AL-0032",
+      "AL-0021",
+      "AL-0094"
     ],
     "classical": true,
     "security": [
@@ -1252,8 +1252,8 @@
         "kind": "paper",
         "finding": "The extended tower number field sieve lowers the cost of discrete logarithms in the extension fields that pairings map into, so curves such as BN254 no longer reach the 128-bit security they were designed for.",
         "refs": [
-          "AL-031",
-          "AL-028"
+          "AL-0031",
+          "AL-0028"
         ]
       },
       {
@@ -1261,8 +1261,8 @@
         "kind": "paper",
         "finding": "Barbulescu and Duquesne estimate a 254-bit BN curve (a sibling of Ethereum's, with a different parameter) at about 100 bits and say a BN curve needs a prime of at least 461 bits for 128 bits; the IRTF draft on pairing-friendly curves applies the 100-bit figure to BN254, Ethereum's curve included.",
         "refs": [
-          "AL-045",
-          "AL-028"
+          "AL-0045",
+          "AL-0028"
         ]
       },
       {
@@ -1270,7 +1270,7 @@
         "kind": "paper",
         "finding": "A survey of elliptic curves for proof systems, using Guillevic and Singh's estimation software, puts the discrete logarithm in the target field of Ethereum's own BN254 curve at about 2^103.",
         "refs": [
-          "AL-079"
+          "AL-0079"
         ]
       },
       {
@@ -1278,7 +1278,7 @@
         "kind": "advisory",
         "finding": "The Ethereum Foundation says BN254 should be treated as insecure even against classical attackers.",
         "refs": [
-          "AL-032"
+          "AL-0032"
         ]
       }
     ]
@@ -1301,10 +1301,10 @@
         "category": "112 bits",
         "public_key": 256,
         "signature": 256,
-        "note": "The signature is an octet string as long as the modulus; the public-key size counts the modulus only [[AL-033]].",
+        "note": "The signature is an octet string as long as the modulus; the public-key size counts the modulus only [[AL-0033]].",
         "refs": [
-          "AL-033",
-          "AL-083"
+          "AL-0033",
+          "AL-0083"
         ]
       },
       {
@@ -1313,21 +1313,21 @@
         "public_key": 384,
         "signature": 384,
         "refs": [
-          "AL-033",
-          "AL-083"
+          "AL-0033",
+          "AL-0083"
         ],
-        "note": "As for RSA-2048: the signature is k octets, the length of the modulus [[AL-033]]."
+        "note": "As for RSA-2048: the signature is k octets, the length of the modulus [[AL-0033]]."
       }
     ],
     "summary": [
-      "RSA signs and encrypts with a public modulus that is the product of two secret primes [[AL-033]] [[AL-020]]. Its security rests on the RSA problem, which factoring the modulus solves; no faster route than factoring is known for properly generated and padded keys. RSA-2048 gives 112-bit classical security and RSA-3072 128-bit [[AL-083]].",
-      "Shor's algorithm factors it in polynomial time on a large enough quantum computer [[AL-021]]. Blockchains rarely use it, but it is everywhere around them (TLS certificates, HSMs, cloud key services); NIST plans to deprecate it after 2030 and disallow it after 2035 [[AL-024]]."
+      "RSA signs and encrypts with a public modulus that is the product of two secret primes [[AL-0033]] [[AL-0020]]. Its security rests on the RSA problem, which factoring the modulus solves; no faster route than factoring is known for properly generated and padded keys. RSA-2048 gives 112-bit classical security and RSA-3072 128-bit [[AL-0083]].",
+      "Shor's algorithm factors it in polynomial time on a large enough quantum computer [[AL-0021]]. Blockchains rarely use it, but it is everywhere around them (TLS certificates, HSMs, cloud key services); NIST plans to deprecate it after 2030 and disallow it after 2035 [[AL-0024]]."
     ],
     "refs": [
-      "AL-033",
-      "AL-020",
-      "AL-021",
-      "AL-024"
+      "AL-0033",
+      "AL-0020",
+      "AL-0021",
+      "AL-0024"
     ],
     "classical": true,
     "security": [
@@ -1336,7 +1336,7 @@
         "kind": "paper",
         "finding": "Gidney and Ekerå estimate that a quantum computer with 20 million noisy qubits (gate error rate 0.1%) could factor a 2048-bit RSA modulus in about 8 hours.",
         "refs": [
-          "AL-050"
+          "AL-0050"
         ]
       },
       {
@@ -1344,7 +1344,7 @@
         "kind": "paper",
         "finding": "Under the same hardware assumptions, Gidney lowers the estimate to fewer than one million noisy qubits running for less than a week.",
         "refs": [
-          "AL-051"
+          "AL-0051"
         ]
       }
     ]
@@ -1368,21 +1368,21 @@
         "level_searched": "2026-12-11",
         "public_key": 32,
         "signature": 64,
-        "note": "The library's public-key and signature length constants [[AL-034]].",
+        "note": "The library's public-key and signature length constants [[AL-0034]].",
         "refs": [
-          "AL-034"
+          "AL-0034"
         ]
       }
     ],
     "summary": [
-      "Sr25519 is a Schnorr signature over the Ristretto encoding of Curve25519, implemented in the schnorrkel library; it is the default account key of Polkadot and other Substrate chains [[AL-034]] [[AL-035]].",
-      "Its security rests on the discrete logarithm in the Ristretto255 group, the prime-order group built from Curve25519 [[AL-035]]. No level is published for the group itself; SafeCurves gives about 2^126 additions for the generic attack on Curve25519, from which it is built [[AL-081]].",
-      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Substrate addresses encode the public key, so every account is exposed from its creation."
+      "Sr25519 is a Schnorr signature over the Ristretto encoding of Curve25519, implemented in the schnorrkel library; it is the default account key of Polkadot and other Substrate chains [[AL-0034]] [[AL-0035]].",
+      "Its security rests on the discrete logarithm in the Ristretto255 group, the prime-order group built from Curve25519 [[AL-0035]]. No level is published for the group itself; SafeCurves gives about 2^126 additions for the generic attack on Curve25519, from which it is built [[AL-0081]].",
+      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-0021]]. Substrate addresses encode the public key, so every account is exposed from its creation."
     ],
     "refs": [
-      "AL-034",
-      "AL-035",
-      "AL-021"
+      "AL-0034",
+      "AL-0035",
+      "AL-0021"
     ],
     "classical": true,
     "security": [],
@@ -1392,7 +1392,7 @@
     "id": "redjubjub",
     "name": "RedJubjub",
     "aka": "RedDSA over Jubjub",
-    "standard": "no formal standard (Zcash Protocol Specification, §5.4.7 RedDSA, RedJubjub and RedPallas [[AL-108]])",
+    "standard": "no formal standard (Zcash Protocol Specification, §5.4.7 RedDSA, RedJubjub and RedPallas [[AL-0108]])",
     "status": "classical; quantum-vulnerable",
     "family": "classical-ecc",
     "use": "signature (Zcash Sapling spend authorization and binding)",
@@ -1407,24 +1407,24 @@
         "level_searched": "2026-12-13",
         "public_key": 32,
         "signature": 64,
-        "note": "The Zcash Foundation's reddsa crate encodes every RedDSA verification key in 32 bytes and a signature in 64 [[AL-103]]; in the version 5 transaction format each Sapling spend carries a 32-byte randomized validating key and a 64-byte spend authorization signature [[AL-104]].",
+        "note": "The Zcash Foundation's reddsa crate encodes every RedDSA verification key in 32 bytes and a signature in 64 [[AL-0103]]; in the version 5 transaction format each Sapling spend carries a 32-byte randomized validating key and a 64-byte spend authorization signature [[AL-0104]].",
         "refs": [
-          "AL-103",
-          "AL-104"
+          "AL-0103",
+          "AL-0104"
         ]
       }
     ],
     "summary": [
-      "RedJubjub is RedDSA, a Schnorr-style signature [[AL-108]], over the Jubjub curve; Zcash's Sapling shielded protocol uses it for spend authorization and binding signatures [[AL-103]] [[AL-105]].",
-      "Each spend is signed with a re-randomized key, so the signature does not reveal which address is spending [[AL-105]] [[AL-106]].",
-      "An attacker who can compute discrete logarithms, for example with Shor's algorithm [[AL-021]], can forge RedJubjub spend authorization signatures and steal Sapling funds [[AL-106]]."
+      "RedJubjub is RedDSA, a Schnorr-style signature [[AL-0108]], over the Jubjub curve; Zcash's Sapling shielded protocol uses it for spend authorization and binding signatures [[AL-0103]] [[AL-0105]].",
+      "Each spend is signed with a re-randomized key, so the signature does not reveal which address is spending [[AL-0105]] [[AL-0106]].",
+      "An attacker who can compute discrete logarithms, for example with Shor's algorithm [[AL-0021]], can forge RedJubjub spend authorization signatures and steal Sapling funds [[AL-0106]]."
     ],
     "refs": [
-      "AL-103",
-      "AL-105",
-      "AL-106",
-      "AL-021",
-      "AL-108"
+      "AL-0103",
+      "AL-0105",
+      "AL-0106",
+      "AL-0021",
+      "AL-0108"
     ],
     "classical": true,
     "security": [],
@@ -1434,7 +1434,7 @@
     "id": "redpallas",
     "name": "RedPallas",
     "aka": "RedDSA over Pallas",
-    "standard": "no formal standard (Zcash Protocol Specification, §5.4.7 RedDSA, RedJubjub and RedPallas [[AL-108]])",
+    "standard": "no formal standard (Zcash Protocol Specification, §5.4.7 RedDSA, RedJubjub and RedPallas [[AL-0108]])",
     "status": "classical; quantum-vulnerable",
     "family": "classical-ecc",
     "use": "signature (Zcash Orchard and Ironwood spend authorization and binding)",
@@ -1449,23 +1449,23 @@
         "level_searched": "2026-12-13",
         "public_key": 32,
         "signature": 64,
-        "note": "The reddsa crate encodes every RedDSA verification key in 32 bytes and a signature in 64 [[AL-103]]; in the version 5 transaction format each Orchard action carries a 32-byte randomized validating key and a 64-byte spend authorization signature [[AL-104]].",
+        "note": "The reddsa crate encodes every RedDSA verification key in 32 bytes and a signature in 64 [[AL-0103]]; in the version 5 transaction format each Orchard action carries a 32-byte randomized validating key and a 64-byte spend authorization signature [[AL-0104]].",
         "refs": [
-          "AL-103",
-          "AL-104"
+          "AL-0103",
+          "AL-0104"
         ]
       }
     ],
     "summary": [
-      "RedPallas is RedDSA [[AL-108]] over the Pallas curve; Zcash's Orchard shielded protocol, which the Ironwood pool also uses, signs spend authorizations and binding signatures with it [[AL-103]] [[AL-105]] [[AL-106]].",
-      "An attacker who can compute discrete logarithms, for example with Shor's algorithm [[AL-021]], can forge RedPallas spend authorization signatures in the Orchard and Ironwood pools [[AL-106]]. Ironwood's quantum recoverability does not make the Orchard protocol itself secure against quantum attacks [[AL-106]]."
+      "RedPallas is RedDSA [[AL-0108]] over the Pallas curve; Zcash's Orchard shielded protocol, which the Ironwood pool also uses, signs spend authorizations and binding signatures with it [[AL-0103]] [[AL-0105]] [[AL-0106]].",
+      "An attacker who can compute discrete logarithms, for example with Shor's algorithm [[AL-0021]], can forge RedPallas spend authorization signatures in the Orchard and Ironwood pools [[AL-0106]]. Ironwood's quantum recoverability does not make the Orchard protocol itself secure against quantum attacks [[AL-0106]]."
     ],
     "refs": [
-      "AL-103",
-      "AL-105",
-      "AL-106",
-      "AL-021",
-      "AL-108"
+      "AL-0103",
+      "AL-0105",
+      "AL-0106",
+      "AL-0021",
+      "AL-0108"
     ],
     "classical": true,
     "security": [],
@@ -1484,13 +1484,13 @@
       "G2 point": "96 B compressed (two 377-bit field elements; derived from the field size, not printed in the sources cited here)"
     },
     "summary": [
-      "BLS12-377 is a pairing-friendly curve designed in the Zexe paper so that a second curve can be built on top of it for recursive SNARK proofs [[AL-036]]. Aleo builds its account keys on an Edwards curve defined over BLS12-377's scalar field [[AL-036]] [[AL-047]].",
-      "Its security rests on discrete-logarithm problems in its groups and pairing target group [[AL-036]], estimated at about 126 bits, like BLS12-381 [[AL-079]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]."
+      "BLS12-377 is a pairing-friendly curve designed in the Zexe paper so that a second curve can be built on top of it for recursive SNARK proofs [[AL-0036]]. Aleo builds its account keys on an Edwards curve defined over BLS12-377's scalar field [[AL-0036]] [[AL-0047]].",
+      "Its security rests on discrete-logarithm problems in its groups and pairing target group [[AL-0036]], estimated at about 126 bits, like BLS12-381 [[AL-0079]]. Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-0021]]."
     ],
     "refs": [
-      "AL-036",
-      "AL-047",
-      "AL-021"
+      "AL-0036",
+      "AL-0047",
+      "AL-0021"
     ],
     "classical": true,
     "security": [
@@ -1499,7 +1499,7 @@
         "kind": "paper",
         "finding": "A survey of elliptic curves for proof systems, reporting El Housni and Guillevic (2020), puts the discrete logarithm in BLS12-377's target field at about 2^126, below the 128 bits it was designed for.",
         "refs": [
-          "AL-079"
+          "AL-0079"
         ]
       }
     ]
@@ -1517,12 +1517,12 @@
       "signature": "two field elements (r, s), 64 B"
     },
     "summary": [
-      "Starknet's default account contracts sign with ECDSA over the STARK curve, an elliptic curve defined over Starknet's 252-bit prime field [[AL-037]]. Its security rests on the elliptic-curve discrete logarithm problem on that curve.",
-      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-021]]. Starknet's proofs are hash-based, but accounts signing with this curve still have to migrate; account abstraction lets them change scheme."
+      "Starknet's default account contracts sign with ECDSA over the STARK curve, an elliptic curve defined over Starknet's 252-bit prime field [[AL-0037]]. Its security rests on the elliptic-curve discrete logarithm problem on that curve.",
+      "Shor's algorithm on a large enough quantum computer recovers the private key from the public key [[AL-0021]]. Starknet's proofs are hash-based, but accounts signing with this curve still have to migrate; account abstraction lets them change scheme."
     ],
     "refs": [
-      "AL-037",
-      "AL-021"
+      "AL-0037",
+      "AL-0021"
     ],
     "classical": true,
     "security": [],
