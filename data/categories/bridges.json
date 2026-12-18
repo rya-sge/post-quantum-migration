@@ -17,7 +17,7 @@
     "Most urgent, BN254: on 6 Dec 2026 the Ethereum Foundation said BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" and that rollups, bridges and applications using BN254 proofs \"should re-examine their defence in depth\" [[BR-001]].",
     "Ordinary operational risk too: Wormhole stopped supporting Linea, Moca and Plume on 2 Dec 2026, and inbound transfers keep working only while 13 of 19 Guardians still sign [[BR-015]]."
   ],
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-18",
   "layers": ["status"],
   "see_also": {"text": "Bitcoin held by a custodian rather than a bridge, such as WBTC and cbBTC, is on the Wrapped assets page:", "links": [{"category": "wrapped-assets", "entry": "wbtc"}, {"category": "wrapped-assets", "entry": "cbbtc"}]},
   "entries": [
@@ -131,7 +131,7 @@
       "channels": {"x": "@arbitrum"},
       "kind": "Canonical rollup bridge: fraud proofs (mostly hash-based) on Ethereum",
       "layers": {
-        "status": {"level": "none", "text": "Offchain Labs has a post-quantum working group and says the bridge follows Ethereum's migration, with a roadmap aligned with Ethereum's to be published [[RP-025]] [[BR-013]]: an intention naming no bridge-specific component, scheme or date (searched 2026-12-11)", "short": "Offchain Labs says the bridge follows Ethereum's migration; no bridge component, scheme or date named (searched 2026-12-11)", "refs": ["RP-025", "BR-013"]}
+        "status": {"level": "none", "text": "Offchain Labs has a post-quantum working group and says the bridge follows Ethereum's migration [[RP-025]] [[BR-013]]. The proposed roadmap it said would come arrived on 17 Dec 2026, and it still names no bridge-specific component, scheme or date: it covers the Security Council's keys, accounts, signature aggregation, data availability, proving and retiring {{ecdsa|ECDSA}}, leaving the canonical bridge to follow whatever Ethereum does [[RP-052]] (searched 2026-12-18)", "short": "Roadmap arrived 17 Dec 2026 and still names no bridge component, scheme or date (searched 2026-12-18)", "refs": ["RP-052", "RP-025", "BR-013"]}
       },
       "schemes": ["hash-based-other"],
       "today": [],
@@ -142,7 +142,7 @@
         {"text": "The verifier checks no signature: a withdrawal executes on Ethereum only with a Merkle proof against a send root from an assertion that was confirmed after the challenge period of Arbitrum's fraud-proof protocol (BoLD) [[BR-158]] [[BR-198]].", "refs": ["BR-158", "BR-198"]},
         {"text": "That describes the withdrawal path only. The bridge's contracts on Ethereum are upgradeable proxies administered through an Upgrade Executor, and on the Arbitrum DAO's chains the chain owners are token governance and a multisig, the Security Council [[CH-700]].", "refs": ["CH-700"]}
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-18"
     },
     {
       "id": "starknet",
