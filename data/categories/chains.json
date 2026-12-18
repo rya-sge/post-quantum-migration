@@ -3667,11 +3667,14 @@
       },
       "layers": {
         "accounts": {
-          "level": "planned",
-          "text": "Accelerated (3 Dec): opt-in post-quantum transaction signing natively on the P-Chain and X-Chain; new {{precompile|precompiles}} for post-quantum smart-contract wallets on the C-Chain [[CH-096]]",
+          "level": "testing",
+          "text": "Quill (17 Dec): an {{ml-dsa|ML-DSA}} ([[std:fips-204]]) verification {{precompile}} and an immutable Quill Verifier contract let an existing [[std:erc-1271]] {{smart-account|smart account}}, such as a Safe v1.5.0 multisig, authorise with post-quantum signatures; it runs on a dedicated Avalanche testnet L1, is not on any mainnet, and is awaiting external audit [[CH-999]]. Opt-in post-quantum signing native to the P-Chain and X-Chain remains a plan with no date [[CH-096]]",
           "refs": [
+            "CH-999",
             "CH-096"
-          ]
+          ],
+          "where": "testnet",
+          "short": "ML-DSA signing for existing Safe smart accounts runs on a dedicated Avalanche testnet, awaiting audit"
         },
         "consensus": {
           "level": "none",
@@ -3683,15 +3686,19 @@
           ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
       "today": [
         "ecdsa-secp256k1",
         "bls12-381"
       ],
       "params": "Not named",
       "milestone": {
-        "text": "No release date [[CH-096]]",
+        "text": "No release date; external audit and benchmarking come first, and the C-Chain needs an ACP and a validator vote [[CH-999]]",
         "refs": [
+          "CH-999",
           "CH-096"
         ]
       },
@@ -3709,15 +3716,17 @@
           ]
         },
         {
-          "text": "No release date and no scheme named yet. Interim advice to validators: use a new staking address for each staking period (avoid exposing keys) [[CH-096]]",
+          "text": "A scheme is now named for the smart-account path: {{ml-dsa|ML-DSA}} ([[std:fips-204]]), with scaffolding Ava Labs says it is extending to {{slh-dsa|SLH-DSA}} ([[std:fips-205]]) [[CH-999]]. There is still no release date: Ava Labs puts external audit and benchmarking first, and the C-Chain route needs an ACP and a validator vote [[CH-999]]. Interim advice to validators is unchanged, a new staking address for each staking period [[CH-096]]",
           "refs": [
+            "CH-999",
             "CH-096"
           ]
         },
         {
-          "text": "Today: X-, P- and C-Chain transactions use {{ecdsa}} (secp256k1) and validators use BLS12-381; there is still no post-quantum proposal in the official ACP index [[CH-098]] (an earlier community idea proposed hybrid validator signing [[CH-099]])",
+          "text": "Today: X-, P- and C-Chain transactions use {{ecdsa}} (secp256k1) and validators use BLS12-381; the official ACP index still holds no post-quantum proposal among its 36 entries (searched 2026-12-18) [[CH-098]], which Ava Labs' own page agrees with in saying the C-Chain route will go through an ACP [[CH-999]] (an earlier community idea proposed hybrid validator signing [[CH-099]])",
           "refs": [
             "CH-098",
+            "CH-999",
             "CH-099"
           ]
         },
@@ -3728,13 +3737,19 @@
           ]
         },
         {
-          "text": "Media reported on 17 Dec 2026 that Ava Labs introduced post-quantum signing for existing smart-contract wallets through a verifier contract; no Ava Labs publication of it was found (searched 2026-12-18), so the level is unchanged [[CH-098]]",
+          "text": "This row said on 18 Dec 2026 that no Ava Labs publication of the verifier contract was found, only a media report. That was answered the same day: Ava Labs published Quill on its own blog, dated 17 Dec 2026, and the row above is now built from that page rather than from the report [[CH-999]]",
           "refs": [
-            "CH-098"
+            "CH-999"
+          ]
+        },
+        {
+          "text": "What the Quill page claims but does not let a reader check: a Lean proof that a Verifier never accepts an unauthorised signature nor locks an account out, with no proof artefact or repository linked, and no endpoint, chain id or explorer for the testnet L1 it says the technology runs on. The level rests on Ava Labs' own statement that it is running and open to trials [[CH-999]]",
+          "refs": [
+            "CH-999"
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-18"
     },
     {
       "id": "zksync-era",

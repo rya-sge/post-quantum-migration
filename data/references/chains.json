@@ -4336,5 +4336,14 @@
     "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/cf1532e655ed42225b7ee8ecd462df005fae121d/proposals/0759-typed-transaction-signers.md",
     "kind": "official",
     "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-999",
+    "title": "Introducing Quill: Quantum-Resistance on Avalanche — an ML-DSA verification precompile and an immutable Quill Verifier contract for existing ERC-1271 smart accounts, running on a dedicated Avalanche testnet L1",
+    "publisher": "Ava Labs (Avalanche)",
+    "date": "2026-12-17",
+    "url": "https://www.avalanche.com/about/blog/introducing-quill-quantum-resistance-on-avalanche",
+    "kind": "official",
+    "accessed": "2026-12-18"
   }
 ]
