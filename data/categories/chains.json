@@ -6840,11 +6840,12 @@
       "layers": {
         "accounts": {
           "level": "production",
-          "text": "An opt-in {{slh-dsa|SPHINCS+}} ([[std:fips-205]]) lock script is deployed on CKB mainnet, and Nervos's own docs give its status as \"Live on Mainnet\" [[CH-919]]; the repository publishes the mainnet code hash and deployment transaction, and ScaleBit audited the C lock that was built for it, reporting one Minor finding, acknowledged [[CH-956]] [[CH-958]]. Quantum Purse, the community wallet Nervos's docs name, creates such addresses and ships as a Windows, macOS and Linux app [[CH-919]] [[CH-922]]",
-          "short": "An opt-in SPHINCS+ lock script is live on CKB mainnet, audited, with a community wallet that creates its addresses",
+          "text": "An opt-in {{slh-dsa|SPHINCS+}} ([[std:fips-205]]) lock script is deployed on CKB mainnet, and Nervos's own docs give its status as \"Live on Mainnet\" [[CH-919]]; the repository publishes the mainnet code hash and deployment transaction, and ScaleBit audited the C lock that was built for it, reporting one Minor finding, acknowledged [[CH-956]] [[CH-958]]. Quantum Purse, the community wallet Nervos's docs name, creates such addresses and ships as a Windows, macOS and Linux app [[CH-919]] [[CH-922]]. The deployed code cell is itself locked by a classical 3-of-5 secp256k1 multisig, so the post-quantum protection sits behind a classical gate [[CH-921]]",
+          "short": "An opt-in SPHINCS+ lock script is live on CKB mainnet, but a classical multisig can replace or freeze it",
           "refs": [
             "CH-919",
             "CH-920",
+            "CH-921",
             "CH-922",
             "CH-956",
             "CH-958"
@@ -6888,10 +6889,11 @@
           ]
         },
         {
-          "text": "The repository gives the mainnet deployment as code hash 0x302d3598…ff7cedf with hash type \"type\", from transaction 0x4598d00d…a60f500a, recorded on 13 January 2026, and a separate testnet deployment [[CH-920]] [[CH-958]]. The deployed code cell is locked by a 3-of-5 multisig of five named community members, who can therefore replace or freeze the script every one of its users depends on; those keys are classical secp256k1 keys [[CH-921]]",
+          "text": "The repository gives the mainnet deployment as code hash 0x302d3598…ff7cedf with hash type \"type\", from transaction 0x4598d00d…a60f500a, recorded on 13 January 2026, and a separate testnet deployment [[CH-920]] [[CH-958]]. That the deployed cell data is a reproducible build of those sources is the repository's own checksum claim, which neither audit verified [[CH-956]]. The deployed code cell is locked by a 3-of-5 multisig of five named community members, who can therefore replace or freeze the script every one of its users depends on; those keys are classical secp256k1 keys [[CH-921]]",
           "refs": [
             "CH-920",
             "CH-921",
+            "CH-956",
             "CH-958"
           ]
         },
@@ -6902,11 +6904,18 @@
           ]
         },
         {
-          "text": "Quantum Purse signs with [[std:fips-205]] SPHINCS+ and runs its own CKB light client; ScaleBit audited it too, and its own disclaimer calls the work pioneering and says to use it at your own risk. It is a community project, not a Nervos product [[CH-919]] [[CH-922]] [[CH-957]]",
+          "text": "Quantum Purse signs with [[std:fips-205]] SPHINCS+ and runs its own CKB light client. ScaleBit's audit of the wallet covers its JavaScript and TypeScript code under one directory and reports nine findings, all marked fixed; it names no revision, and the separate package holding key generation, signing and encrypted storage is not in it, so no published audit covers the signing code itself. Its own disclaimer calls the work pioneering and says to use it at your own risk, and it is a community project, not a Nervos product [[CH-919]] [[CH-922]] [[CH-957]]",
           "refs": [
             "CH-919",
             "CH-922",
             "CH-957"
+          ]
+        },
+        {
+          "text": "The wallet's signer and the on-chain verifier share their message construction: the [[std:fips-205]] helper crate vendored into the key-vault package is identical to the copy in the lock script's own repository, bar an added README [[CH-994]] [[CH-920]]",
+          "refs": [
+            "CH-994",
+            "CH-920"
           ]
         }
       ],

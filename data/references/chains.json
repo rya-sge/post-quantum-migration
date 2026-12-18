@@ -4123,7 +4123,7 @@
   },
   {
     "id": "CH-957",
-    "title": "Quantum Purse Audit Report",
+    "title": "Quantum Purse Audit Report: the wallet's JavaScript and TypeScript code reviewed 19 November to 15 December 2025, nine findings, all fixed; the key-vault package is not in scope",
     "publisher": "ScaleBit (BitsLab)",
     "date": "2025-12-15",
     "url": "https://scalebit.xyz/reports/Quantum-Purse-Audit-Report-12-15-2025.pdf",
@@ -4299,6 +4299,15 @@
     "date": "2026-12-09",
     "url": "https://figure.gcs-web.com/news-releases/news-release-details/figure-provenance-blockchain-publish-post-quantum-migration-plan",
     "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-994",
+    "title": "key-vault-wasm (quantum-purse-key-vault): key generation, signing and encrypted storage, with the FIPS 205 helper crate vendored from the lock script's repository",
+    "publisher": "Quantum Purse",
+    "date": "2026-12-18",
+    "url": "https://github.com/quantumpurse/key-vault-wasm",
+    "kind": "code",
     "accessed": "2026-12-18"
   }
 ]
