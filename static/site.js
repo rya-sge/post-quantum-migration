@@ -1,4 +1,4 @@
-/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, the header's menus (pq-plan73#D59),
+/* The site's one script (pq-roadmap-site-v2#D2): search on search.html, the header's search field (pq-plan74#D228),
  * sorting, group filters and the "Filter rows" box on status tables (pq-readability-hw-staking#D12).
  * It makes no network request, stores nothing, and writes text and attributes only.
  * It reads the data-search-name, data-search-aliases, data-search-text, data-search-type, data-sort, data-filter,
@@ -471,6 +471,78 @@
     readAddress();
   }
 
+  /* ---- The header's search field (pq-plan74#D228, #D229, #D230) -----------------------------------------------------
+   * The field is in the header of every page, and the Search page is where it goes. Enter puts the typed words in
+   * the fragment of that page's address (`search.html#q=canton`), which `setUpSearch` above already reads, on load
+   * and on every `hashchange`. The fragment is never sent in a request, so the words reach no host and no log,
+   * which is what the Privacy page promises; a `<form>` would send them in the query string and would need
+   * `form-action 'self'` in the policy (#D229).
+   *
+   * Three things here that the browser does not do and that are not a copy of something it does:
+   *  - a field whose Enter goes to a fragment: no form can write one, so there is no primitive to leave it to;
+   *  - "/" putting the cursor in the field, which is the person's request (#D230);
+   *  - focus landing in the field when the phone's icon opens it. `autofocus` is the primitive for that, and it
+   *    cannot be used: the same element is laid out in the flow from the breakpoint up, where `autofocus` takes the
+   *    focus on every page load -- measured in Chromium, Firefox and WebKit, all three, and reported with the task.
+   *
+   * Opening the field is left to the icon's own click, so nothing here calls a popover method or reads a popover
+   * state: #D207's rule that the script works no part of the header by hand still holds. */
+
+  /* Whether the reader is typing somewhere else, in which case "/" is a letter and not a shortcut. */
+  function typingInAField(node) {
+    if (!node) { return false; }
+    var tag = node.tagName;
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || node.isContentEditable === true;
+  }
+
+  /* The field, opened first where it is a closed popover. Whether it is drawn is asked of the page and not of the
+   * width: at phone width the field waits behind its icon, and from the breakpoint up the same element is in the
+   * flow, where opening it would lift it out of the brand line and into the top layer.
+   *
+   * Opening it is the icon's own click, not a method call on the popover: the icon is its invoker, so a click there
+   * is the path a tap already takes and the browser does the opening. The cursor then arrives through the `toggle`
+   * listener below, the one step the browser has no primitive for. */
+  function focusHeaderSearch(input, box, tab) {
+    if (box && tab && window.getComputedStyle(box).display === "none") {
+      tab.click();
+      return;
+    }
+    input.focus();
+    input.select();
+  }
+
+  function setUpHeaderSearch() {
+    var input = document.getElementById("header-search-input");
+    if (!input) { return; }
+    var box = document.getElementById("header-search");
+    var tab = document.querySelector("[popovertarget=\"header-search\"]");
+    var searchPage = input.getAttribute("data-search-page") || "search.html";
+
+    input.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey) { return; }
+      event.preventDefault();
+      var words = input.value.trim();
+      /* On the Search page itself this changes the fragment alone, so the browser fires `hashchange` and the page
+       * searches without reloading; anywhere else it is a plain navigation to that page. */
+      window.location.href = searchPage + (words ? "#q=" + encodeURIComponent(words) : "");
+    });
+
+    if (box) {
+      box.addEventListener("toggle", function (event) {
+        if (event.newState === "open") { input.focus(); }
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      /* No modifier check for Shift: on a layout where "/" needs it, `event.key` is still "/" and the reader meant
+       * the shortcut. The other three are checked, so a browser or system shortcut keeps its key. */
+      if (event.key !== "/" || event.altKey || event.ctrlKey || event.metaKey) { return; }
+      if (typingInAField(event.target) || event.defaultPrevented) { return; }
+      event.preventDefault();
+      focusHeaderSearch(input, box, tab);
+    });
+  }
+
   function sortValue(row, column) {
     var cell = row.cells[column];
     return cell ? (cell.getAttribute("data-sort") || "") : "";
@@ -681,6 +753,7 @@
    * Anything added back here should first be shown to be missing in Chromium, Firefox and WebKit. */
 
   setUpSearch();
+  setUpHeaderSearch();
   setUpSorting();
   setUpFilters();
   setUpRowFilter();

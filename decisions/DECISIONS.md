@@ -209,7 +209,11 @@ Each entry says who decided:
   - [D223 — The Standards dates strip is a chart with an axis, and no mark is ever hidden (2026-12-18)](#d223--the-standards-dates-strip-is-a-chart-with-an-axis-and-no-mark-is-ever-hidden-2026-12-18)
   - [D224 — A size-chart bar is a share of its row, not a drawing scaled to fit it (2026-12-18)](#d224--a-size-chart-bar-is-a-share-of-its-row-not-a-drawing-scaled-to-fit-it-2026-12-18)
   - [D227 — The accent is blue again, and a non-colour cue is what keeps it safe (2026-12-18)](#d227--the-accent-is-blue-again-and-a-non-colour-cue-is-what-keeps-it-safe-2026-12-18)
+  - [D228 — A search field in the header of every page (2026-12-18)](#d228--a-search-field-in-the-header-of-every-page-2026-12-18)
+  - [D230 — "/" puts the cursor in the search field, and Ctrl/⌘+K does not (2026-12-18)](#d230---puts-the-cursor-in-the-search-field-and-ctrlk-does-not-2026-12-18)
+  - [D233 — The Categories panel ends with a row out to the whole table (2026-12-18)](#d233--the-categories-panel-ends-with-a-row-out-to-the-whole-table-2026-12-18)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
+  - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
   - [D40 — No new request from new pages (2026-12-11)](#d40--no-new-request-from-new-pages-2026-12-11)
@@ -225,6 +229,8 @@ Each entry says who decided:
   - [D104 — This decision log (2026-12-13)](#d104--this-decision-log-2026-12-13)
   - [D115 — A sitemap for search engines, written by the build (2026-12-13)](#d115--a-sitemap-for-search-engines-written-by-the-build-2026-12-13)
   - [D121 — The MPC gap test checks the gap's words, not the levels (2026-12-13)](#d121--the-mpc-gap-test-checks-the-gaps-words-not-the-levels-2026-12-13)
+  - [D231 — The Glossary's no-script test reads the page's content, not the whole document (2026-12-18)](#d231--the-glossarys-no-script-test-reads-the-pages-content-not-the-whole-document-2026-12-18)
+  - [D232 — Browser acceptance tests live in the repository, as tests/pw/ (2026-12-18)](#d232--browser-acceptance-tests-live-in-the-repository-as-testspw-2026-12-18)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -1840,7 +1846,54 @@ Each entry says who decided:
 - **Alternatives considered:** moving `--chart-post-quantum` to another colour, so one thing stays blue — rejected because the chart's palette carries its own colour-blind separation measurements against the grey and orange beside it, and the conflict it would resolve is theoretical while the cost is a legend change. And a blue visibly distinct from the chart's, which would have satisfied the old assertion while defeating its intent; recorded here because passing a guard by its letter is worse than replacing it.
 - **Decided by:** the maintainer, who asked for the blue and then left the collision's resolution to the assistant's judgement.
 
+### D228 — A search field in the header of every page (2026-12-18)
+
+- **Decision:** the header of every page carries a search field, at the right of its title row, with the placeholder "Search chains, wallets, terms…" and the name "Search the site" for a screen reader. Typing in it needs no click and no menu. Pressing Enter opens the Search page with the words already searched.
+- Below the phone breakpoint the field is a popover and a 44 px search icon opens it across the width of the screen; from the breakpoint up the stylesheet lays that same element out in the title row and hides the icon. There is one field and one input in the page at every width, never a second copy to keep in step.
+- The field is drawn only on a page the scripts reached, the pattern [D212](#d212--the-theme-control-is-rendered-in-the-page-not-built-after-it-is-drawn-2026-12-18) brought in for the theme control: Enter is the script's doing, so without it the field would swallow a query. The bar's own Search link is what shows instead, which is what [D3](#d3--a-search-page-2026-12-10) asks for.
+- The field sits in the title row and not in the bar below it, because the bar is the "Menu" button and the drawer it opens and nothing else. A third control between the two would be a third thing in that pairing.
+- **Why:** the maintainer: "I have a preference to have the search bar directly accessible on the website instead of the need to click on search."
+- **Measured:** at 1280 and 1440 px the field is visible in the header of all 65 pages with nothing clicked, right of the header's middle, in Chromium, Firefox and WebKit. At 390 px the icon measures 44×44 px and one tap opens a field 358 px wide with the cursor in it. No page holds a form; axe reports 0 violations and Lighthouse accessibility 100.
+- **Alternatives considered:**
+  - a second field at the top of the phone drawer, as the request also offered: refused because it would be a second input and a second search landmark saying the same thing, and the icon beside the title already gives the field in one tap at that width. The drawer keeps exactly one search entry, its own Search link;
+  - a dropdown of the first results under the field, which the request put off to later and which this change does not build: the Search page embeds the whole searchable list as markup, 418 KB, and a live dropdown on every page would mean shipping that everywhere.
+- **Decided by:** the maintainer asked for the field; its placement, the phone icon and the no-script rule are assistant defaults, awaiting the maintainer's confirmation.
+
+### D230 — "/" puts the cursor in the search field, and Ctrl/⌘+K does not (2026-12-18)
+
+- **Decision:** pressing `/` anywhere on a page puts the cursor in the header's search field, selecting what is in it. It does nothing while the reader is typing in any other field, in the Search page's own box, or in the header field itself, where `/` is a letter. Alt, Control and Command are left alone, so no browser or system shortcut loses its key.
+- Shift is deliberately **not** excluded: on a keyboard layout where `/` is typed with Shift, the key the reader pressed is still `/` and they meant the shortcut.
+- Ctrl/⌘+K, which the request offered as optional, is **not** taken. In Chromium and Firefox it is the reader's own way to reach the address bar, and this site does not take a key the browser owns.
+- **Why:** the maintainer asked for `/`, and for the shortcut not to fire while a screen-reader user is typing in another field.
+- **Measured:** `/` focuses the field on `index.html`, `chains.html` and `algorithms/ml-kem.html` in all three engines without typing a character into it; pressed while the Glossary's "Filter terms" box has the focus, the cursor stays there and the box receives "/".
+- **Alternatives considered:** Ctrl/⌘+K as well, left out for the reason above; and no shortcut at all, refused because the maintainer asked for one.
+- **Decided by:** the maintainer asked for `/`; leaving out Ctrl/⌘+K is an assistant default, awaiting the maintainer's confirmation.
+
+### D233 — The Categories panel ends with a row out to the whole table (2026-12-18)
+
+- **Decision:** the Categories panel carries one more row across its foot, under the five columns and ruled off from them: **"All categories, and where each one stands"**, going to `index.html#categories`. The Learn and About panels have none, because no single page is all of what they list.
+- The destination is the home page's status table, which already lists every category with where it stands. Its heading, `<h2>Where each category stands`, **had no `id`** and now carries `categories`. Nothing linked into that heading before, so no published address changes, and the section ids inside the table (`s-networks` and the rest, which the breadcrumbs use) are untouched. The anchor is named once in `render/base.py` and read by `render/home.py`, which writes it, so the link and its target cannot drift apart.
+- **Why:** the maintainer: "Could be nice to add an all categories hypertext when you select the categories menu."
+- **Not a sixth column, and not a row inside one.** A sixth column would read as a sixth section; a row inside a column would belong to that section. It sits outside the list of columns in the markup as well, which is also what keeps it out of the panel's own link list.
+- **The words name the destination** rather than saying "all categories" alone, which [D28](#d28--link-text-says-where-it-goes-2026-12-10) asks for: the page shows each category's status, not a bare list, and the status is the reason to go there.
+- **Two links to the home page, deliberately.** The bar's "Status" link opens the top of that page; this row opens the table on it. Different places and different words, so neither is the other repeated — but it is the one judgement here most open to being called redundant, and it is recorded as such.
+- **It costs no script.** A link needs no behaviour, so nothing was added back to `site.js`, which [D207](#d207--a-header-menu-is-a-native-popover-and-the-script-does-nothing-for-it-2026-12-17) asks of anything new in the header.
+- **Measured in a browser, not read off the stylesheet.** [D225](#d225--on-a-phone-a-panel-is-part-of-the-menu-not-a-card-over-it-2026-12-18) records that the 44 px guard asserts a rule exists, not that a row renders at 44 px. The rendered row: at 390 px the link is **44.000 px tall and 390 px wide** in Chromium, Firefox and WebKit alike, 13 px below the last column; at 1280 px it is 24 px tall, spans 1,083 px of the 1,120 px panel, and sits 12 px below the columns. A keyboard reaches it and it shows a focus indicator in all three engines.
+- A dangling anchor cannot ship: pointing the row at a misspelt anchor made `build.py` fail with **65 errors**, one per page, which was measured rather than assumed.
+- **Alternatives considered:** a sixth column, and a row inside the first column, both refused above; linking `index.html` with no anchor, refused because it lands at the top of the page and the reader asked for the categories; and adding a new all-categories page, refused because the table already is one and a new page would mean a sitemap entry for a duplicate.
+- **Decided by:** the maintainer asked for the link; its place, its words and the anchor are assistant defaults, awaiting the maintainer's confirmation.
+
 ## Privacy and security of the site
+
+### D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)
+
+- **Decision:** the header's search field puts the typed words in the **fragment** of the Search page's address (`search.html#q=canton`), never in a query string, and it is an input and not a form. The Content Security Policy is unchanged: `form-action 'none'` stays, and no other directive was touched.
+- **Why:** the Privacy page already promises, in so many words, that typed words "stay in the address bar only: the part after the `#` is never sent in a request, so this site's host never receives them and they appear in no log". A query string is sent in the request, so `?q=` would make that published sentence false and would put every reader's search words in the host's access log. The specification asked for `?q=`; the project's own promise settles it the other way, and the promise wins. [D96](#d96--privacy-by-construction-2026-12-09) is the hard rule behind it, and the fragment is already how the site keeps a filtered view linkable (`#show-<group>`).
+- A form was therefore not the answer either: a GET form cannot write a fragment, it would need `form-action 'self'` in the policy, and on a page with no script it would send the words to the host **and** show no results, since the Search page needs the script to rank them. The field is an input whose Enter the script answers, which needs no change to the policy at all.
+- **What it costs:** with JavaScript off the field is not drawn, so the fragment route cannot work there. That is not a loss: with the script off the Search page cannot search either, and the bar's own Search link still reaches the full list, which the page tells the reader to use their browser's find in page on.
+- **Measured:** every one of the 65 pages carries the same policy, byte for byte, including `form-action 'none'`; no page holds a form; and a search for "dilithium" from the header sent no request containing the word, in Chromium, Firefox and WebKit.
+- **Alternatives considered:** `?q=` with `form-action 'self'`, as the specification asked, which works without JavaScript — refused for the reason above; and `?q=` read by the script and rewritten to `#q=` on arrival, refused because the words reach the host before the script can run, which is the whole of the harm.
+- **Decided by:** the maintainer, confirming an assistant proposal drawn from the project's own recorded rules. The specification asked for `?q=`, so this one deliberately departs from it, and the maintainer kept the fragment when the departure and its reason were put to them.
 
 ### D96 — Privacy by construction (2026-12-09)
 
@@ -1937,6 +1990,23 @@ Each entry says who decided:
 - **Decision:** the test of the MPC gap no longer asserts that no MPC row has its infrastructure cell at live or in production. It still checks the gap's count and that the gap names every MPC row.
 - **Decided by:** the maintainer, when Utila's and Liminal's rows made the old assertion fail.
 - **Why:** those two vendors have live post-quantum parts (key exchange on an API, a recovery kit), yet neither runs a post-quantum threshold protocol, which is what the gap says. The gap sentence now says what is live for each.
+
+### D231 — The Glossary's no-script test reads the page's content, not the whole document (2026-12-18)
+
+- **Decision:** `test_glossary_73.FilterTest.test_without_the_script_the_box_is_absent_and_the_page_complete` looks for the filter box inside the Glossary page's `<main>`, and also refuses any `<input>` there at all, instead of searching the whole document for three strings.
+- **Why:** one of those strings was `type="search"`, and from [D228](#d228--a-search-field-in-the-header-of-every-page-2026-12-18) the header of every page carries the site's own search field, which is a `type="search"` input. Searching the document reported the Glossary's filter box present because another part of the page has an input. Scoped to the content, the check is **stricter** than the three strings were — no input reaches the content, whatever its type and whatever it is called — so nothing the test promised is given up.
+- **Alternatives considered:** dropping the `type="search"` string and keeping the other two, refused because it would stop catching a filter box rendered with no class; and leaving the test red, refused because the suite is the project's own gate.
+- **Decided by:** an assistant default, awaiting the maintainer's confirmation. This is the one existing assertion the change touches; it is recorded here because the project's rule is that a test choice is a decision.
+
+### D232 — Browser acceptance tests live in the repository, as `tests/pw/` (2026-12-18)
+
+- **Decision:** the browser-level tests of a feature are committed, as Playwright specs under `tests/pw/`, beside the Python suite rather than inside it. The first one is `tests/pw/header-search.spec.mjs`, the six acceptance tests of [D228](#d228--a-search-field-in-the-header-of-every-page-2026-12-18). They are run against a built `docs/` served locally, with no network.
+- **Why:** [D101](#d101--how-the-site-is-tested-2026-12-09) already asks for a headless check of every page and a walk in a real browser, and until now the browser runs left nothing behind: what was measured had to be measured again from memory. A spec in the repository is re-runnable by anyone, and a later change that breaks the field in one engine fails a test instead of a reader's day.
+- The Python suite is unaffected: `unittest discover` looks for `test*.py`, so the folder is passed over. It was run to confirm that, not assumed.
+- **Alternatives considered:** keeping the browser checks outside the repository, as every earlier run did, refused for the reason above; and rewriting them as Python with a driver, refused because the project runs the browsers through a container it does not control from Python.
+- The same rule reaches a tool this run leaned on. The contents-list script of [D184](#d184--the-decision-logs-contents-list-is-regenerated-after-each-entry-2026-12-15) checks that every line in the list points at a heading that exists, and reports nothing else. It is silent on a number that was skipped, a number used twice, and a heading with no blank line between it and the text above. The count it prints is not a count of decisions either: it reported 233 entries for the 225 decisions and the 8 theme headings together.
+- Its "all links verified" line was printed over exactly such a seam, when [D228](#d228--a-search-field-in-the-header-of-every-page-2026-12-18) was first written against the entry before it, and it is printed over the sixteen headings from D147 to D162 that sit against their own first bullet. So after the list is regenerated the seam is read, and the numbers are counted, rather than taken from the tool's success message.
+- **Decided by:** an assistant default, awaiting the maintainer's confirmation.
 
 ## Workflow and commits
 

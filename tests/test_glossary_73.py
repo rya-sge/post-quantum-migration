@@ -406,8 +406,15 @@ class FilterTest(unittest.TestCase):
 
     def test_without_the_script_the_box_is_absent_and_the_page_complete(self):
         # US1: "without the script the page is complete and the box absent".
-        for absent in ("Filter terms", 'class="row-filter"', 'type="search"'):
-            self.assertNotIn(absent, GLOSSARY, absent)
+        #
+        # The box is looked for inside the page's own content and not in the whole document, because from
+        # pq-plan74#D228 the header of every page carries the site's search field, which is a `type="search"` input
+        # of its own: a search of the document reports this page's filter box present because another page's header
+        # is in it. Scoped to <main> the check is stricter than the three strings were -- *no* input reaches the
+        # content, whatever its type and whatever it is called -- so nothing US1 promised is given up here.
+        content = GLOSSARY.split("<main id=\"main\">", 1)[1].split("</main>", 1)[0]
+        for absent in ("Filter terms", 'class="row-filter"', 'type="search"', "<input"):
+            self.assertNotIn(absent, content, absent)
         self.assertEqual({term_id for term_id, _ in self.ordered} - TERM_ANCHORS, set())
 
     def test_the_script_stores_nothing_for_the_filter(self):

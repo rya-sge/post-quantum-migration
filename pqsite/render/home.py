@@ -8,8 +8,8 @@ from datetime import date
 
 from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND, Site
 from .base import (
-    SITE_NAME, PageContext, esc, human_date, legend_line, table_scroll, page, ref_list, status_badge,
-    text_with_refs, time_tag,
+    HOME_CATEGORIES_ANCHOR, SITE_NAME, PageContext, esc, human_date, legend_line, table_scroll, page, ref_list,
+    status_badge, text_with_refs, time_tag,
 )
 from .category import LAYER_LABELS, SECONDARY_LAYERS
 from .charts import Bar, Segment, stacked_chart
@@ -33,7 +33,9 @@ def render(site: Site, today: date | None = None) -> dict[str, str]:
     ctx = PageContext("index.html")
     sections = [
         _intro(site, ctx),
-        "<h2>Where each category stands</h2>",
+        # The anchor the Categories panel's last row links to (pq-plan74#D233). It is written here and not left to
+        # `contents_list`, which only puts ids on the pages of PAGES_WITH_CONTENTS and does not reach this one.
+        f'<h2 id="{HOME_CATEGORIES_ANCHOR}">Where each category stands</h2>',
         "<p>Each entry is counted once, at the most advanced status of its layers; a TLS transport layer is not counted. "
         "Blockchains are counted per layer: one row for accounts and one for consensus. The category page gives every layer.</p>",
         # The legend is the key to the bars below as well as to the table's columns (log D211); it carries the

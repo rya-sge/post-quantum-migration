@@ -80,15 +80,16 @@ and works without them.</p>
 <ul>
 <li><code>site.js</code> filters the list on the search page, sorts the status tables when you click a
 heading, shows one group of rows when you pick a "Show only" button, and hides the rows that lack the words you type
-in a "Filter rows" box. It also gives the menus at the top of the page their keyboard behaviour: Escape closes the
-open menu and puts the focus back on its name, and opening one closes the others; the menus are ordinary
-disclosures and open without it. It stores nothing: a chosen group is kept only in the page address
+in a "Filter rows" box. It also answers the search field in the header of every page, and the
+<code>/</code> key that puts the cursor in it. The menus at the top of the page are the browser's own: it opens and
+closes them, and the script does nothing for them. It stores nothing: a chosen group is kept only in the page address
 (<code>#show-privacy</code>, for example), so you can link to it.</li>
-<li>On the search page, the words you type are put in your browser's address bar as well
+<li>The words you type in the header's field, or on the search page, are put in your browser's address bar as well
 (<code>#q=dilithium</code>, for example), so a search can be linked or bookmarked. Typed words stay in the address bar
 only: the part after the <code>#</code> is never sent in a request, so this site's host never receives them and they
-appear in no log.</li>
-<li><code>theme.js</code> adds the theme menu to the site menu on each page.</li>
+appear in no log. That is also why the field is not a form: a form would put your words in the request itself.</li>
+<li><code>theme.js</code> adds the theme menu to the site menu on each page, and marks the page as one where the
+scripts run, which is how the search field and the theme menu are drawn on a scripted page only.</li>
 </ul>
 <h2 id="theme">The theme menu</h2>
 <p>The site follows your system's light or dark setting by default, and then stores nothing. If you pick Light or

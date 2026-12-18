@@ -119,6 +119,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
   border-bottom: 1px solid var(--border);
   padding: 0.75rem 1rem;
   background: var(--panel);
+  /* What the phone's search bar hangs from (pq-plan74#D228): the bar's own `--nav-bar` is inside the drawer, which
+     is `display: none` at that width and so anchors nothing. */
+  anchor-name: --site-header;
 }
 .brand-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .brand-text { flex: 1 1 14rem; min-width: 0; }
@@ -136,6 +139,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .js .nav-theme { display: block; }
 .theme-switch { display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
 .theme-switch select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.3rem; }
+/* The header's search field (pq-plan74#D228), at the right of the brand line on every page. Like the theme control
+   it is in the built HTML and drawn only once `theme.js` has marked the page: Enter in it is the script's doing, so
+   without the script it would be a field that answers nothing, and the bar's own Search link is what shows instead.
+   The field carries `popover`, which the browser's own sheet hides, so each reveal below says `:not(:popover-open)`
+   or `:popover-open` -- a bare `display` here would show the closed popover at phone width as well. */
+.header-search { display: none; }
+.header-search-input {
+  font: inherit; width: min(100%, 15rem); padding: 0.3rem 0.5rem;
+  color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.3rem;
+}
+.header-search-input:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+/* The phone's search icon, the brand line's last item; from the breakpoint up the field itself is there instead. */
+.nav-search-tab { display: none; }
+.js .nav-search-tab {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; cursor: pointer;
+  color: var(--link); background: none; border: 1px solid var(--border); border-radius: 0.3rem;
+}
+.nav-search-tab:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 /* T13: the header navigation (pq-plan73#D59-D62, #D82), replacing the Categories menu of pq-readability-nav#D7.
    One bar: Status, a tab per section, Guidance and Timeline, the Learn and About menus, Search. Each tab is a
    button that opens its panel as a native popover (pq-plan74#D207): the panel is in the top layer while it is
@@ -244,6 +266,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .nav-panel a:hover, .nav-panel a:focus-visible { text-decoration: underline; }
 /* The description sits outside its link, so the link's name stays the page's name (pq-plan73#D82). */
 .nav-line { display: block; color: var(--muted); font-size: 0.85em; line-height: 1.35; }
+/* The row across the foot of the Categories panel (pq-plan74#D233): the way out to the whole table, under the five
+   columns and ruled off from them, which is where a reader looks for it. Ruled rather than merely spaced, because
+   the columns already use white space between their own rows and another gap would read as a sixth column's first
+   line. Its link takes `.nav-panel a` above, so it is the same 24 px line box as every other row of the panel, and
+   the 44 px the phone rules give them. */
+.nav-panel-all { margin: 0.8rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--border); }
+.nav-panel-all a { font-weight: 600; }
 /* The panel names its own section, for the fallback below; where popover works, the tab is that name already. */
 .nav-panel-name { display: none; }
 /* Where popover is unsupported the attribute is ignored, so the panels would all stand open with dead buttons
@@ -267,11 +296,24 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
   }
   .nav-fold-tab, .nav-drawer-head { display: none; }
   .nav-theme { margin-left: auto; }
+  /* The search field is laid out in the brand line, at its right edge, and the phone's icon goes: at this width
+     the field is already there, so an icon that opened it would open what is open (pq-plan74#D228). */
+  .js .header-search:not(:popover-open) {
+    display: block; position: static; inset: auto; margin: 0 0 0 auto; padding: 0; border: 0;
+    width: auto; height: auto; max-width: none; max-height: none; overflow: visible;
+    background: none; color: inherit;
+  }
+  .js .nav-search-tab { display: none; }
 }
 /* A browser with no Popover API ignores the attribute, so the drawer is an ordinary block that is always shown and
    the whole bar reads as a list. The two controls that would do nothing there are hidden (D93's pattern for "?"). */
 @supports not selector(:popover-open) {
   .nav-fold-tab, .nav-close { display: none; }
+  /* The reveals above are written with `:popover-open`, a selector this browser cannot parse, so it drops those
+     rules and the field would never be drawn. Here the attribute is ignored too, so the field is an ordinary block
+     in the brand line at every width, and the icon that would open nothing goes. */
+  .js .header-search { display: block; margin-left: auto; }
+  .js .nav-search-tab { display: none; }
 }
 
 /* The phone menu (log D212, from pq-plan74#D-74-12): a drawer over the page, one item a row, every row a reader
@@ -286,6 +328,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
     background: var(--panel); color: var(--fg);
   }
   .nav-fold-tab { min-height: 44px; padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 0.3rem; }
+  /* The field opens across the width of the screen, hung under the header, and takes the whole of it: a 15 rem box
+     centred in the top layer is what a popover is given otherwise. The header is the anchor, because the bar's own
+     `--nav-bar` is inside the drawer, which is `display: none` at this width and so anchors nothing. */
+  .js .header-search:popover-open {
+    display: block; position: fixed; inset: 0 0 auto 0; margin: 0; padding: 0.6rem 0.9rem;
+    width: auto; height: auto; max-width: none; max-height: none; overflow: visible;
+    border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
+    background: var(--panel); color: var(--fg);
+  }
+  .js .header-search:popover-open .header-search-input { width: 100%; min-height: 44px; }
+  /* Where the browser can anchor, the bar hangs under the header instead of over its title. */
+  @supports (top: anchor(bottom)) {
+    .js .header-search:popover-open { position: absolute; position-anchor: auto; inset: auto 0 auto 0; top: anchor(--site-header bottom); }
+  }
   .nav-drawer-head { display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border); }
   .nav-drawer-search { flex: 1 1 auto; }
   .nav-close {

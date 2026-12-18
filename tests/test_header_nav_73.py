@@ -38,9 +38,9 @@ from pathlib import Path
 from pqsite import sitedata
 from pqsite.render import PAGES
 from pqsite.render.base import (
-    ABOUT_MENU, CATEGORIES_MENU_LABEL, LEARN_MENU, PHONE_DRAWER_ID, PHONE_MENU_LABEL, SEARCH_ITEM_CLASS,
-    SEARCH_PAGE_LINK, STATUS_LINKS_OUTSIDE_SECTIONS, STATUS_PAGE_LINK, THEME_SELECT_ID, categories_menu,
-    category_columns, column_heading_id,
+    ABOUT_MENU, ALL_CATEGORIES_LINK, CATEGORIES_MENU_LABEL, HOME_CATEGORIES_ANCHOR, LEARN_MENU, PHONE_DRAWER_ID,
+    PHONE_MENU_LABEL, SEARCH_ITEM_CLASS, SEARCH_PAGE_LINK, STATUS_LINKS_OUTSIDE_SECTIONS, STATUS_PAGE_LINK,
+    THEME_SELECT_ID, categories_menu, category_columns, column_heading_id,
 )
 from pqsite.sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, MENU_PAGES_IN_SECTIONS
 
@@ -135,7 +135,12 @@ TAB = re.compile(
     r'(?P<label>.*?)</button>'
     r'<div class="nav-panel(?P<wide> nav-panel-wide)?" popover id="nav-(?P=menu_id)">'
     r'<p class="nav-panel-name">(?P<panel_name>.*?)</p>'
-    r'<ul class="nav-columns">(?P<panel>.*)</ul></div>\Z', re.S)
+    # `foot` is the row across the foot of a panel, under the columns and outside the list of them
+    # (pq-plan74#D233): the Categories panel's way out to the whole table. Optional, because the Learn and About
+    # panels have none. Nothing else here changes: `panel` is still the columns and only the columns, so every
+    # assertion this file already made about them reads the same text it read before.
+    r'<ul class="nav-columns">(?P<panel>.*)</ul>'
+    r'(?P<foot><p class="nav-panel-all"><a href="[^"]*"[^>]*>.*?</a></p>)?</div>\Z', re.S)
 # One column of a panel: its heading and the list the heading names. A one-column panel writes neither.
 COLUMN = re.compile(
     r'<li class="nav-column">'
@@ -963,6 +968,88 @@ class PhoneMenuTest(RenderedSite):
         for rule in re.findall(r"\.site-header[^{]*\{([^}]*)\}", sheet):
             self.assertNotIn("position: sticky", rule)
             self.assertNotIn("position: fixed", rule)
+
+
+class AllCategoriesRowTest(RenderedSite):
+    """pq-plan74#D233: the row across the foot of the Categories panel, out to the whole table.
+
+    The maintainer asked for "an all categories hypertext when you select the categories menu". It is a link and
+    nothing else, so the header still runs no script of its own (#D207): no test here reads `site.js`, because
+    there is nothing of this in it.
+
+    Each assertion below was watched to fail with the thing it guards broken; the mutation is named in the test.
+    The rendered height of the row at 390 px is measured in a browser, not read from the declaration -- D225
+    records that the 44 px guard asserts a rule exists, not that a row renders at 44 px, so a declaration is not
+    evidence here. The numbers are reported with the task.
+    """
+
+    def test_the_categories_panel_ends_with_the_row_and_the_other_panels_do_not(self):
+        """A panel's foot row is the way out to a page that is all of what the panel lists. Learn and About have
+        no such page, so a row there would have nowhere to go.
+
+        Mutation watched to fail: `ALL_CATEGORIES_LINK` given to `LEARN_MENU` as well -- this test failing."""
+        for page_path, page_html in self.pages.items():
+            with self.subTest(page=page_path):
+                tabs = {item.menu_id: item for item in bar_items(page_path, page_html) if item.is_tab}
+                self.assertIsNotNone(tabs["categories"].tab.group("foot"), "the Categories panel has no way out")
+                for menu_id in ("learn", "about"):
+                    self.assertIsNone(tabs[menu_id].tab.group("foot"), f"the {menu_id} panel has a foot row")
+
+    def test_the_row_goes_to_the_table_where_every_category_stands(self):
+        """The link has to reach the heading of the home page's status table from whatever folder the page sits in,
+        and the heading has to be there to reach: `build.py` fails on a dangling anchor, measured at 65 errors when
+        the anchor was deliberately misspelt.
+
+        Mutation watched to fail: the row pointed at `index.html` with no anchor -- this test failing."""
+        for page_path, page_html in self.pages.items():
+            with self.subTest(page=page_path):
+                foot = next(item for item in bar_items(page_path, page_html) if item.is_tab
+                            and item.menu_id == "categories").tab.group("foot")
+                href = re.search(r'href="([^"]*)"', foot).group(1)
+                self.assertEqual(site_path(page_path, href), f"index.html#{HOME_CATEGORIES_ANCHOR}")
+                self.assertEqual(href.count("#"), 1)
+        home = self.pages["index.html"]
+        self.assertIn(f'<h2 id="{HOME_CATEGORIES_ANCHOR}">Where each category stands</h2>', home)
+        self.assertEqual(home.count(f'id="{HOME_CATEGORIES_ANCHOR}"'), 1)
+
+    def test_the_rows_words_say_where_it_goes(self):
+        """#D28: a link's text says where it goes. "All categories" alone would promise a list, and the page it
+        opens shows each category's status, which is a different thing and the reason the table is worth reaching.
+
+        Mutation watched to fail: the label cut to "All categories" -- this test failing."""
+        self.assertEqual(ALL_CATEGORIES_LINK.label, "All categories, and where each one stands")
+        for page_path, page_html in self.pages.items():
+            with self.subTest(page=page_path):
+                self.assertIn(">All categories, and where each one stands</a>", page_html)
+
+    def test_the_row_is_not_a_sixth_column_and_is_ruled_off_from_the_five(self):
+        """A sixth column would read as a sixth section; a row with only space above it would read as that
+        column's first line. The rule above it is what says "this is not one of those".
+
+        Mutation watched to fail: `border-top` dropped from `.nav-panel-all` -- this test failing."""
+        for page_path, page_html in self.pages.items():
+            with self.subTest(page=page_path):
+                item = next(it for it in bar_items(page_path, page_html) if it.is_tab and it.menu_id == "categories")
+                self.assertEqual(len(item.columns()), len(CATEGORY_SECTIONS), "the row became a column")
+                self.assertNotIn("nav-panel-all", item.tab.group("panel"), "the row is inside the list of columns")
+        sheet = STYLESHEET.read_text(encoding="utf-8")
+        rule = re.search(r"\.nav-panel-all\s*\{([^}]*)\}", sheet)
+        self.assertIsNotNone(rule, ".nav-panel-all has no rule")
+        self.assertIn("border-top", rule.group(1), "nothing separates the row from the columns")
+
+    def test_the_row_is_a_link_and_the_header_still_runs_no_script_for_it(self):
+        """#D207: a hand-written copy of a browser behaviour is a second answer that can disagree with it. A link
+        needs no behaviour at all, so nothing was added back to `site.js` for this row.
+
+        Mutation watched to fail: the row rendered as a `<button>` with a click handler -- this test failing."""
+        for page_path, page_html in self.pages.items():
+            with self.subTest(page=page_path):
+                foot = next(it for it in bar_items(page_path, page_html) if it.is_tab
+                            and it.menu_id == "categories").tab.group("foot")
+                self.assertIn("<a href=", foot)
+                self.assertNotIn("<button", foot)
+                self.assertNotRegex(foot, r'\son[a-z]+="')
+        self.assertNotIn("nav-panel-all", SITE_SCRIPT.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -434,11 +434,11 @@ def contents_list(body: str, ctx: PageContext, site: Site) -> str:
 
 def _ids_the_template_writes(site: Site) -> set[str]:
     """The ids that live outside a page's body, so a heading never takes one of them: the theme control
-    (pq-plan74#D212), the phone drawer, the panels the tabs open, and the heading of every column inside them
-    (pq-plan74#D217)."""
+    (pq-plan74#D212), the header's search field and its input (pq-plan74#D228), the phone drawer, the panels the
+    tabs open, and the heading of every column inside them (pq-plan74#D217)."""
     menus = [categories_menu(site), LEARN_MENU, ABOUT_MENU]
     return (
-        {"main", PHONE_DRAWER_ID, THEME_SELECT_ID}
+        {"main", PHONE_DRAWER_ID, THEME_SELECT_ID, HEADER_SEARCH_ID, HEADER_SEARCH_INPUT_ID}
         | {f"nav-{menu.menu_id}" for menu in menus}
         | {column_heading_id(column.column_id) for menu in menus for column in menu.columns}
     )
@@ -483,16 +483,21 @@ class HeaderMenuColumn:
 
 @dataclass(frozen=True)
 class HeaderMenu:
-    """One tab of the header bar: the word on its button and the columns its panel lists."""
+    """One tab of the header bar: the word on its button, the columns its panel lists, and the row under them."""
 
     menu_id: str
     tab_label: str
     columns: tuple[HeaderMenuColumn, ...]
+    # The row across the foot of the panel, under the columns and separated from them: the Categories panel's way
+    # out to the whole table (pq-plan74#D233). The Learn and About panels have none, because there is no page that
+    # is all of what they list.
+    all_link: HeaderMenuLink | None = None
 
     @property
     def links(self) -> tuple[HeaderMenuLink, ...]:
-        """Every link the panel holds, in reading order, whatever column it sits in."""
-        return tuple(link for column in self.columns for link in column.links)
+        """Every link the panel holds, in reading order, whatever column it sits in, the foot row last."""
+        in_columns = tuple(link for column in self.columns for link in column.links)
+        return in_columns + ((self.all_link,) if self.all_link else ())
 
 
 def _one_column(menu_id: str, links: tuple[HeaderMenuLink, ...]) -> tuple[HeaderMenuColumn, ...]:
@@ -518,6 +523,14 @@ ABOUT_MENU = HeaderMenu("about", "About", _one_column("about", (
 STATUS_PAGE_LINK = ("index.html", "Status")
 SEARCH_PAGE_LINK = ("search.html", "Search")
 CATEGORIES_MENU_LABEL = "Categories"  # the one tab the five sections fold into (pq-plan74#D217)
+# The row across the foot of the Categories panel (pq-plan74#D233), at the maintainer's request. It goes to the
+# home page's status table, where every category is listed with where it stands. The anchor is named here and read
+# by `render/home.py`, which writes it onto that table's heading, so the link and its target cannot drift; the
+# dependency runs that way because `home` already imports this module and the reverse would be a cycle.
+# The words name the destination rather than saying "all categories" alone, because the page shows each category's
+# status and not a bare list (#D28). Nothing linked into that heading before, so no published address changes.
+HOME_CATEGORIES_ANCHOR = "categories"
+ALL_CATEGORIES_LINK = HeaderMenuLink(f"index.html#{HOME_CATEGORIES_ANCHOR}", "All categories, and where each one stands")
 PHONE_MENU_LABEL = "Menu"  # the one disclosure the whole bar folds into below the phone breakpoint (pq-plan73#D61)
 PHONE_DRAWER_ID = "site-menu"  # what the "Menu" button's `popovertarget` names (log D212, pq-plan74#D-74-12)
 PHONE_DRAWER_CLOSE_LABEL = "Close the menu"
@@ -531,6 +544,58 @@ SEARCH_ITEM_CLASS = "nav-item-search"  # the bar's own Search link, which the dr
 THEME_SELECT_ID = "theme-select"
 THEME_LABEL = "Theme"
 THEME_CHOICES = (("auto", "Auto (system)"), ("light", "Light"), ("dark", "Dark"))
+
+# --- the header's search field (pq-plan74#D228, #D229) ----------------------------------------
+#
+# The field the reader types in without opening anything, on every page. It writes no request: Enter sends the
+# browser to the Search page with the words in the fragment (`search.html#q=canton`), which `site.js` already reads
+# there. A `<form>` would need `form-action 'self'` in the policy and would put the words in a request the host
+# logs, which the Privacy page promises it never receives (#D229).
+#
+# It is rendered here and revealed by the stylesheet only on a page `theme.js` has marked, the pattern log D212
+# brought in for the theme control: with no JavaScript the field never appears, rather than appearing and doing
+# nothing, and the bar's own Search link is what shows instead.
+HEADER_SEARCH_ID = "header-search"  # the popover the phone's icon opens, and the field's box at every width
+HEADER_SEARCH_INPUT_ID = "header-search-input"
+HEADER_SEARCH_LABEL = "Search the site"
+HEADER_SEARCH_PLACEHOLDER = "Search chains, wallets, terms…"
+HEADER_SEARCH_TAB_LABEL = "Search"  # the phone icon's accessible name; the icon sits one row above "Menu"
+HEADER_SEARCH_SHORTCUT = "/"  # the key that puts the cursor in the field (#D230)
+# The magnifier, drawn rather than written: a character would be one more thing for a screen reader to read out,
+# and the button carries its name in `aria-label` instead.
+HEADER_SEARCH_ICON = (
+    '<svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">'
+    '<circle cx="6.75" cy="6.75" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>'
+    '<path d="M10.2 10.2 L14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>'
+    "</svg>"
+)
+
+
+def header_search(ctx: PageContext) -> str:
+    """The search icon and the search field, the last items of the header's brand line.
+
+    Both sit in the brand line and not in the bar below it, because the bar is the "Menu" button and the drawer it
+    opens and nothing else: that pairing is the drawer's own structure (`tests/test_header_nav_73.py` reads the two
+    as one piece), and a third control between them would be a third thing in the pairing. At the brand line's right
+    edge the icon is where a phone reader's thumb already is, one row above "Menu".
+
+    The Search page's address is carried on the input, not written in the script: a page one folder down
+    (`algorithms/`, `learn/`) reaches the Search page by a different relative address, and the script is one file
+    for every page.
+
+    From the phone breakpoint up the stylesheet hides the icon and lays the field out here in the flow; below it the
+    field is a popover the icon opens across the width of the screen. One field, one input, at every width."""
+    search_page = esc(ctx.link(SEARCH_PAGE_LINK[0]))
+    return (
+        f'<button type="button" class="nav-search-tab" popovertarget="{HEADER_SEARCH_ID}"'
+        f' aria-label="{esc(HEADER_SEARCH_TAB_LABEL)}">{HEADER_SEARCH_ICON}</button>'
+        f'<div class="header-search" role="search" popover id="{HEADER_SEARCH_ID}">'
+        f'<label class="visually-hidden" for="{HEADER_SEARCH_INPUT_ID}">{esc(HEADER_SEARCH_LABEL)}</label>'
+        f'<input class="header-search-input" id="{HEADER_SEARCH_INPUT_ID}" type="search"'
+        f' placeholder="{esc(HEADER_SEARCH_PLACEHOLDER)}" autocomplete="off" enterkeyhint="search"'
+        f' data-search-page="{search_page}">'
+        "</div>"
+    )
 
 
 def category_columns(site: Site) -> list[HeaderMenuColumn]:
@@ -555,8 +620,8 @@ def category_columns(site: Site) -> list[HeaderMenuColumn]:
 
 
 def categories_menu(site: Site) -> HeaderMenu:
-    """The one Categories tab and the five columns behind it (pq-plan74#D217)."""
-    return HeaderMenu("categories", CATEGORIES_MENU_LABEL, tuple(category_columns(site)))
+    """The one Categories tab, the five columns behind it (pq-plan74#D217) and the row out to all of them (#D233)."""
+    return HeaderMenu("categories", CATEGORIES_MENU_LABEL, tuple(category_columns(site)), ALL_CATEGORIES_LINK)
 
 
 def _bar_link(target: str, label: str, ctx: PageContext, item_class: str = "") -> str:
@@ -579,7 +644,20 @@ def _menu_tab(menu: HeaderMenu, ctx: PageContext) -> str:
         f'<button type="button" class="nav-tab" popovertarget="{panel_id}"{holds_current}>{esc(menu.tab_label)}</button>'
         f'<div class="nav-panel{wide}" popover id="{panel_id}">'
         f'<p class="nav-panel-name">{esc(menu.tab_label)}</p>'
-        f'<ul class="nav-columns">{columns}</ul></div></li>'
+        f'<ul class="nav-columns">{columns}</ul>{_panel_foot(menu, ctx)}</div></li>'
+    )
+
+
+def _panel_foot(menu: HeaderMenu, ctx: PageContext) -> str:
+    """The row across the foot of a panel, under the columns and outside the list of them (pq-plan74#D233).
+
+    Outside, deliberately: the columns are the panel's choice of category, and this is the way out to all of them
+    at once. A sixth column would read as a sixth section, and a row inside one column would belong to that
+    section. It is also why this is not an `<li>` of `nav-columns`."""
+    if menu.all_link is None:
+        return ""
+    return (
+        f'<p class="nav-panel-all"><a href="{ctx.link(menu.all_link.target)}">{esc(menu.all_link.label)}</a></p>'
     )
 
 
@@ -722,6 +800,7 @@ def page(title: str, body: str, site: Site, ctx: PageContext, above_title: str =
         site_subtitle=esc(SITE_SUBTITLE),
         root=ctx.root,
         canonical_url=esc(canonical_url(ctx)),
+        header_search=header_search(ctx),
         site_nav=header_nav(site, ctx),
         above_title=above_title,
         body=contents_list(body, ctx, site),
