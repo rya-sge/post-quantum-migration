@@ -95,6 +95,9 @@
       "id": "liquid",
       "name": "Liquid Network",
       "url": "https://liquid.net",
+      "channels": {
+        "x": "@Liquid_BTC"
+      },
       "kind": "Federated sidechain (Elements)",
       "layers": {
         "user-funds": {
@@ -192,6 +195,9 @@
       "id": "rootstock",
       "name": "Rootstock",
       "url": "https://rootstock.io",
+      "channels": {
+        "x": "@rootstock_io"
+      },
       "kind": "EVM sidechain, merge-mined with Bitcoin",
       "layers": {
         "user-funds": {
@@ -268,6 +274,9 @@
       "id": "stacks",
       "name": "Stacks",
       "url": "https://www.stacks.co",
+      "channels": {
+        "x": "@Stacks"
+      },
       "kind": "Chain anchored to Bitcoin; sBTC peg",
       "layers": {
         "user-funds": {

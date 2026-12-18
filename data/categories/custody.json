@@ -712,6 +712,9 @@
       "id": "fidelity-digital-assets",
       "name": "Fidelity Digital Assets",
       "url": "https://www.fidelitydigitalassets.com",
+      "channels": {
+        "x": "@digitalassets"
+      },
       "kind": "qualified custodian (national trust bank)",
       "layers": {
         "keys": {
@@ -755,6 +758,9 @@
       "id": "sygnum",
       "name": "Sygnum Bank",
       "url": "https://www.sygnum.com",
+      "channels": {
+        "x": "@sygnumofficial"
+      },
       "kind": "Swiss-regulated digital asset bank; custodian (Sygnum Cryo cold storage, HSM-based)",
       "layers": {
         "keys": {
@@ -798,6 +804,9 @@
       "id": "bny",
       "name": "BNY",
       "url": "https://www.bny.com/corporate/global/en/solutions/platforms/digital-assets.html",
+      "channels": {
+        "x": "@bnyglobal"
+      },
       "kind": "custodian bank (digital asset custody)",
       "layers": {
         "keys": {
@@ -831,6 +840,9 @@
       "id": "amina",
       "name": "AMINA Bank",
       "url": "https://aminagroup.com",
+      "channels": {
+        "x": "@AMINABankGlobal"
+      },
       "kind": "Swiss-regulated crypto bank; custodian",
       "layers": {
         "keys": {
@@ -864,6 +876,9 @@
       "id": "zodia-custody",
       "name": "Zodia Custody",
       "url": "https://zodia-custody.com",
+      "channels": {
+        "x": "@ZodiaCustody"
+      },
       "kind": "custodian (Standard Chartered)",
       "layers": {
         "keys": {
@@ -897,6 +912,9 @@
       "id": "komainu",
       "name": "Komainu",
       "url": "https://komainu.com",
+      "channels": {
+        "x": "@komainu"
+      },
       "kind": "custodian",
       "layers": {
         "keys": {
@@ -930,6 +948,9 @@
       "id": "hex-trust",
       "name": "Hex Trust",
       "url": "https://www.hextrust.com",
+      "channels": {
+        "x": "@Hex_Trust"
+      },
       "kind": "licensed custodian (Hong Kong trust company; Dubai VARA; Singapore MPI), HSM-based",
       "layers": {
         "keys": {
@@ -979,6 +1000,9 @@
       "id": "cobo",
       "name": "Cobo",
       "url": "https://www.cobo.com",
+      "channels": {
+        "x": "@Cobo_Global"
+      },
       "kind": "custodian (Cobo Custodial Wallets) that also sells MPC wallets; HSM and MPC",
       "layers": {
         "keys": {
@@ -1024,6 +1048,9 @@
       "id": "ceffu",
       "name": "Ceffu",
       "url": "https://www.ceffu.com",
+      "channels": {
+        "x": "@CeffuGlobal"
+      },
       "kind": "institutional custodian (Qualified Wallet, MPC-backed cold storage)",
       "layers": {
         "keys": {
@@ -1071,6 +1098,9 @@
       "id": "liminal",
       "name": "Liminal Custody",
       "url": "https://www.liminalcustody.com",
+      "channels": {
+        "x": "@liminalcustody"
+      },
       "kind": "custodian and wallet infrastructure platform (MPC and multisig wallets; hybrid MPC and HSM cold custody)",
       "layers": {
         "keys": {

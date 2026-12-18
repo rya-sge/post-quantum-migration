@@ -83,6 +83,9 @@
       "id": "okx",
       "name": "OKX",
       "url": "https://www.okx.com",
+      "channels": {
+        "x": "@okx"
+      },
       "kind": "centralised exchange",
       "layers": {
         "keys": {
@@ -215,6 +218,9 @@
       "id": "bitfinex",
       "name": "Bitfinex",
       "url": "https://www.bitfinex.com",
+      "channels": {
+        "x": "@bitfinex"
+      },
       "kind": "centralised exchange",
       "layers": {
         "keys": {
@@ -243,6 +249,9 @@
       "id": "robinhood",
       "name": "Robinhood",
       "url": "https://robinhood.com",
+      "channels": {
+        "x": "@RobinhoodApp"
+      },
       "kind": "broker and crypto trading platform",
       "layers": {
         "keys": {
@@ -281,6 +290,9 @@
       "id": "bitget",
       "name": "Bitget",
       "url": "https://www.bitget.com",
+      "channels": {
+        "x": "@bitget"
+      },
       "kind": "centralised exchange",
       "layers": {
         "keys": {
@@ -361,6 +373,9 @@
       "id": "gate",
       "name": "Gate",
       "url": "https://www.gate.com",
+      "channels": {
+        "x": "@Gate"
+      },
       "kind": "centralised exchange",
       "layers": {
         "keys": {
@@ -398,6 +413,7 @@
       "name": "Gemini",
       "url": "https://www.gemini.com",
       "channels": {
+        "x": "@gemini",
         "blog": "https://www.gemini.com/blog"
       },
       "kind": "centralised exchange",
@@ -438,6 +454,7 @@
       "name": "MEXC",
       "url": "https://www.mexc.com",
       "channels": {
+        "x": "@MEXC",
         "blog": "https://www.mexc.com/announcements"
       },
       "kind": "centralised exchange",
@@ -530,6 +547,9 @@
       "id": "deribit",
       "name": "Deribit",
       "url": "https://www.deribit.com",
+      "channels": {
+        "x": "@DeribitOfficial"
+      },
       "kind": "derivatives exchange",
       "layers": {
         "keys": {
@@ -559,6 +579,7 @@
       "name": "KuCoin",
       "url": "https://www.kucoin.com",
       "channels": {
+        "x": "@KuCoinCom",
         "blog": "https://www.kucoin.com/blog"
       },
       "kind": "centralised exchange",
@@ -615,6 +636,9 @@
       "id": "crypto-com",
       "name": "Crypto.com",
       "url": "https://crypto.com",
+      "channels": {
+        "x": "@cryptocom"
+      },
       "kind": "centralised exchange",
       "layers": {
         "keys": {
@@ -742,6 +766,9 @@
       "id": "kraken",
       "name": "Kraken",
       "url": "https://www.kraken.com",
+      "channels": {
+        "x": "@krakenfx"
+      },
       "kind": "centralised exchange",
       "layers": {
         "keys": {
@@ -818,6 +845,9 @@
       "id": "bitpanda",
       "name": "Bitpanda",
       "url": "https://www.bitpanda.com",
+      "channels": {
+        "x": "@Bitpanda"
+      },
       "kind": "centralised exchange and broker (Vienna; authorised under MiCA in Austria, Germany and Malta)",
       "layers": {
         "keys": {

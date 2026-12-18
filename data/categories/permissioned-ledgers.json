@@ -87,6 +87,9 @@
       "id": "corda",
       "name": "Corda (R3)",
       "url": "https://github.com/corda/corda",
+      "channels": {
+        "x": "@inside_r3"
+      },
       "layers": {
         "accounts": {
           "level": "none",

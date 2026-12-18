@@ -3027,6 +3027,9 @@
       "cmc_id": 35364,
       "name": "Plume",
       "url": "https://plume.org",
+      "channels": {
+        "x": "@plumenetwork"
+      },
       "kind": "L2 (optimistic rollup)",
       "layers": {
         "accounts": {
@@ -3127,6 +3130,7 @@
       "name": "Quantus",
       "url": "https://www.quantus.com",
       "channels": {
+        "x": "@QuantusNetwork",
         "blog": "https://www.quantus.com/blog"
       },
       "kind": "L1 (proof-of-work, post-quantum by design)",
@@ -3198,6 +3202,9 @@
       "id": "abelian",
       "name": "Abelian",
       "url": "https://pqabelian.io",
+      "channels": {
+        "x": "@pqabelian"
+      },
       "kind": "L1 (proof-of-work, post-quantum by design)",
       "layers": {
         "accounts": {
@@ -3270,6 +3277,9 @@
       "id": "mochimo",
       "name": "Mochimo",
       "url": "https://mochimo.org",
+      "channels": {
+        "x": "@mochimocrypto"
+      },
       "kind": "L1 (proof of stake since Oct 2026; post-quantum transaction signatures by design)",
       "layers": {
         "accounts": {
@@ -3335,6 +3345,7 @@
       "name": "Cellframe",
       "url": "https://cellframe.net",
       "channels": {
+        "x": "@cellframenet",
         "blog": "https://cellframe.net/blog"
       },
       "kind": "L1 (post-quantum by design)",
@@ -3411,6 +3422,7 @@
       "name": "Celestia",
       "url": "https://celestia.org",
       "channels": {
+        "x": "@celestia",
         "blog": "https://blog.celestia.org"
       },
       "kind": "Cosmos SDK chain (data availability)",
@@ -3467,6 +3479,7 @@
       "name": "Injective",
       "url": "https://injective.com",
       "channels": {
+        "x": "@Injective",
         "blog": "https://blog.injective.com"
       },
       "kind": "Cosmos SDK chain (native and EVM transactions)",
@@ -3571,6 +3584,9 @@
       "id": "ink",
       "name": "Ink",
       "url": "https://inkonchain.com",
+      "channels": {
+        "x": "@inkonchain"
+      },
       "kind": "L2 (OP Stack)",
       "layers": {
         "accounts": {
@@ -3676,6 +3692,9 @@
       "id": "liquid",
       "name": "Liquid Network",
       "url": "https://liquid.net",
+      "channels": {
+        "x": "@Liquid_BTC"
+      },
       "kind": "Bitcoin layer",
       "layers": {
         "accounts": {
@@ -3737,6 +3756,9 @@
       "id": "rootstock",
       "name": "Rootstock",
       "url": "https://rootstock.io",
+      "channels": {
+        "x": "@rootstock_io"
+      },
       "kind": "Bitcoin layer",
       "layers": {
         "accounts": {
@@ -3841,6 +3863,7 @@
       "name": "IOTA",
       "url": "https://www.iota.org",
       "channels": {
+        "x": "@iota",
         "blog": "https://blog.iota.org"
       },
       "layers": {
@@ -3940,6 +3963,9 @@
       "cmc_id": 2280,
       "name": "Filecoin",
       "url": "https://filecoin.io",
+      "channels": {
+        "x": "@filecoin"
+      },
       "layers": {
         "accounts": {
           "level": "none",
@@ -3980,6 +4006,7 @@
       "name": "Sei",
       "url": "https://www.sei.io",
       "channels": {
+        "x": "@SeiNetwork",
         "blog": "https://blog.sei.io"
       },
       "kind": "Cosmos SDK chain (native and EVM transactions)",
@@ -4034,6 +4061,7 @@
       "name": "Sonic",
       "url": "https://www.soniclabs.com",
       "channels": {
+        "x": "@SonicLabs",
         "blog": "https://www.soniclabs.com/blog"
       },
       "layers": {
@@ -4084,6 +4112,9 @@
       "cmc_id": 6892,
       "name": "MultiversX",
       "url": "https://multiversx.com",
+      "channels": {
+        "x": "@MultiversX"
+      },
       "layers": {
         "accounts": {
           "level": "none",
@@ -4126,6 +4157,9 @@
       "id": "ronin",
       "name": "Ronin",
       "url": "https://roninchain.com",
+      "channels": {
+        "x": "@Ronin_Network"
+      },
       "kind": "L2 (OP Stack)",
       "layers": {
         "accounts": {
@@ -4214,6 +4248,7 @@
       "name": "Kaia",
       "url": "https://www.kaia.io",
       "channels": {
+        "x": "@KaiaChain",
         "blog": "https://blog.kaia.io"
       },
       "layers": {
@@ -4356,6 +4391,9 @@
       "id": "mantle",
       "name": "Mantle",
       "url": "https://www.mantle.xyz",
+      "channels": {
+        "x": "@Mantle_Official"
+      },
       "kind": "L2 (OP Stack)",
       "layers": {
         "accounts": {
@@ -4403,6 +4441,9 @@
       "id": "world-chain",
       "name": "World Chain",
       "url": "https://world.org",
+      "channels": {
+        "x": "@worldnetwork"
+      },
       "kind": "L2 (OP Stack)",
       "layers": {
         "accounts": {
@@ -4506,6 +4547,9 @@
       "id": "unichain",
       "name": "Unichain",
       "url": "https://www.unichain.org",
+      "channels": {
+        "x": "@unichain"
+      },
       "kind": "L2 (OP Stack)",
       "layers": {
         "accounts": {
@@ -4560,6 +4604,9 @@
       "cmc_id": 36645,
       "name": "Plasma",
       "url": "https://www.plasma.org",
+      "channels": {
+        "x": "@plasma"
+      },
       "layers": {
         "accounts": {
           "level": "none",
@@ -4635,6 +4682,9 @@
       "id": "provenance",
       "name": "Provenance Blockchain",
       "url": "https://provenance.io",
+      "channels": {
+        "x": "@provenancefdn"
+      },
       "kind": "Cosmos SDK chain (financial services)",
       "layers": {
         "accounts": {
@@ -4685,6 +4735,9 @@
       "cmc_id": 2634,
       "name": "XDC Network",
       "url": "https://xinfin.org",
+      "channels": {
+        "x": "@XDCNetwork"
+      },
       "layers": {
         "accounts": {
           "level": "none",
@@ -4742,6 +4795,9 @@
       "id": "mantra",
       "name": "MANTRA",
       "url": "https://www.mantrachain.io",
+      "channels": {
+        "x": "@MANTRA_Chain"
+      },
       "kind": "Cosmos SDK chain (real-world assets, EVM)",
       "layers": {
         "accounts": {
@@ -4787,6 +4843,9 @@
       "cmc_id": 3077,
       "name": "VeChain",
       "url": "https://vechain.org",
+      "channels": {
+        "x": "@vechainofficial"
+      },
       "layers": {
         "accounts": {
           "level": "none",
@@ -4829,6 +4888,9 @@
       "cmc_id": 131,
       "name": "Dash",
       "url": "https://www.dash.org",
+      "channels": {
+        "x": "@Dashpay"
+      },
       "kind": "Dash Core (payments) and Dash Platform (identities)",
       "layers": {
         "accounts": {
@@ -4918,6 +4980,9 @@
       "cmc_id": 36341,
       "name": "Aster",
       "url": "https://www.asterdex.com",
+      "channels": {
+        "x": "@Aster_DEX"
+      },
       "kind": "L1 for derivatives trading (Aster DEX)",
       "layers": {
         "accounts": {

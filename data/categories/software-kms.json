@@ -437,6 +437,9 @@
       "id": "smallstep",
       "name": "smallstep step-ca",
       "url": "https://smallstep.com",
+      "channels": {
+        "x": "@smallsteplabs"
+      },
       "kind": "open-source certificate authority (step-ca)",
       "layers": {
         "keys": {

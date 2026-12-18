@@ -294,6 +294,7 @@
       "name": "Securosys",
       "url": "https://www.securosys.com",
       "channels": {
+        "x": "@securosys",
         "blog": "https://www.securosys.com/en/news"
       },
       "kind": "HSM (Primus HSM, CloudHSM); Swiss maker with a blockchain HSM line",
@@ -396,6 +397,9 @@
       "id": "fortanix",
       "name": "Fortanix DSM",
       "url": "https://www.fortanix.com",
+      "channels": {
+        "x": "@fortanix"
+      },
       "kind": "key management and HSM service (Data Security Manager)",
       "layers": {
         "keys": {
@@ -492,6 +496,7 @@
       "name": "Futurex",
       "url": "https://www.futurex.com",
       "channels": {
+        "x": "@futurex",
         "blog": "https://www.futurex.com/news"
       },
       "kind": "HSM maker",

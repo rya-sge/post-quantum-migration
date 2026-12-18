@@ -212,6 +212,7 @@
       "id": "thorchain",
       "name": "THORChain",
       "url": "https://thorchain.org",
+      "channels": {"x": "@thorchain"},
       "kind": "Threshold-signature vault committee: Asgard vaults held by the active THORNode set (threshold ECDSA with GG20, and threshold EdDSA)",
       "layers": {
         "status": {"level": "research", "text": "Unmerged work only: seven open merge requests, the \"THORChain Post-Quantum Migration\" stack (opened 3 Dec 2026, not merged), propose {{ml-dsa|ML-DSA-65}} {{validator|validator}} consensus keys, opt-in ML-DSA-65 accounts with a migration of RUNE, bonds, LP positions and THORNames, and observation quorums in ABCI++ vote extensions, signed with the validators' consensus keys (ML-DSA-65 once rotated) [[BR-024]] [[BR-025]] [[BR-026]] [[BR-027]]. Every proposed feature is off by default: each sits behind a Mimir key that defaults to 0 [[BR-026]] [[BR-027]]. It is also opt-in: consensus would be post-quantum only once validators holding more than two-thirds of the voting power have rotated their keys, and accounts that do not migrate stay classical [[BR-025]] [[BR-026]]. None of the seven names a post-quantum scheme for the Asgard vaults that sign on external chains, today GG20 threshold ECDSA and EdDSA [[BR-019]]. No ADR and no official statement found (searched 2026-12-12)", "short": "Unmerged, opt-in proposals opened 3 Dec 2026: ML-DSA-65 validator keys and accounts, off by default; no scheme for Asgard vaults.", "refs": ["BR-024", "BR-025", "BR-026", "BR-027", "BR-019"]}
@@ -293,6 +294,7 @@
       "id": "tbtc",
       "name": "tBTC (Threshold Network)",
       "url": "https://www.threshold.network",
+      "channels": {"x": "@TheTNetwork"},
       "kind": "Threshold-signature wallets: bitcoin held by threshold ECDSA wallets; SPV proofs on Ethereum",
       "layers": {
         "status": {"level": "none", "text": "The bitcoin is held by wallets whose keys are threshold {{ecdsa}} keys on secp256k1 [[BR-200]] [[BR-214]]; nothing in the tBTC v2 repository or on Threshold's site names a post-quantum scheme, component or date. No published plan found (searched 2026-12-14)", "short": "Bitcoin held by threshold {{ecdsa}} (secp256k1) wallets; no post-quantum scheme, component or date published (searched 2026-12-14)", "refs": ["BR-200", "BR-214"]}
@@ -404,6 +406,7 @@
       "id": "ibc",
       "name": "IBC (Inter-Blockchain Communication)",
       "url": "https://ibc.cosmos.network",
+      "channels": {"x": "@IBCProtocol"},
       "kind": "Light clients of each counterparty chain (no operator); IBC Eureka to Ethereum through SP1 proofs",
       "layers": {
         "status": {"level": "none", "text": "The Cosmos SDK docs say not to enable {{ml-dsa|ML-DSA}} {{validator|validator}} keys on chains that use IBC [[BR-251]]. Once one validator signs with ML-DSA, relayers such as Hermes cannot relay, existing light clients may not verify, and IBC Eureka connections to Ethereum stop; full IBC support is due \"in a later release\" [[BR-251]]. No IBC migration plan or date published (searched 2026-12-14)", "short": "Cosmos docs: do not enable {{ml-dsa|ML-DSA}} validator keys on IBC chains; full IBC support \"in a later release\" (searched 2026-12-14)", "refs": ["BR-251"]}

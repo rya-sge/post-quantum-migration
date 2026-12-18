@@ -204,6 +204,7 @@
       "id": "passport",
       "name": "Passport (Foundation)",
       "url": "https://foundation.xyz",
+      "channels": {"x": "@foundationhq"},
       "kind": "Bitcoin-only hardware wallet (Passport Core, Passport Prime)",
       "layers": {
         "coin-keys": {"level": "research", "text": "Demo apps on real hardware, and nothing for holding bitcoin. Passport Core signs with {{ecdsa|ECDSA}} or {{schnorr|Schnorr}} (Taproot) on secp256k1 [[HW-026]]. On 16 Dec 2026 Foundation's chief technology officer wrote that \"our proof-of-concept apps sign with both schemes from the SHRINCS draft on real Passport hardware, using demo accounts\", and that \"they show how it could work with demo accounts and are not for holding bitcoin\" [[HW-066]] [[HW-067]].", "short": "16 Dec 2026: proof-of-concept apps sign with both SHRINCS schemes on real Passport hardware, with demo accounts only.", "refs": ["HW-026", "HW-066", "HW-067"]},
@@ -229,6 +230,7 @@
       "id": "seedsigner",
       "name": "SeedSigner",
       "url": "https://seedsigner.com",
+      "channels": {"x": "@SeedSigner"},
       "kind": "open-source, do-it-yourself Bitcoin signing device, stateless and air-gapped",
       "layers": {
         "coin-keys": {"level": "none", "text": "Bitcoin-only; signs PSBTs with {{ecdsa|ECDSA}} or {{schnorr|Schnorr}} (Taproot) on secp256k1 through the embit library, single-sig or multisig [[HW-029]]; no post-quantum signing in its code or in its roadmap file, last changed in April 2025 [[HW-031]] (searched 2026-12-14)", "short": "Bitcoin-only; signs with {{ecdsa|ECDSA}} or {{schnorr|Schnorr}} on secp256k1 through embit; no post-quantum signing in code or roadmap (searched 2026-12-14)", "refs": ["HW-029", "HW-031"]},
@@ -245,6 +247,7 @@
       "id": "onekey",
       "name": "OneKey",
       "url": "https://onekey.so",
+      "channels": {"x": "@OneKeyHQ"},
       "kind": "hardware wallet (OneKey Pro)",
       "layers": {
         "coin-keys": {"level": "none", "text": "Classical signing: {{ecdsa|ECDSA}} on secp256k1 and nist256p1, [[std:bip-340]] {{schnorr|Schnorr}} and {{eddsa|Ed25519}} [[HW-032]]; OneKey says it is preparing to migrate signatures to {{ml-dsa}} without naming coin signing or a date (blog page, updated Nov 2025) [[HW-034]] (searched 2026-12-14)", "short": "OneKey says it prepares {{ml-dsa|ML-DSA}} signatures, naming neither coin signing nor a date; classical signing today.", "refs": ["HW-032", "HW-034"]},
@@ -267,6 +270,7 @@
       "id": "bitkey",
       "name": "Bitkey (Block)",
       "url": "https://bitkey.world",
+      "channels": {"x": "@Bitkey"},
       "kind": "Bitcoin-only hardware wallet in a 2-of-3 multisig with a phone and Block's server",
       "layers": {
         "coin-keys": {"level": "none", "text": "Classical signing: {{ecdsa|ECDSA}} on secp256k1 [[HW-035]]; Block is evaluating the Bitcoin developers' upgrade design for wallets, hardware and recovery, Bitkey included, with no algorithm or date (11 Dec 2026) [[HW-039]] (searched 2026-12-14)", "short": "{{ecdsa|ECDSA}} on secp256k1; Block is evaluating Bitcoin's upgrade design for Bitkey, no algorithm or date (11 Dec 2026) (searched 2026-12-14)", "refs": ["HW-035", "HW-039"]},
@@ -283,6 +287,7 @@
       "id": "gridplus",
       "name": "GridPlus Lattice1",
       "url": "https://gridplus.io",
+      "channels": {"x": "@gridplus"},
       "kind": "hardware wallet with a touch screen, connected to the internet; firmware not public",
       "layers": {
         "coin-keys": {"level": "none", "text": "Classical signing: GridPlus's client SDK requests signatures on secp256k1 ({{ecdsa|ECDSA}}), Ed25519 and BLS12-381 [[HW-050]]. No post-quantum signing published [[HW-053]] (searched 2026-12-14)", "refs": ["HW-050", "HW-053"]},
@@ -302,6 +307,7 @@
       "id": "ngrave",
       "name": "NGRAVE",
       "url": "https://www.ngrave.io",
+      "channels": {"x": "@ngrave_official"},
       "kind": "air-gapped hardware wallet",
       "layers": {
         "coin-keys": {"level": "none", "text": "Classical signing; no post-quantum plan published on NGRAVE's site [[HW-054]] (searched 2026-12-14)", "refs": ["HW-054"]},
@@ -319,6 +325,7 @@
       "id": "safepal",
       "name": "SafePal",
       "url": "https://www.safepal.com",
+      "channels": {"x": "@SafePal"},
       "kind": "hardware wallets, air-gapped (S1) and Bluetooth (X1)",
       "layers": {
         "coin-keys": {"level": "none", "text": "Classical signing; no post-quantum plan published on SafePal's site [[HW-055]] (searched 2026-12-14)", "refs": ["HW-055"]},
@@ -336,6 +343,7 @@
       "id": "ellipal",
       "name": "ELLIPAL",
       "url": "https://www.ellipal.com",
+      "channels": {"x": "@ellipal"},
       "kind": "air-gapped hardware wallet",
       "layers": {
         "coin-keys": {"level": "planned", "text": "15 Dec 2026: ELLIPAL published a dated roadmap. Titan Q is \"a firmware update for the Titan 2.0 people already own\", and \"the first wave, for NEAR, Algorand and Sui, is expected in January 2027\" [[HW-061]]. No post-quantum algorithm is named anywhere on the page, which speaks only of \"transaction authorization designed to resist quantum attacks\" [[HW-061]]. For Bitcoin there is no date: ELLIPAL says it will \"add support after Bitcoin enables post-quantum signing on mainnet\" [[HW-061]].", "short": "15 Dec 2026: a dated company roadmap, first wave NEAR, Algorand and Sui in January 2027; no algorithm named anywhere.", "refs": ["HW-061"]},

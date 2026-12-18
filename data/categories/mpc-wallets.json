@@ -127,6 +127,7 @@
       "name": "Silence Laboratories",
       "url": "https://silencelaboratories.com",
       "channels": {
+        "x": "@silencelabs_sl",
         "blog": "https://silencelaboratories.com/blog"
       },
       "kind": "MPC wallet technology vendor (Post Quantum MPC)",
@@ -201,6 +202,7 @@
       "name": "Safeheron",
       "url": "https://safeheron.com",
       "channels": {
+        "x": "@Safeheron",
         "blog": "https://safeheron.com/blog"
       },
       "kind": "MPC wallet and self-custody infrastructure provider",
@@ -320,6 +322,9 @@
       "id": "blockdaemon",
       "name": "Blockdaemon",
       "url": "https://www.blockdaemon.com",
+      "channels": {
+        "x": "@BlockdaemonHQ"
+      },
       "kind": "institutional node, staking and MPC wallet infrastructure (Builder Vault)",
       "layers": {
         "keys": {
@@ -365,6 +370,9 @@
       "id": "kaleido",
       "name": "Kaleido",
       "url": "https://www.kaleido.io",
+      "channels": {
+        "x": "@kaleido_io"
+      },
       "kind": "enterprise blockchain and digital-asset platform with key management",
       "layers": {
         "keys": {
@@ -468,6 +476,9 @@
       "id": "utila",
       "name": "Utila",
       "url": "https://utila.io",
+      "channels": {
+        "x": "@utila_io"
+      },
       "kind": "non-custodial MPC wallet infrastructure (wallet-as-a-service; MPC or HSM signing)",
       "layers": {
         "keys": {

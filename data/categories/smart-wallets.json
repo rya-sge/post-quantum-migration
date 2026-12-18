@@ -20,6 +20,9 @@
       "id": "safe",
       "name": "Safe",
       "url": "https://safe.global",
+      "channels": {
+        "x": "@SafeLabs_"
+      },
       "kind": "multisig smart account (Safe{Wallet}, Safe Smart Account), EVM chains",
       "layers": {
         "status": {
@@ -83,6 +86,9 @@
       "id": "crossmint",
       "name": "Crossmint Wallets",
       "url": "https://www.crossmint.com",
+      "channels": {
+        "x": "@crossmint"
+      },
       "kind": "wallet-as-a-service; smart-contract wallets on EVM chains, Solana and Stellar",
       "layers": {
         "status": {
@@ -160,6 +166,7 @@
       "name": "Ambire (Ambire Ice)",
       "url": "https://www.ambire.com",
       "channels": {
+        "x": "@ambire",
         "blog": "https://blog.ambire.com/"
       },
       "kind": "smart-account wallet and Safe-compatible hardware signer",

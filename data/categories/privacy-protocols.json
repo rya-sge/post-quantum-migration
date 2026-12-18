@@ -92,6 +92,9 @@
       "id": "railgun",
       "name": "RAILGUN",
       "url": "https://railgun.org",
+      "channels": {
+        "x": "@RAILGUN_Project"
+      },
       "kind": "Shielded pool with private DeFi interactions (EVM chains)",
       "layers": {
         "soundness": {
@@ -133,6 +136,9 @@
       "id": "privacy-pools",
       "name": "Privacy Pools (0xbow)",
       "url": "https://privacypools.com",
+      "channels": {
+        "x": "@0xbowio"
+      },
       "kind": "Shielded pool with association sets (v1 and v2)",
       "layers": {
         "soundness": {
@@ -184,6 +190,9 @@
       "id": "privacy-boost",
       "name": "Privacy Boost",
       "url": "https://www.privacyboost.io",
+      "channels": {
+        "x": "@privacyboost"
+      },
       "kind": "Shielded token ledger with an operator enclave (TEE)",
       "layers": {
         "soundness": {
@@ -316,6 +325,7 @@
       "name": "The Interfold (CRISP)",
       "url": "https://www.theinterfold.com",
       "channels": {
+        "x": "@theinterfold",
         "blog": "https://blog.theinterfold.com/"
       },
       "kind": "Encrypted computation with fully homomorphic encryption (CRISP: secret-ballot voting)",

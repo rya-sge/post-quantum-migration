@@ -42,6 +42,7 @@
       "name": "Lido",
       "url": "https://lido.fi",
       "channels": {
+        "x": "@lidofinance",
         "blog": "https://blog.lido.fi"
       },
       "kind": "Liquid staking (Ethereum), curated node operators",
@@ -135,6 +136,7 @@
       "name": "EigenLayer",
       "url": "https://www.eigencloud.xyz",
       "channels": {
+        "x": "@eigencloud",
         "blog": "https://blog.eigencloud.xyz"
       },
       "kind": "Restaking (Ethereum): operators secure services (AVSs)",
@@ -299,6 +301,9 @@
       "id": "ssv",
       "name": "SSV Network",
       "url": "https://ssv.network",
+      "channels": {
+        "x": "@ssv_network"
+      },
       "kind": "Distributed validators (Ethereum): each validator key shared by a cluster of operators",
       "layers": {
         "protocol": {
@@ -355,6 +360,9 @@
       "id": "obol",
       "name": "Obol Network (Charon)",
       "url": "https://obol.org",
+      "channels": {
+        "x": "@ObolNetwork"
+      },
       "kind": "Distributed validators (Ethereum): the Charon client runs one validator across a cluster",
       "layers": {
         "protocol": {
@@ -638,6 +646,9 @@
       "id": "marinade",
       "name": "Marinade (mSOL)",
       "url": "https://marinade.finance",
+      "channels": {
+        "x": "@MarinadeFinance"
+      },
       "kind": "Liquid staking (Solana)",
       "layers": {
         "protocol": {
@@ -694,6 +705,9 @@
       "id": "symbiotic",
       "name": "Symbiotic",
       "url": "https://symbiotic.fi",
+      "channels": {
+        "x": "@symbioticfi"
+      },
       "kind": "Restaking and collateral (Ethereum): vaults back networks' operators",
       "layers": {
         "protocol": {
@@ -729,6 +743,9 @@
       "id": "lombard",
       "name": "Lombard (LBTC)",
       "url": "https://www.lombard.finance",
+      "channels": {
+        "x": "@Lombard_Finance"
+      },
       "kind": "Bitcoin liquid token (LBTC), custody by a security consortium",
       "layers": {
         "protocol": {
