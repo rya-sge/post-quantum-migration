@@ -5,17 +5,22 @@
   --bg: #ffffff;
   --fg: #1d1f23;
   --muted: #5b616b;
-  /* Deep teal, not blue (pq-plan74#D208). Everything interactive reads this one variable, so the old #0b57d0 made
-     every page look like a wall of default browser links, and it was the same hex as --chart-post-quantum, which left
-     blue meaning both "interactive" and "post-quantum data". Measured 6.75:1 on --bg and 6.19:1 on --panel (AA needs
-     4.5:1), and at least 47 CIE76 delta E from all four band backgrounds under deuteranopia, protanopia and
-     tritanopia, so it never reads as a status. The dark blocks below carry its pair.
-     Why this exact hex and not the slightly lighter #0f6e6e the plan opened with: links also sit on the green
-     --band-in-use-bg, which .references li:target paints behind a reference the reader has just jumped to, and
-     #0f6e6e read 4.37:1 there. This one reads 4.88:1 and raises every other surface too (pq-plan74#D208).
-     A deuteranope sees this teal and --muted as near the same colour (4.3 delta E), so what separates a prose link
-     from the muted text around it is its underline. Never set text-decoration: none on a link in running text. */
-  --link: #0d6666;
+  /* Blue, restored at the maintainer's request (pq-plan74#D227, superseding the hex #D208 chose). Everything
+     interactive reads this one variable. #D208 had moved it to deep teal for two reasons: the maintainer found the
+     blue ugly, and blue was the same hex as --chart-post-quantum, so one colour meant both "interactive" and
+     "post-quantum data". The first reason is reversed by the maintainer's own later preference; the second is
+     recorded and still true, so a chart segment and a prose link share a hue. They are never adjacent in practice
+     -- a link is underlined running text, a segment is an SVG fill read against the legend -- but anyone changing
+     --chart-post-quantum should know the two are tied again.
+     Measured on restoring it: 6.39:1 on --bg, 5.85:1 on --panel, 5.30:1 on --band-testing-bg and 4.62:1 on the green
+     --band-in-use-bg that .references li:target paints behind a jumped-to reference (AA needs 4.5:1). Every surface
+     passes, each a little behind the teal it replaces and none failing.
+     The dark pair is #9ec5ff, NOT the #8ab4ff this site used before #D208: that older blue reads 4.36:1 on the dark
+     --band-in-use-bg and fails AA there, a failure that predates #D208 and that restoring it verbatim would bring
+     back. #9ec5ff reads 5.15:1 on that band and 10.16:1 on --bg, above the teal on every dark surface.
+     A deuteranope may still read a link and --muted as near the same colour, so what separates a prose link from the
+     muted text around it is its underline. Never set text-decoration: none on a link in running text. */
+  --link: #0b57d0;
   --border: #d6d9de;
   --panel: #f4f5f7;
   /* Four colour bands (pq-readability-hw-staking#D6): green in use, yellow testing, blue planned or research, grey no
@@ -56,7 +61,7 @@
     --bg: #15171b;
     --fg: #e6e8eb;
     --muted: #a2a8b2;
-    --link: #69cbcb;
+    --link: #9ec5ff;
     --border: #3a3f47;
     --panel: #1f2228;
     --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;
@@ -74,7 +79,7 @@
   --bg: #15171b;
   --fg: #e6e8eb;
   --muted: #a2a8b2;
-  --link: #69cbcb;
+  --link: #9ec5ff;
   --border: #3a3f47;
   --panel: #1f2228;
   --band-in-use-bg: #1f5230;   --band-in-use-fg: #b5ecc3;

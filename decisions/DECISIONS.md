@@ -203,6 +203,7 @@ Each entry says who decided:
   - [D218 — Four parts of the mega-menu mockup are not built (2026-12-17)](#d218--four-parts-of-the-mega-menu-mockup-are-not-built-2026-12-17)
   - [D223 — The Standards dates strip is a chart with an axis, and no mark is ever hidden (2026-12-18)](#d223--the-standards-dates-strip-is-a-chart-with-an-axis-and-no-mark-is-ever-hidden-2026-12-18)
   - [D224 — A size-chart bar is a share of its row, not a drawing scaled to fit it (2026-12-18)](#d224--a-size-chart-bar-is-a-share-of-its-row-not-a-drawing-scaled-to-fit-it-2026-12-18)
+  - [D227 — The accent is blue again, and a non-colour cue is what keeps it safe (2026-12-18)](#d227--the-accent-is-blue-again-and-a-non-colour-cue-is-what-keeps-it-safe-2026-12-18)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1735,6 +1736,19 @@ Each entry says who decided:
 - **Alternatives considered:** keeping the `viewBox` and enlarging the pattern to survive the squeeze, refused because the tile would then be wrong at the other end of the range; and leaving it, refused because the review that found the strip's distortion found this one on the same page.
 - **An accessibility defect nobody had reported, found by chasing an unrelated distortion.** The instruction was to fix the aspect ratio on a second dated strip. There is no second strip — `dated_strip` has one caller — and following that to its end found the 60 size-chart bars instead, where the measurement showed a D92 cue that had stopped working at the window sizes most readers use. It was not in any review, and it would not have been looked for.
 - **Decided by:** the orchestrator's instruction of 18 December 2026 to fix the aspect ratio on both figures of the page, and the orchestrator's confirmation once the second figure turned out to be the size chart rather than a strip. An assistant default, awaiting the maintainer's confirmation.
+
+### D227 — The accent is blue again, and a non-colour cue is what keeps it safe (2026-12-18)
+
+- **Decision:** `--link` returns to `#0b57d0` in the light theme. The dark theme takes `#9ec5ff`, **not** the `#8ab4ff` the site used before [D208](#d208--the-accent-is-deep-teal-and-blue-is-left-to-the-charts-2026-12-17). `--chart-post-quantum` is unchanged, so the accent shares its hex again.
+- **Why:** the maintainer asked for the blue back. D208 had moved the accent to deep teal for two reasons, and this reverses one of them: that the maintainer found the blue ugly. Their later preference replaces their earlier one, so the aesthetic ground D208 rested on no longer holds.
+- **D208's second reason still holds and is not dismissed.** Blue again means both "interactive" and "post-quantum data". What makes that safe is not the hex but two properties that were measured rather than assumed:
+  - **a prose link is identifiable without colour.** The bare `a` rule sets a colour and deliberately no `text-decoration: none`, so every link in running text keeps the browser's underline. That is what WCAG 2.2 1.4.1 asks for, and it holds whatever the hue.
+  - **a chart segment is never interactive.** No `.chart-seg` rule sets a pointer cursor, and no chart segment sits inside an anchor in any of the 65 built pages, so a blue bar has never been clickable and the shared hue cannot imply that it is.
+- **Why the dark hex changed rather than being restored:** `#8ab4ff` reads **4.36:1** on the dark `--band-in-use-bg` that `.references li:target` paints behind a jumped-to reference, under the 4.5:1 AA asks. That failure predates D208, and restoring the old pair verbatim would have brought it back. `#9ec5ff` reads **5.15:1** there and **10.16:1** on `--bg`, above the teal it replaces on every dark surface.
+- **Measured on the light theme:** 6.39:1 on `--bg`, 5.85:1 on `--panel`, 5.30:1 on `--band-testing-bg`, 4.62:1 on `--band-in-use-bg`. Every surface passes AA, each a little behind the teal and none failing.
+- **The guard changed shape rather than being deleted.** D208 was held by a test asserting `--link` and `--chart-post-quantum` differ. That assertion went no further than the hex: it would have passed for two blues no reader could tell apart, and it said nothing about whether a link is recognisable. It is replaced by the two properties above, both checked in `tests/test_accent_74.py`, the second against the built pages because the wrapping it forbids would happen in a renderer.
+- **Alternatives considered:** moving `--chart-post-quantum` to another colour, so one thing stays blue — rejected because the chart's palette carries its own colour-blind separation measurements against the grey and orange beside it, and the conflict it would resolve is theoretical while the cost is a legend change. And a blue visibly distinct from the chart's, which would have satisfied the old assertion while defeating its intent; recorded here because passing a guard by its letter is worse than replacing it.
+- **Decided by:** the maintainer, who asked for the blue and then left the collision's resolution to the assistant's judgement.
 
 ## Privacy and security of the site
 

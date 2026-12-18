@@ -4,7 +4,8 @@ Three things are held here, all read from `static/style.css` rather than restate
 
 - the accent `--link` carries at least 4.5:1 against the background and the panel it sits on, in both themes
   (WCAG 2.2 AA 1.4.3);
-- the accent is not the hex of `--chart-post-quantum`, so blue means post-quantum data and nothing else;
+- a prose link is identifiable without its colour, and a chart segment is never interactive, which is what
+  makes the accent sharing its hex with `--chart-post-quantum` safe (#D227, superseding that part of #D208);
 - the reference markers read `--muted`, with an underline on hover and focus.
 
 `contrast` and `relative_luminance` are the WCAG 2.2 formulas written out, so the guard computes the ratios instead
@@ -104,12 +105,38 @@ class AccentContrastTest(unittest.TestCase):
                 with self.subTest(theme=theme, surface=surface):
                     self.assertGreaterEqual(contrast(declared["--muted"], declared[surface]), AA_TEXT)
 
-    def test_the_accent_is_not_the_post_quantum_chart_colour(self) -> None:
-        """Blue meant both "interactive" and "post-quantum data" until #D208 moved the accent off it."""
-        for theme in BLOCKS:
-            declared = variables(theme)
-            with self.subTest(theme=theme):
-                self.assertNotEqual(declared["--link"], declared["--chart-post-quantum"])
+    def test_a_prose_link_is_identifiable_without_its_colour(self) -> None:
+        """#D227: the accent shares its hex with --chart-post-quantum again, so colour cannot be the only cue.
+
+        #D208 guarded this by requiring the two hexes to differ. That assertion went no further than the hex: it
+        would pass for two blues a reader cannot tell apart, and it says nothing about whether a link is
+        recognisable. What WCAG 2.2 1.4.1 actually asks is that colour is not the only thing marking a link, and
+        the bare `a` rule is where that is won or lost -- it sets a colour and deliberately does not set
+        `text-decoration: none`, so every prose link keeps the browser's underline.
+        """
+        rule = re.search(r"^a \{([^}]*)\}", self.css_text(), re.M)
+        self.assertIsNotNone(rule, "no bare `a` rule in style.css")
+        self.assertNotIn("text-decoration: none", rule.group(1))
+
+    def test_a_chart_segment_is_never_interactive(self) -> None:
+        """#D227: the other half of why one blue for two meanings is safe -- a blue bar is never clickable.
+
+        If a chart segment were ever wrapped in a link or given a pointer cursor, the shared hue would start
+        implying that every blue bar can be clicked. Checked against the built pages, not only the stylesheet,
+        because the wrapping would happen in a renderer.
+        """
+        css = self.css_text()
+        for rule in re.findall(r"\.chart-seg[^{]*\{([^}]*)\}", css):
+            self.assertNotIn("cursor: pointer", rule)
+        built = ROOT / "docs"
+        if built.is_dir():
+            for page in sorted(built.glob("*.html")):
+                with self.subTest(page=page.name):
+                    markup = page.read_text(encoding="utf-8")
+                    self.assertIsNone(re.search(r"<a\b[^>]*>\s*<[^>]*chart-seg", markup))
+
+    def css_text(self) -> str:
+        return STYLE.read_text(encoding="utf-8")
 
 
 class ReferenceMarkerTest(unittest.TestCase):
