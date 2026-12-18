@@ -4152,7 +4152,7 @@
       "id": "cronos",
       "cmc_id": 3635,
       "name": "Cronos",
-      "url": "https://cronos.org",
+      "url": "https://cronos.com",
       "kind": "Cosmos SDK chain (native and EVM transactions)",
       "layers": {
         "accounts": {
@@ -4437,7 +4437,7 @@
     {
       "id": "scroll",
       "name": "Scroll",
-      "url": "https://scroll.io",
+      "url": "https://docs.scroll.io",
       "kind": "L2 (zk rollup)",
       "layers": {
         "accounts": {
@@ -4470,6 +4470,10 @@
         {
           "text": "Scroll's rollup page shows the pre-Euclid finalize call, which sends the public input hash and the validity proof to the PLONK Solidity verifier on Ethereum [[CH-608]]; PLONK verifiers of this kind rest on pairing-friendly elliptic curves, so the proof is not post-quantum (the page predates Euclid's OpenVM prover)",
           "refs": ["CH-608"]
+        },
+        {
+          "text": "Update of 18 Dec 2026: the Scroll DAO is voting on a Protocol Upgrade titled \"Revised Proposal: Evolving Scroll into a Privacy-Focused, Application-Specific Network for AI\", created 14 Dec 2026 and open until about 09:48 UTC on 24 Dec 2026, with 4.26M votes for and none against, on a 1.6M quorum and a 76% threshold [[CH-917]]. The vote has not executed, so this row reports a proposal under vote, not a change the network has made. The proposal's body is fetched by the page's own script and was not in the HTML the site read, so nothing here describes what it would change [[CH-917]]. Meanwhile scroll.io now presents an unrelated product, a gateway to AI models [[CH-918]], so this row links to docs.scroll.io, which still documents the zk rollup these rows describe",
+          "refs": ["CH-917", "CH-918"]
         }
       ],
       "see_also": [
@@ -4478,7 +4482,7 @@
           "id": "scroll"
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-18"
     },
     {
       "id": "unichain",

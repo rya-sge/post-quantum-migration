@@ -3760,5 +3760,23 @@
     "url": "https://x.com/anza_xyz/status/2133605137499496705",
     "kind": "x",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "CH-917",
+    "title": "Revised Proposal: Evolving Scroll into a Privacy-Focused, Application-Specific Network for AI",
+    "publisher": "Scroll DAO governance",
+    "date": "2026-12-14",
+    "url": "https://gov.scroll.io/proposals/90097104780413001128752993492709906833045081283593428807507400957199009605274",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-918",
+    "title": "Scroll - Your gateway to frontier models (scroll.io, as served)",
+    "publisher": "Scroll",
+    "date": "2026-12-18",
+    "url": "https://scroll.io",
+    "kind": "official",
+    "accessed": "2026-12-18"
   }
 ]

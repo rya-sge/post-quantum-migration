@@ -446,7 +446,7 @@
     {
       "id": "scroll",
       "name": "Scroll canonical bridge",
-      "url": "https://scroll.io",
+      "url": "https://docs.scroll.io",
       "kind": "Canonical zk-rollup bridge: validity proofs on Ethereum",
       "layers": {
         "status": {"level": "none", "text": "No post-quantum plan published by Scroll, for the bridge or the chain; its proofs are verified on Ethereum over {{bn254}} (see Rollup proofs). No bridge plan found (searched 2026-12-14)", "short": "No post-quantum plan from Scroll for the bridge or chain; proofs verified on Ethereum over {{bn254}} (searched 2026-12-14)", "refs": []}
@@ -456,10 +456,14 @@
       "milestone": {"text": "None published", "refs": []},
       "details": [
         {"text": "The bridge contract checks no signature: a withdrawal is relayed on Ethereum only from a finalised batch, with a Merkle proof against that batch's withdraw root [[BR-277]]. The proof that finalises the batch, and its curve, are on the Scroll row of Rollup proofs.", "refs": ["BR-277"]},
-        {"text": "The owner can pause the messenger [[BR-278]]. Scroll's docs say upgrades go through an L1 multisig and a two-week timelock, and that control passed to a Security Council of 12 members (a 9/12 multisig) [[BR-279]] [[BR-280]].", "refs": ["BR-278", "BR-279", "BR-280"]}
+        {"text": "The owner can pause the messenger [[BR-278]]. Scroll's docs say upgrades go through an L1 multisig and a two-week timelock, and that control passed to a Security Council of 12 members (a 9/12 multisig) [[BR-279]] [[BR-280]].", "refs": ["BR-278", "BR-279", "BR-280"]},
+        {
+          "text": "Update of 18 Dec 2026: the Scroll DAO is voting on a Protocol Upgrade titled \"Revised Proposal: Evolving Scroll into a Privacy-Focused, Application-Specific Network for AI\", created 14 Dec 2026 and open until about 09:48 UTC on 24 Dec 2026, with 4.26M votes for and none against, on a 1.6M quorum and a 76% threshold [[CH-917]]. The vote has not executed, so this row reports a proposal under vote, not a change the network has made. The proposal's body is fetched by the page's own script and was not in the HTML the site read, so nothing here describes what it would change [[CH-917]]. Meanwhile scroll.io now presents an unrelated product, a gateway to AI models [[CH-918]], so this row links to docs.scroll.io, which still documents the zk rollup these rows describe",
+          "refs": ["CH-917", "CH-918"]
+        }
       ],
       "see_also": [{"category": "rollup-proofs", "id": "scroll"}],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-18"
     },
     {
       "id": "polygon-zkevm",

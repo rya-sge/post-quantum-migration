@@ -162,7 +162,7 @@
     {
       "id": "scroll",
       "name": "Scroll",
-      "url": "https://scroll.io",
+      "url": "https://docs.scroll.io",
       "kind": "zk-rollup (OpenVM)",
       "layers": {
         "status": {
@@ -180,8 +180,13 @@
         "text": "No published milestone found (searched 2026-12-09)",
         "refs": []
       },
-      "details": [],
-      "as_of": "2026-12-17",
+      "details": [
+        {
+          "text": "Update of 18 Dec 2026: the Scroll DAO is voting on a Protocol Upgrade titled \"Revised Proposal: Evolving Scroll into a Privacy-Focused, Application-Specific Network for AI\", created 14 Dec 2026 and open until about 09:48 UTC on 24 Dec 2026, with 4.26M votes for and none against, on a 1.6M quorum and a 76% threshold [[CH-917]]. The vote has not executed, so this row reports a proposal under vote, not a change the network has made. The proposal's body is fetched by the page's own script and was not in the HTML the site read, so nothing here describes what it would change [[CH-917]]. Meanwhile scroll.io now presents an unrelated product, a gateway to AI models [[CH-918]], so this row links to docs.scroll.io, which still documents the zk rollup these rows describe",
+          "refs": ["CH-917", "CH-918"]
+        }
+      ],
+      "as_of": "2026-12-18",
       "rollup_stage": {
         "stage": 0,
         "label": "Full training wheels",
