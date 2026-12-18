@@ -112,7 +112,8 @@ class PathDataTest(unittest.TestCase):
 
     def test_ethereum_step_one_names_eip_8151(self):
         # plan #71 P3 (S23): step 1 says ecRecover stays open without EIP-8151; both EIPs are in standards.json.
-        self.assertIn("[[std:eip-8151]]", self.rows["ethereum"]["path"][0]["text"])
+        # Either marker form satisfies this: the step cites the standard whether or not it asks for its title (D237).
+        self.assertRegex(self.rows["ethereum"]["path"][0]["text"], r"\[\[std:eip-8151(\|title)?\]\]")
         standards = {standard["id"] for standard in read_json("standards.json")}
         self.assertLessEqual({"eip-8151", "eip-7851"}, standards)
 

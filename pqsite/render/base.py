@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 
 from ..sitedata import (
     CATEGORY_SECTIONS, CATEGORY_TITLES, FIG_MARKER, LEGEND, LEVEL_BANDS, MENU_PAGES_IN_SECTIONS, REF_MARKER, STD_MARKER,
-    TERM_MARKER, Site, plain_join, section_of,
+    TERM_MARKER, Site, asks_for_title, plain_join, section_of,
 )
 from .level_textures import texture_key_defs, texture_key_swatch
 
@@ -142,15 +142,25 @@ def markers(safe_html: str, site: Site, ctx: PageContext) -> str:
 
 
 def standard_links(safe_html: str, site: Site) -> str:
-    """Each `[[std:id]]` as a new-tab link to the standard's official page; it is never a reference (#D7)."""
-    return STD_MARKER.sub(lambda match: standard_link(match.group(1), site), safe_html)
+    """Each `[[std:id]]` as a new-tab link to the standard's official page; it is never a reference (#D7).
+
+    `[[std:id|title]]` carries the document's own title after its number (#D237)."""
+    return STD_MARKER.sub(lambda match: standard_link(match.group(1), site, asks_for_title(match.group(0))), safe_html)
 
 
-def standard_link(std_id: str, site: Site) -> str:
+def standard_link(std_id: str, site: Site, with_title: bool = False) -> str:
+    """One standard as a link to its official page: its number, and with `with_title` its own title in quotes.
+
+    The quotation marks say the words are the document's title, verbatim, and never the site's paraphrase (#D237);
+    the whole citation is one link, so the new-tab mark lands at its end instead of inside the phrase."""
     standard = site.standards.get(std_id)
     if standard is None:
         return f'<span class="ref-missing">[{esc(std_id)}?]</span>'
-    return external_link(standard.get("url", ""), esc(standard.get("name", std_id)))
+    label = esc(standard.get("name", std_id))
+    title = str(standard.get("title") or "")
+    if with_title and title:
+        label = f'{label} <span class="std-title">&ldquo;{esc(title)}&rdquo;</span>'
+    return external_link(standard.get("url", ""), label)
 
 
 def text_with_refs(item: dict, site: Site, ctx: PageContext) -> str:
@@ -225,10 +235,19 @@ def term_help(term_id: str, label: str | None, site: Site, ctx: PageContext) -> 
 HTML_TAG = re.compile(r"<[^>]+>")
 
 
+def _standard_in_words(match: re.Match, site: Site) -> str:
+    """A standard marker as the words the page shows: its number, and its quoted title when the marker asks for
+    one (#D237), so the search index holds no word the reader cannot see (#M6)."""
+    standard = site.standards.get(match.group(1), {})
+    name = standard.get("name", match.group(1))
+    title = str(standard.get("title") or "")
+    return f'{name} "{title}"' if asks_for_title(match.group(0)) and title else name
+
+
 def plain_text(s: str, site: Site) -> str:
-    """A data string (or a prose list, its blocks joined) as plain words: standards by name, terms by label,
-    references dropped, spaces collapsed."""
-    with_standards = STD_MARKER.sub(lambda match: site.standards.get(match.group(1), {}).get("name", match.group(1)), plain_join(s or ""))
+    """A data string (or a prose list, its blocks joined) as plain words: standards by name and, where the marker
+    asks for it, the standard's own title, terms by label, references dropped, spaces collapsed."""
+    with_standards = STD_MARKER.sub(lambda match: _standard_in_words(match, site), plain_join(s or ""))
     without_refs = REF_MARKER.sub("", with_standards)
     with_terms = TERM_MARKER.sub(
         lambda match: match.group(2) if match.group(2) is not None else site.terms.get(match.group(1), {}).get("term", match.group(1)),

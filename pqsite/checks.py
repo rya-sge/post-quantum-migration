@@ -5,7 +5,8 @@ loaded from another host (only a plain `<a href>` may point there, with rel="noo
 inline script, style or event handler; no cookie or browser-storage call in any shipped file, except the theme
 choice that theme.js keeps under one localStorage key; the main script,
 `site.js`, makes no network request and writes no HTML (pq-roadmap-site-v2 §3.1, #D2). Every level a chart draws is
-identified by the page's legend key, so its texture names a level and not only a neighbour (log D92, D210).
+identified by the page's legend key, so its texture names a level and not only a neighbour (log D92, D210). No page
+carries a `[[`: a marker no pattern resolved is printed as its own source text rather than failing (log D237).
 """
 
 from __future__ import annotations
@@ -49,6 +50,10 @@ KEY_SWATCH_LEVEL = re.compile(r'<svg class="level-texture"[^>]*><rect class="cha
 PATTERN_FILL = re.compile(r'fill="url\(#([\w-]+)\)"')
 PATTERN_ID = re.compile(r'<pattern id="([\w-]+)"')
 # The single-colour bar counts rather than grading, so it names no level and the legend keys nothing for it.
+# What a marker no pattern claimed leaves on a page: its own opening characters (log D237).
+UNRESOLVED_MARKER = "[["
+MARKER_SNIPPET = 48  # how much of it an error quotes back
+
 UNKEYED_SEGMENTS = frozenset({"count"})
 CHART_TRACK = '<svg class="chart-track"'  # a bar: the one thing on a page that needs the key
 # A key the reader must open something to reach is not a key. These are the shapes the markup itself declares;
@@ -131,10 +136,30 @@ def run(out_dir: Path) -> list[Problem]:
     problems = []
     for relative, parsed in pages.items():
         problems += _check_page(relative, parsed, pages, out_dir)
+        problems += _check_unresolved_markers(relative, (out_dir / relative).read_text(encoding="utf-8"))
     for path in sorted(out_dir.rglob("*")):
         problems += _check_shipped_file(path, out_dir)
     problems += _check_sitemap(out_dir, set(pages))
     return problems
+
+
+def _check_unresolved_markers(relative: str, page_html: str) -> list[Problem]:
+    """A built page carries no `[[` (log D237). Every marker form is written `[[…]]`, and the renderers replace
+    only what their patterns match, leaving anything else as text: a marker no pattern claims is printed to the
+    page as its own source, with a green build and a passing suite behind it. One assertion on the output covers
+    every form, including ones invented after this was written, which no check on the data can do.
+
+    The pages only: `site.js` holds a nested array literal that opens with `[[`, and the static files are written
+    by hand rather than from the data, so they carry no markers to leave behind.
+    """
+    position = page_html.find(UNRESOLVED_MARKER)
+    if position == -1:
+        return []
+    line = page_html.count("\n", 0, position) + 1
+    spoilt = page_html[position:position + MARKER_SNIPPET].splitlines()[0]
+    found = page_html.count(UNRESOLVED_MARKER)
+    return [error(relative, f"line {line}: {spoilt!r} is a marker no pattern resolved, printed to the page as its "
+                            f"own source text ({found} on this page); fix the marker in the data")]
 
 
 def _check_sitemap(out_dir: Path, pages: set[str]) -> list[Problem]:
