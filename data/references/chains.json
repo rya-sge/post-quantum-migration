@@ -4309,5 +4309,32 @@
     "url": "https://github.com/quantumpurse/key-vault-wasm",
     "kind": "code",
     "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-996",
+    "title": "Post-quantum transactions are live on edgenet, a public test cluster running Agave; a v2 transaction signed by an ML-DSA-44 key needs no Ed25519 fee payer (on X)",
+    "publisher": "Anza (@anza_xyz)",
+    "date": "2026-12-18",
+    "url": "https://x.com/anza_xyz/status/2133947902955508031",
+    "kind": "x",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-997",
+    "title": "pq edgenet test cluster: status page giving the RPC and gossip entrypoints, the genesis hash, a seven-day time to live and the Agave build each node runs",
+    "publisher": "Solana",
+    "date": "2026-12-17",
+    "url": "https://edgenet.solana.com",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-998",
+    "title": "SIMD-0759: Typed Transaction Signers, merged into the proposals directory with status Idea and no feature key assigned",
+    "publisher": "solana-foundation/solana-improvement-documents (GitHub); Dean Little (Blueshift), Andrew Fitzgerald (Anza)",
+    "date": "2026-12-18",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/cf1532e655ed42225b7ee8ecd462df005fae121d/proposals/0759-typed-transaction-signers.md",
+    "kind": "official",
+    "accessed": "2026-12-18"
   }
 ]
