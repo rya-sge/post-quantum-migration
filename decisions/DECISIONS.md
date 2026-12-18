@@ -33,6 +33,7 @@ Each entry says who decided:
   - [D202 — What plan #73 shipped (2026-12-17)](#d202--what-plan-73-shipped-2026-12-17)
   - [D203 — The Node upgrades page groups by chain, and a scheduled step can lead it (2026-12-17)](#d203--the-node-upgrades-page-groups-by-chain-and-a-scheduled-step-can-lead-it-2026-12-17)
   - [D222 — A page dated by the build says so, instead of promising dates that are still ahead (2026-12-18)](#d222--a-page-dated-by-the-build-says-so-instead-of-promising-dates-that-are-still-ahead-2026-12-18)
+  - [D236 — "Within 30 days": the imminent few are highlighted, and each says how far off it is (2026-12-18)](#d236--within-30-days-the-imminent-few-are-highlighted-and-each-says-how-far-off-it-is-2026-12-18)
 - [Levels and criteria](#levels-and-criteria)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
@@ -402,6 +403,28 @@ Each entry says who decided:
 - **Alternatives considered:** a scheduled rebuild, which keeps the stronger claim but adds infrastructure and a new silent failure mode when the job stops; and leaving the wording and treating the mismatch as a build-freshness problem, which was rejected because the page would stay wrong between rebuilds however often they ran.
 - **What this does not change:** the list is still computed against the build day, and the Node upgrades page keeps "scheduled: a dated activation still ahead", which defines a word rather than promising a list.
 - **Decided by:** the maintainer, 18 December 2026, choosing the wording fix over a scheduled rebuild after the contradiction was shown to them. Found by w4 while rebuilding at `c99b31a`, from the artefact w5 reported as `#5242`.
+
+### D236 — "Within 30 days": the imminent few are highlighted, and each says how far off it is (2026-12-18)
+
+- **Decision:** "Dates to watch" on the Timeline opens with a band of cards, "Within 30 days": the blockchain dates whose period ends within 30 days of the build day, soonest first, at most five of them.
+- **The rule is the maintainer's**, in their words: "Within 30 days and top 5 blockchains".
+- **"Top 5" is read as a cap, not as the five largest chains**, confirmed by the maintainer. The reading is written down because it is not the only one the words allow. On a market-rank reading the band would have been empty on the day it shipped, since Canton Network and TON are not among the largest chains; a cap is the only reading under which the feature shows anything.
+- **"Blockchains" is the Blockchains category's rows, and the scheduled node upgrades.** Every Node upgrades row is a chain of that same category, so a scheduled activation is a date about a network that already has a Blockchains row, shown on another page. A rollup proof system, a Bitcoin layer and a standards deadline are not rows of that category, and stay in the list below. This is what keeps ZKsync's Airbender date out of the band while a Node upgrades activation would enter it. **Awaiting the maintainer's confirmation**; it changes nothing today, as both scheduled upgrades are more than 30 days off.
+- **Why a band at all.** "19 Dec 2026" and "Q1 2027" render in visually identical rows in the list, so nothing told a reader that the first was the next day. Imminence is the one thing this section exists to convey, and the page left the reader to compute it.
+- **What each card adds, and does not repeat.** It carries how far off the date is, which neither the list nor the home page gives. The rest is the list's own material: who set the date, linking its row, and what happens in the source's own words.
+- **A period is never dressed up as a day.** A date the source set to the day counts to that day ("In 3 days") and the card names the day. A month, a quarter or a year counts only to the end of the period the source named ("Within 13 days"), and the card says that no day is set and names that end.
+- **No card says "today", "tomorrow" or "this month".** [D222](#d222--a-page-dated-by-the-build-says-so-instead-of-promising-dates-that-are-still-ahead-2026-12-18) made the section name the day it counts from, because a static build cannot speak about the reader's own today. A countdown is that same problem one step further, so the words count from the build day the sentence just above the band has named, and a test forbids the stale ones.
+- **Fewer than three qualifying dates:** the band shows however many do, and nothing at all when none does. It is never padded with dates that are further off, so the heading cannot promise a window the cards fall outside.
+- **Urgency is never carried by a colour.** Every card is drawn identically, the accent rule down its left side saying nothing about any one of them; how soon a date is lives in its words and in its place in the order. [D92](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09) asks for a cue that is not colour, and here there is no colour cue for one to supplement. A test fails if any rule singles out a card by its position or its state.
+- **Not on the home page.** The home page already lists the eight soonest dates, so a band there would be a third copy of the same vocabulary.
+- **One existing assertion was narrowed, not weakened.** `tests/test_home_lists_73.py` compared the home list with every `<li>` of the Timeline's section, which now includes the band's cards. It reads the year lists instead, and was checked to still fail when either page drops or shifts a date.
+- **Alternatives considered:**
+  - falling back to the soonest few when under three qualify, which puts dates months away under a heading about the next 30 days;
+  - hiding the band below three, which hides the single most urgent date exactly when there is one;
+  - "tomorrow" and "this month", which read as claims about the reader's today and stop being true the day after the build;
+  - a colour or a weight per urgency level, which would need a second cue and would grade dates the sources do not grade;
+  - placing the band directly under the `<h2>`, which would have put a countdown on the page above the sentence naming the day it counts from.
+- **Decided by:** the maintainer gave the selection rule on 18 December 2026 and confirmed the reading of "top 5" as a cap. The design, the wording, the precision marker and the fallback are assistant defaults, confirmed by the run's orchestrator. The scope of "blockchains" above is awaiting the maintainer.
 
 ## Levels and criteria
 

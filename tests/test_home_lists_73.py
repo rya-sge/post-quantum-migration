@@ -208,9 +208,15 @@ class DatesToWatchTest(HomeLists):
                 self.assertIn(item.who, listed)
 
     def test_the_home_list_is_the_head_of_the_timelines_list(self):
-        """Both pages read `dates_to_watch`; this is what says they do, and not two lists that agree today."""
+        """Both pages read `dates_to_watch`; this is what says they do, and not two lists that agree today.
+
+        The timeline's list is its `dates-to-watch` lists, one per year, and not every `<li>` of the section: the
+        "Within 30 days" band above them (log D236) highlights some of the same dates in cards of its own, and the
+        home page shows no band. Those cards are held to the list by tests/test_watch_band_74.py.
+        """
         section = re.search(rf'<section id="{DATES_TO_WATCH_ID}">(.*?)</section>', self.timeline_page, re.S).group(1)
-        on_timeline = [words_of(LINK.search(item).group(2)) for item in ITEM.findall(section)]
+        on_timeline = [words_of(LINK.search(item).group(2))
+                       for by_year in DATES_LIST.findall(section) for item in ITEM.findall(by_year)]
         home_list = [words_of(LINK.search(item).group(2)) for item in self.dates_items()]
         self.assertEqual(home_list, on_timeline[:len(home_list)])
 

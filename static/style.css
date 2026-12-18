@@ -486,6 +486,35 @@ tbody th { font-weight: 600; min-width: 9rem; }
 .timeline-jump + h4, h3 + .timeline-jump { margin-top: 0.4rem; }
 .timeline-months .chart-item { grid-template-columns: 8.5rem minmax(0, 1fr) 2.5rem; padding: 0.1rem 0; }
 .timeline-months .chart-numbers { grid-column: 3; text-align: right; }
+/* "Within 30 days" (log D236): the few imminent blockchain dates, as cards above the full list.
+   Every card is drawn identically on purpose. How soon a date is, is carried by its words ("In 1 day", "Within 13
+   days") and by its place in the order, never by a colour or a weight, so there is no urgency cue for a reader who
+   cannot tell the colours apart to miss (D92, D227). The left rule is the same accent on every card and therefore
+   says nothing about any one of them.
+   One column on a phone, two at tablet width, three on a wide screen: 17rem is the narrowest a card reads at, with
+   a chain's name, a sentence of what happens and the precision line under it. */
+.watch-band {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.75rem;
+  margin: 0.8rem 0 1.4rem;
+  padding: 0;
+}
+.watch-band > li {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 0.25rem solid var(--link);
+  border-radius: 0.4rem;
+}
+.watch-countdown { margin: 0; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+.watch-who { margin: 0.15rem 0 0; font-weight: 600; }
+.watch-what { margin: 0.4rem 0 0; font-size: 0.95rem; }
+/* The card sits on --panel, a surface tests/test_accent_74.py already holds --muted and --link to AA on: --muted
+   reads 5.72:1 there in the light theme and 6.66:1 in the dark one, --link 5.85:1 and 9.02:1, --fg 15.13:1. */
+.watch-precision { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--muted); }
 .security-research li { margin: 0.5rem 0; }
 .lead { font-size: 1.05rem; }
 .intro-list li { margin: 0.3rem 0; }

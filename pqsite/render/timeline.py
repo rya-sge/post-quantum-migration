@@ -11,12 +11,17 @@ anchor stays. A chart of events per month since January 2025 sits between the in
 The page opens with "Dates to watch" (pq-plan73#D70), the other direction in time: every date still ahead that a
 source has set, grouped by year. `dates_to_watch` builds that list and the home page shows its first items
 (`render/home.py`), so the two cannot drift apart. Periods older than the build day's year are folded (#D27).
+
+Inside that section, "Within 30 days" highlights the few imminent blockchain dates as cards (log D236). It chooses
+from `dates_to_watch`'s own list and adds the one thing the list cannot give: how far off each date is, counted from
+the build day the section has just named (log D222). A source that set only a month, a quarter or a year counts to
+the end of its period and says so, so a period is never dressed up as a day.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from itertools import groupby
 
 from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, TIMELINE_TOPICS, Site, iso_date_fault, period_end
@@ -66,6 +71,24 @@ STANDARDS_DATES = ("algorithms/index.html", "standards-dates")
 # 16 December 2026, so it is linked and never quoted.
 IDEA_SOURCE = ("https://x.com/hosseeb/status/2133048367219691619", "a post on X by hosseeb")
 
+# --- "Within 30 days": the imminent few, highlighted above the list (log D236) --------------------
+
+# The maintainer's rule: "Within 30 days and top 5 blockchains". A date enters the band when its period ends within
+# BAND_WITHIN_DAYS days of the build day, and at most BAND_MOST of them are shown.
+BAND_WITHIN_DAYS = 30
+BAND_MOST = 5
+BAND_TITLE = f"Within {BAND_WITHIN_DAYS} days"
+BAND_ID = f"within-{BAND_WITHIN_DAYS}-days"
+
+# What counts as a blockchain date, by the page the item links. The Blockchains category's rows are blockchains, and
+# every Node upgrades row is a chain of that same category (`_scheduled_upgrades` reads its names from it), so a
+# scheduled activation is a blockchain date too. A rollup proof system, a Bitcoin layer and a standards deadline are
+# not, so they stay in the list below and never enter the band.
+BAND_PAGES = (f"{CHAINS_CATEGORY}.html", NODE_UPGRADES_PAGE)
+
+# A date the source gives to the day: `period_end` is the day itself, so the countdown counts to the event.
+DAY_PRECISION = len("2026-12-19")
+
 
 @dataclass(frozen=True)
 class DateToWatch:
@@ -73,6 +96,9 @@ class DateToWatch:
 
     A row milestone's text already opens with its date in the source's own words (log D153), so `when` stays empty
     for one; an item whose text carries no date of its own has the build write it from `when`.
+
+    `date` is that same date for every item, written or not: the band needs to know whether the source set a day or
+    only a period, and `when` cannot say, being empty exactly when the text carries the date itself (log D236).
     """
 
     period_end: str  # the last day of the date's period, which orders the list (#D51)
@@ -83,10 +109,16 @@ class DateToWatch:
     text: str  # the source's own wording, markers not yet rendered
     refs: tuple[str, ...] = ()
     when: str = ""  # the date for the build to write, when the text does not open with it
+    date: str = ""  # the source's own date, full or partial: "2026-12-19", "2026-12", "2026"
 
     @property
     def year(self) -> str:
         return self.period_end[:4]
+
+    @property
+    def to_the_day(self) -> bool:
+        """Whether the source set a day. A month, a quarter or a year gives only the end of a period."""
+        return len(self.date) == DAY_PRECISION
 
 
 def dates_to_watch(site: Site, today: date | None = None) -> list[DateToWatch]:
@@ -131,6 +163,7 @@ def _network_milestones(site: Site) -> list[DateToWatch]:
                 anchor=f"row-{entry.get('id', '')}",
                 text=str(milestone.get("text") or ""),
                 refs=tuple(milestone.get("refs") or ()),
+                date=str(milestone.get("date") or ""),
             ))
     return items
 
@@ -158,6 +191,7 @@ def _scheduled_upgrades(site: Site, milestones: list[DateToWatch]) -> list[DateT
             text=str(entry.get("enables") or ""),
             refs=tuple(entry.get("refs") or ()),
             when=str(entry.get("date") or ""),
+            date=str(entry.get("date") or ""),
         ))
     return items
 
@@ -178,6 +212,7 @@ def _standards_deadlines(site: Site) -> list[DateToWatch]:
             text=str(item.get("text") or ""),
             refs=tuple(item.get("refs") or ()),
             when=str(item.get("date") or ""),
+            date=str(item.get("date") or ""),
         ))
     return items
 
@@ -209,6 +244,78 @@ def dates_to_watch_by_year(items: list[DateToWatch], site: Site, ctx: PageContex
     return "\n".join(
         f"<h3>{esc(year)}</h3>\n" + dates_to_watch_list(list(of_that_year), site, ctx)
         for year, of_that_year in groupby(items, key=lambda item: item.year)
+    )
+
+
+def dates_to_watch_band(items: list[DateToWatch], build_day: date) -> list[DateToWatch]:
+    """The few imminent blockchain dates highlighted above the list (log D236), soonest first.
+
+    `items` is `dates_to_watch`'s own list, so the band can hold nothing the list does not: it only chooses from it.
+    A date qualifies when it links a blockchain page (BAND_PAGES) and its period ends within BAND_WITHIN_DAYS days
+    of the build day; at most BAND_MOST are kept. Returns [] when none qualifies, and the band is then not drawn.
+
+    The sort is the same one `dates_to_watch` applies, repeated here rather than assumed: the cap keeps the first
+    few, so a caller that handed the items over in another order would silently change which dates are highlighted.
+    """
+    last_day = (build_day + timedelta(days=BAND_WITHIN_DAYS)).isoformat()
+    near = [item for item in items if item.page in BAND_PAGES and item.period_end <= last_day]
+    near.sort(key=lambda item: (item.period_end, item.who, item.where))
+    return near[:BAND_MOST]
+
+
+def band_countdown(item: DateToWatch, build_day: date) -> str:
+    """How soon a date is, in days from the build day, which the band's own paragraph names (log D222, D236).
+
+    A date set to the day counts to that day ("In 3 days"); a month, quarter or year counts to the end of the period
+    the source named ("Within 13 days"), which is all such a source says.
+    """
+    days = (date.fromisoformat(item.period_end) - build_day).days
+    if item.to_the_day:
+        return "On the build day" if days == 0 else f"In {days} day{'' if days == 1 else 's'}"
+    return "By the end of the build day" if days == 0 else f"Within {days} days"
+
+
+def band_precision(item: DateToWatch) -> str:
+    """The honest marker of what the source set: a day, or a period that it gives no day inside."""
+    if item.to_the_day:
+        return f"A day the source has set: {event_date(item.date)}."
+    return f"No day is set: the source gives a period ending {event_date(item.period_end)}."
+
+
+def dates_to_watch_band_block(items: list[DateToWatch], site: Site, ctx: PageContext, build_day: date) -> str:
+    """The band: its heading, the rule it applies, and one card per date. "" when nothing qualifies."""
+    band = dates_to_watch_band(items, build_day)
+    if not band:
+        return ""
+    cards = "\n".join(_band_card(item, site, ctx, build_day) for item in band)
+    return (
+        f'<h3 id="{esc(BAND_ID)}">{esc(BAND_TITLE)}</h3>\n'
+        f"<p>Of those, the blockchain dates whose period ends within {BAND_WITHIN_DAYS} days of that same build "
+        f"day, soonest first, at most {BAND_MOST} of them. "
+        "Each says how far off it is, which the list further down does not.</p>\n"
+        f'<ol class="watch-band">\n{cards}\n</ol>'
+    )
+
+
+def _band_card(item: DateToWatch, site: Site, ctx: PageContext, build_day: date) -> str:
+    """One card: how soon, who, what happens, and what the source actually set.
+
+    Where the date belongs is named only when it is not the Blockchains category, which the band's own paragraph has
+    just said every card is. A node upgrade carries it, because "Node upgrades" says the link goes to the releases
+    page rather than to the chain's row.
+    """
+    who = f'<a href="{esc(ctx.link(item.page))}#{esc(item.anchor)}">{esc(item.who)}</a>'
+    where = ("" if item.where == CATEGORY_TITLES[CHAINS_CATEGORY]
+             else f' <span class="muted">· {esc(item.where)}</span>')
+    when = f"{event_date(item.when)}: " if item.when else ""
+    what = text_with_refs({"text": item.text, "refs": list(item.refs)}, site, ctx)
+    return (
+        "<li>\n"
+        f'<p class="watch-countdown">{esc(band_countdown(item, build_day))}</p>\n'
+        f'<p class="watch-who">{who}{where}</p>\n'
+        f'<p class="watch-what">{when}{what}</p>\n'
+        f'<p class="watch-precision">{band_precision(item)}</p>\n'
+        "</li>"
     )
 
 
@@ -282,13 +389,15 @@ def _dates_to_watch_section(site: Site, ctx: PageContext, build_day: date) -> st
         return (f'<section id="{DATES_TO_WATCH_ID}">\n<h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n'
                 f'<p class="muted">No announced date was still ahead on '
                 f'{human_date(build_day.isoformat())}, when the page was built.</p>\n' + credit + "\n</section>")
+    band = dates_to_watch_band_block(items, site, ctx, build_day)
     return (
         f'<section id="{DATES_TO_WATCH_ID}">\n<h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n'
         f"<p>The dates a source has set that were still ahead on {human_date(build_day.isoformat())}, when "
         f"the page was built: {len(items)} of them, soonest first. "
         "It holds network upgrades and migrations, and the deadlines standards bodies have set. "
         "A company's own target for its products is not here.</p>\n"
-        "<p>Each entry names who set the date and links the row or the page that gives it in full. "
+        + (f"{band}\n" if band else "")
+        + "<p>Each entry names who set the date and links the row or the page that gives it in full. "
         "A year or a quarter is kept as its source gives it, and ordered by the end of that period.</p>\n"
         f"{credit}\n"
         f"{dates_to_watch_by_year(items, site, ctx)}\n</section>"
