@@ -311,9 +311,9 @@
       "layers": {
         "status": {
           "level": "planned",
-          "text": "On 8 Dec 2026 Succinct said SP1 is moving \"towards complete post-quantum security in 2027\": its proof system is STARK-based and relies mostly on hashes, and the two places where elliptic curves appear are being upgraded with short-term solutions first [[RP-042]]. Those short-term steps are classical, not post-quantum. The Groth16 or PLONK wrapper used for on-chain verification moves from {{bn254}} to BLS12-381, which Succinct says \"provides 128 bits of classical security\" (published estimates put BLS12-381 at about 126 bits), in a pull request still open and marked a work in progress, with a trusted-setup ceremony announced for 16 Dec 2026 that builds on Filecoin’s existing ceremony [[RP-042]] [[RP-043]] [[RP-044]] [[RP-045]] [[RP-046]]. The second place is inside the proof system itself: the memory argument relies on an elliptic-curve-based hash that Succinct is \"moving to a larger curve\", and SP1’s security model assumes the discrete logarithm problem is hard on an elliptic curve over the degree-7 extension of KoalaBear, at \"at least 100 bits of security against known attacks\" [[RP-042]] [[RP-045]]. The hash-based replacement for the wrapper, VEIL (1 May 2026), is a prototype in the SP1 repository and is not integrated, and no date is published for integrating it [[RP-040]] (searched 2026-12-17)",
+          "text": "On 8 Dec 2026 Succinct said SP1 is moving \"towards complete post-quantum security in 2027\": its proof system is STARK-based and relies mostly on hashes, and the two places where elliptic curves appear are being upgraded with short-term solutions first [[RP-042]]. Those short-term steps are classical, not post-quantum. The Groth16 or PLONK wrapper used for on-chain verification moves from {{bn254}} to BLS12-381, which Succinct says \"provides 128 bits of classical security\" (published estimates put BLS12-381 at about 126 bits), in a pull request still open and marked a work in progress, with a trusted-setup ceremony announced for 16 Dec 2026 that builds on Filecoin’s existing ceremony [[RP-042]] [[RP-043]] [[RP-044]] [[RP-045]] [[RP-046]]. The second place is inside the proof system itself: the memory argument relies on an elliptic-curve-based hash that Succinct is \"moving to a larger curve\", and SP1’s security model assumes the discrete logarithm problem is hard on an elliptic curve over the degree-7 extension of KoalaBear, at \"at least 100 bits of security against known attacks\" [[RP-042]] [[RP-045]]. The hash-based replacement for the wrapper, VEIL (1 May 2026), is a prototype in the SP1 repository and is not integrated, and no date is published for integrating it [[RP-040]]. On 18 Dec 2026 Succinct published a third workstream that is not about elliptic curves: SP1\u2019s core proof system is hash-based but the hash is Poseidon2, whose \"algebraic structure \u2026 also makes it a target\", so SP1 moves to standard hashes in 2027, following Ethereum\u2019s own move off Poseidon [[RP-053]]. Succinct names VEIL and ZOOK as the hash-based alternatives for the wrap, still with no integration date, and says SP1 is \"purely hash-based without any reliance on elliptic curves\" only once the wrap, a hash-based memory argument and standard hashes throughout are all done, so removing the two curve uses is not by itself the whole path [[RP-053]] (searched 2026-12-18)",
           "short": "Succinct targets complete post-quantum security in 2027; the wrapper change under way is classical, and VEIL stays a prototype.",
-          "refs": ["RP-042", "RP-043", "RP-044", "RP-045", "RP-046", "RP-040"]
+          "refs": ["RP-042", "RP-043", "RP-044", "RP-045", "RP-046", "RP-040", "RP-053"]
         }
       },
       "schemes": [
@@ -340,7 +340,7 @@
           "refs": ["RP-001", "RP-043"]
         }
       ],
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "rollup_stage": {
         "not_listed": "2026-12-11"
       },

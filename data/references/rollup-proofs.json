@@ -466,5 +466,14 @@
     "url": "https://blog.arbitrum.io/post-quantum-roadmap-2027/",
     "kind": "official",
     "accessed": "2026-12-18"
+  },
+  {
+    "id": "RP-053",
+    "title": "\"SP1's path to purely hash-based proving\", an X article by Ron Rothblum (@ronrothblum) posted by Succinct: \"With VEIL replacing the wrap, a hash-based memory argument and standard hashes throughout, SP1 will be purely hash-based without any reliance on elliptic curves\"",
+    "publisher": "Succinct (@SuccinctLabs)",
+    "date": "2026-12-18",
+    "url": "https://x.com/SuccinctLabs/status/2133998954236776812",
+    "kind": "x",
+    "accessed": "2026-12-18"
   }
 ]
