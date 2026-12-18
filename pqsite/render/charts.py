@@ -5,13 +5,17 @@ bars beside that text are aria-hidden pictures of the same numbers. Fills come f
 attribute, log D151), with a pattern per level so that colour is never the only cue (log D92); `level_textures`
 holds those patterns, which the legend's key shows as well. The Algorithms size chart (`algorithms.py`) keeps its
 own markup.
+
+A stacked chart's segment may name a filter group (`Segment.group`, log D241). Its number and word are then wrapped
+in a `chart-count` span carrying that group, and `site.js` turns the span into a button over the page's table. The
+words read the same without the script, so the figure never shows a control a reader cannot use.
 """
 
 from __future__ import annotations
 
 import hashlib
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import Callable
 
@@ -47,6 +51,11 @@ class Segment:
     level: str  # a LEGEND level key, "not-recorded", or "count" (the single-colour bar)
     value: int
     word: str  # what the value counts, shown after it: "3 Production"
+    # The filter group this segment's rows form, when the page has a table to filter (log D241). It is kept out of
+    # the repr on purpose: `_pattern_prefix` hashes the repr to name this chart's patterns, and the group changes
+    # none of them. Putting it in would have renamed the patterns of every chart on the site, including the ones that
+    # offer no filter at all.
+    group: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
@@ -209,9 +218,19 @@ def _single_numbers(bar: Bar, unit: str) -> str:
 
 
 def _stacked_numbers(bar: Bar, total_label: str) -> str:
-    parts = ", ".join(f"{_count(segment.value)} {segment.word}" for segment in _in_level_order(bar))
-    total = _counted(_total(bar), total_label)
-    return esc(f"{total}: {parts}" if parts else total)
+    parts = ", ".join(_segment_count(segment) for segment in _in_level_order(bar))
+    total = esc(_counted(_total(bar), total_label))
+    return f"{total}: {parts}" if parts else total
+
+
+def _segment_count(segment: Segment) -> str:
+    """One segment's number and word. A segment that names a filter group carries it, so the script can make this
+    text a control over the page's table (log D241); the text itself reads the same without the script, which is why
+    the group goes on a span of plain words rather than on a button the build would have to hide."""
+    words = esc(f"{_count(segment.value)} {segment.word}")
+    if not segment.group:
+        return words
+    return f'<span class="chart-count" data-filter="{esc(segment.group)}">{words}</span>'
 
 
 # --- inside: the dated strip -----------------------------------------------------------------------------------

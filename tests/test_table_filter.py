@@ -9,10 +9,12 @@ import unittest
 from pathlib import Path
 
 from pqsite import sitedata
+from pqsite.render import category
 from tests.test_checks_v2 import built_site
 
 REPO_DIR = Path(__file__).resolve().parent.parent
 ROW = re.compile(r'<tr id="row-([a-z0-9-]+)"(?: data-groups="([a-z0-9 -]*)")?>')
+SEGMENT = re.compile(r'<span class="chart-count" data-filter="([a-z0-9-]+)">([\d,]+) ([^<]+)</span>')
 
 
 class TableFilterTest(unittest.TestCase):
@@ -78,6 +80,100 @@ class TableFilterTest(unittest.TestCase):
         self.assertIn("setUpFilters();", script)
         self.assertIn('"#show-"', script)
         self.assertNotRegex(script, r"localStorage|sessionStorage|document\.cookie")
+
+
+class LevelSegmentFilterTest(unittest.TestCase):
+    """The overview chart's numbers filter the table under it (log D241). The point of the computed groups is that
+    one function gives both the segment and the rows their group, so a segment can never offer a count the table
+    cannot show; these tests hold the two sides to the same number."""
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            built_site(out_dir)
+            cls.chains = (out_dir / "chains.html").read_text(encoding="utf-8")
+            cls.hsm = (out_dir / "hsm-kms.html").read_text(encoding="utf-8")
+            cls.home = (out_dir / "index.html").read_text(encoding="utf-8")
+        table = cls.chains[cls.chains.index('<table class="status-table"'):]
+        cls.groups = {row: set((groups or "").split()) for row, groups in ROW.findall(table)}
+        figure = cls.chains[cls.chains.index('<figure class="overview"'):cls.chains.index('<table class="status-table"')]
+        cls.segments = SEGMENT.findall(figure)
+
+    def members(self, group: str) -> set[str]:
+        return {row for row, groups in self.groups.items() if group in groups}
+
+    def test_the_figure_names_the_table_its_segments_filter(self):
+        self.assertIn('<figure class="overview" data-filter-table="table-chains">', self.chains)
+
+    def test_every_layer_and_level_of_the_page_has_a_segment(self):
+        self.assertEqual(
+            [group for group, _, _ in self.segments],
+            [f"level-{layer}-{level}" for layer in ("accounts", "consensus") for level in sitedata.LEGEND
+             if self.members(f"level-{layer}-{level}")],
+        )
+
+    def test_each_segment_states_the_number_of_rows_its_group_holds(self):
+        self.assertEqual(len(self.segments), 14)
+        for group, count, word in self.segments:
+            self.assertEqual(int(count.replace(",", "")), len(self.members(group)), group)
+            level = group.rsplit("-", 1)[0].replace("level-accounts-", "").replace("level-consensus-", "")
+            self.assertEqual(word, sitedata.LEGEND[group.split("-", 2)[2]].word, group)
+            self.assertNotEqual(level, "")
+
+    def test_a_layer_s_segments_account_for_every_row_that_has_a_level_there(self):
+        for layer in ("accounts", "consensus"):
+            in_layer = [group for group, _, _ in self.segments if group.startswith(f"level-{layer}-")]
+            counted = set().union(*(self.members(group) for group in in_layer))
+            self.assertEqual(len(counted), sum(len(self.members(group)) for group in in_layer), layer)
+            self.assertEqual(counted, {row for row in self.groups if any(group in self.groups[row] for group in in_layer)})
+
+    def test_the_build_writes_plain_words_so_the_page_reads_without_the_script(self):
+        """The number is a span of words, never a button the build would have to hide: without the script the reader
+        keeps the sentence and meets no control that does nothing (log D212, D241)."""
+        self.assertNotRegex(self.chains, r"<button[^>]*class=\"chart-count\"")
+        self.assertIn('<span class="chart-count" data-filter="level-accounts-production">7 In production</span>',
+                      self.chains)
+
+    def test_the_script_turns_a_segment_into_a_button_over_the_same_table(self):
+        script = (REPO_DIR / "static" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("chartButtons(tableId)", script)
+        self.assertIn("span.chart-count[data-filter]", script)
+        self.assertIn('button.textContent = span.textContent;', script)  # the words are the label, never the colour
+
+    def test_the_caption_says_a_row_appears_once_per_layer(self):
+        """So nobody adds the two bars together and reads 180 rows."""
+        self.assertIn(category.OVERVIEW_PER_LAYER, self.chains)
+        self.assertRegex(self.chains, r"Rows per level in each layer of Blockchains — a row appears once per layer")
+
+    def test_a_page_whose_table_has_no_filter_bar_still_gets_its_segments(self):
+        """The computed groups do not depend on a category declaring `filters`; the chart carries them everywhere."""
+        self.assertIn("table-filter", self.chains)
+        self.assertNotIn("table-filter", self.hsm)
+        self.assertIn('data-filter="level-', self.hsm)
+
+    def test_the_rows_with_no_cell_for_a_layer_name_no_group(self):
+        """The "not recorded" segment counts rows that hold no level there, so there is nothing to filter on."""
+        self.assertNotIn('data-filter="level-accounts-"', self.chains)
+        self.assertNotIn('data-filter="level-consensus-"', self.chains)
+        self.assertNotRegex(self.chains, r'class="chart-count" data-filter="[^"]*not-recorded')
+
+    def test_level_group_is_the_one_place_a_group_name_is_made(self):
+        self.assertEqual(category.level_group("accounts", "production"), "level-accounts-production")
+
+    def test_the_home_chart_offers_no_segment_control(self):
+        """The control belongs on a category page, where the table it filters is (log D241). The home chart's bars
+        already link to their category, and the hero's buttons answer "where do I start"; a third kind of control on
+        that screen would compete with both. Raised by `dates-seat` and scoped here rather than left to chance."""
+        self.assertNotIn("chart-count", self.home)
+        self.assertNotRegex(self.home, r"<figure[^>]*data-filter-table")
+        self.assertNotIn('class="table-filter"', self.home)
+        self.assertIn('<figure class="chart chart-stacked">', self.home)  # the chart itself is still there
+        self.assertIn("Entries per status, by category", self.home)
+
+    def test_the_nineteen_category_pages_are_the_ones_that_get_it(self):
+        """Nineteen, not twenty-two: `data/categories/*.json` holds nineteen files. Counted, not quoted."""
+        self.assertEqual(len(list((REPO_DIR / "data" / "categories").glob("*.json"))), 19)
 
 
 if __name__ == "__main__":

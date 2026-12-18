@@ -2,8 +2,9 @@
  * sorting, group filters and the "Filter rows" box on status tables (pq-readability-hw-staking#D12).
  * It makes no network request, stores nothing, and writes text and attributes only.
  * It reads the data-search-name, data-search-aliases, data-search-text, data-search-type, data-sort, data-filter,
- * data-groups, data-filter-text (on a row's heading or a list item), data-filter-list, data-filter-item and
- * data-filter-noun attributes the build writes, and the words typed in a box; of page text it reads only the search
+ * data-groups, data-filter-text (on a row's heading or a list item), data-filter-list, data-filter-item,
+ * data-filter-noun and data-filter-table (on the overview figure, whose segments filter that table, log D241)
+ * attributes the build writes, and the words typed in a box; of page text it reads only the search
  * list's own items, to mark the matched letters in the name and snippet it shows (pq-plan73#D65). A marked list, such
  * as the Glossary, gets the same "Filter" box (pq-plan73#D37). The header's menus are native <details> and the phone
  * drawer is a native popover (log D212): they open and close without this script, which adds only the keyboard
@@ -634,12 +635,35 @@
     view.counts.forEach(function (count) { count.textContent = shown + " of " + view.items.length + " " + view.noun; });
   }
 
+  /* A chart segment's number, written by the build as a span of plain words, becomes a button over the same table
+   * (log D241). The words are the button's label, so the control never depends on the segment's colour, and a reader
+   * without this script keeps the words as text with no control to miss.
+   * This runs from setUpFilters, so a segment becomes a control only on a page whose table has a filter bar: the
+   * bar's "All" is the way back, and a chart control with no way back would strand the reader in a filtered view. */
+  function chartButtons(tableId) {
+    var figure = document.querySelector("figure[data-filter-table='" + tableId + "']");
+    if (!figure) { return []; }
+    return Array.prototype.slice.call(figure.querySelectorAll("span.chart-count[data-filter]")).map(function (span) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "chart-count";
+      button.setAttribute("data-filter", span.getAttribute("data-filter"));
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-controls", tableId);
+      button.textContent = span.textContent;
+      span.parentNode.replaceChild(button, span);
+      return button;
+    });
+  }
+
   function setUpFilters() {
     Array.prototype.forEach.call(document.querySelectorAll("div.table-filter[data-filter-table]"), function (bar) {
-      var table = document.getElementById(bar.getAttribute("data-filter-table"));
+      var tableId = bar.getAttribute("data-filter-table");
+      var table = document.getElementById(tableId);
       if (!table || !table.tBodies[0]) { return; }
       var view = tableView(table);
-      var buttons = Array.prototype.slice.call(bar.querySelectorAll("button[data-filter]"));
+      var buttons = Array.prototype.slice.call(bar.querySelectorAll("button[data-filter]"))
+        .concat(chartButtons(tableId));
       view.counts.push(bar.querySelector(".table-filter-count"));
 
       function show(group, keepAddress) {

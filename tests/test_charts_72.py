@@ -32,7 +32,7 @@ LEVEL_BY_SORT = {str(position): level for position, level in enumerate(LEGEND, s
 CHART_ITEM = re.compile(
     r'<li class="chart-item"><span class="chart-item-label">(?P<label>.*?)</span>'
     r'(?P<svg><svg class="chart-track".*?</svg>)'
-    r'<span class="chart-numbers">(?P<numbers>[^<]*)(?: <span class="chart-note">\((?P<note>[^<]*)\)</span>)?</span></li>'
+    r'<span class="chart-numbers">(?P<numbers>.*?)(?: <span class="chart-note">\((?P<note>[^<]*)\)</span>)?</span></li>'
 )
 SVG_SEGMENT = re.compile(r'<rect class="chart-seg lvl-(?P<level>[\w-]+)" x="(?P<x>[\d.]+)%" width="(?P<width>[\d.]+)%"')
 COUNTED_PART = re.compile(r"(\d+) ([^,]+)")
@@ -50,7 +50,7 @@ def chart_items(figure_html: str) -> list[dict]:
     for match in CHART_ITEM.finditer(figure_html):
         segments = [(seg["level"], float(seg["x"]), float(seg["width"])) for seg in SVG_SEGMENT.finditer(match["svg"])]
         items.append({"label": html.unescape(re.sub(r"<[^>]+>", "", match["label"])), "segments": segments,
-                      "numbers": html.unescape(match["numbers"]), "note": match["note"]})
+                      "numbers": html.unescape(re.sub(r"<[^>]+>", "", match["numbers"])), "note": match["note"]})
     return items
 
 
@@ -62,7 +62,7 @@ def stacked_parts(numbers: str) -> tuple[int, list[tuple[int, str]]]:
 
 
 def overview_html(page_html: str) -> str:
-    start = page_html.index('<figure class="overview">')
+    start = page_html.index('<figure class="overview"')
     end = page_html.index("</ul></figure>", start)  # the stacked chart's end; the top-chains figure follows
     return page_html[start:end + len("</ul></figure>")]
 
@@ -259,13 +259,13 @@ class CategoryOverviewTest(unittest.TestCase):
         self.assertEqual(len(CATEGORY_TITLES), CATEGORY_PAGES)
         for category_id in CATEGORY_TITLES:
             with self.subTest(category=category_id):
-                self.assertEqual(self.pages[f"{category_id}.html"].count('<figure class="overview">'), 1)
+                self.assertEqual(self.pages[f"{category_id}.html"].count('<figure class="overview"'), 1)
 
     def test_the_overview_sits_after_the_level_summary_and_before_the_filters_and_the_table(self):
         for category_id in CATEGORY_TITLES:
             with self.subTest(category=category_id):
                 page_html = self.pages[f"{category_id}.html"]
-                overview_at = page_html.index('<figure class="overview">')
+                overview_at = page_html.index('<figure class="overview"')
                 self.assertLess(page_html.index('<div class="level-summary">'), overview_at)
                 after = [page_html.index(marker) for marker in
                          ('<div class="table-filter"', '<div class="row-filter"', '<table class="status-table"')
@@ -382,7 +382,7 @@ class BlockchainsWithoutRanksTest(unittest.TestCase):
         page_html = self.pages["chains.html"]
         self.assertNotIn("top-chains", page_html)
         self.assertNotIn("CoinMarketCap", page_html)
-        self.assertEqual(page_html.count('<figure class="overview">'), 1)
+        self.assertEqual(page_html.count('<figure class="overview"'), 1)
 
     def test_every_category_page_renders(self):
         self.assertEqual(set(self.pages), {f"{category_id}.html" for category_id in CATEGORY_TITLES})

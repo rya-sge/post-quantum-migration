@@ -117,7 +117,12 @@ def _category_rows(category_id: str, site: Site) -> list[CountedRow]:
 
 def _overview_chart(site: Site, ctx: PageContext) -> str:
     """One stacked bar per table row, its entries per level, the numbers in text as the table gives them
-    (pq-readability-nav#D10)."""
+    (pq-readability-nav#D10).
+
+    Its segments name no filter group, deliberately: the segment-to-filter control of log D241 belongs on a category
+    page, where the table it would filter is. Here each bar already carries an `href` to its category, and the hero's
+    two buttons answer "where do I start", so a third kind of control on this screen would compete with both. A
+    `Segment(..., group=...)` in this function would be a mistake; `tests/test_table_filter.py` guards against one."""
     bars = [
         Bar(label=row.label, href=ctx.link(f"{row.category_id}.html"),
             segments=[Segment(level, row.counts[level], LEGEND[level].word) for level in LEGEND]

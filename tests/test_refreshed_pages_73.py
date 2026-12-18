@@ -40,7 +40,8 @@ NOT_STATED = "not stated"
 # US12 names this category; the same shape elsewhere is reported, not asserted, because the story does not ask it.
 CATEGORY_US12_NAMES = "bridges"
 
-ROW = re.compile(r'<tr id="row-([^"]+)">(.*?)</tr>', re.S)
+# A row carries data-groups once a category computes its level groups (log D241), so the tag is not bare.
+ROW = re.compile(r'<tr id="row-([^"]+)"[^>]*>(.*?)</tr>', re.S)
 TODAY_CELL = re.compile(r'<td data-label="' + TODAY_HEADING + r'">(.*?)</td>', re.S)
 DATED_SEARCH = re.compile(r"\(searched \d{4}-\d{2}-\d{2}\)")
 TAGS = re.compile(r"<[^>]+>")
