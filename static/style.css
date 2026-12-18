@@ -760,6 +760,14 @@ figure.chart figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; max-width: 4
 .chart-track { display: block; width: 100%; height: 0.85rem; }
 .chart-numbers { grid-column: 2; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .chart-note { color: var(--muted); }
+/* A segment's number as a control over the table (log D241). It is a button the script makes, styled as the inline
+ * link it reads as; the words are its label, so it never relies on the segment's colour. The padding gives it a
+ * tappable box, and the line-height below keeps two controls on wrapped lines from overlapping: measured at 390 px,
+ * a control is 27 px tall against a 33 px line box, leaving a 4.5 px gap; without this the hit areas met. */
+.chart-numbers:has(button.chart-count) { line-height: 2.4; }
+button.chart-count { font: inherit; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--link, currentColor); background: none; border: 0; border-radius: 0.2rem; padding: 0.35rem 0.25rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
+button.chart-count[aria-pressed="true"] { background: var(--fg); color: var(--bg); text-decoration: none; }
+button.chart-count:focus-visible { outline: 3px solid var(--link, currentColor); outline-offset: 1px; }
 .chart-seg { stroke: var(--muted); stroke-width: 1px; }
 .chart-seg.lvl-production { fill: var(--production-bg); } .chart-mark.lvl-production { fill: var(--production-fg); }
 .chart-seg.lvl-live { fill: var(--live-bg); } .chart-mark.lvl-live { fill: var(--live-fg); }

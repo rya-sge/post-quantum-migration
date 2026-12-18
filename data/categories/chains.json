@@ -926,16 +926,26 @@
           ]
         },
         {
-          "text": "Solana says post-quantum signing already powers swaps, transfers and app upgrades on devnet, and links one devnet transaction as \"PQ DeFi\" [[CH-860]]. That signing is checked by application programs; native post-quantum transaction signers are only proposed, in [[std:simd-0759]] [[CH-862]]",
+          "text": "Update of 18 Dec 2026 (on X): Anza says post-quantum transactions are live on edgenet, a new public test cluster running Agave, where a v2 transaction signed by an {{ml-dsa|ML-DSA-44}} key needs no Ed25519 fee payer [[CH-996]]. That is the native signer of [[std:simd-0759]] rather than signing checked by an application program, and it delivers the public cluster Solana Developers promised on 16 Dec [[CH-905]]. The cluster's own page gives it a seven-day time to live from 17 Dec, its own genesis hash, and nodes running a developer's fork of Agave rather than a release, so the feature is on neither mainnet, devnet nor testnet [[CH-997]]",
           "refs": [
-            "CH-860",
-            "CH-862"
+            "CH-996",
+            "CH-905",
+            "CH-997"
           ]
         },
         {
-          "text": "[[std:simd-0759]] (Idea, open pull request): today even a wallet that checks post-quantum signatures in a program needs an Ed25519 fee payer. A quantum attacker could drain or brick that fee payer and grief its buffers, leaving the wallet's assets safe but frozen [[CH-862]]",
+          "text": "Solana says post-quantum signing already powers swaps, transfers and app upgrades on devnet, and links one devnet transaction as \"PQ DeFi\" [[CH-860]]. That signing is checked by application programs; native post-quantum transaction signers are proposed in [[std:simd-0759]] and run on the edgenet test cluster, not on mainnet [[CH-862]] [[CH-996]]",
           "refs": [
-            "CH-862"
+            "CH-860",
+            "CH-862",
+            "CH-996"
+          ]
+        },
+        {
+          "text": "[[std:simd-0759]] (status Idea; the proposal was merged into the proposals directory on 18 Dec 2026 and still has no feature key assigned [[CH-998]]): on mainnet even a wallet that checks post-quantum signatures in a program needs an Ed25519 fee payer. A quantum attacker could drain or brick that fee payer and grief its buffers, leaving the wallet's assets safe but frozen [[CH-862]]",
+          "refs": [
+            "CH-862",
+            "CH-998"
           ]
         },
         {
@@ -1020,7 +1030,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-17"
+      "as_of": "2026-12-18"
     },
     {
       "id": "sui",

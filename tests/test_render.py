@@ -137,11 +137,11 @@ class StatusBadgeTest(unittest.TestCase):
 
 class TodayCellTest(RenderCase):
     def test_empty_today_reads_not_stated(self):
-        row = re.search(r'<tr id="row-[^"]*"><th scope="row"[^>]*><a href="https://beta.example/".*?</tr>', self.chains_page()).group(0)
+        row = re.search(r'<tr id="row-[^"]*"[^>]*><th scope="row"[^>]*><a href="https://beta.example/".*?</tr>', self.chains_page()).group(0)
         self.assertIn('<span class="muted">not stated</span>', row)
 
     def test_filled_today_links_the_algorithm(self):
-        row = re.search(r'<tr id="row-[^"]*"><th scope="row"[^>]*><a href="https://alpha.example/".*?</tr>', self.chains_page()).group(0)
+        row = re.search(r'<tr id="row-[^"]*"[^>]*><th scope="row"[^>]*><a href="https://alpha.example/".*?</tr>', self.chains_page()).group(0)
         self.assertIn('href="algorithms/ecdsa-secp256k1.html"', row)
         self.assertNotIn("not stated", row)
 

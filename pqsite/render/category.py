@@ -149,22 +149,33 @@ OVERVIEW_NOT_COUNTED = "not counted in the level"  # a SECONDARY_LAYERS bar's no
 TOP_CHAINS_SHOWN = 10
 
 
+OVERVIEW_PER_LAYER = "a row appears once per layer"  # so nobody adds the bars together (log D241)
+
+
 def overview(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> str:
     """The category at a glance, between the summary line and the filter bar (pq-readability-nav#D11, #D12, #D13):
     a bar per layer of its rows per level, as the table counts them, and, on the ranked chains page, the ten
-    best-ranked chains with their accounts and consensus levels. The summary line stays its text equivalent (log D148)."""
+    best-ranked chains with their accounts and consensus levels. The summary line stays its text equivalent (log D148).
+
+    The figure names the table its segments filter, so `site.js` can wire the two together (log D241)."""
     bars = [_layer_bar(rows, layer) for layer in category.get("layers", [])]
-    chart = charts.stacked_chart(f"Rows per level in each layer of {category.get('title', '')}", bars, "rows")
+    caption = f"Rows per level in each layer of {category.get('title', '')} — {OVERVIEW_PER_LAYER}"
+    chart = charts.stacked_chart(caption, bars, "rows")
     if not chart:
         return ""
-    return f'<figure class="overview">{chart}{_top_chains(rows, _market_rank(category.get("id", ""), site))}</figure>'
+    table = f'table-{esc(category.get("id", ""))}'
+    return (f'<figure class="overview" data-filter-table="{table}">'
+            f'{chart}{_top_chains(rows, _market_rank(category.get("id", ""), site))}</figure>')
 
 
 def _layer_bar(rows: list[dict], layer: str) -> charts.Bar:
-    """One layer's bar: a segment per level present, then the rows with no cell for this layer."""
+    """One layer's bar: a segment per level present, then the rows with no cell for this layer. Each level's segment
+    names its filter group, so the script can make the segment's number a control over the table (log D241); the
+    "not recorded" segment names none, because those rows carry no level to filter on."""
     counts = _layer_level_counts(rows, layer)
     not_recorded = len(rows) - sum(count for _, count in counts)
-    segments = [charts.Segment(level, count, LEGEND[level].word) for level, count in counts]
+    segments = [charts.Segment(level, count, LEGEND[level].word, group=level_group(layer, level))
+                for level, count in counts]
     if not_recorded:
         segments.append(charts.Segment("not-recorded", not_recorded, "not recorded"))
     return charts.Bar(label=_layer_label(layer), segments=segments,
@@ -229,7 +240,8 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     head += _sortable_heading("Next milestone")
     if show_stage:
         head += _sortable_heading(STAGE_HEADING)
-    groups = {entry.get("id", ""): _filter_groups(entry, category.get("filters", []), market_rank, site) for entry in entries}
+    groups = {entry.get("id", ""): _filter_groups(entry, category.get("filters", []), market_rank, site, layers)
+              for entry in entries}
     rows = "\n".join(
         _status_row(entry, layers, show_today, market_rank, site, ctx, show_stage, groups[entry.get("id", "")]) for entry in entries
     )
@@ -288,7 +300,14 @@ def _in_market_top10(rank: int | None) -> bool:
     return rank is not None and rank <= 10
 
 
-def _filter_groups(entry: dict, filters: list[str], market_rank: MarketRank | None, site: Site) -> list[str]:
+def level_group(layer: str, level: str) -> str:
+    """The filter group of one level of one layer (log D241). The overview chart's segments and the table's rows both
+    name their groups through this function, so a segment can never offer a group the rows do not carry."""
+    return f"level-{layer}-{level}"
+
+
+def _filter_groups(entry: dict, filters: list[str], market_rank: MarketRank | None, site: Site,
+                   layers_shown: list[str]) -> list[str]:
     layers = entry.get("layers") or {}
     kind = entry.get("kind") or ""
     consensus = layers.get("consensus") or {}
@@ -300,7 +319,12 @@ def _filter_groups(entry: dict, filters: list[str], market_rank: MarketRank | No
         "pow": lambda: consensus.get("level") == "na" and "proof-of-work" in consensus.get("text", ""),
         "top10": lambda: _in_market_top10(rank),
     }
-    return [filter_id for filter_id in filters if tests[filter_id]()]
+    named = [filter_id for filter_id in filters if tests[filter_id]()]
+    # The computed groups: one per layer the page shows, for the level this row holds there. `pq-production` stays a
+    # named button of its own (the person's request, 2026-12-13); it is now one of these groups as well.
+    levels = [level_group(layer, (layers.get(layer) or {}).get("level", ""))
+              for layer in layers_shown if (layers.get(layer) or {}).get("level")]
+    return named + levels
 
 
 def _filter_bar(category_id: str, filters: list[str], groups: dict[str, list[str]], total: int) -> str:
