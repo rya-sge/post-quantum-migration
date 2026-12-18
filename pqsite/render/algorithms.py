@@ -211,13 +211,18 @@ def kem_key_ratio(public_key: object) -> str:
 
 
 # --- size charts (pq-readability-hw-staking#D51–D54) -----------------------------------------------
-# One figure per chart: HTML rows (label, kind, bar, value), each bar an inline SVG of 600 user units for the chart's
-# largest value, to linear scale. No script, no `style`: theme colours come from classes in style.css, and each kind
-# also has its own fill pattern, defined once per page (never colour alone, log D92, D14).
+# One figure per chart: HTML rows (label, kind, bar, value), each bar an inline SVG whose rectangle is a percentage
+# of the row, to linear scale against the chart's largest value. No script, no `style`: theme colours come from
+# classes in style.css, and each kind also has its own fill pattern, defined once per page (never colour alone,
+# log D92, D14).
+#
+# The bar SVG has no viewBox, so its units stay CSS pixels and a pattern tile is the same size on every screen
+# (log D224). With one, the tile was scaled with the row: the hybrid bar's white stripe measured 1.5 px at a
+# 768 px window and 4.9 px at 1440 px, which left the kind's non-colour cue to the width of the browser.
 
-CHART_WIDTH = 600  # user units of each bar's viewBox for the chart's largest value (#D52, #D53)
-CHART_BAR_HEIGHT = 12
-CHART_MIN_BAR = 2  # a bar too short to see is drawn this wide (#D52)
+CHART_WIDTH = 100  # the chart's largest value fills the row (#D52, #D53), as a percentage
+CHART_BAR_HEIGHT = 12  # pixels, and the height of a pattern tile, so one tile covers a bar exactly
+CHART_MIN_BAR = round(2 * CHART_WIDTH / 600, 4)  # a bar too short to see keeps the width it had in user units (#D52)
 CHART_KINDS = ("classical", "post-quantum", "hybrid")
 
 
@@ -285,8 +290,9 @@ def _is_size(value: object) -> bool:
 
 
 def bar_width(value: int, largest: int) -> float:
-    """A bar's width in user units: to linear scale against the chart's largest value, at least CHART_MIN_BAR."""
-    return max(CHART_MIN_BAR, round(value * CHART_WIDTH / largest, 2))
+    """A bar's width as a percentage of the row: to linear scale against the chart's largest value, at least
+    CHART_MIN_BAR."""
+    return max(CHART_MIN_BAR, round(value * CHART_WIDTH / largest, 4))
 
 
 def _size_chart(chart: SizeChart, bars: list[ChartBar]) -> str:
@@ -316,8 +322,8 @@ def _chart_row(bar: ChartBar, largest: int, with_ratio: bool) -> str:
     kind = bar.kind if bar.kind in CHART_KINDS else "post-quantum"
     width = bar_width(bar.value, largest)
     svg = (
-        f'<svg class="chart-bar" viewBox="0 0 {CHART_WIDTH} {CHART_BAR_HEIGHT}" preserveAspectRatio="none" '
-        f'aria-hidden="true" focusable="false"><rect width="{width:g}" height="{CHART_BAR_HEIGHT}" '
+        f'<svg class="chart-bar" aria-hidden="true" focusable="false">'
+        f'<rect width="{width:g}%" height="100%" '
         f'fill="url(#fill-pattern-{kind})" data-bytes="{bar.value}"/></svg>'
     )
     ratio = f" {esc(bar.ratio)}" if with_ratio and bar.ratio else ""

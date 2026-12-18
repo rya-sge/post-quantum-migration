@@ -200,6 +200,7 @@ Each entry says who decided:
   - [D225 — On a phone a panel is part of the menu, not a card over it (2026-12-18)](#d225--on-a-phone-a-panel-is-part-of-the-menu-not-a-card-over-it-2026-12-18)
   - [D218 — Four parts of the mega-menu mockup are not built (2026-12-17)](#d218--four-parts-of-the-mega-menu-mockup-are-not-built-2026-12-17)
   - [D223 — The Standards dates strip is a chart with an axis, and no mark is ever hidden (2026-12-18)](#d223--the-standards-dates-strip-is-a-chart-with-an-axis-and-no-mark-is-ever-hidden-2026-12-18)
+  - [D224 — A size-chart bar is a share of its row, not a drawing scaled to fit it (2026-12-18)](#d224--a-size-chart-bar-is-a-share-of-its-row-not-a-drawing-scaled-to-fit-it-2026-12-18)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1691,6 +1692,15 @@ Each entry says who decided:
 - **A guard that passed for the wrong reason, found by trying to break it.** Thirteen deliberate breakages of the renderer were run against the new tests before the tests were trusted; each failed the test meant to catch it. One of them exposed a real fault of this change: a 200-year span drew nine year labels against a stated limit of eight, because both ends of a span are labelled and the step rule counted only the steps. The test had passed solely because the "today" label happened to suppress one of the nine. It now puts today outside each span it measures, so nothing can flatter the count.
 - **Alternatives considered:** removing the strip, which the review offered and the maintainer refused, because the dates are worth a picture; collapsing a colliding pair into one mark labelled "×2", refused because it hides a milestone that the numbers can distinguish for free; and keeping the `viewBox` and only nudging the marks apart, refused because it leaves the distortion and would move a mark away from its date.
 - **Decided by:** the maintainer's ruling on the review finding, of 18 December 2026 — fix it, do not remove it. The row-stacking rule, the numbering and the caption wording are assistant defaults, awaiting the maintainer's confirmation.
+
+### D224 — A size-chart bar is a share of its row, not a drawing scaled to fit it (2026-12-18)
+
+- **Decision:** the Algorithms size-chart bars are drawn with no `viewBox`: each bar's rectangle is a percentage of its row and its fill pattern is measured in CSS pixels, so a pattern tile is 8×12 px on every screen. The stylesheet gives a bar the height of exactly one tile, and a test holds the two figures in step.
+- **Why:** with a `viewBox` of 600 user units and `preserveAspectRatio="none"`, the fill pattern was scaled with the row. Measured in a browser, the white stripe that marks a hybrid bar was 1.5 px wide at a 768 px window and 4.9 px at 1440 px, and the tile was squeezed to under half its intended aspect. The pattern is there so that colour is never the only cue ([D92](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)); at 1.5 px it had stopped being one on the window sizes most readers use.
+- **What did not change:** each bar's share of its row, which is what the chart says. It is 16.8% for the measured hybrid bar before and after, at every width.
+- **Alternatives considered:** keeping the `viewBox` and enlarging the pattern to survive the squeeze, refused because the tile would then be wrong at the other end of the range; and leaving it, refused because the review that found the strip's distortion found this one on the same page.
+- **An accessibility defect nobody had reported, found by chasing an unrelated distortion.** The instruction was to fix the aspect ratio on a second dated strip. There is no second strip — `dated_strip` has one caller — and following that to its end found the 60 size-chart bars instead, where the measurement showed a D92 cue that had stopped working at the window sizes most readers use. It was not in any review, and it would not have been looked for.
+- **Decided by:** the orchestrator's instruction of 18 December 2026 to fix the aspect ratio on both figures of the page, and the orchestrator's confirmation once the second figure turned out to be the size chart rather than a strip. An assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 

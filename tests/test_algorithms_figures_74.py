@@ -1,6 +1,8 @@
-"""The two figures of the Algorithms page are readable at every screen width (log D223).
+"""The two figures of the Algorithms page are readable at every screen width (log D223, log D224).
 
 The dated strip: an axis to read a mark against, one visible mark per item, and no mark hidden under another.
+The size charts: a fill pattern that keeps its size, so the stripe telling one kind from another is not left to
+the width of the browser.
 
 The maintainer's report: ten standards milestones drew nine marks, because two dates eight days apart landed on the
 same pixel and one was drawn over the other. Nothing said so. These tests measure the markup the way a browser
@@ -21,6 +23,10 @@ from pqsite import sitedata
 from pqsite.render import algorithms, charts
 from pqsite.render.base import PageContext
 
+SIZE_BAR = re.compile(r'<svg class="chart-bar"([^>]*)><rect width="([\d.]+)%" height="(100%)"[^>]*'
+                      r'fill="url\(#fill-pattern-([a-z-]+)\)"')
+PATTERN = re.compile(r'<pattern id="fill-pattern-([a-z-]+)" width="(\d+)" height="(\d+)" '
+                     r'patternUnits="(\w+)"')
 
 # The strip's width in CSS pixels on a 390 px screen, and the least space two marks of one row may leave between
 # their centres there. A two-digit number under a mark is about 12 px wide, so marks closer than this read as one.
@@ -254,3 +260,44 @@ def site_items() -> tuple[tuple[str, str, str], ...]:
 if __name__ == "__main__":
     unittest.main()
 
+
+class SizeChartBarsAreNotStretchedTest(unittest.TestCase):
+    """A bar drawn in a viewBox scaled its fill pattern with the row: the hybrid bar's stripe measured 1.5 px at a
+    768 px window and 4.9 px at 1440 px, so what told a hybrid bar from a post-quantum one was the browser's width
+    (log D224). The bars are percentages of the row now, in pixels that nothing scales."""
+
+    def setUp(self):
+        self.site = sitedata.load("data", "content", rank_file="no-rank-file.json")
+        self.page = "\n".join(algorithms.render(self.site).values())
+        self.bars = SIZE_BAR.findall(self.page)
+
+    def test_the_page_draws_its_size_bars(self):
+        self.assertGreaterEqual(len(self.bars), 20)
+
+    def test_no_bar_carries_a_view_box_or_is_told_to_ignore_the_aspect_ratio(self):
+        for attributes, width, _, kind in self.bars:
+            with self.subTest(kind=kind, width=width):
+                self.assertNotIn("viewBox", attributes)
+                self.assertNotIn("preserveAspectRatio", attributes)
+
+    def test_a_bar_is_a_share_of_its_row_and_fills_its_height(self):
+        for _, width, height, kind in self.bars:
+            with self.subTest(kind=kind):
+                self.assertEqual(height, "100%")
+                self.assertGreater(float(width), 0)
+                self.assertLessEqual(float(width), 100)
+        self.assertIn("100", [width for _, width, _, _ in self.bars])
+
+    def test_a_pattern_tile_is_measured_in_the_pixels_the_bar_is_drawn_in(self):
+        patterns = PATTERN.findall(self.page)
+        self.assertEqual({kind for _, _, _, kind in self.bars}, {kind for kind, _, _, _ in patterns})
+        for kind, width, height, units in patterns:
+            with self.subTest(kind=kind):
+                self.assertEqual(units, "userSpaceOnUse")
+                self.assertEqual((int(width), int(height)), (8, algorithms.CHART_BAR_HEIGHT))
+
+    def test_the_style_sheet_gives_a_bar_the_height_of_one_tile(self):
+        """A bar taller than its tile repeats a band of it; the two are kept in step on purpose."""
+        css = (ROOT / "static/style.css").read_text(encoding="utf-8")
+        rule = re.search(r"\.chart-bar \{([^}]*)\}", css).group(1)
+        self.assertIn(f"height: {algorithms.CHART_BAR_HEIGHT}px", rule)

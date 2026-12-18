@@ -366,11 +366,11 @@ CHARTS = {
     "chart-kem": (1, "Encapsulation (public) key (bytes)", "Key vs X25519 (32 B)"),
 }
 KIND_BY_QUANTUM_SAFE = {"No": "classical", "Yes": "post-quantum", "Hybrid": "hybrid"}
-CHART_WIDTH = 600
-CHART_MIN_BAR = 2
+CHART_WIDTH = 100  # the largest value fills the row, as a percentage (log D224)
+CHART_MIN_BAR = round(2 * CHART_WIDTH / 600, 4)
 CHART_ROW = re.compile(
     r'<li class="chart-row"><span class="chart-label">(.*?) <span class="chart-kind">\(([a-z-]+)\)</span></span>'
-    r'<svg class="chart-bar" viewBox="0 0 (\d+) \d+"[^>]*><rect width="([\d.]+)"[^>]*data-bytes="(\d+)"/></svg>'
+    r'<svg class="chart-bar"[^>]*><rect width="([\d.]+)%" height="(100%)"[^>]*data-bytes="(\d+)"/></svg>'
     r'<span class="chart-value">(.*?)</span></li>'
 )
 
@@ -434,16 +434,16 @@ class SizeChartsTest(RealSiteTestCase):
         for chart_id in CHARTS:
             bars = CHART_ROW.findall(self.chart(chart_id))
             largest = max(int(data_bytes) for *_, data_bytes, _ in bars)
-            for label, _, view_width, width, data_bytes, _ in bars:
+            for label, _, width, height, data_bytes, _ in bars:
                 with self.subTest(chart=chart_id, row=label):
-                    self.assertEqual(int(view_width), CHART_WIDTH)
+                    self.assertEqual(height, "100%")
                     to_scale = int(data_bytes) * CHART_WIDTH / largest
                     if to_scale < CHART_MIN_BAR:
                         self.assertEqual(float(width), CHART_MIN_BAR)
                     else:
-                        self.assertLessEqual(abs(float(width) - to_scale), 1)
+                        self.assertLessEqual(abs(float(width) - to_scale), CHART_WIDTH / 600)
             with self.subTest(chart=chart_id, row="the largest"):
-                self.assertIn(CHART_WIDTH, [float(width) for *_, width, _, _ in bars])
+                self.assertIn(float(CHART_WIDTH), [float(width) for _, _, width, *_ in bars])
 
     def test_the_rows_with_no_number_are_listed_as_not_charted(self):
         for chart_id in CHARTS:
