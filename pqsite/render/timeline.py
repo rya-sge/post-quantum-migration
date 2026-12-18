@@ -251,7 +251,8 @@ def render(site: Site, today: date | None = None) -> dict[str, str]:
         sections.append(_period_section(anchor, heading, first_after, len(by_period[anchor]), "\n".join(groups), build_day))
     links = " · ".join(f'<a href="#{esc(anchor)}">{esc(heading)}</a>' for anchor, heading, _ in present)
     intro = (
-        "<p>Announcements, standards and advisories on the post-quantum migration: first the dates still ahead, "
+        "<p>Announcements, standards and advisories on the post-quantum migration: first the dates that were "
+        "still ahead when the page was built, "
         "then what has already happened, newest first. “Before 2025” keeps only the history needed to read the "
         f"present, and periods older than {build_day.year} open on demand.</p>"
     )
@@ -279,10 +280,12 @@ def _dates_to_watch_section(site: Site, ctx: PageContext, build_day: date) -> st
               f'{external_link(IDEA_SOURCE[0], esc(IDEA_SOURCE[1]))}.</p>')
     if not items:
         return (f'<section id="{DATES_TO_WATCH_ID}">\n<h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n'
-                '<p class="muted">No announced date is still ahead.</p>\n' + credit + "\n</section>")
+                f'<p class="muted">No announced date was still ahead on '
+                f'{human_date(build_day.isoformat())}, when the page was built.</p>\n' + credit + "\n</section>")
     return (
         f'<section id="{DATES_TO_WATCH_ID}">\n<h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n'
-        f"<p>Every date still ahead that a source has set: {len(items)} of them, soonest first. "
+        f"<p>The dates a source has set that were still ahead on {human_date(build_day.isoformat())}, when "
+        f"the page was built: {len(items)} of them, soonest first. "
         "It holds network upgrades and migrations, and the deadlines standards bodies have set. "
         "A company's own target for its products is not here.</p>\n"
         "<p>Each entry names who set the date and links the row or the page that gives it in full. "

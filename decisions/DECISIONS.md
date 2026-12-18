@@ -32,6 +32,7 @@ Each entry says who decided:
   - [D197 — Two quantum-hardware vendors the plan named are not in the roadmap table, for different reasons (2026-12-17)](#d197--two-quantum-hardware-vendors-the-plan-named-are-not-in-the-roadmap-table-for-different-reasons-2026-12-17)
   - [D202 — What plan #73 shipped (2026-12-17)](#d202--what-plan-73-shipped-2026-12-17)
   - [D203 — The Node upgrades page groups by chain, and a scheduled step can lead it (2026-12-17)](#d203--the-node-upgrades-page-groups-by-chain-and-a-scheduled-step-can-lead-it-2026-12-17)
+  - [D222 — A page dated by the build says so, instead of promising dates that are still ahead (2026-12-18)](#d222--a-page-dated-by-the-build-says-so-instead-of-promising-dates-that-are-still-ahead-2026-12-18)
 - [Levels and criteria](#levels-and-criteria)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
@@ -382,6 +383,15 @@ Each entry says who decided:
 - **Alternatives considered:** one table of every release, which is what the plan specified and which makes a single chain's history hard to follow; and ranking a chain by its newest *shipped* entry, which would hide the chains with the nearest upcoming work.
 - **Status:** departs from the plan's D12 "one table"; the rest of that decision stands.
 - **Decided by:** the grouping is an assistant default, awaiting the maintainer's confirmation. The wording fix follows the validator's finding V1-6, whose diagnosis did not hold but which pointed at a real overstatement.
+
+### D222 — A page dated by the build says so, instead of promising dates that are still ahead (2026-12-18)
+
+- **Decision:** the Timeline and the home page no longer claim to list "every date still ahead". Each names the day the page was built and says the dates were ahead on that day, so the sentence stays true after the build day passes.
+- **Why:** the claim was false on the published site. On 18 December the Timeline said "Every date still ahead that a source has set: 40 of them" and then listed "Zcash, 17 Dec 2026: the chain passed NU8's Mainnet activation height" — a date behind, under a heading promising dates ahead, contradicting itself inside one list item.
+- **The cause is structural, not a typo.** `pqsite/render/timeline.py` selects the list against the build day, GitHub Pages serves a static build, and nothing rebuilds it at midnight. The count fell from 40 to 39 overnight with nobody editing anything, and Canton's 19 December and BNB's 21 December entries expire within days.
+- **Alternatives considered:** a scheduled rebuild, which keeps the stronger claim but adds infrastructure and a new silent failure mode when the job stops; and leaving the wording and treating the mismatch as a build-freshness problem, which was rejected because the page would stay wrong between rebuilds however often they ran.
+- **What this does not change:** the list is still computed against the build day, and the Node upgrades page keeps "scheduled: a dated activation still ahead", which defines a word rather than promising a list.
+- **Decided by:** the maintainer, 18 December 2026, choosing the wording fix over a scheduled rebuild after the contradiction was shown to them. Found by w4 while rebuilding at `c99b31a`, from the artefact w5 reported as `#5242`.
 
 ## Levels and criteria
 

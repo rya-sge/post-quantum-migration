@@ -8,7 +8,8 @@ from datetime import date
 
 from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND, Site
 from .base import (
-    SITE_NAME, PageContext, esc, legend_line, table_scroll, page, ref_list, status_badge, text_with_refs, time_tag,
+    SITE_NAME, PageContext, esc, human_date, legend_line, table_scroll, page, ref_list, status_badge,
+    text_with_refs, time_tag,
 )
 from .category import LAYER_LABELS, SECONDARY_LAYERS
 from .charts import Bar, Segment, stacked_chart
@@ -177,7 +178,8 @@ def _count_cell(count: int, word: str) -> str:
 def _more_links(ctx: PageContext) -> str:
     links = (
         ("guidance.html", "Guidance and regulation", "what standards bodies and governments ask for, and by when"),
-        ("timeline.html", "Timeline", "every date still ahead, then the announcements and advisories, newest first"),
+        ("timeline.html", "Timeline",
+         "the dates that were ahead when the page was built, then the announcements and advisories, newest first"),
         ("gaps.html", "Gaps", "what each category still lacks"),
         ("algorithms/index.html", "Algorithms", "the post-quantum schemes and the classical ones they replace"),
     )
@@ -214,7 +216,8 @@ def _dates_to_watch(site: Site, ctx: PageContext, build_day: date) -> str:
             if len(items) > len(shown) else "")
     return (
         f"<h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n"
-        f"<p>The {len(shown)} soonest dates a source has set: network upgrades and migrations, and the deadlines "
+        f"<p>The {len(shown)} soonest dates a source has set, as they stood on "
+        f"{human_date(build_day.isoformat())}: network upgrades and migrations, and the deadlines "
         f"standards bodies have set. A company's own target for its products is not here.{rest}</p>\n"
         + dates_to_watch_list(shown, site, ctx)
     )
