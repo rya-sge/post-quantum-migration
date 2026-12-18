@@ -677,11 +677,18 @@ figure.chart figcaption { font-size: 0.9rem; margin-bottom: 0.5rem; max-width: 4
 .chart-seg.lvl-na { fill: var(--na-bg); } .chart-mark.lvl-na { fill: var(--na-fg); }
 .chart-seg.lvl-not-recorded { fill: var(--border); } .chart-mark.lvl-not-recorded { fill: var(--muted); }
 .chart-seg.lvl-count { fill: var(--chart-neutral); }
-.chart-strip-axis { display: block; width: 100%; height: 1.5rem; }
+/* The dated strip (log D223): the SVG sets its own height, one row of marks at a time, so the element is never
+   asked to squeeze three rows into 1.5rem. Its text is drawn in pixels, as the marks are, and stays legible. */
+.chart-strip-axis { display: block; width: 100%; }
 .chart-strip-line { fill: var(--muted); }
+.chart-strip-tick { fill: var(--border); }
+.chart-strip-year, .chart-strip-number { fill: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.chart-strip-today { fill: var(--fg); }
+.chart-strip-today-label { fill: var(--fg); font-size: 10px; font-weight: 600; }
 .chart-strip-mark.strip-done { fill: var(--fg); }
 .chart-strip-mark.strip-planned { fill: var(--bg); stroke: var(--fg); stroke-width: 2px; stroke-dasharray: 3 2; }
 .chart-strip-items li { padding: 0.25rem 0; border-top: 1px solid var(--border); }
+.strip-number { color: var(--muted); font-variant-numeric: tabular-nums; }
 .chart-strip-items time { font-weight: 600; font-variant-numeric: tabular-nums; }
 .strip-state { color: var(--muted); }
 @media (max-width: 40rem) {

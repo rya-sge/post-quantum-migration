@@ -11,6 +11,7 @@ import html
 import json
 import re
 import unittest
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
@@ -187,8 +188,12 @@ class DatedStripTest(unittest.TestCase):
     def setUp(self):
         self.items = [("2025", "Year only", "done"), ("2027-06", "Later, planned", "planned"),
                       ("2024-08-13", "Full date", "done"), ("2025-03", "Month only", "done")]
-        self.figure = charts.dated_strip("Standards", self.items)
-        self.listed = re.findall(r'<li class="strip-(\w+)"><time datetime="([^"]+)">([^<]+)</time> (.*?)</li>', self.figure)
+        self.figure = charts.dated_strip("Standards", self.items, today=date(2026, 5, 4))
+        self.listed = re.findall(
+            r'<li class="strip-(\w+)"><span class="strip-number">\d+</span> '
+            r'<time datetime="([^"]+)">([^<]+)</time> (.*?)</li>',
+            self.figure,
+        )
 
     def test_items_are_listed_oldest_first_with_partial_dates_shown_as_written(self):
         self.assertEqual([(state, when, shown) for state, when, shown, _ in self.listed], [
@@ -204,12 +209,19 @@ class DatedStripTest(unittest.TestCase):
         self.assertNotIn("strip-state", texts["2025"])
 
     def test_the_strip_has_one_mark_per_item_left_to_right_by_date(self):
-        marks = re.findall(r'<rect class="chart-strip-mark strip-(\w+)" x="(-?\d+)"', self.figure)
+        marks = re.findall(r'<rect class="chart-strip-mark strip-(\w+)" x="([\d.]+)%"', self.figure)
         self.assertEqual([state for state, _ in marks], ["done", "done", "done", "planned"])
-        positions = [int(x) for _, x in marks]
+        positions = [float(x) for _, x in marks]
         self.assertEqual(positions, sorted(positions))
         self.assertLess(positions[0], positions[-1])
         self.assertIn('aria-hidden="true"', self.figure.split("<ol", 1)[0])
+
+    def test_each_mark_carries_the_number_its_item_has_in_the_list(self):
+        """The strip is a picture of the list, and a reader matches the two by the number (log D223)."""
+        drawn = re.findall(r'<text class="chart-strip-number"[^>]*>(\d+)</text>', self.figure)
+        listed = re.findall(r'<span class="strip-number">(\d+)</span>', self.figure)
+        self.assertEqual(drawn, ["1", "2", "3", "4"])
+        self.assertEqual(listed, drawn)
 
     def test_a_single_item_is_listed(self):
         figure = charts.dated_strip("One", [("2024", "Alone", "done")])

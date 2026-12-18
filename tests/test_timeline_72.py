@@ -38,7 +38,8 @@ EVENT_LINE = re.compile(r'<li><time datetime="')
 CHART_ITEM = re.compile(r'<li class="chart-item"><span class="chart-item-label">(.*?)</span>.*?'
                         r'<span class="chart-numbers">([^<]*)</span>')
 LINKED_LABEL = re.compile(r'<a href="#([^"]+)">([^<]*)</a>$')
-STRIP_ITEM = re.compile(r'<li class="strip-(done|planned)"><time datetime="([^"]+)">[^<]*</time> (.*?)</li>')
+STRIP_ITEM = re.compile(r'<li class="strip-(done|planned)"><span class="strip-number">\d+</span> '
+                        r'<time datetime="([^"]+)">[^<]*</time> (.*?)</li>')
 ROW_FILTER_TEXT = re.compile(r'<tr id="row-([^"]+)"[^>]*><th scope="row"[^>]*\sdata-filter-text="([^"]*)"')
 MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
                "November", "December")

@@ -10,7 +10,9 @@ own markup.
 from __future__ import annotations
 
 import hashlib
+import math
 from dataclasses import dataclass
+from datetime import date
 from typing import Callable
 
 from .base import esc
@@ -21,9 +23,22 @@ STRIP_STATES = {"done": "", "planned": "planned"}  # a dated item's state and th
 # A bar's edges fall on whole thousandths of the track, written as percentages: the bar SVG has no viewBox, so its
 # units stay pixels and the 8-pixel pattern tiles are never stretched out of shape.
 TRACK_UNITS = 1000
-VIEW_WIDTH = 1000  # user units of the dated strip's viewBox
-STRIP_HEIGHT = 24
+
+# The dated strip is drawn the same way, in pixels across a percentage track, so its marks, ticks and labels keep
+# their shape at every screen width (log D223). Heights are pixels of the strip itself.
 STRIP_MARK_WIDTH = 8
+STRIP_MARK_HEIGHT = 10
+STRIP_AXIS_HEIGHT = 22  # the year labels and the time line, above the first row of marks
+STRIP_ROW_HEIGHT = 22  # a row: a mark and the number under it
+STRIP_YEAR_BASELINE = 11  # where a year label and the "today" label sit, above the line
+STRIP_NUMBER_BASELINE = 9  # a mark's number, below the mark
+STRIP_EDGE_PERCENT = 4  # kept free at both ends, so the first and last marks and numbers never clip
+STRIP_NARROWEST_TRACK = 360  # the strip's width in pixels on the narrowest screen the site is checked at (390 px)
+# Two marks of one row keep 14 px between their centres: the widest thing drawn at a mark is not the 8-pixel mark
+# but its two-digit number, about 12 px at 10 px type, and two numbers that touch read as one.
+STRIP_LEAST_GAP_PERCENT = 100 * 14 / STRIP_NARROWEST_TRACK
+STRIP_MOST_TICKS = 8  # year labels, before the step grows
+STRIP_LABEL_GAP_PERCENT = 100 * 28 / STRIP_NARROWEST_TRACK  # "today" and a year label, before one hides the other
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
@@ -56,9 +71,14 @@ def stacked_chart(caption: str, rows: list[Bar], total_label: str) -> str:
     return _figure("chart chart-stacked", caption, rows, lambda bar: _stacked_numbers(bar, total_label))
 
 
-def dated_strip(caption: str, items: list[tuple[str, str, str]]) -> str:
+def dated_strip(caption: str, items: list[tuple[str, str, str]], today: date | None = None) -> str:
     """Dated milestones, oldest first: (ISO date, full or partial; the item's HTML text; state "done" or "planned").
-    The list carries each date, text and state; the aria-hidden strip above it places them on a time line."""
+
+    The list carries each date, text and state; the aria-hidden strip above it places them on a time line, with a
+    year axis to read a position against, a labelled line at today, and a number on each mark that is the number
+    the list gives the same item. Marks too close to tell apart take the next row down rather than hiding one another
+    (log D223); nothing is dropped and nothing is drawn over.
+    """
     if not items:
         return ""
     for _, _, state in items:
@@ -66,20 +86,45 @@ def dated_strip(caption: str, items: list[tuple[str, str, str]]) -> str:
             raise ValueError(f"dated_strip state {state!r} is not one of {', '.join(STRIP_STATES)}")
     ordered = sorted(items, key=lambda item: item[0])
     first, last = _date_position(ordered[0][0]), _date_position(ordered[-1][0])
-    marks = "".join(_strip_mark(_strip_x(_date_position(when), first, last), state) for when, _, state in ordered)
+    places = [_strip_percent(_date_position(when), first, last) for when, _, _ in ordered]
+    rows = _rows_without_overlap(places)
+    marks = "".join(_strip_mark(number, place, row, state)
+                    for number, (place, row, (_, _, state)) in enumerate(zip(places, rows, ordered), start=1))
+    height = STRIP_AXIS_HEIGHT + (max(rows) + 1) * STRIP_ROW_HEIGHT
+    now = _today_place(today or date.today(), first, last)
     axis = (
-        f'<svg class="chart-strip-axis" viewBox="0 0 {VIEW_WIDTH} {STRIP_HEIGHT}" preserveAspectRatio="none" '
-        f'aria-hidden="true" focusable="false"><rect class="chart-strip-line" y="{STRIP_HEIGHT // 2 - 1}" '
-        f'width="{VIEW_WIDTH}" height="2"/>{marks}</svg>'
+        f'<svg class="chart-strip-axis" height="{height}" aria-hidden="true" focusable="false">'
+        f"{_year_ticks(first, last, height, now)}"
+        f'<rect class="chart-strip-line" y="{STRIP_AXIS_HEIGHT - 2}" width="100%" height="2"/>'
+        f"{_today_line(now, height)}{marks}</svg>"
     )
     listed = "".join(
-        f'<li class="strip-{state}"><time datetime="{esc(when)}">{esc(_shown_date(when))}</time> {text}'
+        f'<li class="strip-{state}"><span class="strip-number">{number}</span> '
+        f'<time datetime="{esc(when)}">{esc(_shown_date(when))}</time> {text}'
         + (f' <span class="strip-state">({STRIP_STATES[state]})</span>' if STRIP_STATES[state] else "")
         + "</li>"
-        for when, text, state in ordered
+        for number, (when, text, state) in enumerate(ordered, start=1)
     )
-    return (f'<figure class="chart chart-strip"><figcaption>{esc(caption)}</figcaption>{axis}'
+    said = _strip_caption(caption, any(state == "planned" for _, _, state in ordered), now is not None)
+    return (f'<figure class="chart chart-strip"><figcaption>{esc(said)}</figcaption>{axis}'
             f'<ol class="chart-strip-items">{listed}</ol></figure>\n')
+
+
+def _strip_caption(caption: str, any_planned: bool, today_drawn: bool) -> str:
+    """The caller's words about the data, then the key to the drawing: what the strip actually drew, and nothing
+    else. The key belongs to the figure's own words rather than a second box of symbols beside it (log D210)."""
+    drawn = ["each mark carries the number its milestone has in the list"]
+    if any_planned:
+        drawn.append("a planned date is drawn as an outline")
+    if today_drawn:
+        drawn.append("the line marked today separates what has happened from what has not")
+    if len(drawn) == 1:
+        said = drawn[0]
+    elif len(drawn) == 2:
+        said = f"{drawn[0]} and {drawn[1]}"
+    else:
+        said = f"{', '.join(drawn[:-1])}, and {drawn[-1]}"
+    return f"{caption}. On the time line above, {said}."
 
 
 # --- inside: bars ----------------------------------------------------------------------------------------------
@@ -180,17 +225,98 @@ def _date_position(when: str) -> float:
     return year + (month - 1) / 12 + (day - 1) / 372
 
 
-def _strip_x(position: float, first: float, last: float) -> int:
-    """A mark's left edge; the marks keep two mark widths from each end, so a planned mark's outline is never cut."""
-    margin = 2 * STRIP_MARK_WIDTH
+def _strip_percent(position: float, first: float, last: float) -> float:
+    """Where a date sits across the track, as a percentage of the strip's own width.
+
+    Percentages, not the user units of a viewBox: the strip is drawn at the width it is given, so a mark keeps its
+    8 pixels and the year labels their shape on a phone as on a wide screen. The ends keep `STRIP_EDGE_PERCENT`
+    free, so the first and last marks and their numbers are never cut."""
+    track = 100 - 2 * STRIP_EDGE_PERCENT
     if last == first:
-        return VIEW_WIDTH // 2 - STRIP_MARK_WIDTH // 2
-    return margin + round((position - first) * (VIEW_WIDTH - 2 * margin) / (last - first)) - STRIP_MARK_WIDTH // 2
+        return 50.0
+    return STRIP_EDGE_PERCENT + (position - first) * track / (last - first)
 
 
-def _strip_mark(x: int, state: str) -> str:
-    return (f'<rect class="chart-strip-mark strip-{state}" x="{x}" y="4" width="{STRIP_MARK_WIDTH}" '
-            f'height="{STRIP_HEIGHT - 8}"/>')
+def _rows_without_overlap(places: list[float]) -> list[int]:
+    """The row each mark is drawn on: the first row whose last mark is far enough to the left to leave it readable.
+
+    Two dates eight days apart drew one mark over another and the strip silently showed nine events for ten (the
+    maintainer's report, log D223). A mark takes the next row down instead, so every item keeps its true position
+    and stays its own mark. Rows are reused as soon as there is room, so a strip grows only where it is crowded."""
+    rows: list[float] = []
+    chosen = []
+    for place in places:
+        for row, last_place in enumerate(rows):
+            if place - last_place >= STRIP_LEAST_GAP_PERCENT:
+                rows[row] = place
+                chosen.append(row)
+                break
+        else:
+            rows.append(place)
+            chosen.append(len(rows) - 1)
+    return chosen
+
+
+def _strip_mark(number: int, place: float, row: int, state: str) -> str:
+    """One mark, centred on its date, with the number the list gives the same item written under it."""
+    top = STRIP_AXIS_HEIGHT + row * STRIP_ROW_HEIGHT
+    return (
+        f'<rect class="chart-strip-mark strip-{state}" x="{place:g}%" y="{top}" width="{STRIP_MARK_WIDTH}" '
+        f'height="{STRIP_MARK_HEIGHT}" transform="translate(-{STRIP_MARK_WIDTH // 2} 0)"/>'
+        f'<text class="chart-strip-number" x="{place:g}%" y="{top + STRIP_MARK_HEIGHT + STRIP_NUMBER_BASELINE}" '
+        f'text-anchor="middle">{number}</text>'
+    )
+
+
+def _year_ticks(first: float, last: float, height: int, now: float | None) -> str:
+    """A tick and a year above it at every step of `_tick_step` years, so a mark has a position a reader can name.
+
+    A year keeps its tick but loses its label when the "today" label would be written over it: two words in one
+    place read as neither, and today is the one a reader cannot work out from the list."""
+    step = _tick_step(last - first)
+    year = math.ceil(first / step) * step
+    ticks = []
+    while year <= last:
+        place = _strip_percent(year, first, last)
+        label = (
+            ""
+            if now is not None and abs(place - now) < STRIP_LABEL_GAP_PERCENT
+            else f'<text class="chart-strip-year" x="{place:g}%" y="{STRIP_YEAR_BASELINE}" text-anchor="middle">{year}</text>'
+        )
+        ticks.append(
+            f'<rect class="chart-strip-tick" x="{place:g}%" y="{STRIP_AXIS_HEIGHT - 2}" width="1" '
+            f'height="{height - STRIP_AXIS_HEIGHT + 2}"/>{label}'
+        )
+        year += step
+    return "".join(ticks)
+
+
+def _tick_step(years: float) -> int:
+    """The year step that gives at most `STRIP_MOST_TICKS` labels: 1, 2, 5, 10, 20 and so on.
+
+    Both ends of the span are labelled, so a span of `years` at this step carries one label more than it has steps."""
+    for step in (1, 2, 5, 10, 20, 25, 50, 100):
+        if years / step + 1 <= STRIP_MOST_TICKS:
+            return step
+    return 200
+
+
+def _today_place(today: date, first: float, last: float) -> float | None:
+    """Where today sits across the track, or nothing when it falls outside the dates shown: a line on an end of the
+    track reads as a milestone rather than as now."""
+    place = _date_position(today.isoformat())
+    return _strip_percent(place, first, last) if first < place < last else None
+
+
+def _today_line(now: float | None, height: int) -> str:
+    """A line at today, labelled, so a reader sees which marks are behind us and which are ahead."""
+    if now is None:
+        return ""
+    return (
+        f'<rect class="chart-strip-today" x="{now:g}%" y="{STRIP_AXIS_HEIGHT - 2}" width="2" '
+        f'height="{height - STRIP_AXIS_HEIGHT + 2}"/>'
+        f'<text class="chart-strip-today-label" x="{now:g}%" y="{STRIP_YEAR_BASELINE}" text-anchor="middle">today</text>'
+    )
 
 
 def _shown_date(when: str) -> str:

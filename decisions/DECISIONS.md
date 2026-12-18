@@ -199,6 +199,7 @@ Each entry says who decided:
   - [D217 — One Categories tab, five columns (2026-12-17)](#d217--one-categories-tab-five-columns-2026-12-17)
   - [D225 — On a phone a panel is part of the menu, not a card over it (2026-12-18)](#d225--on-a-phone-a-panel-is-part-of-the-menu-not-a-card-over-it-2026-12-18)
   - [D218 — Four parts of the mega-menu mockup are not built (2026-12-17)](#d218--four-parts-of-the-mega-menu-mockup-are-not-built-2026-12-17)
+  - [D223 — The Standards dates strip is a chart with an axis, and no mark is ever hidden (2026-12-18)](#d223--the-standards-dates-strip-is-a-chart-with-an-axis-and-no-mark-is-ever-hidden-2026-12-18)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
@@ -1675,6 +1676,22 @@ Each entry says who decided:
 - **Node upgrades, in passing:** it sits in the Networks column after Blockchains, where [D203](#d203--the-node-upgrades-page-groups-by-chain-and-a-scheduled-step-can-lead-it-2026-12-17)'s page put it, and it is a page and not a category. No column in the panel states how many items it holds, so nothing there can state a count that is wrong. If a count is ever added it counts categories and says so.
 - **Decided by:** the maintainer, who measured the mockup against the data and the log before passing it on.
 - **Why:** each of the four would put a claim on the page that the data does not support.
+
+### D223 — The Standards dates strip is a chart with an axis, and no mark is ever hidden (2026-12-18)
+
+- **Decision:** the dated strip on the Algorithms page keeps its drawing and gains what makes a drawing readable: a year axis with labelled ticks, a labelled line at today, a number on every mark that is the number of its milestone in the list, and a row below for any mark that would land too close to its neighbour.
+  - **Nothing silently overlaps.** Two marks of one row keep 14 px between their centres, measured at the narrowest width the site is checked at. A mark that cannot keep that distance takes the next row down, keeping its true position; rows are reused as soon as there is room, so the strip grows only where it is crowded.
+  - **The key stays in the figure's words.** What a numbered mark, an outlined mark and the today line mean is said in the caption, not in a new box of symbols beside the chart. [D210](#d210--the-legend-is-the-key-to-the-charts-each-level-carries-its-texture-2026-12-17) put the key to the charts in the one legend the page already has; a second legend here would be a second vocabulary for a reader to learn.
+  - **This was tested against D210, not assumed to pass it.** The Algorithms page carries no legend, so D210's own home for a key does not exist here, and the question was put to the orchestrator rather than settled quietly. The ruling: D210 refuses a second vocabulary beside a chart, not an explanation of what a chart shows. A test asserts the figure grows no element of class `legend`.
+  - **The caption names only what was drawn.** A strip with nothing planned does not promise an outline, and one whose dates are all behind us does not promise a today line. Words for a mark that is not there would be the same quiet overstatement as a `lastmod` for a row nobody re-read ([D220](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17)), in the other direction.
+  - **The strip is no longer stretched.** It has no `viewBox`, so its units are CSS pixels: a mark is 8×10 px and a year label keeps its shape at 390 px as at 1440 px. The SVG sets its own height from the number of rows it needs.
+  - **A year label gives way to the "today" label** when the two would be written in one place, and the today line is not drawn at all when today falls outside the dates shown, where it would read as a milestone.
+- **Why:** the strip drew nine marks for ten milestones. The HAWK withdrawal (29 Jul 2026) and RFC 10024 (Aug 2026) are eight days apart, both landed on x=491 of a 1000-unit track, and one was drawn over the other with nothing to say so. A reader had no axis to read a position against, no way to tell which mark was which milestone, and no key for the dashed marks.
+- **Measured, before and after:** ten milestones drew 9 visible marks, now 10, on three rows. In a browser at 390, 768, 1280 and 1440 px, every mark is exactly 8×10 px (it used to scale with the window), the closest pair of one row is 18 px apart at phone width, and both ends keep 14 px of padding with nothing clipped.
+- **A guard that passed for the wrong reason, found by trying to break it.** Thirteen deliberate breakages of the renderer were run against the new tests before the tests were trusted; each failed the test meant to catch it. One of them exposed a real fault of this change: a 200-year span drew nine year labels against a stated limit of eight, because both ends of a span are labelled and the step rule counted only the steps. The test had passed solely because the "today" label happened to suppress one of the nine. It now puts today outside each span it measures, so nothing can flatter the count.
+- **Alternatives considered:** removing the strip, which the review offered and the maintainer refused, because the dates are worth a picture; collapsing a colliding pair into one mark labelled "×2", refused because it hides a milestone that the numbers can distinguish for free; and keeping the `viewBox` and only nudging the marks apart, refused because it leaves the distortion and would move a mark away from its date.
+- **Decided by:** the maintainer's ruling on the review finding, of 18 December 2026 — fix it, do not remove it. The row-stacking rule, the numbering and the caption wording are assistant defaults, awaiting the maintainer's confirmation.
+
 ## Privacy and security of the site
 
 ### D96 — Privacy by construction (2026-12-09)
