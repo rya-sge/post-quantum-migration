@@ -74,6 +74,7 @@ Each entry says who decided:
   - [D238 — Eight chain rows checked against a missing-announcements report, and the five claims it got wrong (2026-12-18)](#d238--eight-chain-rows-checked-against-a-missing-announcements-report-and-the-five-claims-it-got-wrong-2026-12-18)
   - [D246 — Solana stays planned after edgenet, and the tag is the reason (2026-12-18)](#d246--solana-stays-planned-after-edgenet-and-the-tag-is-the-reason-2026-12-18)
   - [D251 — Avalanche accounts move to testing after Quill, and a searched-absence claim is withdrawn (2026-12-18)](#d251--avalanche-accounts-move-to-testing-after-quill-and-a-searched-absence-claim-is-withdrawn-2026-12-18)
+  - [D255 — Sui stays live after the ecosystem recap, because capability is not use (2026-12-18)](#d255--sui-stays-live-after-the-ecosystem-recap-because-capability-is-not-use-2026-12-18)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -814,6 +815,17 @@ Each entry says who decided:
 - **Alternatives considered:** leaving Accounts at `planned` because the work is on a purpose-built L1 rather than Fuji, refused because the tag is still truthful and `polygon-pos` sets the precedent; moving to `live`, refused because the legend wants it available now on the thing being levelled, and a testnet L1 is not that; adding Quill as a detail and touching nothing else, refused because it would leave a false sentence in the row.
 - **Decided by:** the assistant, on the project's own publication handed over by the maintainer. The level move is **awaiting the maintainer's confirmation**, as a level change on a row that had been settled.
 
+### D255 — Sui stays live after the ecosystem recap, because capability is not use (2026-12-18)
+
+- **Decision:** Sui's Accounts cell stays `live`. `as_of` moves to 2026-12-18, the day the chain was read again. The 15 December reading in the row is left exactly as it was, with the new reading beside it.
+- **Why the level could have moved.** `production` needs use with proof beyond the provider's own announcement ([D62](#d62--in-production-versus-live-announced-2026-12-12)). Sui's recap of 18 December says four ecosystem apps added post-quantum support within a week, which is exactly the shape of evidence that would carry a row from `live` to `production` if it were use.
+- **Why it did not.** Badging a transaction displays one that already exists, and accepting a signature through an API says an app would take one if offered. **Neither is a record that anyone signed anything.** The recap gives no count of post-quantum transactions.
+- **What the chain says, which is the part that settles it.** Both launch accounts are still dormant, read on 18 December: the 10-of-10 multisig sent exactly 140 transactions in nineteen minutes on 9 December and nothing in the nine days since; the single-key example sent 10 that morning and nothing since. **The only post-quantum activity on Sui mainnet that can be found is still the launch demonstration.**
+- **A negative result that is worth recording, because it bounds the method.** Sui's GraphQL service has no filter by signature scheme, so sampling is the only way to look, and sampling is not good enough: 500 transactions sampled inside the multisig's own 9 December window contained none of its 140, because that burst ran at one transaction every eight seconds against a chain doing about 155 a second. **So a sample finding nothing is not evidence that there is nothing** — and the row should not be read as claiming it is. Checking named accounts is the instrument that works.
+- **Two tensions the recap was read against and did not settle.** It repeats ML-DSA-65 for transaction signatures only, so the contradiction between Sui's page naming ML-DSA-44 for blocks and checkpoints and the code's ML-DSA-65 stands. It does not mention SLH-DSA, so the vaults work that the newer page dropped is neither restored nor explained. **Both are recorded as still open rather than quietly dropped.**
+- **Alternatives considered:** moving to `production` on the recap, refused because a provider's own post cannot supply the independent proof `production` asks for, and because what it describes is readiness; rewriting the 15 December reading in light of the new one, refused because it records what the chain said that day, which stays true.
+- **Decided by:** the assistant, on reads of Sui's public mainnet GraphQL service. The maintainer has not reviewed it.
+
 ## Sources and citations
 
 ### D82 — Every status cites a source (2026-12-09)
@@ -1080,6 +1092,7 @@ Each entry says who decided:
 - **Why:** sorting ids as text puts `CH-1000` before `CH-998`, because "1" sorts before "9". The chains section reached 999 references today, so the next id allocated would have rendered in the wrong place on a public page.
 - **Nothing was failing.** The bug could not appear while every section held fewer than 1,000 references, and no test covered the ordering, so it would have shipped silently as a scrambled list. **This is the second thing found today that the build cannot catch**; see [D253](#d253--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18).
 - **Reference files are not kept in id order, and that is left alone.** Five of them (`algorithms`, `bridges`, `node-upgrades-l1`, `rollup-proofs`, `timeline`) hold at least one id out of sequence, because an id added later is sometimes placed beside the entry it belongs with. The page sorts at render time, so the file order does not matter, and a test asserting one was written and then removed rather than reorder five files to fit it.
+- **Status: that bullet is superseded by D254**, which pads every id to four digits and does keep each file in id order, reordering those same five files. The rest of this entry stands, and `id_order` reads a padded id as the same number.
 - **Alternatives considered:** zero-padding every id to four digits, refused because it rewrites every id in every data file and every citation marker on the site for a problem a sort key solves; leaving it and allocating `CH-1000` anyway, refused because it ships a visibly mis-ordered page.
 - **Decided by:** the assistant, on hitting the ceiling while allocating ids for the Aptos row. The maintainer has not reviewed it.
 

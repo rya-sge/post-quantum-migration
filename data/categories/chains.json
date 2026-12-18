@@ -1155,10 +1155,11 @@
       },
       "details": [
         {
-          "text": "Sui adds ML-DSA-65 as a native account scheme; its blog also plans SLH-DSA-SHA2-128s for high-value vaults implemented in Move contracts [[CH-021]], which the newer post-quantum page no longer lists [[CH-761]].",
+          "text": "Sui adds ML-DSA-65 as a native account scheme; its blog also plans SLH-DSA-SHA2-128s for high-value vaults implemented in Move contracts [[CH-021]], which the newer post-quantum page no longer lists [[CH-761]]. The 18 Dec recap does not mention SLH-DSA either, so the removal is neither restored nor explained [[CH-1002]]",
           "refs": [
             "CH-021",
-            "CH-761"
+            "CH-761",
+            "CH-1002"
           ]
         },
         {
@@ -1198,12 +1199,13 @@
           ]
         },
         {
-          "text": "Sui's page names ML-DSA-44 for blocks and checkpoints, while the code's validator and checkpoint post-quantum keys are ML-DSA-65 and ML-DSA-44 appears only for validator TLS [[CH-761]] [[CH-753]] [[CH-756]] [[CH-754]].",
+          "text": "Sui's page names ML-DSA-44 for blocks and checkpoints, while the code's validator and checkpoint post-quantum keys are ML-DSA-65 and ML-DSA-44 appears only for validator TLS [[CH-761]] [[CH-753]] [[CH-756]] [[CH-754]]. The 18 Dec recap repeats ML-DSA-65 for transaction signatures only, so it leaves this contradiction about blocks and checkpoints untouched [[CH-1002]]",
           "refs": [
             "CH-761",
             "CH-753",
             "CH-756",
-            "CH-754"
+            "CH-754",
+            "CH-1002"
           ]
         },
         {
@@ -1215,6 +1217,19 @@
         {
           "text": "Address model: the address is a hash of the public key, so a key is exposed at its first signed transaction",
           "refs": []
+        },
+        {
+          "text": "A second read of the same service late on 18 Dec 2026 UTC found both launch accounts still dormant: the 10-of-10 multisig sent exactly 140 transactions between 02:23:16 and 02:42:19 UTC on 9 Dec and nothing in the nine days since, and the single-key example sent 10 between 07:54 and 09:52 UTC on 9 Dec and nothing since [[CH-1003]]. Sampling cannot stand in for the missing filter by signature scheme: 500 transactions sampled inside the multisig's own 9 Dec window contained none of its 140, because that burst ran at about one transaction every eight seconds against a chain doing over a hundred a second [[CH-1003]]",
+          "refs": [
+            "CH-1003"
+          ]
+        },
+        {
+          "text": "Sui's recap of 18 Dec 2026 says ecosystem apps added support within a week: Suiscan and Scallop Explorer badge post-quantum transactions, and Aftermath and Zofai accept post-quantum signatures for perpetuals orders through their APIs [[CH-1002]]. Each of those is a capability rather than recorded use. Badging displays a transaction that already exists, and accepting a signature says an app would take one if offered; the recap gives no count of post-quantum transactions, and the chain shows none outside the two launch accounts [[CH-1003]]",
+          "refs": [
+            "CH-1002",
+            "CH-1003"
+          ]
         }
       ],
       "ready": {
@@ -1250,7 +1265,7 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-18"
     },
     {
       "id": "aptos",
