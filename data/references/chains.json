@@ -4390,5 +4390,41 @@
     "url": "https://graphql.mainnet.sui.io/graphql",
     "kind": "official",
     "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-1004",
+    "title": "Quantum-Resistant Consensus Without Post-Quantum Signatures — validators authenticate consensus messages with HMAC-SHA256 tags under pairwise keys from a one-time ML-KEM exchange, with benchmarks for the Simple-IT protocol",
+    "publisher": "Giuliano Losa (Stellar Development Foundation), Zhuolun Xiang (Aptos Labs) and Qianyu Yu (HKUST Guangzhou)",
+    "date": "2026-12-17",
+    "url": "https://www.losa.fr/blog/quantum-resistant-consensus-without-post-quantum-signatures/",
+    "kind": "third-party",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1005",
+    "title": "Simple-IT: Practical Low-Latency Signature-Free BFT Consensus (arXiv:2606.14404v2, to appear at IEEE S&P 2027; v2 states that it fixes a number of correctness issues)",
+    "publisher": "Qianyu Yu, Juan Villacis, Giuliano Losa, Zhuolun Xiang and Xuechao Wang",
+    "date": "2026-10-29",
+    "url": "https://arxiv.org/abs/2606.14404v2",
+    "kind": "third-party",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1006",
+    "title": "Simple and Fast Signature-Free Blockchain Consensus (arXiv:2609.32985)",
+    "publisher": "Giuliano Losa, Xuechao Wang, Zhuolun Xiang and Qianyu Yu",
+    "date": "2026-09-26",
+    "url": "https://arxiv.org/abs/2609.32985",
+    "kind": "third-party",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1007",
+    "title": "Aptos Improvement Proposals index at commit 1b07e99, the repository's head on 19 Dec 2026 and unchanged since 8 Dec: 148 AIPs, of which only AIP-137 concerns post-quantum cryptography, and the three touching consensus cover JSON web keys, order votes and the consensus observer",
+    "publisher": "Aptos Foundation",
+    "date": "2026-12-08",
+    "url": "https://github.com/aptos-foundation/AIPs/tree/1b07e9943b91b960a1b95b4f6440a7650b5da19c/aips",
+    "kind": "official",
+    "accessed": "2026-12-19"
   }
 ]

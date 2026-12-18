@@ -1290,10 +1290,12 @@
         },
         "consensus": {
           "level": "none",
-          "text": "No published consensus plan found in Aptos sources; the new Aptos Labs CTO told TheStreet he hopes to finish post-quantum accounts and consensus by Q1 (media) [[CH-169]] (searched 2026-12-12)",
-          "short": "No published consensus plan in Aptos sources; the CTO hopes to finish post-quantum consensus by Q1 (media)",
+          "text": "No published consensus plan found in Aptos sources: none of the 148 AIPs proposes post-quantum consensus, and the three that touch consensus are about JSON web keys, order votes and the consensus observer [[CH-1007]]. The new Aptos Labs CTO told TheStreet he hopes to finish post-quantum accounts and consensus by Q1 (media) [[CH-169]]. Separately, researchers at the Stellar Development Foundation and Aptos Labs have published and benchmarked a signature-free design that would need no post-quantum signatures on the consensus path, which is research by employees of both and not a plan of either network [[CH-1004]] (searched 2026-12-19)",
+          "short": "No post-quantum consensus AIP among 148; employees' signature-free research exists, and is not a plan",
           "refs": [
-            "CH-169"
+            "CH-1007",
+            "CH-169",
+            "CH-1004"
           ]
         }
       },
@@ -1374,9 +1376,23 @@
             "CH-1001",
             "CH-1000"
           ]
+        },
+        {
+          "text": "Signature-free consensus, published 17 Dec 2026 by researchers at the Stellar Development Foundation, Aptos Labs and HKUST (Guangzhou): {{validator|validators}} authenticate consensus messages with 32-byte HMAC-SHA256 tags under pairwise keys from a one-time {{ml-kem|ML-KEM}} exchange, so no post-quantum signature travels on the consensus path [[CH-1004]]. Their Simple-IT protocol, to appear at IEEE S&P 2027, commits in under 600 ms with 50 validators on three continents, a latency at most 10% above the same protocol using {{bls|BLS12-381}}, while the {{ml-dsa|ML-DSA-65}} version sits near a second [[CH-1004]] [[CH-1005]] [[CH-1006]]. The size argument: with 100 validators a quorum certificate is 222 KB under ML-DSA-65 against 109 bytes under BLS12-381 [[CH-1004]]",
+          "refs": [
+            "CH-1004",
+            "CH-1005",
+            "CH-1006"
+          ]
+        },
+        {
+          "text": "What that approach gives up, and the authors' own limits. An HMAC tag is not transferable, so a validator cannot prove to a third party that another validator sent a message [[CH-1004]]; safety and liveness hold, but evidence of equivocation that anyone can check does not, and that is what slashing and after-the-fact attribution rest on. Pairwise channels also mean a tag per recipient and fresh setup at every validator-set change, which suits validator sets in the tens to low hundreds rather than a large open set. The authors list a research prototype, failure-free benchmark runs, and post-quantum validator signatures still needed to prove state to light clients, bridges and joining validators [[CH-1004]]",
+          "refs": [
+            "CH-1004"
+          ]
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-19"
     },
     {
       "id": "xrp-ledger",
@@ -1585,10 +1601,12 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "\"Network integrity will be addressed through a protocol upgrade to SCP\"; no design or date published. SCP {{validator|validators}} sign with {{eddsa|Ed25519}} today [[CH-037]]",
+          "text": "\"Network integrity will be addressed through a protocol upgrade to SCP\"; no design or date published. SCP {{validator|validators}} sign with {{eddsa|Ed25519}} today [[CH-037]] Separately, researchers at the Stellar Development Foundation and Aptos Labs have published and benchmarked a signature-free design that would need no post-quantum signatures on the consensus path, which is research by employees of both and not a plan of either network [[CH-1004]]",
           "refs": [
-            "CH-037"
-          ]
+            "CH-037",
+            "CH-1004"
+          ],
+          "short": "Network integrity to be addressed by an SCP upgrade, no design or date; employees' signature-free research exists"
         }
       },
       "schemes": [
@@ -1623,9 +1641,23 @@
           "refs": [
             "CH-037"
           ]
+        },
+        {
+          "text": "Signature-free consensus, published 17 Dec 2026 by researchers at the Stellar Development Foundation, Aptos Labs and HKUST (Guangzhou): {{validator|validators}} authenticate consensus messages with 32-byte HMAC-SHA256 tags under pairwise keys from a one-time {{ml-kem|ML-KEM}} exchange, so no post-quantum signature travels on the consensus path [[CH-1004]]. Their Simple-IT protocol, to appear at IEEE S&P 2027, commits in under 600 ms with 50 validators on three continents, a latency at most 10% above the same protocol using {{bls|BLS12-381}}, while the {{ml-dsa|ML-DSA-65}} version sits near a second [[CH-1004]] [[CH-1005]] [[CH-1006]]. The size argument: with 100 validators a quorum certificate is 222 KB under ML-DSA-65 against 109 bytes under BLS12-381 [[CH-1004]]",
+          "refs": [
+            "CH-1004",
+            "CH-1005",
+            "CH-1006"
+          ]
+        },
+        {
+          "text": "What that approach gives up, and the authors' own limits. An HMAC tag is not transferable, so a validator cannot prove to a third party that another validator sent a message [[CH-1004]]; safety and liveness hold, but evidence of equivocation that anyone can check does not, and that is what slashing and after-the-fact attribution rest on. Pairwise channels also mean a tag per recipient and fresh setup at every validator-set change, which suits validator sets in the tens to low hundreds rather than a large open set. The authors list a research prototype, failure-free benchmark runs, and post-quantum validator signatures still needed to prove state to light clients, bridges and joining validators [[CH-1004]]",
+          "refs": [
+            "CH-1004"
+          ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-19"
     },
     {
       "id": "starknet",
