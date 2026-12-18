@@ -264,10 +264,23 @@ USE_SCHEME_NOT_NAMED = "not named"
 LEVELS_NEEDING_REFS = frozenset({"production", "live", "partly-live", "testing", "planned", "research"})
 
 # A standard marker `[[std:<id>]]` links a standard and is never a reference (pq-roadmap-site-v2#D7).
-STD_MARKER = re.compile(r"\[\[std:([a-z0-9-]+)\]\]")
+# `[[std:<id>|title]]` asks for the document's own title after its number, quoted (#D237); nothing else may
+# follow the pipe, so a hand-typed title can never reach a page in the data's name.
+STD_MARKER = re.compile(r"\[\[std:([a-z0-9-]+)(?:\|title)?\]\]")
+STD_TITLE_SUFFIX = "|title]]"  # how a marker that asks for the title ends
+# Where a standard marker begins. The renderer replaces what it matches and leaves everything else as text, so a
+# marker it cannot read is printed to the page as its own source instead of failing: every one of these must
+# begin a marker STD_MARKER matches, and `_check_standard_markers` is what holds that (#D237).
+STD_MARKER_START = "[[std:"
+MARKER_SNIPPET = 40  # how much of a spoilt marker an error quotes back
 REF_MARKER = re.compile(r"\[\[(?!std:|fig:)([^\[\]|]+)\]\]")
 # A figure marker `[[fig:<diagram id>]]` places a diagram of `data/diagrams.json` in a lesson (v3.1 diagrams).
 FIG_MARKER = re.compile(r"\[\[fig:([a-z0-9-]+)\]\]")
+
+
+def asks_for_title(marker: str) -> bool:
+    """Whether a matched standard marker asks for the standard's own title (`[[std:<id>|title]]`)."""
+    return marker.endswith(STD_TITLE_SUFFIX)
 # The diagrams' SVG files, copied into the site with the rest of `static/` (served under `diagrams/`).
 DIAGRAM_DIR = Path(__file__).resolve().parents[1] / "static" / "diagrams"
 DIAGRAM_SLOTS = ("summary", "intro", "marker")  # plus "entry:<entry id>" on a category page
@@ -798,7 +811,7 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
     for layer, cell in (entry.get("layers") or {}).items():
         if layer not in layers:
             problems.append(warning(where, f"layer {layer!r} is not one of the category's layers; not shown"))
-        problems += _check_cell(cell, f"{where} layer {layer}")
+        problems += _check_cell(cell, f"{where} layer {layer}", site.standards)
         problems += _check_testing_where(cell, f"{where} layer {layer}", where.split("/")[-1].split(".json")[0])
     for layer in layers:
         if layer not in (entry.get("layers") or {}):
@@ -1036,17 +1049,28 @@ def _is_intro(intro: object) -> bool:
     return isinstance(intro, list) and bool(intro) and (all(isinstance(item, str) for item in intro) or is_prose(intro))
 
 
-def visible_words(cell_text: str) -> int:
+def visible_words(cell_text: str, standards: dict[str, dict] | None = None) -> int:
     """The words a reader sees in a data string (pq-readability-hw-staking#D42): `[[ref]]` and `[[fig:…]]` markers
     dropped, a `[[std:…]]` one word, a labelled term its label's words, a bare `{{id}}` one word.
+
+    A marker that asks for the standard's title (`[[std:<id>|title]]`, #D237) also shows that title, so with the
+    standards at hand its words are counted; without them it counts as the one word a bare marker does.
 
     Punctuation stuck to a marker joins its word, as the reader sees it: `({{ml-dsa}})` is one word, and so is
     `accounts [[CH-001]].`, where the full stop follows a dropped reference. A marker touching a letter or a digit
     stays a word of its own, so two words never merge."""
-    shown = _shown_in_place(STD_MARKER, lambda match: "standard", cell_text or "")
+    shown = _shown_in_place(STD_MARKER, lambda match: _standard_shown_as(match, standards), cell_text or "")
     shown = _shown_in_place(ANY_MARKER, lambda match: DROPPED_MARKER, shown)
     shown = _shown_in_place(TERM_MARKER, lambda match: match.group(2) if match.group(2) is not None else "term", shown)
     return sum(1 for token in shown.split() if _is_visible_word(token))
+
+
+def _standard_shown_as(match: re.Match, standards: dict[str, dict] | None) -> str:
+    """What a standard marker puts in the reader's line: its number, and its title when the marker asks for one."""
+    if not asks_for_title(match.group(0)) or not standards:
+        return "standard"
+    title = str(standards.get(match.group(1), {}).get("title") or "")
+    return f'standard "{title}"' if title else "standard"
 
 
 # Where a `[[ref]]` or `[[fig:…]]` marker stood: no word of its own, but punctuation stuck to it is not one either.
@@ -1073,7 +1097,7 @@ def _is_visible_word(token: str) -> bool:
     return bool(seen)
 
 
-def _check_cell(cell: dict, where: str) -> list[Problem]:
+def _check_cell(cell: dict, where: str, standards: dict[str, dict] | None = None) -> list[Problem]:
     level, cell_text = cell.get("level"), cell.get("text", "")
     if level not in LEGEND:
         return [error(where, f"level {level!r} is not one of {', '.join(LEGEND)}")]
@@ -1082,16 +1106,16 @@ def _check_cell(cell: dict, where: str) -> list[Problem]:
         return [error(where, f"a {level!r} cell must cite at least one reference")]
     if level == "none" and not SEARCHED_SUFFIX.search(cell_text):
         return [error(where, "a 'none' cell's text must end with \"(searched YYYY-MM-DD)\"")]
-    return _check_short(cell, where)
+    return _check_short(cell, where, standards)
 
 
-def _check_short(cell: dict, where: str) -> list[Problem]:
+def _check_short(cell: dict, where: str, standards: dict[str, dict] | None = None) -> list[Problem]:
     """A cell over 25 visible words needs a `short` line, which adds no fact (pq-readability-hw-staking#D3, #D4, #D30:
     warnings until the tests take over in P3); a marker in it is an error, since the cell would cite nothing there."""
     cell_text = cell.get("text", "")
     if "short" not in cell:
-        if visible_words(cell_text) > SHORT_NEEDED_OVER_WORDS:
-            return [warning(where, f"{visible_words(cell_text)} visible words and no short line (over {SHORT_NEEDED_OVER_WORDS} needs one)")]
+        if visible_words(cell_text, standards) > SHORT_NEEDED_OVER_WORDS:
+            return [warning(where, f"{visible_words(cell_text, standards)} visible words and no short line (over {SHORT_NEEDED_OVER_WORDS} needs one)")]
         return []
     short = cell["short"]
     if not isinstance(short, str) or not short.strip():
@@ -1099,8 +1123,8 @@ def _check_short(cell: dict, where: str) -> list[Problem]:
     if ANY_MARKER.search(short):
         return [error(where, "short holds a [[…]] marker; name a standard in words and leave references to the text")]
     problems = []
-    if visible_words(short) > SHORT_MAX_WORDS:
-        problems.append(warning(where, f"short has {visible_words(short)} visible words (at most {SHORT_MAX_WORDS})"))
+    if visible_words(short, standards) > SHORT_MAX_WORDS:
+        problems.append(warning(where, f"short has {visible_words(short, standards)} visible words (at most {SHORT_MAX_WORDS})"))
     in_text = set(NUMBER.findall(cell_text))
     missing = [number for number in NUMBER.findall(short) if number not in in_text]
     if missing:
@@ -1196,9 +1220,37 @@ def _check_citations(site: Site) -> list[Problem]:
             problems += [error(where, f"unknown term id {term_id!r}") for term_id in term_ids if term_id not in site.terms]
             problems += [error(where, f"unknown standard id {std_id!r} (not in standards.json)")
                          for std_id in standard_ids if std_id not in site.standards]
+            if kind != "ref":
+                problems += _check_standard_markers(where, found, site)
     for ref_id in site.refs:
         if ref_id not in cited:
             problems.append(warning(f"references/{site.ref_files[ref_id]}.json#{ref_id}", "reference never cited"))
+    return problems
+
+
+def _check_standard_markers(where: str, data_text: str, site: Site) -> list[Problem]:
+    """Every `[[std:` in the data begins a marker the renderer understands, and a marker that asks for a title
+    names a standard that has one (#D237).
+
+    The first half matters more than it looks: a marker the renderer cannot read is not dropped and does not
+    fail, it is printed to the page as its own source text. `[[std:eip-8530|title]]` written against a renderer
+    that knows only `[[std:<id>]]` matches neither STD_MARKER nor REF_MARKER, and no other check sees it, so the
+    page would carry the marker's own characters where a citation belongs. So every start is checked, not only
+    the ones a regex can recognise as spoilt: a missing bracket, an upper-case id and a title typed into the
+    marker all fail the build here."""
+    problems = []
+    position = data_text.find(STD_MARKER_START)
+    while position != -1:
+        if not STD_MARKER.match(data_text, position):
+            spoilt = data_text[position:position + MARKER_SNIPPET]
+            problems.append(error(where, f"{spoilt!r} does not begin a standard marker the build can render; "
+                                         "write [[std:<id>]] or [[std:<id>|title]]"))
+        position = data_text.find(STD_MARKER_START, position + 1)
+    for match in STD_MARKER.finditer(data_text):
+        standard = site.standards.get(match.group(1))
+        if asks_for_title(match.group(0)) and standard is not None and not standard.get("title"):
+            problems.append(error(where, f"{match.group(0)} asks for a title, and {match.group(1)} has none in "
+                                         "standards.json"))
     return problems
 
 
@@ -1297,6 +1349,13 @@ def _check_standards(site: Site) -> list[Problem]:
             problems.append(error(where, "id does not follow the standard id patterns (fips-<n>, rfc-<n>, eip-<n>, ...)"))
         if not standard.get("name") or not standard.get("body"):
             problems.append(error(where, "standard without its name or its body"))
+        title = standard.get("title")
+        if title is not None and not (isinstance(title, str) and title.strip()):
+            problems.append(error(where, "title is present but empty; a standard with no title of its own leaves "
+                                         "the field out (#D237)"))
+        elif isinstance(title, str) and title.strip() == str(standard.get("name", "")).strip():
+            problems.append(error(where, "title repeats the name; a title is the document's own title, not its "
+                                         "number (#D237)"))
         if not _is_web_url(standard.get("url")):
             problems.append(error(where, f"url is not an http(s) URL: {standard.get('url')!r}"))
     return problems

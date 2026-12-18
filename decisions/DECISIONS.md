@@ -100,6 +100,7 @@ Each entry says who decided:
   - [D195 — Every GitHub reference names a commit, whatever its kind (2026-12-17)](#d195--every-github-reference-names-a-commit-whatever-its-kind-2026-12-17)
   - [D199 — A height fixed by a specification, plus a dated reading of the chain, satisfies M4 (2026-12-17)](#d199--a-height-fixed-by-a-specification-plus-a-dated-reading-of-the-chain-satisfies-m4-2026-12-17)
   - [D220 — A reference's date is not evidence that a row was re-checked (2026-12-17)](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17)
+  - [D237 — A standard's number may carry the document's own title, quoted (2026-12-18)](#d237--a-standards-number-may-carry-the-documents-own-title-quoted-2026-12-18)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -923,6 +924,21 @@ Each entry says who decided:
 - **What does move `as_of`:** reading the project's own channels again, and recording either what was found or that nothing was found on a stated date. The second is a claim like any other, as recorded in [D215](#d215--the-wallet-news-refresh-of-17-december-2026-and-what-a-nothing-found-sentence-must-say-2026-12-17).
 - **Alternatives considered:** moving `as_of` so that a reader sees the row changed, refused because what changed is a citation's metadata and not any claim the row makes; and leaving the year in place to avoid the question, refused because a bare year is not a date and nineteen citations were showing one.
 - **Decided by:** the maintainer's reviewer, on a correction proposed and applied by an assistant in the same plan.
+
+### D237 — A standard's number may carry the document's own title, quoted (2026-12-18)
+
+- **Decision:** each standard in `data/standards.json` holds `title`, the title of the document it names, copied verbatim from the issuer. A marker written `[[std:<id>|title]]` renders the number and that title in quotation marks inside one link — `EIP-8483 "Post-Quantum Material Registration"` — and a bare `[[std:<id>]]` renders the number alone, as before.
+  - **The quotation marks are the point.** They say the words are the document's own title and not this site's paraphrase, which is how the data already cited CPS-0027 and TIP-899 by hand.
+  - **Asked for, not automatic.** The build refuses `|title` on a standard that has no title.
+  - **Every `[[std:` must begin a marker the build can render.** A marker the renderer cannot read is not dropped and does not fail: it is printed to the page as its own source text, since `REF_MARKER` refuses anything holding `std:` or a pipe and the unmarked-standard test looks for an upper-case series word. A build error is the only guard there is, so a missing bracket, an upper-case id or a title typed into the marker all fail the build.
+  - **Three standards have no title and keep the field out:** FIPS 206 is unpublished, NIST's additional-signatures process is a process rather than a document, and SIMD-0714's own title field holds only the series word.
+- **Why:** a reader meeting "EIP-8483" or "FIPS 204" learns nothing from the number. The maintainer asked for the easier-to-understand name beside it.
+- **Why it is not rendered at every marker:** the data holds 434 standard markers, and the prose already glosses many of them by hand — "Draft [[std:eip-8141]] (frame transactions)", "[[std:fips-205]] ({{slh-dsa}})". Expanding every marker would print the gloss twice and roughly double the length of table cells that exist to be scanned, so the expansion is asked for where it helps and left out where the sentence already explains.
+- **What the titles rest on:** each one was read from the document itself or from the issuer's record of it — the proposal's own front matter in `ethereum/EIPs`, `ethereum/ERCs`, `bitcoin/bips`, `cardano-foundation/CIPs`, `near/NEPs`, `stellar/stellar-protocol` and `solana-foundation/solana-improvement-documents`, the publication's cover page or its CSRC publication page for NIST, and the IETF Datatracker document record for an RFC or an Internet-Draft. None was written from memory.
+- **Where the word budget counts them:** `visible_words` counts a shown title's words, so a cell cannot grow past the 25-word limit unnoticed by asking for one.
+- **Alternatives considered:** expanding every marker, refused for the reason above; a tooltip or a popover on the number, refused because the site indexes only what a page displays, and a title no page displays could not be searched; a short gloss of our own beside the official title, refused because 65 glosses would be unverifiable text in a tracker whose rule is that claims come from sources; and a standards list page, not refused but left out of this change — see below.
+- **Not done, and left as named tasks:** no page of this site asks for a title yet, so the field reaches no reader until the prose markers are applied; the list of those edits was handed to the run's orchestrator rather than applied here, because `data/categories/chains.json` belongs to another seat. The site also has no page listing its standards, so there is no one place where a reader can read "EIP-8483" against its title. A "Standards" section or page, built from `standards.json` as the References page is built from the reference files, would show all 62.
+- **Decided by:** an assistant default, applied in run 33 and awaiting the maintainer's confirmation, under the request for "the EIP title (easier to understand name) with the EIP number".
 
 
 ## Data and categories

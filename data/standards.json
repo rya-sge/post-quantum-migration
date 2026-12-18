@@ -2,36 +2,42 @@
   {
     "id": "fips-140-2",
     "name": "FIPS 140-2",
+    "title": "Security Requirements for Cryptographic Modules",
     "url": "https://csrc.nist.gov/pubs/fips/140-2/upd2/final",
     "body": "NIST"
   },
   {
     "id": "fips-140-3",
     "name": "FIPS 140-3",
+    "title": "Security Requirements for Cryptographic Modules",
     "url": "https://csrc.nist.gov/pubs/fips/140-3/final",
     "body": "NIST"
   },
   {
     "id": "fips-186-5",
     "name": "FIPS 186-5",
+    "title": "Digital Signature Standard (DSS)",
     "url": "https://csrc.nist.gov/pubs/fips/186-5/final",
     "body": "NIST"
   },
   {
     "id": "fips-203",
     "name": "FIPS 203",
+    "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
     "url": "https://csrc.nist.gov/pubs/fips/203/final",
     "body": "NIST"
   },
   {
     "id": "fips-204",
     "name": "FIPS 204",
+    "title": "Module-Lattice-Based Digital Signature Standard",
     "url": "https://csrc.nist.gov/pubs/fips/204/final",
     "body": "NIST"
   },
   {
     "id": "fips-205",
     "name": "FIPS 205",
+    "title": "Stateless Hash-Based Digital Signature Standard",
     "url": "https://csrc.nist.gov/pubs/fips/205/final",
     "body": "NIST"
   },
@@ -44,72 +50,84 @@
   {
     "id": "sp-800-52r2",
     "name": "SP 800-52r2",
+    "title": "Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations",
     "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final",
     "body": "NIST"
   },
   {
     "id": "sp-800-186",
     "name": "SP 800-186",
+    "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
     "url": "https://csrc.nist.gov/pubs/sp/800/186/final",
     "body": "NIST"
   },
   {
     "id": "sp-800-208",
     "name": "SP 800-208",
+    "title": "Recommendation for Stateful Hash-Based Signature Schemes",
     "url": "https://csrc.nist.gov/pubs/sp/800/208/final",
     "body": "NIST"
   },
   {
     "id": "sp-800-227",
     "name": "SP 800-227",
+    "title": "Recommendations for Key-Encapsulation Mechanisms",
     "url": "https://csrc.nist.gov/pubs/sp/800/227/final",
     "body": "NIST"
   },
   {
     "id": "ir-8545",
     "name": "NIST IR 8545",
+    "title": "Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process",
     "url": "https://csrc.nist.gov/pubs/ir/8545/final",
     "body": "NIST"
   },
   {
     "id": "ir-8547",
     "name": "NIST IR 8547",
+    "title": "Transition to Post-Quantum Cryptography Standards",
     "url": "https://csrc.nist.gov/pubs/ir/8547/final",
     "body": "NIST"
   },
   {
     "id": "rfc-8017",
     "name": "RFC 8017",
+    "title": "PKCS #1: RSA Cryptography Specifications Version 2.2",
     "url": "https://www.rfc-editor.org/rfc/rfc8017",
     "body": "IETF"
   },
   {
     "id": "rfc-8032",
     "name": "RFC 8032",
+    "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
     "url": "https://www.rfc-editor.org/rfc/rfc8032",
     "body": "IRTF"
   },
   {
     "id": "rfc-8391",
     "name": "RFC 8391",
+    "title": "XMSS: eXtended Merkle Signature Scheme",
     "url": "https://www.rfc-editor.org/rfc/rfc8391",
     "body": "IRTF"
   },
   {
     "id": "rfc-8554",
     "name": "RFC 8554",
+    "title": "Leighton-Micali Hash-Based Signatures",
     "url": "https://www.rfc-editor.org/rfc/rfc8554",
     "body": "IRTF"
   },
   {
     "id": "rfc-9591",
     "name": "RFC 9591",
+    "title": "The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures",
     "url": "https://www.rfc-editor.org/rfc/rfc9591",
     "body": "IRTF"
   },
   {
     "id": "rfc-10024",
     "name": "RFC 10024",
+    "title": "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
     "url": "https://www.rfc-editor.org/rfc/rfc10024",
     "body": "IETF"
   },
@@ -122,246 +140,287 @@
   {
     "id": "draft-ietf-tls-ecdhe-mlkem",
     "name": "draft-ietf-tls-ecdhe-mlkem",
+    "title": "Post-quantum hybrid ECDHE-MLKEM Key Agreement for TLSv1.3",
     "url": "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/",
     "body": "IETF"
   },
   {
     "id": "draft-ietf-pquip-hybrid-signature-spectrums",
     "name": "draft-ietf-pquip-hybrid-signature-spectrums",
+    "title": "Hybrid signature spectrums",
     "url": "https://datatracker.ietf.org/doc/draft-ietf-pquip-hybrid-signature-spectrums/",
     "body": "IETF"
   },
   {
     "id": "draft-irtf-cfrg-bls-signature",
     "name": "draft-irtf-cfrg-bls-signature",
+    "title": "BLS Signatures",
     "url": "https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/",
     "body": "IRTF"
   },
   {
     "id": "draft-irtf-cfrg-pairing-friendly-curves",
     "name": "draft-irtf-cfrg-pairing-friendly-curves",
+    "title": "Pairing-Friendly Curves",
     "url": "https://datatracker.ietf.org/doc/draft-irtf-cfrg-pairing-friendly-curves/",
     "body": "IRTF"
   },
   {
     "id": "eip-196",
     "name": "EIP-196",
+    "title": "Precompiled contracts for addition and scalar multiplication on the elliptic curve alt_bn128",
     "url": "https://eips.ethereum.org/EIPS/eip-196",
     "body": "Ethereum"
   },
   {
     "id": "eip-197",
     "name": "EIP-197",
+    "title": "Precompiled contracts for optimal ate pairing check on the elliptic curve alt_bn128",
     "url": "https://eips.ethereum.org/EIPS/eip-197",
     "body": "Ethereum"
   },
   {
     "id": "eip-3607",
     "name": "EIP-3607",
+    "title": "Reject transactions from senders with deployed code",
     "url": "https://eips.ethereum.org/EIPS/eip-3607",
     "body": "Ethereum"
   },
   {
     "id": "eip-712",
     "name": "EIP-712",
+    "title": "Typed structured data hashing and signing",
     "url": "https://eips.ethereum.org/EIPS/eip-712",
     "body": "Ethereum"
   },
   {
     "id": "eip-4844",
     "name": "EIP-4844",
+    "title": "Shard Blob Transactions",
     "url": "https://eips.ethereum.org/EIPS/eip-4844",
     "body": "Ethereum"
   },
   {
     "id": "eip-7702",
     "name": "EIP-7702",
+    "title": "Set Code for EOAs",
     "url": "https://eips.ethereum.org/EIPS/eip-7702",
     "body": "Ethereum"
   },
   {
     "id": "eip-8141",
     "name": "EIP-8141",
+    "title": "Frame Transaction",
     "url": "https://eips.ethereum.org/EIPS/eip-8141",
     "body": "Ethereum"
   },
   {
     "id": "eip-8288",
     "name": "EIP-8288",
+    "title": "In-mempool signature and proof aggregation",
     "url": "https://eips.ethereum.org/EIPS/eip-8288",
     "body": "Ethereum"
   },
   {
     "id": "erc-1271",
     "name": "ERC-1271",
+    "title": "Standard Signature Validation Method for Contracts",
     "url": "https://ercs.ethereum.org/ERCS/erc-1271",
     "body": "Ethereum"
   },
   {
     "id": "erc-2612",
     "name": "ERC-2612",
+    "title": "Permit Extension for EIP-20 Signed Approvals",
     "url": "https://ercs.ethereum.org/ERCS/erc-2612",
     "body": "Ethereum"
   },
   {
     "id": "erc-4337",
     "name": "ERC-4337",
+    "title": "Account Abstraction Using Alt Mempool",
     "url": "https://ercs.ethereum.org/ERCS/erc-4337",
     "body": "Ethereum"
   },
   {
     "id": "erc-8499",
     "name": "ERC-8499",
+    "title": "Hash-Based Key Derivation from BIP-39",
     "url": "https://ercs.ethereum.org/ERCS/erc-8499",
     "body": "Ethereum"
   },
   {
     "id": "erc-8517",
     "name": "ERC-8517",
+    "title": "Post-Quantum Validator Seed Derivation",
     "url": "https://ercs.ethereum.org/ERCS/erc-8517",
     "body": "Ethereum"
   },
   {
     "id": "erc-8519",
     "name": "ERC-8519",
+    "title": "Post-Quantum Validator and Builder Keystore",
     "url": "https://ercs.ethereum.org/ERCS/erc-8519",
     "body": "Ethereum"
   },
   {
     "id": "bip-340",
     "name": "BIP-340",
+    "title": "Schnorr Signatures for secp256k1",
     "url": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
     "body": "Bitcoin"
   },
   {
     "id": "bip-341",
     "name": "BIP-341",
+    "title": "Taproot: SegWit version 1 spending rules",
     "url": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
     "body": "Bitcoin"
   },
   {
     "id": "bip-342",
     "name": "BIP-342",
+    "title": "Validation of Taproot Scripts",
     "url": "https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki",
     "body": "Bitcoin"
   },
   {
     "id": "bip-360",
     "name": "BIP-360",
+    "title": "Pay-to-Merkle-Root (P2MR)",
     "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
     "body": "Bitcoin"
   },
   {
     "id": "bip-361",
     "name": "BIP-361",
+    "title": "Post Quantum Migration and Legacy Signature Sunset",
     "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
     "body": "Bitcoin"
   },
   {
     "id": "bip-363",
     "name": "BIP-363",
+    "title": "SHRINCS: A Compact Hash-Based Signature Scheme",
     "url": "https://github.com/bitcoin/bips/pull/2407",
     "body": "Bitcoin"
   },
   {
     "id": "cip-0197",
     "name": "CIP-0197",
+    "title": "Post-Quantum ZK Signatures for HD Wallets",
     "url": "https://github.com/cardano-foundation/CIPs/pull/1242",
     "body": "Cardano"
   },
   {
     "id": "cip-0206",
     "name": "CIP-0206",
+    "title": "ML-DSA and SLH-DSA Signature Verification Builtins",
     "url": "https://github.com/cardano-foundation/CIPs/tree/master/CIP-0206",
     "body": "Cardano"
   },
   {
     "id": "cps-0027",
     "name": "CPS-0027",
+    "title": "Approaches to post-quantum signatures",
     "url": "https://github.com/cardano-foundation/CIPs/blob/master/CPS-0027/README.md",
     "body": "Cardano"
   },
   {
     "id": "cps-0030",
     "name": "CPS-0030",
+    "title": "Quantum-secure settlement layer",
     "url": "https://github.com/cardano-foundation/CIPs/blob/master/CPS-0030/README.md",
     "body": "Cardano"
   },
   {
     "id": "tip-899",
     "name": "TIP-899",
+    "title": "Post-Quantum Signature Support",
     "url": "https://github.com/tronprotocol/tips/issues/899",
     "body": "TRON"
   },
   {
     "id": "nep-645",
     "name": "NEP-645",
+    "title": "ML-DSA-65 Post-Quantum Transaction Signatures",
     "url": "https://github.com/near/neps/pull/645",
     "body": "NEAR"
   },
   {
     "id": "cap-0087",
     "name": "CAP-87",
+    "title": "Host functions for ML-DSA signature verification",
     "url": "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md",
     "body": "Stellar"
   },
   {
     "id": "eip-7951",
     "name": "EIP-7951",
+    "title": "Precompile for secp256r1 Curve Support",
     "url": "https://eips.ethereum.org/EIPS/eip-7951",
     "body": "Ethereum"
   },
   {
     "id": "eip-8530",
     "name": "EIP-8530",
+    "title": "Post-Quantum Consensus Signatures",
     "url": "https://eips.ethereum.org/EIPS/eip-8530",
     "body": "Ethereum"
   },
   {
     "id": "eip-8483",
     "name": "EIP-8483",
+    "title": "Post-Quantum Material Registration",
     "url": "https://eips.ethereum.org/EIPS/eip-8483",
     "body": "Ethereum"
   },
   {
     "id": "eip-8298",
     "name": "EIP-8298",
+    "title": "SETCODEFROM Code Reuse Instruction",
     "url": "https://eips.ethereum.org/EIPS/eip-8298",
     "body": "Ethereum"
   },
   {
     "id": "eip-8502",
     "name": "EIP-8502",
+    "title": "Dynamic individual consolidation incentive",
     "url": "https://eips.ethereum.org/EIPS/eip-8502",
     "body": "Ethereum"
   },
   {
     "id": "eip-8365",
     "name": "EIP-8365",
+    "title": "Disallow new 0x00 validators",
     "url": "https://eips.ethereum.org/EIPS/eip-8365",
     "body": "Ethereum"
   },
   {
     "id": "rfc-10073",
     "name": "RFC 10073",
+    "title": "Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure",
     "url": "https://www.rfc-editor.org/rfc/rfc10073",
     "body": "IETF"
   },
   {
     "id": "eip-8051",
     "name": "EIP-8051",
+    "title": "Precompile for ML-DSA signature verification",
     "url": "https://eips.ethereum.org/EIPS/eip-8051",
     "body": "Ethereum"
   },
   {
     "id": "eip-7851",
     "name": "EIP-7851",
+    "title": "Code-Controlled EOA Delegation",
     "url": "https://eips.ethereum.org/EIPS/eip-7851",
     "body": "Ethereum"
   },
   {
     "id": "eip-8151",
     "name": "EIP-8151",
+    "title": "Account Code Restricted ecRecover",
     "url": "https://eips.ethereum.org/EIPS/eip-8151",
     "body": "Ethereum"
   },
@@ -374,18 +433,21 @@
   {
     "id": "simd-0742",
     "name": "SIMD-0742",
+    "title": "Increase TxV1 Size Limit to 8192 Bytes",
     "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md",
     "body": "Solana"
   },
   {
     "id": "simd-0759",
     "name": "SIMD-0759",
+    "title": "Typed Transaction Signers",
     "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
     "body": "Solana"
   },
   {
     "id": "simd-0772",
     "name": "SIMD-0772",
+    "title": "Post-Quantum Consensus Safety",
     "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
     "body": "Solana"
   }
