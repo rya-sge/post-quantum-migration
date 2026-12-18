@@ -4309,5 +4309,14 @@
     "url": "https://github.com/quantumpurse/key-vault-wasm",
     "kind": "code",
     "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-995",
+    "title": "Waystone: Bitcoin cryptography upgrade proposal",
+    "publisher": "Delving Bitcoin (Bitcoin developers)",
+    "date": "2026-12-17",
+    "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+    "kind": "official",
+    "accessed": "2026-12-18"
   }
 ]
