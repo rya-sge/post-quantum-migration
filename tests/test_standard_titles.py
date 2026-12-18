@@ -176,6 +176,14 @@ class StandardMarkerCheckTest(unittest.TestCase):
         html = text("a cell [[std:eip-8483|Post-Quantum Material Registration]]", site, PageContext("chains.html"))
         self.assertIn("[[std:eip-8483|Post-Quantum Material Registration]]", html)
 
+    def test_a_title_that_is_only_the_number_is_an_error(self):
+        self.standards[0]["title"] = self.standards[0]["name"]
+        self.assertTrue(any("title repeats the name" in problem for problem in self.problems()), self.problems())
+
+    def test_an_empty_title_is_an_error(self):
+        self.standards[0]["title"] = "  "
+        self.assertTrue(any("title is present but empty" in problem for problem in self.problems()), self.problems())
+
 
 class UnresolvedMarkerOnAPageTest(unittest.TestCase):
     """The guard on the output: no built page carries a `[[` at all (#D237).
@@ -213,14 +221,6 @@ class UnresolvedMarkerOnAPageTest(unittest.TestCase):
         carrying = [path.relative_to(built).as_posix() for path in sorted(built.rglob("*.html"))
                     if checks.UNRESOLVED_MARKER in path.read_text(encoding="utf-8")]
         self.assertEqual(carrying, [], "built pages carrying an unresolved marker")
-
-    def test_a_title_that_is_only_the_number_is_an_error(self):
-        self.standards[0]["title"] = self.standards[0]["name"]
-        self.assertTrue(any("title repeats the name" in problem for problem in self.problems()), self.problems())
-
-    def test_an_empty_title_is_an_error(self):
-        self.standards[0]["title"] = "  "
-        self.assertTrue(any("title is present but empty" in problem for problem in self.problems()), self.problems())
 
 
 if __name__ == "__main__":
