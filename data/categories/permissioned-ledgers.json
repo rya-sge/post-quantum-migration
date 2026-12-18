@@ -25,6 +25,9 @@
       "id": "besu",
       "name": "Hyperledger Besu",
       "url": "https://www.lfdecentralizedtrust.org/projects/besu",
+      "channels": {
+        "x": "@Besu_eth"
+      },
       "layers": {
         "accounts": {
           "level": "research",

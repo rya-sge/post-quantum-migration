@@ -1287,15 +1287,6 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-160",
-    "title": "Update EIP-8141: follow the leanSPHINCS of ethereum/lean-sphincs (commit 2a8d5a46)",
-    "publisher": "ethereum/EIPs (GitHub)",
-    "date": "2026-12-11",
-    "url": "https://github.com/ethereum/EIPs/commit/2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
-    "kind": "official",
-    "accessed": "2026-12-11"
-  },
-  {
     "id": "CH-146",
     "title": "Access keys",
     "publisher": "NEAR documentation",
@@ -1375,6 +1366,15 @@
     "url": "https://github.com/litecoin-project/litecoin/blob/9fe73a4bd1433f9b90ee0ea5fc6e985b6702d343/src/pubkey.h#L35-L40",
     "kind": "code",
     "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-160",
+    "title": "Update EIP-8141: follow the leanSPHINCS of ethereum/lean-sphincs (commit 2a8d5a46)",
+    "publisher": "ethereum/EIPs (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/ethereum/EIPs/commit/2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+    "kind": "official",
+    "accessed": "2026-12-11"
   },
   {
     "id": "CH-161",
@@ -1980,51 +1980,6 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-700",
-    "title": "Arbitrum docs: Ownership structure and access control (chain owner, Upgrade Executor, Security Council)",
-    "publisher": "Offchain Labs",
-    "date": "2026-01-27",
-    "url": "https://github.com/OffchainLabs/arbitrum-docs/blob/bf972645c0a84f179e1a48900c0e25015dcaecd7/docs/launch-arbitrum-chain/04-maintain-your-chain/03-ownership-structure-access-control.mdx#L10-L42",
-    "kind": "official",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-701",
-    "title": "Aave permissions book, Ethereum V3: pool pause and freeze held by Executor_lvl1 and the Aave Protocol Guardian",
-    "publisher": "Aave DAO",
-    "date": "2026-11-27",
-    "url": "https://github.com/aave-dao/aave-permissions-book/blob/f3d4dbab6f3a63987ba147d753de22079ecf5b3b/out/ETHEREUM-V3.md#L84-L85",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-702",
-    "title": "Aave permissions book, Ethereum V3: the Aave Governance Guardian can cancel proposals and payloads",
-    "publisher": "Aave DAO",
-    "date": "2026-11-27",
-    "url": "https://github.com/aave-dao/aave-permissions-book/blob/f3d4dbab6f3a63987ba147d753de22079ecf5b3b/out/ETHEREUM-V3.md#L139-L142",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-703",
-    "title": "Aave permissions book, Ethereum V3: guardian Safes and their thresholds (4/7, 5/9)",
-    "publisher": "Aave DAO",
-    "date": "2026-11-27",
-    "url": "https://github.com/aave-dao/aave-permissions-book/blob/f3d4dbab6f3a63987ba147d753de22079ecf5b3b/out/ETHEREUM-V3.md#L200-L210",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-704",
-    "title": "Safe smart account: checkNSignatures (owner signatures checked with ecrecover)",
-    "publisher": "Safe",
-    "date": "",
-    "url": "https://github.com/safe-global/safe-smart-account/blob/c2a6146a0e61ad998bb9564b38ecae968e944756/contracts/Safe.sol#L329-L361",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
     "id": "CH-500",
     "title": "crypto/txscript/src/opcodes/mod.rs: signature opcodes (rusty-kaspa)",
     "publisher": "Kaspa (GitHub)",
@@ -2331,6 +2286,42 @@
     "accessed": "2026-12-13"
   },
   {
+    "id": "CH-534",
+    "title": "avalanchego/staking/tls.go: new staking certificates use ECDSA P-256",
+    "publisher": "Flare (GitHub)",
+    "date": "",
+    "url": "https://github.com/flare-foundation/go-flare/blob/15e870a4629bd24263981d5685822bba5df3eced/avalanchego/staking/tls.go#L96-L100",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-535",
+    "title": "avalanchego/staking/verify.go: staking signatures checked with RSA or ECDSA",
+    "publisher": "Flare (GitHub)",
+    "date": "",
+    "url": "https://github.com/flare-foundation/go-flare/blob/15e870a4629bd24263981d5685822bba5df3eced/avalanchego/staking/verify.go#L31-L38",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-536",
+    "title": "x/e2ee/types/msg.go: registered keys must be age X25519 recipients",
+    "publisher": "Cronos (GitHub)",
+    "date": "",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/x/e2ee/types/msg.go#L21-L24",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-537",
+    "title": "app/proposal.go: the block list is decrypted with the node's age identity",
+    "publisher": "Cronos (GitHub)",
+    "date": "",
+    "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/app/proposal.go#L209-L230",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
     "id": "CH-600",
     "title": "Mantle V2 README: an OP Stack adaptation with EigenDA and MNT gas",
     "publisher": "Mantle (mantle-xyz/mantle-v2, GitHub)",
@@ -2400,51 +2391,6 @@
     "date": "2026-06-09",
     "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/overview/scroll-upgrades/euclid-upgrade.mdx#L38-L62",
     "kind": "official",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-637",
-    "title": "Accounts and state: the same two account types as Ethereum (externally-owned and contract accounts)",
-    "publisher": "Scroll (scroll-tech/scroll-documentation, GitHub)",
-    "date": "2026-06-09",
-    "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/chain/accounts.mdx#L12",
-    "kind": "official",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-638",
-    "title": "core/types/transaction_signing.go: Sender recovers the address from a secp256k1 signature",
-    "publisher": "XDC Network (XDPoSChain, GitHub)",
-    "date": "",
-    "url": "https://github.com/XinFinOrg/XDPoSChain/blob/03a7b9fcc2f12a28b7b15d706ae356be8091ca45/core/types/transaction_signing.go#L126-L133",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-639",
-    "title": "Mantle core component versions (VERSION.md): op-succinct among the core components",
-    "publisher": "Mantle (mantle-v2, GitHub)",
-    "date": "",
-    "url": "https://github.com/mantle-xyz/mantle-v2/blob/95c43e684c727366988a209ff614aa7225764842/VERSION.md#L5-L14",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-640",
-    "title": "Nitro enclave proof crate: P-384 hints for on-chain hinted ECDSA384 verification",
-    "publisher": "World Chain (worldcoin/world-chain, GitHub)",
-    "date": "",
-    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/proofs/measured/nitro-enclave/src/lib.rs#L46-L48",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-641",
-    "title": "Proof signing boundaries: P-384 attestation verification and the enclave's proof-result signing key",
-    "publisher": "World Chain (worldcoin/world-chain, GitHub)",
-    "date": "",
-    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/docs/proof/signing-boundaries.md#L50",
-    "kind": "code",
     "accessed": "2026-12-13"
   },
   {
@@ -2709,6 +2655,96 @@
     "accessed": "2026-12-13"
   },
   {
+    "id": "CH-637",
+    "title": "Accounts and state: the same two account types as Ethereum (externally-owned and contract accounts)",
+    "publisher": "Scroll (scroll-tech/scroll-documentation, GitHub)",
+    "date": "2026-06-09",
+    "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/chain/accounts.mdx#L12",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-638",
+    "title": "core/types/transaction_signing.go: Sender recovers the address from a secp256k1 signature",
+    "publisher": "XDC Network (XDPoSChain, GitHub)",
+    "date": "",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/blob/03a7b9fcc2f12a28b7b15d706ae356be8091ca45/core/types/transaction_signing.go#L126-L133",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-639",
+    "title": "Mantle core component versions (VERSION.md): op-succinct among the core components",
+    "publisher": "Mantle (mantle-v2, GitHub)",
+    "date": "",
+    "url": "https://github.com/mantle-xyz/mantle-v2/blob/95c43e684c727366988a209ff614aa7225764842/VERSION.md#L5-L14",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-640",
+    "title": "Nitro enclave proof crate: P-384 hints for on-chain hinted ECDSA384 verification",
+    "publisher": "World Chain (worldcoin/world-chain, GitHub)",
+    "date": "",
+    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/proofs/measured/nitro-enclave/src/lib.rs#L46-L48",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-641",
+    "title": "Proof signing boundaries: P-384 attestation verification and the enclave's proof-result signing key",
+    "publisher": "World Chain (worldcoin/world-chain, GitHub)",
+    "date": "",
+    "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/docs/proof/signing-boundaries.md#L50",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-700",
+    "title": "Arbitrum docs: Ownership structure and access control (chain owner, Upgrade Executor, Security Council)",
+    "publisher": "Offchain Labs",
+    "date": "2026-01-27",
+    "url": "https://github.com/OffchainLabs/arbitrum-docs/blob/bf972645c0a84f179e1a48900c0e25015dcaecd7/docs/launch-arbitrum-chain/04-maintain-your-chain/03-ownership-structure-access-control.mdx#L10-L42",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-701",
+    "title": "Aave permissions book, Ethereum V3: pool pause and freeze held by Executor_lvl1 and the Aave Protocol Guardian",
+    "publisher": "Aave DAO",
+    "date": "2026-11-27",
+    "url": "https://github.com/aave-dao/aave-permissions-book/blob/f3d4dbab6f3a63987ba147d753de22079ecf5b3b/out/ETHEREUM-V3.md#L84-L85",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-702",
+    "title": "Aave permissions book, Ethereum V3: the Aave Governance Guardian can cancel proposals and payloads",
+    "publisher": "Aave DAO",
+    "date": "2026-11-27",
+    "url": "https://github.com/aave-dao/aave-permissions-book/blob/f3d4dbab6f3a63987ba147d753de22079ecf5b3b/out/ETHEREUM-V3.md#L139-L142",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-703",
+    "title": "Aave permissions book, Ethereum V3: guardian Safes and their thresholds (4/7, 5/9)",
+    "publisher": "Aave DAO",
+    "date": "2026-11-27",
+    "url": "https://github.com/aave-dao/aave-permissions-book/blob/f3d4dbab6f3a63987ba147d753de22079ecf5b3b/out/ETHEREUM-V3.md#L200-L210",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CH-704",
+    "title": "Safe smart account: checkNSignatures (owner signatures checked with ecrecover)",
+    "publisher": "Safe",
+    "date": "",
+    "url": "https://github.com/safe-global/safe-smart-account/blob/c2a6146a0e61ad998bb9564b38ecae968e944756/contracts/Safe.sol#L329-L361",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
     "id": "CH-750",
     "title": "Sui protocol config: protocol version 145 sets mldsa65_auth on every chain, mainnet included",
     "publisher": "Mysten Labs",
@@ -2814,42 +2850,6 @@
     "date": "2026-12-09",
     "url": "https://www.sui.io/post-quantum",
     "kind": "official",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-534",
-    "title": "avalanchego/staking/tls.go: new staking certificates use ECDSA P-256",
-    "publisher": "Flare (GitHub)",
-    "date": "",
-    "url": "https://github.com/flare-foundation/go-flare/blob/15e870a4629bd24263981d5685822bba5df3eced/avalanchego/staking/tls.go#L96-L100",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-535",
-    "title": "avalanchego/staking/verify.go: staking signatures checked with RSA or ECDSA",
-    "publisher": "Flare (GitHub)",
-    "date": "",
-    "url": "https://github.com/flare-foundation/go-flare/blob/15e870a4629bd24263981d5685822bba5df3eced/avalanchego/staking/verify.go#L31-L38",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-536",
-    "title": "x/e2ee/types/msg.go: registered keys must be age X25519 recipients",
-    "publisher": "Cronos (GitHub)",
-    "date": "",
-    "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/x/e2ee/types/msg.go#L21-L24",
-    "kind": "code",
-    "accessed": "2026-12-13"
-  },
-  {
-    "id": "CH-537",
-    "title": "app/proposal.go: the block list is decrypted with the node's age identity",
-    "publisher": "Cronos (GitHub)",
-    "date": "",
-    "url": "https://github.com/crypto-org-chain/cronos/blob/efd0dc554c32870bf30600066f92c370f6095946/app/proposal.go#L209-L230",
-    "kind": "code",
     "accessed": "2026-12-13"
   },
   {
@@ -4182,6 +4182,123 @@
     "date": "2026-12-10",
     "url": "https://github.com/alephium/alephium/blob/29da7fe23ccf8e7a07e2c008aa53082c487e264c/docs/danube-upgrade.md",
     "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-981",
+    "title": "Provenance Blockchain: Post-Quantum Migration Plan (whitepaper)",
+    "publisher": "Provenance Blockchain and Figure",
+    "date": "2026-12-09",
+    "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-982",
+    "title": "Moving Dash to PQAI cryptography",
+    "publisher": "Dash Core Group (dash.org blog)",
+    "date": "2026-12-05",
+    "url": "https://www.dash.org/blog/dash-post-quantum-cryptography/",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-983",
+    "title": "DIP: Post-Quantum Masternode Keys and Predefined Withdrawal Address (pull request #200, draft)",
+    "publisher": "dashpay/dips (GitHub)",
+    "date": "2026-12-06",
+    "url": "https://github.com/dashpay/dips/pull/200",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-984",
+    "title": "DIP: Post-Quantum Outputs (pull request #202, draft)",
+    "publisher": "dashpay/dips (GitHub)",
+    "date": "2026-12-06",
+    "url": "https://github.com/dashpay/dips/pull/202",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-985",
+    "title": "DIP: Witnesses for Post-Quantum Spends (pull request #203, draft)",
+    "publisher": "dashpay/dips (GitHub)",
+    "date": "2026-12-06",
+    "url": "https://github.com/dashpay/dips/pull/203",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-986",
+    "title": "Technical Steering Committee meeting minutes, 9 December 2026 (post-quantum cryptography call with Input Output Research)",
+    "publisher": "Intersect",
+    "date": "2026-12-09",
+    "url": "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-09-2026",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-987",
+    "title": "CIP-0206: ML-DSA and SLH-DSA Signature Verification Builtins (status Proposed)",
+    "publisher": "Cardano Foundation (cips.cardano.org)",
+    "date": "2026-12-08",
+    "url": "https://cips.cardano.org/cip/CIP-0206",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-988",
+    "title": "CIP-????: Post-Quantum Credential Migration (pull request #1346, open)",
+    "publisher": "cardano-foundation/CIPs (GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1346",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-989",
+    "title": "TEP-911: Post-Quantum Backup Commitments for TON Wallets (status Active)",
+    "publisher": "ton-blockchain/TEPs (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-990",
+    "title": "Post-Quantum Keys for TON Wallets",
+    "publisher": "TON Status (@tonstatus)",
+    "date": "2026-12-16",
+    "url": "https://t.me/tonstatus/266",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-991",
+    "title": "Hegota schedules two account migration proposals (All Core Devs Execution #251)",
+    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "date": "2026-12-17",
+    "url": "https://pq.ethereum.org/updates/",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-992",
+    "title": "OP_CHECKSIGPQVERIFY: a consensus-level post-quantum signature check (discussion #4123)",
+    "publisher": "dogecoin/dogecoin (GitHub)",
+    "date": "2026-12-03",
+    "url": "https://github.com/dogecoin/dogecoin/discussions/4123",
+    "kind": "code",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-993",
+    "title": "Figure & Provenance Blockchain Publish Post-Quantum Migration Plan",
+    "publisher": "Figure Technology Solutions (investor relations)",
+    "date": "2026-12-09",
+    "url": "https://figure.gcs-web.com/news-releases/news-release-details/figure-provenance-blockchain-publish-post-quantum-migration-plan",
+    "kind": "official",
     "accessed": "2026-12-18"
   }
 ]

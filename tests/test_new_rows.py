@@ -163,8 +163,10 @@ class ChainRowsTest(unittest.TestCase):
         return {layer: cell["level"] for layer, cell in self.chains[row_id]["layers"].items()}
 
     def test_new_rows_at_the_logged_levels(self):
+        # Log D238: Dash's consensus was `none` for want of a source until Dash Core Group published its
+        # two-release plan on 5 Dec 2026 and opened the masternode-keys DIP, so it is now `planned`.
         expected = {
-            "dash": {"accounts": "planned", "consensus": "none"},
+            "dash": {"accounts": "planned", "consensus": "planned"},
             "robinhood-chain": {"accounts": "none", "consensus": "none"},
             "aster": {"accounts": "planned", "consensus": "none"},
         }
@@ -173,8 +175,20 @@ class ChainRowsTest(unittest.TestCase):
                 self.assertIn(row_id, self.chains)
                 self.assertEqual(self.levels(row_id), levels)
 
-    def test_dash_plans_platform_identity_keys_only(self):
-        self.assertTrue(self.chains["dash"]["layers"]["accounts"]["text"].startswith("Dash Platform identity keys only"))
+    def test_dash_plans_a_two_release_upgrade_beyond_platform_identity_keys(self):
+        """Log D238: this asserted that the accounts cell began "Dash Platform identity keys only" until
+        18 Dec 2026, when that became untrue: Dash Core Group's plan covers Dash Core addresses as well.
+        What the row must keep is the pair of releases and the fact that migration is voluntary, which is
+        what holds the level at Planned rather than higher."""
+        dash = self.chains["dash"]
+        accounts = dash["layers"]["accounts"]["text"]
+        consensus = dash["layers"]["consensus"]["text"]
+        self.assertIn("25.1", accounts)
+        self.assertIn("voluntary", accounts)
+        self.assertIn("25.0", consensus)
+        self.assertIn("BLS24-509", consensus)
+        # Platform's identity keys are still in the row, demoted to a detail rather than dropped.
+        self.assertTrue(any("Platform identity keys" in detail["text"] for detail in dash["details"]))
 
     def test_robinhood_chain_links_arbitrum(self):
         self.assertIn({"category": "chains", "id": "arbitrum"}, self.chains["robinhood-chain"].get("see_also", []))
