@@ -492,6 +492,9 @@ tbody th { font-weight: 600; min-width: 9rem; }
    satisfy. 0.45rem clears every page measured. */
 .ref + .ref { margin-left: 0.45rem; }
 .ref-missing { color: var(--none-fg); }
+/* A standard's own title, quoted after its number (D237). It stays inside the link, so it keeps the link's
+   colour and underline; it is set a little smaller, as the citation furniture is, so the number still leads. */
+.std-title { font-size: 0.9rem; }
 .references ol { padding-left: 2rem; }
 .references li { margin: 0.3rem 0; overflow-wrap: anywhere; }
 .references li:target { background: var(--partly-live-bg); }
