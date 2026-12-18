@@ -1865,6 +1865,7 @@ Each entry says who decided:
 - **What the measurement also showed:** the teal and the muted grey are 4.3 delta E apart under deuteranopia in the light theme, and 8.1 in the dark, so a link and the muted text around it look the same colour to a red-green colour-blind reader. Prose links keep the browser's underline, which is what tells them apart; a future change that removes that underline would break it.
 - **Alternatives considered:** keeping the blue and changing only the weights and underlines, which leaves the two meanings of blue joined; moving `--chart-post-quantum` instead, which would re-open the chart palette and its own measurements; and keeping `#0f6e6e` and accepting the `:target` failure, which was rejected because a measured AA failure outranks a hex that nobody had reasoned about.
 - **Decided by:** the move off blue is the maintainer's feedback of 17 December. The choice of deep teal is an assistant default from plan #74; the exact hex was deepened after the `:target` measurement, awaiting the maintainer's confirmation.
+- **Status: superseded on 2026-12-18** by [D227](#d227--the-accent-is-blue-again-and-a-non-colour-cue-is-what-keeps-it-safe-2026-12-18), which took the accent back to blue and keeps it safe with a cue that is not its colour. The site has not been teal since.
 
 ### D209 — The reference markers read the muted grey (2026-12-17)
 
@@ -1875,6 +1876,7 @@ Each entry says who decided:
 - **One surface left open, measured:** `.entry li:target` paints `--band-testing-bg` behind an entry the reader has just reached from a "more" link. On the dark theme's band, `--muted` reads 4.32:1, under AA, where the accent read 4.95:1, so the markers lose on that one transient surface what they gain everywhere else. The shortfall is not the markers': every piece of muted text in a targeted entry has read 4.32:1 there since before this plan. Fixing it means lightening the dark `--muted` itself, which is a site-wide variable with its own measured history, so it is recorded here rather than changed in passing. Lightening it to `#a8aeb8` would read 4.63:1 on that band and raise every other muted ratio.
 - **Alternatives considered:** a permanent underline on every marker, which at 0.75em crowds the superscript against the line above; and leaving the markers on the accent, which is what made the pages read as a wall of links.
 - **Decided by:** the maintainer's feedback of 17 December, carried into plan #74; the grey and the hover underline are an assistant default, awaiting the maintainer's confirmation.
+- **Status:** the accent this entry was written against was replaced on 2026-12-18 by [D227](#d227--the-accent-is-blue-again-and-a-non-colour-cue-is-what-keeps-it-safe-2026-12-18). The grey markers themselves stand and are still what the site ships.
 
 ### D210 — The legend is the key to the charts: each level carries its texture (2026-12-17)
 
