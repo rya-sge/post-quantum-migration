@@ -1264,12 +1264,14 @@
         "accounts": {
           "level": "testing",
           "where": "testnet",
-          "text": "AIP-137 enabled on testnet, not on mainnet (on-chain feature flag 107, read 12 Dec 2026) [[CH-167]] [[CH-168]]; a one-week governance vote announced, mainnet possibly before end-2026 (media) [[CH-024]]",
+          "text": "AIP-137 enabled on testnet, not on mainnet (on-chain feature flag 107, read 12 Dec 2026) [[CH-167]] [[CH-168]]; mainnet proposal 208 is open for voting 18–21 Dec 2026 and below its threshold, so nothing is switched on yet [[CH-1000]] [[CH-1001]]",
           "refs": [
             "CH-167",
             "CH-168",
-            "CH-024"
-          ]
+            "CH-1000",
+            "CH-1001"
+          ],
+          "short": "AIP-137 runs on testnet; a mainnet vote is open until 21 Dec and below its threshold"
         },
         "consensus": {
           "level": "none",
@@ -1290,20 +1292,20 @@
       ],
       "params": "SLH-DSA-SHA2-128s",
       "milestone": {
-        "text": "Dec 2026: governance vote, announced on X and in media [[CH-117]] [[CH-024]]; no such proposal in Aptos's mainnet proposals as of 1 Dec [[CH-301]]",
-        "date": "2026-12",
+        "text": "Vote closes 21 Dec 2026: mainnet proposal 208 would switch on AIP-137; 234.3M APT for, none against, below the 300M needed [[CH-1000]]",
+        "date": "2026-12-21",
         "refs": [
-          "CH-117",
-          "CH-024",
+          "CH-1000",
           "CH-301"
         ]
       },
       "details": [
         {
-          "text": "AIP-137 (status Accepted) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-256 security [[CH-023]]; the AIP does not yet name its feature flag [[CH-298]]",
+          "text": "AIP-137 (status Accepted, created 9 Dec 2025, last updated 12 Dec 2025) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-256 security [[CH-023]]; the AIP still carries a TODO where its feature flag name should be (read 18 Dec 2026) [[CH-298]], while the governance proposal that enables it names the flag slh_dsa_sha2_128s_signature (107) [[CH-1000]]",
           "refs": [
             "CH-023",
-            "CH-298"
+            "CH-298",
+            "CH-1000"
           ]
         },
         {
@@ -1315,10 +1317,11 @@
           ]
         },
         {
-          "text": "Mainnet's gas schedule has priced these signatures since the v1.41 upgrade (Feb 2026), but no mainnet proposal up to 1 Dec 2026 switches the accounts on [[CH-300]] [[CH-301]]",
+          "text": "Mainnet's gas schedule has priced these signatures since the v1.41 upgrade (Feb 2026) [[CH-300]]. No mainnet proposal switched the accounts on up to 1 Dec 2026 [[CH-301]]; proposal 208, opened 18 Dec 2026, is the first that would [[CH-1000]]",
           "refs": [
             "CH-300",
-            "CH-301"
+            "CH-301",
+            "CH-1000"
           ]
         },
         {
@@ -1349,9 +1352,16 @@
           "refs": [
             "CH-200"
           ]
+        },
+        {
+          "text": "Update of 18 Dec 2026: Aptos says on X that the vote is open, that approval would bring post-quantum signatures to mainnet with accounts opting in at the same address, and that existing signature schemes stay supported [[CH-1001]]. The proposal page bears that out and adds what the post does not: the vote needs 300M APT and had 234.3M when read [[CH-1000]]",
+          "refs": [
+            "CH-1001",
+            "CH-1000"
+          ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-18"
     },
     {
       "id": "xrp-ledger",

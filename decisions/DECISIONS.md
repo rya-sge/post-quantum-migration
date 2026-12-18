@@ -109,6 +109,7 @@ Each entry says who decided:
   - [D220 — A reference's date is not evidence that a row was re-checked (2026-12-17)](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17)
   - [D237 — A standard's number may carry the document's own title, quoted (2026-12-18)](#d237--a-standards-number-may-carry-the-documents-own-title-quoted-2026-12-18)
   - [D253 — A dated absence may not be republished without re-checking it (2026-12-18)](#d253--a-dated-absence-may-not-be-republished-without-re-checking-it-2026-12-18)
+  - [D252 — Reference ids sort by their number, not by their text (2026-12-18)](#d252--reference-ids-sort-by-their-number-not-by-their-text-2026-12-18)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -241,6 +242,7 @@ Each entry says who decided:
   - [D121 — The MPC gap test checks the gap's words, not the levels (2026-12-13)](#d121--the-mpc-gap-test-checks-the-gaps-words-not-the-levels-2026-12-13)
   - [D231 — The Glossary's no-script test reads the page's content, not the whole document (2026-12-18)](#d231--the-glossarys-no-script-test-reads-the-pages-content-not-the-whole-document-2026-12-18)
   - [D232 — Browser acceptance tests live in the repository, as tests/pw/ (2026-12-18)](#d232--browser-acceptance-tests-live-in-the-repository-as-testspw-2026-12-18)
+  - [D254 — A conflict under docs/ is resolved by rebuilding, never by hand (2026-12-18)](#d254--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -1087,6 +1089,14 @@ Each entry says who decided:
 - **The row end of the same event:** [D251](#d251--avalanche-accounts-move-to-testing-after-quill-and-a-searched-absence-claim-is-withdrawn-2026-12-18) withdraws the Avalanche claim in the row itself, rather than annotating it beside a new citation, because a claim that we searched and found nothing is a claim about our own searching. This entry governs the other end: what may then be said in something the project publishes. The two were written from opposite directions on the same day and should be read together.
 - **A wider form of the same test:** if a claim survives only on a distinction its reader will not make, it has already failed as published text. The Aptos claim could be defended for an hour on the difference between an improvement proposal and an on-chain governance vote. A reader does not perform that distinction, and the defence collapsed when the proposal was found.
 
+### D252 — Reference ids sort by their number, not by their text (2026-12-18)
+
+- **Decision:** the references page orders ids with `id_order` in `pqsite/render/references.py`, which sorts on the prefix and then the number as an integer. `tests/test_reference_id_order.py` guards it.
+- **Why:** sorting ids as text puts `CH-1000` before `CH-998`, because "1" sorts before "9". The chains section reached 999 references today, so the next id allocated would have rendered in the wrong place on a public page.
+- **Nothing was failing.** The bug could not appear while every section held fewer than 1,000 references, and no test covered the ordering, so it would have shipped silently as a scrambled list. **This is the second thing found today that the build cannot catch**; see [D253](#d253--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18).
+- **Reference files are not kept in id order, and that is left alone.** Five of them (`algorithms`, `bridges`, `node-upgrades-l1`, `rollup-proofs`, `timeline`) hold at least one id out of sequence, because an id added later is sometimes placed beside the entry it belongs with. The page sorts at render time, so the file order does not matter, and a test asserting one was written and then removed rather than reorder five files to fit it.
+- **Alternatives considered:** zero-padding every id to four digits, refused because it rewrites every id in every data file and every citation marker on the site for a problem a sort key solves; leaving it and allocating `CH-1000` anyway, refused because it ships a visibly mis-ordered page.
+- **Decided by:** the assistant, on hitting the ceiling while allocating ids for the Aptos row. The maintainer has not reviewed it.
 
 ## Data and categories
 
@@ -2149,6 +2159,15 @@ Each entry says who decided:
 - Its "all links verified" line was printed over exactly such a seam, when [D228](#d228--a-search-field-in-the-header-of-every-page-2026-12-18) was first written against the entry before it, and it is printed over the sixteen headings from D147 to D162 that sit against their own first bullet. It is silent on a cross-reference inside an entry's body as well, and that is where this run's three broken links lived: the number existed, so the link looked right, and nothing resolved it to a title. Three citations in [D228](#d228--a-search-field-in-the-header-of-every-page-2026-12-18) and [D233](#d233--the-categories-panel-ends-with-a-row-out-to-the-whole-table-2026-12-18) named real numbers under headings that were invented, and the script reported the list verified over all three.
 - So after the list is regenerated the seam is read, the numbers are counted, and every body citation is resolved to the title it claims, rather than taken from the tool's success message.
 - **Decided by:** an assistant default, awaiting the maintainer's confirmation.
+
+### D254 — A conflict under `docs/` is resolved by rebuilding, never by hand (2026-12-18)
+
+- **Decision:** when a merge conflicts under `docs/`, the conflict is never resolved by editing the page or by taking one side. Merge the sources under `data/`, `content/` and `pqsite/`, re-run `build.py`, and commit whatever it writes. Where a conflict spans both sources and built pages, resolve the sources first and let the build settle the pages.
+- **Why the obvious check does not help.** `build.py --check` validates the data, and the sitemap check compares the sitemap against the list of pages the build just wrote. **Neither compares a built page with what the data would produce.** `sitemap_xml(site, pages)` only ever learns which files exist. A hand-resolved `docs/chains.html` keeps its filename, so both checks pass and nothing flags it.
+- **This has happened.** During a merge on 18 December a rebuild picked up another worktree's uncommitted data, and the staged page cited a reference the staged data did not define. **`build.py --check` and the sitemap check both passed.** So the rule is not a precaution against something imagined.
+- **The check that does work:** build into a separate directory and `diff -rq` it against `docs/`. No differences means `docs/` is exactly what the sources produce. Run it before committing a merge, and make sure no other worktree has uncommitted data when you do.
+- **Why it gets its own entry.** The rebuild-and-diff method is recorded in [D241](#d241--the-overview-charts-numbers-filter-the-table-under-it-2026-12-18) as a bullet about that change, and someone meeting a merge conflict is not reading the entry about the chart filter.
+- **Decided by:** the maintainer's orchestrator, on a finding from this seat and `resource-seat`, after both verified in `pqsite/render/sitemap.py` that the sitemap check cannot catch it.
 
 ## Workflow and commits
 

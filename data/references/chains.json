@@ -4354,5 +4354,23 @@
     "url": "https://www.avalanche.com/about/blog/introducing-quill-quantum-resistance-on-avalanche",
     "kind": "official",
     "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-1000",
+    "title": "Aptos governance proposal 208: Enable SLH-DSA-SHA2-128s Signatures (AIP-137) — enables feature flag slh_dsa_sha2_128s_signature (107); voting 18–21 Dec 2026, 234.3M APT for and 0 against, below the 300M APT threshold when read",
+    "publisher": "Aptos Foundation",
+    "date": "2026-12-18",
+    "url": "https://governance.aptosfoundation.org/proposal/208",
+    "kind": "official",
+    "accessed": "2026-12-18"
+  },
+  {
+    "id": "CH-1001",
+    "title": "Aptos: AIP-137 is now up for an onchain governance vote, and is already running on testnet (on X)",
+    "publisher": "Aptos (@Aptos)",
+    "date": "2026-12-18",
+    "url": "https://x.com/Aptos/status/2133940374012051546",
+    "kind": "x",
+    "accessed": "2026-12-18"
   }
 ]
