@@ -107,6 +107,7 @@ Each entry says who decided:
   - [D199 — A height fixed by a specification, plus a dated reading of the chain, satisfies M4 (2026-12-17)](#d199--a-height-fixed-by-a-specification-plus-a-dated-reading-of-the-chain-satisfies-m4-2026-12-17)
   - [D220 — A reference's date is not evidence that a row was re-checked (2026-12-17)](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17)
   - [D237 — A standard's number may carry the document's own title, quoted (2026-12-18)](#d237--a-standards-number-may-carry-the-documents-own-title-quoted-2026-12-18)
+  - [D253 — A dated absence may not be republished without re-checking it (2026-12-18)](#d253--a-dated-absence-may-not-be-republished-without-re-checking-it-2026-12-18)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -1059,6 +1060,16 @@ Each entry says who decided:
 - **Alternatives considered:** expanding every marker, refused for the reason above; a tooltip or a popover on the number, refused because the site indexes only what a page displays, and a title no page displays could not be searched; a short gloss of our own beside the official title, refused because 65 glosses would be unverifiable text in a tracker whose rule is that claims come from sources; and a standards list page, not refused but left out of this change — see below.
 - **Not done, and left as named tasks:** no page of this site asks for a title yet, so the field reaches no reader until the prose markers are applied; the list of those edits was handed to the run's orchestrator rather than applied here, because `data/categories/chains.json` belongs to another seat. The site also has no page listing its standards, so there is no one place where a reader can read "EIP-8483" against its title. A "Standards" section or page, built from `standards.json` as the References page is built from the reference files, would show all 62.
 - **Decided by:** an assistant default, applied in run 33 and awaiting the maintainer's confirmation, under the request for "the EIP title (easier to understand name) with the EIP number".
+
+
+### D253 — A dated absence may not be republished without re-checking it (2026-12-18)
+
+- **Decision:** an absence claim taken from a row ("none found", "no plan published", "no such proposal") may be used in a card, deck, post or other published asset only if the search is re-run on the day that asset is published, and the asset carries that day's date. If the search cannot be re-run that day, the claim is dropped rather than hedged.
+- **Decided by:** the maintainer, after two absence claims were answered on 18 December 2026.
+- **Why:** [D71](#d71--a-none-cell-says-when-it-was-searched-2026-10-28) makes a row's absence correctly scoped, because the cell carries its own search date and is read with it. A published asset carries no such date and is heard in the present tense, so the scope that made the row honest is stripped on republication. On 18 December the Aptos row's "no such proposal in Aptos's mainnet proposals as of 1 Dec" and the Avalanche row's "no Ava Labs publication of it was found" were both answered by sources the maintainer supplied, within hours of each other.
+- **Alternatives considered:** hedging the claim on the asset, for example "no plan appears to have been published". Rejected, because a hedge keeps the assertion while removing what made it checkable.
+- **Note on what went wrong:** neither claim is established to have been false when written. The only dated counter-evidence for Aptos, AIP-137's status commit of 7 December, is later than the search that recorded the absence. The rule exists because a true claim expires, not because a search was poor: a control aimed at research quality would have caught neither case.
+- **A wider form of the same test:** if a claim survives only on a distinction its reader will not make, it has already failed as published text. The Aptos claim could be defended for an hour on the difference between an improvement proposal and an on-chain governance vote. A reader does not perform that distinction, and the defence collapsed when the proposal was found.
 
 
 ## Data and categories
