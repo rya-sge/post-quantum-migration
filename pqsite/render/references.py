@@ -69,6 +69,21 @@ def _pages_citing_each_reference(site: Site) -> dict[str, list[tuple[str, str]]]
     return citing
 
 
+ID_PARTS = re.compile(r"([A-Za-z]+)-0*(\d+)\Z")
+
+
+def id_order(ref_id: str) -> tuple[str, int, str]:
+    """A reference id's place in id order, by the number rather than by its text (D252).
+
+    Sorting the ids as text puts CH-1000 before CH-998, because "1" sorts before "9". The ids are short enough
+    that this never showed until a section passed its 999th reference. An id that is not <prefix>-<number> keeps
+    its text, after every numbered id of the same prefix."""
+    parts = ID_PARTS.match(ref_id)
+    if parts is None:
+        return (ref_id, 0, ref_id)
+    return (parts.group(1), int(parts.group(2)), "")
+
+
 def _references_by_file(site: Site) -> list[tuple[str, list[str]]]:
     """(reference file, its reference ids in id order), the files in section order, unknown files last; a file
     without references only when SHOWN_WHEN_EMPTY."""
@@ -76,7 +91,7 @@ def _references_by_file(site: Site) -> list[tuple[str, list[str]]]:
     for ref_id, file_name in site.ref_files.items():
         by_file.setdefault(file_name, []).append(ref_id)
     order = list(SECTION_TITLES) + sorted(set(by_file) - set(SECTION_TITLES))
-    return [(file_name, sorted(by_file[file_name])) for file_name in order if file_name in by_file]
+    return [(file_name, sorted(by_file[file_name], key=id_order)) for file_name in order if file_name in by_file]
 
 
 def _intro(site: Site, ctx: PageContext) -> str:

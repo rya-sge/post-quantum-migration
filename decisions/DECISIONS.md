@@ -108,6 +108,7 @@ Each entry says who decided:
   - [D199 — A height fixed by a specification, plus a dated reading of the chain, satisfies M4 (2026-12-17)](#d199--a-height-fixed-by-a-specification-plus-a-dated-reading-of-the-chain-satisfies-m4-2026-12-17)
   - [D220 — A reference's date is not evidence that a row was re-checked (2026-12-17)](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17)
   - [D237 — A standard's number may carry the document's own title, quoted (2026-12-18)](#d237--a-standards-number-may-carry-the-documents-own-title-quoted-2026-12-18)
+  - [D252 — Reference ids sort by their number, not by their text (2026-12-18)](#d252--reference-ids-sort-by-their-number-not-by-their-text-2026-12-18)
 - [Data and categories](#data-and-categories)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -1071,6 +1072,15 @@ Each entry says who decided:
 - **Not done, and left as named tasks:** no page of this site asks for a title yet, so the field reaches no reader until the prose markers are applied; the list of those edits was handed to the run's orchestrator rather than applied here, because `data/categories/chains.json` belongs to another seat. The site also has no page listing its standards, so there is no one place where a reader can read "EIP-8483" against its title. A "Standards" section or page, built from `standards.json` as the References page is built from the reference files, would show all 62.
 - **Decided by:** an assistant default, applied in run 33 and awaiting the maintainer's confirmation, under the request for "the EIP title (easier to understand name) with the EIP number".
 
+
+### D252 — Reference ids sort by their number, not by their text (2026-12-18)
+
+- **Decision:** the references page orders ids with `id_order` in `pqsite/render/references.py`, which sorts on the prefix and then the number as an integer. `tests/test_reference_id_order.py` guards it.
+- **Why:** sorting ids as text puts `CH-1000` before `CH-998`, because "1" sorts before "9". The chains section reached 999 references today, so the next id allocated would have rendered in the wrong place on a public page.
+- **Nothing was failing.** The bug could not appear while every section held fewer than 1,000 references, and no test covered the ordering, so it would have shipped silently as a scrambled list. **This is the second thing found today that the build cannot catch**; see [D253](#d253--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18).
+- **Reference files are not kept in id order, and that is left alone.** Five of them (`algorithms`, `bridges`, `node-upgrades-l1`, `rollup-proofs`, `timeline`) hold at least one id out of sequence, because an id added later is sometimes placed beside the entry it belongs with. The page sorts at render time, so the file order does not matter, and a test asserting one was written and then removed rather than reorder five files to fit it.
+- **Alternatives considered:** zero-padding every id to four digits, refused because it rewrites every id in every data file and every citation marker on the site for a problem a sort key solves; leaving it and allocating `CH-1000` anyway, refused because it ships a visibly mis-ordered page.
+- **Decided by:** the assistant, on hitting the ceiling while allocating ids for the Aptos row. The maintainer has not reviewed it.
 
 ## Data and categories
 
