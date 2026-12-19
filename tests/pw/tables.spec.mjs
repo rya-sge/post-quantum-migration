@@ -19,15 +19,16 @@ const PAGE = "chains.html";  // the widest status table: 7 columns, the most row
 
 /* Every page that carries a status table. Written out rather than crawled from the home page: crawling cost more
  * than the check and ran the test past its budget. A new category page belongs in this list. */
-const CATEGORY_PAGES = ["bitcoin-layers.html", "bridges.html", "chains.html", "custody.html", "enclaves.html",
-  "exchanges.html", "hardware-wallets.html", "hsm-kms.html", "mpc-wallets.html", "oracles.html",
+const CATEGORY_PAGES = ["bitcoin-layers.html", "bridges.html", "cdn.html", "chains.html", "custody.html",
+  "enclaves.html", "exchanges.html", "hardware-wallets.html", "hsm-kms.html", "mpc-wallets.html", "oracles.html",
   "permissioned-ledgers.html", "privacy-protocols.html", "rollup-proofs.html", "smart-wallets.html",
-  "software-kms.html", "software-wallets.html", "stablecoins.html", "staking.html", "wrapped-assets.html"];
+  "software-kms.html", "software-wallets.html", "stablecoins.html", "staking-providers.html", "staking.html",
+  "wrapped-assets.html"];
 
 test("no status table is cut where its wrapper is clipped", async ({ page }, info) => {
   const width = page.viewportSize().width;
   test.skip(width < STICKY_FROM, `the clip starts at ${STICKY_FROM} px`);
-  test.setTimeout(600_000);  // nineteen pages, some of them 100,000 px tall
+  test.setTimeout(600_000);  // every category page, some of them 100,000 px tall
   const cut = [];
   for (const name of CATEGORY_PAGES) {
     await page.goto(name);
