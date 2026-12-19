@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 
 from ..sitedata import CATEGORY_TITLES, NODE_UPGRADE_GROUPS, REFERENCE_PREFIXES, Site
-from .base import REFERENCE_KIND_LABELS, PageContext, also_links, esc, external_link, page, time_tag
+from .base import REFERENCE_KIND_LABELS, PageContext, also_links, date_or_undated, esc, external_link, page, time_tag
 
 PAGE_PATH = "references.html"
 
@@ -141,8 +141,9 @@ def _reference_item(ref_id: str, ref: dict, cited_on: list[tuple[str, str]], ctx
     parts = [external_link(ref.get("url", ""), esc(ref.get("title") or ref_id))]
     if ref.get("publisher"):
         parts.append(esc(ref["publisher"]))
-    if ref.get("date"):
-        parts.append(time_tag(ref["date"]))
+    dated = date_or_undated(ref)
+    if dated:
+        parts.append(dated)
     kind = ref.get("kind", "")
     if kind:
         parts.append(f'<span class="kind kind-{esc(kind)}">{esc(REFERENCE_KIND_LABELS.get(kind, kind))}</span>')
