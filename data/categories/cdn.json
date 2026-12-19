@@ -15,7 +15,8 @@
       "It does not mean the provider itself is post-quantum. A {{kem|key exchange}} protects the recorded traffic of a connection, never a signature, an authentication or a stored key.",
       "Nothing on this page is counted towards, or read across to, any row of Custody providers, Centralised exchanges, or either wallet page."
     ],
-    "In scope: commercial CDNs and cloud edges that terminate TLS for third parties. Out of scope: this site's own hosting, and general web servers, which appear as reference software on the algorithm pages."
+    "In scope: commercial CDNs and cloud edges that terminate TLS for third parties. Out of scope: this site's own hosting, and general web servers, which appear as reference software on the algorithm pages.",
+    "One provider on the list to check is absent rather than unready. Edgio has no row here because neither edgio.com nor www.edgio.com resolves in DNS and edg.io serves a certificate issued for another name (checked 2026-12-19). A dated \"no published plan found\" would say that a provider still trading has published nothing, which is not what was found."
   ],
   "legend_note": [
     "Four columns, in the order a request travels them, and two columns that describe the company rather than a status.",
@@ -74,8 +75,8 @@
         },
         "edge-origin": {
           "level": "partly-live",
-          "text": "Automatic key exchange, which tests which groups an origin supports and then prefers X25519MLKEM768, is on by default for new zones only [[CE-0001]] [[CE-0002]]. Cloudflare scans an eligible origin about once a month and the first scan can take several weeks; until a preference is saved, an Enterprise zone with no compliance requirement is offered classical groups only, so the origin cannot select X25519MLKEM768 at all [[CE-0002]]. Cloudflare Tunnel is separate: every tunnel connection uses post-quantum key agreement by default [[CE-0001]].",
-          "short": "Default for new zones, after a monthly scan; an Enterprise zone starts classical-only until a preference is saved.",
+          "text": "Automatic key exchange is on by default for new zones only, so an existing zone, and an Enterprise zone, may still be negotiating a classical key exchange to its origin today [[CE-0001]] [[CE-0002]]. The feature tests which groups an origin supports and then prefers X25519MLKEM768; Cloudflare scans an eligible origin about once a month and the first scan can take several weeks [[CE-0002]]. Until Cloudflare saves a preference, an Enterprise zone with no compliance requirement is offered classical groups only (X25519, P-256, P-384 and P-521), so its origin cannot select X25519MLKEM768 at all [[CE-0002]]. Cloudflare Tunnel is separate: every tunnel connection uses post-quantum key agreement by default [[CE-0001]].",
+          "short": "Default for new zones only; an existing or Enterprise zone may still be classical to the origin.",
           "refs": [
             "CE-0001",
             "CE-0002"
@@ -132,6 +133,110 @@
           "text": "Uploading a Custom Origin Trust Store certificate authority replaces the zone's default publicly trusted authorities, so a classical authority left in the store reopens the downgrade it was meant to close [[CE-0001]].",
           "refs": [
             "CE-0001"
+          ]
+        }
+      ],
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "akamai",
+      "name": "Akamai",
+      "url": "https://www.akamai.com",
+      "channels": {
+        "blog": "https://www.akamai.com/blog"
+      },
+      "kind": "CDN, security and cloud delivery platform",
+      "country": "United States",
+      "customer_action": {
+        "value": "default",
+        "note": "Client-to-edge and Akamai-to-Akamai are on by default, but the origin leg is opt-in: the customer adds the PQC to Origin behaviour in Property Manager and the origin itself must support X25519MLKEM768.",
+        "refs": [
+          "CE-0011",
+          "CE-0012"
+        ]
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "live",
+          "text": "Akamai says hybrid X25519MLKEM768 key exchange for client-to-edge traffic became the preferred key exchange method and was turned on by default in 2026 [[CE-0011]], and describes it as enabled by default across its content delivery platform [[CE-0010]]. End-to-end post-quantum was generally available across the Enhanced TLS network as of 12 August 2026, announced on 19 August, and Akamai counted more than 450 million post-quantum connections in the first two minutes [[CE-0012]]. That count is Akamai's own measurement of its own network, so it is treated as announced rather than as proven use. The capability was first offered as an opt-in to Akamai Ion and Dynamic Site Accelerator customers on Enhanced TLS in September 2025 [[CE-0013]].",
+          "short": "Default since 2026, and generally available across the Enhanced TLS network since 12 August 2026.",
+          "refs": [
+            "CE-0011",
+            "CE-0010",
+            "CE-0012",
+            "CE-0013"
+          ]
+        },
+        "inside-network": {
+          "level": "live",
+          "text": "Post-quantum key exchange is on by default for customer traffic between Akamai servers and needs no customer action [[CE-0011]]. The Akamai-to-Akamai leg was generally available in August 2026, enabled by default and transparent to customers, and Akamai says uplifting that mid-tier to FIPS 140-3 let it be FIPS-compliant and quantum-resistant at the same time [[CE-0012]]. The internal leg had been planned for between Q4 2025 and Q1 2026 [[CE-0013]]. It is the only claim on this page of a finished internal upgrade stated without a remaining qualification.",
+          "short": "On by default between Akamai servers, generally available since August 2026, with no customer action.",
+          "refs": [
+            "CE-0011",
+            "CE-0012",
+            "CE-0013"
+          ]
+        },
+        "edge-origin": {
+          "level": "live",
+          "text": "The Akamai-to-origin leg was generally available in June 2026 as an opt-in, after being introduced on 30 June 2025 [[CE-0012]] [[CE-0013]]. The customer adds the Post Quantum Cryptography (PQC) to Origin behaviour in Property Manager, and the origin itself needs TLS 1.3 and support for X25519MLKEM768; an origin that lacks it keeps negotiating a classical key exchange, so enabling the behaviour does not break existing connections [[CE-0011]]. Akamai marks on-by-default for this leg as a future state and publishes no date for it [[CE-0012]].",
+          "short": "Generally available since June 2026 but opt-in: the customer adds the PQC to Origin behaviour.",
+          "refs": [
+            "CE-0012",
+            "CE-0013",
+            "CE-0011"
+          ]
+        },
+        "pq-auth": {
+          "level": "planned",
+          "text": "Akamai says it is working on post-quantum certificates based on {{ml-dsa}} and on Merkle Tree Certificates, is collaborating on the standards for them, and will publish timing as it firms up [[CE-0011]]. In August 2026 it said it was actively targeting ML-DSA and Merkle Tree Certificates, and that it is committed to a quantum-safe platform as regulatory expectations move toward a 2030 deadline for quantum-safe signatures [[CE-0012]]. The certificates visitors verify are classical today and no date is published for either scheme.",
+          "short": "Akamai is targeting ML-DSA and Merkle Tree Certificates and will publish timing; no date is published.",
+          "refs": [
+            "CE-0011",
+            "CE-0012"
+          ]
+        }
+      },
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "CE-0011",
+            "CE-0012"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "parameter set not named",
+          "purpose": "other: certificate authentication",
+          "status": "planned",
+          "refs": [
+            "CE-0011",
+            "CE-0012"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "2030: a quantum-safe platform, which Akamai ties to regulatory expectations moving toward a 2030 deadline for quantum-safe signatures [[CE-0012]]",
+        "date": "2030",
+        "refs": [
+          "CE-0012"
+        ]
+      },
+      "details": [
+        {
+          "text": "Akamai says it has received requests for RSA-4096 TLS server certificates at its delivery edge and sees no reason to deploy them: a future weakness in ECDSA or RSA is remedied by clients no longer trusting the affected certificate roots, not by a larger leaf key [[CE-0010]].",
+          "refs": [
+            "CE-0010"
+          ]
+        },
+        {
+          "text": "Akamai's Certificate Posture Management module builds a certificate inventory from a customer's DNS zone files and checks endpoints for TLS 1.3 paired with X25519MLKEM768, but Akamai notes that a DNS-driven inventory covers only what the DNS estate points to, leaving internal PKI, SSH, client certificates, hardware roots of trust and code signing to be inventoried separately [[CE-0010]].",
+          "refs": [
+            "CE-0010"
           ]
         }
       ],
@@ -617,7 +722,7 @@
   ],
   "gaps": [
     {
-      "text": "The visitor leg is close to settled and the other three are not. Every provider on this page with a published position protects the visitor-to-edge connection by default, but only Cloudflare, Fastly and bunny.net offer a post-quantum key exchange onward to the customer's own origin, and Google Cloud and Netlify say in as many words that the second leg is out of their scope [[CE-0006]] [[CE-0009]].",
+      "text": "The visitor leg is close to settled and the other three are not. Every provider on this page with a published position protects the visitor-to-edge connection by default, but only Akamai, Cloudflare, Fastly and bunny.net offer a post-quantum key exchange onward to the customer's own origin, and Google Cloud and Netlify say in as many words that the second leg is out of their scope [[CE-0006]] [[CE-0009]].",
       "refs": [
         "CE-0006",
         "CE-0009"
