@@ -4,6 +4,9 @@ network activation, newest first, grouped under the chain it belongs to.
 The entries come from `data/node-upgrades/<group>.json` through the loader and checks of `sitedata` (#D17, #D41):
 this module reads them, it validates nothing of its own. Each chain's heading carries the anchor `chain-<row id>`,
 so a chains row can link straight to its releases (#D48). A group whose file is still empty simply adds no chain.
+
+An entry that names a `release_ref` has its version linked to that release's page (`_version_cell`); the rest keep
+the version as text, since not every version a chain ships is a release anyone can open.
 """
 
 from __future__ import annotations
@@ -89,8 +92,9 @@ def _intro(site: Site, ctx: PageContext) -> str:
         "newest first inside each chain. Chains are ordered by their own newest entry, so one whose next "
         "step is scheduled for next year comes above one that shipped last week.</p>\n"
         "<p>Each entry names the client and version, what the release enables, the network it ran on and the date "
-        "its source gives. A release is not a migration: software that can do post-quantum work still has to be "
-        "run, and a network still has to turn it on.</p>\n"
+        "its source gives. Where the project publishes that release on GitHub, the version links to it; a version "
+        "that names a protocol version, a fork or a genesis has no release to link. A release is not a migration: "
+        "software that can do post-quantum work still has to be run, and a network still has to turn it on.</p>\n"
         "<p>The page holds releases dated from 13 August 2024, the day FIPS 203, 204 and 205 were published, on "
         "mainnet and on test networks; development networks are left out. Three words say how far one has come: "
         "<em>released</em>, the software is out; <em>activated</em>, the network turned it on; <em>scheduled</em>, a "
@@ -142,10 +146,25 @@ def _entry_row(entry: dict, chain_name: str, site: Site, ctx: PageContext) -> st
     return f'<tr data-filter-item data-filter-text="{esc(_filter_text(entry, chain_name, site))}">{cells}</tr>'
 
 
+def _version_cell(entry: dict, site: Site, ctx: PageContext) -> str:
+    """The version, linked to its release where the entry names one in `release_ref`, plain text where it does not.
+
+    The URL is read from that reference and never built from the version string: tags vary, repositories move and
+    some projects publish no GitHub release, so each one is looked up and stored (`sitedata._check_node_upgrade_release`).
+    The link's text is the version alone, and `external_link` gives it the site's own new-tab mark, so a linked
+    version is told from a plain one by that mark and its underline rather than by colour (#D92).
+    """
+    shown = text(entry.get("version", ""), site, ctx)
+    release = site.refs.get(entry.get("release_ref") or "")
+    return external_link(release["url"], shown) if release else shown
+
+
 def _cell(key: str, entry: dict, site: Site, ctx: PageContext) -> str:
     value = entry.get(key, "")
     if key == "date":
         return time_tag(value) if value else ""
+    if key == "version":
+        return _version_cell(entry, site, ctx)
     if key == "refs":
         return "".join(ref_marker(ref_id, site, ctx) for ref_id in entry.get("refs", []) if isinstance(ref_id, str))
     if key == "network":
