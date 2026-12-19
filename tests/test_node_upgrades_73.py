@@ -35,6 +35,7 @@ import re
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from pqsite import sitedata
 from pqsite.render import PAGES
@@ -57,12 +58,26 @@ NETWORKS_SECTION = "networks"
 ENTRY_FIELDS = frozenset({"chain", "client", "version", "enables", "network", "date", "status", "refs"})
 # A field a row may carry and most do not. `release_ref` names the reference whose page is that version's release,
 # which the version links to; a row whose version is a protocol version, a fork or a genesis has no release to name,
-# and one whose project publishes its releases off GitHub has none this field accepts.
+# and neither has one the project has not shipped yet.
 OPTIONAL_ENTRY_FIELDS = frozenset({"release_ref"})
-# What `release_ref` has to resolve to: one release's own page on GitHub. A releases index, a tag page, a commit or a
-# repository root is not one, and neither is a release page carrying a query or a fragment.
-RELEASE_PAGE = re.compile(r"https://github\.com/[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*/releases/tag/[\w.+-]+")
+# What `release_ref` has to resolve to: the release page the data names, wherever the project publishes it (D260).
+# Two shapes are refused. A site's front page is not a release page, so the URL needs a path of its own. And a
+# github.com URL has to be one release's own page, since there a releases index, a tag listing, a commit and a
+# repository root all answer 200 and only the shape tells them apart.
+GITHUB_RELEASE_PAGE = re.compile(r"https://github\.com/[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*/releases/tag/[\w.+-]+")
 GOOD_RELEASE_URL = "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"  # for the made-up entries below
+
+
+def release_page_fault(url: object) -> str:
+    """Why this URL is not a release page, or "" when it is. Written out rather than called from `pqsite.sitedata`:
+    a test that asks the build whether the build is happy proves nothing."""
+    if not (isinstance(url, str) and urlsplit(url).scheme in ("http", "https") and urlsplit(url).netloc):
+        return "not a web URL"
+    if urlsplit(url).path.strip("/") == "":
+        return "a site's front page rather than a release page"
+    if urlsplit(url).netloc.lower().removeprefix("www.") == "github.com" and not GITHUB_RELEASE_PAGE.fullmatch(url):
+        return "on GitHub but not one release's own page"
+    return ""
 
 ROW = re.compile(r"<tr data-filter-item[^>]*>(.*?)</tr>", re.S)
 # The client cell is the row's `<th scope="row">`, so the label is not always the first attribute.
@@ -221,8 +236,8 @@ def one_entry_per_release(groups: dict[str, list]) -> tuple[int, Violations]:
 
 
 def release_ref_is_a_cited_release_page(groups: dict[str, list], refs: dict[str, dict]) -> tuple[int, Violations]:
-    """`release_ref`, where a row carries one, names a reference the row itself cites whose URL is one release's own
-    page on GitHub.
+    """`release_ref`, where a row carries one, names a reference the row itself cites whose URL is the release page
+    for that version (D260).
 
     Both halves earn their place. The reference has to be cited because the release is a source like any other: it
     appears in the Sources column with its own two dates, and the version is a shortcut to it rather than a second,
@@ -243,8 +258,8 @@ def release_ref_is_a_cited_release_page(groups: dict[str, list], refs: dict[str,
                 bad.append(f"{where(entry)}: release_ref {ref_id} is not among the row's own refs")
                 continue
             url = (refs.get(ref_id) or {}).get("url", "")
-            if not RELEASE_PAGE.fullmatch(url):
-                bad.append(f"{where(entry)}: {ref_id} is {url!r}, not one release's own page on GitHub")
+            if fault := release_page_fault(url):
+                bad.append(f"{where(entry)}: {ref_id} is {url!r}, {fault}")
     return checked, bad
 
 
@@ -255,14 +270,18 @@ def release_tag_matches_the_version(groups: dict[str, list], refs: dict[str, dic
     version may drop the leading `v` its tag keeps (`3.7.7` against `v3.7.7`). So one has to sit inside the other.
     This is the rule that catches a version pointed at the wrong release of the right repository, which the
     well-formedness rule above cannot see.
+
+    Only a GitHub release URL has a tag to read. A project's own changelog or documentation page carries no tag in
+    its URL, so this rule passes over those rows; what stands behind them is that each was read at its URL and
+    found to name the version, which no pattern can check.
     """
     checked, bad = 0, []
     for group_entries in groups.values():
         for entry in group_entries:
             ref_id = entry.get("release_ref")
             url = (refs.get(ref_id) or {}).get("url", "") if isinstance(ref_id, str) else ""
-            if not RELEASE_PAGE.fullmatch(url):
-                continue  # the rule above reports it; this one is only about the tag and the version agreeing
+            if not GITHUB_RELEASE_PAGE.fullmatch(url):
+                continue  # not a GitHub release: no tag to compare, and the rule above has judged the URL
             checked += 1
             tag = url.rsplit("/", 1)[-1]
             version = str(entry.get("version", ""))
@@ -327,9 +346,9 @@ class ReleaseLinkTest(RuleCase):
     """The version links to its release, and the link is checked rather than guessed.
 
     A release URL built from a version string is wrong often enough to matter: tags vary (`v8.0.0`, `8.0.0`,
-    `mainnet-v1.85.3`), repositories move, and some projects publish no GitHub release at all. So the URL is not
-    derived anywhere — each row names the reference that carries it, and these two rules stand between a typo and a
-    link that looks checked and is not.
+    `mainnet-v1.85.3`), repositories move, and several of these projects publish their release notes on their own
+    documentation or changelog rather than on GitHub (D260). So the URL is not derived anywhere — each row names the
+    reference that carries it, and these two rules stand between a typo and a link that looks checked and is not.
     """
 
     def released_rows(self) -> list[dict]:
@@ -357,7 +376,30 @@ class ReleaseLinkTest(RuleCase):
             with self.subTest(url=url):
                 _, violations = release_ref_is_a_cited_release_page({"l1": [entry]}, {"NL-0001": {"url": url}})
                 self.assertEqual(len(violations), 1, violations)
-                self.assertIn("not one release's own page on GitHub", violations[0])
+                self.assertIn("on GitHub but not one release's own page", violations[0])
+
+    def test_the_rule_catches_a_docs_front_page_but_takes_a_changelog(self):
+        """The widening of D260 is not "any URL will do": a project's front page is still refused, while its own
+        changelog or release-notes page, which is where five of these projects publish, is taken."""
+        entry = {"chain": "cellframe", "client": "Cellframe node", "version": "5.3-277", "network": "mainnet",
+                 "date": "2024-08-26", "status": "released", "enables": "x", "refs": ["NP-0029"],
+                 "release_ref": "NP-0029"}
+        _, violations = release_ref_is_a_cited_release_page(
+            {"pq-native": [entry]}, {"NP-0029": {"url": "https://cellframe.net/"}})
+        self.assertEqual(len(violations), 1, violations)
+        self.assertIn("front page rather than a release page", violations[0])
+        checked, violations = release_ref_is_a_cited_release_page(
+            {"pq-native": [entry]}, {"NP-0029": {"url": "https://cellframe.net/changelog/"}})
+        self.assertEqual((checked, violations), (1, []))
+
+    def test_the_tag_rule_passes_over_a_release_page_that_is_not_on_github(self):
+        """A changelog URL carries no tag, so the tag rule has nothing to compare and must not invent a fault. What
+        stands behind those rows is that each page was read and found to name its version."""
+        entry = {"chain": "tezos", "client": "Octez", "version": "v25 (Ushuaia protocol)", "network": "mainnet",
+                 "date": "2026-06-30", "status": "activated", "enables": "x", "refs": ["NL-0004"],
+                 "release_ref": "NL-0004"}
+        url = "https://octez.tezos.com/docs/releases/version-25.html"
+        self.assertEqual(release_tag_matches_the_version({"l1": [entry]}, {"NL-0004": {"url": url}}), (0, []))
 
     def test_the_rule_catches_a_version_pointed_at_the_wrong_release(self):
         entry = {"chain": "zcash", "client": "zebra", "version": "7.1.0", "network": "mainnet", "date": "2026-11-02",
@@ -383,8 +425,12 @@ class ReleaseLinkTest(RuleCase):
 
     def test_the_rows_that_carry_a_release_are_the_ones_expected(self):
         """A count, so that a `release_ref` dropped by a later edit shows up here rather than as a page quietly losing
-        a link. Raise it when a row gains one; lower it when a project's release page goes away."""
-        self.assertEqual(len(self.released_rows()), 25)
+        a link. Raise it when a row gains one; lower it when a project's release page goes away.
+
+        Of the 42 rows, 31 carry a release and 11 do not: nine name a protocol version, a fork, a genesis or a
+        feature phase rather than a release, and two are scheduled and not yet shipped."""
+        self.assertEqual(len(self.released_rows()), 31)
+        self.assertEqual(len(entries()) - len(self.released_rows()), 11)
 
 
 def activation_has_a_witness(groups: dict[str, list], refs: dict[str, dict]) -> tuple[int, Violations]:
@@ -535,9 +581,21 @@ class BuildRejectsABadEntryTest(SiteDataCase):
         self.entry_under_test()["release_ref"] = "NL-0002"
         self.assertError("release_ref 'NL-0002' is not one of the entry's own refs")
 
-    def test_a_release_ref_that_is_not_a_release_page_is_an_error(self):
-        self.entry_under_test()["release_ref"] = "NL-0001"  # NL-0001's url is https://alpha.example/v2
-        self.assertError("is not one release's own page on GitHub")
+    def test_a_release_ref_pointing_at_a_front_page_is_an_error(self):
+        self.files["references/node-upgrades-l1.json"][0]["url"] = "https://alpha.example/"
+        self.entry_under_test()["release_ref"] = "NL-0001"
+        self.assertError("a site's front page rather than a release page")
+
+    def test_a_github_url_that_is_not_one_releases_page_is_an_error(self):
+        self.files["references/node-upgrades-l1.json"][0]["url"] = "https://github.com/alpha/alpha-node/releases"
+        self.entry_under_test()["release_ref"] = "NL-0001"
+        self.assertError("on GitHub but is not one release's own page")
+
+    def test_a_release_ref_naming_a_projects_own_changelog_passes(self):
+        """D260: where a project publishes its release notes is the project's choice. NL-0001's url is
+        https://alpha.example/v2, a page of the project's own, and that is a release page."""
+        self.entry_under_test()["release_ref"] = "NL-0001"
+        self.assertNoErrors()
 
     def test_a_release_ref_naming_one_release_page_passes(self):
         self.files["references/node-upgrades-l1.json"][0]["url"] = "https://github.com/alpha/alpha-node/releases/tag/v2.0.0"

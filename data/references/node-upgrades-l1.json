@@ -241,5 +241,13 @@
     "url": "https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.2-PQ1-build1",
     "kind": "official",
     "accessed": "2026-12-19"
+  },
+  {
+    "id": "NL-0028",
+    "title": "Splice 0.10.6 release notes, on the Global Synchronizer's own release-notes page (the project publishes no GitHub release; the page carries no date of its own for this version)",
+    "publisher": "Canton Network",
+    "url": "https://docs.canton.network/global-synchronizer/release-notes/splice#0-10-6",
+    "kind": "official",
+    "accessed": "2026-12-19"
   }
 ]

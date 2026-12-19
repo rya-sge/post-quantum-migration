@@ -7,9 +7,11 @@
     "network": "testnet",
     "date": "2026-12-15",
     "status": "released",
+    "release_ref": "NL-0028",
     "refs": [
       "NL-0019",
-      "NL-0020"
+      "NL-0020",
+      "NL-0028"
     ]
   },
   {
@@ -154,6 +156,7 @@
     "network": "mainnet",
     "date": "2026-06-30",
     "status": "activated",
+    "release_ref": "NL-0004",
     "refs": [
       "NL-0002",
       "NL-0003",

@@ -158,10 +158,16 @@ NODE_UPGRADES_FROM = "2024-08-13"  # FIPS 203-205 published: the first day in sc
 NODE_UPGRADE_TEXT_FIELDS = ("client", "version", "enables")
 # An entry's `release_ref` names the reference whose page is that version's release, which the Version cell links to.
 # It is a reference id and not a URL on purpose: the release is a source like any other, cited in the Sources column
-# with its own publication and access dates, so the page holds one copy of the URL and not two. What the id has to
-# resolve to is one release's own page on GitHub — a releases index, a tag page, a commit or a repository root is
-# not one, and a URL guessed from a version string would be wrong often enough to ship a link that only looks checked.
-NODE_UPGRADE_RELEASE_PAGE = re.compile(r"https://github\.com/[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*/releases/tag/[\w.+-]+")
+# with its own publication and access dates, so the page holds one copy of the URL and not two. A URL guessed from a
+# version string would be wrong often enough to ship a link that only looks checked, so each one is looked up.
+#
+# What the id has to resolve to is **the release page the data names**, wherever the project publishes it: GitHub for
+# most, the project's own documentation or changelog for the rest (D260: the maintainer's call, since where a project
+# publishes its release notes is the project's choice). Two shapes are refused. A site's front page is not a release
+# page, so the URL needs a path of its own. And a github.com URL has to be one release's own page: there a releases
+# index, a tag listing, a commit and a repository root all answer 200, so only the shape tells them apart.
+NODE_UPGRADE_GITHUB_RELEASE_PAGE = re.compile(
+    r"https://github\.com/[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*/releases/tag/[\w.+-]+")
 
 # --- the Bitcoin exposed-keys page (D258) ----------------------------------------------------
 #
@@ -1736,9 +1742,11 @@ def _check_node_upgrade_refs(entry: dict, group: NodeUpgradeGroup, site: Site, w
 
 
 def _check_node_upgrade_release(entry: dict, site: Site, where: str) -> list[Problem]:
-    """`release_ref`, where an entry carries one, names a reference the entry itself cites whose URL is one release's
-    own page on GitHub (NODE_UPGRADE_RELEASE_PAGE). Most entries carry none: a version that is a protocol version, a
-    fork or a genesis has no release, and a project that publishes its releases off GitHub has none this field takes."""
+    """`release_ref`, where an entry carries one, names a reference the entry itself cites whose URL is the release
+    page for that version (NODE_UPGRADE_GITHUB_RELEASE_PAGE and the rules above it, D260).
+
+    An entry may carry none, and most do: a version that names a protocol version, a fork or a genesis has no release
+    to point at, and neither has one the project has not shipped yet."""
     if "release_ref" not in entry:
         return []
     ref_id = entry["release_ref"]
@@ -1749,8 +1757,14 @@ def _check_node_upgrade_release(entry: dict, site: Site, where: str) -> list[Pro
         return [error(where, f"release_ref {ref_id!r} is not one of the entry's own refs: the release is cited like "
                              "every other source, and the version links to what the Sources column already names")]
     url = (site.refs.get(ref_id) or {}).get("url", "")
-    if not NODE_UPGRADE_RELEASE_PAGE.fullmatch(url if isinstance(url, str) else ""):
-        return [error(where, f"release_ref {ref_id!r} is {url!r}, which is not one release's own page on GitHub")]
+    if not _is_web_url(url):
+        return [error(where, f"release_ref {ref_id!r} is {url!r}, which is not a web URL")]
+    if urlsplit(url).path.strip("/") == "":
+        return [error(where, f"release_ref {ref_id!r} is {url!r}, a site's front page rather than a release page")]
+    if urlsplit(url).netloc.lower().removeprefix("www.") == "github.com" \
+            and not NODE_UPGRADE_GITHUB_RELEASE_PAGE.fullmatch(url):
+        return [error(where, f"release_ref {ref_id!r} is {url!r}, which is on GitHub but is not one release's own "
+                             "page: a releases index, a tag listing, a commit and a repository root all answer 200")]
     return []
 
 
