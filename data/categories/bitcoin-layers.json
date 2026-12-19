@@ -202,7 +202,7 @@
       "layers": {
         "user-funds": {
           "level": "none",
-          "text": "RGB assigns contract state to a Bitcoin output through a single-use seal, and a transition is valid only once a witness transaction closes that seal [[BL-0033]]. So whoever can make that output's ordinary Bitcoin signature, {{ecdsa}} or {{schnorr|Schnorr}} on {{secp256k1}}, is who can move the state; the output itself is a `wpkh()` one under the opret scheme [[BL-0031]] or a {{taproot}} one under tapret [[BL-0032]]. RGB's own consensus names no signature scheme: its two security assumptions are a collision-resistant hash function and a secure seal protocol [[BL-0026]]. Its consensus roadmap carries no post-quantum item [[BL-0028]], and RGB-7, the standards index's only signature document, is a draft that does not exist [[BL-0029]]; no post-quantum plan found (searched 2026-12-19)",
+          "text": "RGB assigns contract state to a Bitcoin output through a single-use seal, and a transition is valid only once a witness transaction closes that seal [[BL-0033]]. So whoever can make that output's ordinary Bitcoin signature, {{ecdsa}} or {{schnorr|Schnorr}} on {{secp256k1}}, is who can move the state; the output itself is a `wpkh()` one under the opret scheme [[BL-0031]] or a {{taproot}} one under tapret [[BL-0032]]. RGB's own consensus names no signature scheme, and adds no further quantum-vulnerable cryptography of its own: its two security assumptions are a collision-resistant hash function and a secure seal protocol [[BL-0026]]. Its consensus roadmap carries no post-quantum item [[BL-0028]], and RGB-7, the standards index's only signature document, is a draft that does not exist [[BL-0029]]; no post-quantum plan found (searched 2026-12-19)",
           "short": "Seals bind state to ordinary Bitcoin outputs; RGB's consensus names no signature scheme, and no post-quantum plan was found.",
           "refs": [
             "BL-0033",
@@ -232,7 +232,7 @@
       },
       "details": [
         {
-          "text": "RGB's consensus rests on two primitives: commitment schemes built on cryptographic hash functions, and single-use seals [[BL-0026]]. Both the hash function and the seal protocol are parameters a contract's codex fixes, so changing either is a consensus change [[BL-0027]], and the consensus roadmap states there are no plans for a consensus-breaking version [[BL-0028]].",
+          "text": "RGB's consensus rests on two primitives: commitment schemes built on cryptographic hash functions, and single-use seals [[BL-0026]]. The hash function is fixed by the consensus version rather than configured per contract: the standard names it in prose among the things a contract's codex fixes, but the formal codex carries a field order and no hash or seal field, and the appendix that would specify commitments is an empty heading [[BL-0027]]. Changing it is therefore a consensus change, and the roadmap states there are no plans for a consensus-breaking version [[BL-0028]].",
           "refs": [
             "BL-0026",
             "BL-0027",
@@ -272,6 +272,12 @@
             "BL-0034",
             "BL-0035",
             "CH-0073"
+          ]
+        },
+        {
+          "text": "The commits cited here were the current state of all three RGB repositories when they were read on 2026-12-19, and the standards index and the consensus roadmap matched the stored copies byte for byte. So the 2025 dates on the standards and the consensus library are the protocol standing still, which is what a roadmap planning no consensus-breaking version would give [[BL-0028]], and not a reading that has gone out of date.",
+          "refs": [
+            "BL-0028"
           ]
         }
       ],
