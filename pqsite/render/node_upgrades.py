@@ -92,9 +92,11 @@ def _intro(site: Site, ctx: PageContext) -> str:
         "newest first inside each chain. Chains are ordered by their own newest entry, so one whose next "
         "step is scheduled for next year comes above one that shipped last week.</p>\n"
         "<p>Each entry names the client and version, what the release enables, the network it ran on and the date "
-        "its source gives. Where the project publishes that release on GitHub, the version links to it; a version "
-        "that names a protocol version, a fork or a genesis has no release to link. A release is not a migration: "
-        "software that can do post-quantum work still has to be run, and a network still has to turn it on.</p>\n"
+        "its source gives. A release is not a migration: software that can do post-quantum work still has to be "
+        "run, and a network still has to turn it on.</p>\n"
+        "<p>The version links to that release where the project publishes one, on GitHub or on the project's own "
+        "site. A version that names a protocol version, a fork or a genesis is not a release, and links nowhere."
+        "</p>\n"
         "<p>The page holds releases dated from 13 August 2024, the day FIPS 203, 204 and 205 were published, on "
         "mainnet and on test networks; development networks are left out. Three words say how far one has come: "
         "<em>released</em>, the software is out; <em>activated</em>, the network turned it on; <em>scheduled</em>, a "
@@ -149,8 +151,11 @@ def _entry_row(entry: dict, chain_name: str, site: Site, ctx: PageContext) -> st
 def _version_cell(entry: dict, site: Site, ctx: PageContext) -> str:
     """The version, linked to its release where the entry names one in `release_ref`, plain text where it does not.
 
-    The URL is read from that reference and never built from the version string: tags vary, repositories move and
-    some projects publish no GitHub release, so each one is looked up and stored (`sitedata._check_node_upgrade_release`).
+    The URL is read from that reference and never built from the version string: tags vary, repositories move, and
+    several of these projects publish their release notes on their own documentation or changelog rather than on
+    GitHub, so each one is looked up and stored (`sitedata._check_node_upgrade_release`, #D262). Where the release
+    lives makes no difference to the link: #D262 chose no marker separating the two.
+
     The link's text is the version alone, and `external_link` gives it the site's own new-tab mark, so a linked
     version is told from a plain one by that mark and its underline rather than by colour (#D92).
     """

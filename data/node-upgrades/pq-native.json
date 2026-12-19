@@ -274,6 +274,7 @@
     "network": "mainnet",
     "date": "2026-01-01",
     "status": "released",
+    "release_ref": "NP-0026",
     "refs": ["NP-0026"]
   },
   {
@@ -305,6 +306,7 @@
     "network": "mainnet",
     "date": "2024-08-26",
     "status": "released",
+    "release_ref": "NP-0029",
     "refs": ["NP-0029"]
   },
   {
@@ -315,6 +317,7 @@
     "network": "mainnet",
     "date": "2024-09-28",
     "status": "released",
+    "release_ref": "NP-0029",
     "refs": ["NP-0029"]
   }
 ]

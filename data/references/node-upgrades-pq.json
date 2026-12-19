@@ -29,11 +29,11 @@
   {
     "id": "NP-0004",
     "title": "Subtensor release v488 (runtime 488): Gamma and quantum-resistant wallets",
-    "publisher": "Opentensor Foundation (opentensor/subtensor)",
+    "publisher": "Opentensor Foundation (RaoFoundation/subtensor)",
     "date": "2026-11-05",
-    "url": "https://github.com/opentensor/subtensor/releases/tag/v488",
+    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
     "kind": "official",
-    "accessed": "2026-12-16"
+    "accessed": "2026-12-19"
   },
   {
     "id": "NP-0005",
@@ -47,20 +47,20 @@
   {
     "id": "NP-0006",
     "title": "Subtensor release v499 (runtime 499): hardened post-quantum and hashed-account admission",
-    "publisher": "Opentensor Foundation (opentensor/subtensor)",
+    "publisher": "Opentensor Foundation (RaoFoundation/subtensor)",
     "date": "2026-12-05",
-    "url": "https://github.com/opentensor/subtensor/releases/tag/v499",
+    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v499",
     "kind": "official",
-    "accessed": "2026-12-16"
+    "accessed": "2026-12-19"
   },
   {
     "id": "NP-0007",
     "title": "Subtensor release v501 (runtime 501): post-quantum gas estimation and follow-up fixes",
-    "publisher": "Opentensor Foundation (opentensor/subtensor)",
+    "publisher": "Opentensor Foundation (RaoFoundation/subtensor)",
     "date": "2026-12-10",
-    "url": "https://github.com/opentensor/subtensor/releases/tag/v501",
+    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v501",
     "kind": "official",
-    "accessed": "2026-12-16"
+    "accessed": "2026-12-19"
   },
   {
     "id": "NP-0008",
@@ -128,20 +128,20 @@
   {
     "id": "NP-0015",
     "title": "go-qrl v0.3.0 release notes (Dilithium 5 replaced by ML-DSA-87, Zond testnet v2 genesis)",
-    "publisher": "The QRL Foundation (theQRL/go-zond)",
+    "publisher": "The QRL Foundation (theQRL/go-qrl)",
     "date": "2026-04-02",
-    "url": "https://github.com/theQRL/go-zond/releases/tag/v0.3.0",
+    "url": "https://github.com/theQRL/go-qrl/releases/tag/v0.3.0",
     "kind": "official",
-    "accessed": "2026-12-16"
+    "accessed": "2026-12-19"
   },
   {
     "id": "NP-0016",
     "title": "go-qrl v0.3.1 release notes (fix of the qrl_sign API corrupting an ML-DSA-87 signature)",
-    "publisher": "The QRL Foundation (theQRL/go-zond)",
+    "publisher": "The QRL Foundation (theQRL/go-qrl)",
     "date": "2026-04-08",
-    "url": "https://github.com/theQRL/go-zond/releases/tag/v0.3.1",
+    "url": "https://github.com/theQRL/go-qrl/releases/tag/v0.3.1",
     "kind": "official",
-    "accessed": "2026-12-16"
+    "accessed": "2026-12-19"
   },
   {
     "id": "NP-0017",

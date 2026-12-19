@@ -7,6 +7,7 @@
     "network": "mainnet",
     "date": "2026-07-08",
     "status": "activated",
+    "release_ref": "NE-0003",
     "refs": ["NE-0001", "NE-0002", "NE-0003"]
   }
 ]

@@ -115,6 +115,7 @@ Each entry says who decided:
   - [D257 — Signature-free consensus research is recorded on the Stellar and Aptos rows, and moves neither level (2026-12-19)](#d257--signature-free-consensus-research-is-recorded-on-the-stellar-and-aptos-rows-and-moves-neither-level-2026-12-19)
   - [D259 — A source with no publication date of its own says "undated" (2026-12-19)](#d259--a-source-with-no-publication-date-of-its-own-says-undated-2026-12-19)
 - [Data and categories](#data-and-categories)
+  - [D262 — A node upgrade's version links to the release it names, wherever the project publishes it (2026-12-19)](#d262--a-node-upgrades-version-links-to-the-release-it-names-wherever-the-project-publishes-it-2026-12-19)
   - [D263 — RGB joins Bitcoin layers, and a Bitcoin layer need not be a chain (2026-12-19)](#d263--rgb-joins-bitcoin-layers-and-a-bitcoin-layer-need-not-be-a-chain-2026-12-19)
   - [D261 — CDN and edge becomes a category, with a country column and a customer-action column (2026-12-19)](#d261--cdn-and-edge-becomes-a-category-with-a-country-column-and-a-customer-action-column-2026-12-19)
   - [D260 — Staking providers become a category of their own (2026-12-19)](#d260--staking-providers-become-a-category-of-their-own-2026-12-19)
@@ -1173,6 +1174,20 @@ Each entry says who decided:
 - **Decided by:** the maintainer, who stated the rule twice, approved this as its own change, and asked for the six to be dated before it shipped; the wording, the pinned exclusion and the test are an assistant's under that decision.
 
 ## Data and categories
+
+### D262 — A node upgrade's version links to the release it names, wherever the project publishes it (2026-12-19)
+
+- **Decision:** a node-upgrade row's version is a link to the release that carries it. The target is named by a `release_ref`, which must be one of the row's own references, so the link and the citation can never drift apart.
+- A project that does not publish on GitHub links to its own release page. **31 of the 42 rows link; no marker distinguishes the two kinds of destination**, because a reader wants the release, not its host.
+- The build refuses a `release_ref` that is not among the row's references, a URL with no path of its own (a site's front page), and a github.com URL that is not one release's own page. **For a non-GitHub URL the tag-matches-version rule does not apply** — there is no tag to read — and what stands behind those six instead is that each page was read and found to name the version.
+- The warning baseline moves from 177 to **178**.
+- **Why:** a version string the reader cannot follow is a claim they must take on trust. The release page is where the change is described in the project's own words, which is what this site asks of every other cell.
+- **Why no marker:** a badge saying "not GitHub" would describe our plumbing rather than the source, and would read as a caveat about a release page that is the project's own.
+- **Why the baseline moved:** `NP-0004` now shares a URL with an entry of `references/chains.json`, because the correction below reached the same canonical URL another category had already recorded. **That is two files agreeing, not a defect** — twenty-two references in these files already carry the same duplicate-URL warning. Holding 177 would have meant deleting one of two true citations, so the number moved instead.
+- **The eleven unlinked rows are not unlinked for want of looking:** nine name a protocol version, fork, genesis or feature phase rather than a software release, and two are scheduled and unshipped.
+- **Five references pointed at renamed repositories** (`opentensor/subtensor` to `RaoFoundation/subtensor`, `theQRL/go-zond` to `theQRL/go-qrl`). They were corrected by reading each page at its new URL and confirming it still carries the release the row describes, so the accessed date is a real reading and not a stamp. No row's claim needed adjusting.
+- **Alternatives considered:** a plain URL field, refused because it could then contradict the row's own citation; GitHub releases only, which would have left six projects' versions unlinkable for publishing elsewhere; marking non-GitHub links, as above; dropping a duplicate reference to hold the warning count, refused as above.
+- **Decided by:** the maintainer settled that off-GitHub projects link to their own release pages and that the five renamed repositories be fixed in the same change; the field design, the build checks and the 178 baseline are assistant defaults.
 
 ### D263 — RGB joins Bitcoin layers, and a Bitcoin layer need not be a chain (2026-12-19)
 

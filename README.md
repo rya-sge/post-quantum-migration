@@ -26,10 +26,14 @@ only, no other dependency) into `docs/`, which GitHub Pages serves.
 | Lessons | `content/learn/<nn>-<slug>.html` |
 | Diagrams: caption, description, placements | `data/diagrams.json` (SVG in `static/diagrams/`, PlantUML source in `diagrams/`) |
 
-The categories are `chains`, `oracles`, `bridges`, `hardware-wallets`,
-`stablecoins`, `software-wallets`, `smart-wallets`, `custody` and
-`rollup-proofs`. Pages never read the JSON themselves: `pqsite/sitedata.py`
-loads and validates it.
+The twenty-one categories are `bitcoin-layers`, `bridges`, `cdn`, `chains`,
+`custody`, `enclaves`, `exchanges`, `hardware-wallets`, `hsm-kms`,
+`mpc-wallets`, `oracles`, `permissioned-ledgers`, `privacy-protocols`,
+`rollup-proofs`, `smart-wallets`, `software-kms`, `software-wallets`,
+`stablecoins`, `staking`, `staking-providers` and `wrapped-assets`. The list
+on disk is `data/categories/*.json`; the tests count it, so read it there
+rather than from this paragraph. Pages never read the JSON themselves:
+`pqsite/sitedata.py` loads and validates it.
 
 ### Finding what changed
 
@@ -118,6 +122,13 @@ The provider pages (custody, MPC & wallet infrastructure, exchanges, HSM &
 cloud KMS, secure enclaves, software key management) use the layers `keys`,
 `chain-support` and `transport`, in that order (software key management has
 `certificates` in place of `chain-support`).
+
+Two provider categories do not follow that shape. **Staking providers** uses
+`validator-keys`, `registration` and `chain-support`, because what a staking
+provider holds is a validator key, not a customer's spending key (D260).
+**CDN & edge** uses four transport legs of its own and sits in its own
+navigation section, because a row there says what a connection is protected
+by and never what a key is (D261).
 
 - `keys`: the post-quantum algorithms a product uses for its keys (signing,
   key generation, storage, wrapping, backups). A key exchange never counts
