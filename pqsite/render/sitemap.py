@@ -3,7 +3,8 @@
 The build writes it after the pages, so a page added or removed is added to or removed from the sitemap by the
 same build; `checks.run` fails when the two disagree. `<lastmod>` is given only where the data holds a real date
 (a category page: the newest `as_of` of the category and its rows; the Node upgrades page: its newest entry's date,
-pq-plan73#D12); other pages leave it out rather than guess.
+pq-plan73#D12; the Bitcoin exposed-keys page: the day its figures were read from the chain, D258); other pages leave
+it out rather than guess.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 from xml.sax.saxutils import escape
 
 from ..sitedata import Site
+from .bitcoin_exposure import PAGE_PATH as BITCOIN_EXPOSURE_PAGE, as_of as bitcoin_exposure_as_of
 from .node_upgrades import PAGE_PATH as NODE_UPGRADES_PAGE, newest_entry_date
 
 # Where GitHub Pages serves the site (the repository rya-sge/post-quantum-migration, folder docs/).
@@ -45,6 +47,13 @@ def _node_upgrades_lastmod(site: Site) -> dict[str, str]:
     return {NODE_UPGRADES_PAGE: newest} if newest else {}
 
 
+def _bitcoin_exposure_lastmod(site: Site) -> dict[str, str]:
+    """The Bitcoin exposed-keys page's `<lastmod>`: the day its figures were read from the chain (D258), and
+    nothing while the data is absent. As everywhere, the date comes from the data and never from the build day."""
+    when = bitcoin_exposure_as_of(site)
+    return {BITCOIN_EXPOSURE_PAGE: when} if when else {}
+
+
 def robots_txt() -> str:
     """`robots.txt`: nothing on this site is closed to a crawler, and the sitemap is where to start (pq-plan73#D16).
 
@@ -54,7 +63,7 @@ def robots_txt() -> str:
 
 def sitemap_xml(site: Site, pages: list[str]) -> str:
     """The sitemap for `pages`, paths relative to the output folder, in a stable order."""
-    lastmod = _category_lastmod(site) | _node_upgrades_lastmod(site)
+    lastmod = _category_lastmod(site) | _node_upgrades_lastmod(site) | _bitcoin_exposure_lastmod(site)
     entries = []
     for relative in sorted(page for page in pages if page.endswith(".html")):
         url = f"  <url>\n    <loc>{escape(page_url(relative))}</loc>\n"

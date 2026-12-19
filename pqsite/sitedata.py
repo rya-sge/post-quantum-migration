@@ -73,6 +73,11 @@ class MenuPageInSection:
 MENU_PAGES_IN_SECTIONS: tuple[MenuPageInSection, ...] = (
     MenuPageInSection("networks", "bitcoin-layers", "node-upgrades.html", "Node upgrades",
                       "Every cited post-quantum client release and network activation, newest first within each chain."),
+    # The Bitcoin exposed-keys page is a page for the same reason (D258): an address has no migration state, so no
+    # level of the legend could be assigned to a row of it. It follows Node upgrades in Networks, fourth, because
+    # D117 holds the two slots above it for Blockchains and Bitcoin layers.
+    MenuPageInSection("networks", "bitcoin-layers", "bitcoin-exposure.html", "Bitcoin: exposed keys",
+                      "Which Bitcoin holdings already have their public key on the chain, read address by address."),
 )
 
 
@@ -119,6 +124,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "learn": "LE",
     "terms": "TE",
     "quantum": "QC",  # pq-roadmap-site-v3#D34
+    "bitcoin-exposure": "BX",  # D258: the Bitcoin exposed-keys page
     # One file per Node upgrades group, so the seats that fill them never append to one file (pq-plan73#D42)
     "node-upgrades-ethereum": "NE",
     "node-upgrades-l1": "NL",
@@ -150,6 +156,33 @@ NODE_UPGRADE_NETWORKS = ("mainnet", "testnet")  # devnet is out of scope (pq-pla
 NODE_UPGRADE_STATUS_WHEN: dict[str, str] = {"released": "past", "activated": "past", "scheduled": "future"}
 NODE_UPGRADES_FROM = "2024-08-13"  # FIPS 203-205 published: the first day in scope (pq-plan73#D41)
 NODE_UPGRADE_TEXT_FIELDS = ("client", "version", "enables")
+
+# --- the Bitcoin exposed-keys page (D258) ----------------------------------------------------
+#
+# Its data file is `data/bitcoin-exposure.json`, read whole rather than row by row: it is one page's dataset and
+# not a category, and nothing else on the site reads it.
+
+# The groups of that file whose items may cite a reference or a term; the address rows may not (they are figures).
+BITCOIN_EXPOSURE_CITING = ("method", "caveats", "comparison")
+# The groups the page cannot be drawn without, with the fields each of their items must carry.
+BITCOIN_EXPOSURE_ROWS: dict[str, tuple[str, ...]] = {
+    "rules": ("type", "address_form", "when", "exposed"),
+    "addresses": ("address", "type", "balance_btc", "spent_outputs", "why"),
+    "proofs": ("type", "address", "where", "revealed"),
+    "p2pk_sample": ("blocks", "coinbases", "p2pk", "unspent", "btc"),
+    "comparison": ("source", "source_as_of", "figure", "difference"),
+}
+# The counts and totals the page prints as its headline figures, each of which the rows must agree with.
+BITCOIN_EXPOSURE_TOTALS = ("checked", "checked_btc", "exposed_addresses", "exposed_btc", "exposed_still_holding",
+                           "not_exposed_addresses", "not_exposed_btc")
+# Why a row is exposed: the two words `render/bitcoin_exposure.py` knows how to print.
+BITCOIN_EXPOSURE_WHY = ("spent", "taproot")
+# A field no row that carries an address may have. Publishing an address is a statement of fact about the chain;
+# publishing a name beside it is an attribution this project cannot support from the chain alone, so the shape of
+# the data refuses one rather than leaving it to a reviewer to notice (D258).
+BITCOIN_EXPOSURE_NAMES_AN_OWNER = ("owner", "entity", "label", "name", "exchange", "wallet", "attribution", "holder")
+BITCOIN_EXPOSURE_ADDRESS_ROWS = ("addresses", "proofs")  # the groups that check must run on
+BITCOIN_EXPOSURE_BTC_TOLERANCE = 0.5  # the rows are rounded to the cent; the total may differ by less than a bitcoin
 
 # Groups a reader can show on their own above a status table (the person's request, 2026-12-13): a category lists
 # the ids it offers in `filters`; membership is computed by the renderer from the data (see render/category.py).
@@ -376,6 +409,8 @@ class Site:
     standards_timeline: list[dict] = field(default_factory=list)
     # data/node-upgrades/<group>.json by group file name (pq-plan73#D17); a group without its file is absent
     node_upgrades: dict[str, list] = field(default_factory=dict)
+    # data/bitcoin-exposure.json, the Bitcoin exposed-keys page's own data (D258); {} when the file is absent
+    bitcoin_exposure: dict = field(default_factory=dict)
     load_problems: list[Problem] = field(default_factory=list, repr=False)
 
     def validate(self) -> list[Problem]:
@@ -393,6 +428,7 @@ class Site:
         problems += _check_terms(self)
         problems += _check_quantum(self)
         problems += _check_node_upgrades(self)
+        problems += _check_bitcoin_exposure(self)
         problems += _check_assumptions(self)
         problems += _check_signature_sizes(self)
         problems += _check_kem_sizes(self)
@@ -486,6 +522,7 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
         diagrams=_by_id(reader.read("diagrams.json", list, missing_is=None) or [], "diagrams.json", reader.problems),
         standards_timeline=reader.read("standards-timeline.json", list, missing_is=None) or [],
         node_upgrades=_load_node_upgrades(reader),
+        bitcoin_exposure=reader.read("bitcoin-exposure.json", dict, missing_is=None) or {},
     )
     site.load_problems = reader.problems + lesson_problems + rank_problems
     return site
@@ -1212,6 +1249,11 @@ def _cited_places(site: Site) -> Iterator[tuple[str, object]]:
         # Only the text: its refs are std: ids, checked by _check_standards_timeline, not reference ids.
         if isinstance(item, dict):
             yield f"standards-timeline.json#{index}", {"text": item.get("text", "")}
+    # The cited parts of the Bitcoin exposed-keys page (D258). The address rows are not among them: they carry no
+    # text and no refs, and walking 49 of them would say the same thing 49 times in any error.
+    for group in BITCOIN_EXPOSURE_CITING:
+        for index, item in enumerate(site.bitcoin_exposure.get(group) or []):
+            yield f"bitcoin-exposure.json#{group}[{index}]", item
 
 
 def _walk(value: object) -> Iterator[tuple[str, object]]:
@@ -1684,6 +1726,124 @@ def _check_node_upgrade_refs(entry: dict, group: NodeUpgradeGroup, site: Site, w
     return [error(where, f"reference {ref_id!r} is not an {prefix}- reference of references/{group.reference_file}.json")
             for ref_id in refs
             if ref_id in site.refs and site.ref_files.get(ref_id) != group.reference_file]
+
+
+# --- the Bitcoin exposed-keys page (D258) ----------------------------------------------------
+
+
+def _check_bitcoin_exposure(site: Site) -> list[Problem]:
+    """`data/bitcoin-exposure.json`: the page's dataset, against the contract this module states above.
+
+    The checks are of three kinds. The first two are the ordinary ones — every group the page draws is present,
+    and every row of it carries its fields. The third is the one worth having: the headline figures are
+    recomputed from the address rows, so a total edited without its rows, or a row dropped without its total,
+    fails the build instead of shipping a page whose own two numbers disagree.
+    """
+    data = site.bitcoin_exposure
+    if not data:
+        return []  # the file is optional; `render` draws "no data yet" and the page still builds
+    where = "bitcoin-exposure.json"
+    problems: list[Problem] = []
+    if not (isinstance(data.get("as_of"), str) and FULL_ISO_DATE.match(data["as_of"])):
+        problems.append(error(where, f"as_of {data.get('as_of')!r} is not a YYYY-MM-DD date; the page's lastmod "
+                                     "and its own 'read from the chain on' line both come from it"))
+    for group, fields in BITCOIN_EXPOSURE_ROWS.items():
+        rows = data.get(group)
+        if not isinstance(rows, list) or not rows:
+            problems.append(error(f"{where}#{group}", "missing or empty; the page cannot be drawn without it"))
+            continue
+        problems += _check_bitcoin_exposure_rows(group, rows, fields)
+    problems += _check_bitcoin_exposure_totals(data, where)
+    for group in BITCOIN_EXPOSURE_CITING:
+        if not isinstance(data.get(group), list) or not data.get(group):
+            problems.append(error(f"{where}#{group}", "missing or empty"))
+    return problems
+
+
+def _check_bitcoin_exposure_rows(group: str, rows: list, fields: tuple[str, ...]) -> list[Problem]:
+    """Every row of one group: its fields, and — where the row carries an address — that it names no owner."""
+    problems = []
+    for index, row in enumerate(rows):
+        where = f"bitcoin-exposure.json#{group}[{index}]"
+        if not isinstance(row, dict):
+            problems.append(error(where, "not an object"))
+            continue
+        missing = [name for name in fields if row.get(name) in (None, "")]
+        # A balance of exactly zero is a value, not a gap: four of the exposed addresses hold nothing today.
+        missing = [name for name in missing if row.get(name) != 0]
+        if missing:
+            problems.append(error(where, f"missing {', '.join(missing)}"))
+        if group in BITCOIN_EXPOSURE_ADDRESS_ROWS:
+            named = [name for name in row if name.lower() in BITCOIN_EXPOSURE_NAMES_AN_OWNER]
+            if named:
+                problems.append(error(where, f"carries {', '.join(named)}: a row with an address names no owner "
+                                             "unless that owner published the address themselves (D258)"))
+        if group == "addresses" and row.get("why") not in BITCOIN_EXPOSURE_WHY:
+            problems.append(error(where, f"why {row.get('why')!r} is not one of {', '.join(BITCOIN_EXPOSURE_WHY)}"))
+    return problems
+
+
+def _check_bitcoin_exposure_totals(data: dict, where: str) -> list[Problem]:
+    """The headline figures against the address rows they summarise."""
+    totals = data.get("top100")
+    if not isinstance(totals, dict):
+        return [error(f"{where}#top100", "missing; the page's headline figures come from it")]
+    problems = [error(f"{where}#top100", f"missing {name}") for name in BITCOIN_EXPOSURE_TOTALS
+                if not isinstance(totals.get(name), (int, float)) or isinstance(totals.get(name), bool)]
+    if problems:
+        return problems
+    rows = [row for row in data.get("addresses") or [] if isinstance(row, dict)]
+    counted = {
+        "exposed_addresses": len(rows),
+        "exposed_still_holding": sum(1 for row in rows if (row.get("balance_btc") or 0) > 0),
+    }
+    for name, found in counted.items():
+        if totals[name] != found:
+            problems.append(error(f"{where}#top100", f"{name} says {totals[name]} and the address rows give {found}"))
+    summed = sum(float(row.get("balance_btc") or 0) for row in rows)
+    if abs(summed - float(totals["exposed_btc"])) > BITCOIN_EXPOSURE_BTC_TOLERANCE:
+        problems.append(error(f"{where}#top100", f"exposed_btc says {totals['exposed_btc']:,.2f} and the address "
+                                                 f"rows sum to {summed:,.2f}"))
+    whole = float(totals["not_exposed_btc"]) + float(totals["exposed_btc"])
+    if abs(whole - float(totals["checked_btc"])) > BITCOIN_EXPOSURE_BTC_TOLERANCE:
+        problems.append(error(f"{where}#top100", f"exposed_btc and not_exposed_btc sum to {whole:,.2f}, not to "
+                                                 f"checked_btc {totals['checked_btc']:,.2f}"))
+    if totals["exposed_addresses"] + totals["not_exposed_addresses"] != totals["checked"]:
+        problems.append(error(f"{where}#top100", "exposed_addresses and not_exposed_addresses do not sum to checked"))
+    problems += _check_bitcoin_exposure_by_type(data, rows, where)
+    return problems
+
+
+def _check_bitcoin_exposure_by_type(data: dict, rows: list[dict], where: str) -> list[Problem]:
+    """The by-type split against the same rows: a type's count and its bitcoin both come from them."""
+    by_type = data.get("by_type")
+    if not isinstance(by_type, list) or not by_type:
+        return [error(f"{where}#by_type", "missing or empty")]
+    counted: dict[str, list] = {}
+    for row in rows:
+        tally = counted.setdefault(str(row.get("type", "")), [0, 0.0])
+        tally[0] += 1
+        tally[1] += float(row.get("balance_btc") or 0)
+    problems = []
+    for index, shown in enumerate(by_type):
+        if not isinstance(shown, dict):
+            problems.append(error(f"{where}#by_type[{index}]", "not an object"))
+            continue
+        name = str(shown.get("type", ""))
+        if name not in counted:
+            problems.append(error(f"{where}#by_type[{index}]", f"type {name!r} is in no address row"))
+            continue
+        addresses, amount = counted[name]
+        if shown.get("addresses") != addresses:
+            problems.append(error(f"{where}#by_type[{index}]",
+                                  f"{name} says {shown.get('addresses')} addresses, the rows give {addresses}"))
+        if abs(float(shown.get("btc") or 0) - amount) > BITCOIN_EXPOSURE_BTC_TOLERANCE:
+            problems.append(error(f"{where}#by_type[{index}]",
+                                  f"{name} says {shown.get('btc')} BTC, the rows sum to {amount:,.2f}"))
+    listed = {str(shown.get("type", "")) for shown in by_type if isinstance(shown, dict)}
+    problems += [error(f"{where}#by_type", f"type {name!r} has address rows but no line")
+                 for name in sorted(counted) if name not in listed]
+    return problems
 
 
 # --- v3: assumptions page and signature sizes (pq-roadmap-site-v3#D29, #D37, §4) ----------------

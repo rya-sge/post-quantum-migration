@@ -1,0 +1,8 @@
+[
+  {"id": "BX-0001", "title": "Top 100 richest Bitcoin addresses", "publisher": "BitInfoCharts", "date": "", "url": "https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html", "kind": "third-party", "accessed": "2026-12-18"},
+  {"id": "BX-0002", "title": "Esplora HTTP API: address, transaction and block endpoints", "publisher": "mempool.space", "date": "", "url": "https://mempool.space/docs/api/rest", "kind": "code", "accessed": "2026-12-18"},
+  {"id": "BX-0003", "title": "Esplora HTTP API reference", "publisher": "Blockstream (Blockstream/esplora)", "date": "2026-11-19", "url": "https://github.com/Blockstream/esplora/blob/7d9149a404d573b3fff0efdf1ee0d59804453397/API.md", "kind": "code", "accessed": "2026-12-19"},
+  {"id": "BX-0004", "title": "Quantum Readiness by Chain: Bitcoin supply with exposed public keys", "publisher": "DefiLlama", "date": "2026-12-17", "url": "https://defillama.com/quantum-readiness", "kind": "third-party", "accessed": "2026-12-19"},
+  {"id": "BX-0005", "title": "dumptxoutset: write a snapshot of the unspent transaction output set", "publisher": "Bitcoin Core", "date": "", "url": "https://bitcoincore.org/en/doc/29.0.0/rpc/blockchain/dumptxoutset/", "kind": "official", "accessed": "2026-12-19"},
+  {"id": "BX-0006", "title": "bitcoin-utxo-dump: turn a chainstate database into a CSV of every unspent output", "publisher": "in3rsha (in3rsha/bitcoin-utxo-dump)", "date": "", "url": "https://github.com/in3rsha/bitcoin-utxo-dump", "kind": "code", "accessed": "2026-12-19"}
+]

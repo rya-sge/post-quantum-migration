@@ -378,6 +378,9 @@ def canonical_url(ctx: PageContext) -> str:
 
 PAGES_WITH_CONTENTS = frozenset({
     "references.html", "chains.html", "bridges.html", "timeline.html", "gaps.html", "custody.html", "about.html",
+    # D258: nine sections, and a reader who came for the address table should not scroll the rules and the figures
+    # to reach it.
+    "bitcoin-exposure.html",
 })
 LEAST_SECTIONS_FOR_CONTENTS = 3  # two headings are not a contents list
 # A heading, with the `<section id>` wrapping it when it has one: that id is the anchor the reader already has.
