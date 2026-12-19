@@ -1,0 +1,346 @@
+{
+  "id": "staking-providers",
+  "title": "Staking providers",
+  "nav_line": "Firms that operate validators for other people, and what each publishes about its keys.",
+  "provider": true,
+  "intro": [
+    "This page lists staking providers, firms that run {{validator|validators}} for other people's stake. The staking and restaking protocols themselves, Lido, EigenLayer, Rocket Pool, SSV and Obol among them, are on the Staking & restaking page, not here; a protocol defines keys and contracts of its own, while a provider operates someone else's stake.",
+    "Blockdaemon, which also operates validators, is listed on the MPC & wallet infrastructure page for its Builder Vault key platform, and is not repeated here.",
+    "A provider's position on Ethereum's migration turns on one question it cannot answer alone. Post-quantum key registration [[std:eip-8483]] is sent from the execution address in a validator's withdrawal credentials, and only validators with compounding (0x02) credentials may register; in non-custodial staking that address belongs to the client or its custodian, so the firm running the validator cannot register it.",
+    "Two consequences shape every row below:",
+    [
+      "Credential type comes first. A validator on BLS (0x00) or plain execution (0x01) credentials must be converted before it can register at all, and that conversion is signed by whoever holds the withdrawal key, not by the operator.",
+      "Stateful keys break current practice. A {{leanxmss-leansphincs|leanXMSS}} key is a {{stateful-signature|stateful signature}}: each signature spends a one-time leaf, so a key restored from a backup without its signing history can forge. Segregated vaults, redundant signers and multiple key backups, which these firms publish as safeguards, are the practices that stateful keys make unsafe without synchronised state."
+    ],
+    "No firm here has published a post-quantum plan for its own infrastructure, so every level is None; what each row records is who holds which key, and what that means when registration opens."
+  ],
+  "legend_note": [
+    "Three columns.",
+    [
+      "Validator keys: the validator signing keys the firm generates, holds and operates, how it stores and backs them up, and what it publishes about moving them to post-quantum signatures. Stateful-signature handling (leaf state across failover, backups and redundant signers) belongs here.",
+      "PQ registration: who controls the withdrawal address, the credential type of the validators the firm operates, and any published plan to register post-quantum material under [[std:eip-8483]]. Nothing can pass Planned today, because the registration contract is not on mainnet.",
+      "Chain support: the other chains the firm operates on and what it publishes about their post-quantum timelines. Mirrors the same column on the Custody providers page."
+    ],
+    "A firm's custody model is a note on the row, not a level: it is descriptive, and it decides whether registration is the firm's to attempt at all."
+  ],
+  "as_of": "2026-12-19",
+  "layers": [
+    "validator-keys",
+    "registration",
+    "chain-support"
+  ],
+  "see_also": {
+    "text": "The credential types, the registration contract and the fork that gives them a deadline are Ethereum's own facts, on its row of the Blockchains page:",
+    "links": [
+      {
+        "category": "chains",
+        "entry": "ethereum"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "kiln",
+      "name": "Kiln",
+      "url": "https://www.kiln.fi",
+      "channels": {
+        "x": "@Kiln_finance",
+        "blog": "https://www.kiln.fi/blog"
+      },
+      "kind": "validator operator, non-custodial; dedicated and shared validators",
+      "layers": {
+        "validator-keys": {
+          "level": "none",
+          "text": "Kiln generates the validation key for each Ethereum validator it runs and uses it to instantiate a validator on Kiln's own infrastructure, running a mix of Prysm, Teku and Lighthouse clients [[SP-0001]]. Its terms say it never holds or has access to a client's own private keys [[SP-0003]]. Nothing published on post-quantum signatures for those keys (searched 2026-12-19)",
+          "short": "Generates and runs each validator's signing key on its own infrastructure; nothing published on post-quantum signatures.",
+          "refs": [
+            "SP-0001",
+            "SP-0003"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "The withdrawal address is the client's depositing wallet: \"Only the wallet you use to issue your deposit can be used to withdraw your stake\", and Kiln states that it cannot do so [[SP-0001]]. Moving a validator to compounding (0x02) credentials needs the client to connect the wallet holding the withdrawal key and sign the consolidation request itself [[SP-0002]], which is the same control [[std:eip-8483]] registration needs. No plan to register found (searched 2026-12-19)",
+          "short": "The client's depositing wallet is the withdrawal address and signs the move to 0x02 credentials itself; no registration plan found.",
+          "refs": [
+            "SP-0001",
+            "SP-0002"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Kiln documents validators on 27 proof-of-stake networks and integrations with 15 custody platforms [[SP-0004]], and publishes no post-quantum timeline for any of them (searched 2026-12-19)",
+          "refs": [
+            "SP-0004"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-19)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Kiln's terms state that it \"will never require for the Private Keys in any circumstances\" and will not act as a custodian of a client's funds [[SP-0003]]. That covers the client's wallet keys, not the validation keys Kiln generates and operates [[SP-0001]].",
+          "refs": [
+            "SP-0001",
+            "SP-0003"
+          ]
+        },
+        {
+          "text": "Kiln Dashboard offers compounding, but only as a transaction the client signs: the page tells the client to \"connect your wallet holding the withdrawal key\" before consolidating [[SP-0002]].",
+          "refs": [
+            "SP-0002"
+          ]
+        },
+        {
+          "text": "No post-quantum page appears in Kiln's documentation index or in the 385 URLs of its own sitemap (searched 2026-12-19).",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "figment",
+      "name": "Figment",
+      "url": "https://figment.io",
+      "channels": {
+        "blog": "https://docs.figment.io"
+      },
+      "kind": "validator operator, non-custodial; the client's custodian signs",
+      "layers": {
+        "validator-keys": {
+          "level": "none",
+          "text": "Figment creates each validator and hands it over for funding [[SP-0006]]. Its staking agreement of 11 Dec 2026 commits to \"secure key handling, including segregation of validator keys in different vaults\" and to \"multiple on-premise and off-premise secure key backup and redundancy\" [[SP-0007]], the backup practice a stateful post-quantum key would make unsafe without its signing state. The agreement names no post-quantum scheme (searched 2026-12-19)",
+          "short": "Creates the validators; its staking agreement commits to segregated key vaults and multiple key backups, and names no post-quantum scheme.",
+          "refs": [
+            "SP-0006",
+            "SP-0007"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "Figment's API creates validators on 0x01 credentials by default, which [[std:eip-8483]] cannot register; moving to 0x02 \"has to be manual via a transaction done by the owner of the withdrawal address\", and Figment said it would not offer a consolidation endpoint at first [[SP-0005]]. Its staking agreement puts the private keys with the client's qualified custodian, which signs and submits every staking transaction [[SP-0007]]. No plan to register found (searched 2026-12-19)",
+          "short": "Creates validators on 0x01 credentials by default; the client's custodian holds the keys and signs the move to 0x02.",
+          "refs": [
+            "SP-0005",
+            "SP-0007"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Figment documents staking on more than 30 networks and integrations with eight custody platforms, with no post-quantum timeline for any of them [[SP-0005]] (searched 2026-12-19)",
+          "refs": [
+            "SP-0005"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-19)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The agreement's \"No Custody\" clause is the best-sourced key statement on this page: the client's tokens \"remain at all times in the custody of Delegator's qualified custodian\", which \"retains exclusive possession and control of the private keys\", and Figment \"shall not have access to or control over such private keys\" [[SP-0007]].",
+          "refs": [
+            "SP-0007"
+          ]
+        },
+        {
+          "text": "Figment is a party to that agreement as an Ontario corporation; the counterparty's custodian in this filing is BitGo [[SP-0007]].",
+          "refs": [
+            "SP-0007"
+          ]
+        },
+        {
+          "text": "figment.io refused automated requests on 2026-12-19 (HTTP 403), so the searches for this row were run on Figment's documentation site and its filings, not on its marketing pages.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "everstake",
+      "name": "Everstake",
+      "url": "https://everstake.com",
+      "channels": {
+        "x": "@everstake_pool",
+        "blog": "https://everstake.com/resources/blog"
+      },
+      "kind": "validator operator, non-custodial; delegated staking, validator-as-a-service and white-label validators",
+      "layers": {
+        "validator-keys": {
+          "level": "none",
+          "text": "Everstake publishes the clearest operator guidance of the four on what stateful keys cost: a leanXMSS signature of about 1.9 KB against 96 bytes for {{bls|BLS}}, one active signer per key, the key and its slashing-protection database backed up together, the 32-byte seed kept offline [[SP-0008]]. It says of itself only that it \"actively monitors\" the transition [[SP-0009]], naming no component, scheme or date for its own signers (searched 2026-12-19)",
+          "short": "Publishes detailed guidance on stateful keys for operators, but names no component, scheme or date for its own signing infrastructure.",
+          "refs": [
+            "SP-0008",
+            "SP-0009"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "Everstake states the rule against itself: under [[std:eip-8483]] \"the client or custodian who holds the withdrawal address submits the registration, not the operator\" [[SP-0008]]. Its terms say it never has access to users' private keys or wallets [[SP-0010]], and its validator-as-a-service page says clients keep full control of their keys [[SP-0011]]; neither says who holds the withdrawal credentials of the Ethereum validators it runs. No plan to register found (searched 2026-12-19)",
+          "short": "Says registration is the withdrawal-address holder's, not the operator's; no statement on who holds its Ethereum validators' withdrawal credentials.",
+          "refs": [
+            "SP-0008",
+            "SP-0010",
+            "SP-0011"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Everstake says it supports more than 130 networks, and publishes a post-quantum readiness scorecard covering eight of them [[SP-0008]]; the scorecard rates the networks, not Everstake's own support, and no post-quantum timeline for its own validators on any chain was found (searched 2026-12-19)",
+          "short": "More than 130 networks; its post-quantum scorecard rates eight of them, not its own support for them.",
+          "refs": [
+            "SP-0008"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "bls12-381",
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-19)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "11 Dec 2026: Everstake's guidance sets out the inventory an operator needs, mapping consensus keys ({{bls|BLS12-381}}), withdrawal credentials (BLS for 0x00, an {{ecdsa|ECDSA}} address for 0x01 and 0x02), remote signers, HSMs, TLS and encrypted backups to a rotation path and an owner for each [[SP-0008]].",
+          "refs": [
+            "SP-0008"
+          ]
+        },
+        {
+          "text": "The same post names the consequence of not finishing: under [[std:eip-8530]] an unregistered validator is exited at the fork, and one still on 0x00 credentials has no withdrawal address, so its funds are locked [[SP-0008]].",
+          "refs": [
+            "SP-0008"
+          ]
+        },
+        {
+          "text": "Everstake's terms state that it \"does not, under any circumstances, have possession, custody, or control\" over staked assets and \"never has access to your private keys\" [[SP-0010]].",
+          "refs": [
+            "SP-0010"
+          ]
+        }
+      ],
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "chorus-one",
+      "name": "Chorus One",
+      "url": "https://chorus.one",
+      "channels": {
+        "x": "@chorusone",
+        "blog": "https://chorus.one/blog"
+      },
+      "kind": "validator operator, non-custodial; part of Bitwise Onchain Solutions since Feb 2026",
+      "layers": {
+        "validator-keys": {
+          "level": "none",
+          "text": "Chorus One generates validator {{bls|BLS}} keys with an in-house tool, keeps them encrypted in cloud Vault software under zero-trust access, signs through Web3Signer with a central slashing-protection database, and encrypts key backups under several keys needing more than one person to restore [[SP-0012]]. Every one of those is a component a stateful post-quantum key would change; nothing published on post-quantum signatures for them (searched 2026-12-19)",
+          "short": "Validator BLS keys generated in-house, held in Vault, signed through Web3Signer with a central slashing-protection database; nothing published on post-quantum.",
+          "refs": [
+            "SP-0012"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "Chorus One describes the split itself: an operator \"would only hold validator BLS signing keys and not the withdrawal ECDSA keys\" [[SP-0012]], and its terms say it has no access to the key controlling the staked tokens [[SP-0013]]. So [[std:eip-8483]] registration would be the client's to send, and no plan to register was found (searched 2026-12-19)",
+          "short": "Holds validator BLS keys only, not the withdrawal keys, so registration would be the client's; no plan found.",
+          "refs": [
+            "SP-0012",
+            "SP-0013"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Chorus One says it operates on more than 30 proof-of-stake networks [[SP-0014]], and publishes no post-quantum timeline for any of them (searched 2026-12-19)",
+          "refs": [
+            "SP-0014"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "bls12-381",
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-19)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Bitwise announced the acquisition of Chorus One on 24 Feb 2026; the firm now trades as Bitwise Onchain Solutions and keeps the Chorus One name on its site [[SP-0014]] [[SP-0013]].",
+          "refs": [
+            "SP-0013",
+            "SP-0014"
+          ]
+        },
+        {
+          "text": "Its key-management article is from 7 Aug 2023 and describes the withdrawal address as set once and unchangeable, which Ethereum's compounding credentials have since changed; the key-handling practices it sets out are the row's evidence, not its account of the credential rules [[SP-0012]].",
+          "refs": [
+            "SP-0012"
+          ]
+        },
+        {
+          "text": "No post-quantum page appears in the 426 URLs of Chorus One's own sitemap, and its trust page refused automated requests on 2026-12-19 (searched 2026-12-19).",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-19"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "None of the 4 providers here has published a post-quantum plan for its own validator keys, signers or backups: all 12 cells are None (searched 2026-12-19). Everstake publishes the fullest operator guidance [[SP-0008]] but says only that it monitors the transition [[SP-0009]]; Kiln, Figment and Chorus One publish nothing on the subject at all.",
+      "refs": [
+        "SP-0008",
+        "SP-0009"
+      ]
+    },
+    {
+      "text": "No provider here states the credential type of the validators it operates. Figment is the only one to publish a default, and it is 0x01 [[SP-0005]], which [[std:eip-8483]] cannot register. Without that number per firm, a reader cannot tell how much of each fleet is a conversion away from being registrable.",
+      "refs": [
+        "SP-0005"
+      ]
+    },
+    {
+      "text": "Everstake is the one provider here whose published documents do not say who holds the withdrawal credentials of the Ethereum validators it runs; its terms and its validator-as-a-service page describe delegated staking, where the delegator keeps the keys [[SP-0010]] [[SP-0011]] (searched 2026-12-19)",
+      "refs": [
+        "SP-0010",
+        "SP-0011"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "If a provider runs validators for you, you hold the key that registers them. Check which withdrawal credentials your validators carry, because only compounding (0x02) ones can register post-quantum material [[std:eip-8483]], and the conversion is a transaction you sign, not your operator [[SP-0002]] [[SP-0005]].",
+      "refs": [
+        "SP-0002",
+        "SP-0005"
+      ]
+    },
+    {
+      "text": "Ask your provider how its signers will handle a {{stateful-signature|stateful}} key: whether one signer at a time is guaranteed, whether the key and its signing state are backed up together, and how a restore proves no leaf is reused. Everstake's own guidance is the standard to hold a provider to, including its own [[SP-0008]].",
+      "refs": [
+        "SP-0008"
+      ]
+    },
+    {
+      "text": "Treat multiple key backups and redundant signers as a question, not a reassurance. They are published as safeguards [[SP-0007]] [[SP-0012]], and they are the practices a stateful post-quantum key turns into a forgery risk when state is not carried with the key [[SP-0008]].",
+      "refs": [
+        "SP-0007",
+        "SP-0008",
+        "SP-0012"
+      ]
+    }
+  ]
+}

@@ -25,6 +25,9 @@ CATEGORY_TITLES: dict[str, str] = {
     "oracles": "Oracles",
     "bridges": "Cross-chain bridges",
     "staking": "Staking & restaking",  # N7 (review §7): protocols beside bridges and oracles, before the wallets
+    # The firms that operate validators for other people, beside the protocols they operate for: a provider
+    # defines no protocol, so staking.json's two layers cannot hold one.
+    "staking-providers": "Staking providers",
     "hardware-wallets": "Hardware wallets",
     "stablecoins": "Stablecoin issuers",
     "wrapped-assets": "Wrapped assets",  # pq-readability-hw-staking#D56: custodial tokens moved from bridges
@@ -46,7 +49,7 @@ CATEGORY_TITLES: dict[str, str] = {
 CATEGORY_SECTIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("networks", "Networks", ("chains", "bitcoin-layers", "rollup-proofs", "permissioned-ledgers", "privacy-protocols")),
     ("cross-chain", "Cross-chain & data", ("bridges", "oracles")),
-    ("assets", "Assets & staking", ("stablecoins", "wrapped-assets", "staking")),
+    ("assets", "Assets & staking", ("stablecoins", "wrapped-assets", "staking", "staking-providers")),
     ("wallets", "Wallets", ("hardware-wallets", "software-wallets", "smart-wallets")),
     ("custody-keys", "Custody, keys & exchanges", ("custody", "mpc-wallets", "hsm-kms", "software-kms", "enclaves", "exchanges")),
 )
@@ -118,6 +121,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "privacy": "PR",  # pq-roadmap-site-v3#D31
     "enclaves": "SE",
     "staking": "SK",  # N7
+    "staking-providers": "SP",
     "guidance": "GU",
     "timeline": "TL",
     "algorithms": "AL",
