@@ -20,9 +20,11 @@
     "network": "mainnet",
     "date": "2026-12-08",
     "status": "released",
+    "release_ref": "NL-0022",
     "refs": [
       "NL-0018",
-      "NL-0019"
+      "NL-0019",
+      "NL-0022"
     ]
   },
   {
@@ -33,11 +35,13 @@
     "network": "mainnet",
     "date": "2026-12-17",
     "status": "activated",
+    "release_ref": "NL-0023",
     "refs": [
       "NL-0006",
       "NL-0007",
       "NL-0016",
-      "NL-0021"
+      "NL-0021",
+      "NL-0023"
     ]
   },
   {
@@ -48,10 +52,12 @@
     "network": "testnet",
     "date": "2026-12-10",
     "status": "released",
+    "release_ref": "NL-0024",
     "refs": [
       "NL-0006",
       "NL-0007",
-      "NL-0021"
+      "NL-0021",
+      "NL-0024"
     ]
   },
   {
@@ -75,8 +81,10 @@
     "network": "mainnet",
     "date": "2026-11-23",
     "status": "activated",
+    "release_ref": "NL-0025",
     "refs": [
-      "NL-0001"
+      "NL-0001",
+      "NL-0025"
     ]
   },
   {
@@ -87,8 +95,10 @@
     "network": "testnet",
     "date": "2026-11-03",
     "status": "activated",
+    "release_ref": "NL-0025",
     "refs": [
-      "NL-0001"
+      "NL-0001",
+      "NL-0025"
     ]
   },
   {
@@ -99,11 +109,13 @@
     "network": "mainnet",
     "date": "2026-09-16",
     "status": "activated",
+    "release_ref": "NL-0026",
     "refs": [
       "NL-0008",
       "NL-0009",
       "NL-0010",
-      "NL-0015"
+      "NL-0015",
+      "NL-0026"
     ]
   },
   {
@@ -126,10 +138,12 @@
     "network": "testnet",
     "date": "2026-06-30",
     "status": "released",
+    "release_ref": "NL-0027",
     "refs": [
       "NL-0011",
       "NL-0012",
-      "NL-0017"
+      "NL-0017",
+      "NL-0027"
     ]
   },
   {

@@ -51,9 +51,18 @@ from tests.test_sitedata import SiteDataCase
 ROOT = Path(__file__).resolve().parents[1]
 CHAINS_PAGE = "chains.html"
 NETWORKS_SECTION = "networks"
-# The fields D17 fixes for an entry. Nothing else: D43 refused a `postponed` field, so a postponed activation has to
-# stay `scheduled` with a new date, and a field the renderer never reads would hide that it did not.
+# The fields D17 fixes for an entry, on every one of them. Nothing else: D43 refused a `postponed` field, so a
+# postponed activation has to stay `scheduled` with a new date, and a field the renderer never reads would hide that
+# it did not.
 ENTRY_FIELDS = frozenset({"chain", "client", "version", "enables", "network", "date", "status", "refs"})
+# A field a row may carry and most do not. `release_ref` names the reference whose page is that version's release,
+# which the version links to; a row whose version is a protocol version, a fork or a genesis has no release to name,
+# and one whose project publishes its releases off GitHub has none this field accepts.
+OPTIONAL_ENTRY_FIELDS = frozenset({"release_ref"})
+# What `release_ref` has to resolve to: one release's own page on GitHub. A releases index, a tag page, a commit or a
+# repository root is not one, and neither is a release page carrying a query or a fragment.
+RELEASE_PAGE = re.compile(r"https://github\.com/[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*/releases/tag/[\w.+-]+")
+GOOD_RELEASE_URL = "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"  # for the made-up entries below
 
 ROW = re.compile(r"<tr data-filter-item[^>]*>(.*?)</tr>", re.S)
 # The client cell is the row's `<th scope="row">`, so the label is not always the first attribute.
@@ -100,7 +109,7 @@ Violations = list[str]
 
 
 def contract_fields(groups: dict[str, list]) -> tuple[int, Violations]:
-    """Every entry carries exactly the eight fields of D17 and no ninth (D43: no `postponed`)."""
+    """Every entry carries the eight fields of D17, and nothing beyond them but `release_ref` (D43: no `postponed`)."""
     checked, bad = 0, []
     for group_name, group_entries in sorted(groups.items()):
         for index, entry in enumerate(group_entries):
@@ -108,7 +117,7 @@ def contract_fields(groups: dict[str, list]) -> tuple[int, Violations]:
             if not isinstance(entry, dict):
                 bad.append(f"node-upgrades/{group_name}.json#{index}: not an object")
                 continue
-            extra = sorted(set(entry) - ENTRY_FIELDS)
+            extra = sorted(set(entry) - ENTRY_FIELDS - OPTIONAL_ENTRY_FIELDS)
             missing = sorted(ENTRY_FIELDS - set(entry))
             if extra:
                 bad.append(f"node-upgrades/{group_name}.json#{index} ({where(entry)}): field(s) {extra} are not in the contract")
@@ -211,6 +220,57 @@ def one_entry_per_release(groups: dict[str, list]) -> tuple[int, Violations]:
     return checked, bad
 
 
+def release_ref_is_a_cited_release_page(groups: dict[str, list], refs: dict[str, dict]) -> tuple[int, Violations]:
+    """`release_ref`, where a row carries one, names a reference the row itself cites whose URL is one release's own
+    page on GitHub.
+
+    Both halves earn their place. The reference has to be cited because the release is a source like any other: it
+    appears in the Sources column with its own two dates, and the version is a shortcut to it rather than a second,
+    unsourced copy of the same URL. The URL has to be a release page because a link that 404s is worse than plain
+    text: it looks checked.
+    """
+    checked, bad = 0, []
+    for group_entries in groups.values():
+        for entry in group_entries:
+            if "release_ref" not in entry:
+                continue
+            checked += 1
+            ref_id = entry["release_ref"]
+            if not (isinstance(ref_id, str) and ref_id.strip()):
+                bad.append(f"{where(entry)}: release_ref {ref_id!r} is not a reference id")
+                continue
+            if ref_id not in (entry.get("refs") or []):
+                bad.append(f"{where(entry)}: release_ref {ref_id} is not among the row's own refs")
+                continue
+            url = (refs.get(ref_id) or {}).get("url", "")
+            if not RELEASE_PAGE.fullmatch(url):
+                bad.append(f"{where(entry)}: {ref_id} is {url!r}, not one release's own page on GitHub")
+    return checked, bad
+
+
+def release_tag_matches_the_version(groups: dict[str, list], refs: dict[str, dict]) -> tuple[int, Violations]:
+    """The tag the `release_ref` link ends on and the version the row shows say the same thing.
+
+    Neither contains the other outright: a row may name the release and what it carried (`v488 (runtime 488)`), and a
+    version may drop the leading `v` its tag keeps (`3.7.7` against `v3.7.7`). So one has to sit inside the other.
+    This is the rule that catches a version pointed at the wrong release of the right repository, which the
+    well-formedness rule above cannot see.
+    """
+    checked, bad = 0, []
+    for group_entries in groups.values():
+        for entry in group_entries:
+            ref_id = entry.get("release_ref")
+            url = (refs.get(ref_id) or {}).get("url", "") if isinstance(ref_id, str) else ""
+            if not RELEASE_PAGE.fullmatch(url):
+                continue  # the rule above reports it; this one is only about the tag and the version agreeing
+            checked += 1
+            tag = url.rsplit("/", 1)[-1]
+            version = str(entry.get("version", ""))
+            if tag not in version and version not in tag:
+                bad.append(f"{where(entry)}: tagged {tag} but the row shows version {version!r}")
+    return checked, bad
+
+
 class RuleCase(unittest.TestCase):
     def assertRuleHolds(self, result) -> None:
         checked, violations = result
@@ -261,6 +321,70 @@ class EntryContractTest(RuleCase):
         _, violations = one_entry_per_release({"l1": [entry], "pq-native": [dict(entry)]})
         self.assertEqual(len(violations), 1, violations)
         self.assertIn("already listed as", violations[0])
+
+
+class ReleaseLinkTest(RuleCase):
+    """The version links to its release, and the link is checked rather than guessed.
+
+    A release URL built from a version string is wrong often enough to matter: tags vary (`v8.0.0`, `8.0.0`,
+    `mainnet-v1.85.3`), repositories move, and some projects publish no GitHub release at all. So the URL is not
+    derived anywhere — each row names the reference that carries it, and these two rules stand between a typo and a
+    link that looks checked and is not.
+    """
+
+    def released_rows(self) -> list[dict]:
+        return [entry for entry in entries() if "release_ref" in entry]
+
+    def test_every_release_ref_is_a_cited_release_page(self):
+        self.assertRuleHolds(release_ref_is_a_cited_release_page(site().node_upgrades, site().refs))
+
+    def test_every_release_tag_says_the_same_as_its_version(self):
+        self.assertRuleHolds(release_tag_matches_the_version(site().node_upgrades, site().refs))
+
+    def test_the_rule_catches_a_release_ref_the_row_does_not_cite(self):
+        entry = {"chain": "zcash", "client": "zebra", "version": "8.0.0", "network": "mainnet", "date": "2026-11-02",
+                 "status": "activated", "enables": "x", "refs": ["NL-0001"], "release_ref": "NL-0002"}
+        _, violations = release_ref_is_a_cited_release_page({"l1": [entry]}, {"NL-0002": {"url": GOOD_RELEASE_URL}})
+        self.assertEqual(len(violations), 1, violations)
+        self.assertIn("is not among the row's own refs", violations[0])
+
+    def test_the_rule_catches_a_releases_index_and_a_bare_repository(self):
+        """The two near misses worth naming: the project's releases page, and the repository itself. Both answer 200,
+        so only their shape tells them from the release the row means."""
+        entry = {"chain": "zcash", "client": "zebra", "version": "8.0.0", "network": "mainnet", "date": "2026-11-02",
+                 "status": "activated", "enables": "x", "refs": ["NL-0001"], "release_ref": "NL-0001"}
+        for url in ("https://github.com/ZcashFoundation/zebra/releases", "https://github.com/ZcashFoundation/zebra"):
+            with self.subTest(url=url):
+                _, violations = release_ref_is_a_cited_release_page({"l1": [entry]}, {"NL-0001": {"url": url}})
+                self.assertEqual(len(violations), 1, violations)
+                self.assertIn("not one release's own page on GitHub", violations[0])
+
+    def test_the_rule_catches_a_version_pointed_at_the_wrong_release(self):
+        entry = {"chain": "zcash", "client": "zebra", "version": "7.1.0", "network": "mainnet", "date": "2026-11-02",
+                 "status": "activated", "enables": "x", "refs": ["NL-0001"], "release_ref": "NL-0001"}
+        _, violations = release_tag_matches_the_version({"l1": [entry]}, {"NL-0001": {"url": GOOD_RELEASE_URL}})
+        self.assertEqual(len(violations), 1, violations)
+        self.assertIn("tagged v8.0.0 but the row shows version '7.1.0'", violations[0])
+
+    def test_a_version_that_only_drops_the_tags_v_passes(self):
+        """`3.7.7` against the tag `v3.7.7` is the Canton row, and `v488 (runtime 488)` the Bittensor one: the rule
+        has to accept both directions of containment, or the data it was written for fails it."""
+        entry = {"chain": "zcash", "client": "zebra", "version": "8.0.0", "network": "mainnet", "date": "2026-11-02",
+                 "status": "activated", "enables": "x", "refs": ["NL-0001"], "release_ref": "NL-0001"}
+        checked, violations = release_tag_matches_the_version({"l1": [entry]}, {"NL-0001": {"url": GOOD_RELEASE_URL}})
+        self.assertEqual((checked, violations), (1, []))
+
+    def test_a_row_without_a_release_ref_is_not_checked_and_not_faulted(self):
+        """A protocol version, a fork and a genesis have no release to name: the rules pass over them in silence."""
+        entry = {"chain": "zcash", "client": "zebra", "version": "protocol version 9", "network": "mainnet",
+                 "date": "2026-11-02", "status": "activated", "enables": "x", "refs": ["NL-0001"]}
+        self.assertEqual(release_ref_is_a_cited_release_page({"l1": [entry]}, {}), (0, []))
+        self.assertEqual(release_tag_matches_the_version({"l1": [entry]}, {}), (0, []))
+
+    def test_the_rows_that_carry_a_release_are_the_ones_expected(self):
+        """A count, so that a `release_ref` dropped by a later edit shows up here rather than as a page quietly losing
+        a link. Raise it when a row gains one; lower it when a project's release page goes away."""
+        self.assertEqual(len(self.released_rows()), 25)
 
 
 def activation_has_a_witness(groups: dict[str, list], refs: dict[str, dict]) -> tuple[int, Violations]:
@@ -403,6 +527,23 @@ class BuildRejectsABadEntryTest(SiteDataCase):
         self.files["node-upgrades/not-a-group.json"] = []
         self.assertError("no such group")
 
+    def test_a_release_ref_the_entry_does_not_cite_is_an_error(self):
+        self.files["references/node-upgrades-l1.json"].append({
+            "id": "NL-0002", "title": "alpha-node v2.0.0", "url": "https://github.com/alpha/alpha-node/releases/tag/v2.0.0",
+            "publisher": "Alpha", "date": "2026-11-02", "kind": "official", "accessed": "2026-12-19",
+        })
+        self.entry_under_test()["release_ref"] = "NL-0002"
+        self.assertError("release_ref 'NL-0002' is not one of the entry's own refs")
+
+    def test_a_release_ref_that_is_not_a_release_page_is_an_error(self):
+        self.entry_under_test()["release_ref"] = "NL-0001"  # NL-0001's url is https://alpha.example/v2
+        self.assertError("is not one release's own page on GitHub")
+
+    def test_a_release_ref_naming_one_release_page_passes(self):
+        self.files["references/node-upgrades-l1.json"][0]["url"] = "https://github.com/alpha/alpha-node/releases/tag/v2.0.0"
+        self.entry_under_test()["release_ref"] = "NL-0001"
+        self.assertNoErrors()
+
 
 class PageTest(unittest.TestCase):
     """What the page itself shows (D12): every entry once, under its chain, newest first, in the seven columns."""
@@ -460,6 +601,46 @@ class PageTest(unittest.TestCase):
         """D12 and the intro: the page must not read as a list of chains that are done."""
         readable = html.unescape(re.sub(r"<[^>]+>", " ", self.page))
         self.assertIn("A release is not a migration", readable)
+
+    def version_cells(self) -> dict[str, str]:
+        """Each row's Version cell, by the version string the data gives it: the words a reader sees, with the
+        new-tab mark and its screen-reader phrase taken back off."""
+        cells = {}
+        for section in self.sections:
+            for row in ROW.findall(section):
+                shown = dict(CELL.findall(row))["Version"]
+                reading = html.unescape(re.sub(r"<[^>]+>", "", shown))
+                cells[reading.replace("(opens in a new tab)", "").replace("\u2197", "").strip()] = shown
+        return cells
+
+    def test_a_version_with_a_release_is_a_link_to_it_and_nothing_else(self):
+        """The link text is the version alone (no "release notes"), and it carries the site's own new-tab mark, which
+        is the shape that tells a linked version from a plain one without asking anyone to see a colour (D92)."""
+        cells = self.version_cells()
+        for entry in (row for row in entries() if "release_ref" in row):
+            with self.subTest(version=entry["version"]):
+                url = site().refs[entry["release_ref"]]["url"]
+                cell = cells[entry["version"]]
+                self.assertIn(f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">', cell)
+                self.assertIn('<span class="new-tab" aria-hidden="true">', cell)
+                self.assertNotIn("release notes", cell.lower())
+
+    def test_a_version_without_a_release_stays_readable_text(self):
+        """The page must not look broken where it links nothing: such a cell is the version, with no empty link and no
+        marker left behind."""
+        cells = self.version_cells()
+        for entry in (row for row in entries() if "release_ref" not in row):
+            with self.subTest(version=entry["version"]):
+                cell = cells[entry["version"]]
+                self.assertNotIn("<a ", cell)
+                self.assertNotIn("new-tab", cell)
+                self.assertTrue(cell.strip(), "an empty Version cell")
+
+    def test_both_shapes_are_on_the_page_at_once(self):
+        """The mixed page is the one worth testing: a run that linked everything, or nothing, would pass the two
+        tests above and still not be what this change is."""
+        linked = [row for row in entries() if "release_ref" in row]
+        self.assertTrue(linked and len(linked) < len(entries()))
 
 
 class ReachingThePageTest(unittest.TestCase):

@@ -187,5 +187,59 @@
     "url": "https://x.com/Zcash/status/2133409720325042643",
     "kind": "x",
     "accessed": "2026-12-17"
+  },
+  {
+    "id": "NL-0022",
+    "title": "Canton release v3.7.7 (the release the Version cell links to)",
+    "publisher": "Digital Asset (digital-asset/canton)",
+    "date": "2026-12-08",
+    "url": "https://github.com/digital-asset/canton/releases/tag/v3.7.7",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "NL-0023",
+    "title": "Zebra 8.0.0 release (tagged v8.0.0, the NU8 release)",
+    "publisher": "Zcash Foundation (ZcashFoundation/zebra)",
+    "date": "2026-12-15",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "NL-0024",
+    "title": "Zebra 8.0.0-rc.0 release (tagged v8.0.0-rc.0, the release candidate that scheduled NU8 on Testnet)",
+    "publisher": "Zcash Foundation (ZcashFoundation/zebra)",
+    "date": "2026-12-10",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0-rc.0",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "NL-0025",
+    "title": "stellar-core v30.0.0 release (the Protocol 30 release both upgrade votes ran)",
+    "publisher": "Stellar Development Foundation (stellar/stellar-core)",
+    "date": "2026-10-16",
+    "url": "https://github.com/stellar/stellar-core/releases/tag/v30.0.0",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "NL-0026",
+    "title": "arc-node v0.8.0 release (the first node release carrying the PQ Signature Verify precompile crate)",
+    "publisher": "Circle (circlefin/arc-node)",
+    "date": "2026-08-28",
+    "url": "https://github.com/circlefin/arc-node/releases/tag/v0.8.0",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "NL-0027",
+    "title": "java-tron GreatVoyage-Nile-v4.8.2-PQ1-build1 release (the Nile testnet post-quantum build)",
+    "publisher": "TRON Nile testnet (tron-nile-testnet/nile-testnet)",
+    "date": "2026-06-30",
+    "url": "https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.2-PQ1-build1",
+    "kind": "official",
+    "accessed": "2026-12-19"
   }
 ]

@@ -156,6 +156,12 @@ NODE_UPGRADE_NETWORKS = ("mainnet", "testnet")  # devnet is out of scope (pq-pla
 NODE_UPGRADE_STATUS_WHEN: dict[str, str] = {"released": "past", "activated": "past", "scheduled": "future"}
 NODE_UPGRADES_FROM = "2024-08-13"  # FIPS 203-205 published: the first day in scope (pq-plan73#D41)
 NODE_UPGRADE_TEXT_FIELDS = ("client", "version", "enables")
+# An entry's `release_ref` names the reference whose page is that version's release, which the Version cell links to.
+# It is a reference id and not a URL on purpose: the release is a source like any other, cited in the Sources column
+# with its own publication and access dates, so the page holds one copy of the URL and not two. What the id has to
+# resolve to is one release's own page on GitHub — a releases index, a tag page, a commit or a repository root is
+# not one, and a URL guessed from a version string would be wrong often enough to ship a link that only looks checked.
+NODE_UPGRADE_RELEASE_PAGE = re.compile(r"https://github\.com/[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*/releases/tag/[\w.+-]+")
 
 # --- the Bitcoin exposed-keys page (D258) ----------------------------------------------------
 #
@@ -1653,6 +1659,7 @@ def _check_node_upgrades(site: Site, today: date | None = None) -> list[Problem]
             problems += _check_node_upgrade_fields(entry, where)
             problems += _check_node_upgrade_date(entry, build_day, where)
             problems += _check_node_upgrade_refs(entry, group, site, where)
+            problems += _check_node_upgrade_release(entry, site, where)
             key = tuple(entry.get(name) for name in ("chain", "client", "version", "network"))
             if key in first_place_of:
                 problems.append(error(where, f"same chain, client, version and network as {first_place_of[key]}"))
@@ -1726,6 +1733,25 @@ def _check_node_upgrade_refs(entry: dict, group: NodeUpgradeGroup, site: Site, w
     return [error(where, f"reference {ref_id!r} is not an {prefix}- reference of references/{group.reference_file}.json")
             for ref_id in refs
             if ref_id in site.refs and site.ref_files.get(ref_id) != group.reference_file]
+
+
+def _check_node_upgrade_release(entry: dict, site: Site, where: str) -> list[Problem]:
+    """`release_ref`, where an entry carries one, names a reference the entry itself cites whose URL is one release's
+    own page on GitHub (NODE_UPGRADE_RELEASE_PAGE). Most entries carry none: a version that is a protocol version, a
+    fork or a genesis has no release, and a project that publishes its releases off GitHub has none this field takes."""
+    if "release_ref" not in entry:
+        return []
+    ref_id = entry["release_ref"]
+    if not (isinstance(ref_id, str) and ref_id.strip()):
+        return [error(where, f"release_ref {ref_id!r} is not a reference id")]
+    refs = entry.get("refs")
+    if ref_id not in (refs if isinstance(refs, list) else []):
+        return [error(where, f"release_ref {ref_id!r} is not one of the entry's own refs: the release is cited like "
+                             "every other source, and the version links to what the Sources column already names")]
+    url = (site.refs.get(ref_id) or {}).get("url", "")
+    if not NODE_UPGRADE_RELEASE_PAGE.fullmatch(url if isinstance(url, str) else ""):
+        return [error(where, f"release_ref {ref_id!r} is {url!r}, which is not one release's own page on GitHub")]
+    return []
 
 
 # --- the Bitcoin exposed-keys page (D258) ----------------------------------------------------

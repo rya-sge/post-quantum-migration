@@ -7,6 +7,7 @@
     "network": "mainnet",
     "date": "2026-07-09",
     "status": "released",
+    "release_ref": "NP-0001",
     "refs": ["NP-0001"]
   },
   {
@@ -27,6 +28,7 @@
     "network": "mainnet",
     "date": "2026-10-26",
     "status": "released",
+    "release_ref": "NP-0002",
     "refs": ["NP-0002"]
   },
   {
@@ -67,6 +69,7 @@
     "network": "mainnet",
     "date": "2026-11-05",
     "status": "released",
+    "release_ref": "NP-0004",
     "refs": ["NP-0004", "NP-0005"]
   },
   {
@@ -77,6 +80,7 @@
     "network": "mainnet",
     "date": "2026-12-05",
     "status": "released",
+    "release_ref": "NP-0006",
     "refs": ["NP-0006"]
   },
   {
@@ -87,6 +91,7 @@
     "network": "mainnet",
     "date": "2026-12-10",
     "status": "released",
+    "release_ref": "NP-0007",
     "refs": ["NP-0007"]
   },
   {
@@ -97,6 +102,7 @@
     "network": "mainnet",
     "date": "2025-09-16",
     "status": "released",
+    "release_ref": "NP-0008",
     "refs": ["NP-0008", "NP-0010"]
   },
   {
@@ -107,6 +113,7 @@
     "network": "mainnet",
     "date": "2026-08-12",
     "status": "released",
+    "release_ref": "NP-0009",
     "refs": ["NP-0009", "NP-0013", "NP-0014"]
   },
   {
@@ -127,6 +134,7 @@
     "network": "mainnet",
     "date": "2026-11-19",
     "status": "released",
+    "release_ref": "NP-0011",
     "refs": ["NP-0011"]
   },
   {
@@ -137,6 +145,7 @@
     "network": "mainnet",
     "date": "2026-12-14",
     "status": "released",
+    "release_ref": "NP-0012",
     "refs": ["NP-0012"]
   },
   {
@@ -147,6 +156,7 @@
     "network": "testnet",
     "date": "2026-04-02",
     "status": "released",
+    "release_ref": "NP-0015",
     "refs": ["NP-0015"]
   },
   {
@@ -157,6 +167,7 @@
     "network": "testnet",
     "date": "2026-04-08",
     "status": "released",
+    "release_ref": "NP-0016",
     "refs": ["NP-0016"]
   },
   {
@@ -167,6 +178,7 @@
     "network": "mainnet",
     "date": "2026-11-19",
     "status": "released",
+    "release_ref": "NP-0017",
     "refs": ["NP-0017"]
   },
   {
@@ -177,6 +189,7 @@
     "network": "mainnet",
     "date": "2026-10-21",
     "status": "released",
+    "release_ref": "NP-0018",
     "refs": ["NP-0018"]
   },
   {
@@ -187,6 +200,7 @@
     "network": "mainnet",
     "date": "2026-11-04",
     "status": "released",
+    "release_ref": "NP-0019",
     "refs": ["NP-0019"]
   },
   {
@@ -207,6 +221,7 @@
     "network": "mainnet",
     "date": "2026-12-07",
     "status": "released",
+    "release_ref": "NP-0021",
     "refs": ["NP-0021"]
   },
   {
@@ -227,6 +242,7 @@
     "network": "testnet",
     "date": "2026-06-11",
     "status": "released",
+    "release_ref": "NP-0023",
     "refs": ["NP-0023"]
   },
   {
@@ -237,6 +253,7 @@
     "network": "mainnet",
     "date": "2026-09-09",
     "status": "released",
+    "release_ref": "NP-0024",
     "refs": ["NP-0024"]
   },
   {
@@ -277,6 +294,7 @@
     "network": "mainnet",
     "date": "2025-02-02",
     "status": "released",
+    "release_ref": "NP-0028",
     "refs": ["NP-0028", "NP-0031"]
   },
   {
