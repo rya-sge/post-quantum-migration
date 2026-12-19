@@ -115,6 +115,7 @@ Each entry says who decided:
   - [D257 — Signature-free consensus research is recorded on the Stellar and Aptos rows, and moves neither level (2026-12-19)](#d257--signature-free-consensus-research-is-recorded-on-the-stellar-and-aptos-rows-and-moves-neither-level-2026-12-19)
   - [D259 — A source with no publication date of its own says "undated" (2026-12-19)](#d259--a-source-with-no-publication-date-of-its-own-says-undated-2026-12-19)
 - [Data and categories](#data-and-categories)
+  - [D263 — RGB joins Bitcoin layers, and a Bitcoin layer need not be a chain (2026-12-19)](#d263--rgb-joins-bitcoin-layers-and-a-bitcoin-layer-need-not-be-a-chain-2026-12-19)
   - [D261 — CDN and edge becomes a category, with a country column and a customer-action column (2026-12-19)](#d261--cdn-and-edge-becomes-a-category-with-a-country-column-and-a-customer-action-column-2026-12-19)
   - [D260 — Staking providers become a category of their own (2026-12-19)](#d260--staking-providers-become-a-category-of-their-own-2026-12-19)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
@@ -1172,6 +1173,17 @@ Each entry says who decided:
 - **Decided by:** the maintainer, who stated the rule twice, approved this as its own change, and asked for the six to be dated before it shipped; the wording, the pinned exclusion and the test are an assistant's under that decision.
 
 ## Data and categories
+
+### D263 — RGB joins Bitcoin layers, and a Bitcoin layer need not be a chain (2026-12-19)
+
+- **Decision:** RGB is a fifth row on the Bitcoin layers page: user funds `none` with the day it was searched, peg `na`.
+- The page's test no longer requires every row to have a row on the Blockchains page. It requires that a chains link, where a row has one, resolves both ways, and asserts that the four chain-backed rows still carry theirs.
+- **Why `none` for user funds:** RGB's own consensus names no signature scheme and adds no further quantum-vulnerable cryptography of its own — its two security assumptions are a collision-resistant hash function and a secure seal protocol. What moves state is the ordinary Bitcoin signature over the sealed output, because a transition is valid only once a witness closes the seals its inputs name, and on Bitcoin that witness is the spending transaction. So the row neither inherits Bitcoin's answer nor differs from it: **RGB has no answer of its own to inherit**, which is the finding rather than a gap in the research.
+- **Why `na` for the peg:** there is no peg. Assets bind to outputs their owner already holds — no federation, no signer set, no BTC held for the layer. Lightning reaches `na` by a different route (see [D117](#d117--bitcoin-layers-become-their-own-category-2026-12-13)).
+- **Why the test changed:** RGB cannot have a Blockchains row. It has no accounts and no consensus of its own, because state lives with the counterparties and Bitcoin carries only a commitment, and accounts and consensus are what that page records. **The old invariant held because the first four rows happened all to be chains, not because being a chain was ever required of a Bitcoin layer.** A layer is defined by what it settles on, not by having a chain.
+- **On the hash function:** it is fixed by the consensus version rather than configured per contract. The standard names it in prose among the things a contract's codex fixes, but the formal codex carries a field order and no hash or seal field, and the appendix that would specify commitments is an empty heading. Changing it is therefore a consensus change, and the roadmap states no consensus-breaking version is planned. **An earlier draft called it a codex parameter; that was wrong and the citation was corrected with it.**
+- **Alternatives considered:** `not-covered` for user funds, refused because the protocol does make a statement about its cryptography, just not the one a signature column expects; grading from the implementation's tagged SHA-256, kept to a row detail citing the code rather than asserted as the standard's claim; dropping the chains-link test, refused because it still catches a broken link on the four rows that have one.
+- **Decided by:** the maintainer settled the test relaxation; the two levels and the row's wording are assistant defaults, reviewed against the standard and the reference implementation.
 
 ### D261 — CDN and edge becomes a category, with a country column and a customer-action column (2026-12-19)
 
