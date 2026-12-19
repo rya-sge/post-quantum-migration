@@ -14,7 +14,9 @@ reads the data and validates nothing of its own. The one rule it enforces in cod
 from __future__ import annotations
 
 from ..sitedata import Site
-from .base import PageContext, breadcrumb_to, esc, item_html, page, ref_list, table_scroll, time_tag
+from .base import (
+    PageContext, breadcrumb_to, esc, item_html, page, ref_list, ref_marker, table_scroll, time_tag,
+)
 from .category import fold_for_filter
 
 PAGE_PATH = "bitcoin-exposure.html"
@@ -353,7 +355,8 @@ def _comparison(data: dict, site: Site, ctx: PageContext) -> str:
         _row(
             {
                 "source": esc(row.get("source", ""))
-                          + "".join(_ref(ref_id, site, ctx) for ref_id in row.get("refs", [])),
+                          + "".join(ref_marker(ref_id, site, ctx) for ref_id in row.get("refs", [])
+                                    if isinstance(ref_id, str)),
                 "source_as_of": time_tag(row.get("source_as_of", "")),
                 "figure": esc(row.get("figure", "")),
                 "difference": esc(row.get("difference", "")),
@@ -375,12 +378,6 @@ def _comparison(data: dict, site: Site, ctx: PageContext) -> str:
         "percentage points over thirty days, but no key becomes private again: the share falls only because "
         "coins move to addresses that have never spent.</p>\n</section>"
     )
-
-
-def _ref(ref_id: object, site: Site, ctx: PageContext) -> str:
-    from .base import ref_marker
-
-    return ref_marker(ref_id, site, ctx) if isinstance(ref_id, str) else ""
 
 
 def _method(data: dict, site: Site, ctx: PageContext) -> str:
