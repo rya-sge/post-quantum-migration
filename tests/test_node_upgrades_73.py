@@ -60,7 +60,7 @@ ENTRY_FIELDS = frozenset({"chain", "client", "version", "enables", "network", "d
 # which the version links to; a row whose version is a protocol version, a fork or a genesis has no release to name,
 # and neither has one the project has not shipped yet.
 OPTIONAL_ENTRY_FIELDS = frozenset({"release_ref"})
-# What `release_ref` has to resolve to: the release page the data names, wherever the project publishes it (D260).
+# What `release_ref` has to resolve to: the release page the data names, wherever the project publishes it (D262).
 # Two shapes are refused. A site's front page is not a release page, so the URL needs a path of its own. And a
 # github.com URL has to be one release's own page, since there a releases index, a tag listing, a commit and a
 # repository root all answer 200 and only the shape tells them apart.
@@ -237,7 +237,7 @@ def one_entry_per_release(groups: dict[str, list]) -> tuple[int, Violations]:
 
 def release_ref_is_a_cited_release_page(groups: dict[str, list], refs: dict[str, dict]) -> tuple[int, Violations]:
     """`release_ref`, where a row carries one, names a reference the row itself cites whose URL is the release page
-    for that version (D260).
+    for that version (D262).
 
     Both halves earn their place. The reference has to be cited because the release is a source like any other: it
     appears in the Sources column with its own two dates, and the version is a shortcut to it rather than a second,
@@ -347,7 +347,7 @@ class ReleaseLinkTest(RuleCase):
 
     A release URL built from a version string is wrong often enough to matter: tags vary (`v8.0.0`, `8.0.0`,
     `mainnet-v1.85.3`), repositories move, and several of these projects publish their release notes on their own
-    documentation or changelog rather than on GitHub (D260). So the URL is not derived anywhere — each row names the
+    documentation or changelog rather than on GitHub (D262). So the URL is not derived anywhere — each row names the
     reference that carries it, and these two rules stand between a typo and a link that looks checked and is not.
     """
 
@@ -379,7 +379,7 @@ class ReleaseLinkTest(RuleCase):
                 self.assertIn("on GitHub but not one release's own page", violations[0])
 
     def test_the_rule_catches_a_docs_front_page_but_takes_a_changelog(self):
-        """The widening of D260 is not "any URL will do": a project's front page is still refused, while its own
+        """The widening of D262 is not "any URL will do": a project's front page is still refused, while its own
         changelog or release-notes page, which is where five of these projects publish, is taken."""
         entry = {"chain": "cellframe", "client": "Cellframe node", "version": "5.3-277", "network": "mainnet",
                  "date": "2024-08-26", "status": "released", "enables": "x", "refs": ["NP-0029"],
@@ -592,7 +592,7 @@ class BuildRejectsABadEntryTest(SiteDataCase):
         self.assertError("on GitHub but is not one release's own page")
 
     def test_a_release_ref_naming_a_projects_own_changelog_passes(self):
-        """D260: where a project publishes its release notes is the project's choice. NL-0001's url is
+        """D262: where a project publishes its release notes is the project's choice. NL-0001's url is
         https://alpha.example/v2, a page of the project's own, and that is a release page."""
         self.entry_under_test()["release_ref"] = "NL-0001"
         self.assertNoErrors()

@@ -162,7 +162,7 @@ NODE_UPGRADE_TEXT_FIELDS = ("client", "version", "enables")
 # version string would be wrong often enough to ship a link that only looks checked, so each one is looked up.
 #
 # What the id has to resolve to is **the release page the data names**, wherever the project publishes it: GitHub for
-# most, the project's own documentation or changelog for the rest (D260: the maintainer's call, since where a project
+# most, the project's own documentation or changelog for the rest (D262: the maintainer's call, since where a project
 # publishes its release notes is the project's choice). Two shapes are refused. A site's front page is not a release
 # page, so the URL needs a path of its own. And a github.com URL has to be one release's own page: there a releases
 # index, a tag listing, a commit and a repository root all answer 200, so only the shape tells them apart.
@@ -1743,7 +1743,7 @@ def _check_node_upgrade_refs(entry: dict, group: NodeUpgradeGroup, site: Site, w
 
 def _check_node_upgrade_release(entry: dict, site: Site, where: str) -> list[Problem]:
     """`release_ref`, where an entry carries one, names a reference the entry itself cites whose URL is the release
-    page for that version (NODE_UPGRADE_GITHUB_RELEASE_PAGE and the rules above it, D260).
+    page for that version (NODE_UPGRADE_GITHUB_RELEASE_PAGE and the rules above it, D262).
 
     An entry may carry none, and most do: a version that names a protocol version, a fork or a genesis has no release
     to point at, and neither has one the project has not shipped yet."""

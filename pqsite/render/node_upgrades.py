@@ -153,8 +153,8 @@ def _version_cell(entry: dict, site: Site, ctx: PageContext) -> str:
 
     The URL is read from that reference and never built from the version string: tags vary, repositories move, and
     several of these projects publish their release notes on their own documentation or changelog rather than on
-    GitHub, so each one is looked up and stored (`sitedata._check_node_upgrade_release`, #D260). Where the release
-    lives makes no difference to the link: #D260 chose no marker separating the two.
+    GitHub, so each one is looked up and stored (`sitedata._check_node_upgrade_release`, #D262). Where the release
+    lives makes no difference to the link: #D262 chose no marker separating the two.
 
     The link's text is the version alone, and `external_link` gives it the site's own new-tab mark, so a linked
     version is told from a plain one by that mark and its underline rather than by colour (#D92).
