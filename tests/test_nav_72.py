@@ -1,6 +1,6 @@
 """Navigation and the home page (plan pq-readability-nav #72: US1, US2, US3; D6, D7, D8, D10).
 
-The breadcrumb and "In this section" line on the 19 category pages, the home page grouped in the five sections with
+The breadcrumb and "In this section" line on the 20 category pages, the home page grouped in the five sections with
 one stacked bar per table row, and the sections the header is built from. The site is loaded and rendered once, with
 no rank file; every count is read from the rendered table, never typed here.
 
@@ -25,9 +25,10 @@ from pqsite.render.base import STATUS_NAV
 from pqsite.sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND, MENU_PAGES_IN_SECTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
-# Fixed by the plan (§3 Navigation, pq-readability-nav#D6): five sections holding the 19 categories.
+# Fixed by the plan (§3 Navigation, pq-readability-nav#D6): five sections holding the categories.
+# Staking providers joined Assets & staking as the twentieth.
 SECTION_COUNT = 5
-CATEGORY_COUNT = 19
+CATEGORY_COUNT = 20
 NOT_RECORDED_WORD = "not recorded"
 # Pages the header lists in a section beside its categories, each after the category it follows (pq-plan73#D48):
 # today Node upgrades, third in Networks (the person, 2026-12-16: Blockchains, Bitcoin layers, Node upgrades). Such
@@ -56,14 +57,14 @@ def category_page(category_id: str) -> str:
 
 
 class SectionsBehindTheHeaderTest(unittest.TestCase):
-    """US1 Find a category, the part that outlived the Categories menu: the five sections, their 19 categories and
+    """US1 Find a category, the part that outlived the Categories menu: the five sections, their 20 categories and
     the order `STATUS_NAV` gives them.
 
     The header's own markup is tested in `tests/test_header_nav_73.py` (pq-plan73#D59-#D62). These four read
     `CATEGORY_SECTIONS` and `STATUS_NAV`, which the section tabs are built from, so they guard the tabs' membership
     and order whatever the header's markup becomes."""
 
-    def test_the_plan_fixes_19_categories_in_5_sections(self):
+    def test_the_plan_fixes_20_categories_in_5_sections(self):
         self.assertEqual(len(CATEGORY_SECTIONS), SECTION_COUNT)
         self.assertEqual(len(CATEGORY_TITLES), CATEGORY_COUNT)
 
@@ -81,7 +82,7 @@ class SectionsBehindTheHeaderTest(unittest.TestCase):
         expected = (
             ("networks", "Networks", ("chains", "bitcoin-layers", "rollup-proofs", "permissioned-ledgers", "privacy-protocols")),
             ("cross-chain", "Cross-chain & data", ("bridges", "oracles")),
-            ("assets", "Assets & staking", ("stablecoins", "wrapped-assets", "staking")),
+            ("assets", "Assets & staking", ("stablecoins", "wrapped-assets", "staking", "staking-providers")),
             ("wallets", "Wallets", ("hardware-wallets", "software-wallets", "smart-wallets")),
             ("custody-keys", "Custody, keys & exchanges", ("custody", "mpc-wallets", "hsm-kms", "software-kms", "enclaves", "exchanges")),
         )
@@ -94,7 +95,7 @@ class SectionsBehindTheHeaderTest(unittest.TestCase):
 
 
 class BreadcrumbTest(unittest.TestCase):
-    """US2 Know where I am: on each of the 19 category pages a `<nav aria-label="Breadcrumb">` with an `<ol>`,
+    """US2 Know where I am: on each of the 20 category pages a `<nav aria-label="Breadcrumb">` with an `<ol>`,
     Status › <section> › <category>; the section link goes to that section on the home page (D8); a line
     "In this section" links the section's other categories."""
 
@@ -108,7 +109,7 @@ class BreadcrumbTest(unittest.TestCase):
             for category_id in members:
                 yield section_id, section_title, members, category_id, self.pages[category_page(category_id)]
 
-    def test_all_19_category_pages_are_rendered(self):
+    def test_all_20_category_pages_are_rendered(self):
         rendered = [category_id for category_id in CATEGORY_TITLES if category_page(category_id) in self.pages]
         self.assertEqual(len(rendered), CATEGORY_COUNT)
 

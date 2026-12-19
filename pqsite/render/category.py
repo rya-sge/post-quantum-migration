@@ -28,6 +28,8 @@ LAYER_LABELS = {
     "keys": "Keys (signing & encryption)",  # D113
     "certificates": "Certificates (PKI)",
     "transport": "TLS transport",
+    "validator-keys": "Validator keys",  # staking providers
+    "registration": "PQ registration",
     "protocol": "Protocol keys & contracts",  # staking (N7)
     "staked": "Staked validators & coins",
     "user-funds": "User funds",  # D117

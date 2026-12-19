@@ -38,6 +38,7 @@ EXPECTED_ENTRY_COUNTS = {
     "privacy-protocols": 9,  # coverage plan: Seal, Starknet Privacy (D33)
     "enclaves": 13,
     "staking": 13,  # N7 (review §7); P1: seat3 ssv, obol, rocket-pool, ether-fi; seat4 six rows
+    "staking-providers": 4,  # Kiln, Figment, Everstake, Chorus One
     "bitcoin-layers": 4,  # D117
 }
 # The starter term ids fixed by plan §3.6.

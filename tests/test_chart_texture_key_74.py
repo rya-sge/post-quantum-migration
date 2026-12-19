@@ -22,7 +22,7 @@ from pqsite.sitedata import LEGEND
 
 ROOT = Path(__file__).resolve().parents[1]
 NO_RANK_FILE = ROOT / "no-rank-file.json"  # absent on purpose: the pages build unranked, as tests/test_charts_72 does
-CHART_PAGES = 20  # the pages that draw a level today: the 19 categories and the home page (plan #74 §4)
+CHART_PAGES = 21  # the pages that draw a level today: the 20 categories and the home page (plan #74 §4)
 SWATCH = re.compile(r'<svg class="level-texture"[^>]*>(?P<rects>.*?)</svg>')
 TILE = re.compile(r'<pattern id="(?P<id>[\w-]+)"(?P<attributes>[^>]*)><g[^>]*>(?P<marks>.*?)</g></pattern>')
 
@@ -117,7 +117,7 @@ class RenderedPagesTest(unittest.TestCase):
             with self.subTest(page=relative):
                 self.assertEqual(checks.chart_texture_problems(html), [])
 
-    def test_the_twenty_pages_that_draw_a_level_key_all_nine(self):
+    def test_the_twenty_one_pages_that_draw_a_level_key_all_nine(self):
         drawing = {relative for relative, html in self.pages.items()
                    if self.drawn_levels(html) or checks.KEY_SWATCH_LEVEL.search(html)}
         self.assertEqual(len(drawing), CHART_PAGES, f"a page gained or lost a chart: {sorted(drawing)}")
@@ -126,7 +126,7 @@ class RenderedPagesTest(unittest.TestCase):
                 self.assertEqual(set(checks.KEY_SWATCH_LEVEL.findall(self.pages[relative])), set(LEGEND))
 
     def test_the_home_page_keys_the_levels_of_its_overview_chart(self):
-        """D211: the home page carried the only chart of the twenty whose page had no legend at all.
+        """D211: the home page carried the only chart of them all whose page had no legend at all.
 
         What is asserted is the key and where it stands, never the prose or the markup around it, so that the
         legend may be reworded, shortened or re-wrapped without failing this for the wrong reason."""
