@@ -6,8 +6,8 @@ import calendar
 import unicodedata
 
 from ..sitedata import (
-    TABLE_FILTERS, CATEGORY_TITLES, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER, TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED,
-    VENDOR_LINK_CATEGORIES, MarketRank, Site,
+    TABLE_FILTERS, CATEGORY_TITLES, EXTRA_COLUMNS, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER, TESTING_WHERE, USE_PURPOSES,
+    USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site,
 )
 from . import charts
 from .base import (
@@ -32,7 +32,21 @@ LAYER_LABELS = {
     "staked": "Staked validators & coins",
     "user-funds": "User funds",  # D117
     "peg": "Peg",
+    # The four legs of a CDN or cloud edge, in the order a request travels them.
+    "visitor-edge": "Visitor \u2192 edge",
+    "inside-network": "Inside the network",
+    "edge-origin": "Edge \u2192 origin",
+    "pq-auth": "PQ authentication",
 }
+
+# The two company columns of `EXTRA_COLUMNS`, where each sits in the row, and its heading.
+# `country` comes right after the name, as part of saying who the row is; `customer-action` comes after the last
+# layer, because it reads as the answer to "and what do I have to do about those columns?".
+EXTRA_COLUMN_HEADINGS = {"country": "Country (headquarters)", "customer-action": "Customer action"}
+assert set(EXTRA_COLUMN_HEADINGS) == set(EXTRA_COLUMNS)
+COLUMNS_AFTER_NAME = ("country",)
+COLUMNS_AFTER_LAYERS = ("customer-action",)
+assert sorted(COLUMNS_AFTER_NAME + COLUMNS_AFTER_LAYERS) == sorted(EXTRA_COLUMNS)
 
 # The key technology is shown at the start of this layer's cell (#D41; pq-provider-split-paths#D6).
 KEY_TECH_LAYER = "keys"
@@ -235,7 +249,10 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     if market_rank:
         head += _sortable_heading(RANK_HEADING)
     head += _sortable_heading("Name")
+    shown_columns = category.get("extra_columns", [])
+    head += _extra_headings(COLUMNS_AFTER_NAME, shown_columns)
     head += "".join(_sortable_heading(esc(_layer_label(layer))) for layer in layers)
+    head += _extra_headings(COLUMNS_AFTER_LAYERS, shown_columns)
     head += '<th scope="col">PQ schemes</th>' + ('<th scope="col">Signatures today</th>' if show_today else "")
     head += _sortable_heading("Next milestone")
     if show_stage:
@@ -243,7 +260,9 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     groups = {entry.get("id", ""): _filter_groups(entry, category.get("filters", []), market_rank, site, layers)
               for entry in entries}
     rows = "\n".join(
-        _status_row(entry, layers, show_today, market_rank, site, ctx, show_stage, groups[entry.get("id", "")]) for entry in entries
+        _status_row(entry, layers, show_today, market_rank, site, ctx, show_stage, groups[entry.get("id", "")],
+                    shown_columns)
+        for entry in entries
     )
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
     return (
@@ -353,16 +372,47 @@ def _rank_attribution(category_id: str, site: Site, ctx: PageContext) -> str:
     return f'<p class="attribution">{external_link(CMC_ATTRIBUTION_URL, "Data provided by CoinMarketCap.com")}</p>'
 
 
+def _extra_headings(wanted: tuple[str, ...], shown_columns: list[str]) -> str:
+    return "".join(_sortable_heading(esc(EXTRA_COLUMN_HEADINGS[column])) for column in wanted if column in shown_columns)
+
+
+def _extra_cells(wanted: tuple[str, ...], shown_columns: list[str], entry: dict, site: Site, ctx: PageContext) -> list[str]:
+    return [_extra_cell(column, entry, site, ctx) for column in wanted if column in shown_columns]
+
+
+def _extra_cell(column: str, entry: dict, site: Site, ctx: PageContext) -> str:
+    """One company column's cell: a country with the city under it, or the customer action with its note.
+
+    Neither carries a status badge, deliberately: the badge is the site's one signal for a level, and a reader who
+    met one in a column that holds a country would read the country as a level (D92)."""
+    label = f'data-label="{esc(EXTRA_COLUMN_HEADINGS[column])}"'
+    value = entry.get(EXTRA_COLUMNS[column])
+    if column == "country":
+        country = str(value or "")
+        # The second line: what else a reader needs before reading the country as the jurisdiction, such as the
+        # parent company and the country it answers to (Imperva is Thales's, in France).
+        under = f'<br><span class="kind-of">{esc(entry["country_note"])}</span>' if entry.get("country_note") else ""
+        return f'<td {label} data-sort="{esc(country.casefold())}">{esc(country)}{under}</td>'
+    action = value if isinstance(value, dict) else {}
+    word = str(action.get("value", ""))
+    refs = "".join(ref_marker(ref_id, site, ctx) for ref_id in action.get("refs", []))
+    note = f'<br><span class="kind-of">{text(action["note"], site, ctx)}</span>' if action.get("note") else ""
+    return f'<td {label} data-sort="{esc(word)}"><strong>{esc(word)}</strong>{refs}{note}</td>'
+
+
 def _status_row(
     entry: dict, layers: list[str], show_today: bool, market_rank: MarketRank | None, site: Site, ctx: PageContext,
-    show_stage: bool = False, groups: list[str] | None = None,
+    show_stage: bool = False, groups: list[str] | None = None, shown_columns: list[str] | None = None,
 ) -> str:
+    shown_columns = shown_columns or []
     cells = []
     if market_rank:
         rank = market_rank.by_entry.get(entry.get("id", ""))
         shown = str(rank) if rank is not None else '<span class="muted">unranked</span>'
         cells.append(f'<td data-label="{RANK_HEADING}" data-sort="{rank if rank is not None else ""}">{shown}</td>')
-    cells.append(_name_cell(entry, site, ctx, filter_text=_row_filter_text(entry, layers, market_rank, site)))
+    cells.append(_name_cell(entry, site, ctx,
+                            filter_text=_row_filter_text(entry, layers, market_rank, site, shown_columns)))
+    cells += _extra_cells(COLUMNS_AFTER_NAME, shown_columns, entry, site, ctx)
     entry_id = entry.get("id", "")
     cells += [
         _layer_cell((entry.get("layers") or {}).get(layer), site, ctx, _key_tech(entry, site, ctx) if layer == KEY_TECH_LAYER else "",
@@ -370,6 +420,7 @@ def _status_row(
                     suffix=ready_badge(entry, ctx) if layer == READY_BADGE_LAYER else "")
         for layer in layers
     ]
+    cells += _extra_cells(COLUMNS_AFTER_LAYERS, shown_columns, entry, site, ctx)
     if "uses" in entry:
         cells.append(f'<td data-label="PQ schemes">{_uses(entry["uses"], site, ctx)}</td>')
     else:
@@ -398,9 +449,16 @@ def fold_for_filter(text: str) -> str:
     return " ".join(word for word in words if word)
 
 
-def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | None, site: Site) -> str:
+def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | None, site: Site,
+                     shown_columns: list[str] | None = None) -> str:
     """The words a row shows, folded, for the "Filter rows" box (#D43): never the full texts behind a short line."""
     words = [entry.get("name", ""), entry.get("kind", "")]
+    for column in shown_columns or []:
+        value = entry.get(EXTRA_COLUMNS[column])
+        if column == "country":
+            words += [str(value or ""), entry.get("country_note", "")]
+        elif isinstance(value, dict):
+            words += [str(value.get("value", "")), plain_text(value.get("note", ""), site)]
     if market_rank and market_rank.by_entry.get(entry.get("id", "")) is not None:
         words.append(str(market_rank.by_entry[entry.get("id", "")]))
     for layer in layers:

@@ -171,9 +171,9 @@ class LevelSegmentFilterTest(unittest.TestCase):
         self.assertIn('<figure class="chart chart-stacked">', self.home)  # the chart itself is still there
         self.assertIn("Entries per status, by category", self.home)
 
-    def test_the_nineteen_category_pages_are_the_ones_that_get_it(self):
-        """Nineteen, not twenty-two: `data/categories/*.json` holds nineteen files. Counted, not quoted."""
-        self.assertEqual(len(list((REPO_DIR / "data" / "categories").glob("*.json"))), 19)
+    def test_the_category_pages_are_the_ones_that_get_it(self):
+        """Twenty, not twenty-two: `data/categories/*.json` holds twenty files. Counted, not quoted."""
+        self.assertEqual(len(list((REPO_DIR / "data" / "categories").glob("*.json"))), 20)
 
 
 if __name__ == "__main__":

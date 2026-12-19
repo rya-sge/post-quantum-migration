@@ -39,6 +39,9 @@ EXPECTED_ENTRY_COUNTS = {
     "enclaves": 13,
     "staking": 13,  # N7 (review §7); P1: seat3 ssv, obol, rocket-pool, ether-fi; seat4 six rows
     "bitcoin-layers": 4,  # D117
+    # CDN & edge: five researched providers, less Akamai, plus the candidates with a published position
+    # (bunny.net, Netlify, Vercel) and two dated absences (Gcore, Imperva)
+    "cdn": 9,
 }
 # The starter term ids fixed by plan §3.6.
 STARTER_TERM_IDS = (

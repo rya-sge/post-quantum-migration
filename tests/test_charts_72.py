@@ -25,7 +25,7 @@ from pqsite.sitedata import CATEGORY_TITLES, LEGEND
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_RANK_FILE = ROOT / "tests" / "fixtures" / "market-rank-72.json"
 NO_RANK_FILE = ROOT / "no-rank-file.json"
-CATEGORY_PAGES = 19  # the plan fixes the 19 category pages (D6)
+CATEGORY_PAGES = 20  # the category pages of CATEGORY_TITLES (D6), CDN & edge among them
 TOP_CHAINS_SHOWN = 10  # D11: the ten chain rows with the best rank
 LEVEL_BY_SORT = {str(position): level for position, level in enumerate(LEGEND, start=1)}  # the table's data-sort
 
@@ -255,7 +255,7 @@ class CategoryOverviewTest(unittest.TestCase):
     def setUpClass(cls):
         cls.site, cls.pages = category_pages(FIXTURE_RANK_FILE)
 
-    def test_the_nineteen_category_pages_each_have_one_overview(self):
+    def test_every_category_page_has_one_overview(self):
         self.assertEqual(len(CATEGORY_TITLES), CATEGORY_PAGES)
         for category_id in CATEGORY_TITLES:
             with self.subTest(category=category_id):

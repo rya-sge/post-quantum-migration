@@ -1,0 +1,653 @@
+{
+  "id": "cdn",
+  "title": "CDN & edge (transport)",
+  "nav_line": "The CDNs and cloud edges that terminate TLS for other people's sites and APIs.",
+  "provider": true,
+  "extra_columns": [
+    "country",
+    "customer-action"
+  ],
+  "intro": [
+    "CDNs and cloud edges terminate TLS for many websites and APIs. Hybrid post-quantum key exchange protects connections against {{hndl|harvest-now-decrypt-later}}. It does not protect signing keys, wallets or custody, and it never changes a custody, wallet or exchange status on this site.",
+    "Read that last sentence as a rule, not a caveat. A reader who sees a provider here at \"Live\" has learnt one thing only: that traffic to and from that network is harder to record today and decrypt later.",
+    [
+      "It does not mean the sites behind that network hold post-quantum keys. An exchange served through a provider listed here signs with the same classical keys as before.",
+      "It does not mean the provider itself is post-quantum. A {{kem|key exchange}} protects the recorded traffic of a connection, never a signature, an authentication or a stored key.",
+      "Nothing on this page is counted towards, or read across to, any row of Custody providers, Centralised exchanges, or either wallet page."
+    ],
+    "In scope: commercial CDNs and cloud edges that terminate TLS for third parties. Out of scope: this site's own hosting, and general web servers, which appear as reference software on the algorithm pages."
+  ],
+  "legend_note": [
+    "Four columns, in the order a request travels them, and two columns that describe the company rather than a status.",
+    [
+      "Visitor to edge: hybrid post-quantum {{kem|key exchange}} between the browser or app and the provider's network.",
+      "Inside the network: between the provider's own servers and services.",
+      "Edge to origin: hybrid post-quantum key exchange from the provider onward to the customer's own server.",
+      "PQ authentication: post-quantum signatures in the certificates each side presents, {{ml-dsa}} certificates and Merkle Tree Certificates among them. A hybrid key exchange leaves authentication classical, so this column is where a provider's migration is least far along.",
+      "Customer action: whether the provider's own source says the protection is on by default, has to be switched on (opt-in), or is not offered.",
+      "Country (headquarters): where the company is headquartered. This is the only page on this site that carries jurisdiction, because transport is where outsourcing and data-residency rules bite: the traffic of a site crosses a third party's network."
+    ],
+    "The headquarters country is a general company fact and not a post-quantum claim. The legal entity that serves a given customer, and the country its data is handled in, may both differ from it; a reader with an outsourcing obligation should read the contract and not this column.",
+    "\"Default\" always means default for a client that offers the hybrid group. Current browsers do; an older backend TLS stack may not, and then the connection falls back to classical key exchange with no warning to either side."
+  ],
+  "as_of": "2026-12-19",
+  "layers": [
+    "visitor-edge",
+    "inside-network",
+    "edge-origin",
+    "pq-auth"
+  ],
+  "entries": [
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "url": "https://www.cloudflare.com",
+      "channels": {
+        "blog": "https://blog.cloudflare.com"
+      },
+      "kind": "CDN, DNS and security edge",
+      "country": "United States",
+      "customer_action": {
+        "value": "default",
+        "note": "An existing or Enterprise zone may still need automatic key exchange turned on for the origin leg, and ML-DSA origin authentication is opt-in.",
+        "refs": [
+          "CE-0002",
+          "CE-0003"
+        ]
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "live",
+          "text": "Cloudflare says it began migrating in 2019, enabled post-quantum encryption for all websites and APIs in 2022, and that 73% of human traffic to Cloudflare was post-quantum encrypted as of 1 December 2026 [[TL-0008]]. The share is Cloudflare's own measurement of its own network, so it is counted as announced rather than as proven use.",
+          "short": "On for all websites and APIs since 2022; Cloudflare measured 73% of human traffic as post-quantum encrypted.",
+          "refs": [
+            "TL-0008"
+          ]
+        },
+        "inside-network": {
+          "level": "partly-live",
+          "text": "Cloudflare upgraded its internal connections to post-quantum key agreement in a company-wide push in 2023, and says it has upgraded the majority of them but that \"a long tail remains, which we continue to work on\" [[AL-0039]]. The WARP client connection was upgraded in September 2025 by moving from WireGuard to QUIC [[AL-0039]].",
+          "short": "The majority of internal connections upgraded since the 2023 push; a long tail remains.",
+          "refs": [
+            "AL-0039"
+          ]
+        },
+        "edge-origin": {
+          "level": "partly-live",
+          "text": "Automatic key exchange, which tests which groups an origin supports and then prefers X25519MLKEM768, is on by default for new zones only [[CE-0001]] [[CE-0002]]. Cloudflare scans an eligible origin about once a month and the first scan can take several weeks; until a preference is saved, an Enterprise zone with no compliance requirement is offered classical groups only, so the origin cannot select X25519MLKEM768 at all [[CE-0002]]. Cloudflare Tunnel is separate: every tunnel connection uses post-quantum key agreement by default [[CE-0001]].",
+          "short": "Default for new zones, after a monthly scan; an Enterprise zone starts classical-only until a preference is saved.",
+          "refs": [
+            "CE-0001",
+            "CE-0002"
+          ]
+        },
+        "pq-auth": {
+          "level": "partly-live",
+          "text": "Since 17 June 2026 Cloudflare accepts {{ml-dsa}} ({{std:fips-204}}) certificates on the edge-to-origin connection, in Authenticated Origin Pulls and in the Custom Origin Trust Store [[CE-0003]] [[CE-0001]]. Cloudflare warns that presenting an ML-DSA certificate gains nothing unless the verifying side also refuses classical certificates, or an attacker who compromises the classical key can still impersonate the peer [[CE-0001]]. Visitor-facing authentication is still classical; Merkle Tree Certificates, which replace all but the handshake signature with a proof under 800 bytes, were to be tried with Chrome [[AL-0039]].",
+          "short": "ML-DSA certificates to the origin since June 2026, opt-in; visitor-facing authentication still classical.",
+          "refs": [
+            "CE-0003",
+            "CE-0001",
+            "AL-0039"
+          ]
+        }
+      },
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "TL-0008",
+            "CE-0001"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44",
+          "purpose": "other: certificate authentication to the origin",
+          "status": "partly-live",
+          "refs": [
+            "CE-0003",
+            "CE-0001"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "Fully post-quantum by 2027, brought forward from 2029 on 3 Dec 2026 after the NSA's statement [[TL-0008]]",
+        "date": "2027",
+        "refs": [
+          "TL-0008"
+        ]
+      },
+      "details": [
+        {
+          "text": "Cloudflare's own ML-DSA upload endpoints accept a private key only in the {{std:fips-204}} seed-only encoding; the expanded-key encoding is rejected [[CE-0001]].",
+          "refs": [
+            "CE-0001"
+          ]
+        },
+        {
+          "text": "Uploading a Custom Origin Trust Store certificate authority replaces the zone's default publicly trusted authorities, so a classical authority left in the store reopens the downgrade it was meant to close [[CE-0001]].",
+          "refs": [
+            "CE-0001"
+          ]
+        }
+      ],
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "fastly",
+      "name": "Fastly",
+      "url": "https://www.fastly.com",
+      "channels": {
+        "blog": "https://www.fastly.com/blog"
+      },
+      "kind": "CDN and edge compute platform",
+      "country": "United States",
+      "customer_action": {
+        "value": "default",
+        "note": "A VCL delivery service still needs the per-backend toggle for the edge-to-origin leg; Compute services have it already.",
+        "refs": [
+          "CE-0004"
+        ]
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "live",
+          "text": "Fastly's {{ml-kem}} rollout for client-to-edge TLS began in April 2025, and it says that for most customers post-quantum key exchange is already enabled on their Fastly service [[CE-0004]].",
+          "short": "ML-KEM for client-to-edge TLS from April 2025; already enabled for most customers.",
+          "refs": [
+            "CE-0004"
+          ]
+        },
+        "inside-network": {
+          "level": "none",
+          "text": "Fastly's post-quantum posts describe the visitor and origin legs and say nothing about connections between its own servers (searched 2026-12-19)",
+          "refs": []
+        },
+        "edge-origin": {
+          "level": "partly-live",
+          "text": "Origin-side support started in January 2026: when it is on for a backend, Fastly offers hybrid X25519MLKEM768 over TLS 1.3 to a compatible origin, without disabling classical fallback and without changing the origin's certificates [[CE-0004]]. It is enabled by default in Compute and is a per-backend toggle in the user interface, the API or VCL for delivery services [[CE-0004]]. Fastly said on 3 December 2026 that it \"will be the default for all customers next week\"; no later page of its own confirms that this happened.",
+          "short": "From January 2026: default in Compute, a per-backend toggle for delivery services; classical fallback stays.",
+          "refs": [
+            "CE-0004"
+          ]
+        },
+        "pq-auth": {
+          "level": "planned",
+          "text": "Fastly says it \"is planning to support Merkle Tree Certificates (MTCs) in the future\" and calls that the next big step in the post-quantum transition for TLS; it gives no date and names no certificate scheme in use today [[CE-0004]].",
+          "short": "Merkle Tree Certificates planned, with no date; no post-quantum certificate scheme in use today.",
+          "refs": [
+            "CE-0004"
+          ]
+        }
+      },
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "CE-0004"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "Dec 2026: post-quantum key exchange to origins becomes the default for every customer, announced on 3 Dec for the following week [[CE-0004]]",
+        "date": "2026-12",
+        "refs": [
+          "CE-0004"
+        ]
+      },
+      "details": [
+        {
+          "text": "Fastly asks that the setting be turned on for one origin first, the negotiated key exchange confirmed, and then rolled out across the remaining backends [[CE-0004]].",
+          "refs": [
+            "CE-0004"
+          ]
+        }
+      ],
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "cloudfront",
+      "name": "Amazon CloudFront",
+      "url": "https://aws.amazon.com/cloudfront/",
+      "kind": "CDN of Amazon Web Services",
+      "country": "United States",
+      "customer_action": {
+        "value": "default",
+        "note": "No configuration and no extra charge for the visitor leg; AWS publishes nothing for the other three.",
+        "refs": [
+          "CE-0005"
+        ]
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "live",
+          "text": "On 5 September 2025 CloudFront announced hybrid post-quantum key establishment across all existing TLS security policies for client-to-edge connections, automatically enabled, needing no customer configuration, in every edge location and at no extra charge; a TLS 1.3-only policy, TLS1.3_2025, launched with it [[CE-0005]].",
+          "short": "Hybrid post-quantum key establishment on all TLS policies since 5 September 2025, automatic and free.",
+          "refs": [
+            "CE-0005"
+          ]
+        },
+        "inside-network": {
+          "level": "none",
+          "text": "The CloudFront announcement covers client-to-edge connections and says nothing about connections inside Amazon's network (searched 2026-12-19)",
+          "refs": []
+        },
+        "edge-origin": {
+          "level": "none",
+          "text": "The announcement names client-to-edge connections only; AWS publishes no post-quantum key exchange from a CloudFront edge to a customer's origin (searched 2026-12-19)",
+          "refs": []
+        },
+        "pq-auth": {
+          "level": "none",
+          "text": "No post-quantum certificate or signature is named for CloudFront's TLS authentication (searched 2026-12-19)",
+          "refs": []
+        }
+      },
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "hybrid key establishment, parameter set not named",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "CE-0005"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-19)",
+        "refs": []
+      },
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "google-cloud-lb",
+      "name": "Google Cloud load balancers",
+      "url": "https://cloud.google.com/load-balancing",
+      "kind": "cloud load balancers and Cloud CDN front ends",
+      "country": "United States",
+      "customer_action": {
+        "value": "default",
+        "note": "A load balancer can defer the visitor leg until October 2027 with the DEFERRED setting on an SSL policy.",
+        "refs": [
+          "CE-0006"
+        ]
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "live",
+          "text": "X25519MLKEM768 has been enabled by default since October 2026 for connections between clients and the load balancer, on every load balancer with no SSL policy attached or whose policy sets nothing for it [[CE-0006]]. A customer whose client application is incompatible can set the SSL policy's post-quantum-key-exchange field to DEFERRED until October 2027, after which Google's published timeline shows it always on [[CE-0006]].",
+          "short": "X25519MLKEM768 on by default since October 2026; deferrable to October 2027, then always on.",
+          "refs": [
+            "CE-0006"
+          ]
+        },
+        "inside-network": {
+          "level": "none",
+          "text": "The load-balancing documentation describes frontend TLS and says nothing about Google's own internal connections (searched 2026-12-19)",
+          "refs": []
+        },
+        "edge-origin": {
+          "level": "not-covered",
+          "text": "Google states that post-quantum key exchange \"is supported only for frontend TLS connections, that is, for connections between the client and the load balancer\", so the leg from the load balancer to the backend is outside the published plan [[CE-0006]].",
+          "short": "Frontend only: Google states the backend leg is not supported.",
+          "refs": [
+            "CE-0006"
+          ]
+        },
+        "pq-auth": {
+          "level": "none",
+          "text": "Google notes that attacks on authentication cannot be mounted retrospectively against recorded traffic [[CE-0006]], and names no post-quantum certificate for its load balancers (searched 2026-12-19)",
+          "refs": [
+            "CE-0006"
+          ]
+        }
+      },
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "CE-0006"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "Oct 2027: post-quantum key exchange always on, the DEFERRED setting no longer honoured [[CE-0006]]",
+        "date": "2027-10",
+        "refs": [
+          "CE-0006"
+        ]
+      },
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "bunny-net",
+      "name": "bunny.net",
+      "url": "https://bunny.net",
+      "channels": {
+        "blog": "https://bunny.net/blog/"
+      },
+      "kind": "CDN, storage and edge scripting platform",
+      "country": "Slovenia",
+      "customer_action": {
+        "value": "default",
+        "note": "Enabled globally on every Pull Zone; the origin leg needs an origin that offers a compatible hybrid group.",
+        "refs": [
+          "CE-0007"
+        ]
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "live",
+          "text": "bunny.net says hybrid post-quantum key exchange is enabled globally by default on every Pull Zone, covering Bunny Stream video delivery, Bunny Storage files served through a Pull Zone, Bunny Edge Scripting and Magic Containers endpoints [[CE-0007]]. Compatible clients can also negotiate X25519MLKEM768 on its platform APIs at api.bunny.net [[CE-0007]].",
+          "short": "Hybrid key exchange on by default on every Pull Zone, and available on the platform APIs.",
+          "refs": [
+            "CE-0007"
+          ]
+        },
+        "inside-network": {
+          "level": "planned",
+          "text": "bunny.net says it is updating how it establishes and authenticates connections \"across our customer-facing services and our own infrastructure\", in stages, and that it will make the algorithms its systems use easier to change as standards appear; it names no scheme and no date for its internal links [[CE-0007]].",
+          "short": "Staged upgrade of its own infrastructure announced; no scheme and no date for internal links.",
+          "refs": [
+            "CE-0007"
+          ]
+        },
+        "edge-origin": {
+          "level": "live",
+          "text": "Bunny CDN supports hybrid key exchange on HTTPS connections to origins that offer a compatible hybrid group over TLS 1.3; bunny.net names no setting a customer has to change for it [[CE-0007]].",
+          "short": "Supported to any origin that offers a compatible hybrid group over TLS 1.3.",
+          "refs": [
+            "CE-0007"
+          ]
+        },
+        "pq-auth": {
+          "level": "planned",
+          "text": "The same staged commitment covers how connections are authenticated, but bunny.net names no post-quantum certificate scheme and gives no date; its December 2026 post is about Chrome's plan to reject chains with an ECDSA P-256 certificate authority from 15 March 2027, which is a classical change, not a post-quantum one [[CE-0007]].",
+          "short": "Covered by the staged commitment only; no post-quantum certificate scheme named.",
+          "refs": [
+            "CE-0007"
+          ]
+        }
+      },
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "CE-0007"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "No dated milestone published; the upgrade is described as staged, with no date [[CE-0007]]",
+        "refs": [
+          "CE-0007"
+        ]
+      },
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify",
+      "url": "https://www.netlify.com",
+      "channels": {
+        "blog": "https://www.netlify.com/blog/"
+      },
+      "kind": "edge platform hosting sites and functions",
+      "country": "United States",
+      "customer_action": {
+        "value": "default",
+        "note": "\"You don't need to do anything\" for traffic to a Netlify site; a proxied origin is the customer's own to upgrade.",
+        "refs": [
+          "CE-0009"
+        ]
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "live",
+          "text": "Netlify says its edge networks, the Netlify Standard Edge and the High-Performance Edge, now use post-quantum key exchange for every site by default: when a visitor's browser supports it, the connection is set up with a hybrid of a classical algorithm and {{ml-kem}} [[CE-0009]]. A connection that cannot use the hybrid group honours the browser's choice, and browsers prefer X25519 [[CE-0009]].",
+          "short": "Hybrid ML-KEM key exchange on both edge networks for every site by default.",
+          "refs": [
+            "CE-0009"
+          ]
+        },
+        "inside-network": {
+          "level": "planned",
+          "text": "Netlify says it is auditing all of its services and upgrading their key exchange, and that it plans to move to stronger classical parameters such as P-384 and RSA-4096 while post-quantum algorithms roll out across every surface; it adds that its edge does not yet accept P-384 while api.netlify.com does [[CE-0009]]. Those are classical parameters, so nothing post-quantum is in place inside the network yet.",
+          "short": "An audit of every service announced; the parameters named for it so far are classical.",
+          "refs": [
+            "CE-0009"
+          ]
+        },
+        "edge-origin": {
+          "level": "not-covered",
+          "text": "Netlify puts this leg on the customer: \"If you proxy to your own origins or make outbound calls from Functions, those connections are yours to upgrade\", and asks that such origins support X25519MLKEM768 with P-384 as a fallback [[CE-0009]].",
+          "short": "Netlify states the proxied-origin leg is the customer's own to upgrade.",
+          "refs": [
+            "CE-0009"
+          ]
+        },
+        "pq-auth": {
+          "level": "planned",
+          "text": "The TLS certificates Netlify provisions still rely on classical signatures, because browsers do not accept post-quantum certificates on the public web yet; Netlify says Chrome and Let's Encrypt plan to start rolling them out in 2027 and that it will adopt them when Let's Encrypt issues them [[CE-0009]]. An uploaded custom certificate stays classical until then [[CE-0009]].",
+          "short": "Certificates classical today; Netlify will adopt post-quantum ones when Let's Encrypt issues them.",
+          "refs": [
+            "CE-0009"
+          ]
+        }
+      },
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "hybrid with a classical algorithm, parameter set not named",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "CE-0009"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "2027: post-quantum certificates adopted once Let's Encrypt issues them, which Netlify expects from that year [[CE-0009]]",
+        "date": "2027",
+        "refs": [
+          "CE-0009"
+        ]
+      },
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "url": "https://vercel.com",
+      "kind": "edge platform hosting sites and functions",
+      "country": "United States",
+      "customer_action": {
+        "value": "default",
+        "note": "On by default for TLS 1.3 handshakes; Vercel documents no setting, and nothing for the other three columns.",
+        "refs": [
+          "CE-0008"
+        ]
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "live",
+          "text": "Vercel's documentation says it \"enables the X25519MLKEM768 hybrid key exchange mechanism by default for TLS 1.3 handshakes\", negotiated automatically by Chrome 131, Firefox 132 and Safari 26 and later unless a local policy or a TLS-inspecting proxy disables it [[CE-0008]]. The page carries no date of its own.",
+          "short": "X25519MLKEM768 by default for TLS 1.3 handshakes, negotiated automatically by current browsers.",
+          "refs": [
+            "CE-0008"
+          ]
+        },
+        "inside-network": {
+          "level": "none",
+          "text": "The encryption documentation covers the connection a visitor makes and says nothing about Vercel's own internal connections (searched 2026-12-19)",
+          "refs": []
+        },
+        "edge-origin": {
+          "level": "none",
+          "text": "Vercel documents no post-quantum key exchange from its network onward to a customer's own origin (searched 2026-12-19)",
+          "refs": []
+        },
+        "pq-auth": {
+          "level": "none",
+          "text": "No post-quantum certificate or signature is named; the same page documents Encrypted Client Hello [[CE-0008]], which hides the hostname a visitor asks for and is not a post-quantum measure (searched 2026-12-19)",
+          "short": "None named; the Encrypted Client Hello on the same page hides a hostname, nothing more.",
+          "refs": [
+            "CE-0008"
+          ]
+        }
+      },
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "CE-0008"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-19)",
+        "refs": []
+      },
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "gcore",
+      "name": "Gcore",
+      "url": "https://gcore.com",
+      "channels": {
+        "blog": "https://gcore.com/blog/"
+      },
+      "kind": "CDN and edge cloud",
+      "country": "Luxembourg",
+      "customer_action": {
+        "value": "not available",
+        "note": "Nothing published, so nothing a customer could switch on."
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "none",
+          "text": "No post-quantum position found for Gcore's CDN: neither its site sitemap nor its blog sitemap holds a page whose address names post-quantum cryptography, and its blog index listed none (searched 2026-12-19)",
+          "short": "Nothing in Gcore's own sitemaps or blog index names post-quantum cryptography.",
+          "refs": []
+        },
+        "inside-network": {
+          "level": "none",
+          "text": "No published position found (searched 2026-12-19)",
+          "refs": []
+        },
+        "edge-origin": {
+          "level": "none",
+          "text": "No published position found (searched 2026-12-19)",
+          "refs": []
+        },
+        "pq-auth": {
+          "level": "none",
+          "text": "No published position found (searched 2026-12-19)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-19)",
+        "refs": []
+      },
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "imperva",
+      "name": "Imperva",
+      "url": "https://www.imperva.com",
+      "channels": {
+        "blog": "https://www.imperva.com/blog/"
+      },
+      "kind": "CDN and web application security",
+      "country": "United States",
+      "country_note": "Owned by Thales (France)",
+      "customer_action": {
+        "value": "not available",
+        "note": "No deployment position published, so nothing a customer could switch on."
+      },
+      "layers": {
+        "visitor-edge": {
+          "level": "none",
+          "text": "No deployment position found for Imperva's own edge. Its blog sitemaps list posts about post-quantum cryptography and about harvest-now-decrypt-later in TLS, but its pages answered an automated read with a bot-detection notice, so whether any of them states what Imperva's network has deployed could not be established; its product and page sitemaps hold no such address (searched 2026-12-19)",
+          "short": "No deployment position found; its blog pages refused an automated read.",
+          "refs": []
+        },
+        "inside-network": {
+          "level": "none",
+          "text": "No published position found (searched 2026-12-19)",
+          "refs": []
+        },
+        "edge-origin": {
+          "level": "none",
+          "text": "No published position found (searched 2026-12-19)",
+          "refs": []
+        },
+        "pq-auth": {
+          "level": "none",
+          "text": "No published position found (searched 2026-12-19)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-19)",
+        "refs": []
+      },
+      "as_of": "2026-12-19"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "The visitor leg is close to settled and the other three are not. Every provider on this page with a published position protects the visitor-to-edge connection by default, but only Cloudflare, Fastly and bunny.net offer a post-quantum key exchange onward to the customer's own origin, and Google Cloud and Netlify say in as many words that the second leg is out of their scope [[CE-0006]] [[CE-0009]].",
+      "refs": [
+        "CE-0006",
+        "CE-0009"
+      ]
+    },
+    {
+      "text": "Post-quantum authentication is missing almost everywhere. Only Cloudflare accepts {{ml-dsa}} certificates, and only toward the origin [[CE-0003]]; the certificates visitors verify are classical at every provider here, because the public web's certificate authorities do not issue post-quantum ones yet [[CE-0009]]. A recorded connection is therefore protected while a live attacker with a broken classical signing key is not.",
+      "refs": [
+        "CE-0003",
+        "CE-0009"
+      ]
+    },
+    {
+      "text": "A default can be switched off, and the page cannot see it. Google Cloud lets a load balancer defer post-quantum key exchange until October 2027 [[CE-0006]], Cloudflare offers a zone-level switch for the origin leg [[CE-0002]], and Vercel notes that a local policy or a TLS-inspecting proxy can disable the hybrid group on the client side [[CE-0008]]. A reader who needs to know what a particular endpoint negotiates has to test that endpoint.",
+      "refs": [
+        "CE-0006",
+        "CE-0002",
+        "CE-0008"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "Never read a provider's status here as a status for the sites behind it. The question \"is this exchange post-quantum ready?\" is answered on Centralised exchanges and Custody providers, and is about signing keys; this page answers only \"is traffic to it harder to record now and decrypt later?\"."
+    },
+    {
+      "text": "Ask a provider which leg it means. \"Post-quantum TLS\" said without a leg almost always means the visitor connection, which is the one that was easiest to turn on and that the provider turned on for you."
+    },
+    {
+      "text": "An outsourcing or data-residency obligation is not answered by the country column. It names where the company is headquartered; the contracting entity and the country the traffic is handled in come from the contract."
+    }
+  ]
+}
