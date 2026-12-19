@@ -485,7 +485,7 @@
       "layers": {
         "visitor-edge": {
           "level": "live",
-          "text": "Vercel's documentation says it \"enables the X25519MLKEM768 hybrid key exchange mechanism by default for TLS 1.3 handshakes\", negotiated automatically by Chrome 131, Firefox 132 and Safari 26 and later unless a local policy or a TLS-inspecting proxy disables it [[CE-0008]]. The page carries no date of its own.",
+          "text": "Vercel's documentation says it \"enables the X25519MLKEM768 hybrid key exchange mechanism by default for TLS 1.3 handshakes\", negotiated automatically by Chrome 131, Firefox 132 and Safari 26 and later unless a local policy or a TLS-inspecting proxy disables it [[CE-0008]]. The documentation was last updated on 11 December 2026 and Vercel has published no post about it.",
           "short": "X25519MLKEM768 by default for TLS 1.3 handshakes, negotiated automatically by current browsers.",
           "refs": [
             "CE-0008"
