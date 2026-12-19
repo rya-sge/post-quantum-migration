@@ -127,6 +127,28 @@ def time_tag(iso: str) -> str:
     return f'<time datetime="{esc(iso)}">{human_date(iso)}</time>' if iso else ""
 
 
+# A source's URL pinned at a full commit: the version is fixed, so the source is not undated (D259).
+PINNED_AT_A_COMMIT = re.compile(r"/(?:blob|tree|raw|commit|blame)/[0-9a-f]{40}(?:[/?#]|$)")
+UNDATED_WORD = '<span class="undated">undated</span>'
+
+
+def date_or_undated(ref: dict) -> str:
+    """A reference's publication date, or the word saying it has none; empty when neither applies (D259).
+
+    A documentation page, a repository or an undated FAQ publishes no date of its own, and leaving the field
+    empty rendered nothing at all, so a reader could not tell "this source carries no date" from "nobody wrote
+    one down". The word stands where the date would, so it answers the same question.
+
+    A URL pinned at a commit is not undated: the commit fixes which version was read, which the project's own
+    source rule ranks above an access date, and several such titles already name the commit themselves.
+    """
+    if ref.get("date"):
+        return time_tag(ref["date"])
+    if PINNED_AT_A_COMMIT.search(ref.get("url") or ""):
+        return ""
+    return UNDATED_WORD
+
+
 # --- markers ---------------------------------------------------------------------------------
 
 
@@ -280,8 +302,9 @@ def _ref_item(ref_id: str, ref: dict) -> str:
     parts = [external_link(ref.get("url", ""), esc(ref.get("title", ref_id)))]
     if ref.get("publisher"):
         parts.append(esc(ref["publisher"]))
-    if ref.get("date"):
-        parts.append(time_tag(ref["date"]))
+    dated = date_or_undated(ref)
+    if dated:
+        parts.append(dated)
     kind = ref.get("kind", "")
     if kind:
         parts.append(f'<span class="kind kind-{esc(kind)}">{esc(REFERENCE_KIND_LABELS.get(kind, kind))}</span>')
