@@ -369,6 +369,13 @@
     "body": "Ethereum"
   },
   {
+    "id": "eip-8558",
+    "name": "EIP-8558",
+    "title": "Post-Quantum Orbit Consensus",
+    "url": "https://eips.ethereum.org/EIPS/eip-8558",
+    "body": "Ethereum"
+  },
+  {
     "id": "eip-8483",
     "name": "EIP-8483",
     "title": "Post-Quantum Material Registration",

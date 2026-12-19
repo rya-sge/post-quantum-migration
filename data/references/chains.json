@@ -4426,5 +4426,77 @@
     "url": "https://github.com/aptos-foundation/AIPs/tree/1b07e9943b91b960a1b95b4f6440a7650b5da19c/aips",
     "kind": "official",
     "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1008",
+    "title": "EIP-8558: Post-Quantum Orbit Consensus (Draft): it removes the proof aggregation EIP-8530 depends on and instead caps the attesters of an epoch at CORE_SIZE (6,144) plus ORBIT_SIZE (2,048)",
+    "publisher": "Ethereum Improvement Proposals (Francesco D'Amato, Terence)",
+    "date": "2026-12-11",
+    "url": "https://eips.ethereum.org/EIPS/eip-8558",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1009",
+    "title": "orb-devnet-0 produces blocks and finalizes: the devnet tests PQ Orbit from genesis, recorded at 00:04:48 UTC, and the page lists PQ Orbit as the option without leanVM",
+    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "date": "2026-12-17",
+    "url": "https://pq.ethereum.org/updates/",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1010",
+    "title": "orb-devnet-0 explorer, epoch 194: finalized, 45,116 validators, 91 per cent global participation and 28 proposed blocks, at 2026-12-17T20:46:24Z",
+    "publisher": "ethPandaOps (Dora explorer for orb-devnet-0)",
+    "date": "2026-12-17",
+    "url": "https://dora.orb-devnet-0.ethpandaops.io/api/v1/epoch/194",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1011",
+    "title": "Izar gains a shared development specification: consensus-specs adds Izar as the common base for PQ Gasper and PQ Orbit, and the choice between the designs remains open",
+    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "date": "2026-12-16",
+    "url": "https://pq.ethereum.org/updates/",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1012",
+    "title": "L1 Strawmap drawing, marked \"updated Dec 14, 2026\": Glamsterdam early 2027, Hegotá mid 2027, I* late 2027, with PQAI L1 placed at I*; its disclaimer box reads \"strawman: work-in-progress rough consensus\" and \"EF takes: not authoritative or representative\"",
+    "publisher": "EF Protocol, maintained by EF Architecture (Justin, Thomas, Toni, Vitalik)",
+    "date": "2026-12-14",
+    "url": "https://docs.google.com/drawings/d/1GkcGfQv9kxgrYQMyu0BYGcZya0gIDG_wQ7GsFJEsdzY/preview",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1013",
+    "title": "L1 Strawmap — Ethereum Draft Roadmap, FAQ (the page itself carries no date; its drawing is dated): \"The strawmap is not a prediction. It is an accelerationist coordination tool, sketching one reasonably coherent path among millions of possible outcomes\", and competing views are held among the EF Protocol cluster's 100 members",
+    "publisher": "EF Protocol, maintained by EF Architecture",
+    "date": "",
+    "url": "https://strawmap.org/",
+    "kind": "official",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1014",
+    "title": "Making Ethereum future-proof: \"Ethereum's singular priority is to deliver the PQAI transition ASAP. We believe Ethereum will be PQAI by H1 2027\" — a target for the transition as a whole, which names no fork (on X)",
+    "publisher": "Ethlabs (@ethlabs_org)",
+    "date": "2026-12-08",
+    "url": "https://x.com/ethlabs_org/status/2130347698826125795",
+    "kind": "x",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1015",
+    "title": "The Frames draft lowers the base transaction cost, from 12,000 to 9,000 gas, and the verification gas cap covers execution gas",
+    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "date": "2026-12-18",
+    "url": "https://pq.ethereum.org/updates/",
+    "kind": "official",
+    "accessed": "2026-12-19"
   }
 ]
