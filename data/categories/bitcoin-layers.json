@@ -15,7 +15,7 @@
       "Coins held in a Bitcoin output also depend on Bitcoin's own migration, on the Bitcoin row of the Blockchains page."
     ]
   ],
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-19",
   "layers": [
     "user-funds",
     "peg"
@@ -190,6 +190,92 @@
         }
       ],
       "as_of": "2026-12-13"
+    },
+    {
+      "id": "rgb",
+      "name": "RGB",
+      "url": "https://rgb.tech",
+      "channels": {
+        "x_none": "2026-12-19"
+      },
+      "kind": "Client-side validation on Bitcoin; single-use seals",
+      "layers": {
+        "user-funds": {
+          "level": "none",
+          "text": "RGB assigns contract state to a Bitcoin output through a single-use seal, and a transition is valid only once a witness transaction closes that seal [[BL-0033]]. So whoever can make that output's ordinary Bitcoin signature, {{ecdsa}} or {{schnorr|Schnorr}} on {{secp256k1}}, is who can move the state; the output itself is a `wpkh()` one under the opret scheme [[BL-0031]] or a {{taproot}} one under tapret [[BL-0032]]. RGB's own consensus names no signature scheme: its two security assumptions are a collision-resistant hash function and a secure seal protocol [[BL-0026]]. Its consensus roadmap carries no post-quantum item [[BL-0028]], and RGB-7, the standards index's only signature document, is a draft that does not exist [[BL-0029]]; no post-quantum plan found (searched 2026-12-19)",
+          "short": "Seals bind state to ordinary Bitcoin outputs; RGB's consensus names no signature scheme, and no post-quantum plan was found.",
+          "refs": [
+            "BL-0033",
+            "BL-0031",
+            "BL-0032",
+            "BL-0026",
+            "BL-0028",
+            "BL-0029"
+          ]
+        },
+        "peg": {
+          "level": "na",
+          "text": "Not applicable: no peg; RGB assets are bound to Bitcoin outputs their owner already holds, and no federation or signer set keeps BTC [[BL-0027]]",
+          "refs": [
+            "BL-0027"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "schnorr-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-19)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "RGB's consensus rests on two primitives: commitment schemes built on cryptographic hash functions, and single-use seals [[BL-0026]]. Both the hash function and the seal protocol are parameters a contract's codex fixes, so changing either is a consensus change [[BL-0027]], and the consensus roadmap states there are no plans for a consensus-breaking version [[BL-0028]].",
+          "refs": [
+            "BL-0026",
+            "BL-0027",
+            "BL-0028"
+          ]
+        },
+        {
+          "text": "On Bitcoin a seal is defined over a transaction output; its published witness is the Bitcoin transaction and its witness id that transaction's txid [[BL-0030]]. The seal definition's authentication token is a SHA-256 tagged hash cut from 32 bytes to 30, which the code's own comment justifies as still leaving 120-bit collision resistance [[BL-0030]].",
+          "refs": [
+            "BL-0030"
+          ]
+        },
+        {
+          "text": "Client-side validation keeps the contract state off the chain: Bitcoin carries a commitment and the witness transaction, while the state and its history stay with the parties holding the assets [[BL-0026]]. The commitment goes either in an `OP_RETURN` output beside a `wpkh()` output (opret) [[BL-0031]] or into a {{taproot}} output through a 256-bit tweak (tapret) [[BL-0032]].",
+          "refs": [
+            "BL-0026",
+            "BL-0031",
+            "BL-0032"
+          ]
+        },
+        {
+          "text": "The only signature-related standard in RGB's index of 34 is RGB-7, \"Signing of RGB contracts and issuers\": status Draft, and no such document is in the repository [[BL-0029]].",
+          "refs": [
+            "BL-0029"
+          ]
+        },
+        {
+          "text": "The consensus standard carries \"Status: Draft\" in its own front matter while the index lists it as Active [[BL-0026]] [[BL-0029]].",
+          "refs": [
+            "BL-0026",
+            "BL-0029"
+          ]
+        },
+        {
+          "text": "Searched 2026-12-19: no mention of quantum work in the standards repository, the consensus library or the wallet runtime, none in the black paper [[BL-0034]] or the FAQ [[BL-0035]], and none in the issue trackers of the RGB, LNP-BP and BP-WG organisations. A post-quantum RGB would also need a post-quantum output type on Bitcoin, such as [[std:bip-360]] [[CH-0073]].",
+          "refs": [
+            "BL-0034",
+            "BL-0035",
+            "CH-0073"
+          ]
+        }
+      ],
+      "as_of": "2026-12-19"
     },
     {
       "id": "rootstock",

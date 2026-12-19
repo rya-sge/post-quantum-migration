@@ -20,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CATEGORY_ID = "bitcoin-layers"
 PAGE = f"{CATEGORY_ID}.html"
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+# The layers that are also chains, so that they have a Blockchains row to link. RGB does not: it is client-side
+# validation, with no accounts and no consensus of its own, which is what the Blockchains page records.
+LAYERS_THAT_ARE_CHAINS = ("lightning", "liquid", "rootstock", "stacks")
 
 
 def row_html(page_html: str, row_id: str) -> str:
@@ -59,7 +62,7 @@ class BitcoinLayersPageTest(unittest.TestCase):
         row = re.search(rf'<tr><th scope="row"><a href="{PAGE}">[^<]*</a></th><td[^>]*>(\d+)', overview)
         self.assertIsNotNone(row, "no overview row for the page")
         self.assertEqual(int(row.group(1)), len(self.data["entries"]))
-        self.assertEqual(len(self.data["entries"]), 4)
+        self.assertEqual(len(self.data["entries"]), 5)
 
     def test_the_table_shows_its_two_columns(self):
         self.assertEqual(len(self.data["layers"]), 2)
@@ -74,7 +77,8 @@ class BitcoinLayersPageTest(unittest.TestCase):
         chain_rows = {entry["id"]: entry for entry in self.site.categories["chains"]["entries"]}
         links = [(entry["id"], item["id"]) for entry in self.data["entries"]
                  for item in entry.get("see_also", []) if item.get("category") == "chains"]
-        self.assertEqual(len(links), len(self.data["entries"]), "every Bitcoin layer row links a Blockchains row")
+        self.assertEqual(sorted(layer_id for layer_id, _ in links), sorted(LAYERS_THAT_ARE_CHAINS),
+                         "every layer that is also a chain links its Blockchains row, and only those")
         for layer_id, chain_id in links:
             with self.subTest(row=layer_id, chain=chain_id):
                 self.assertIn(chain_id, chain_rows, "the link resolves to a Blockchains row")
