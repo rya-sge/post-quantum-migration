@@ -42,6 +42,13 @@ OTHER_TRACKERS = (
         "post-quantum migration status for the networks Alchemy supports and the largest blockchains: the stage, "
         "the next milestone, migration targets and signature schemes.",
     ),
+    (
+        "https://pqtracker.xyz/",
+        "PQ Tracker",
+        "post-quantum upgrade progress on 73 blockchains, with eight layers per chain \u2014 accounts, consensus, "
+        "old keys, apps, data, proofs, bridges and network \u2014 graded on nine levels, plus a next milestone "
+        "and the value each chain secures.",
+    ),
 )
 # The licences of the repository (pq-readability-nav#D2); the page names them, never links the repository (log D42).
 MIT_LICENCE_URL = "https://opensource.org/license/mit"
