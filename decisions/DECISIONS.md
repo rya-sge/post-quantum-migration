@@ -115,6 +115,7 @@ Each entry says who decided:
   - [D257 — Signature-free consensus research is recorded on the Stellar and Aptos rows, and moves neither level (2026-12-19)](#d257--signature-free-consensus-research-is-recorded-on-the-stellar-and-aptos-rows-and-moves-neither-level-2026-12-19)
   - [D259 — A source with no publication date of its own says "undated" (2026-12-19)](#d259--a-source-with-no-publication-date-of-its-own-says-undated-2026-12-19)
 - [Data and categories](#data-and-categories)
+  - [D260 — Staking providers become a category of their own (2026-12-19)](#d260--staking-providers-become-a-category-of-their-own-2026-12-19)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
   - [D9 — Security research on each algorithm page (2026-12-10)](#d9--security-research-on-each-algorithm-page-2026-12-10)
@@ -1132,7 +1133,7 @@ Each entry says who decided:
 
 - **Decision:** the references page orders ids with `id_order` in `pqsite/render/references.py`, which sorts on the prefix and then the number as an integer. `tests/test_reference_id_order.py` guards it.
 - **Why:** sorting ids as text puts `CH-1000` before `CH-0998`, because "1" sorts before "9". The chains section reached 999 references today, so the next id allocated would have rendered in the wrong place on a public page.
-- **Nothing was failing.** The bug could not appear while every section held fewer than 1,000 references, and no test covered the ordering, so it would have shipped silently as a scrambled list. **This is the second thing found today that the build cannot catch**; see [D253](#d254--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18).
+- **Nothing was failing.** The bug could not appear while every section held fewer than 1,000 references, and no test covered the ordering, so it would have shipped silently as a scrambled list. **This is the second thing found today that the build cannot catch**; see [D254](#d254--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18).
 - **Reference files are not kept in id order, and that is left alone.** Five of them (`algorithms`, `bridges`, `node-upgrades-l1`, `rollup-proofs`, `timeline`) hold at least one id out of sequence, because an id added later is sometimes placed beside the entry it belongs with. The page sorts at render time, so the file order does not matter, and a test asserting one was written and then removed rather than reorder five files to fit it.
 - **Status: that bullet is superseded** by [D256](#d256--every-reference-id-is-padded-to-four-digits-and-the-files-are-kept-in-id-order-2026-12-19), which pads every reference id to four digits and keeps each `data/references/*.json` in id order, reordering those same five files. The rest of this entry stands, and `id_order` reads a padded id as the same number.
 - **Alternatives considered:** zero-padding every id to four digits, refused because it rewrites every id in every data file and every citation marker on the site for a problem a sort key solves; leaving it and allocating `CH-1000` anyway, refused because it ships a visibly mis-ordered page.
@@ -1170,6 +1171,18 @@ Each entry says who decided:
 - **Decided by:** the maintainer, who stated the rule twice, approved this as its own change, and asked for the six to be dated before it shipped; the wording, the pinned exclusion and the test are an assistant's under that decision.
 
 ## Data and categories
+
+### D260 — Staking providers become a category of their own (2026-12-19)
+
+- **Decision:** a new Staking providers category, with three layers of its own — validator keys, registration and chain support — and four rows: Kiln, Figment, Everstake and Chorus One.
+- No country field on any row. Every level ships as `none` with the day it was searched, and a test holds that ceiling.
+- A firm's custody model is a row note, not a level: it is descriptive, and it decides whether registration is the firm's to attempt at all.
+- A provider row is added when it has something to record, sourced or deliberately absent, never to lengthen the list.
+- **Why:** the firms that operate validators for other people were on no page of the site, and Staking and restaking cannot hold them. Its two layers are protocol and staked, and a provider defines no protocol, so that column would be empty on every row.
+- The category earns its place on a question with a different answer per firm: post-quantum registration is sent from the execution address in a validator's withdrawal credentials, and only 0x02 validators may register, so in non-custodial staking the operator cannot register the validators it runs.
+- **Alternatives considered:** rows in Staking and restaking, which breaks its two-layer legend; splitting that page into protocols and providers, which churns 13 coherent rows, their URLs and their `as_of` dates to solve what a new page solves without touching them; dropping the two rows whose custody cells the first proposal left unsourced, resolved instead by sourcing all four.
+- **A correction worth recording:** the plan this was built to expected two custody models to be unpublished and said to write them as dated absences. Both are published, in the firms' own terms of service. Writing "not published" over a statement a firm makes about itself is the same fault as an unsourced claim, inverted, and a dated absence may not be written where a source exists (see [D253](#d253--a-dated-absence-may-not-be-republished-without-re-checking-it-2026-12-18)).
+- **Decided by:** the maintainer settled the four rows, the absent country field and the dated-absence wording; the layers, the boundary paragraph and the level ceiling are assistant defaults built to the approved plan.
 
 ### D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)
 
