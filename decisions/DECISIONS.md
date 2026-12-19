@@ -115,6 +115,7 @@ Each entry says who decided:
   - [D257 — Signature-free consensus research is recorded on the Stellar and Aptos rows, and moves neither level (2026-12-19)](#d257--signature-free-consensus-research-is-recorded-on-the-stellar-and-aptos-rows-and-moves-neither-level-2026-12-19)
   - [D259 — A source with no publication date of its own says "undated" (2026-12-19)](#d259--a-source-with-no-publication-date-of-its-own-says-undated-2026-12-19)
 - [Data and categories](#data-and-categories)
+  - [D261 — CDN and edge becomes a category, with a country column and a customer-action column (2026-12-19)](#d261--cdn-and-edge-becomes-a-category-with-a-country-column-and-a-customer-action-column-2026-12-19)
   - [D260 — Staking providers become a category of their own (2026-12-19)](#d260--staking-providers-become-a-category-of-their-own-2026-12-19)
   - [D5 — Market-cap order from CoinMarketCap, the rank only (2026-12-10)](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10)
   - [D8 — Algorithm families described (2026-12-10)](#d8--algorithm-families-described-2026-12-10)
@@ -1171,6 +1172,18 @@ Each entry says who decided:
 - **Decided by:** the maintainer, who stated the rule twice, approved this as its own change, and asked for the six to be dated before it shipped; the wording, the pinned exclusion and the test are an assistant's under that decision.
 
 ## Data and categories
+
+### D261 — CDN and edge becomes a category, with a country column and a customer-action column (2026-12-19)
+
+- **Decision:** a new CDN and edge (transport) category, with four layers in the order a request travels them — visitor to edge, inside the network, edge to origin, post-quantum authentication. It uses the site's nine levels, not a legend of its own.
+- Two columns beside the layers hold facts about the company rather than a status: **Customer action** (default, opt-in or not available) and **Country (headquarters)**. Neither carries a status badge, so neither can be read as a level (see [D92](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-12)).
+- The category sits in a sixth navigation section, Transport and edge, of which it is the only member.
+- A provider with nothing published earns a row with a dated absence; a provider whose own domain no longer resolves does not.
+- **Why:** many exchanges, custody vendors and wallets serve their sites and APIs through a CDN, and their post-quantum TLS comes from that provider by default rather than from their own migration work. The page makes that visible, and its scope statement makes it un-misreadable: a status here protects connections against harvest-now-decrypt-later and never changes a custody, wallet or exchange status.
+- **The country column is a deliberate asymmetry with [D260](#d260--staking-providers-become-a-category-of-their-own-2026-12-19),** which has no country field. Transport is the layer where outsourcing and data-residency rules bite, because a site's traffic crosses a third party's network. This is the only page on the site carrying jurisdiction. The page states that the legal entity serving a customer, and the country the traffic is handled in, may both differ from the headquarters, and that the column does not answer an outsourcing obligation: the contract does.
+- **Customer action is a column, not a level**, because a leg a customer must switch on is still live. Putting it on the ladder would have made the ladder say two things at once, and made a CDN row incomparable with every other row on the site.
+- **Alternatives considered:** the source report's own five-symbol legend, refused because a CDN row must be comparable with every other row; folding opt-in into the levels, as above; placing the category under Custody, keys and exchanges, refused because a reader meeting a CDN row among the custodians would read it as one more key-holding vendor; excluding the category from the home totals, not taken, since marking all four layers secondary renders every row as "not recorded".
+- **Decided by:** the maintainer settled the category, the nine levels, the customer-action column, the country column and the provider scope; the section placement, the four layer names and the level grading are assistant defaults.
 
 ### D260 — Staking providers become a category of their own (2026-12-19)
 
