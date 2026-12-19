@@ -1279,14 +1279,14 @@
         "accounts": {
           "level": "testing",
           "where": "testnet",
-          "text": "AIP-0137 enabled on testnet, not on mainnet (on-chain feature flag 107, read 12 Dec 2026) [[CH-0167]] [[CH-0168]]; mainnet proposal 208 is open for voting 18–21 Dec 2026 and below its threshold, so nothing is switched on yet [[CH-1000]] [[CH-1001]]",
+          "text": "AIP-137 enabled on testnet, not on mainnet (on-chain feature flag 107, read 12 Dec 2026) [[CH-0167]] [[CH-0168]]; mainnet proposal 208 is open for voting 18–21 Dec 2026 and below its threshold, so nothing is switched on yet [[CH-1000]] [[CH-1001]]",
           "refs": [
             "CH-0167",
             "CH-0168",
             "CH-1000",
             "CH-1001"
           ],
-          "short": "AIP-0137 runs on testnet; a mainnet vote is open until 21 Dec and below its threshold"
+          "short": "AIP-137 runs on testnet; a mainnet vote is open until 21 Dec and below its threshold"
         },
         "consensus": {
           "level": "none",
@@ -1309,7 +1309,7 @@
       ],
       "params": "SLH-DSA-SHA2-128s",
       "milestone": {
-        "text": "Vote closes 21 Dec 2026: mainnet proposal 208 would switch on AIP-0137; 234.3M APT for, none against, below the 300M needed [[CH-1000]]",
+        "text": "Vote closes 21 Dec 2026: mainnet proposal 208 would switch on AIP-137; 234.3M APT for, none against, below the 300M needed [[CH-1000]]",
         "date": "2026-12-21",
         "refs": [
           "CH-1000",
@@ -1318,7 +1318,7 @@
       },
       "details": [
         {
-          "text": "AIP-0137 (status Accepted, created 9 Dec 2025, last updated 12 Dec 2025) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-0256 security [[CH-0023]]; the AIP still carries a TODO where its feature flag name should be (read 18 Dec 2026) [[CH-0298]], while the governance proposal that enables it names the flag slh_dsa_sha2_128s_signature (107) [[CH-1000]]",
+          "text": "AIP-137 (status Accepted, created 9 Dec 2025, last updated 12 Dec 2025) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-0256 security [[CH-0023]]; the AIP still carries a TODO where its feature flag name should be (read 18 Dec 2026) [[CH-0298]], while the governance proposal that enables it names the flag slh_dsa_sha2_128s_signature (107) [[CH-1000]]",
           "refs": [
             "CH-0023",
             "CH-0298",
