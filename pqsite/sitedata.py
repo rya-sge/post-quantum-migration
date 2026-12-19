@@ -42,9 +42,13 @@ CATEGORY_TITLES: dict[str, str] = {
     # pq-roadmap-site-v3#D31; not "privacy", whose page privacy.html is the site's privacy statement
     "privacy-protocols": "Privacy protocols",
     "enclaves": "Secure enclaves & secure elements",  # pq-roadmap-site-v3#D48
+    # The content delivery networks and cloud edges that terminate TLS for other people's sites and APIs. Last,
+    # because it is the one category whose rows protect connections rather than keys: nothing on it ever changes a
+    # custody, wallet or exchange status.
+    "cdn": "CDN & edge (transport)",
 }
 
-# The five sections the categories are grouped in, in display order: (section id, title, category ids in menu order)
+# The six sections the categories are grouped in, in display order: (section id, title, category ids in menu order)
 # (pq-readability-nav#D6). Every category of CATEGORY_TITLES is in exactly one section, checked at build time.
 CATEGORY_SECTIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("networks", "Networks", ("chains", "bitcoin-layers", "rollup-proofs", "permissioned-ledgers", "privacy-protocols")),
@@ -52,6 +56,10 @@ CATEGORY_SECTIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("assets", "Assets & staking", ("stablecoins", "wrapped-assets", "staking", "staking-providers")),
     ("wallets", "Wallets", ("hardware-wallets", "software-wallets", "smart-wallets")),
     ("custody-keys", "Custody, keys & exchanges", ("custody", "mpc-wallets", "hsm-kms", "software-kms", "enclaves", "exchanges")),
+    # Its own section, and not a sixth member of "Custody, keys & exchanges": a CDN row says what a connection is
+    # protected by, never what a key is protected by, and a reader who met it among the custodians would read it as
+    # one more key-holding vendor. The menu panel lays its columns out with `auto-fit`, so a sixth column wraps.
+    ("transport", "Transport & edge", ("cdn",)),
 )
 
 
@@ -129,6 +137,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "terms": "TE",
     "quantum": "QC",  # pq-roadmap-site-v3#D34
     "bitcoin-exposure": "BX",  # D258: the Bitcoin exposed-keys page
+    "cdn": "CE",  # the CDN & edge (transport) category
     # One file per Node upgrades group, so the seats that fill them never append to one file (pq-plan73#D42)
     "node-upgrades-ethereum": "NE",
     "node-upgrades-l1": "NL",
@@ -288,6 +297,29 @@ KEY_TECH_VALUES = ("HSM", "MPC", "both", "TEE", "MPC + TEE", "not disclosed")
 KEY_TECH_LABELS = {"TEE": "TEE (secure enclave)"}
 # Vendor-link fields (#D41): an id list linking to rows of one category, only where the row's own source names them.
 VENDOR_LINK_CATEGORIES = {"hsm_vendors": "hsm-kms", "mpc_vendors": "mpc-wallets", "enclaves": "enclaves"}
+
+# --- the columns a category shows beside its layers (the maintainer, 2026-12-17) -------------
+#
+# A layer column holds a level of LEGEND; these two hold a fact about the company instead, so each is a field of
+# every row rather than a cell with a badge. A category lists the ones it shows in `extra_columns`, in this order,
+# and every one of its rows must then carry that column's field.
+#
+# `customer-action` exists so that "default" and "opt-in" stop competing with the levels: a leg that a customer has
+# to switch on is still live, and the ladder should not have to say both things at once.
+# `country` is on the CDN & edge page alone. It is deliberately not on the provider categories, where the maintainer
+# had ruled jurisdiction out: transport is where outsourcing and data-residency rules bite, because the traffic of a
+# site goes through a third party's network. The page says that the entity serving a given customer may not be the
+# one the headquarters names.
+EXTRA_COLUMNS: dict[str, str] = {
+    "country": "country",
+    "customer-action": "customer_action",
+}
+# The `country` column's optional second line, shown under the country: what a reader needs before reading that
+# country as the jurisdiction, such as the parent company and the country it answers to.
+COUNTRY_NOTE_FIELD = "country_note"
+# What a customer must do to get the post-quantum key exchange the row's layers describe. Three values, no more: a
+# row whose legs differ puts the difference in `note`, which is what keeps the column readable at a glance.
+CUSTOMER_ACTION_VALUES = ("default", "opt-in", "not available")
 
 # Structured `uses` of a provider row (pq-roadmap-site-v3#D53): what a post-quantum algorithm is used for, from a
 # fixed vocabulary, each item with its own references. `other: <word>` is the one open value.
@@ -789,9 +821,55 @@ def _check_categories(site: Site) -> list[Problem]:
             problems += _check_ready(entry, category_id, entry_where)
         problems += _check_see_also(category.get("see_also"), where, site)
         problems += _check_rollup_stages(category, where)
+        problems += _check_extra_columns(category, where)
         for filter_id in category.get("filters", []):
             if filter_id not in TABLE_FILTERS:
                 problems.append(error(where, f"filter {filter_id!r} is not one of {', '.join(TABLE_FILTERS)}"))
+    return problems
+
+
+def _check_extra_columns(category: dict, where: str) -> list[Problem]:
+    """A category's optional `extra_columns`: the company columns of `EXTRA_COLUMNS` it shows, and the field each of
+    them needs on every row. A column with a row that has no field would print "not recorded" in a column the reader
+    cannot tell apart from a level, so an empty one is an error and not a warning.
+
+    A row outside such a category may not carry the fields either: a `country` nobody shows is a fact the page never
+    states and no reviewer ever reads, and the maintainer ruled jurisdiction out of the provider categories.
+    """
+    shown = category.get("extra_columns", [])
+    if not isinstance(shown, list):
+        return [error(where, f"extra_columns is not a list of {', '.join(EXTRA_COLUMNS)}")]
+    problems = [error(where, f"extra_columns {column!r} is not one of {', '.join(EXTRA_COLUMNS)}")
+                for column in shown if column not in EXTRA_COLUMNS]
+    for entry in category.get("entries", []):
+        entry_where = f"{where}#{entry.get('id', '?')}"
+        for column, field in EXTRA_COLUMNS.items():
+            if column in shown:
+                problems += _check_extra_column_field(entry.get(field), column, entry_where)
+            elif field in entry:
+                problems.append(error(entry_where, f"{field} on a category whose extra_columns does not show {column!r}"))
+        if COUNTRY_NOTE_FIELD in entry and "country" not in shown:
+            problems.append(error(entry_where, f"{COUNTRY_NOTE_FIELD} without the country column"))
+        if COUNTRY_NOTE_FIELD in entry and not (isinstance(entry[COUNTRY_NOTE_FIELD], str) and entry[COUNTRY_NOTE_FIELD].strip()):
+            problems.append(error(entry_where, f"{COUNTRY_NOTE_FIELD} is empty; leave it out instead"))
+    return problems
+
+
+def _check_extra_column_field(value: object, column: str, where: str) -> list[Problem]:
+    if column == "country":
+        if not (isinstance(value, str) and value.strip()):
+            return [error(where, f"country is missing or is not a country name: {value!r}")]
+        return []
+    if not isinstance(value, dict):
+        return [error(where, "customer_action is not an object {value, note}")]
+    problems = []
+    if value.get("value") not in CUSTOMER_ACTION_VALUES:
+        problems.append(error(where, f"customer_action value {value.get('value')!r} is not one of "
+                                     f"{', '.join(CUSTOMER_ACTION_VALUES)}"))
+    if "note" in value and not (isinstance(value["note"], str) and value["note"].strip()):
+        problems.append(error(where, "customer_action note is empty; leave it out instead"))
+    problems += [error(where, f"customer_action key {key!r} is not value, note or refs")
+                 for key in value if key not in ("value", "note", "refs")]
     return problems
 
 
