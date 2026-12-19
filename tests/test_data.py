@@ -39,9 +39,9 @@ EXPECTED_ENTRY_COUNTS = {
     "enclaves": 13,
     "staking": 13,  # N7 (review §7); P1: seat3 ssv, obol, rocket-pool, ether-fi; seat4 six rows
     "staking-providers": 4,  # Kiln, Figment, Everstake, Chorus One
-    "bitcoin-layers": 4,  # D117
-    # CDN & edge: five researched providers, less Akamai, plus the candidates with a published position
-    # (bunny.net, Netlify, Vercel) and two dated absences (Gcore, Imperva)
+    "bitcoin-layers": 5,  # D117; RGB added, which has no Blockchains row of its own
+    # CDN & edge: five researched providers, less Akamai, plus the candidates with a published
+    # position (bunny.net, Netlify, Vercel) and two dated absences (Gcore, Imperva)
     "cdn": 9,
 }
 # The starter term ids fixed by plan §3.6.
