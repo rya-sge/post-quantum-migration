@@ -733,7 +733,7 @@
           ]
         },
         {
-          "text": "Arc Privacy, not yet available [[CH-0858]], is to encrypt transactions and queries with HPKE using X-Wing (X25519 with {{ml-kem|ML-KEM-768}}) and to reach privacy nodes over TLS 1.3 with X25519MLKEM768 [[CH-0857]]",
+          "text": "Arc Privacy, not yet available [[CH-0858]], is to encrypt transactions and queries with HPKE using X-Wing (X25519 with {{ml-kem|ML-KEM-0768}}) and to reach privacy nodes over TLS 1.3 with X25519MLKEM768 [[CH-0857]]",
           "refs": [
             "CH-0858",
             "CH-0857"
@@ -1309,15 +1309,16 @@
       ],
       "params": "SLH-DSA-SHA2-128s",
       "milestone": {
-        "text": "Vote closes 21 Dec 2026: mainnet proposal 208 would switch AIP-137 on, and was below its threshold when read [[CH-1000]]",
+        "text": "Vote closes 21 Dec 2026: mainnet proposal 208 would switch on AIP-137; 234.3M APT for, none against, below the 300M needed [[CH-1000]]",
         "date": "2026-12-21",
         "refs": [
-          "CH-1000"
+          "CH-1000",
+          "CH-0301"
         ]
       },
       "details": [
         {
-          "text": "AIP-137 (status Accepted, created 9 Dec 2025, last updated 12 Dec 2025) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-256 security [[CH-0023]]; the AIP still carries a TODO where its feature flag name should be (read 18 Dec 2026) [[CH-0298]], while the governance proposal that enables it names the flag slh_dsa_sha2_128s_signature (107) [[CH-1000]]",
+          "text": "AIP-137 (status Accepted, created 9 Dec 2025, last updated 12 Dec 2025) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-0256 security [[CH-0023]]; the AIP still carries a TODO where its feature flag name should be (read 18 Dec 2026) [[CH-0298]], while the governance proposal that enables it names the flag slh_dsa_sha2_128s_signature (107) [[CH-1000]]",
           "refs": [
             "CH-0023",
             "CH-0298",
@@ -1388,13 +1389,6 @@
           "text": "What that approach gives up, and the authors' own limits. An HMAC tag is not transferable, so a validator cannot prove to a third party that another validator sent a message [[CH-1004]]; safety and liveness hold, but evidence of equivocation that anyone can check does not, and that is what slashing and after-the-fact attribution rest on. Pairwise channels also mean a tag per recipient and fresh setup at every validator-set change, which suits validator sets in the tens to low hundreds rather than a large open set. The authors list a research prototype, failure-free benchmark runs, and post-quantum validator signatures still needed to prove state to light clients, bridges and joining validators [[CH-1004]]",
           "refs": [
             "CH-1004"
-          ]
-        },
-        {
-          "text": "This row said until 18 Dec 2026 that no such proposal existed in Aptos's mainnet proposals as of 1 Dec. That was true when it was searched [[CH-0301]] and is now wrong: proposal 208 opened on 18 Dec, with 234.3M APT for and none against when read, against the 300M APT it must reach [[CH-1000]]. Unanimous and short of its threshold is not passed",
-          "refs": [
-            "CH-0301",
-            "CH-1000"
           ]
         }
       ],
@@ -1968,7 +1962,7 @@
           ]
         },
         {
-          "text": "Further algorithms in releases through Q1 and Q2 2027: ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing and {{ml-kem|ML-KEM-1024}} for encryption, and AES-256, with full MainNet support by July 2027 [[CH-0820]]",
+          "text": "Further algorithms in releases through Q1 and Q2 2027: ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing and {{ml-kem|ML-KEM-1024}} for encryption, and AES-0256, with full MainNet support by July 2027 [[CH-0820]]",
           "layer": "other",
           "level": "planned",
           "date": "2027-07",
@@ -1977,7 +1971,7 @@
           ]
         },
         {
-          "text": "SHA-384 hashing, after the signing and encryption changes [[CH-0820]]",
+          "text": "SHA-0384 hashing, after the signing and encryption changes [[CH-0820]]",
           "layer": "other",
           "level": "planned",
           "date": "",
@@ -1995,7 +1989,7 @@
       },
       "details": [
         {
-          "text": "Signatures today: Canton's documentation lists Ed25519 signing (the default with Canton's software crypto provider, JCE) and {{ecdsa|ECDSA}} on P-256 (the default with AWS or GCP KMS), P-384 and secp256k1; asymmetric encryption uses ECIES with HMAC-SHA256 and AES-128-CBC on P-256 (the JCE default) or RSA-OAEP with RSA-2048 (the KMS default) [[PL-0001]]",
+          "text": "Signatures today: Canton's documentation lists Ed25519 signing (the default with Canton's software crypto provider, JCE) and {{ecdsa|ECDSA}} on P-256 (the default with AWS or GCP KMS), P-384 and secp256k1; asymmetric encryption uses ECIES with HMAC-SHA256 and AES-0128-CBC on P-256 (the JCE default) or RSA-OAEP with RSA-2048 (the KMS default) [[PL-0001]]",
           "refs": [
             "PL-0001"
           ]
@@ -2032,7 +2026,7 @@
           ]
         },
         {
-          "text": "Plan after activation (Canton Foundation, 8 Dec 2026): ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing (hybrid) and {{ml-kem|ML-KEM-1024}} for encryption, and AES-256, through Q1 and Q2 2027, with full MainNet algorithm support by July 2027. Nodes not upgraded to Splice 0.10.6 halt at the December upgrade [[CH-0820]]",
+          "text": "Plan after activation (Canton Foundation, 8 Dec 2026): ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing (hybrid) and {{ml-kem|ML-KEM-1024}} for encryption, and AES-0256, through Q1 and Q2 2027, with full MainNet algorithm support by July 2027. Nodes not upgraded to Splice 0.10.6 halt at the December upgrade [[CH-0820]]",
           "refs": [
             "CH-0820"
           ]
@@ -2575,7 +2569,7 @@
           ]
         },
         {
-          "text": "Hashing (SHA-384) and symmetric encryption (AES-256) are already considered post-quantum [[CH-0062]] [[CH-0123]]",
+          "text": "Hashing (SHA-0384) and symmetric encryption (AES-0256) are already considered post-quantum [[CH-0062]] [[CH-0123]]",
           "refs": [
             "CH-0062",
             "CH-0123"
@@ -2740,7 +2734,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Phase 0: post-quantum verification {{precompile|precompiles}} for {{smart-account|smart accounts}} (BEP-736, draft), activating on the Chapel testnet with the Hooke hard fork on 21 Dec 2026 at 06:30 UTC, mainnet targeted mid to late Jan 2027 [[CH-0066]] [[CH-0911]]; phase 2: opt-in post-quantum keys keeping addresses ({{hard-fork|hard fork}}) [[CH-0067]]",
+          "text": "Phase 0: post-quantum verification {{precompile|precompiles}} for {{smart-account|smart accounts}} (BEP-0736, draft), activating on the Chapel testnet with the Hooke hard fork on 21 Dec 2026 at 06:30 UTC, mainnet targeted mid to late Jan 2027 [[CH-0066]] [[CH-0911]]; phase 2: opt-in post-quantum keys keeping addresses ({{hard-fork|hard fork}}) [[CH-0067]]",
           "refs": [
             "CH-0066",
             "CH-0067",
@@ -2775,7 +2769,7 @@
       },
       "details": [
         {
-          "text": "Roadmap announced 3 Dec 2026: proposed BEP-713, four phases for BNB Smart Chain [[CH-0067]] [[CH-0069]] [[CH-0070]]",
+          "text": "Roadmap announced 3 Dec 2026: proposed BEP-0713, four phases for BNB Smart Chain [[CH-0067]] [[CH-0069]] [[CH-0070]]",
           "refs": [
             "CH-0067",
             "CH-0069",
@@ -2783,12 +2777,12 @@
           ]
         },
         {
-          "text": "Phase 0, verification tools: BEP-736 (draft) adds two precompiles, {{ml-dsa|ML-DSA-65}} at 0x71 (9,000 gas) and {{slh-dsa|SLH-DSA-SHA2-128s}} at 0x72 (30,000 gas), so [[std:erc-4337]] smart accounts can require post-quantum signatures [[CH-0066]] [[CH-0910]]. The draft raised ML-DSA-44 to ML-DSA-65 on 17 Dec 2026, the same day the hard fork was announced [[CH-0066]]. Protection is opt-in and reaches only assets in a smart account that requires such a signature; ordinary accounts, consensus, validator keys and finality voting are unchanged [[CH-0910]]",
+          "text": "Phase 0, verification tools: BEP-0736 (draft) adds two precompiles, {{ml-dsa|ML-DSA-65}} at 0x71 (9,000 gas) and {{slh-dsa|SLH-DSA-SHA2-128s}} at 0x72 (30,000 gas), so [[std:erc-4337]] smart accounts can require post-quantum signatures [[CH-0066]] [[CH-0910]]. The draft raised ML-DSA-44 to ML-DSA-65 on 17 Dec 2026, the same day the hard fork was announced [[CH-0066]]. Protection is opt-in and reaches only assets in a smart account that requires such a signature; ordinary accounts, consensus, validator keys and finality voting are unchanged [[CH-0910]]",
           "refs": [
             "CH-0066",
             "CH-0910"
           ],
-          "short": "BEP-736 adds opt-in {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}} verification precompiles for smart accounts only"
+          "short": "BEP-0736 adds opt-in {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}} verification precompiles for smart accounts only"
         },
         {
           "text": "Phase 1, network communication: post-quantum node connections and discovery via client releases (no hard fork). Phase 2, accounts and keys: opt-in registration of post-quantum keys keeping existing addresses, plus validator and node keys (hard fork) [[CH-0067]]",
@@ -2815,7 +2809,7 @@
           ]
         },
         {
-          "text": "BEP-736 states that a sufficiently capable quantum computer could break the {{ecdsa|ECDSA}} signatures used by BSC accounts [[CH-0066]]",
+          "text": "BEP-0736 states that a sufficiently capable quantum computer could break the {{ecdsa|ECDSA}} signatures used by BSC accounts [[CH-0066]]",
           "refs": [
             "CH-0066"
           ]
@@ -2846,8 +2840,8 @@
         },
         "consensus": {
           "level": "na",
-          "text": "Not applicable: Nakamoto consensus uses no signatures, only SHA-256. A block is valid when the double SHA-256 hash of its header is at or below the target (proof-of-work) [[CH-0844]] [[CH-0845]] [[CH-0846]], and nodes follow the chain with the most cumulative work, not the most blocks [[CH-0847]] [[CH-0848]]",
-          "short": "Not applicable: Nakamoto consensus uses no signatures, only SHA-256 proof-of-work and the chain with the most cumulative work",
+          "text": "Not applicable: Nakamoto consensus uses no signatures, only SHA-0256. A block is valid when the double SHA-0256 hash of its header is at or below the target (proof-of-work) [[CH-0844]] [[CH-0845]] [[CH-0846]], and nodes follow the chain with the most cumulative work, not the most blocks [[CH-0847]] [[CH-0848]]",
+          "short": "Not applicable: Nakamoto consensus uses no signatures, only SHA-0256 proof-of-work and the chain with the most cumulative work",
           "refs": [
             "CH-0844",
             "CH-0845",
@@ -4115,7 +4109,7 @@
           "refs": []
         },
         {
-          "text": "Draft \"Post-Quantum Signature Commitments\" (libdogecoin, branch 0.1.5-dev): phase 1 adds a 32-byte SHA-256 commitment to a post-quantum public key and its signature of the input’s signature hash, and can reveal the full key and signature through P2SH carrier outputs. The draft says commitments give \"publication and detectability, not script-level PQ enforcement\" [[CH-0829]]",
+          "text": "Draft \"Post-Quantum Signature Commitments\" (libdogecoin, branch 0.1.5-dev): phase 1 adds a 32-byte SHA-0256 commitment to a post-quantum public key and its signature of the input’s signature hash, and can reveal the full key and signature through P2SH carrier outputs. The draft says commitments give \"publication and detectability, not script-level PQ enforcement\" [[CH-0829]]",
           "refs": [
             "CH-0829"
           ]
@@ -4128,7 +4122,7 @@
           ]
         },
         {
-          "text": "In the proposed opcode an output commits to an algorithm byte and the SHA-256 of the public key, wrapped in P2SH; the spend reveals the key and signature, and a failed check aborts the script [[CH-0992]]",
+          "text": "In the proposed opcode an output commits to an algorithm byte and the SHA-0256 of the public key, wrapped in P2SH; the spend reveals the key and signature, and a failed check aborts the script [[CH-0992]]",
           "refs": [
             "CH-0992"
           ]
@@ -4232,7 +4226,7 @@
       "layers": {
         "accounts": {
           "level": "partly-live",
-          "text": "TEP-911, active since 16 Dec 2026, has a wallet derive two reserve key pairs from its existing mnemonic and record the SHA-512 hashes of the {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} public keys on-chain [[CH-0989]] [[CH-0990]]. Gram Wallet and My Wallet support generating and registering these backup keys, and Tonscan shows whether an account has registered [[CH-0990]]. Spends are still authorised by {{eddsa|Ed25519}}: the commitment is a hash, and TEP-911 states that it defines no recovery protocol and guarantees no recovery [[CH-0989]]",
+          "text": "TEP-0911, active since 16 Dec 2026, has a wallet derive two reserve key pairs from its existing mnemonic and record the SHA-0512 hashes of the {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} public keys on-chain [[CH-0989]] [[CH-0990]]. Gram Wallet and My Wallet support generating and registering these backup keys, and Tonscan shows whether an account has registered [[CH-0990]]. Spends are still authorised by {{eddsa|Ed25519}}: the commitment is a hash, and TEP-0911 states that it defines no recovery protocol and guarantees no recovery [[CH-0989]]",
           "short": "ML-DSA-44 and SLH-DSA backup keys registrable on-chain from two wallets; spends still Ed25519",
           "refs": [
             "CH-0989",
@@ -4256,7 +4250,7 @@
       "today": [
         "eddsa-ed25519"
       ],
-      "params": "ML-DSA-44 and SLH-DSA-SHA2-192s (TEP-911 backup keys, hashes with SHA-512)",
+      "params": "ML-DSA-44 and SLH-DSA-SHA2-192s (TEP-0911 backup keys, hashes with SHA-0512)",
       "milestone": {
         "text": "A roadmap for the Catchain 2.0 consensus and the wallet smart contracts is to be published separately; no date given [[CH-0990]]",
         "refs": [
@@ -4265,13 +4259,13 @@
       },
       "details": [
         {
-          "text": "TEP-911 \"Post-Quantum Backup Commitments for TON Wallets\" was merged on 16 Dec 2026 and has status Active; the account sends an internal message to itself whose body carries both hashes, its address and the network id [[CH-0989]]",
+          "text": "TEP-0911 \"Post-Quantum Backup Commitments for TON Wallets\" was merged on 16 Dec 2026 and has status Active; the account sends an internal message to itself whose body carries both hashes, its address and the network id [[CH-0989]]",
           "refs": [
             "CH-0989"
           ]
         },
         {
-          "text": "The standard is explicit about its limits: a future recovery protocol could use the commitments, but TEP-911 does not define one, does not guarantee recovery, and does not prescribe the schemes future TON wallets will use [[CH-0989]]",
+          "text": "The standard is explicit about its limits: a future recovery protocol could use the commitments, but TEP-0911 does not define one, does not guarantee recovery, and does not prescribe the schemes future TON wallets will use [[CH-0989]]",
           "refs": [
             "CH-0989"
           ]
@@ -4474,7 +4468,7 @@
       "today": [
         "ml-dsa"
       ],
-      "params": "ML-DSA-65 (default), ML-DSA-87; ML-KEM-768 for peer links",
+      "params": "ML-DSA-65 (default), ML-DSA-87; ML-KEM-0768 for peer links",
       "milestone": {
         "text": "No milestone published",
         "refs": []
@@ -4493,7 +4487,7 @@
           ]
         },
         {
-          "text": "Peer-to-peer links use {{ml-kem|ML-KEM-768}} in a Noise pattern, with peer identity signed by ML-DSA-87 [[CH-0126]]",
+          "text": "Peer-to-peer links use {{ml-kem|ML-KEM-0768}} in a Noise pattern, with peer identity signed by ML-DSA-87 [[CH-0126]]",
           "refs": [
             "CH-0126"
           ]
@@ -4665,7 +4659,7 @@
       "today": [
         "hash-based-other"
       ],
-      "params": "WOTS+ (n = 32, w = 16, 67 chains, SHA-256; 2,144-byte signatures)",
+      "params": "WOTS+ (n = 32, w = 16, 67 chains, SHA-0256; 2,144-byte signatures)",
       "milestone": {
         "text": "No milestone published",
         "refs": []
@@ -6699,13 +6693,13 @@
       },
       "details": [
         {
-          "text": "VeChainThor recovers a transaction's origin from the first 65 signature bytes and the fee delegator (VIP-191) from the next 65 [[CH-0626]]",
+          "text": "VeChainThor recovers a transaction's origin from the first 65 signature bytes and the fee delegator (VIP-0191) from the next 65 [[CH-0626]]",
           "refs": [
             "CH-0626"
           ]
         },
         {
-          "text": "The block header's signer is recovered from its signature [[CH-0627]]; the VRF is ECVRF over secp256k1 with SHA-256, an elliptic-curve VRF that a quantum computer could break [[CH-0628]]",
+          "text": "The block header's signer is recovered from its signature [[CH-0627]]; the VRF is ECVRF over secp256k1 with SHA-0256, an elliptic-curve VRF that a quantum computer could break [[CH-0628]]",
           "refs": [
             "CH-0627",
             "CH-0628"
@@ -6759,7 +6753,7 @@
         "ecdsa-secp256k1",
         "bls12-381"
       ],
-      "params": "ML-DSA-65, ML-DSA-44, SLH-DSA-SHA2-128s, ML-DSA-65 + ECDSA P-384 composite (Platform identity signing keys); ML-KEM-768, ML-KEM-1024, ML-KEM-768 + ECDH P-384 (Platform encryption keys); ML-DSA-65 owner, voting and operator keys and a BLS24-509 operator key (draft masternode DIP)",
+      "params": "ML-DSA-65, ML-DSA-44, SLH-DSA-SHA2-128s, ML-DSA-65 + ECDSA P-384 composite (Platform identity signing keys); ML-KEM-0768, ML-KEM-1024, ML-KEM-0768 + ECDH P-384 (Platform encryption keys); ML-DSA-65 owner, voting and operator keys and a BLS24-509 operator key (draft masternode DIP)",
       "milestone": {
         "text": "Dash Core 25.0 in January, masternode and evonode {{ml-dsa|ML-DSA}} keys; Dash Core 25.1 in February, post-quantum address types and BLS24-509 quorums. The announcement names no year, and says the dates are targets that depend on review and testnet testing [[CH-0982]]",
         "refs": [
@@ -6819,7 +6813,7 @@
           ]
         },
         {
-          "text": "The hashed key type keeps only the SHA-256 of the ML-DSA-65 public key on the identity (32 bytes instead of 1,952) [[CH-0837]]",
+          "text": "The hashed key type keeps only the SHA-0256 of the ML-DSA-65 public key on the identity (32 bytes instead of 1,952) [[CH-0837]]",
           "refs": [
             "CH-0837"
           ]
