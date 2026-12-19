@@ -1,6 +1,6 @@
 [
   {
-    "id": "CH-001",
+    "id": "CH-0001",
     "title": "Quantum-safe signing is now live on NEAR mainnet (on X)",
     "publisher": "NEAR Protocol (@NEARProtocol)",
     "date": "2026-07-20",
@@ -9,7 +9,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-002",
+    "id": "CH-0002",
     "title": "NEAR hybrid post-quantum consensus in Q1 2027 (report of the official X post)",
     "publisher": "PANews",
     "date": "2026-12-09",
@@ -18,7 +18,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-003",
+    "id": "CH-0003",
     "title": "NEP #645: post-quantum (ML-DSA) access keys",
     "publisher": "NEAR Protocol",
     "date": "2026",
@@ -27,7 +27,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-005",
+    "id": "CH-0005",
     "title": "Opentensor on Anthropic's lattice results and Bittensor's PQ wallets (on X)",
     "publisher": "Opentensor Foundation (@opentensor)",
     "date": "2026-12-01",
@@ -36,7 +36,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-006",
+    "id": "CH-0006",
     "title": "Bittensor's const says TAO holders need not migrate to post-quantum wallets",
     "publisher": "TAO Media",
     "date": "2026-12-05",
@@ -45,7 +45,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-007",
+    "id": "CH-0007",
     "title": "How Algorand uses post-quantum signatures",
     "publisher": "Algorand Foundation",
     "date": "2026",
@@ -54,7 +54,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-008",
+    "id": "CH-0008",
     "title": "Algorand post-quantum cryptography roadmap",
     "publisher": "Algorand Foundation",
     "date": "2026",
@@ -63,7 +63,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-009",
+    "id": "CH-0009",
     "title": "QRL 2.0 (Project Zond)",
     "publisher": "The QRL Foundation",
     "date": "",
@@ -72,7 +72,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-010",
+    "id": "CH-0010",
     "title": "Celebrating 8 years of QRL",
     "publisher": "The QRL Foundation",
     "date": "2026-06",
@@ -81,7 +81,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-011",
+    "id": "CH-0011",
     "title": "Circle launches Arc mainnet",
     "publisher": "Circle",
     "date": "2026-09-16",
@@ -90,7 +90,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-012",
+    "id": "CH-0012",
     "title": "Circle's Post-Quantum Security Roadmap: Securing blockchains, smart contracts, and digital assets for the quantum era (whitepaper)",
     "publisher": "Circle",
     "date": "2026-05",
@@ -99,7 +99,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-013",
+    "id": "CH-0013",
     "title": "The Quantum Gap is Closing",
     "publisher": "Circle",
     "date": "2026-08-31",
@@ -108,7 +108,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-014",
+    "id": "CH-0014",
     "title": "Which blockchains are preparing for the post-quantum era: Circle, Polygon, Solana and more",
     "publisher": "crypto.news",
     "date": "2026-12-03",
@@ -117,7 +117,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-015",
+    "id": "CH-0015",
     "title": "Circle announces founding validator cohort for Arc",
     "publisher": "Circle",
     "date": "2026-09",
@@ -126,7 +126,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-016",
+    "id": "CH-0016",
     "title": "Solana is going post-quantum",
     "publisher": "Solana Foundation",
     "date": "2026-12-03",
@@ -135,7 +135,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-017",
+    "id": "CH-0017",
     "title": "Solana's post-quantum path in the AI era",
     "publisher": "Anza",
     "date": "2026-12-03",
@@ -144,7 +144,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-018",
+    "id": "CH-0018",
     "title": "Solana post-quantum announcement (on X)",
     "publisher": "Solana (@solana)",
     "date": "2026-12-03",
@@ -153,7 +153,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-019",
+    "id": "CH-0019",
     "title": "Solana documentation: accounts",
     "publisher": "Solana Foundation",
     "date": "",
@@ -162,7 +162,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-020",
+    "id": "CH-0020",
     "title": "Sui PR #28830: enable ML-DSA-65 account signatures on mainnet (protocol 145)",
     "publisher": "Mysten Labs",
     "date": "2026-12-03",
@@ -171,7 +171,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-021",
+    "id": "CH-0021",
     "title": "Making Sui quantum-ready",
     "publisher": "Sui / Mysten Labs",
     "date": "2026",
@@ -180,7 +180,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-022",
+    "id": "CH-0022",
     "title": "Sui testnet-v1.82.2 release notes",
     "publisher": "Mysten Labs",
     "date": "2026-10",
@@ -189,7 +189,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-023",
+    "id": "CH-0023",
     "title": "AIP-137: post-quantum Aptos accounts via SLH-DSA-SHA2-128s",
     "publisher": "Aptos Foundation",
     "date": "",
@@ -198,7 +198,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-024",
+    "id": "CH-0024",
     "title": "Aptos brings quantum-resistant signatures to devnet ahead of governance vote",
     "publisher": "Finwire",
     "date": "2026-12-08",
@@ -207,7 +207,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-025",
+    "id": "CH-0025",
     "title": "Aptos devnet on-chain feature flags (0x1::features::Features)",
     "publisher": "Aptos Labs",
     "date": "2026-12-03",
@@ -216,7 +216,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-026",
+    "id": "CH-0026",
     "title": "Post-quantum readiness on the XRP Ledger",
     "publisher": "Ripple",
     "date": "2026-04-20",
@@ -225,7 +225,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-027",
+    "id": "CH-0027",
     "title": "Ayo Akinyele on fast-tracking a one-time-key contingency for XRPL (on X)",
     "publisher": "Ayo Akinyele (@ja_akinyele), Ripple",
     "date": "2026-12-03",
@@ -234,7 +234,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-028",
+    "id": "CH-0028",
     "title": "Ripple CEO says firm moving faster to make XRP quantum-safe",
     "publisher": "The Block",
     "date": "2026-12-04",
@@ -243,7 +243,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-029",
+    "id": "CH-0029",
     "title": "Cosmos SDK v0.55 release notes",
     "publisher": "Cosmos",
     "date": "2026",
@@ -252,7 +252,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-030",
+    "id": "CH-0030",
     "title": "Cosmos Hub upgrade history",
     "publisher": "Cosmos",
     "date": "",
@@ -261,7 +261,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-031",
+    "id": "CH-0031",
     "title": "Cosmos SDK documentation: migrate a validator key to ML-DSA",
     "publisher": "Cosmos",
     "date": "",
@@ -270,7 +270,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-032",
+    "id": "CH-0032",
     "title": "Post-Quantum Ledger Security 2026.1",
     "publisher": "Cosmos",
     "date": "2026",
@@ -279,7 +279,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-033",
+    "id": "CH-0033",
     "title": "Cosmos SDK documentation: create an ML-DSA account",
     "publisher": "Cosmos",
     "date": "",
@@ -288,7 +288,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-034",
+    "id": "CH-0034",
     "title": "Cosmos SDK documentation: post-quantum keys",
     "publisher": "Cosmos",
     "date": "",
@@ -297,7 +297,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-035",
+    "id": "CH-0035",
     "title": "CosmJS issue #1986: ML-DSA key support",
     "publisher": "CosmJS",
     "date": "",
@@ -306,7 +306,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-036",
+    "id": "CH-0036",
     "title": "Protocol 30 upgrade guide",
     "publisher": "Stellar Development Foundation",
     "date": "2026",
@@ -315,7 +315,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-037",
+    "id": "CH-0037",
     "title": "Introducing the Quantum Preparedness Plan",
     "publisher": "Stellar Development Foundation",
     "date": "2026-06-09",
@@ -324,7 +324,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-038",
+    "id": "CH-0038",
     "title": "The architecture advantage: Starknet's quantum-readiness roadmap",
     "publisher": "StarkWare",
     "date": "2026-06-30",
@@ -333,7 +333,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-039",
+    "id": "CH-0039",
     "title": "Eli Ben-Sasson proposes a hash-based Starknet L1 (on X)",
     "publisher": "Eli Ben-Sasson (@EliBenSasson), StarkWare",
     "date": "2026-12-03",
@@ -342,7 +342,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-040",
+    "id": "CH-0040",
     "title": "TIP-899: Post-Quantum Signature Support",
     "publisher": "TRON",
     "date": "2026-07-01",
@@ -351,7 +351,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-041",
+    "id": "CH-0041",
     "title": "Solana and TRON set Q1 2027 targets for post-quantum security upgrades",
     "publisher": "PrimeXBT",
     "date": "2026-12-03",
@@ -360,7 +360,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-042",
+    "id": "CH-0042",
     "title": "Justin Sun says TRON is ready for post-quantum security on mainnet",
     "publisher": "The Crypto Times",
     "date": "2026-10-12",
@@ -369,7 +369,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-043",
+    "id": "CH-0043",
     "title": "Ushuaia protocol upgrade announcement",
     "publisher": "Nomadic Labs",
     "date": "2026-06",
@@ -378,7 +378,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-044",
+    "id": "CH-0044",
     "title": "Introducing Quantumnet",
     "publisher": "Tezos Spotlight",
     "date": "2026-09-24",
@@ -387,7 +387,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-045",
+    "id": "CH-0045",
     "title": "Heads-up: post-quantum user keys",
     "publisher": "Tezos Agora forum",
     "date": "2026",
@@ -396,7 +396,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-046",
+    "id": "CH-0046",
     "title": "Digital Asset position on post-quantum cryptography",
     "publisher": "Digital Asset",
     "date": "2026-08-26",
@@ -405,7 +405,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-047",
+    "id": "CH-0047",
     "title": "CIRG statement 1: initial assessment",
     "publisher": "Cryptography Incident Review Group",
     "date": "2026-11-30",
@@ -414,7 +414,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-048",
+    "id": "CH-0048",
     "title": "Canton Development Fund proposal: Quanton",
     "publisher": "Canton Foundation (community proposal)",
     "date": "",
@@ -423,7 +423,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-049",
+    "id": "CH-0049",
     "title": "Canton Development Fund proposal: Post-Quantum Assets",
     "publisher": "Canton Foundation (community proposal)",
     "date": "",
@@ -432,7 +432,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-050",
+    "id": "CH-0050",
     "title": "ZIP 2005: quantum recoverability",
     "publisher": "Zcash",
     "date": "",
@@ -441,7 +441,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-051",
+    "id": "CH-0051",
     "title": "Zcash holders back SPHINCS-based Bonsai signatures; NU8 testnet",
     "publisher": "TokenPost",
     "date": "2026-12-08",
@@ -450,7 +450,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-052",
+    "id": "CH-0052",
     "title": "ZIP 258: NU6.3 deployment",
     "publisher": "Zcash",
     "date": "2026",
@@ -459,7 +459,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-053",
+    "id": "CH-0053",
     "title": "ZIP 259: NU7 deployment",
     "publisher": "Zcash",
     "date": "2026",
@@ -468,7 +468,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-054",
+    "id": "CH-0054",
     "title": "PQAI #2: cryptographic war mode",
     "publisher": "Ethereum Foundation",
     "date": "2026-12-08",
@@ -477,7 +477,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-055",
+    "id": "CH-0055",
     "title": "Ethereum post-quantum (EF Post-Quantum team)",
     "publisher": "Ethereum Foundation",
     "date": "",
@@ -486,7 +486,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-056",
+    "id": "CH-0056",
     "title": "Quantum resistance (Ethereum roadmap)",
     "publisher": "ethereum.org",
     "date": "",
@@ -495,7 +495,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-057",
+    "id": "CH-0057",
     "title": "BN254 security warning",
     "publisher": "Ethereum Foundation",
     "date": "2026-12-06",
@@ -504,7 +504,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-058",
+    "id": "CH-0058",
     "title": "Base post-quantum roadmap",
     "publisher": "Base",
     "date": "2026-12-04",
@@ -513,7 +513,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-059",
+    "id": "CH-0059",
     "title": "Base post-quantum roadmap announcement (on X)",
     "publisher": "Base (@base)",
     "date": "2026-12-04",
@@ -522,7 +522,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-060",
+    "id": "CH-0060",
     "title": "Flexible and upgradeable account authentication",
     "publisher": "Monad",
     "date": "2026",
@@ -531,7 +531,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-061",
+    "id": "CH-0061",
     "title": "Monad post-quantum roadmap",
     "publisher": "Monad",
     "date": "2026",
@@ -540,7 +540,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-062",
+    "id": "CH-0062",
     "title": "Post-quantum cryptography and blockchain",
     "publisher": "Hedera",
     "date": "2026-04-10",
@@ -549,7 +549,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-063",
+    "id": "CH-0063",
     "title": "Post-quantum cryptography roadmap for Polkadot and JAM",
     "publisher": "Web3 Foundation",
     "date": "2025",
@@ -558,7 +558,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-064",
+    "id": "CH-0064",
     "title": "Polkadot Fellowship RFC #165: hash-based and hybrid post-quantum accounts (draft)",
     "publisher": "Polkadot Fellowship",
     "date": "2026-04",
@@ -567,7 +567,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-065",
+    "id": "CH-0065",
     "title": "CHIP-2026-06: post-quantum and hybrid signatures (draft)",
     "publisher": "Bitcoin Cash Research",
     "date": "2026-06",
@@ -576,7 +576,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-066",
+    "id": "CH-0066",
     "title": "BEP-736: post-quantum signature verification precompiles (draft, revised 17 Dec 2026)",
     "publisher": "BNB Chain",
     "date": "2026-12-17",
@@ -585,7 +585,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-067",
+    "id": "CH-0067",
     "title": "BNB Chain's next steps in post-quantum security",
     "publisher": "BNB Chain",
     "date": "2026-12-03",
@@ -594,7 +594,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-068",
+    "id": "CH-0068",
     "title": "BSC post-quantum cryptography migration report",
     "publisher": "BNB Chain",
     "date": "2026-05",
@@ -603,7 +603,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-069",
+    "id": "CH-0069",
     "title": "BNB Chain post-quantum roadmap (on X)",
     "publisher": "BNB Chain (@BNBCHAIN)",
     "date": "2026-12-03",
@@ -612,7 +612,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-070",
+    "id": "CH-0070",
     "title": "BEP-713: post-quantum roadmap for BNB Smart Chain (proposed)",
     "publisher": "BNB Chain",
     "date": "2026-12",
@@ -621,7 +621,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-071",
+    "id": "CH-0071",
     "title": "Design for a Bitcoin cryptography upgrade",
     "publisher": "Delving Bitcoin (Bitcoin developers)",
     "date": "2026-12-07",
@@ -630,7 +630,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-072",
+    "id": "CH-0072",
     "title": "Bitcoin Core developers make post-quantum signatures their top priority (on X)",
     "publisher": "Matt Corallo (@TheBlueMatt)",
     "date": "2026-12-03",
@@ -639,7 +639,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-073",
+    "id": "CH-0073",
     "title": "BIP-360: Pay-to-Merkle-Root",
     "publisher": "Bitcoin BIPs repository",
     "date": "",
@@ -648,7 +648,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-074",
+    "id": "CH-0074",
     "title": "BIP-361: sunset of legacy signatures",
     "publisher": "Bitcoin BIPs repository",
     "date": "",
@@ -657,7 +657,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-075",
+    "id": "CH-0075",
     "title": "Example transaction moving a 2009-2010 P2PK mining reward",
     "publisher": "mempool.space",
     "date": "2026-12-03",
@@ -666,7 +666,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-076",
+    "id": "CH-0076",
     "title": "CIP-0197: post-quantum ZK signatures for HD wallets (under review)",
     "publisher": "Cardano Foundation (CIP repository)",
     "date": "",
@@ -675,7 +675,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-077",
+    "id": "CH-0077",
     "title": "CIP-0206: ML-DSA and SLH-DSA signature verification builtins (under review)",
     "publisher": "Cardano Foundation (CIP repository)",
     "date": "",
@@ -684,7 +684,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-078",
+    "id": "CH-0078",
     "title": "CPS-0030: quantum-secure settlement layer",
     "publisher": "Cardano Foundation (CIP repository)",
     "date": "2026-04",
@@ -693,7 +693,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-079",
+    "id": "CH-0079",
     "title": "ML-DSA-44 KES leaf for post-quantum consensus (proposal)",
     "publisher": "Cardano Foundation (CIP repository)",
     "date": "2026-11-28",
@@ -702,7 +702,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-080",
+    "id": "CH-0080",
     "title": "Measured impact of Falcon on Cardano (proposal)",
     "publisher": "Cardano Foundation (CIP repository)",
     "date": "",
@@ -711,7 +711,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-081",
+    "id": "CH-0081",
     "title": "Hoskinson outlines Cardano's post-quantum framework",
     "publisher": "cryptonews.net",
     "date": "2026-12",
@@ -720,7 +720,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-082",
+    "id": "CH-0082",
     "title": "CPS-0027: approaches to post-quantum signatures",
     "publisher": "Cardano Foundation (CIP repository)",
     "date": "2026-01",
@@ -729,7 +729,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-083",
+    "id": "CH-0083",
     "title": "IOG Research: Cardano Vision 2026",
     "publisher": "IOG Research",
     "date": "2026",
@@ -738,7 +738,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-084",
+    "id": "CH-0084",
     "title": "Hoskinson outlines post-quantum plans for Cardano",
     "publisher": "Grafa",
     "date": "2026-12",
@@ -747,7 +747,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-085",
+    "id": "CH-0085",
     "title": "A post-quantum roadmap for the Superchain",
     "publisher": "OP Labs",
     "date": "2026-01-14",
@@ -756,7 +756,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-086",
+    "id": "CH-0086",
     "title": "Accelerating post-quantum Aztec",
     "publisher": "Aztec",
     "date": "2026-12-03",
@@ -765,7 +765,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-087",
+    "id": "CH-0087",
     "title": "Post-quantum Aztec",
     "publisher": "Aztec",
     "date": "2026-10-15",
@@ -774,7 +774,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-088",
+    "id": "CH-0088",
     "title": "Stacks (STX) in 2027: 6 catalysts and milestones to watch",
     "publisher": "crypto.news",
     "date": "2026",
@@ -783,7 +783,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-089",
+    "id": "CH-0089",
     "title": "Future-proofing Stacks toward post-quantum cryptography readiness",
     "publisher": "Stacks forum",
     "date": "2025-07-02",
@@ -792,7 +792,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-090",
+    "id": "CH-0090",
     "title": "Zama Protocol litepaper",
     "publisher": "Zama",
     "date": "",
@@ -801,7 +801,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-091",
+    "id": "CH-0091",
     "title": "Monero roadmap",
     "publisher": "Monero Project",
     "date": "",
@@ -810,7 +810,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-092",
+    "id": "CH-0092",
     "title": "Offchain Labs forms post-quantum working group, favours SPHINCS",
     "publisher": "TokenPost",
     "date": "2026-12-05",
@@ -819,7 +819,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-093",
+    "id": "CH-0093",
     "title": "Post-quantum cryptography risk in Arbitrum smart contracts: a technical overview (community thread)",
     "publisher": "Arbitrum forum",
     "date": "",
@@ -828,7 +828,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-094",
+    "id": "CH-0094",
     "title": "Howard Wu: Accelerating Aleo's post-quantum upgrade (on X)",
     "publisher": "Howard Wu (@1HowardWu), Aleo",
     "date": "2026-12-04",
@@ -837,7 +837,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-095",
+    "id": "CH-0095",
     "title": "Aleo documentation: accounts",
     "publisher": "Aleo",
     "date": "",
@@ -846,7 +846,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-096",
+    "id": "CH-0096",
     "title": "Emin Gün Sirer: On cryptography, frontier threats, and Avalanche (on X)",
     "publisher": "Emin Gün Sirer (@el33th4xor), Ava Labs",
     "date": "2026-12-03",
@@ -855,7 +855,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-097",
+    "id": "CH-0097",
     "title": "Solana, Ethereum and major blockchains advance post-quantum roadmaps",
     "publisher": "The Block",
     "date": "2026-12-03",
@@ -864,7 +864,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-098",
+    "id": "CH-0098",
     "title": "Avalanche Community Proposals (ACP) index",
     "publisher": "Avalanche Foundation",
     "date": "",
@@ -873,7 +873,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-099",
+    "id": "CH-0099",
     "title": "ACP idea: staged transition to quantum-resistant cryptography (community)",
     "publisher": "Avalanche forum",
     "date": "",
@@ -882,7 +882,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-100",
+    "id": "CH-0100",
     "title": "Matter Labs Q1 2026 deliverables report",
     "publisher": "Matter Labs",
     "date": "2026",
@@ -891,7 +891,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-101",
+    "id": "CH-0101",
     "title": "Hyperliquid: post-quantum migration is the highest priority (on X)",
     "publisher": "Hyperliquid (@HyperliquidX)",
     "date": "2026-12-04",
@@ -900,7 +900,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-102",
+    "id": "CH-0102",
     "title": "Hyperliquid docs: signing",
     "publisher": "Hyperliquid",
     "date": "",
@@ -909,7 +909,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-103",
+    "id": "CH-0103",
     "title": "Hyperliquid docs: bridge",
     "publisher": "Hyperliquid",
     "date": "",
@@ -918,7 +918,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-104",
+    "id": "CH-0104",
     "title": "Polygon post-quantum readiness",
     "publisher": "Polygon Labs",
     "date": "2026-12-03",
@@ -927,7 +927,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-105",
+    "id": "CH-0105",
     "title": "Polygon post-quantum readiness (on X)",
     "publisher": "Polygon (@0xpolygon)",
     "date": "2026-12-03",
@@ -936,7 +936,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-106",
+    "id": "CH-0106",
     "title": "Post-quantum cryptography on ICP: where do we stand? (community thread)",
     "publisher": "DFINITY forum",
     "date": "2026-12-03",
@@ -945,7 +945,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-108",
+    "id": "CH-0108",
     "title": "What is ICP's post-quantum migration plan for threshold BLS? (community question)",
     "publisher": "DFINITY forum",
     "date": "2026-08",
@@ -954,7 +954,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-109",
+    "id": "CH-0109",
     "title": "TON Core status: PQ keys within two weeks; contingency plan",
     "publisher": "TON Core",
     "date": "2026-12-05",
@@ -963,7 +963,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-110",
+    "id": "CH-0110",
     "title": "TON documentation: signing",
     "publisher": "TON",
     "date": "",
@@ -972,7 +972,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-111",
+    "id": "CH-0111",
     "title": "TON Core status: evaluating post-quantum algorithms",
     "publisher": "TON Core",
     "date": "2026-12-03",
@@ -981,7 +981,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-112",
+    "id": "CH-0112",
     "title": "FINMA Guidance 05/2026: quantum computing",
     "publisher": "FINMA",
     "date": "2026-07-09",
@@ -990,7 +990,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-113",
+    "id": "CH-0113",
     "title": "Circle's Preparations for the Post-Quantum Era",
     "publisher": "Circle",
     "date": "2026-12-04",
@@ -999,7 +999,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-114",
+    "id": "CH-0114",
     "title": "Sui mainnet-v1.85.3 release notes (protocol version 145)",
     "publisher": "Mysten Labs",
     "date": "2026-12-07",
@@ -1008,7 +1008,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-115",
+    "id": "CH-0115",
     "title": "NEAR brings forward its post-quantum roadmap: hybrid consensus in Q1 2027 (on X)",
     "publisher": "NEAR Protocol (@NEARProtocol)",
     "date": "2026-12-08",
@@ -1017,7 +1017,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-116",
+    "id": "CH-0116",
     "title": "Subtensor release v488 (runtime 487/488): quantum-resistant wallets and key rotation",
     "publisher": "Subtensor repository (Bittensor)",
     "date": "2026-11-05",
@@ -1026,7 +1026,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-117",
+    "id": "CH-0117",
     "title": "Post-quantum signatures for Aptos accounts live on devnet and headed for governance (on X)",
     "publisher": "Aptos (@Aptos)",
     "date": "2026-12-08",
@@ -1035,7 +1035,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-118",
+    "id": "CH-0118",
     "title": "CHIP-2026-06: Post-Quantum and Hybrid Signatures (v0.2, draft)",
     "publisher": "CHIP owners (mainnet_pat, bitcoincashautist)",
     "date": "2026-12-04",
@@ -1044,7 +1044,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-119",
+    "id": "CH-0119",
     "title": "The Post-Quantum Clock and Midnight's Path",
     "publisher": "Midnight",
     "date": "2026-12-04",
@@ -1053,7 +1053,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-120",
+    "id": "CH-0120",
     "title": "Stacks targets its next post-quantum upgrades for April 2027 (on X)",
     "publisher": "Stacks (@Stacks)",
     "date": "2026-12-04",
@@ -1062,7 +1062,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-121",
+    "id": "CH-0121",
     "title": "Quantum-Safe NEAR: The Roadmap to Post-Quantum Security",
     "publisher": "NEAR",
     "date": "2026-08-24",
@@ -1071,7 +1071,7 @@
     "accessed": "2026-12-10"
   },
   {
-    "id": "CH-122",
+    "id": "CH-0122",
     "title": "Post-Quantum Aztec Running Internally",
     "publisher": "Aztec",
     "date": "2026-12-07",
@@ -1080,7 +1080,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-123",
+    "id": "CH-0123",
     "title": "Roadmap to Post-Quantum Cryptography on Hedera",
     "publisher": "Hedera",
     "date": "2026-12-10",
@@ -1089,7 +1089,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-124",
+    "id": "CH-0124",
     "title": "Plume documentation: overview",
     "publisher": "Plume",
     "date": "",
@@ -1098,7 +1098,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-125",
+    "id": "CH-0125",
     "title": "Plume documentation: finality",
     "publisher": "Plume",
     "date": "",
@@ -1107,7 +1107,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-126",
+    "id": "CH-0126",
     "title": "Quantus whitepaper v0.4.1",
     "publisher": "Quantus",
     "date": "2026-09-09",
@@ -1116,7 +1116,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-127",
+    "id": "CH-0127",
     "title": "Quantus Weekly: Mainnet Is Live",
     "publisher": "Quantus",
     "date": "2026-09-16",
@@ -1125,7 +1125,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-128",
+    "id": "CH-0128",
     "title": "abec node: genesis block dated 17 Apr 2022 (chaincfg/genesis.go, commit 35799be)",
     "publisher": "Abelian Foundation",
     "date": "",
@@ -1134,7 +1134,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-129",
+    "id": "CH-0129",
     "title": "PQRingCTX: post-quantum ring confidential transaction library",
     "publisher": "Abelian Foundation",
     "date": "",
@@ -1143,7 +1143,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-130",
+    "id": "CH-0130",
     "title": "Mochimo Cryptocurrency Engine (main-net), src/wots.h",
     "publisher": "Mochimo (Adequate Systems)",
     "date": "",
@@ -1152,7 +1152,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-131",
+    "id": "CH-0131",
     "title": "New Feature in Cellframe Wallet",
     "publisher": "Cellframe",
     "date": "2025-09-18",
@@ -1161,7 +1161,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-132",
+    "id": "CH-0132",
     "title": "100 External Validators in the Backbone Mainnet",
     "publisher": "Cellframe",
     "date": "2025-05-15",
@@ -1170,7 +1170,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-133",
+    "id": "CH-0133",
     "title": "Tempo is going post-quantum in Q1 2027",
     "publisher": "Tempo",
     "date": "2026-12-03",
@@ -1179,7 +1179,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-134",
+    "id": "CH-0134",
     "title": "How SLH-DSA works: the post-quantum signature coming to Tempo (Dankrad Feist)",
     "publisher": "Tempo",
     "date": "2026-12-07",
@@ -1188,7 +1188,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-135",
+    "id": "CH-0135",
     "title": "Tempo: how SLH-DSA works (on X)",
     "publisher": "Tempo (@tempo)",
     "date": "2026-12-09",
@@ -1197,7 +1197,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-136",
+    "id": "CH-0136",
     "title": "Announcing Solana's Post-Quantum Working Group",
     "publisher": "Solana Foundation",
     "date": "2026-12-09",
@@ -1206,7 +1206,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-137",
+    "id": "CH-0137",
     "title": "Announcing Solana's Post-Quantum Working Group (on X)",
     "publisher": "Solana (@solana)",
     "date": "2026-12-09",
@@ -1215,7 +1215,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-138",
+    "id": "CH-0138",
     "title": "EIP-8530: Post-Quantum Consensus Signatures (Draft, last changed 2026-12-03)",
     "publisher": "Ethereum (Traglia, Kalinin, Wedderburn, Potuz)",
     "date": "2026-12-03",
@@ -1224,7 +1224,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-139",
+    "id": "CH-0139",
     "title": "PQAI #0: Preparing Ethereum for a post-quantum, post-AI world",
     "publisher": "Ethereum Foundation (Kev Wedderburn)",
     "date": "2026-11-23",
@@ -1233,7 +1233,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-140",
+    "id": "CH-0140",
     "title": "BIP 363: SHRINCS, a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407, open; numbered 15 Dec 2026)",
     "publisher": "conduition (SHRINCS Working Group)",
     "date": "2026-12-10",
@@ -1242,7 +1242,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-141",
+    "id": "CH-0141",
     "title": "Ethereum post-quantum: updates (dated tracker)",
     "publisher": "Ethereum Foundation",
     "date": "2026-12-10",
@@ -1251,7 +1251,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-142",
+    "id": "CH-0142",
     "title": "EIP-8483: Post-Quantum Material Registration (Draft, last changed 2026-12-10)",
     "publisher": "Ethereum (Potuz, Traglia, Hagopian)",
     "date": "2026-11-02",
@@ -1260,7 +1260,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-143",
+    "id": "CH-0143",
     "title": "EIP-8141: Frame Transaction (Draft, as of 2026-12-11)",
     "publisher": "Ethereum (Buterin, lightclient, Lange et al.)",
     "date": "2026-01-29",
@@ -1269,7 +1269,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-144",
+    "id": "CH-0144",
     "title": "EIP-8502: Dynamic individual consolidation incentive (Draft, last changed 2026-11-23)",
     "publisher": "Ethereum (Anders Elowsson)",
     "date": "2026-11-18",
@@ -1278,7 +1278,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-145",
+    "id": "CH-0145",
     "title": "Ethereum Accounts Can Be PQAI Today (Mislav Javor)",
     "publisher": "Ethlabs",
     "date": "2026-12-06",
@@ -1287,7 +1287,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-146",
+    "id": "CH-0146",
     "title": "Access keys",
     "publisher": "NEAR documentation",
     "date": "",
@@ -1296,7 +1296,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-147",
+    "id": "CH-0147",
     "title": "Cryptography",
     "publisher": "Starknet documentation",
     "date": "",
@@ -1305,7 +1305,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-148",
+    "id": "CH-0148",
     "title": "Base Transactions",
     "publisher": "Base documentation",
     "date": "",
@@ -1314,7 +1314,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-149",
+    "id": "CH-0149",
     "title": "Cryptography on Polkadot",
     "publisher": "Polkadot Wiki",
     "date": "",
@@ -1323,7 +1323,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-150",
+    "id": "CH-0150",
     "title": "BIP-341: Taproot: SegWit version 1 spending rules",
     "publisher": "Bitcoin Improvement Proposals",
     "date": "2020-01-19",
@@ -1332,7 +1332,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-151",
+    "id": "CH-0151",
     "title": "Differences between Arbitrum and Ethereum: overview",
     "publisher": "Arbitrum documentation",
     "date": "",
@@ -1341,7 +1341,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-152",
+    "id": "CH-0152",
     "title": "Bor: introduction",
     "publisher": "Polygon documentation",
     "date": "",
@@ -1350,7 +1350,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-153",
+    "id": "CH-0153",
     "title": "DefaultAccount.sol (era-contracts system contracts, commit 00da8a9): default bytecode L24-L25, ecrecover check L196-L230",
     "publisher": "Matter Labs (GitHub)",
     "date": "",
@@ -1359,7 +1359,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-154",
+    "id": "CH-0154",
     "title": "src/pubkey.h (Litecoin Core, commit 9fe73a4): secp256k1 key sizes L35-L40, DER verification and validity check L170-L198",
     "publisher": "Litecoin Project (GitHub)",
     "date": "",
@@ -1368,7 +1368,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-160",
+    "id": "CH-0160",
     "title": "Update EIP-8141: follow the leanSPHINCS of ethereum/lean-sphincs (commit 2a8d5a46)",
     "publisher": "ethereum/EIPs (GitHub)",
     "date": "2026-12-11",
@@ -1377,7 +1377,7 @@
     "accessed": "2026-12-11"
   },
   {
-    "id": "CH-161",
+    "id": "CH-0161",
     "title": "The fastest path to pqai consensus: pq-orbit",
     "publisher": "Ethlabs (Caspar Schwarz-Schilling, Francesco, Barnabé), on Ethereum Magicians",
     "date": "2026-12-10",
@@ -1386,7 +1386,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-162",
+    "id": "CH-0162",
     "title": "Road to pqai Ethereum - Day#6 (on X)",
     "publisher": "Francesco (@fradamt)",
     "date": "2026-12-10",
@@ -1395,7 +1395,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-163",
+    "id": "CH-0163",
     "title": "NU8 update",
     "publisher": "Zcash Foundation",
     "date": "2026-12-11",
@@ -1404,7 +1404,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-164",
+    "id": "CH-0164",
     "title": "ZIP 280: Deployment of the NU8 Network Upgrade (Draft)",
     "publisher": "Zcash (Jack Grigg)",
     "date": "2026-12-04",
@@ -1413,7 +1413,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-165",
+    "id": "CH-0165",
     "title": "NU8 brings the first post-quantum protections to Zcash (on Bluesky)",
     "publisher": "Zcash Foundation (zfnd.org)",
     "date": "2026-12-11",
@@ -1422,7 +1422,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-166",
+    "id": "CH-0166",
     "title": "$30 billion in quantum-vulnerable BTC moved to safer addresses since AI warning (on X)",
     "publisher": "Chainalysis (@chainalysis)",
     "date": "2026-12-11",
@@ -1431,7 +1431,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-167",
+    "id": "CH-0167",
     "title": "Aptos testnet on-chain feature flags (0x1::features::Features)",
     "publisher": "Aptos Labs",
     "date": "2026-12-12",
@@ -1440,7 +1440,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-168",
+    "id": "CH-0168",
     "title": "Aptos mainnet on-chain feature flags (0x1::features::Features)",
     "publisher": "Aptos Labs",
     "date": "2026-12-12",
@@ -1449,7 +1449,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-169",
+    "id": "CH-0169",
     "title": "New Aptos CTO sees post-quantum accounts and consensus finished in the first quarter",
     "publisher": "TheStreet (Jackson Alton Hinkle)",
     "date": "2026-12-10",
@@ -1458,7 +1458,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-170",
+    "id": "CH-0170",
     "title": "near-cli-rs v0.32.0 release notes",
     "publisher": "NEAR (near/near-cli-rs, GitHub)",
     "date": "2026-12-08",
@@ -1467,7 +1467,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-171",
+    "id": "CH-0171",
     "title": "near-api-js@7.3.0 release notes",
     "publisher": "NEAR (near/near-api-js, GitHub)",
     "date": "2026-07-30",
@@ -1476,7 +1476,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-172",
+    "id": "CH-0172",
     "title": "nearcore 2.13.0 release notes",
     "publisher": "NEAR (near/nearcore, GitHub)",
     "date": "2026-07-09",
@@ -1485,7 +1485,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-173",
+    "id": "CH-0173",
     "title": "QRL node: Transaction.py, signature check (commit 0c2b205)",
     "publisher": "The QRL Foundation (theQRL/QRL, GitHub)",
     "date": "2026-11-18",
@@ -1494,7 +1494,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-174",
+    "id": "CH-0174",
     "title": "Quantus chain runtime/src/lib.rs (commit 46d728a)",
     "publisher": "Quantus Network (GitHub)",
     "date": "2026-12-09",
@@ -1503,7 +1503,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-175",
+    "id": "CH-0175",
     "title": "Quantus chain node/src/chain-specs/mainnet.json (commit 46d728a)",
     "publisher": "Quantus Network (GitHub)",
     "date": "2026-12-09",
@@ -1512,7 +1512,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-176",
+    "id": "CH-0176",
     "title": "nearcore 2.15.0 release notes",
     "publisher": "NEAR (near/nearcore, GitHub)",
     "date": "2026-12-07",
@@ -1521,7 +1521,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-177",
+    "id": "CH-0177",
     "title": "Monad targets PQAI readiness by Q1 2027",
     "publisher": "Monad Foundation",
     "date": "2026-12-09",
@@ -1530,7 +1530,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-178",
+    "id": "CH-0178",
     "title": "Sui mainnet protocol config (GraphQL protocolConfigs, mldsa65_auth), read 9 Dec 2026",
     "publisher": "Sui",
     "date": "2026-12-09",
@@ -1539,7 +1539,7 @@
     "accessed": "2026-12-09"
   },
   {
-    "id": "CH-179",
+    "id": "CH-0179",
     "title": "Querying Data with GraphQL RPC (lists the Mainnet endpoint https://graphql.mainnet.sui.io/graphql)",
     "publisher": "Sui documentation",
     "date": "",
@@ -1548,7 +1548,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-200",
+    "id": "CH-0200",
     "title": "Accounts (authentication keys and supported schemes)",
     "publisher": "Aptos Foundation (aptos.dev)",
     "date": "",
@@ -1557,7 +1557,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-201",
+    "id": "CH-0201",
     "title": "Cryptographic Keys (signing algorithms)",
     "publisher": "XRP Ledger Foundation (xrpl.org)",
     "date": "",
@@ -1566,7 +1566,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-202",
+    "id": "CH-0202",
     "title": "zcashd src/key.cpp: CKey::Sign (commit 558f686)",
     "publisher": "Electric Coin Company (zcash/zcash, GitHub)",
     "date": "2026-07-19",
@@ -1575,7 +1575,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-203",
+    "id": "CH-0203",
     "title": "ZIP 312: FROST for Spend Authorization Multisignatures",
     "publisher": "Zcash (zips.z.cash)",
     "date": "",
@@ -1584,7 +1584,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-204",
+    "id": "CH-0204",
     "title": "MPS-0051: Post-Quantum Spending Authorization for Unshielded Outputs (commit 443d8ba)",
     "publisher": "Midnight (midnightntwrk/midnight-improvement-proposals, GitHub)",
     "date": "2026-10-16",
@@ -1593,7 +1593,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-205",
+    "id": "CH-0205",
     "title": "Understanding Accounts in Aztec (account contracts)",
     "publisher": "Aztec (docs.aztec.network)",
     "date": "",
@@ -1602,7 +1602,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-206",
+    "id": "CH-0206",
     "title": "SIP-005: Blocks and Transactions, transaction authorization (commit 14584fd)",
     "publisher": "Stacks (stacksgov/sips, GitHub)",
     "date": "",
@@ -1611,7 +1611,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-207",
+    "id": "CH-0207",
     "title": "Dogecoin Core src/key.cpp: CKey::Sign (commit 138f7a8)",
     "publisher": "Dogecoin Core (dogecoin/dogecoin, GitHub)",
     "date": "2026-11-30",
@@ -1620,7 +1620,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-208",
+    "id": "CH-0208",
     "title": "IC interface specification: Signatures",
     "publisher": "DFINITY (docs.internetcomputer.org)",
     "date": "",
@@ -1629,7 +1629,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-209",
+    "id": "CH-0209",
     "title": "IC interface specification: Certification, BLS signature verification (dfinity/portal at fe646b2, repository archived)",
     "publisher": "DFINITY (dfinity/portal, GitHub)",
     "date": "2026-05-12",
@@ -1638,7 +1638,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-210",
+    "id": "CH-0210",
     "title": "Tempo Transaction specification: signature types",
     "publisher": "Tempo (tempo.com/developers)",
     "date": "",
@@ -1647,7 +1647,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-230",
+    "id": "CH-0230",
     "title": "ERC-8499: Hash-Based Key Derivation from BIP-39 (Draft, created 2026-11-13)",
     "publisher": "Ethereum (Johann Barbie)",
     "date": "2026-11-13",
@@ -1656,7 +1656,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-231",
+    "id": "CH-0231",
     "title": "ERC-8517: Post-Quantum Validator Seed Derivation (Draft, created 2026-11-24)",
     "publisher": "Ethereum (Manu Nalepa)",
     "date": "2026-11-24",
@@ -1665,7 +1665,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-232",
+    "id": "CH-0232",
     "title": "ERC-8519: Post-Quantum Validator and Builder Keystore (Draft, created 2026-11-25)",
     "publisher": "Ethereum (Manu Nalepa)",
     "date": "2026-11-25",
@@ -1674,7 +1674,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-250",
+    "id": "CH-0250",
     "title": "Celestia's Transition to Post-Quantum Cryptography",
     "publisher": "Celestia Labs (Preston Evans)",
     "date": "2026-12-04",
@@ -1683,7 +1683,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-251",
+    "id": "CH-0251",
     "title": "Celestia node key (cel-key example: a secp256k1 account key)",
     "publisher": "Celestia",
     "date": "",
@@ -1692,7 +1692,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-252",
+    "id": "CH-0252",
     "title": "Celestia mainnet consensus parameters (validator pub_key_types), read 2026-12-12",
     "publisher": "PublicNode (Allnodes) REST endpoint for Celestia",
     "date": "2026-12-12",
@@ -1701,7 +1701,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-253",
+    "id": "CH-0253",
     "title": "Quantum-resistant infrastructure is officially coming to $INJ (on X)",
     "publisher": "Injective (@injective)",
     "date": "2026-12-03",
@@ -1710,7 +1710,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-254",
+    "id": "CH-0254",
     "title": "Official statement from Injective on the post-quantum transition (X article)",
     "publisher": "Injective (@injective)",
     "date": "2026-12-04",
@@ -1719,7 +1719,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-255",
+    "id": "CH-0255",
     "title": "Injective: developing quantum-resistant signature scheme based on ML-DSA-65 (report of the official X statement)",
     "publisher": "PANews",
     "date": "2026-12-04",
@@ -1728,7 +1728,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-256",
+    "id": "CH-0256",
     "title": "Accounts (Injective addresses and public keys)",
     "publisher": "Injective",
     "date": "2026-11-19",
@@ -1737,7 +1737,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-257",
+    "id": "CH-0257",
     "title": "The differences between Ethereum and Linea",
     "publisher": "Linea",
     "date": "2026-12-08",
@@ -1746,7 +1746,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-258",
+    "id": "CH-0258",
     "title": "EIP-7702 support on Linea",
     "publisher": "Linea",
     "date": "",
@@ -1755,7 +1755,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-259",
+    "id": "CH-0259",
     "title": "Key management (Lineth signer roles and custody)",
     "publisher": "Lineth (Consensys)",
     "date": "",
@@ -1764,7 +1764,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-260",
+    "id": "CH-0260",
     "title": "Multi-validator consensus (Maru, QBFT)",
     "publisher": "Lineth (Consensys)",
     "date": "",
@@ -1773,7 +1773,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-261",
+    "id": "CH-0261",
     "title": "Transaction finality on Linea",
     "publisher": "Linea",
     "date": "",
@@ -1782,7 +1782,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-280",
+    "id": "CH-0280",
     "title": "Ink documentation home (index.mdx): an Ethereum OP Stack layer 2",
     "publisher": "Ink (inkonchain/docs, GitHub)",
     "date": "2026-12-04",
@@ -1791,7 +1791,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-281",
+    "id": "CH-0281",
     "title": "The Superchain (the-superchain.mdx): Ink is an OP Chain in the Superchain",
     "publisher": "Ink (inkonchain/docs, GitHub)",
     "date": "2026-12-04",
@@ -1800,7 +1800,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-282",
+    "id": "CH-0282",
     "title": "RPC: subblocks and pre-confirmations (rpc.mdx)",
     "publisher": "Ink (inkonchain/docs, GitHub)",
     "date": "2026-12-04",
@@ -1809,7 +1809,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-283",
+    "id": "CH-0283",
     "title": "Contracts: L1 contracts on Ethereum mainnet (contracts.mdx)",
     "publisher": "Ink (inkonchain/docs, GitHub)",
     "date": "2026-12-04",
@@ -1818,7 +1818,7 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-284",
+    "id": "CH-0284",
     "title": "ZIP 212: Allow Recipient to Derive Ephemeral Secret from Note Plaintext",
     "publisher": "Zcash (zips.z.cash)",
     "date": "2019-03-31",
@@ -1827,7 +1827,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-285",
+    "id": "CH-0285",
     "title": "src/crypto/crypto.cpp: generate_key_derivation (commit a1948d9)",
     "publisher": "Monero Project (monero-project/monero, GitHub)",
     "date": "2026-12-12",
@@ -1836,7 +1836,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-286",
+    "id": "CH-0286",
     "title": "src/ringct/rctOps.cpp: ecdhEncode (commit a1948d9)",
     "publisher": "Monero Project (monero-project/monero, GitHub)",
     "date": "2026-12-12",
@@ -1845,7 +1845,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-287",
+    "id": "CH-0287",
     "title": "Carrot: addressing protocol for Monero's FCMP++ upgrade (carrot.md, commit c4c30e8)",
     "publisher": "jeffro256 (jeffro256/carrot, GitHub)",
     "date": "2026-12-02",
@@ -1854,7 +1854,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-288",
+    "id": "CH-0288",
     "title": "Jamtis (jamtis-pq.md)",
     "publisher": "tevador (GitHub gist)",
     "date": "2026-06-07",
@@ -1863,7 +1863,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-289",
+    "id": "CH-0289",
     "title": "Fully post-quantum Monero (research-lab issue #167)",
     "publisher": "Monero Research Lab (tevador, GitHub)",
     "date": "2026-12-05",
@@ -1872,7 +1872,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-290",
+    "id": "CH-0290",
     "title": "crates/sui-keys/src/key_derive.rs: derivation paths (commit f8cbed2)",
     "publisher": "Mysten Labs (MystenLabs/sui, GitHub)",
     "date": "2026-12-12",
@@ -1881,7 +1881,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-291",
+    "id": "CH-0291",
     "title": "ZIP 333: Post-Quantum Transparent Key and Address Derivation (Draft)",
     "publisher": "Zcash (zips.z.cash)",
     "date": "2026-12-06",
@@ -1890,7 +1890,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-292",
+    "id": "CH-0292",
     "title": "PQRingCT library: commit of 17 Apr 2022",
     "publisher": "Abelian Foundation",
     "date": "2022-04-17",
@@ -1899,7 +1899,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-293",
+    "id": "CH-0293",
     "title": "PQRingCTX README: created from PQRingCT v0.11.11",
     "publisher": "Abelian Foundation",
     "date": "",
@@ -1908,7 +1908,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-294",
+    "id": "CH-0294",
     "title": "PQRingCTX library: first commit",
     "publisher": "Abelian Foundation",
     "date": "2023-11-17",
@@ -1917,7 +1917,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-295",
+    "id": "CH-0295",
     "title": "PQRingCTX: TransferTxMLPVerify, ring and pseudonym inputs (mlptransaction.go)",
     "publisher": "Abelian Foundation",
     "date": "",
@@ -1926,7 +1926,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-296",
+    "id": "CH-0296",
     "title": "PQRingCTX: public parameters, KEM set to liboqs Kyber768 (param.go)",
     "publisher": "Abelian Foundation",
     "date": "",
@@ -1935,7 +1935,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-297",
+    "id": "CH-0297",
     "title": "abec node: go.mod requires pqringct and pqringctx (commit 35799be)",
     "publisher": "Abelian Foundation",
     "date": "",
@@ -1944,7 +1944,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-298",
+    "id": "CH-0298",
     "title": "AIP-137 at commit 1b07e99: signature size and feature flag",
     "publisher": "Aptos Foundation",
     "date": "",
@@ -1953,7 +1953,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-299",
+    "id": "CH-0299",
     "title": "AIP-55: address and authentication key derivation",
     "publisher": "Aptos Foundation",
     "date": "",
@@ -1962,7 +1962,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-300",
+    "id": "CH-0300",
     "title": "Aptos mainnet proposal v1.41.0: gas schedule adds txn.slh_dsa_sha2_128s.base",
     "publisher": "Aptos Foundation",
     "date": "2026-02-20",
@@ -1971,7 +1971,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-301",
+    "id": "CH-0301",
     "title": "Aptos mainnet proposals, all sources up to 1 Dec 2026",
     "publisher": "Aptos Foundation",
     "date": "2026-12-01",
@@ -1980,7 +1980,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-500",
+    "id": "CH-0500",
     "title": "crypto/txscript/src/opcodes/mod.rs: signature opcodes (rusty-kaspa)",
     "publisher": "Kaspa (GitHub)",
     "date": "",
@@ -1989,7 +1989,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-501",
+    "id": "CH-0501",
     "title": "Kaspa One-Time Signature Chain (KOC): README",
     "publisher": "Michael Sutton, rusty-kaspa core developer (GitHub)",
     "date": "",
@@ -1998,7 +1998,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-502",
+    "id": "CH-0502",
     "title": "KIP-16: ZK verification opcode",
     "publisher": "Kaspa Improvement Proposals (GitHub)",
     "date": "",
@@ -2007,7 +2007,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-503",
+    "id": "CH-0503",
     "title": "crates/iota-types/src/signature.rs: UserSignature variants",
     "publisher": "IOTA Foundation (GitHub)",
     "date": "",
@@ -2016,7 +2016,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-504",
+    "id": "CH-0504",
     "title": "crates/iota-types/src/crypto.rs: authority (validator) key and signature types",
     "publisher": "IOTA Foundation (GitHub)",
     "date": "",
@@ -2025,7 +2025,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-505",
+    "id": "CH-0505",
     "title": "Authenticate an Account with a Public Key (account abstraction docs, source)",
     "publisher": "IOTA documentation (GitHub)",
     "date": "",
@@ -2034,7 +2034,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-506",
+    "id": "CH-0506",
     "title": "Native post-quantum signature verification in the Move framework (ML-DSA-65, SLH-DSA-SHA2-128s), issue #14027, with an IOTA member's reply of 11 Dec 2026",
     "publisher": "iotaledger/iota (GitHub)",
     "date": "2026-12-10",
@@ -2043,7 +2043,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-507",
+    "id": "CH-0507",
     "title": "IOTA Identity: Post-Quantum Cryptography (docs source)",
     "publisher": "IOTA documentation (GitHub)",
     "date": "",
@@ -2052,7 +2052,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-508",
+    "id": "CH-0508",
     "title": "ECIP-1122 (draft pull request #557): Quantum-resistance for Ethereum Classic: ML-DSA verification precompile",
     "publisher": "ethereumclassic/ECIPs (GitHub)",
     "date": "2026-01-26",
@@ -2061,7 +2061,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-509",
+    "id": "CH-0509",
     "title": "ECIP drafts (pull request #592): A post-quantum path for ETC",
     "publisher": "ethereumclassic/ECIPs (GitHub)",
     "date": "2026-12-03",
@@ -2070,7 +2070,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-510",
+    "id": "CH-0510",
     "title": "lib/sigs: signature types (secp256k1, BLS, delegated) in Lotus",
     "publisher": "Filecoin Project (GitHub)",
     "date": "",
@@ -2079,7 +2079,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-511",
+    "id": "CH-0511",
     "title": "FIP-0086: Fast Finality in Filecoin (F3)",
     "publisher": "Filecoin Improvement Proposals (GitHub)",
     "date": "",
@@ -2088,7 +2088,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-512",
+    "id": "CH-0512",
     "title": "Keeping the Sei Network safe from quantum computers",
     "publisher": "Sei Labs",
     "date": "2026-07-28",
@@ -2097,7 +2097,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-513",
+    "id": "CH-0513",
     "title": "SIP-5: Post-Quantum Authorization for EVM Accounts (Draft)",
     "publisher": "Sei Improvement Proposals (GitHub)",
     "date": "2026-07-27",
@@ -2106,7 +2106,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-514",
+    "id": "CH-0514",
     "title": "SIP-5: scope (consensus keys out of scope)",
     "publisher": "Sei Improvement Proposals (GitHub)",
     "date": "2026-07-27",
@@ -2115,7 +2115,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-515",
+    "id": "CH-0515",
     "title": "sei-tendermint/privval/file.go: validator key generation",
     "publisher": "Sei Labs (GitHub)",
     "date": "",
@@ -2124,7 +2124,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-516",
+    "id": "CH-0516",
     "title": "Sonic's Post-Quantum Roadmap: What Changes and When",
     "publisher": "Sonic Labs",
     "date": "2026-12-10",
@@ -2133,7 +2133,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-517",
+    "id": "CH-0517",
     "title": "Sonic's Road to Quantum Resistance",
     "publisher": "Sonic Labs",
     "date": "2026-04-20",
@@ -2142,7 +2142,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-518",
+    "id": "CH-0518",
     "title": "inter/validatorpk/pubkey.go: validator public key types",
     "publisher": "Sonic Labs (GitHub)",
     "date": "",
@@ -2151,7 +2151,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-519",
+    "id": "CH-0519",
     "title": "Making MultiversX Quantum-Proof (discussion draft and prototype checkpoint, 27 Oct 2026; says it is not an official MultiversX publication)",
     "publisher": "multiversx.com",
     "date": "2026-10-27",
@@ -2160,7 +2160,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-520",
+    "id": "CH-0520",
     "title": "Signing transactions (docs source)",
     "publisher": "MultiversX documentation (GitHub)",
     "date": "",
@@ -2169,7 +2169,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-521",
+    "id": "CH-0521",
     "title": "Multikey nodes: validator BLS keys (docs source)",
     "publisher": "MultiversX documentation (GitHub)",
     "date": "",
@@ -2178,7 +2178,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-522",
+    "id": "CH-0522",
     "title": "Set up a node",
     "publisher": "Ronin documentation",
     "date": "",
@@ -2187,7 +2187,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-523",
+    "id": "CH-0523",
     "title": "x/e2ee/README.md: end-to-end encrypted messaging module",
     "publisher": "Cronos (GitHub)",
     "date": "",
@@ -2196,7 +2196,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-524",
+    "id": "CH-0524",
     "title": "go.mod: dependencies (filippo.io/age) and forks",
     "publisher": "Cronos (GitHub)",
     "date": "",
@@ -2205,7 +2205,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-525",
+    "id": "CH-0525",
     "title": "cmd/cronosd/cmd/root.go: keyring with EthSecp256k1",
     "publisher": "Cronos (GitHub)",
     "date": "",
@@ -2214,7 +2214,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-526",
+    "id": "CH-0526",
     "title": "How Kaia Becomes Post-Quantum Ready by Q1 2027",
     "publisher": "Kaia (Kaia Blog)",
     "date": "2026-12-10",
@@ -2223,7 +2223,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-527",
+    "id": "CH-0527",
     "title": "blockchain/types/accountkey/account_key.go: account key types",
     "publisher": "Kaia (GitHub)",
     "date": "",
@@ -2232,7 +2232,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-528",
+    "id": "CH-0528",
     "title": "Whitepapers: A hybrid post-quantum digital signature scheme for the EVM (5 Jul 2022)",
     "publisher": "Flare Developer Hub",
     "date": "2022-07-05",
@@ -2241,7 +2241,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-529",
+    "id": "CH-0529",
     "title": "go-flare README",
     "publisher": "Flare (GitHub)",
     "date": "",
@@ -2250,7 +2250,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-530",
+    "id": "CH-0530",
     "title": "avalanchego/vms/secp256k1fx/credential.go: secp256k1 credentials",
     "publisher": "Flare (GitHub)",
     "date": "",
@@ -2259,7 +2259,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-531",
+    "id": "CH-0531",
     "title": "avalanchego/utils/crypto/bls/public.go: BLS public keys (blst)",
     "publisher": "Flare (GitHub)",
     "date": "",
@@ -2268,7 +2268,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-532",
+    "id": "CH-0532",
     "title": "x/evm/ante/preprocess.go: recovering the sender of an EVM transaction",
     "publisher": "Sei Labs (GitHub)",
     "date": "",
@@ -2277,7 +2277,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-533",
+    "id": "CH-0533",
     "title": "ECIP-1035: Ethereum Classic Privacy Enhanced Stealth Address Schema (definitions)",
     "publisher": "Ethereum Classic Improvement Proposals (GitHub)",
     "date": "",
@@ -2286,7 +2286,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-534",
+    "id": "CH-0534",
     "title": "avalanchego/staking/tls.go: new staking certificates use ECDSA P-256",
     "publisher": "Flare (GitHub)",
     "date": "",
@@ -2295,7 +2295,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-535",
+    "id": "CH-0535",
     "title": "avalanchego/staking/verify.go: staking signatures checked with RSA or ECDSA",
     "publisher": "Flare (GitHub)",
     "date": "",
@@ -2304,7 +2304,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-536",
+    "id": "CH-0536",
     "title": "x/e2ee/types/msg.go: registered keys must be age X25519 recipients",
     "publisher": "Cronos (GitHub)",
     "date": "",
@@ -2313,7 +2313,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-537",
+    "id": "CH-0537",
     "title": "app/proposal.go: the block list is decrypted with the node's age identity",
     "publisher": "Cronos (GitHub)",
     "date": "",
@@ -2322,7 +2322,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-600",
+    "id": "CH-0600",
     "title": "Mantle V2 README: an OP Stack adaptation with EigenDA and MNT gas",
     "publisher": "Mantle (mantle-xyz/mantle-v2, GitHub)",
     "date": "2026-12-09",
@@ -2331,7 +2331,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-601",
+    "id": "CH-0601",
     "title": "op-service AWS KMS signer: signs with a secp256k1 key and refuses any other key spec",
     "publisher": "Mantle (mantle-xyz/mantle-v2, GitHub)",
     "date": "2026-12-09",
@@ -2340,7 +2340,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-602",
+    "id": "CH-0602",
     "title": "op-service AWS KMS signer: key spec must be ECC_SECG_P256K1",
     "publisher": "Mantle (mantle-xyz/mantle-v2, GitHub)",
     "date": "2026-12-09",
@@ -2349,7 +2349,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-603",
+    "id": "CH-0603",
     "title": "Mantle unveils post-quantum security roadmap in four phases (report, no link to Mantle's announcement)",
     "publisher": "KuCoin Blog",
     "date": "2026-12-09",
@@ -2358,7 +2358,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-604",
+    "id": "CH-0604",
     "title": "World Chain README: built on the OP Stack and powered by reth",
     "publisher": "World (worldcoin/world-chain, GitHub)",
     "date": "2026-12-08",
@@ -2367,7 +2367,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-605",
+    "id": "CH-0605",
     "title": "Distribution build: post-quantum release signature (ML-DSA-65 over the release checksums, AWS KMS key)",
     "publisher": "World (worldcoin/world-chain, GitHub)",
     "date": "2026-12-08",
@@ -2376,7 +2376,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-606",
+    "id": "CH-0606",
     "title": "Proof signing boundaries: the Nitro proof-result key is an ephemeral secp256k1 key; proposer, challenger and defender L1 wallets; backends to be checked per network",
     "publisher": "World (worldcoin/world-chain, GitHub)",
     "date": "2026-12-08",
@@ -2385,7 +2385,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-607",
+    "id": "CH-0607",
     "title": "Euclid upgrade: OpenVM prover; the L2 block signer read from a system config contract on L1; EIP-7702 and RIP-7212",
     "publisher": "Scroll (scroll-tech/scroll-documentation, GitHub)",
     "date": "2026-06-09",
@@ -2394,7 +2394,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-608",
+    "id": "CH-0608",
     "title": "Rollup process: the validity proof is sent to the PLONK Solidity verifier",
     "publisher": "Scroll (scroll-tech/scroll-documentation, GitHub)",
     "date": "2026-06-09",
@@ -2403,7 +2403,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-609",
+    "id": "CH-0609",
     "title": "Unichain overview: an OP Stack L2 in the Superchain, Stage 1 with permissionless fault proofs",
     "publisher": "Uniswap (Uniswap/docs, GitHub)",
     "date": "2026-11-18",
@@ -2412,7 +2412,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-610",
+    "id": "CH-0610",
     "title": "Unichain contract addresses: L1 contracts on Ethereum (OptimismPortal, DisputeGameFactory, ProxyAdmin, SuperchainConfig …)",
     "publisher": "Uniswap (Uniswap/docs, GitHub)",
     "date": "2026-11-18",
@@ -2421,7 +2421,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-611",
+    "id": "CH-0611",
     "title": "Unichain contracts README: the fee distribution system",
     "publisher": "Uniswap (Uniswap/unichain-contracts, GitHub)",
     "date": "2026-03-23",
@@ -2430,7 +2430,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-612",
+    "id": "CH-0612",
     "title": "Consensus: PlasmaBFT, a pipelined Rust implementation of Fast HotStuff; QCs carry aggregated validator signatures",
     "publisher": "Plasma documentation",
     "date": "",
@@ -2439,7 +2439,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-613",
+    "id": "CH-0613",
     "title": "System overview: a Reth-based EVM execution client",
     "publisher": "Plasma documentation",
     "date": "",
@@ -2448,7 +2448,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-614",
+    "id": "CH-0614",
     "title": "Consensus: StableBFT, a customized PoS protocol built on CometBFT",
     "publisher": "Stable documentation",
     "date": "",
@@ -2457,7 +2457,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-615",
+    "id": "CH-0615",
     "title": "Accounts on Stable: a standard Ethereum EOA with optional EIP-7702 delegation",
     "publisher": "Stable documentation",
     "date": "",
@@ -2466,7 +2466,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-616",
+    "id": "CH-0616",
     "title": "Provenance go.mod: CometBFT v0.38.26 and Cosmos SDK v0.53",
     "publisher": "Provenance (provenance-io/provenance, GitHub)",
     "date": "2026-12-08",
@@ -2475,7 +2475,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-617",
+    "id": "CH-0617",
     "title": "Provenance go.mod: Cosmos SDK replaced by the fork provenance-io/cosmos-sdk v0.53.9-pio-1",
     "publisher": "Provenance (provenance-io/provenance, GitHub)",
     "date": "2026-12-08",
@@ -2484,7 +2484,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-618",
+    "id": "CH-0618",
     "title": "Consensus-key rotation upgrade: ed25519 validator keys, mainnet entries still placeholders",
     "publisher": "Provenance (provenance-io/provenance, GitHub)",
     "date": "2026-12-08",
@@ -2493,7 +2493,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-619",
+    "id": "CH-0619",
     "title": "Figure and Provenance publish post-quantum migration plan for layer 1 network (report)",
     "publisher": "Crypto Briefing",
     "date": "2026-12-09",
@@ -2502,7 +2502,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-620",
+    "id": "CH-0620",
     "title": "XDPoS v2: the block's validator signature recovered with secp256k1 Ecrecover",
     "publisher": "XDC Network (XinFinOrg/XDPoSChain, GitHub)",
     "date": "2026-11-28",
@@ -2511,7 +2511,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-621",
+    "id": "CH-0621",
     "title": "XDPoS v2: vote and timeout signatures checked against the masternode list with Ecrecover",
     "publisher": "XDC Network (XinFinOrg/XDPoSChain, GitHub)",
     "date": "2026-11-28",
@@ -2520,7 +2520,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-622",
+    "id": "CH-0622",
     "title": "poc_falcon branch history: Falcon dependency, sign and verify blocks, verify vote, QC and timeout with Falcon, benchmarks (Jun-Aug 2025)",
     "publisher": "XDC Network (XinFinOrg/XDPoSChain, GitHub)",
     "date": "2025-08-09",
@@ -2529,7 +2529,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-623",
+    "id": "CH-0623",
     "title": "MANTRA go.mod: Cosmos SDK replaced by MANTRA-Chain/cosmos-sdk v0.53.9-v8-mantra-1",
     "publisher": "MANTRA (MANTRA-Chain/mantrachain, GitHub)",
     "date": "2026-12-07",
@@ -2538,7 +2538,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-624",
+    "id": "CH-0624",
     "title": "MANTRA go.mod: CometBFT v0.38.27",
     "publisher": "MANTRA (MANTRA-Chain/mantrachain, GitHub)",
     "date": "2026-12-07",
@@ -2547,7 +2547,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-625",
+    "id": "CH-0625",
     "title": "mantrachaind root command: keyring with the EthSecp256k1 option",
     "publisher": "MANTRA (MANTRA-Chain/mantrachain, GitHub)",
     "date": "2026-12-07",
@@ -2556,7 +2556,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-626",
+    "id": "CH-0626",
     "title": "Transaction origin and fee delegator recovered from 65-byte secp256k1 signatures",
     "publisher": "VeChain (vechain/thor, GitHub)",
     "date": "2026-11-11",
@@ -2565,7 +2565,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-627",
+    "id": "CH-0627",
     "title": "Block header: the signer recovered from the block signature",
     "publisher": "VeChain (vechain/thor, GitHub)",
     "date": "2026-11-11",
@@ -2574,7 +2574,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-628",
+    "id": "CH-0628",
     "title": "VRF: ECVRF over secp256k1 with SHA-256",
     "publisher": "VeChain (vechain/thor, GitHub)",
     "date": "2026-11-11",
@@ -2583,7 +2583,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-629",
+    "id": "CH-0629",
     "title": "Fork config: the Hayabusa transition from proof-of-authority to proof-of-stake",
     "publisher": "VeChain (vechain/thor, GitHub)",
     "date": "2026-11-11",
@@ -2592,7 +2592,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-630",
+    "id": "CH-0630",
     "title": "Version notes, v0.14.1: compiled class hashes computed with Blake2s instead of Poseidon",
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
@@ -2601,7 +2601,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-631",
+    "id": "CH-0631",
     "title": "State: the state commitment's Merkle-Patricia tries use the Pedersen hash",
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
@@ -2610,7 +2610,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-632",
+    "id": "CH-0632",
     "title": "Version notes: secp256k1 and secp256r1 syscalls (secp256r1 since v0.12.3)",
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
@@ -2619,7 +2619,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-633",
+    "id": "CH-0633",
     "title": "Accounts: limits on __validate__ (1,000,000 Cairo steps, 100,000,000 gas, no external calls)",
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
@@ -2628,7 +2628,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-634",
+    "id": "CH-0634",
     "title": "SNIP-32 (Draft): expose the Keccak-f[1600] permutation as a syscall, for SHAKE and post-quantum signatures",
     "publisher": "Starknet (starknet-io/SNIPs, GitHub)",
     "date": "2025-07-13",
@@ -2637,7 +2637,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-635",
+    "id": "CH-0635",
     "title": "Starknet Improvement Proposals (all SNIPs at 1789f44)",
     "publisher": "Starknet (starknet-io/SNIPs, GitHub)",
     "date": "2026-05-19",
@@ -2646,7 +2646,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-636",
+    "id": "CH-0636",
     "title": "Protocol introduction: native account abstraction allows multisig, session keys or passkeys",
     "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
     "date": "2026-11-26",
@@ -2655,7 +2655,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-637",
+    "id": "CH-0637",
     "title": "Accounts and state: the same two account types as Ethereum (externally-owned and contract accounts)",
     "publisher": "Scroll (scroll-tech/scroll-documentation, GitHub)",
     "date": "2026-06-09",
@@ -2664,7 +2664,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-638",
+    "id": "CH-0638",
     "title": "core/types/transaction_signing.go: Sender recovers the address from a secp256k1 signature",
     "publisher": "XDC Network (XDPoSChain, GitHub)",
     "date": "",
@@ -2673,7 +2673,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-639",
+    "id": "CH-0639",
     "title": "Mantle core component versions (VERSION.md): op-succinct among the core components",
     "publisher": "Mantle (mantle-v2, GitHub)",
     "date": "",
@@ -2682,7 +2682,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-640",
+    "id": "CH-0640",
     "title": "Nitro enclave proof crate: P-384 hints for on-chain hinted ECDSA384 verification",
     "publisher": "World Chain (worldcoin/world-chain, GitHub)",
     "date": "",
@@ -2691,7 +2691,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-641",
+    "id": "CH-0641",
     "title": "Proof signing boundaries: P-384 attestation verification and the enclave's proof-result signing key",
     "publisher": "World Chain (worldcoin/world-chain, GitHub)",
     "date": "",
@@ -2700,7 +2700,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-700",
+    "id": "CH-0700",
     "title": "Arbitrum docs: Ownership structure and access control (chain owner, Upgrade Executor, Security Council)",
     "publisher": "Offchain Labs",
     "date": "2026-01-27",
@@ -2709,7 +2709,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-701",
+    "id": "CH-0701",
     "title": "Aave permissions book, Ethereum V3: pool pause and freeze held by Executor_lvl1 and the Aave Protocol Guardian",
     "publisher": "Aave DAO",
     "date": "2026-11-27",
@@ -2718,7 +2718,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-702",
+    "id": "CH-0702",
     "title": "Aave permissions book, Ethereum V3: the Aave Governance Guardian can cancel proposals and payloads",
     "publisher": "Aave DAO",
     "date": "2026-11-27",
@@ -2727,7 +2727,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-703",
+    "id": "CH-0703",
     "title": "Aave permissions book, Ethereum V3: guardian Safes and their thresholds (4/7, 5/9)",
     "publisher": "Aave DAO",
     "date": "2026-11-27",
@@ -2736,7 +2736,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-704",
+    "id": "CH-0704",
     "title": "Safe smart account: checkNSignatures (owner signatures checked with ecrecover)",
     "publisher": "Safe",
     "date": "",
@@ -2745,7 +2745,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-750",
+    "id": "CH-0750",
     "title": "Sui protocol config: protocol version 145 sets mldsa65_auth on every chain, mainnet included",
     "publisher": "Mysten Labs",
     "date": "2026-12-12",
@@ -2754,7 +2754,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-751",
+    "id": "CH-0751",
     "title": "Sui protocol config: mldsa65_auth on devnet from protocol 139",
     "publisher": "Mysten Labs",
     "date": "2026-12-12",
@@ -2763,7 +2763,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-752",
+    "id": "CH-0752",
     "title": "Sui protocol config: mldsa65_auth on testnet from protocol 143",
     "publisher": "Mysten Labs",
     "date": "2026-12-12",
@@ -2772,7 +2772,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-753",
+    "id": "CH-0753",
     "title": "Sui protocol config: protocol 147 sets validator_pq_pubkeys on devnet only and enable_mldsa65_verify off mainnet",
     "publisher": "Mysten Labs",
     "date": "2026-12-12",
@@ -2781,7 +2781,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-754",
+    "id": "CH-0754",
     "title": "Sui protocol config: tls_pq_auth and tls_pq_auth_only flags (ML-DSA-44 validator certificates), set by no protocol version",
     "publisher": "Mysten Labs",
     "date": "2026-12-12",
@@ -2790,7 +2790,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-755",
+    "id": "CH-0755",
     "title": "Sui consensus config: the block-signing protocol key is Ed25519",
     "publisher": "Mysten Labs",
     "date": "2026-12-12",
@@ -2799,7 +2799,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-756",
+    "id": "CH-0756",
     "title": "Sui checkpoints: post-quantum (ML-DSA-65) certified checkpoint summary type",
     "publisher": "Mysten Labs",
     "date": "2026-12-12",
@@ -2808,7 +2808,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-757",
+    "id": "CH-0757",
     "title": "Sui Move framework: sui::mldsa, ML-DSA-65 verification, \"only available on devnet and testnet\"",
     "publisher": "Mysten Labs",
     "date": "2026-12-12",
@@ -2817,7 +2817,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-758",
+    "id": "CH-0758",
     "title": "Sui validator TLS: X25519MLKEM768 offered first, then X25519, P-256 and P-384",
     "publisher": "Mysten Labs",
     "date": "2026-12-12",
@@ -2826,7 +2826,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-759",
+    "id": "CH-0759",
     "title": "Sui docs: ML-DSA-65 in a multisig, and an address is post-quantum only once no classical key is in its alias set",
     "publisher": "Mysten Labs",
     "date": "2026-12-10",
@@ -2835,7 +2835,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-760",
+    "id": "CH-0760",
     "title": "Sui docs: limitations of ML-DSA-65 on Sui (zkLogin, validator keys, Ledger and YubiKey)",
     "publisher": "Mysten Labs",
     "date": "2026-12-10",
@@ -2844,7 +2844,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-761",
+    "id": "CH-0761",
     "title": "Sui: Leading the way in post-quantum security (post-quantum roadmap page, copy of 2026-12-13)",
     "publisher": "Sui",
     "date": "2026-12-09",
@@ -2853,7 +2853,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-800",
+    "id": "CH-0800",
     "title": "The Labs post-quantum migration roadmap (reviewed 22 Oct 2026)",
     "publisher": "XDC Innovation Labs (xdc.network Labs library)",
     "date": "2026-10-22",
@@ -2862,7 +2862,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-801",
+    "id": "CH-0801",
     "title": "Post-quantum research: the Labs FAQ (reviewed 22 Oct 2026)",
     "publisher": "XDC Innovation Labs (xdc.network Labs library)",
     "date": "2026-10-22",
@@ -2871,7 +2871,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-802",
+    "id": "CH-0802",
     "title": "XDC-PQ-devnet README: fork ladder, ML-DSA-44 votes, timeouts, QCs and TCs from the PQ fork block (no longer public; read 13 Dec 2026)",
     "publisher": "XDC Innovation Labs (XDCIndia/XDC-PQ-devnet, GitHub)",
     "date": "2026-12-12",
@@ -2880,7 +2880,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-803",
+    "id": "CH-0803",
     "title": "XDC-PQ-devnet README: optional PQ transactions (type 0x50) and ML-DSA / SLH-DSA verify precompiles, xdc client only (no longer public; read 13 Dec 2026)",
     "publisher": "XDC Innovation Labs (XDCIndia/XDC-PQ-devnet, GitHub)",
     "date": "2026-12-12",
@@ -2889,7 +2889,7 @@
     "accessed": "2026-12-13"
   },
   {
-    "id": "CH-820",
+    "id": "CH-0820",
     "title": "Accelerating Canton Network's Post-Quantum Roadmap: ML-DSA Activation in December 2026",
     "publisher": "Canton Foundation",
     "date": "2026-12-08",
@@ -2898,7 +2898,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-821",
+    "id": "CH-0821",
     "title": "Canton 3.7.7 release notes: ML-DSA-65 generally available",
     "publisher": "Digital Asset (Canton documentation)",
     "date": "2026-12-08",
@@ -2907,7 +2907,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-822",
+    "id": "CH-0822",
     "title": "Hashcover: safeguard ECC break with minimal change",
     "publisher": "Delving Bitcoin (Hashcover authors)",
     "date": "2026-12-11",
@@ -2916,7 +2916,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-823",
+    "id": "CH-0823",
     "title": "Reply on Hashcover: the case for a P-521 option",
     "publisher": "Gregory Maxwell (Delving Bitcoin)",
     "date": "2026-12-12",
@@ -2925,7 +2925,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-824",
+    "id": "CH-0824",
     "title": "NEAR mainnet protocol version by block (EXPERIMENTAL_protocol_config): 84 at block 207,700,000, 86 at block 207,850,000, read 14 Dec 2026",
     "publisher": "NEAR (archival RPC)",
     "date": "2026-12-14",
@@ -2934,7 +2934,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-825",
+    "id": "CH-0825",
     "title": "nearcore 2.14.0 release notes",
     "publisher": "NEAR (near/nearcore, GitHub)",
     "date": "2026-10-26",
@@ -2943,7 +2943,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-826",
+    "id": "CH-0826",
     "title": "Sui Releases Post-Quantum Plans and Signature Support on Sui Mainnet",
     "publisher": "Sui Foundation",
     "date": "2026-12-09",
@@ -2952,7 +2952,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-827",
+    "id": "CH-0827",
     "title": "Subtensor PR #3220: Add quantum-resistant wallets and key rotation (ML-DSA-65, Falcon-512, Falcon-1024)",
     "publisher": "RaoFoundation subtensor (GitHub)",
     "date": "2026-10-27",
@@ -2961,7 +2961,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-828",
+    "id": "CH-0828",
     "title": "Bittensor mainnet storage AdminUtils.HashedAccountsEnabled = 0x01 (runtime 502, block 9,720,545), read 14 Dec 2026",
     "publisher": "Opentensor public RPC",
     "date": "2026-12-14",
@@ -2970,7 +2970,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-829",
+    "id": "CH-0829",
     "title": "Draft BIP: Post-Quantum Signature Commitments (libdogecoin, branch 0.1.5-dev, commit b416f55)",
     "publisher": "Dogecoin Foundation (dogecoinfoundation/libdogecoin, GitHub)",
     "date": "2026-02-18",
@@ -2979,7 +2979,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-830",
+    "id": "CH-0830",
     "title": "Cronos PR #2263: upgrade to cosmos-sdk v0.55 and add the v1.9 upgrade handler (merged 2026-12-09)",
     "publisher": "Cronos (crypto-org-chain/cronos, GitHub)",
     "date": "2026-12-09",
@@ -2988,7 +2988,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-831",
+    "id": "CH-0831",
     "title": "docs/migrations/v1.8-to-v1.9.md: ML-DSA-65 consensus keys need governance, then IBC support",
     "publisher": "Cronos (crypto-org-chain/cronos, GitHub)",
     "date": "2026-12-09",
@@ -2997,7 +2997,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-832",
+    "id": "CH-0832",
     "title": "docs/migrations/v1.8-to-v1.9.md: block size reserved for ML-DSA-65 commits",
     "publisher": "Cronos (crypto-org-chain/cronos, GitHub)",
     "date": "2026-12-09",
@@ -3006,7 +3006,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-833",
+    "id": "CH-0833",
     "title": "cmd/cronosd/cmd/root.go at the v1.9 merge: keyring with EthSecp256k1",
     "publisher": "Cronos (crypto-org-chain/cronos, GitHub)",
     "date": "2026-12-09",
@@ -3015,7 +3015,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-834",
+    "id": "CH-0834",
     "title": "Preparing Polkadot for the Post-Quantum Era",
     "publisher": "Parity Technologies",
     "date": "2026-12-09",
@@ -3024,7 +3024,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-835",
+    "id": "CH-0835",
     "title": "ethereum/lean-sphincs README: under audit, do not use in production",
     "publisher": "Ethereum Foundation (ethereum/lean-sphincs, GitHub)",
     "date": "2026-12-14",
@@ -3033,7 +3033,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-836",
+    "id": "CH-0836",
     "title": "Add EIP: Proof frames for leanSPHINCS signatures (EIP-8504, draft, pull request #12672)",
     "publisher": "ethereum/EIPs (GitHub)",
     "date": "2026-11-17",
@@ -3042,7 +3042,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-837",
+    "id": "CH-0837",
     "title": "rs-dpp key_type.rs: identity key types of protocol version 16",
     "publisher": "Dash Core Group (dashpay/platform, GitHub)",
     "date": "2026-12-14",
@@ -3051,7 +3051,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-838",
+    "id": "CH-0838",
     "title": "feat(platform)!: add ML-DSA-65 identity keys (PV16), PR #6354 (merged 2026-12-02 to v5.2-dev)",
     "publisher": "Dash Core Group (dashpay/platform, GitHub)",
     "date": "2026-12-02",
@@ -3060,7 +3060,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-839",
+    "id": "CH-0839",
     "title": "Wallet and mobile support for ML_DSA_65 identity keys, issue #6394",
     "publisher": "Dash Core Group (dashpay/platform, GitHub)",
     "date": "2026-11-30",
@@ -3069,7 +3069,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-840",
+    "id": "CH-0840",
     "title": "About Robinhood Chain",
     "publisher": "Robinhood (docs)",
     "date": "",
@@ -3078,7 +3078,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-841",
+    "id": "CH-0841",
     "title": "Connecting to Robinhood Chain",
     "publisher": "Robinhood (docs)",
     "date": "",
@@ -3087,7 +3087,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-842",
+    "id": "CH-0842",
     "title": "Aster Chain will introduce NIST-standardized post-quantum signatures for user transactions (on X)",
     "publisher": "Aster (@Aster_DEX)",
     "date": "2026-12-04",
@@ -3096,7 +3096,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-843",
+    "id": "CH-0843",
     "title": "Aster Chain overview",
     "publisher": "Aster (docs)",
     "date": "",
@@ -3105,7 +3105,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-844",
+    "id": "CH-0844",
     "title": "Bitcoin Core src/primitives/block.cpp: CBlockHeader::GetHash (commit 0e38ad2)",
     "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
     "date": "2026-11-04",
@@ -3114,7 +3114,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-845",
+    "id": "CH-0845",
     "title": "Bitcoin Core src/hash.h: HashWriter::GetHash, double SHA-256 (commit 0e38ad2)",
     "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
     "date": "2026-11-04",
@@ -3123,7 +3123,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-846",
+    "id": "CH-0846",
     "title": "Bitcoin Core src/pow.cpp: CheckProofOfWorkImpl (commit 0e38ad2)",
     "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
     "date": "2026-11-04",
@@ -3132,7 +3132,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-847",
+    "id": "CH-0847",
     "title": "Bitcoin Core src/chain.h: nChainWork, the total work of the chain up to a block (commit 0e38ad2)",
     "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
     "date": "2026-11-04",
@@ -3141,7 +3141,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-848",
+    "id": "CH-0848",
     "title": "Bitcoin Core src/node/blockstorage.cpp: CBlockIndexWorkComparator, most total work first (commit 0e38ad2)",
     "publisher": "Bitcoin Core (bitcoin/bitcoin, GitHub)",
     "date": "2026-11-04",
@@ -3150,7 +3150,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-849",
+    "id": "CH-0849",
     "title": "Q-Proof README (commit a87198d)",
     "publisher": "Q-Proof (timechainimmortality/q-proof, GitHub)",
     "date": "2026-12-13",
@@ -3159,7 +3159,7 @@
     "accessed": "2026-12-14"
   },
   {
-    "id": "CH-850",
+    "id": "CH-0850",
     "title": "Flare's path to post-quantum (14 Dec 2026)",
     "publisher": "Flare",
     "date": "2026-12-14",
@@ -3168,7 +3168,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-851",
+    "id": "CH-0851",
     "title": "Ethereum post-quantum roadmap to H1 2027 (EF post-quantum team, plan page, last updated 14 Dec 2026)",
     "publisher": "Ethereum Foundation",
     "date": "2026-12-14",
@@ -3177,7 +3177,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-852",
+    "id": "CH-0852",
     "title": "Ethereum, quantum computing and AI: FAQ (last updated 14 Dec 2026)",
     "publisher": "Ethereum Foundation",
     "date": "2026-12-14",
@@ -3186,7 +3186,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-853",
+    "id": "CH-0853",
     "title": "Post-quantum signatures went live on Sui Mainnet on Dec 9; the first ones include a 10-of-10 multisig (on X)",
     "publisher": "Sui (@SuiNetwork)",
     "date": "2026-12-14",
@@ -3195,7 +3195,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-854",
+    "id": "CH-0854",
     "title": "Suiscan Adds Support For Post-Quantum Signatures (release note of the explorer's maker)",
     "publisher": "Modo (Suiscan)",
     "date": "2026-12-10",
@@ -3204,7 +3204,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-855",
+    "id": "CH-0855",
     "title": "Sui mainnet GraphQL reads, 15 Dec 2026: transaction 5rpgafWi3uWPKu7vCyECTq8UbaGccecjcKB7XGDfivgV, account 0x557705fb57b7526efe135a22d763f3267e4d61b338e283270f5b93f5c3e2b3fd, and the 650 most recent transactions",
     "publisher": "Sui",
     "date": "2026-12-15",
@@ -3213,7 +3213,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-856",
+    "id": "CH-0856",
     "title": "Circle's Post-Quantum Readiness Targets",
     "publisher": "Circle",
     "date": "2026-12-14",
@@ -3222,7 +3222,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-857",
+    "id": "CH-0857",
     "title": "Post-quantum security",
     "publisher": "Arc Docs (Circle)",
     "date": "",
@@ -3231,7 +3231,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-858",
+    "id": "CH-0858",
     "title": "Execution layer: protocol precompiles",
     "publisher": "Arc Docs (Circle)",
     "date": "",
@@ -3240,7 +3240,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-859",
+    "id": "CH-0859",
     "title": "arc-node pq-precompile: verifySlhDsaSha2128s at 0x1800…0004 (SLH-DSA-SHA2-128s, experimental, 230,000 gas base)",
     "publisher": "Circle (GitHub)",
     "date": "2026-12-14",
@@ -3249,7 +3249,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-860",
+    "id": "CH-0860",
     "title": "Post-Quantum Update: December 14",
     "publisher": "Solana Foundation",
     "date": "2026-12-14",
@@ -3258,7 +3258,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-861",
+    "id": "CH-0861",
     "title": "Solana Post-Quantum Update: December 14 (on X)",
     "publisher": "Solana (@solana)",
     "date": "2026-12-14",
@@ -3267,7 +3267,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-862",
+    "id": "CH-0862",
     "title": "SIMD-0759: Typed Transaction Signers (pull request #759, status Idea)",
     "publisher": "solana-foundation/solana-improvement-documents (GitHub); Dean Little (Blueshift), Andrew Fitzgerald (Anza)",
     "date": "2026-12-08",
@@ -3276,7 +3276,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-863",
+    "id": "CH-0863",
     "title": "SIMD-0742: Increase TxV1 Size Limit to 8192 Bytes (Draft)",
     "publisher": "solana-foundation/solana-improvement-documents (GitHub); Andrew Fitzgerald (Anza)",
     "date": "2026-11-30",
@@ -3285,7 +3285,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-864",
+    "id": "CH-0864",
     "title": "SIMD-0714: vector intrinsics for the SVM (pull request #714, Draft)",
     "publisher": "solana-foundation/solana-improvement-documents (GitHub); authors from Jump, Blueshift, Anza and others",
     "date": "2026-10-28",
@@ -3294,7 +3294,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-865",
+    "id": "CH-0865",
     "title": "STARKraft: post-quantum zero-knowledge proof of Solana wallet ownership (devnet)",
     "publisher": "Blueshift",
     "date": "2026-12",
@@ -3303,7 +3303,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-866",
+    "id": "CH-0866",
     "title": "Introducing the Altitude Asset Defense Framework",
     "publisher": "Altitude (Squads)",
     "date": "2026-12-07",
@@ -3312,7 +3312,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-867",
+    "id": "CH-0867",
     "title": "Vector (GitHub repository, README)",
     "publisher": "Blueshift (blueshift-gg)",
     "date": "",
@@ -3321,7 +3321,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-868",
+    "id": "CH-0868",
     "title": "Circle's Post-Quantum Security Roadmap: securing blockchains, smart contracts and digital assets for the quantum era (announcement of the whitepaper)",
     "publisher": "Circle (Arc community blog)",
     "date": "2026-05-30",
@@ -3330,7 +3330,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-869",
+    "id": "CH-0869",
     "title": "Post-quantum keys on NEAR",
     "publisher": "Meteor Wallet",
     "date": "",
@@ -3339,7 +3339,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-870",
+    "id": "CH-0870",
     "title": "NEAR Rocks explorer: mainnet transaction JB8S3aNs… signed with an ML-DSA-65 key (block 213,049,830)",
     "publisher": "NEAR Rocks (FastNEAR)",
     "date": "",
@@ -3348,7 +3348,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-871",
+    "id": "CH-0871",
     "title": "Wallet crypto types",
     "publisher": "Bittensor documentation",
     "date": "",
@@ -3357,7 +3357,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-872",
+    "id": "CH-0872",
     "title": "bittensor 11.3.11 (release of the Bittensor SDK and btcli)",
     "publisher": "Python Package Index (PyPI)",
     "date": "2026-12-10",
@@ -3366,7 +3366,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-873",
+    "id": "CH-0873",
     "title": "BTCLI post-quantum wallet migration interface",
     "publisher": "Bittensor documentation",
     "date": "",
@@ -3375,7 +3375,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-874",
+    "id": "CH-0874",
     "title": "Pera Algo Wallet on the App Store: version history",
     "publisher": "Apple App Store (Pera Wallet)",
     "date": "",
@@ -3384,7 +3384,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-875",
+    "id": "CH-0875",
     "title": "Pera is now multichain: your EVM assets, Algorand assets, and post-quantum security in one wallet",
     "publisher": "Algorand Foundation (text by Pera Wallet)",
     "date": "",
@@ -3393,7 +3393,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-876",
+    "id": "CH-0876",
     "title": "Allo explorer: Algorand mainnet transaction 3V4AXXMS… signed with Falcon-1024 (block 67,904,002)",
     "publisher": "Allo",
     "date": "",
@@ -3402,7 +3402,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-877",
+    "id": "CH-0877",
     "title": "qrl-wallet release v1.9.4",
     "publisher": "The QRL Foundation (GitHub)",
     "date": "2026-12-04",
@@ -3411,7 +3411,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-878",
+    "id": "CH-0878",
     "title": "QRL Block Explorer: address page giving the signature scheme (XMSS)",
     "publisher": "The QRL Foundation",
     "date": "",
@@ -3420,7 +3420,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-879",
+    "id": "CH-0879",
     "title": "Deposit and withdrawal status (QRL, ABEL and CELL networks)",
     "publisher": "MEXC",
     "date": "",
@@ -3429,7 +3429,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-880",
+    "id": "CH-0880",
     "title": "Quantus desktop wallet release desktop-v0.1.0+3",
     "publisher": "Quantus Network (GitHub)",
     "date": "2026-12-09",
@@ -3438,7 +3438,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-881",
+    "id": "CH-0881",
     "title": "Quantus Wallet on Google Play",
     "publisher": "Google Play (Quantus Network)",
     "date": "2026-11-13",
@@ -3447,7 +3447,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-882",
+    "id": "CH-0882",
     "title": "Desktop Wallet (Pro) User Guide",
     "publisher": "Abelian Foundation",
     "date": "",
@@ -3456,7 +3456,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-883",
+    "id": "CH-0883",
     "title": "Abelian Wallet",
     "publisher": "Abelian Foundation",
     "date": "",
@@ -3465,7 +3465,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-884",
+    "id": "CH-0884",
     "title": "abelian-desktop-wallet-pro release v3.0.1",
     "publisher": "Abelian Foundation (GitHub)",
     "date": "2026-08-09",
@@ -3474,7 +3474,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-885",
+    "id": "CH-0885",
     "title": "AbelScan explorer: address details giving the account type",
     "publisher": "Abelian Foundation",
     "date": "",
@@ -3483,7 +3483,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-886",
+    "id": "CH-0886",
     "title": "Mochimo: the first post-quantum cryptocurrency (home page)",
     "publisher": "Mochimo",
     "date": "",
@@ -3492,7 +3492,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-887",
+    "id": "CH-0887",
     "title": "Mochimo Wallet on the Chrome Web Store",
     "publisher": "Chrome Web Store (Mochimo)",
     "date": "2025-11-04",
@@ -3501,7 +3501,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-888",
+    "id": "CH-0888",
     "title": "Mochiscan explorer: transaction details (block 1,199,452)",
     "publisher": "Mochiscan",
     "date": "",
@@ -3510,7 +3510,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-889",
+    "id": "CH-0889",
     "title": "Changelog (Cellframe Wallet 4.7-70)",
     "publisher": "Cellframe",
     "date": "",
@@ -3519,7 +3519,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-890",
+    "id": "CH-0890",
     "title": "CFSCAN explorer: Backbone transaction details",
     "publisher": "Cellframe (Demlabs)",
     "date": "",
@@ -3528,7 +3528,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-891",
+    "id": "CH-0891",
     "title": "Canton Network and Silence Laboratories Bring Post-Quantum MPC Custody to Institutional Digital Assets",
     "publisher": "Silence Laboratories",
     "date": "2026-12-15",
@@ -3537,7 +3537,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-892",
+    "id": "CH-0892",
     "title": "How Canton Is Preparing for a Post-Quantum Future with Silence",
     "publisher": "Silence Laboratories",
     "date": "2026-12-15",
@@ -3546,7 +3546,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-893",
+    "id": "CH-0893",
     "title": "Why 160 bits should be Ethereum's long-term security level (Ethereum Magicians)",
     "publisher": "Vitalik Buterin (vbuterin)",
     "date": "2026-12-14",
@@ -3555,7 +3555,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-894",
+    "id": "CH-0894",
     "title": "Ethereum should settle on a target security level of 160 bits (on X)",
     "publisher": "vitalik.eth (@VitalikButerin)",
     "date": "2026-12-14",
@@ -3564,7 +3564,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-895",
+    "id": "CH-0895",
     "title": "Bittensor mainnet storage HashedAccounts.MlDsaAccounts: 6 registered rotating post-quantum accounts (head block 9,730,633), read 16 Dec 2026",
     "publisher": "Opentensor public RPC",
     "date": "2026-12-16",
@@ -3573,7 +3573,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-896",
+    "id": "CH-0896",
     "title": "Bittensor mainnet block 9,699,415 (11 Dec 2026), extrinsic 12, signed by a post-quantum account, read 16 Dec 2026",
     "publisher": "Opentensor archive RPC",
     "date": "2026-12-11",
@@ -3582,7 +3582,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-897",
+    "id": "CH-0897",
     "title": "pq-keys pallet: binding algorithms P-384 rolling commitments, ML-DSA-65, SLH-DSA-SHAKE-128s and ML-DSA-44 (pallets/pq-keys/src/crypto.rs at 536013f)",
     "publisher": "Opentensor (opentensor/subtensor, GitHub)",
     "date": "",
@@ -3591,7 +3591,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-898",
+    "id": "CH-0898",
     "title": "dap-sdk at 36ae0a2: Dilithium parameter sets (sig_dilithium/dilithium_params.c), mode names DILITHIUM_TOY to DILITHIUM_MAX_SECURITY (dap_enc_dilithium.h) and the MAX_SPEED default (dap_enc_dilithium.c)",
     "publisher": "Demlabs (demlabs-cellframe/dap-sdk, GitHub)",
     "date": "2026-12-08",
@@ -3600,7 +3600,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-899",
+    "id": "CH-0899",
     "title": "XDPoSChain fork, crypto/pqsig/scheme.go at e960509: ML-DSA, SLH-DSA and round-3 Falcon verifiers (development branch, not main)",
     "publisher": "XDC Innovation Labs (XDCIndia/XDPoSChain, GitHub)",
     "date": "2026-12-14",
@@ -3609,7 +3609,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-900",
+    "id": "CH-0900",
     "title": "XDC PQ Initiative roadmap v1.0 (March 2026)",
     "publisher": "XDC Innovation Labs (xdcindia.com)",
     "date": "2026-03",
@@ -3618,7 +3618,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-901",
+    "id": "CH-0901",
     "title": "Abelian home page: \"04 · Blanc Fork, on the roadmap\"",
     "publisher": "Abelian",
     "date": "",
@@ -3627,7 +3627,7 @@
     "accessed": "2026-12-15"
   },
   {
-    "id": "CH-902",
+    "id": "CH-0902",
     "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2 (Delving Bitcoin)",
     "publisher": "Olaoluwa Osuntokun (roasbeef)",
     "date": "2026-12-16",
@@ -3636,7 +3636,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-903",
+    "id": "CH-0903",
     "title": "Accelerating the Post-Quantum Roadmap for OP Stack Chains",
     "publisher": "Optimism (Karl Floersch)",
     "date": "2026-12-16",
@@ -3645,7 +3645,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-904",
+    "id": "CH-0904",
     "title": "ML-DSA-44 and SLH-DSA-128s on the Agave post-quantum prototype cluster (on X)",
     "publisher": "Anza (@anza_xyz)",
     "date": "2026-12-16",
@@ -3654,7 +3654,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-905",
+    "id": "CH-0905",
     "title": "Public post-quantum testnet cluster coming soon (on X)",
     "publisher": "Solana Developers (@solana_devs)",
     "date": "2026-12-16",
@@ -3663,7 +3663,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "CH-906",
+    "id": "CH-0906",
     "title": "Zcash Explorer: Mainnet at block 3,685,471, past NU8's activation height of 3,685,000",
     "publisher": "zcashexplorer.app",
     "date": "2026-12-17",
@@ -3672,7 +3672,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-907",
+    "id": "CH-0907",
     "title": "aztec-packages at the 15 Dec 2026 commit: no ML-DSA, Dilithium, SLH-DSA, SPHINCS, Falcon, XMSS or lattice implementation in any source file; the only mention is a line on the documentation landing page",
     "publisher": "Aztec (GitHub)",
     "date": "2026-12-15",
@@ -3681,7 +3681,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-908",
+    "id": "CH-0908",
     "title": "AZIP-8 — Public Key hash to mitigate Harvest-Now-X-Later risks (Accepted): contract instances store the hash of each Grumpkin public key rather than the point",
     "publisher": "Aztec (governance)",
     "date": "2026-04-27",
@@ -3690,7 +3690,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-909",
+    "id": "CH-0909",
     "title": "AZIP-10 (Accepted): \"this AZIP partially undoes that mitigation for `mspk` because the use case requires the master point to be visible at signature-verification time\"",
     "publisher": "Aztec (governance)",
     "date": "2026-04-29",
@@ -3699,7 +3699,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-910",
+    "id": "CH-0910",
     "title": "Introducing the Hooke Hardfork: Testnet Changes and Post-Quantum Security",
     "publisher": "BNB Chain",
     "date": "2026-12-17",
@@ -3708,7 +3708,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-911",
+    "id": "CH-0911",
     "title": "Upcoming Hooke Upgrade of BSC (Testnet 21 Dec 2026 06:30 UTC; Mainnet targeted mid to late January 2027)",
     "publisher": "BNB Chain",
     "date": "2026-12-17",
@@ -3717,7 +3717,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-912",
+    "id": "CH-0912",
     "title": "lean-sphincs PR #90: move leanSPHINCS to 20-byte hashes with FORS 17x10 (merged 14 Dec 2026)",
     "publisher": "Ethereum (ethereum/lean-sphincs)",
     "date": "2026-12-14",
@@ -3726,7 +3726,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-913",
+    "id": "CH-0913",
     "title": "lean-xmss PR #20: parameters, 160-bit digests, v = 80, T = 160 (merged 14 Dec 2026)",
     "publisher": "Ethereum (ethereum/lean-xmss)",
     "date": "2026-12-14",
@@ -3735,7 +3735,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-914",
+    "id": "CH-0914",
     "title": "Zcash Network Upgrade 8 has successfully activated on mainnet (the project's own announcement)",
     "publisher": "Zcash (@Zcash)",
     "date": "2026-12-17",
@@ -3744,7 +3744,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-915",
+    "id": "CH-0915",
     "title": "NU8 network upgrade: mainnet height 3,685,000 on 2026-12-17, testnet 4,726,000 on 2026-12-11, and its nine included ZIPs",
     "publisher": "zipreader.org",
     "date": "2026-12-17",
@@ -3753,7 +3753,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-916",
+    "id": "CH-0916",
     "title": "Post-quantum transaction signing on mainnet moves from March to February 2027 (on X)",
     "publisher": "Anza (@anza_xyz)",
     "date": "2026-12-17",
@@ -3762,7 +3762,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "CH-917",
+    "id": "CH-0917",
     "title": "Revised Proposal: Evolving Scroll into a Privacy-Focused, Application-Specific Network for AI",
     "publisher": "Scroll DAO governance",
     "date": "2026-12-14",
@@ -3771,7 +3771,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-918",
+    "id": "CH-0918",
     "title": "Scroll - Your gateway to frontier models (scroll.io, as served)",
     "publisher": "Scroll",
     "date": "2026-12-18",
@@ -3780,7 +3780,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-919",
+    "id": "CH-0919",
     "title": "Native Quantum Resistance (What Makes CKB Unique)",
     "publisher": "Nervos CKB documentation",
     "date": "2026-11-10",
@@ -3789,7 +3789,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-920",
+    "id": "CH-0920",
     "title": "quantum-resistant-lock-script: the three implementations, parameter sets, ScaleBit audit and the mainnet and testnet deployment parameters (README)",
     "publisher": "Nervos Network",
     "date": "2026-12-15",
@@ -3798,7 +3798,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-921",
+    "id": "CH-0921",
     "title": "Mainnet deployment review guide: the code cell is locked by a 3-of-5 multisig of named community members",
     "publisher": "Nervos Network",
     "date": "2026-12-15",
@@ -3807,7 +3807,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-922",
+    "id": "CH-0922",
     "title": "Quantum Purse: a CKB quantum-safe wallet signing with FIPS 205 SPHINCS+, desktop app and demo site, audited, \"use at your own risk\" (README)",
     "publisher": "Quantum Purse",
     "date": "2026-09-27",
@@ -3816,7 +3816,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-923",
+    "id": "CH-0923",
     "title": "RFC 0024: CKB genesis script list, including the default SECP256K1/blake160 lock and its code hash",
     "publisher": "Nervos Network (CKB RFCs)",
     "date": "2020-05-21",
@@ -3825,7 +3825,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-924",
+    "id": "CH-0924",
     "title": "RFC 0010: Eaglesong, CKB's proof-of-work function",
     "publisher": "Nervos Network (CKB RFCs)",
     "date": "2019",
@@ -3834,7 +3834,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-925",
+    "id": "CH-0925",
     "title": "Pearl xmss: Go bindings for the XMSS library behind OP_CHECKXMSSSIG, 32 signatures per key, 2,340-byte signatures, stubbed out without the build tag (README)",
     "publisher": "Pearl Research Labs",
     "date": "2026-12-17",
@@ -3843,7 +3843,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-926",
+    "id": "CH-0926",
     "title": "Pearl node, txscript/standard.go: the P2MR (BIP 360) output type, witness version 2",
     "publisher": "Pearl Research Labs",
     "date": "2026-12-17",
@@ -3852,7 +3852,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-927",
+    "id": "CH-0927",
     "title": "Pearl node, txscript/opcode.go: OP_CHECKXMSSSIG (0xde), valid in tapscript context only",
     "publisher": "Pearl Research Labs",
     "date": "2026-12-17",
@@ -3861,7 +3861,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-928",
+    "id": "CH-0928",
     "title": "Pearl Taskfile.yml: pearld, prlctl and oyster are built with the xmss and zkpow tags",
     "publisher": "Pearl Research Labs",
     "date": "2026-12-17",
@@ -3870,7 +3870,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-929",
+    "id": "CH-0929",
     "title": "Pearl wallet, txauthor/author.go: a P2MR input is spent from a witness held in the script database",
     "publisher": "Pearl Research Labs",
     "date": "2026-12-17",
@@ -3879,7 +3879,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-930",
+    "id": "CH-0930",
     "title": "Pearl monorepo: proof-of-useful-work L1, node, Oyster wallet, SPV client and the xmss module (README)",
     "publisher": "Pearl Research Labs",
     "date": "2026-12-17",
@@ -3888,7 +3888,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-931",
+    "id": "CH-0931",
     "title": "skaled pull request #2574, \"Add MLDSA precompiles\": three ML-DSA precompiles gated by MlDsaPrecompilePatch, merged into develop on 16 December 2026",
     "publisher": "SKALE Network",
     "date": "2026-12-16",
@@ -3897,7 +3897,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-932",
+    "id": "CH-0932",
     "title": "skaled, docs/features/mldsa-precompiles.md: addresses, gas, and the activation patch that keeps the three addresses empty until a chain sets its timestamp",
     "publisher": "SKALE Network",
     "date": "2026-12-16",
@@ -3906,7 +3906,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-933",
+    "id": "CH-0933",
     "title": "skaled release 5.4.0-develop.0 (pre-release)",
     "publisher": "SKALE Network",
     "date": "2026-12-16",
@@ -3915,7 +3915,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-934",
+    "id": "CH-0934",
     "title": "mldsa-solidity: FIPS 204 ML-DSA-44/65/87 verification in Solidity behind IPQVerifier, ACVP-tested and unaudited (README)",
     "publisher": "SKALE Network",
     "date": "2026-10-08",
@@ -3924,7 +3924,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-935",
+    "id": "CH-0935",
     "title": "SKALE consensus specification: a block carries the proposer's ECDSA signature and a BLS supermajority threshold signature",
     "publisher": "SKALE Network",
     "date": "2026-12-15",
@@ -3933,7 +3933,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-936",
+    "id": "CH-0936",
     "title": "What is the QAN TestNet: \"the world's first quantum-resistant and Ethereum-compatible blockchain testnet\", with CRYSTALS-Dilithium in QAN XLINK",
     "publisher": "QANplatform documentation",
     "date": "2026-04-17",
@@ -3942,7 +3942,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-937",
+    "id": "CH-0937",
     "title": "QAN XLINK desktop app: a provable link between a secp256k1 key and an ML-DSA-65 key, with a cross-signature valid for 24 hours and renewed every 12",
     "publisher": "QANplatform documentation",
     "date": "2026-04-17",
@@ -3951,7 +3951,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-938",
+    "id": "CH-0938",
     "title": "QAN TestNet validation: proof of authority with dedicated validators, proof of stake \"in upcoming versions\"",
     "publisher": "QANplatform documentation",
     "date": "2026-04-17",
@@ -3960,7 +3960,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-939",
+    "id": "CH-0939",
     "title": "Gnosis Beacon Chain specifications: it follows the Ethereum proof-of-stake consensus specifications with different preset values",
     "publisher": "Gnosis Chain",
     "date": "2026-05-07",
@@ -3969,7 +3969,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-940",
+    "id": "CH-0940",
     "title": "Glamsterdam upgrade specification: it activates all EIPs also activated on Ethereum mainnet; no mainnet date set",
     "publisher": "Gnosis Chain",
     "date": "2026-05-07",
@@ -3978,7 +3978,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-941",
+    "id": "CH-0941",
     "title": "Fraxtal node, mainnet/rollup.json: an OP Stack rollup settling on Ethereum (L1 chain 1, L2 chain 252), with the OP Stack forks up to Isthmus",
     "publisher": "Frax Finance",
     "date": "2026-11-06",
@@ -3987,7 +3987,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-942",
+    "id": "CH-0942",
     "title": "Lighter's Post-Quantum Roadmap (article on X)",
     "publisher": "Lighter (@Lighter_xyz)",
     "date": "2026-12-04",
@@ -3996,7 +3996,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-943",
+    "id": "CH-0943",
     "title": "API keys: an API key is either ECgFp5 Schnorr or secp256k1 ECDSA, registered with an L1 wallet signature; the ECgFp5 Schnorr keys are to be deprecated",
     "publisher": "Lighter documentation",
     "date": "2026-12-18",
@@ -4005,7 +4005,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-944",
+    "id": "CH-0944",
     "title": "Pacific Mainnet: chain id 1672, PROS, RPC and explorer",
     "publisher": "Pharos documentation",
     "date": "2026-12-18",
@@ -4014,7 +4014,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-945",
+    "id": "CH-0945",
     "title": "Pharos node configuration: a validator node reads a domain key and a stabilizing key from its keys directory; no signature scheme is named",
     "publisher": "Pharos documentation",
     "date": "2026-12-18",
@@ -4023,7 +4023,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-946",
+    "id": "CH-0946",
     "title": "\"CONFIRMED: Celo will be PQAI ready by the end of H1 2027\" (on X)",
     "publisher": "Celo (@Celo)",
     "date": "2026-12-14",
@@ -4032,7 +4032,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-947",
+    "id": "CH-0947",
     "title": "Quantum Readiness (forum thread)",
     "publisher": "Celo Forum",
     "date": "2026-11-30",
@@ -4041,7 +4041,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-948",
+    "id": "CH-0948",
     "title": "Quantum-safe accounts on Celo: ML-DSA-65 precompile and launch partnership (grant proposal, draft)",
     "publisher": "Celo Forum",
     "date": "2026-12-14",
@@ -4050,7 +4050,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-949",
+    "id": "CH-0949",
     "title": "BeaconKit, primitives/constants/bls12_381.go: the BLS12-381 sizes its validator keys and signatures use",
     "publisher": "Berachain",
     "date": "2026-12-14",
@@ -4059,7 +4059,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-950",
+    "id": "CH-0950",
     "title": "Becoming a Validator: the CometBFT identity in priv_validator_key.json and its 48-byte compressed beacon public key",
     "publisher": "Berachain documentation",
     "date": "2026-12-18",
@@ -4068,7 +4068,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-951",
+    "id": "CH-0951",
     "title": "Pi Network white paper: the Stellar Consensus Protocol and Federated Byzantine Agreements",
     "publisher": "Pi Network",
     "date": "2026-12-18",
@@ -4077,7 +4077,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-952",
+    "id": "CH-0952",
     "title": "Pi Platform documentation: the Pi Apps SDK, authentication and payments; no description of the blockchain's signatures (README)",
     "publisher": "Pi Network",
     "date": "2026-06-28",
@@ -4086,7 +4086,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-953",
+    "id": "CH-0953",
     "title": "Pearl node, txscript/taproot.go: a Taproot spend is checked with the node's secp256k1 Schnorr package",
     "publisher": "Pearl Research Labs",
     "date": "2026-12-17",
@@ -4095,7 +4095,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-954",
+    "id": "CH-0954",
     "title": "What is Berachain?: an execution environment \"identical to the Ethereum Virtual Machine as used on Ethereum Mainnet\", run by Bera-Reth, a lightly modified fork of Reth",
     "publisher": "Berachain documentation",
     "date": "2026-12-18",
@@ -4104,7 +4104,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-955",
+    "id": "CH-0955",
     "title": "Discover Celo: \"Celo is an Ethereum Layer 2 on the OP Stack with 1-second blocks\"",
     "publisher": "Celo documentation",
     "date": "2026-12-18",
@@ -4113,7 +4113,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-956",
+    "id": "CH-0956",
     "title": "Quantum Resistant Lock Script Audit Report: the C lock reviewed 26 October to 21 November 2025, one Minor finding, acknowledged",
     "publisher": "ScaleBit (BitsLab)",
     "date": "2025-11-21",
@@ -4122,7 +4122,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-957",
+    "id": "CH-0957",
     "title": "Quantum Purse Audit Report: the wallet's JavaScript and TypeScript code reviewed 19 November to 15 December 2025, nine findings, all fixed; the key-vault package is not in scope",
     "publisher": "ScaleBit (BitsLab)",
     "date": "2025-12-15",
@@ -4131,7 +4131,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-958",
+    "id": "CH-0958",
     "title": "Mainnet deployment record: the code cell's transaction hash, data hash and type id, dated 13 January 2026",
     "publisher": "Nervos Network",
     "date": "2026-01-13",
@@ -4140,7 +4140,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-959",
+    "id": "CH-0959",
     "title": "Frequently Asked Questions: \"Is Alephium quantum resistant?\"",
     "publisher": "Alephium documentation",
     "date": "2023-05-10",
@@ -4149,7 +4149,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-960",
+    "id": "CH-0960",
     "title": "PublicKeyLike.scala: the one-byte public-key type registry for P2PK addresses, and the error for any unregistered tag",
     "publisher": "Alephium",
     "date": "2026-12-10",
@@ -4158,7 +4158,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-961",
+    "id": "CH-0961",
     "title": "BlockHeader.scala: the block header's fields, and the proof-of-work hash that stands in for a signature",
     "publisher": "Alephium",
     "date": "2026-12-10",
@@ -4167,7 +4167,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-962",
+    "id": "CH-0962",
     "title": "LockupScript.scala and UnlockScript.scala: P2PKH and P2MPKH commit to key hashes and reveal at spend, while P2PK carries the public key itself",
     "publisher": "Alephium",
     "date": "2026-12-10",
@@ -4176,7 +4176,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-963",
+    "id": "CH-0963",
     "title": "The Danube upgrade: groupless addresses and native passkey authentication through a new address type",
     "publisher": "Alephium",
     "date": "2026-12-10",
@@ -4185,7 +4185,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-981",
+    "id": "CH-0981",
     "title": "Provenance Blockchain: Post-Quantum Migration Plan (whitepaper)",
     "publisher": "Provenance Blockchain and Figure",
     "date": "2026-12-09",
@@ -4194,7 +4194,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-982",
+    "id": "CH-0982",
     "title": "Moving Dash to PQAI cryptography",
     "publisher": "Dash Core Group (dash.org blog)",
     "date": "2026-12-05",
@@ -4203,7 +4203,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-983",
+    "id": "CH-0983",
     "title": "DIP: Post-Quantum Masternode Keys and Predefined Withdrawal Address (pull request #200, draft)",
     "publisher": "dashpay/dips (GitHub)",
     "date": "2026-12-06",
@@ -4212,7 +4212,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-984",
+    "id": "CH-0984",
     "title": "DIP: Post-Quantum Outputs (pull request #202, draft)",
     "publisher": "dashpay/dips (GitHub)",
     "date": "2026-12-06",
@@ -4221,7 +4221,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-985",
+    "id": "CH-0985",
     "title": "DIP: Witnesses for Post-Quantum Spends (pull request #203, draft)",
     "publisher": "dashpay/dips (GitHub)",
     "date": "2026-12-06",
@@ -4230,7 +4230,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-986",
+    "id": "CH-0986",
     "title": "Technical Steering Committee meeting minutes, 9 December 2026 (post-quantum cryptography call with Input Output Research)",
     "publisher": "Intersect",
     "date": "2026-12-09",
@@ -4239,7 +4239,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-987",
+    "id": "CH-0987",
     "title": "CIP-0206: ML-DSA and SLH-DSA Signature Verification Builtins (status Proposed)",
     "publisher": "Cardano Foundation (cips.cardano.org)",
     "date": "2026-12-08",
@@ -4248,7 +4248,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-988",
+    "id": "CH-0988",
     "title": "CIP-????: Post-Quantum Credential Migration (pull request #1346, open)",
     "publisher": "cardano-foundation/CIPs (GitHub)",
     "date": "2026-12-07",
@@ -4257,7 +4257,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-989",
+    "id": "CH-0989",
     "title": "TEP-911: Post-Quantum Backup Commitments for TON Wallets (status Active)",
     "publisher": "ton-blockchain/TEPs (GitHub)",
     "date": "2026-12-11",
@@ -4266,7 +4266,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-990",
+    "id": "CH-0990",
     "title": "Post-Quantum Keys for TON Wallets",
     "publisher": "TON Status (@tonstatus)",
     "date": "2026-12-16",
@@ -4275,7 +4275,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-991",
+    "id": "CH-0991",
     "title": "Hegota schedules two account migration proposals (All Core Devs Execution #251)",
     "publisher": "Ethereum Foundation (pq.ethereum.org)",
     "date": "2026-12-17",
@@ -4284,7 +4284,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-992",
+    "id": "CH-0992",
     "title": "OP_CHECKSIGPQVERIFY: a consensus-level post-quantum signature check (discussion #4123)",
     "publisher": "dogecoin/dogecoin (GitHub)",
     "date": "2026-12-03",
@@ -4293,7 +4293,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-993",
+    "id": "CH-0993",
     "title": "Figure & Provenance Blockchain Publish Post-Quantum Migration Plan",
     "publisher": "Figure Technology Solutions (investor relations)",
     "date": "2026-12-09",
@@ -4302,7 +4302,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-994",
+    "id": "CH-0994",
     "title": "key-vault-wasm (quantum-purse-key-vault): key generation, signing and encrypted storage, with the FIPS 205 helper crate vendored from the lock script's repository",
     "publisher": "Quantum Purse",
     "date": "2026-12-18",
@@ -4311,7 +4311,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-995",
+    "id": "CH-0995",
     "title": "Waystone: Bitcoin cryptography upgrade proposal",
     "publisher": "Delving Bitcoin (Bitcoin developers)",
     "date": "2026-12-17",
@@ -4320,7 +4320,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-996",
+    "id": "CH-0996",
     "title": "Post-quantum transactions are live on edgenet, a public test cluster running Agave; a v2 transaction signed by an ML-DSA-44 key needs no Ed25519 fee payer (on X)",
     "publisher": "Anza (@anza_xyz)",
     "date": "2026-12-18",
@@ -4329,7 +4329,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-997",
+    "id": "CH-0997",
     "title": "pq edgenet test cluster: status page giving the RPC and gossip entrypoints, the genesis hash, a seven-day time to live and the Agave build each node runs",
     "publisher": "Solana",
     "date": "2026-12-17",
@@ -4338,7 +4338,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-998",
+    "id": "CH-0998",
     "title": "SIMD-0759: Typed Transaction Signers, merged into the proposals directory with status Idea and no feature key assigned",
     "publisher": "solana-foundation/solana-improvement-documents (GitHub); Dean Little (Blueshift), Andrew Fitzgerald (Anza)",
     "date": "2026-12-18",
@@ -4347,7 +4347,7 @@
     "accessed": "2026-12-18"
   },
   {
-    "id": "CH-999",
+    "id": "CH-0999",
     "title": "Introducing Quill: Quantum-Resistance on Avalanche — an ML-DSA verification precompile and an immutable Quill Verifier contract for existing ERC-1271 smart accounts, running on a dedicated Avalanche testnet L1",
     "publisher": "Ava Labs (Avalanche)",
     "date": "2026-12-17",

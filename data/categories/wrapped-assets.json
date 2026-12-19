@@ -32,40 +32,40 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "WBTC's update of 5 Dec 2026 plans, for Q1 2027 or earlier, to move reserve bitcoin off addresses whose public keys are visible on-chain and to retire those addresses [[WA-005]]. That reduces {{public-key-exposure|exposed keys}}, but it is not a move to post-quantum signatures: each new key is revealed again when its coins are spent. No post-quantum scheme for the reserves or the minting keys found (searched 2026-12-14)",
+          "text": "WBTC's update of 5 Dec 2026 plans, for Q1 2027 or earlier, to move reserve bitcoin off addresses whose public keys are visible on-chain and to retire those addresses [[WA-0005]]. That reduces {{public-key-exposure|exposed keys}}, but it is not a move to post-quantum signatures: each new key is revealed again when its coins are spent. No post-quantum scheme for the reserves or the minting keys found (searched 2026-12-14)",
           "short": "Plans, for Q1 2027 or earlier, to move reserves off addresses with visible public keys; not post-quantum signatures.",
           "refs": [
-            "WA-005"
+            "WA-0005"
           ]
         }
       },
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "Q1 2027 or earlier: reserve-address measures; no post-quantum scheme [[WA-005]]",
+        "text": "Q1 2027 or earlier: reserve-address measures; no post-quantum scheme [[WA-0005]]",
         "date": "2027-03",
         "refs": [
-          "WA-005"
+          "WA-0005"
         ]
       },
       "details": [
         {
-          "text": "The verifier checks no signature: a merchant requests a mint and a custodian confirms it, which mints WBTC, both as role checks on the caller's address [[WA-001]]. The bitcoin sits with licensed custodians in cold storage \"protected by multi-sig\" [[WA-002]]; WBTC names no key scheme for it, so none is listed.",
+          "text": "The verifier checks no signature: a merchant requests a mint and a custodian confirms it, which mints WBTC, both as role checks on the caller's address [[WA-0001]]. The bitcoin sits with licensed custodians in cold storage \"protected by multi-sig\" [[WA-0002]]; WBTC names no key scheme for it, so none is listed.",
           "refs": [
-            "WA-001",
-            "WA-002"
+            "WA-0001",
+            "WA-0002"
           ]
         },
         {
-          "text": "The reserve update (5 Dec 2026): when bitcoin is spent from a reserve address, its remaining outputs and any change go to newly generated addresses, and addresses whose public keys have been revealed leave routine use. The rollout starts with test transactions, then a phased migration [[WA-005]].",
+          "text": "The reserve update (5 Dec 2026): when bitcoin is spent from a reserve address, its remaining outputs and any change go to newly generated addresses, and addresses whose public keys have been revealed leave routine use. The rollout starts with test transactions, then a phased migration [[WA-0005]].",
           "refs": [
-            "WA-005"
+            "WA-0005"
           ]
         },
         {
-          "text": "The Controller's owner can pause the token and replace both the minting contract and the list of merchants and custodians [[WA-004]].",
+          "text": "The Controller's owner can pause the token and replace both the minting contract and the list of merchants and custodians [[WA-0004]].",
           "refs": [
-            "WA-004"
+            "WA-0004"
           ]
         }
       ],
@@ -79,10 +79,10 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "The cbBTC page says nothing about post-quantum security [[WA-003]]. Coinbase's post-quantum work on its custody key system is shown on the Custody providers page; Coinbase does not tie it to cbBTC's reserves. No published plan found (searched 2026-12-14)",
+          "text": "The cbBTC page says nothing about post-quantum security [[WA-0003]]. Coinbase's post-quantum work on its custody key system is shown on the Custody providers page; Coinbase does not tie it to cbBTC's reserves. No published plan found (searched 2026-12-14)",
           "short": "The cbBTC page says nothing on post-quantum security; Coinbase does not tie its custody work to cbBTC's reserves.",
           "refs": [
-            "WA-003"
+            "WA-0003"
           ]
         }
       },
@@ -94,15 +94,15 @@
       },
       "details": [
         {
-          "text": "Coinbase issues the token as custodian: its wrapped assets are \"backed 1:1 and held in custody by Coinbase\", and bitcoin sent from a Coinbase account to Base or Ethereum is converted 1:1 [[WA-003]]. Coinbase names no key scheme for the reserves, so none is listed; the token contract's mint roles were not read.",
+          "text": "Coinbase issues the token as custodian: its wrapped assets are \"backed 1:1 and held in custody by Coinbase\", and bitcoin sent from a Coinbase account to Base or Ethereum is converted 1:1 [[WA-0003]]. Coinbase names no key scheme for the reserves, so none is listed; the token contract's mint roles were not read.",
           "refs": [
-            "WA-003"
+            "WA-0003"
           ]
         },
         {
-          "text": "cbBTC runs on Base, Ethereum, Arbitrum and Solana. The reserves are spread over a public list of dedicated Proof of Reserves addresses, which Coinbase says lowers the risk of total loss or compromise [[WA-003]].",
+          "text": "cbBTC runs on Base, Ethereum, Arbitrum and Solana. The reserves are spread over a public list of dedicated Proof of Reserves addresses, which Coinbase says lowers the risk of total loss or compromise [[WA-0003]].",
           "refs": [
-            "WA-003"
+            "WA-0003"
           ]
         }
       ],
@@ -122,10 +122,10 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "BNB Chain describes BTCB as issued by Binance with a 1:1 peg to bitcoin locked in a public address on Bitcoin [[WA-008]]. No post-quantum plan for those reserves or for the token's mint keys found (searched 2026-12-14)",
+          "text": "BNB Chain describes BTCB as issued by Binance with a 1:1 peg to bitcoin locked in a public address on Bitcoin [[WA-0008]]. No post-quantum plan for those reserves or for the token's mint keys found (searched 2026-12-14)",
           "short": "Binance issues BTCB against bitcoin in a public address; no post-quantum plan for reserves or mint keys.",
           "refs": [
-            "WA-008"
+            "WA-0008"
           ]
         }
       },
@@ -137,9 +137,9 @@
       },
       "details": [
         {
-          "text": "The amount of BTCB issued equals the bitcoin locked in a public address, which Binance's Proof of Assets page lets anyone check [[WA-008]]. Binance names no key scheme for the reserves, so none is listed; the token contract's mint roles were not read.",
+          "text": "The amount of BTCB issued equals the bitcoin locked in a public address, which Binance's Proof of Assets page lets anyone check [[WA-0008]]. Binance names no key scheme for the reserves, so none is listed; the token contract's mint roles were not read.",
           "refs": [
-            "WA-008"
+            "WA-0008"
           ]
         },
         {
@@ -163,11 +163,11 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "kBTC is backed 1:1 by bitcoin held at Kraken Financial, a Wyoming-chartered SPDI, in a published custody wallet [[WA-006]]; neither Kraken's kBTC page nor its whitepaper mentions post-quantum security [[WA-007]]. No published plan found (searched 2026-12-14)",
+          "text": "kBTC is backed 1:1 by bitcoin held at Kraken Financial, a Wyoming-chartered SPDI, in a published custody wallet [[WA-0006]]; neither Kraken's kBTC page nor its whitepaper mentions post-quantum security [[WA-0007]]. No published plan found (searched 2026-12-14)",
           "short": "Backed 1:1 by bitcoin at Kraken Financial; no post-quantum mention or plan.",
           "refs": [
-            "WA-006",
-            "WA-007"
+            "WA-0006",
+            "WA-0007"
           ]
         }
       },
@@ -179,10 +179,10 @@
       },
       "details": [
         {
-          "text": "Eligible Kraken users convert BTC to kBTC and back at 1:1 in their Kraken account; kBTC is a token on Ink, Unichain, Ethereum and OP Mainnet [[WA-006]] [[WA-007]]. Kraken names no key scheme for the reserves, so none is listed; the token contract's mint roles were not read.",
+          "text": "Eligible Kraken users convert BTC to kBTC and back at 1:1 in their Kraken account; kBTC is a token on Ink, Unichain, Ethereum and OP Mainnet [[WA-0006]] [[WA-0007]]. Kraken names no key scheme for the reserves, so none is listed; the token contract's mint roles were not read.",
           "refs": [
-            "WA-006",
-            "WA-007"
+            "WA-0006",
+            "WA-0007"
           ]
         },
         {
@@ -205,10 +205,10 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "On Ethereum, only one bridge address can mint FBTC, burn it from any holder, or move a holder's tokens to pay fees; the owner can replace that address, pause the token and block addresses [[WA-009]]. No FBTC post-quantum plan found in a web search, which did not include FBTC's own site (searched 2026-12-14)",
+          "text": "On Ethereum, only one bridge address can mint FBTC, burn it from any holder, or move a holder's tokens to pay fees; the owner can replace that address, pause the token and block addresses [[WA-0009]]. No FBTC post-quantum plan found in a web search, which did not include FBTC's own site (searched 2026-12-14)",
           "short": "One bridge address mints, burns and moves FBTC, and the owner can replace it; no post-quantum plan found.",
           "refs": [
-            "WA-009"
+            "WA-0009"
           ]
         }
       },
@@ -220,9 +220,9 @@
       },
       "details": [
         {
-          "text": "Who holds the bitcoin behind FBTC, and with which keys, was not read from a primary source, so no key scheme is listed. The token itself checks no signature for a mint: it accepts the bridge address's call [[WA-009]].",
+          "text": "Who holds the bitcoin behind FBTC, and with which keys, was not read from a primary source, so no key scheme is listed. The token itself checks no signature for a mint: it accepts the bridge address's call [[WA-0009]].",
           "refs": [
-            "WA-009"
+            "WA-0009"
           ]
         }
       ],
@@ -231,16 +231,16 @@
   ],
   "gaps": [
     {
-      "text": "None of the 5 wrapped tokens here has a published post-quantum scheme for its reserves or its mint keys (searched 2026-12-14). WBTC's reserve update moves bitcoin off addresses whose public keys are visible on-chain, but keeps classical signatures [[WA-005]].",
+      "text": "None of the 5 wrapped tokens here has a published post-quantum scheme for its reserves or its mint keys (searched 2026-12-14). WBTC's reserve update moves bitcoin off addresses whose public keys are visible on-chain, but keeps classical signatures [[WA-0005]].",
       "refs": [
-        "WA-005"
+        "WA-0005"
       ]
     },
     {
-      "text": "A token's admin keys decide who may mint: WBTC's Controller owner can pause the token and replace both the minting contract and the list of merchants and custodians [[WA-004]], and FBTC's owner can replace the bridge address that mints [[WA-009]].",
+      "text": "A token's admin keys decide who may mint: WBTC's Controller owner can pause the token and replace both the minting contract and the list of merchants and custodians [[WA-0004]], and FBTC's owner can replace the bridge address that mints [[WA-0009]].",
       "refs": [
-        "WA-004",
-        "WA-009"
+        "WA-0004",
+        "WA-0009"
       ]
     }
   ],
@@ -250,9 +250,9 @@
       "refs": []
     },
     {
-      "text": "Look for measures short of new signatures too: WBTC plans to move its reserves off addresses whose public keys are visible on-chain [[WA-005]], though each new key is revealed again when its coins are spent.",
+      "text": "Look for measures short of new signatures too: WBTC plans to move its reserves off addresses whose public keys are visible on-chain [[WA-0005]], though each new key is revealed again when its coins are spent.",
       "refs": [
-        "WA-005"
+        "WA-0005"
       ]
     }
   ]

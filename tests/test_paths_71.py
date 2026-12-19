@@ -92,23 +92,23 @@ class PathDataTest(unittest.TestCase):
         self.assertEqual(step["date"], "")
 
     def test_near_milestone_and_consensus_cite_its_own_post(self):
-        # plan #71 P3 (C29): NEAR's milestone and consensus cell cite CH-115; the milestone date is 2027-02.
+        # plan #71 P3 (C29): NEAR's milestone and consensus cell cite CH-0115; the milestone date is 2027-02.
         near = self.rows["near"]
-        self.assertIn("CH-115", near["milestone"]["refs"])
-        self.assertIn("[[CH-115]]", near["milestone"]["text"])
+        self.assertIn("CH-0115", near["milestone"]["refs"])
+        self.assertIn("[[CH-0115]]", near["milestone"]["text"])
         self.assertEqual(near["milestone"]["date"], "2027-02")
-        self.assertIn("CH-115", near["layers"]["consensus"]["refs"])
-        self.assertIn("[[CH-115]]", near["layers"]["consensus"]["text"])
+        self.assertIn("CH-0115", near["layers"]["consensus"]["refs"])
+        self.assertIn("[[CH-0115]]", near["layers"]["consensus"]["text"])
 
     def test_bitcoin_old_keys_name_p2pk(self):
         # plan #71 P3 (R6, S3): Bitcoin's keys that never move name the P2PK outputs left to a separate proposal.
         self.assertIn("P2PK", self.rows["bitcoin"]["old_keys"]["text"])
 
     def test_canton_old_keys_name_the_namespace_root_key(self):
-        # plan #71 P3 (C25, S2): Canton's namespace root key cannot be rotated, from CH-821.
+        # plan #71 P3 (C25, S2): Canton's namespace root key cannot be rotated, from CH-0821.
         old_keys = self.rows["canton"]["old_keys"]
         self.assertIn("namespace root key", old_keys["text"])
-        self.assertIn("CH-821", old_keys["refs"])
+        self.assertIn("CH-0821", old_keys["refs"])
 
     def test_ethereum_step_one_names_eip_8151(self):
         # plan #71 P3 (S23): step 1 says ecRecover stays open without EIP-8151; both EIPs are in standards.json.
@@ -314,7 +314,7 @@ class PathCheckTest(unittest.TestCase):
 
     def test_not_stated_takes_no_refs(self):
         # plan #71 D15: "Not stated" comes with no refs.
-        self.assertRejected(self.bad(lambda entry: entry.update(old_keys={"text": OLD_KEYS_NOT_STATED, "refs": ["CH-850"]})),
+        self.assertRejected(self.bad(lambda entry: entry.update(old_keys={"text": OLD_KEYS_NOT_STATED, "refs": ["CH-0850"]})),
                             f"old_keys {OLD_KEYS_NOT_STATED!r} takes no refs")
 
     def test_stated_old_keys_must_cite(self):

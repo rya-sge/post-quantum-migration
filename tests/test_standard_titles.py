@@ -137,13 +137,13 @@ class StandardMarkerCheckTest(unittest.TestCase):
     def test_a_title_marker_on_a_standard_without_a_title_is_an_error(self):
         self.standards[0].pop("title", None)
         std_id = self.standards[0]["id"]
-        self.first_cell()["text"] = f"a cell [[std:{std_id}|title]] [[CH-001]]"
+        self.first_cell()["text"] = f"a cell [[std:{std_id}|title]] [[CH-0001]]"
         self.assertTrue(any("asks for a title" in problem for problem in self.problems()), self.problems())
 
     def test_a_title_marker_on_a_standard_with_a_title_is_accepted(self):
         self.standards[0]["title"] = "Module-Lattice-Based Digital Signature Standard"
         std_id = self.standards[0]["id"]
-        self.first_cell()["text"] = f"a cell [[std:{std_id}|title]] [[CH-001]]"
+        self.first_cell()["text"] = f"a cell [[std:{std_id}|title]] [[CH-0001]]"
         self.assertEqual([problem for problem in self.problems() if "std:" in problem], [])
 
     def test_a_marker_the_renderer_could_not_read_is_an_error_and_never_reaches_a_page(self):
@@ -164,7 +164,7 @@ class StandardMarkerCheckTest(unittest.TestCase):
         }
         for case, marker in spoilt.items():
             with self.subTest(case=case):
-                self.first_cell()["text"] = f"a cell {marker} [[CH-001]]"
+                self.first_cell()["text"] = f"a cell {marker} [[CH-0001]]"
                 problems = self.problems()
                 self.assertTrue(any("does not begin a standard marker" in problem for problem in problems),
                                 f"{marker} raised no error: {problems}")
@@ -204,7 +204,7 @@ class UnresolvedMarkerOnAPageTest(unittest.TestCase):
 
     def test_a_page_holding_an_unresolved_marker_fails(self):
         for marker in ("[[std:eip-8483|title]]", "[[std:eip-8483|Post-Quantum Material Registration]]",
-                       "[[CH-001]]", "[[fig:sizes]]", "[[whatever-comes-next]]"):
+                       "[[CH-0001]]", "[[fig:sizes]]", "[[whatever-comes-next]]"):
             with self.subTest(marker=marker):
                 messages = self.messages(f"<p>a line {marker} and more</p>")
                 self.assertTrue(any("no pattern resolved" in message for message in messages),

@@ -26,11 +26,11 @@ ROWS = {"wbtc", "cbbtc", "btcb", "kbtc", "fbtc"}
 CITED_LEVELS = ("production", "live", "partly-live", "testing", "planned", "research")
 # D56: each moved bridges reference and the WA id it became, with a piece of its source that must have moved with it.
 MOVED_REFERENCES = {
-    "BR-205": ("WA-001", "/ethereum/contracts/factory/Factory.sol"),
-    "BR-206": ("WA-002", "https://wbtc.network/"),
-    "BR-207": ("WA-003", "https://www.coinbase.com/cbbtc"),
-    "BR-220": ("WA-004", "/ethereum/contracts/controller/Controller.sol"),
-    "BR-221": ("WA-005", "https://wbtc.network/articles/wbtc-reserve-security-update-on-quantum-computing"),
+    "BR-205": ("WA-0001", "/ethereum/contracts/factory/Factory.sol"),
+    "BR-206": ("WA-0002", "https://wbtc.network/"),
+    "BR-207": ("WA-0003", "https://www.coinbase.com/cbbtc"),
+    "BR-220": ("WA-0004", "/ethereum/contracts/controller/Controller.sol"),
+    "BR-221": ("WA-0005", "https://wbtc.network/articles/wbtc-reserve-security-update-on-quantum-computing"),
 }
 OLD_ID = re.compile(r"\b(" + "|".join(map(re.escape, MOVED_REFERENCES)) + r")\b")
 # Where an old id could still be cited: the data, the lessons and the page templates (docs/ is rebuilt from them).
@@ -69,7 +69,7 @@ class WrappedAssetsCategoryTest(unittest.TestCase):
     def test_references_carry_the_wa_prefix(self):
         self.assertTrue(self.refs)
         for ref_id in self.refs:
-            self.assertRegex(ref_id, r"^WA-\d{3}$")
+            self.assertRegex(ref_id, r"^WA-\d{4,}$")
 
     def test_each_status_is_cited_or_a_dated_none(self):
         """D35: every row cites a source, at none with "(searched <date>)"."""

@@ -480,15 +480,15 @@ class D7TermsTest(unittest.TestCase):
         purpose, so the test cannot pass for that reason.
         """
         probes = {
-            "short only": {"short": "A probe [[TE-001]].", "long": ""},
-            "long as a string": {"short": "A probe.", "long": "Cited here [[TE-001]]."},
-            "long as blocks": {"short": "A probe.", "long": ["No citation.", "Cited here [[TE-001]]."]},
-            "long with a bulleted list": {"short": "A probe.", "long": ["Intro.", ["An item [[TE-001]]."]]},
-            "refs array only": {"short": "A probe.", "long": ["No citation."], "refs": ["TE-001"]},
+            "short only": {"short": "A probe [[TE-0001]].", "long": ""},
+            "long as a string": {"short": "A probe.", "long": "Cited here [[TE-0001]]."},
+            "long as blocks": {"short": "A probe.", "long": ["No citation.", "Cited here [[TE-0001]]."]},
+            "long with a bulleted list": {"short": "A probe.", "long": ["Intro.", ["An item [[TE-0001]]."]]},
+            "refs array only": {"short": "A probe.", "long": ["No citation."], "refs": ["TE-0001"]},
         }
         for where, probe in probes.items():
             with self.subTest(where=where):
-                self.assertEqual(cited_ids(probe), {"TE-001"}, f"a citation in {where} was not seen")
+                self.assertEqual(cited_ids(probe), {"TE-0001"}, f"a citation in {where} was not seen")
         standard_probes = {
             "short": {"short": "A probe [[std:bip-360]].", "long": ""},
             "long as blocks": {"short": "A probe.", "long": ["x", "See [[std:bip-360]]."]},
@@ -569,7 +569,7 @@ class ProposedNotAdoptedTest(unittest.TestCase):
 
         This asserted the literal sentence "proposed direction, not adopted parameters" until 2026-12-17, when
         that sentence became inaccurate: the two repositories merged the 160-bit parameters on 14 Dec 2026
-        (CH-912, CH-913), so the scheme parameters *were* adopted while the network-wide level was not. A test
+        (CH-0912, CH-0913), so the scheme parameters *were* adopted while the network-wide level was not. A test
         pinned to the wording defended the stale wording. It now asserts the distinction itself, which is what
         M3 is about, and which survives a rewrite of the sentence."""
         self.assertRegex(self.written, r"(?i)proposed direction|not a parameter Ethereum has adopted",
@@ -586,7 +586,7 @@ class ProposedNotAdoptedTest(unittest.TestCase):
         of the forbidden phrases. The correction of 2026-12-17 would have regressed silently. This grips the
         citation rather than a sentence, so a rewrite that keeps the fact keeps passing."""
         cited = cited_ids(self.entry)
-        for ref in ("CH-912", "CH-913"):
+        for ref in ("CH-0912", "CH-0913"):
             self.assertIn(ref, cited,
                           f"the entry must cite {ref}, the merged pull request its parameter claim rests on")
         self.assertRegex(self.written, r"(?i)merged|20-byte",

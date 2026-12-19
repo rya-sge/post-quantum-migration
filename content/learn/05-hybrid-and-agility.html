@@ -15,10 +15,10 @@ post-quantum, such as ML-DSA. The verifier accepts the message only if both are 
 <p>A forger then has to break
 both schemes: a quantum computer defeats the classical half, but not the post-quantum half; an unexpected flaw in the
 new algorithm defeats the post-quantum half, but not the classical one. The IETF describes the different ways of
-binding the two halves together, and the properties each way gives [[LE-009]].</p>
+binding the two halves together, and the properties each way gives [[LE-0009]].</p>
 
 <p>Hybrids have a cost. Post-quantum signatures are large: an ML-DSA signature is 2,420 to 4,627 bytes depending on
-the security level [[GU-005]], and an SLH-DSA signature 7,856 bytes or more [[GU-006]], against about 64 bytes for
+the security level [[GU-0005]], and an SLH-DSA signature 7,856 bytes or more [[GU-0006]], against about 64 bytes for
 an elliptic-curve signature.</p>
 
 <p>A hybrid carries both, and every node of a blockchain stores and checks it. Hybrids are
@@ -31,7 +31,7 @@ lowered some confidence in that family's long-term margin, even though it does n
 parameters.</p>
 
 <p>A group of 21 cryptographers responded by recommending to keep migrating, to use the highest security
-level, to combine algorithms from different mathematical families in hybrids, and to keep designs agile [[TL-004]].</p>
+level, to combine algorithms from different mathematical families in hybrids, and to keep designs agile [[TL-0004]].</p>
 
 <p>A {{hash-based-signature|hash-based signature}} such as SLH-DSA rests on different assumptions from a lattice signature, which is why some
 projects pair or replace one with the other. Several authorities also ask for hybrids: see the
@@ -42,10 +42,10 @@ projects pair or replace one with the other. Several authorities also ask for hy
 <p>{{crypto-agility}} is the ability to change cryptographic algorithms without redesigning the system around them.
 NIST describes it as the capabilities needed to replace and adapt cryptographic algorithms in protocols, applications
 and the rest of a system while keeping it secure and running, and surveys the mechanisms, challenges and trade-offs
-[[LE-010]].</p>
+[[LE-0010]].</p>
 
 <p>The UK NCSC repeated the advice after the
-November 2026 research: build crypto-agility into systems now [[GU-015]].</p>
+November 2026 research: build crypto-agility into systems now [[GU-0015]].</p>
 
 <p>On a blockchain, agility is mostly a question of how accounts verify signatures:</p>
 
@@ -54,8 +54,8 @@ November 2026 research: build crypto-agility into systems now [[GU-015]].</p>
 of every user.</li>
 <li>With {{account-abstraction|account abstraction}}, an account's own code decides how to check its signatures, so a {{smart-account|smart account}} can
 switch to a post-quantum scheme, or to a hybrid, on its own schedule. [[std:erc-4337]] brought this model to Ethereum without
-a protocol change [[LE-011]]. The switch only protects the account if no classical key can still override it: an
-Ethereum account delegated with [[std:eip-7702]] stays under the control of its original ECDSA key [[TL-208]].</li>
+a protocol change [[LE-0011]]. The switch only protects the account if no classical key can still override it: an
+Ethereum account delegated with [[std:eip-7702]] stays under the control of its original ECDSA key [[TL-0208]].</li>
 <li>Chains that add new schemes as {{precompile|precompile}} functions, or as new account types, can offer several schemes side
 by side and retire one later.</li>
 </ul>

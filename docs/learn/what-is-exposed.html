@@ -52,7 +52,7 @@ called <span class="term">public-key exposure<button type="button" class="help" 
 <h2>Bitcoin: it depends on the output type</h2>
 
 <p>Bitcoin uses the <span class="term">UTXO<button type="button" class="help" popovertarget="t-utxo-2" aria-label="What is UTXO?">?</button><a class="help-link" href="../terms.html#utxo" aria-label="What is UTXO?">?</a><span popover id="t-utxo-2" class="help-pop"><strong>UTXO</strong>: An unspent transaction output: the coin model of Bitcoin and similar chains, where each output is locked by a script. <a href="../terms.html#utxo">More on UTXO</a></span></span> model: coins sit in outputs, each locked by a small script. The script type decides what
-the world can see <sup class="ref"><a href="#ref-LE-003" aria-label="Reference 1">[1]</a></sup>:</p>
+the world can see <sup class="ref"><a href="#ref-LE-0003" aria-label="Reference 1">[1]</a></sup>:</p>
 
 <ul>
 <li><strong>Pay to public key (P2PK)</strong>, used by the earliest coins, writes the public key itself into the
@@ -61,16 +61,16 @@ output. Those keys are exposed from the moment the coins were created.</li>
 appears only when the coins are spent. An address used once and emptied reveals nothing that still guards funds; an
 address that receives again after a spend has its key on display.</li>
 <li><strong><span class="term">Taproot<button type="button" class="help" popovertarget="t-taproot-3" aria-label="What is Taproot?">?</button><a class="help-link" href="../terms.html#taproot" aria-label="What is Taproot?">?</a><span popover id="t-taproot-3" class="help-pop"><strong>Taproot</strong>: A Bitcoin upgrade (2021) adding Schnorr signatures and script trees to outputs. <a href="../terms.html#taproot">More on Taproot</a></span></span> (P2TR)</strong> outputs carry a public key directly, a design choice that makes them compact and
-private against today's observers <sup class="ref"><a href="#ref-LE-004" aria-label="Reference 2">[2]</a></sup>. Against a quantum attacker, every Taproot output is exposed from the
+private against today's observers <sup class="ref"><a href="#ref-LE-0004" aria-label="Reference 2">[2]</a></sup>. Against a quantum attacker, every Taproot output is exposed from the
 start.</li>
 </ul>
 
 <p>Bitcoin developers are discussing new output types that keep keys hidden and allow post-quantum signatures, such
-as <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener noreferrer">BIP-360<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> <sup class="ref"><a href="#ref-CH-073" aria-label="Reference 3">[3]</a></sup>. The <a href="../chains.html">blockchains page</a> follows where they stand.</p>
+as <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener noreferrer">BIP-360<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> <sup class="ref"><a href="#ref-CH-0073" aria-label="Reference 3">[3]</a></sup>. The <a href="../chains.html">blockchains page</a> follows where they stand.</p>
 
 <h2>Account chains: the first transaction reveals the key</h2>
 
-<p>On Ethereum, an <span class="term">EOA<button type="button" class="help" popovertarget="t-eoa-4" aria-label="What is EOA?">?</button><a class="help-link" href="../terms.html#eoa" aria-label="What is EOA?">?</a><span popover id="t-eoa-4" class="help-pop"><strong>EOA</strong>: An externally owned account: an Ethereum account controlled directly by one private key. <a href="../terms.html#eoa">More on EOA</a></span></span> address is derived from a hash of the account's public key <sup class="ref"><a href="#ref-LE-005" aria-label="Reference 4">[4]</a></sup>. Before the account
+<p>On Ethereum, an <span class="term">EOA<button type="button" class="help" popovertarget="t-eoa-4" aria-label="What is EOA?">?</button><a class="help-link" href="../terms.html#eoa" aria-label="What is EOA?">?</a><span popover id="t-eoa-4" class="help-pop"><strong>EOA</strong>: An externally owned account: an Ethereum account controlled directly by one private key. <a href="../terms.html#eoa">More on EOA</a></span></span> address is derived from a hash of the account's public key <sup class="ref"><a href="#ref-LE-0005" aria-label="Reference 4">[4]</a></sup>. Before the account
 sends anything, only the hash is known. But an ECDSA signature lets anyone recover the public key that made it, so the
 first outgoing transaction reveals the key for good.</p>
 
@@ -82,7 +82,7 @@ keep it in the chain's state: see <a href="../chains.html#e-solana">Solana</a>,
 <a href="../chains.html#e-ton">TON</a>.</p>
 
 <p>Some chains skip the hash entirely. A Solana address is the account's Ed25519 public key, written in base 58
-<sup class="ref"><a href="#ref-LE-006" aria-label="Reference 5">[5]</a></sup>: every Solana account is exposed from its creation, used or not.</p>
+<sup class="ref"><a href="#ref-LE-0006" aria-label="Reference 5">[5]</a></sup>: every Solana account is exposed from its creation, used or not.</p>
 
 <h2>The window during a transaction</h2>
 
@@ -101,7 +101,7 @@ has sent a transaction on an account chain, every Solana account.</li>
 spent in a world with quantum computers.</li>
 <li>Chains can prepare a last resort. One Ethereum proposal describes an emergency <span class="term">hard fork<button type="button" class="help" popovertarget="t-hard-fork-5" aria-label="What is Hard fork?">?</button><a class="help-link" href="../terms.html#hard-fork" aria-label="What is Hard fork?">?</a><span popover id="t-hard-fork-5" class="help-pop"><strong>Hard fork</strong>: A protocol upgrade that every node must adopt, as older nodes reject the new rules. <a href="../terms.html#hard-fork">More on Hard fork</a></span></span> that would freeze
 ordinary transactions and let users prove, with a quantum-safe proof, that they know the seed their key came from,
-before moving their funds to a new kind of account <sup class="ref"><a href="#ref-LE-007" aria-label="Reference 6">[6]</a></sup>.</li>
+before moving their funds to a new kind of account <sup class="ref"><a href="#ref-LE-0007" aria-label="Reference 6">[6]</a></sup>.</li>
 </ul>
 
 <p>The next lesson explains why this signature threat matters more to blockchains than the better-known risk to
@@ -111,12 +111,12 @@ encrypted data.</p>
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
-<li id="ref-LE-003"><a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener noreferrer">Bitcoin developer guide: transactions (P2PK and P2PKH scripts)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Bitcoin.org, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-003</span></li>
-<li id="ref-LE-004"><a href="https://github.com/bitcoin/bips/blob/24e96e870fff/bip-0341.mediawiki" target="_blank" rel="noopener noreferrer">BIP-341: Taproot, SegWit version 1 spending rules<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Bitcoin Improvement Proposals, <time datetime="2020-01-19">19 January 2020</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-004</span></li>
-<li id="ref-CH-073"><a href="https://github.com/bitcoin/bips/blob/59520473c15b/bip-0360.mediawiki" target="_blank" rel="noopener noreferrer">BIP-360: Pay-to-Merkle-Root<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Bitcoin BIPs repository, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">CH-073</span></li>
-<li id="ref-LE-005"><a href="https://ethereum.org/en/developers/docs/accounts/" target="_blank" rel="noopener noreferrer">Ethereum accounts (developer documentation)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, ethereum.org, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-005</span></li>
-<li id="ref-LE-006"><a href="https://solana.com/docs/core/accounts" target="_blank" rel="noopener noreferrer">Solana accounts (core concepts)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Solana Foundation, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-006</span></li>
-<li id="ref-LE-007"><a href="https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901" target="_blank" rel="noopener noreferrer">How to hard-fork to save most users&#x27; funds in a quantum emergency<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Vitalik Buterin, Ethereum Research forum, <time datetime="2024-03-09">9 March 2024</time>, <span class="kind kind-paper">paper</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-007</span></li>
+<li id="ref-LE-0003"><a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener noreferrer">Bitcoin developer guide: transactions (P2PK and P2PKH scripts)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Bitcoin.org, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-0003</span></li>
+<li id="ref-LE-0004"><a href="https://github.com/bitcoin/bips/blob/24e96e870fff/bip-0341.mediawiki" target="_blank" rel="noopener noreferrer">BIP-341: Taproot, SegWit version 1 spending rules<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Bitcoin Improvement Proposals, <time datetime="2020-01-19">19 January 2020</time>, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-0004</span></li>
+<li id="ref-CH-0073"><a href="https://github.com/bitcoin/bips/blob/59520473c15b/bip-0360.mediawiki" target="_blank" rel="noopener noreferrer">BIP-360: Pay-to-Merkle-Root<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Bitcoin BIPs repository, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">CH-0073</span></li>
+<li id="ref-LE-0005"><a href="https://ethereum.org/en/developers/docs/accounts/" target="_blank" rel="noopener noreferrer">Ethereum accounts (developer documentation)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, ethereum.org, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-0005</span></li>
+<li id="ref-LE-0006"><a href="https://solana.com/docs/core/accounts" target="_blank" rel="noopener noreferrer">Solana accounts (core concepts)<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Solana Foundation, <span class="kind kind-official">official</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-0006</span></li>
+<li id="ref-LE-0007"><a href="https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901" target="_blank" rel="noopener noreferrer">How to hard-fork to save most users&#x27; funds in a quantum emergency<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>, Vitalik Buterin, Ethereum Research forum, <time datetime="2024-03-09">9 March 2024</time>, <span class="kind kind-paper">paper</span>, accessed <time datetime="2026-12-09">9 December 2026</time> <span class="ref-id">LE-0007</span></li>
 </ol>
 </section>
 </main>

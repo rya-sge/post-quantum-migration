@@ -109,6 +109,8 @@ Each entry says who decided:
   - [D199 — A height fixed by a specification, plus a dated reading of the chain, satisfies M4 (2026-12-17)](#d199--a-height-fixed-by-a-specification-plus-a-dated-reading-of-the-chain-satisfies-m4-2026-12-17)
   - [D220 — A reference's date is not evidence that a row was re-checked (2026-12-17)](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17)
   - [D237 — A standard's number may carry the document's own title, quoted (2026-12-18)](#d237--a-standards-number-may-carry-the-documents-own-title-quoted-2026-12-18)
+  - [D253 — A dated absence may not be republished without re-checking it (2026-12-18)](#d253--a-dated-absence-may-not-be-republished-without-re-checking-it-2026-12-18)
+  - [D256 — Every reference id is padded to four digits, and the files are kept in id order (2026-12-19)](#d256--every-reference-id-is-padded-to-four-digits-and-the-files-are-kept-in-id-order-2026-12-19)
   - [D252 — Reference ids sort by their number, not by their text (2026-12-18)](#d252--reference-ids-sort-by-their-number-not-by-their-text-2026-12-18)
   - [D257 — Signature-free consensus research is recorded on the Stellar and Aptos rows, and moves neither level (2026-12-19)](#d257--signature-free-consensus-research-is-recorded-on-the-stellar-and-aptos-rows-and-moves-neither-level-2026-12-19)
 - [Data and categories](#data-and-categories)
@@ -220,6 +222,10 @@ Each entry says who decided:
   - [D230 — "/" puts the cursor in the search field, and Ctrl/⌘+K does not (2026-12-18)](#d230---puts-the-cursor-in-the-search-field-and-ctrlk-does-not-2026-12-18)
   - [D233 — The Categories panel ends with a row out to the whole table (2026-12-18)](#d233--the-categories-panel-ends-with-a-row-out-to-the-whole-table-2026-12-18)
   - [D241 — The overview chart's numbers filter the table under it (2026-12-18)](#d241--the-overview-charts-numbers-filter-the-table-under-it-2026-12-18)
+  - [D242 — Rows of a status table are separated by 2 px, the separation a phone already has (2026-12-18)](#d242--rows-of-a-status-table-are-separated-by-2-px-the-separation-a-phone-already-has-2026-12-18)
+  - [D243 — A milestone cell carries the same word budget as a layer cell (2026-12-18)](#d243--a-milestone-cell-carries-the-same-word-budget-as-a-layer-cell-2026-12-18)
+  - [D244 — The table heading sticks from 80 rem, and a browser check holds the clip that lets it (2026-12-18)](#d244--the-table-heading-sticks-from-80-rem-and-a-browser-check-holds-the-clip-that-lets-it-2026-12-18)
+  - [D245 — The filter boxes reserve their own height on a page the script has marked (2026-12-18)](#d245--the-filter-boxes-reserve-their-own-height-on-a-page-the-script-has-marked-2026-12-18)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -239,7 +245,7 @@ Each entry says who decided:
   - [D121 — The MPC gap test checks the gap's words, not the levels (2026-12-13)](#d121--the-mpc-gap-test-checks-the-gaps-words-not-the-levels-2026-12-13)
   - [D231 — The Glossary's no-script test reads the page's content, not the whole document (2026-12-18)](#d231--the-glossarys-no-script-test-reads-the-pages-content-not-the-whole-document-2026-12-18)
   - [D232 — Browser acceptance tests live in the repository, as tests/pw/ (2026-12-18)](#d232--browser-acceptance-tests-live-in-the-repository-as-testspw-2026-12-18)
-  - [D253 — A conflict under docs/ is resolved by rebuilding, never by hand (2026-12-18)](#d253--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18)
+  - [D254 — A conflict under docs/ is resolved by rebuilding, never by hand (2026-12-18)](#d254--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -340,7 +346,7 @@ Each entry says who decided:
 
 - **Decision:** Guidance gains five rows: `csa` (CSA, Singapore), `mas` (MAS, Singapore), `cn-sca` (China's commercial cryptography authority), `us-federal` (EO 14412 and OMB M-26-15) and `international` (the G7 Cyber Expert Group roadmap and the G7 call to action).
 - The ANSSI and NCSC rows keep the G7 call to action as their latest item; the `international` row cites the same references.
-- The same run moved OMB M-26-15's sentence off the Timeline event citing TL-212 (it stays on the TL-213 event), fixed GU-017's publisher and day, and added two Timeline events: CSA's advisory AD-2026-020 (citing GU-045) and NGCC round 1 (citing GU-051 and GU-052).
+- The same run moved OMB M-26-15's sentence off the Timeline event citing TL-0212 (it stays on the TL-0213 event), fixed GU-0017's publisher and day, and added two Timeline events: CSA's advisory AD-2026-020 (citing GU-0045) and NGCC round 1 (citing GU-0051 and GU-0052).
 - **Decided by:** the maintainer, from the Guidance review's triage (plan D1, D28, D40).
 - **Why:** the second Guidance review found Singapore, China, the US federal orders and the G7 work missing.
 
@@ -661,7 +667,7 @@ Each entry says who decided:
 - Rule for custody rows: a demonstration by the vendor alone stays below a pilot with a named customer, which is testing ("a pilot with customers" in the custody legend). Fireblocks' Chain support cell, whose only post-quantum use is its own NEAR demonstration account, therefore stays planned.
 - The criterion is written where readers see it, at the maintainer's request: the Chain support legend of the custody and MPC & wallet infrastructure groups says that a pilot needs a named customer, naming both cases, and both Fireblocks cells say why theirs does not meet it.
 - Not partly live: one account a day old and two small transfers are a pilot, not real use ([D81](#d81--production-needs-real-use-opt-in-is-enough-2026-12-13)). Keys stay at testing rather than live (announced): Taurus's "clients can use post-quantum signatures today" gives no scope, and where the key is held rests on Taurus's word.
-- The on-chain reference (CU-150) cites the transactions and read-only calls: the signature check replayed, and the upgrade beacon's owner. The account's source code is not verified on the explorer, so the cell says so and draws nothing from that source ([D133](#d133--on-chain-reads-as-sources-2026-12-14)).
+- The on-chain reference (CU-0150) cites the transactions and read-only calls: the signature check replayed, and the upgrade beacon's owner. The account's source code is not verified on the explorer, so the cell says so and draws nothing from that source ([D133](#d133--on-chain-reads-as-sources-2026-12-14)).
 - Taurus's `hsm_vendors` stays empty: Taurus names Thales, not a product.
 - **Decided by:** the maintainer (2026-12-15), choosing the option both expert reviews recommended, and keeping the difference with Fireblocks.
 - **Why:** the reason given with the chosen option: the custody legend defines testing for chain support as a pilot with customers, which a named bank's mainnet pilot meets, while a vendor's own demonstration names no customer.
@@ -740,7 +746,7 @@ Each entry says who decided:
 
 ### D247 — The Bitcoin row follows the proposal to Waystone, and keeps the superseded design as dated history (2026-12-18)
 
-- **Decision:** the Bitcoin `accounts` cell now records Waystone, the 17 December revision of the 7 December design, and cites the authors' own thread as `CH-995`. The cell names what the revision changed: one leaf type rather than two, a prefix byte selecting the key type, no standalone secp256k1 option, and no activation date.
+- **Decision:** the Bitcoin `accounts` cell now records Waystone, the 17 December revision of the 7 December design, and cites the authors' own thread as `CH-0995`. The cell names what the revision changed: one leaf type rather than two, a prefix byte selecting the key type, no standalone secp256k1 option, and no activation date.
 - **The detail dated "7 Dec" was deliberately left unchanged.** It is an accurate record of the design as published that day, and the row now carries both, each with its date. Rewriting it would have erased the history the revision is a revision *of*.
 - **Why:** the authors dropped the Tripwire and the expected disabling of the elliptic-curve path after push-back, so backup post-quantum branches became optional where they had been required. A reader deciding whether Bitcoin has a migration path needs the current shape of the proposal, not the first one.
 - **One supported combination carries no post-quantum protection at all** (secp521r1 alone), so the proposal covers a classical break of secp256k1 as well as a quantum one. The cell says so, because a reader who assumes every option in a post-quantum proposal is post-quantum would be wrong.
@@ -792,10 +798,10 @@ Each entry says who decided:
 ### D246 — Solana stays planned after edgenet, and the tag is the reason (2026-12-18)
 
 - **Decision:** Solana's Accounts and Consensus cells stay `planned` after Anza's 18 December announcement that post-quantum transactions are live on edgenet. The row records edgenet, the merge of SIMD-0759 and their limits, and `as_of` advances to 2026-12-18 because this was a real re-review ([D220](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17)).
-- **What is new, and it is not nothing.** Anza says a v2 transaction signed by an ML-DSA-44 key needs no Ed25519 fee payer on edgenet, a public test cluster running Agave (CH-996). That is the native signer of SIMD-0759, not signing checked by an application program — which is exactly the thing [D171](#d171--solana-stays-planned-after-its-14-december-update-2026-12-15) found missing on 15 December. It also delivers the public cluster Solana Developers promised on 16 December.
+- **What is new, and it is not nothing.** Anza says a v2 transaction signed by an ML-DSA-44 key needs no Ed25519 fee payer on edgenet, a public test cluster running Agave (CH-0996). That is the native signer of SIMD-0759, not signing checked by an application program — which is exactly the thing [D171](#d171--solana-stays-planned-after-its-14-december-update-2026-12-15) found missing on 15 December. It also delivers the public cluster Solana Developers promised on 16 December.
 - **Why it still does not reach Testing: the tag cannot be written honestly.** [D80](#d80--partial-split-into-partly-live-and-testing-2026-12-13) requires a Testing cell on this page to carry one of three tags — testnet, devnet, or released, not enabled. edgenet is none of them. It is not Solana's standing testnet, which is a different named cluster; it is not devnet, where the only post-quantum signing is still done by application programs; and it is not released software, because every node runs a developer's personal fork of Agave rather than a release. A level whose required tag would have to be inaccurate is the wrong level.
 - **The cluster is also temporary.** Its own page gives a seven-day time to live from 17 December and its own genesis hash, so it is a fresh chain that is expected to be gone by about 24 December. Banking a level on an artefact that will not exist next week would have to be undone, and undoing a level is worse than waiting a week to raise one.
-- **SIMD-0759 was merged on 18 December, and that means less than it sounds.** The document is now in the proposals directory, but it still reads `status: Idea` and its feature key is still the placeholder text (CH-998). Merging the pull request published the design; it did not accept the proposal or gate the feature. The row said "Idea, open pull request" and now says merged with no feature key, which is a correction either way.
+- **SIMD-0759 was merged on 18 December, and that means less than it sounds.** The document is now in the proposals directory, but it still reads `status: Idea` and its feature key is still the placeholder text (CH-0998). Merging the pull request published the design; it did not accept the proposal or gate the feature. The row said "Idea, open pull request" and now says merged with no feature key, which is a correction either way.
 - **The case for moving it, recorded because it is strong and will be made again.** D171's stated test was "a protocol feature on devnet", and the protocol feature now exists and anyone can exercise it. A reader who weighs the substance over the word "devnet" would put Accounts at Testing today. This entry rests on the tag and on the cluster's seven days, not on a claim that nothing has changed.
 - **What would move it, so the next person does not redo this.** Any one of: the typed signer reaching Solana's standing devnet or testnet, which would make the tag true; the feature shipping in an Agave release behind a flag, which would be "released, not enabled"; or SIMD-0759 reaching Accepted with a feature key. The first of those is the likeliest and would settle it on its own.
 - **The timeline did not move again.** The announcement names no date and does not revisit the February 2027 target that [D222](#d222--a-page-dated-by-the-build-says-so-instead-of-promising-dates-that-are-still-ahead-2026-12-18) governs the wording of. A second move in two days was looked for and not found, which is worth recording as a negative result.
@@ -805,7 +811,7 @@ Each entry says who decided:
 ### D251 — Avalanche accounts move to testing after Quill, and a searched-absence claim is withdrawn (2026-12-18)
 
 - **Decision:** Avalanche's Accounts cell moves from `planned` to `testing`, tagged `testnet`. Consensus stays `none`. `as_of` moves to 2026-12-18, the day the project's own page was read ([D220](#d220--a-references-date-is-not-evidence-that-a-row-was-re-checked-2026-12-17)).
-- **What changed:** Ava Labs published Quill on its own blog on 17 December: an ML-DSA (FIPS 204) verification precompile, plus an immutable Quill Verifier contract that an existing ERC-1271 smart account, such as a Safe v1.5.0 multisig, can add as an owner. It is running on a dedicated Avalanche testnet L1, and the page invites people to trial it (CH-999).
+- **What changed:** Ava Labs published Quill on its own blog on 17 December: an ML-DSA (FIPS 204) verification precompile, plus an immutable Quill Verifier contract that an existing ERC-1271 smart account, such as a Safe v1.5.0 multisig, can add as an owner. It is running on a dedicated Avalanche testnet L1, and the page invites people to trial it (CH-0999).
 - **Why this reaches Testing where Solana's edgenet did not.** [D80](#d80--partial-split-into-partly-live-and-testing-2026-12-13) requires a Testing cell on this page to carry one of three tags, and here `testnet` can be written truthfully: it is a testnet, it is open, and it has no stated expiry. [D246](#d246--solana-stays-planned-after-edgenet-and-the-tag-is-the-reason-2026-12-18) held Solana at `planned` for the opposite reason — no tag fitted a seven-day cluster running a personal fork. The two entries use the same test and reach different answers, which is the test doing its job rather than two different standards.
 - **The precedent that settles it:** `polygon-pos` is the same shape — ML-DSA verification for smart contracts and smart accounts, live on a devnet, nothing on mainnet — and it sits at `testing` with the tag `devnet`. Holding Avalanche at `planned` for the same facts would have made the ladder mean different things on two rows.
 - **What the level does not claim.** It is not on Fuji, Avalanche's standing public testnet, and not on any mainnet. Ava Labs says the implementation is *ready for* external auditing, so it is unaudited. Reaching the C-Chain needs an ACP and a validator vote, and neither has begun.
@@ -999,18 +1005,18 @@ Each entry says who decided:
 ### D166 — Posts on X read through a public mirror (2026-12-15)
 
 - **Decision:** when X's own embed does not give a post's full text, it may be read through a public mirror of the post. The site cites the x.com link and quotes only words that match the post.
-- NEAR's 8 December post (CH-115) was read this way, and its consensus cell and milestone now cite it instead of a media report.
+- NEAR's 8 December post (CH-0115) was read this way, and its consensus cell and milestone now cite it instead of a media report.
 - **Decided by:** the maintainer.
 - **Why:** not recorded.
 
 ### D173 — Circle's whitepaper cited from the PDF itself (2026-12-15)
 
-- **Decision:** CH-012 and ST-003 now link the PDF of Circle's whitepaper ("Circle's Post-Quantum Security Roadmap", May 2026), instead of the 30 May Arc community post that announced it.
-- The post stays cited as its own references (CH-868, ST-011), for what only it says: a post-quantum signature scheme in beta at Arc mainnet launch. It is not an alternative link (`also`), since those are other copies of the same document and the post is a separate announcement.
-- Arc's "permissioned proof-of-authority" validators now cite Circle's validator announcement (CH-015): neither the whitepaper nor the post says it.
+- **Decision:** CH-0012 and ST-0003 now link the PDF of Circle's whitepaper ("Circle's Post-Quantum Security Roadmap", May 2026), instead of the 30 May Arc community post that announced it.
+- The post stays cited as its own references (CH-0868, ST-0011), for what only it says: a post-quantum signature scheme in beta at Arc mainnet launch. It is not an alternative link (`also`), since those are other copies of the same document and the post is a separate announcement.
+- Arc's "permissioned proof-of-authority" validators now cite Circle's validator announcement (CH-0015): neither the whitepaper nor the post says it.
 - **Decided by:** the maintainer's rule to cite the best reference ([D84](#d84--cite-the-best-reference-with-alternative-links-2026-12-11)), applied to these two references.
 - **Why:** the reference title said "whitepaper" while the link pointed at the post.
-- **Alternatives considered:** linking the arc.io landing page of the whitepaper; adding the PDF as a new reference and leaving CH-012 and ST-003 on the post.
+- **Alternatives considered:** linking the arc.io landing page of the whitepaper; adding the PDF as a new reference and leaving CH-0012 and ST-0003 on the post.
 
 ### D176 — A dated strip of standards on the Algorithms page (2026-12-15)
 
@@ -1062,7 +1068,7 @@ Each entry says who decided:
 ### D220 — A reference's date is not evidence that a row was re-checked (2026-12-17)
 
 - **Decision:** correcting a reference's publication date does not move the `as_of` of any row that cites it, and so does not move that page's `lastmod` in the sitemap.
-  - Applied in plan #74 to HW-003, the Blockstream quarterly update, whose date went from the bare year `2026` to `2026-11-05`. Nineteen citations stopped showing only a year; no `as_of` moved.
+  - Applied in plan #74 to HW-0003, the Blockstream quarterly update, whose date went from the bare year `2026` to `2026-11-05`. Nineteen citations stopped showing only a year; no `as_of` moved.
   - Built pages do change, because a reference's date is rendered wherever the reference is cited. Five changed here, which is the expected result and shows the citation is live on each of them.
 - **Why:** the two dates answer different questions. A reference's date is metadata about the source, fixed by whoever published it; a row's `as_of` is this site's claim about when it last read the project. Correcting the first is not evidence about the second.
 - **What moving `as_of` would have asserted:** that five rows were re-verified on 17 December 2026, when one metadata field had been fixed and no project channel had been read again. That is the quiet overstatement this plan exists to remove, and it would have been published as a `lastmod` telling search engines the pages held newer information.
@@ -1076,7 +1082,7 @@ Each entry says who decided:
   - **The quotation marks are the point.** They say the words are the document's own title and not this site's paraphrase, which is how the data already cited CPS-0027 and TIP-899 by hand.
   - **Asked for, not automatic.** The build refuses `|title` on a standard that has no title.
   - **Every `[[std:` must begin a marker the build can render.** A marker the renderer cannot read is not dropped and does not fail: it is printed to the page as its own source text, since `REF_MARKER` refuses anything holding `std:` or a pipe and the unmarked-standard test looks for an upper-case series word. A build error is the only guard there is, so a missing bracket, an upper-case id or a title typed into the marker all fail the build.
-  - **And no built page carries a `[[` at all.** The check above knows the marker forms it was written for; this one knows none of them, so it also catches a form invented later. Measured before it became a rule: no page of the site as built carries one. `[[CH-054|the EF's plan]]` is the proof that the two are not the same guard — it passes validation with 0 errors and is caught only on the page.
+  - **And no built page carries a `[[` at all.** The check above knows the marker forms it was written for; this one knows none of them, so it also catches a form invented later. Measured before it became a rule: no page of the site as built carries one. `[[CH-0054|the EF's plan]]` is the proof that the two are not the same guard — it passes validation with 0 errors and is caught only on the page.
   - **Three standards have no title and keep the field out:** FIPS 206 is unpublished, NIST's additional-signatures process is a process rather than a document, and SIMD-0714's own title field holds only the series word.
 - **Why:** a reader meeting "EIP-8483" or "FIPS 204" learns nothing from the number. The maintainer asked for the easier-to-understand name beside it.
 - **Why it is not rendered at every marker:** the data holds 434 standard markers, and the prose already glosses many of them by hand — "Draft [[std:eip-8141]] (frame transactions)", "[[std:fips-205]] ({{slh-dsa}})". Expanding every marker would print the gloss twice and roughly double the length of table cells that exist to be scanned, so the expansion is asked for where it helps and left out where the sentence already explains.
@@ -1087,13 +1093,46 @@ Each entry says who decided:
 - **Decided by:** an assistant default, applied in run 33 and awaiting the maintainer's confirmation, under the request for "the EIP title (easier to understand name) with the EIP number".
 
 
+### D253 — A dated absence may not be republished without re-checking it (2026-12-18)
+
+- **Decision:** an absence claim taken from a row ("none found", "no plan published", "no such proposal") may be used in a card, deck, post or other published asset only if the search is re-run on the day that asset is published, and the asset carries that day's date. If the search cannot be re-run that day, the claim is dropped rather than hedged.
+- **Decided by:** the maintainer, after two absence claims were answered on 18 December 2026.
+- **Why:** [D71](#d71--the-first-level-scale-and-a-dated-none-2026-12-09) makes a row's absence correctly scoped, because the cell carries its own search date and is read with it. A published asset carries no such date and is heard in the present tense, so the scope that made the row honest is stripped on republication. On 18 December the Aptos row's "no such proposal in Aptos's mainnet proposals as of 1 Dec" and the Avalanche row's "no Ava Labs publication of it was found" were both answered by sources the maintainer supplied, within hours of each other.
+- **Alternatives considered:** hedging the claim on the asset, for example "no plan appears to have been published". Rejected, because a hedge keeps the assertion while removing what made it checkable.
+- **Note on what went wrong:** neither claim is established to have been false when written. The only dated counter-evidence for Aptos, AIP-137's status commit of 7 December, is later than the search that recorded the absence. The rule exists because a true claim expires, not because a search was poor: a control aimed at research quality would have caught neither case.
+- **The row end of the same event:** [D251](#d251--avalanche-accounts-move-to-testing-after-quill-and-a-searched-absence-claim-is-withdrawn-2026-12-18) withdraws the Avalanche claim in the row itself, rather than annotating it beside a new citation, because a claim that we searched and found nothing is a claim about our own searching. This entry governs the other end: what may then be said in something the project publishes. The two were written from opposite directions on the same day and should be read together.
+- **A wider form of the same test:** if a claim survives only on a distinction its reader will not make, it has already failed as published text. The Aptos claim could be defended for an hour on the difference between an improvement proposal and an on-chain governance vote. A reader does not perform that distinction, and the defence collapsed when the proposal was found.
+
+
+### D256 — Every reference id is padded to four digits, and the files are kept in id order (2026-12-19)
+
+- **Decision:** a reference id carries four digits, `CH-0001` and not `CH-001`, in the reference files and in every citation. Each `data/references/*.json` is kept in ascending id order, and `tests/test_reference_ids.py` fails on an id that is not `<PREFIX>-<digits>`, on a file holding two widths at once, on an id under four digits, and on a file whose ids do not ascend.
+- **Why:** an id is a string and the files are ordered by hand, so the order is the text order, and `CH-1000` sorts before `CH-998` because "1" precedes "9".
+- **It was no longer hypothetical when this was written.** `CH-1000` and `CH-1001` had been allocated, and `data/references/chains.json` held exactly one pair out of text order, `CH-999` followed by `CH-1000`, while being in perfect number order. That is the whole defect in one line: the file was right by the convention a reader applies and wrong by the one a sort applies.
+- **What the padding is for, exactly:** it makes the text order the number order again, for a reader scanning the file, for a seat looking for the next free number, and for any sort anywhere that does not know the convention.
+- **The rule above 9999:** the file is widened to five digits for **every** id it holds, in one change, never for the new id alone. The test enforces one width per file, so a lone wider id fails and a complete widening passes; that is the same defect at the next power of ten, and this is what stops it being rediscovered.
+- **What it touched:** 1,679 ids and 9,604 occurrences across 103 files, plus 60 rebuilt pages. No reference was renumbered and no text was rewritten: reversing the padding returns 154 of the 164 changed files byte-identical to the previous commit, five are the reordered reference files holding the same entries in a new order, and five are this log and four test files changed by hand for the reasons below.
+- **Five files were reordered:** `algorithms`, `bridges`, `node-upgrades-l1`, `rollup-proofs` and `timeline` each held at least one entry out of sequence. The entries were moved, not renumbered, and the move was checked to leave the set of entries identical.
+- **Three tests expected exactly three digits** (`test_new_rows`, `test_guidance_rows`, `test_wrapped_assets`) and now accept four or more, so the widening above does not break them either.
+- **A test whose subject is the id format keeps its own ids unpadded.** The first pass padded the literals inside `tests/test_reference_id_order.py`, which broke `test_text_sorting_is_what_this_guards_against` outright and would have quietly emptied `test_a_four_digit_id_follows_the_three_digit_ones` and `test_leading_zeros_do_not_change_the_number`. Those ids demonstrate the defect and `id_order`'s tolerance of either width; they are not citations, so they were restored and a comment now says why.
+- **Old entries of this log were padded too**, so that an id quoted in a past decision still names a reference that exists. The decisions themselves were not touched, and the test deliberately does not read this file, so an entry may still quote a historical id in its old form when it is discussing the change itself.
+- **Why a test and not a build check:** the loader reads the references into a dictionary, where a file's order is not data and cannot be checked. A rule about how the repository's own files are stored belongs in a test over those files, and keeping it out of validation leaves every test fixture free to use the malformed or unknown ids it needs to exercise an error path.
+- **Relation to [D252](#d252--reference-ids-sort-by-their-number-not-by-their-text-2026-12-18):** that entry fixes the same defect at the other end, by sorting the references page on the number at render time, and it refused padding as too wide a change. Both now apply, and they are complementary rather than duplicated.
+  - **Each one alone fixes the page.** With the padding in place and `_references_by_file` left as a plain text sort, all 1,676 ids then in the data listed in number order across all 26 prefixes. `id_order` reaches the same result by another route, and reads a padded id as the same number, which D252's own `test_leading_zeros_do_not_change_the_number` already proved.
+  - **Only the padding reaches the files.** `pqsite/render/references.py` holds the only sort of reference ids in the package, so `id_order` settles that one call site; a page, a report or a script written later that sorts ids would meet the defect again, because the convention lives in a function rather than in the data.
+  - **What is superseded, and what is not.** D252's clause that the reference files "are not kept in id order, and that is left alone" no longer holds; the rest of the entry stands, and the comment in `tests/test_reference_id_order.py` that recorded the same choice was updated to point at the test that now covers the files.
+  - **What padding does not buy, said plainly:** appending `CH-1000` after `CH-999` puts it in the right place in the file either way. Padding is not what keeps a hand-maintained file in order; it is what makes the order the same under every reading of it.
+- **Alternatives considered:** sorting numerically and leaving the ids alone, which is D252, not taken as the whole answer because it leaves the files themselves ordered by text; padding only ids from here on, refused because two conventions in one file postpone the scramble instead of preventing it; and leaving the defect until a file passes 999, overtaken by events, since it had.
+- **The cost, recorded because it was the stated objection:** 9,604 occurrences across 103 files is a wide change for a defect a sort key also addresses, and it adds a line to `git blame` on every data file. The maintainer weighed that against a one-off and chose the one-off.
+- **Decided by:** the maintainer, after the defect was found by the seat holding the chains file, which had already shipped the sort key; the padding width, the per-file width rule and the test's contents are an assistant's, under that decision.
+
 ### D252 — Reference ids sort by their number, not by their text (2026-12-18)
 
 - **Decision:** the references page orders ids with `id_order` in `pqsite/render/references.py`, which sorts on the prefix and then the number as an integer. `tests/test_reference_id_order.py` guards it.
-- **Why:** sorting ids as text puts `CH-1000` before `CH-998`, because "1" sorts before "9". The chains section reached 999 references today, so the next id allocated would have rendered in the wrong place on a public page.
-- **Nothing was failing.** The bug could not appear while every section held fewer than 1,000 references, and no test covered the ordering, so it would have shipped silently as a scrambled list. **This is the second thing found today that the build cannot catch**; see [D253](#d253--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18).
+- **Why:** sorting ids as text puts `CH-1000` before `CH-0998`, because "1" sorts before "9". The chains section reached 999 references today, so the next id allocated would have rendered in the wrong place on a public page.
+- **Nothing was failing.** The bug could not appear while every section held fewer than 1,000 references, and no test covered the ordering, so it would have shipped silently as a scrambled list. **This is the second thing found today that the build cannot catch**; see [D253](#d254--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18).
 - **Reference files are not kept in id order, and that is left alone.** Five of them (`algorithms`, `bridges`, `node-upgrades-l1`, `rollup-proofs`, `timeline`) hold at least one id out of sequence, because an id added later is sometimes placed beside the entry it belongs with. The page sorts at render time, so the file order does not matter, and a test asserting one was written and then removed rather than reorder five files to fit it.
-- **Status: that bullet is superseded** by the later decision that pads every reference id to four digits and keeps each `data/references/*.json` in id order, reordering those same five files. It is `resource-seat`'s entry and is not yet on this branch, so it is named rather than linked here; the link belongs there at the merge, once its number settles. The rest of this entry stands, and `id_order` reads a padded id as the same number.
+- **Status: that bullet is superseded by [D256](#d256--every-reference-id-is-padded-to-four-digits-and-the-files-are-kept-in-id-order-2026-12-19)**, which pads every reference id to four digits and does keep each `data/references/*.json` in id order, reordering those same five files. The rest of this entry stands: `id_order` reads a padded id as the same number, so the sort key and the padding compose rather than compete.
 - **Alternatives considered:** zero-padding every id to four digits, refused because it rewrites every id in every data file and every citation marker on the site for a problem a sort key solves; leaving it and allocating `CH-1000` anyway, refused because it ships a visibly mis-ordered page.
 - **Decided by:** the assistant, on hitting the ceiling while allocating ids for the Aptos row. The maintainer has not reviewed it.
 
@@ -1463,7 +1502,7 @@ Each entry says who decided:
 - **Decision:**
   - No Bithumb row: its own notice pages could not be read. No Korbit row: only media reports were found.
   - NGRAVE, SafePal and ELLIPAL keep an empty "today" field, shown as "not stated": their only sources are the vendors' home pages, which do not name the schemes in use.
-  - CH-116 stays a release-notes page; the commit-pinning rule (D120) applies to code files only.
+  - CH-0116 stays a release-notes page; the commit-pinning rule (D120) applies to code files only.
   - Dash and Aster are ranked from the same market listing as the other chains; Aster because its own docs call ASTER its native token.
   - Coinbase's exchange row does not cite Coinbase's July post: its key system's plan stays on the custody row, and the exchange row links it (D45).
 - **Decided by:** the maintainer for Coinbase ("Point to the custody row"); the rest are assistant defaults under the plan.
@@ -2005,6 +2044,44 @@ Each entry says who decided:
 - **It serves more than this chart.** Any stacked chart's segment may name a group, so the algorithm-share chart, if it is ever built, filters the same table through the same function rather than a second mechanism.
 - **Alternatives considered:** a clickable rectangle, refused above on D92; one number a row instead of a sentence, refused because the sentence is the chart's text equivalent and splitting it would cost the reading D148 protects; fewer segments on a phone, considered while the controls overlapped and dropped once the measurement showed all fourteen fit; and a filter only above some width, dropped for the same reason.
 - **Decided by:** the maintainer asked for interactive breakdowns; the three properties above were the orchestrator's conditions for approving it. The measurements and the 27.5 px figure are assistant defaults, awaiting the maintainer's confirmation.
+### D242 — Rows of a status table are separated by 2 px, the separation a phone already has (2026-12-18)
+
+- **Decision:** at table widths, each row of a status table carries a 2 px top rule instead of the 1 px rule every table cell gets. The card layout's own 2 px rule between rows is unchanged; this brings the two into line.
+- **Why:** a 1 px rule is too thin for the rows it separates. Measured on the built Blockchains page at 1280 px: a row's median height is **215 px** (91 to 389) and **4.2 rows** fit on one screen, so two adjacent rows read as one block of prose. On a phone the same table reads better, and the 2 px rule between cards is why.
+- **What it costs:** nothing. One declaration, no script, no stored state, and a reader with no JavaScript sees it.
+- **Alternatives considered:** zebra striping, rejected — it would put the 180 status badges of that page on one of two backgrounds, doubling the contrast pairs the scan of [D162](#d162--wide-tables-reachable-by-keyboard-an-accessibility-scan-before-publishing-2026-12-15) has to clear in both themes, to answer a complaint one rule answers. More cell padding, rejected for the reason in [D243](#d243--a-milestone-cell-carries-the-same-word-budget-as-a-layer-cell-2026-12-18): padding comes out of columns whose text already wraps, so it returns as row height.
+- **Decided by:** the maintainer asked for clearer separation between projects; the 2 px rule and the refusal of striping are assistant defaults, awaiting the maintainer's confirmation.
+
+### D243 — A milestone cell carries the same word budget as a layer cell (2026-12-18)
+
+- **Decision:** a row's milestone cell over 25 visible words is a build warning, the same number as the layer cells of [D147](#d147--short-lines-on-long-cells-2026-12-14), counted by the same `visible_words`. The remedy differs: the sentence itself is tightened, because this column has no `short` line to fold into.
+- **Why it had no budget:** the layer cells have had one since D147; the milestone never did, and it shows. Measured on the built Blockchains page at 1280 px, the milestone column sets the height of **13 rows of 90** and reaches **317 px** of content while averaging 112.
+- **Why the same number and not a tighter one:** so the site has one idea of "too long for a cell" rather than two that drift apart. A tighter budget of 20 words would have flagged 34 cells against 15; which is the right number is a content judgement, and 25 is the one already in use.
+- **What it flags today:** 15 cells across nine category pages, the longest at 57 words. None was rewritten in this change: the prose belongs to the pages' own rounds, and a warning does not fail the build.
+- **Why not a `short` line for the milestone too:** a layer cell's full text moves to the row's details list, and that list holds the layer texts only. Folding a milestone would need the details list to carry it as well, which is a renderer change rather than a budget. Worth doing if an editorial pass finds a milestone that cannot be said in 25 words.
+- **Decided by:** assistant default from the table-readability review, awaiting the maintainer's confirmation.
+
+### D244 — The table heading sticks from 80 rem, and a browser check holds the clip that lets it (2026-12-18)
+
+- **Decision:** from `80rem`, the wrapper of a status table is `overflow-x: clip` instead of `overflow-x: auto`, and the heading row is `position: sticky`. Below that width nothing changes: the wrapper scrolls sideways and the heading does not stick.
+- **What it changes about [D150](#d150--no-sticky-table-header-2026-12-14):** D150's reason was right and still is — a sticky element sticks to its nearest scrolling ancestor, and `.table-scroll` scrolls horizontally with no vertical scroll of its own, so the heading had nothing to stick to. What changed is that the wrapper need not be a scroll container at a width where the table fits. `clip` clips without creating a scrollport, which `auto` could not. D150 is not superseded in its reasoning; its conclusion now holds only below this breakpoint.
+- **Measured:** the heading sits at the top of the window and stays there with the table's middle on screen, in Chromium 156, Firefox 162 and WebKit 27.2 at 1280 px. The site header is not sticky — its computed position is `static` at 390 and 1280 — so there is no second sticky element to collide with, and the section panels of [D207](#d207--the-headers-section-panels-are-popovers-not-folds-2026-12-17) are in the browser's top layer, above any z-index.
+- **The risk the breakpoint answers:** a clipped table wider than its box loses those pixels with **no scrollbar to reveal them**. Measured: the widest status table, Blockchains with 7 columns, cannot be drawn narrower than 1,083 px, so it needs a 1,117 px viewport; at 1024 px, 93 px of its last column would vanish. The narrowest widths of the other 18 tables run from 666 to 1,038 px.
+- **Why 80 rem and not 72 rem:** 72 rem (1152 px) would reach more readers and leave 35 px of headroom on the worst page, which one more column or one longer milestone would eat. 80 rem is the breakpoint the stylesheet already has, leaves 163 px, and adds no new breakpoint. Readers between 1024 and 1279 px get no sticky heading; the site has no analytics, by decision, so how many that is cannot be known.
+- **The check, because the failure is silent:** `tests/pw/tables.spec.mjs` asserts at this width that no clipped status table is wider than its box, across all 19 pages that have one, and that the heading does in fact stick. `tests/test_table_reading.py` holds the stylesheet side: the sticky rule and the clip live inside the 80 rem block, and `overflow-x: clip` appears nowhere else in the file.
+- **Decided by:** the maintainer asked for sticky table headers; the breakpoint, the clip and the browser check are assistant defaults, awaiting the maintainer's confirmation.
+
+### D245 — The filter boxes reserve their own height on a page the script has marked (2026-12-18)
+
+- **Decision:** on a page `theme.js` has marked, a `.table-filter` or `.row-filter` that is still `hidden` keeps its own box in the layout, invisible, so revealing it moves nothing. Both count lines reserve one line of their own font while empty. With no script there is no mark, no reservation and no box.
+- **What it answers:** [D204](#d204--the-filter-boxs-layout-shift-is-not-fixed-in-plan-73-and-why-2026-12-17), whose deferral was ruled on by the maintainer on 18 December. Measured before the change, on the built Blockchains page: revealing the two boxes pushed the table down **234 px at 1280 px and 472 px at 390 px**, identically in Chromium and Firefox. The page scored zero for it only because the boxes sit below the first screen, which is the correction D204 already records for Node upgrades.
+- **Measured after:** the table sits within 1 px of the same place whether or not `site.js` has run, in all three engines at both widths. A page with JavaScript disabled reserves nothing and still carries the whole table.
+- **No height is guessed, and nothing had to be made deterministic.** The space reserved is the element itself, so the reservation cannot drift from the box. That is what D204 refused to do by hand, for a box whose hint sentence wraps to a different number of lines at each width.
+- **The 56 px that the element's own height did not cover**, found by the browser check rather than by reading: both count paragraphs are empty until the script writes "Showing 90 of 90" into them, and an empty paragraph has no line box. One line of their own font is reserved instead, which is 28 px each.
+- **What this did not trade.** The ruling's route was to hide the hint paragraph visually and reserve the deterministic remainder, which would have taken a visible hint away from sighted readers — D204 calls that "a content call". Reserving the element itself removes the shift **without** touching the hint, so the hint is still shown and nothing was traded. If the maintainer wants it hidden for another reason, that is one line and it is their call, not a layout need.
+- **What it costs:** on a page whose script is marked but never arrives, a reader sees blank space where the box would be. That is the only cost, and it needs the script to be blocked after `theme.js` has run.
+- **Alternatives considered:** building the box into the HTML and letting the script only wire it, which D204 named and which trades the principle that the page is complete without the script for a control that does nothing; and a reserved slot of a hand-written height, which D204 refused as trading a shift for a gap.
+- **Decided by:** the maintainer ruled that D204 be fixed by reserving rather than by drawing a dead control; reserving the element itself, rather than hiding the hint first, is an assistant default, awaiting the maintainer's confirmation.
 
 ## Privacy and security of the site
 
@@ -2132,13 +2209,14 @@ Each entry says who decided:
 - So after the list is regenerated the seam is read, the numbers are counted, and every body citation is resolved to the title it claims, rather than taken from the tool's success message.
 - **Decided by:** an assistant default, awaiting the maintainer's confirmation.
 
-### D253 — A conflict under `docs/` is resolved by rebuilding, never by hand (2026-12-18)
+### D254 — A conflict under `docs/` is resolved by rebuilding, never by hand (2026-12-18)
 
 - **Decision:** when a merge conflicts under `docs/`, the conflict is never resolved by editing the page or by taking one side. Merge the sources under `data/`, `content/` and `pqsite/`, re-run `build.py`, and commit whatever it writes. Where a conflict spans both sources and built pages, resolve the sources first and let the build settle the pages.
 - **Why the obvious check does not help.** `build.py --check` validates the data, and the sitemap check compares the sitemap against the list of pages the build just wrote. **Neither compares a built page with what the data would produce.** `sitemap_xml(site, pages)` only ever learns which files exist. A hand-resolved `docs/chains.html` keeps its filename, so both checks pass and nothing flags it.
 - **This has happened.** During a merge on 18 December a rebuild picked up another worktree's uncommitted data, and the staged page cited a reference the staged data did not define. **`build.py --check` and the sitemap check both passed.** So the rule is not a precaution against something imagined.
 - **The check that does work:** build into a separate directory and `diff -rq` it against `docs/`. No differences means `docs/` is exactly what the sources produce. Run it before committing a merge, and make sure no other worktree has uncommitted data when you do.
 - **Why it gets its own entry.** The rebuild-and-diff method is recorded in [D241](#d241--the-overview-charts-numbers-filter-the-table-under-it-2026-12-18) as a bullet about that change, and someone meeting a merge conflict is not reading the entry about the chart filter.
+- **The companion rule:** [D253](#d253--a-dated-absence-may-not-be-republished-without-re-checking-it-2026-12-18) takes the same mid-merge case as its evidence and forbids republishing a dated absence without re-checking it. That entry says what must not be republished; this one says how the page carrying it is produced. **A hand-resolved page is one of the ways a stale absence reaches a reader**, so the two cover one failure from each end.
 - **Decided by:** the maintainer's orchestrator, on a finding from this seat and `resource-seat`, after both verified in `pqsite/render/sitemap.py` that the sitemap check cannot catch it.
 
 ## Workflow and commits
@@ -2226,7 +2304,7 @@ Each entry says who decided:
 
 - **Decision:** the validator judged the run ready, with four nits.
   - Applied: a tooling detail in Bittensor's explorer cell became "the page could not be read".
-  - Kept: two stablecoin references (ST-010, ST-011) share a URL with a chain reference, so each category's reference list cites its own copy; the build warns and does not fail.
+  - Kept: two stablecoin references (ST-0010, ST-0011) share a URL with a chain reference, so each category's reference list cites its own copy; the build warns and does not fail.
   - Kept: the Taurus level change ships with this plan, although the plan changes no level itself; the maintainer decided it (D170).
   - Kept: Abelian's exchange cell stays "not found", although it cites MEXC's closed deposits; the maintainer chose "not found" with a mention of MEXC (D175).
 - **Why:** the Taurus and Abelian findings follow the maintainer's own rulings of the same day. For the shared URLs, each page keeps its own reference list, so a source cited on two pages gets an entry in each, and the warning is accepted (the maintainer, 2026-12-15).

@@ -64,8 +64,8 @@ class EveryPageTest(RenderCase):
 class ReferenceMarkerTest(RenderCase):
     def test_marker_links_to_an_item_of_the_page_reference_list(self):
         page = self.chains_page()
-        self.assertIn('<a href="#ref-CH-001" aria-label="Reference 1">[1]</a>', page)
-        self.assertRegex(page, r'(?s)<section class="references" id="references">.*<li id="ref-CH-001">')
+        self.assertIn('<a href="#ref-CH-0001" aria-label="Reference 1">[1]</a>', page)
+        self.assertRegex(page, r'(?s)<section class="references" id="references">.*<li id="ref-CH-0001">')
 
     def test_every_marker_target_exists_on_the_page(self):
         page = self.chains_page()
@@ -77,10 +77,10 @@ class ReferenceMarkerTest(RenderCase):
     def test_same_reference_keeps_one_number(self):
         site = load_site(self.files)
         ctx = PageContext("chains.html")
-        first, second = text("[[CH-002]]", site, ctx), text("again [[CH-002]]", site, ctx)
+        first, second = text("[[CH-0002]]", site, ctx), text("again [[CH-0002]]", site, ctx)
         self.assertIn("[1]", first)
         self.assertIn("[1]", second)
-        self.assertEqual(ctx.cited, ["CH-002"])
+        self.assertEqual(ctx.cited, ["CH-0002"])
 
 
 class TermHelpTest(RenderCase):

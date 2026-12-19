@@ -331,7 +331,7 @@ class EmptyProgressDataTest(SiteDataCase):
 
     def test_a_demonstrated_item_needs_its_code_and_takes_no_error_model(self):
         item = {"label": "A lab", "kind": "demonstrated", "logical_qubits": 2, "date": "2026-01",
-                "code": "Error-corrected: a distance-5 code.", "refs": ["QC-001"]}
+                "code": "Error-corrected: a distance-5 code.", "refs": ["QC-0001"]}
         self.files["quantum.json"]["progress"] = [dict(item, code="")]
         self.assertError("a demonstrated item needs its code")
         self.files["quantum.json"]["progress"] = [dict(item, error_model="0.1%")]
@@ -339,19 +339,19 @@ class EmptyProgressDataTest(SiteDataCase):
 
     def test_a_needed_item_needs_its_error_model_and_an_estimate_reference(self):
         item = {"label": "A paper", "kind": "needed", "logical_qubits": 1200, "date": "2026-01",
-                "error_model": "Surface code, 0.1% error.", "refs": ["QC-001"]}
+                "error_model": "Surface code, 0.1% error.", "refs": ["QC-0001"]}
         self.files["quantum.json"]["estimates"][0]["target"] = sitedata.QUANTUM_CURVE_TARGET
         self.files["quantum.json"]["progress"] = [dict(item, error_model="")]
         self.assertError("a needed item needs its error_model")
-        self.files["quantum.json"]["estimates"][0]["refs"] = ["QC-002"]
-        self.files["references/quantum.json"] = [QC_REFERENCE, dict(QC_REFERENCE, id="QC-002")]
+        self.files["quantum.json"]["estimates"][0]["refs"] = ["QC-0002"]
+        self.files["references/quantum.json"] = [QC_REFERENCE, dict(QC_REFERENCE, id="QC-0002")]
         self.files["quantum.json"]["progress"] = [item]
         self.assertError(f"a needed item must cite a reference of an {sitedata.QUANTUM_CURVE_TARGET} estimate")
 
     def test_a_count_that_is_not_a_whole_number_is_an_error(self):
         self.files["quantum.json"]["progress"] = [
             {"label": "A lab", "kind": "demonstrated", "logical_qubits": "48", "date": "2026-01",
-             "code": "Error-corrected.", "refs": ["QC-001"]}]
+             "code": "Error-corrected.", "refs": ["QC-0001"]}]
         self.assertError("logical_qubits is not a whole number")
 
 
@@ -509,7 +509,7 @@ class PartialDateFoldTest(SiteDataCase):
     def test_a_year_only_result_on_the_cuts_year_stays_open(self):
         self.files["quantum.json"]["hardware"] = [
             {"date": "2025", "who": "Lab", "modality": "ions", "kind": "paper", "finding": "A year-only result.",
-             "refs": ["QC-001"]}]
+             "refs": ["QC-0001"]}]
         open_side, folded = self.hardware_sides()
         self.assertIn("A year-only result.", open_side)
         self.assertNotIn("A year-only result.", folded)
@@ -517,9 +517,9 @@ class PartialDateFoldTest(SiteDataCase):
     def test_a_result_a_day_before_the_cut_folds(self):
         self.files["quantum.json"]["hardware"] = [
             {"date": "2025-06-14", "who": "Lab", "modality": "ions", "kind": "paper", "finding": "Just too old.",
-             "refs": ["QC-001"]},
+             "refs": ["QC-0001"]},
             {"date": "2025-06-15", "who": "Lab", "modality": "ions", "kind": "paper", "finding": "Just recent enough.",
-             "refs": ["QC-001"]}]
+             "refs": ["QC-0001"]}]
         open_side, folded = self.hardware_sides()
         self.assertIn("Just too old.", folded)
         self.assertIn("Just recent enough.", open_side)

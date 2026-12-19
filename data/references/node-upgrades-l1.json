@@ -1,6 +1,6 @@
 [
   {
-    "id": "NL-001",
+    "id": "NL-0001",
     "title": "Bell, Protocol 30 Upgrade Guide",
     "publisher": "Stellar Development Foundation",
     "date": "2026-11-23",
@@ -9,7 +9,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-002",
+    "id": "NL-0002",
     "title": "15x Bandwidth, Better Rollup Governance: Ushuaia is Live!",
     "publisher": "Nomadic Labs",
     "date": "2026-06-30",
@@ -18,7 +18,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-003",
+    "id": "NL-0003",
     "title": "Announcing Ushuaia, Tezos' 21st Protocol Upgrade Proposal",
     "publisher": "Nomadic Labs, Trilitech and Functori",
     "date": "2026-04-20",
@@ -27,7 +27,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-004",
+    "id": "NL-0004",
     "title": "Octez version 25 release notes: support for the Ushuaia protocol",
     "publisher": "Octez (Tezos)",
     "date": "2026",
@@ -36,7 +36,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-005",
+    "id": "NL-0005",
     "title": "Introducing Quantumnet, Tezos' experimental post-quantum testnet",
     "publisher": "Tezos Commons",
     "date": "2026-09-24",
@@ -45,7 +45,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-006",
+    "id": "NL-0006",
     "title": "Zebra releases: 8.0.0-rc.0, 8.0.0-rc.1, 8.0.0 and 8.0.1 (NU8)",
     "publisher": "Zcash Foundation",
     "date": "2026-12-16",
@@ -54,7 +54,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-007",
+    "id": "NL-0007",
     "title": "ZIP 280: Deployment of the NU8 Network Upgrade (Draft)",
     "publisher": "Zcash",
     "date": "2026-12-04",
@@ -63,7 +63,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-008",
+    "id": "NL-0008",
     "title": "Circle launches Arc mainnet",
     "publisher": "Circle",
     "date": "2026-09-16",
@@ -72,7 +72,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-009",
+    "id": "NL-0009",
     "title": "Post-quantum security: SLH-DSA-SHA2-128s verification is live on Arc mainnet",
     "publisher": "Arc (Circle)",
     "date": "2026",
@@ -81,7 +81,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-010",
+    "id": "NL-0010",
     "title": "arc-node at release v0.8.0 (66ad2d5): the pq-precompile crate, absent at v0.7.3",
     "publisher": "Circle",
     "date": "2026-08-28",
@@ -90,7 +90,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-011",
+    "id": "NL-0011",
     "title": "GreatVoyage-Nile-v4.8.2-PQ1-build1: post-quantum signature support on the Nile testnet",
     "publisher": "TRON Nile testnet",
     "date": "2026-06-30",
@@ -99,7 +99,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-012",
+    "id": "NL-0012",
     "title": "TIP-899: Post-Quantum Signature Support",
     "publisher": "TRON",
     "date": "2026-07-01",
@@ -108,7 +108,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-013",
+    "id": "NL-0013",
     "title": "Tempo is going post-quantum in Q1 2027",
     "publisher": "Tempo",
     "date": "2026-12-03",
@@ -117,7 +117,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-014",
+    "id": "NL-0014",
     "title": "TIP-1107: Configurable Accounts (status Mainnet, protocol version T14)",
     "publisher": "Tempo",
     "date": "2026",
@@ -126,7 +126,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-015",
+    "id": "NL-0015",
     "title": "arc-node releases: v0.8.1 names the pq-precompile and says no hardfork is needed; v0.9.0 \"Zero9\" activation times",
     "publisher": "Circle",
     "date": "2026-12-03",
@@ -135,25 +135,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NL-019",
-    "title": "Accelerating Canton Network's Post-Quantum Roadmap: ML-DSA Activation in December 2026 (the dated rollout plan: TestNet activation 15 Dec, MainNet 19 Dec)",
-    "publisher": "Canton Foundation",
-    "date": "2026-12-08",
-    "url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
-    "kind": "official",
-    "accessed": "2026-12-17"
-  },
-  {
-    "id": "NL-018",
-    "title": "Canton 3.7.7 release notes: ML-DSA-65 generally available",
-    "publisher": "Canton Network",
-    "date": "2026-12-08",
-    "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
-    "kind": "official",
-    "accessed": "2026-12-17"
-  },
-  {
-    "id": "NL-016",
+    "id": "NL-0016",
     "title": "Zcash Explorer: mainnet height 3,685,471, past NU8's activation height of 3,685,000",
     "publisher": "zcashexplorer.app",
     "date": "2026-12-17",
@@ -162,7 +144,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "NL-017",
+    "id": "NL-0017",
     "title": "TRON Core Devs Meeting 73: Falcon-512 is already activated on Nile, and ML-DSA-44 can be used once the network activates it",
     "publisher": "TRON protocol (tronprotocol/pm)",
     "date": "2026-10-21",
@@ -171,7 +153,25 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "NL-020",
+    "id": "NL-0018",
+    "title": "Canton 3.7.7 release notes: ML-DSA-65 generally available",
+    "publisher": "Canton Network",
+    "date": "2026-12-08",
+    "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "NL-0019",
+    "title": "Accelerating Canton Network's Post-Quantum Roadmap: ML-DSA Activation in December 2026 (the dated rollout plan: TestNet activation 15 Dec, MainNet 19 Dec)",
+    "publisher": "Canton Foundation",
+    "date": "2026-12-08",
+    "url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
+    "kind": "official",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "NL-0020",
     "title": "SV Operations Schedule: MainNet Topology Freeze 18 Dec and Logical Synchronizer Upgrade 19 Dec 2026 (0.10.6 required); TestNet upgrade 15 Dec",
     "publisher": "Canton Foundation",
     "date": "2026-12-17",
@@ -180,7 +180,7 @@
     "accessed": "2026-12-17"
   },
   {
-    "id": "NL-021",
+    "id": "NL-0021",
     "title": "Zcash Network Upgrade 8 has successfully activated on mainnet (the project's own announcement)",
     "publisher": "Zcash (@Zcash)",
     "date": "2026-12-17",

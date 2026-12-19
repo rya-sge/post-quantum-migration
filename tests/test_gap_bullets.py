@@ -15,8 +15,8 @@ from pqsite.render.base import PageContext, item_html
 
 ROOT = Path(__file__).resolve().parents[1]
 ADMIN_KEYS_LEAD = "Protocol admin keys and governance multisigs stay classical"
-# WBTC moved to Wrapped assets with its reference, now WA-004 (log D156).
-BRIDGE_EXAMPLES = ("BR-309", "BR-229", "WA-004", "BR-219", "BR-273", "BR-170", "BR-301")
+# WBTC moved to Wrapped assets with its reference, now WA-0004 (log D156).
+BRIDGE_EXAMPLES = ("BR-0309", "BR-0229", "WA-0004", "BR-0219", "BR-0273", "BR-0170", "BR-0301")
 
 
 def load_site():
@@ -47,7 +47,7 @@ class GapBulletsTest(unittest.TestCase):
         gap = admin_keys(self.site)
         self.assertIsInstance(gap["text"], list, "the admin-keys gap is a string again (D57)")
         bullets = [block for block in gap["text"] if isinstance(block, list)]
-        bridge_list = next(block for block in bullets if any("[[BR-309]]" in item for item in block))
+        bridge_list = next(block for block in bullets if any("[[BR-0309]]" in item for item in block))
         for ref_id in BRIDGE_EXAMPLES:
             with self.subTest(ref=ref_id):
                 self.assertEqual(sum(f"[[{ref_id}]]" in item for item in bridge_list), 1)

@@ -188,7 +188,7 @@ class VisibleWordsTest(unittest.TestCase):
     """#D42, and punctuation stuck to a marker joining its word (P3 seat1 fix)."""
 
     def test_markers_count_as_d42_says(self):
-        self.assertEqual(visible_words("ML-DSA accounts [[CH-001]] on mainnet"), 4)
+        self.assertEqual(visible_words("ML-DSA accounts [[CH-0001]] on mainnet"), 4)
         self.assertEqual(visible_words("see [[fig:sizes]] the [[std:fips-204]] text"), 4)
         self.assertEqual(visible_words("uses {{ml-dsa}} keys"), 3)
         self.assertEqual(visible_words("uses {{ml-dsa|lattice signatures}} now"), 4)
@@ -201,14 +201,14 @@ class VisibleWordsTest(unittest.TestCase):
         self.assertEqual(visible_words('"{{ml-dsa|lattice signatures}}".'), 2)
 
     def test_punctuation_after_a_dropped_reference_joins_the_word_before(self):
-        self.assertEqual(visible_words("on mainnet [[CH-001]]."), 2)
-        self.assertEqual(visible_words("on mainnet [[CH-001]] [[CH-002]]; then"), 3)
+        self.assertEqual(visible_words("on mainnet [[CH-0001]]."), 2)
+        self.assertEqual(visible_words("on mainnet [[CH-0001]] [[CH-0002]]; then"), 3)
         self.assertEqual(visible_words("the [[std:fips-204]], then"), 3)
 
     def test_two_words_never_merge(self):
         self.assertEqual(visible_words("{{ml-dsa}}{{slh-dsa}}"), 2)
         self.assertEqual(visible_words("keys{{ml-dsa}}"), 2)
-        self.assertEqual(visible_words("one[[CH-001]]two"), 2)
+        self.assertEqual(visible_words("one[[CH-0001]]two"), 2)
         self.assertEqual(visible_words("a — b"), 3)  # punctuation not stuck to a marker still counts, as before
 
 

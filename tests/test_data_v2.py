@@ -241,7 +241,7 @@ class StandardIsNotACitationTest(SiteDataCase):
         self.assertError("must cite at least one reference")
 
     def test_live_cell_citing_a_standard_and_a_reference_passes(self):
-        self.cell("alpha", "accounts").update(text="ML-DSA accounts, [[std:fips-204]] [[CH-001]]", refs=[])
+        self.cell("alpha", "accounts").update(text="ML-DSA accounts, [[std:fips-204]] [[CH-0001]]", refs=[])
         self.assertNoErrors()
 
 
@@ -261,14 +261,14 @@ class SecurityResearchTest(RuleCase):
         by_id = {algorithm["id"]: algorithm for algorithm in algorithms}
         by_id["ml-kem"]["security"] = []  # a §3.2 minimum id with no entry
         by_id["ml-dsa"]["security"][0]["refs"] = []  # an entry with no reference
-        by_id["slh-dsa"]["security"][0]["refs"] = ["CH-001"]  # a reference from another file
+        by_id["slh-dsa"]["security"][0]["refs"] = ["CH-0001"]  # a reference from another file
         classical = next(a for a in algorithms if a["id"] not in sitedata.SECURITY_RESEARCH_REQUIRED)
         classical["security"] = []  # empty and undated
         classical.pop("security_searched", None)
         result = security_research(algorithms, self.algorithm_ref_ids())
         self.assertRuleFails(result, "ml-kem: needs at least one")
         self.assertRuleFails(result, "ml-dsa security[0]: cites no reference")
-        self.assertRuleFails(result, "slh-dsa security[0]: 'CH-001' is not in references/algorithms.json")
+        self.assertRuleFails(result, "slh-dsa security[0]: 'CH-0001' is not in references/algorithms.json")
         self.assertRuleFails(result, f"{classical['id']}: no security entry and no security_searched date")
 
 
@@ -285,9 +285,9 @@ class SmartWalletsTest(RuleCase):
 
     def test_rule_catches_a_foreign_reference(self):
         category = copy.deepcopy(read_json("categories/smart-wallets.json"))
-        category["entries"][0]["details"] = [{"text": "Borrowed [[CU-001]]", "refs": ["SA-999"]}]
+        category["entries"][0]["details"] = [{"text": "Borrowed [[CU-0001]]", "refs": ["SA-999"]}]
         result = smart_wallet_refs(category, self.sa_ids())
-        self.assertRuleFails(result, "'CU-001' is not in references/smart-wallets.json")
+        self.assertRuleFails(result, "'CU-0001' is not in references/smart-wallets.json")
         self.assertRuleFails(result, "'SA-999' is not in references/smart-wallets.json")
 
 

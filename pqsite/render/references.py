@@ -75,7 +75,7 @@ ID_PARTS = re.compile(r"([A-Za-z]+)-0*(\d+)\Z")
 def id_order(ref_id: str) -> tuple[str, int, str]:
     """A reference id's place in id order, by the number rather than by its text (D252).
 
-    Sorting the ids as text puts CH-1000 before CH-998, because "1" sorts before "9". The ids are short enough
+    Sorting the ids as text puts CH-1000 before CH-0998, because "1" sorts before "9". The ids are short enough
     that this never showed until a section passed its 999th reference. An id that is not <prefix>-<number> keeps
     its text, after every numbered id of the same prefix."""
     parts = ID_PARTS.match(ref_id)

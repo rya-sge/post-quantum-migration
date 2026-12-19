@@ -1,6 +1,6 @@
 [
   {
-    "id": "NE-001",
+    "id": "NE-0001",
     "title": "The Architecture Advantage: Starknet's Quantum Readiness Roadmap (update of November 2026: the OS config hash went live on mainnet on 8 July with v0.14.3)",
     "publisher": "StarkWare",
     "date": "2026-06-30",
@@ -9,7 +9,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NE-002",
+    "id": "NE-0002",
     "title": "What is Starknet's post-quantum roadmap? Migration register: OS program hash and OS config hash, live on mainnet with v0.14.3",
     "publisher": "StarkWare (Starknet Quantum Hub)",
     "date": "2026-11-24",
@@ -18,7 +18,7 @@
     "accessed": "2026-12-16"
   },
   {
-    "id": "NE-003",
+    "id": "NE-0003",
     "title": "Starknet 0.14.3 pre-release notes (planned: testnet 22 Jun 2026, mainnet 6 Jul 2026; the program and config hashes move from Pedersen to Blake)",
     "publisher": "StarkWare, on the Starknet community forum",
     "date": "2026-05-26",

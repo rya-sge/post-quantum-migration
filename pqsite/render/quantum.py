@@ -228,7 +228,7 @@ def _hardware(rows: list[dict], checked: str, site: Site, ctx: PageContext) -> s
     intro = text(
         "Published results, newest first. A {{physical-qubit|physical-qubit}} count says little on its own: an attack consumes "
         "{{logical-qubit|logical qubits}}, which {{quantum-error-correction|quantum error correction}} can build only when "
-        "the physical error rate is below the code's {{error-threshold|error threshold}} [[AL-022]].",
+        "the physical error rate is below the code's {{error-threshold|error threshold}} [[AL-0022]].",
         site, ctx,
     )
     return (

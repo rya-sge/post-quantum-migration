@@ -247,7 +247,7 @@ class EntryContractTest(RuleCase):
         """D43 refused a `postponed` field, so the rule has to see one. A field the renderer never reads would let a
         postponement be recorded where no reader and no check would find it."""
         entry = {"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
-                 "date": "2026-11-02", "status": "activated", "enables": "x", "refs": ["NL-001"]}
+                 "date": "2026-11-02", "status": "activated", "enables": "x", "refs": ["NL-0001"]}
         _, violations = contract_fields({"l1": [dict(entry, postponed="2027-01-01")]})
         self.assertEqual(len(violations), 1, violations)
         self.assertIn("['postponed'] are not in the contract", violations[0])
@@ -257,7 +257,7 @@ class EntryContractTest(RuleCase):
 
     def test_the_one_release_rule_catches_the_same_release_in_two_groups(self):
         entry = {"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
-                 "date": "2026-11-02", "status": "activated", "enables": "x", "refs": ["NL-001"]}
+                 "date": "2026-11-02", "status": "activated", "enables": "x", "refs": ["NL-0001"]}
         _, violations = one_entry_per_release({"l1": [entry], "pq-native": [dict(entry)]})
         self.assertEqual(len(violations), 1, violations)
         self.assertIn("already listed as", violations[0])
@@ -311,7 +311,7 @@ class StatusAndDayTest(RuleCase):
     def test_the_rule_catches_an_activation_dated_ahead_of_the_build_day(self):
         tomorrow = (date.today() + timedelta(days=1)).isoformat()
         groups = {"l1": [{"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
-                          "date": tomorrow, "status": "activated", "enables": "x", "refs": ["NL-001"]}]}
+                          "date": tomorrow, "status": "activated", "enables": "x", "refs": ["NL-0001"]}]}
         _, violations = status_matches_the_day(groups, date.today())
         self.assertEqual(len(violations), 1, violations)
         self.assertIn("after the build day", violations[0])
@@ -319,7 +319,7 @@ class StatusAndDayTest(RuleCase):
     def test_the_rule_catches_a_scheduled_date_that_has_passed(self):
         yesterday = (date.today() - timedelta(days=1)).isoformat()
         groups = {"l1": [{"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
-                          "date": yesterday, "status": "scheduled", "enables": "x", "refs": ["NL-001"]}]}
+                          "date": yesterday, "status": "scheduled", "enables": "x", "refs": ["NL-0001"]}]}
         _, violations = status_matches_the_day(groups, date.today())
         self.assertEqual(len(violations), 1, violations)
         self.assertIn("has passed", violations[0])
@@ -328,7 +328,7 @@ class StatusAndDayTest(RuleCase):
         """The boundary D43 chose: the build day itself is allowed, so a fork due this afternoon reads correctly
         this morning and only errors from tomorrow on."""
         groups = {"l1": [{"chain": "zcash", "client": "zcashd", "version": "9.9.9", "network": "mainnet",
-                          "date": date.today().isoformat(), "status": "scheduled", "enables": "x", "refs": ["NL-001"]}]}
+                          "date": date.today().isoformat(), "status": "scheduled", "enables": "x", "refs": ["NL-0001"]}]}
         self.assertRuleHolds(status_matches_the_day(groups, date.today()))
 
 
@@ -340,13 +340,13 @@ class BuildRejectsABadEntryTest(SiteDataCase):
     def setUp(self) -> None:
         super().setUp()
         self.files["references/node-upgrades-l1.json"] = [{
-            "id": "NL-001", "title": "Alpha v2 release notes", "url": "https://alpha.example/v2",
+            "id": "NL-0001", "title": "Alpha v2 release notes", "url": "https://alpha.example/v2",
             "publisher": "Alpha", "date": "2026-11-02", "kind": "official", "accessed": "2026-12-16",
         }]
         self.files["node-upgrades/l1.json"] = [{
             "chain": "alpha", "client": "alpha-node", "version": "v2.0.0",
             "enables": "ML-DSA-65 account keys", "network": "mainnet",
-            "date": "2026-11-02", "status": "activated", "refs": ["NL-001"],
+            "date": "2026-11-02", "status": "activated", "refs": ["NL-0001"],
         }]
 
     def entry_under_test(self) -> dict:
@@ -381,7 +381,7 @@ class BuildRejectsABadEntryTest(SiteDataCase):
         self.assertError("cites no reference")
 
     def test_an_entry_citing_another_files_reference_is_an_error(self):
-        self.entry_under_test()["refs"] = ["CH-001"]
+        self.entry_under_test()["refs"] = ["CH-0001"]
         self.assertError("is not an NL- reference")
 
     def test_a_chain_of_another_group_is_an_error(self):

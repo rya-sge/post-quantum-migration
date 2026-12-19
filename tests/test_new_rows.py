@@ -34,7 +34,7 @@ Q_PROOF_COMMIT = "a87198d"
 Q_PROOF_CODE = re.compile(
     r"^https://github\.com/timechainimmortality/q-proof/blob/" + Q_PROOF_COMMIT + r"[0-9a-f]{33}/[^#]+#L\d+(?:-L\d+)?$"
 )
-REF_ID = re.compile(r"\b[A-Z]{2}-\d{3}\b")
+REF_ID = re.compile(r"\b[A-Z]{2}-\d{4,}\b")
 
 
 def load_site() -> sitedata.Site:

@@ -36,9 +36,9 @@ SEARCHED_DATE = re.compile(r"\(searched (\d{4}-\d{2}-\d{2})\)")
 # scheme, so `today` stays empty (agreed in P3 of plan pq-readability-hw-staking). Remove a row once a cited
 # source names its scheme.
 TODAY_NOT_NAMED = {
-    "ngrave": "the cited source (NGRAVE's site, HW-054) names no signature scheme",
-    "safepal": "the cited source (SafePal's site, HW-055) names no signature scheme",
-    "ellipal": "the cited source (ELLIPAL's site, HW-056) names no signature scheme",
+    "ngrave": "the cited source (NGRAVE's site, HW-0054) names no signature scheme",
+    "safepal": "the cited source (SafePal's site, HW-0055) names no signature scheme",
+    "ellipal": "the cited source (ELLIPAL's site, HW-0056) names no signature scheme",
 }
 
 # D31 (log D120): a code reference links a file at the commit read, with lines; never a branch.
@@ -49,7 +49,7 @@ PINNED_FOLDER = re.compile(r"^/[^/]+/[^/]+/(?:-/)?tree/[0-9a-f]{40}/[^#?]+$")
 # Log D120 asks for lines only where lines support the claim, and a folder has none (agreed in P3 of plan
 # pq-readability-hw-staking). Remove an entry when its reference links a file.
 FOLDER_AT_COMMIT = {
-    "HW-017": "PQ1's deployment records: the claim is the folder of records, one file per deployment, not lines",
+    "HW-0017": "PQ1's deployment records: the claim is the folder of records, one file per deployment, not lines",
 }
 
 # D46: the gap that lists the rows with no roadmap, and a row's milestone when it has none at all. "No dated …"

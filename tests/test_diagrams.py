@@ -118,8 +118,8 @@ class DiagramPagesTest(unittest.TestCase):
     def test_custody_caption_says_the_back_ends_are_not_exclusive(self):
         caption = self.site.diagrams["custody-dependencies"]["caption"]
         self.assertIn("not exclusive", caption)
-        self.assertIn("[[CU-006]]", caption)
-        self.assertIn("[[CU-041]]", caption)
+        self.assertIn("[[CU-0006]]", caption)
+        self.assertIn("[[CU-0041]]", caption)
 
 
 class DiagramValidationTest(unittest.TestCase):

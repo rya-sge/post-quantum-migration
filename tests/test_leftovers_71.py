@@ -1,6 +1,6 @@
 """The plan #69 leftovers that plan pq-provider-split-paths (#71) cleared (D17), and the row counts shown on the
 home page: Cronos's consensus cell, the hardware page's links to the chain rows named in its gap (H20), the
-Rocket Pool, OneKey and SeedSigner wordings, CH-116's release page, the empty `today` of NGRAVE, SafePal and
+Rocket Pool, OneKey and SeedSigner wordings, CH-0116's release page, the empty `today` of NGRAVE, SafePal and
 ELLIPAL, the Dash and Aster ranks, and the word counter's `DROPPED_MARKER`.
 
 The per-category totals are pinned in tests/test_data.py (EXPECTED_ENTRY_COUNTS); here the home page and the
@@ -66,8 +66,8 @@ class CronosConsensusTest(unittest.TestCase, LeftoverData):
         # plan #71 D17: Cronos consensus gets a test
         consensus = self.cronos["layers"]["consensus"]
         self.assertEqual(consensus["level"], "planned")
-        self.assertEqual(consensus["refs"], ["CH-830", "CH-831", "CH-031"])
-        for ref_id in ("CH-830", "CH-831", "CH-031"):
+        self.assertEqual(consensus["refs"], ["CH-0830", "CH-0831", "CH-0031"])
+        for ref_id in ("CH-0830", "CH-0831", "CH-0031"):
             self.assertIn(f"[[{ref_id}]]", consensus["text"])
 
     def test_consensus_says_the_upgrade_is_unreleased_and_ml_dsa_needs_governance(self):
@@ -81,10 +81,10 @@ class CronosConsensusTest(unittest.TestCase, LeftoverData):
 
     def test_migration_doc_and_pr_are_cronos_code_pinned_where_a_file(self):
         # plan #71 D17, log D120: the migration doc is pinned to a commit with lines; the PR is the merge record
-        self.assertRegex(self.chain_refs["CH-831"]["url"],
+        self.assertRegex(self.chain_refs["CH-0831"]["url"],
                          r"^https://github\.com/crypto-org-chain/cronos/blob/[0-9a-f]{40}/docs/migrations/v1\.8-to-v1\.9\.md#L\d+-L\d+$")
-        self.assertEqual(self.chain_refs["CH-830"]["url"], "https://github.com/crypto-org-chain/cronos/pull/2263")
-        for ref_id in ("CH-830", "CH-831"):
+        self.assertEqual(self.chain_refs["CH-0830"]["url"], "https://github.com/crypto-org-chain/cronos/pull/2263")
+        for ref_id in ("CH-0830", "CH-0831"):
             self.assertEqual(self.chain_refs[ref_id]["kind"], "code", ref_id)
 
     def test_accounts_stay_none_and_schemes_name_ml_dsa(self):
@@ -154,12 +154,12 @@ class LeftoverWordingTest(unittest.TestCase, LeftoverData):
         # plan #71 D17: "site and docs" cited only the homepage
         protocol = entry(self.staking, "rocket-pool")["layers"]["protocol"]
         self.assertEqual(protocol["level"], "none")
-        self.assertEqual(protocol["refs"], ["SK-033", "SK-098"])
-        self.assertIn("site [[SK-033]]", protocol["text"])
-        self.assertIn("documentation [[SK-098]]", protocol["text"])
+        self.assertEqual(protocol["refs"], ["SK-0033", "SK-0098"])
+        self.assertIn("site [[SK-0033]]", protocol["text"])
+        self.assertIn("documentation [[SK-0098]]", protocol["text"])
         self.assertRegex(protocol["text"], r"\(searched \d{4}-\d{2}-\d{2}\)$")
-        self.assertEqual(self.staking_refs["SK-098"]["url"], "https://docs.rocketpool.net/")
-        self.assertEqual(self.staking_refs["SK-098"]["publisher"], "Rocket Pool")
+        self.assertEqual(self.staking_refs["SK-0098"]["url"], "https://docs.rocketpool.net/")
+        self.assertEqual(self.staking_refs["SK-0098"]["publisher"], "Rocket Pool")
 
     def test_onekey_date_is_labelled_as_the_blog_page_update(self):
         # plan #71 D17: a bare "(Nov 2025)" read as a product date
@@ -169,22 +169,22 @@ class LeftoverWordingTest(unittest.TestCase, LeftoverData):
             self.assertNotIn("(Nov 2025)", text)
         for layer in ("coin-keys", "channel"):
             with self.subTest(layer=layer):
-                self.assertIn("(blog page, updated Nov 2025) [[HW-034]]", onekey["layers"][layer]["text"])
-        self.assertEqual(self.hardware_refs["HW-034"]["publisher"], "OneKey")
+                self.assertIn("(blog page, updated Nov 2025) [[HW-0034]]", onekey["layers"][layer]["text"])
+        self.assertEqual(self.hardware_refs["HW-0034"]["publisher"], "OneKey")
 
     def test_seedsigner_roadmap_file_is_dated_wherever_cited(self):
-        # plan #71 D17: HW-031 is a roadmap file last changed in April 2025, said where it is cited
+        # plan #71 D17: HW-0031 is a roadmap file last changed in April 2025, said where it is cited
         coin_keys = entry(self.hardware, "seedsigner")["layers"]["coin-keys"]
-        self.assertIn("roadmap file, last changed in April 2025 [[HW-031]]", coin_keys["text"])
-        gap = next(item["text"] for item in self.hardware["gaps"] if "[[HW-031]]" in item["text"])
+        self.assertIn("roadmap file, last changed in April 2025 [[HW-0031]]", coin_keys["text"])
+        gap = next(item["text"] for item in self.hardware["gaps"] if "[[HW-0031]]" in item["text"])
         self.assertIn("roadmap file, last changed in April 2025", gap)
-        self.assertRegex(self.hardware_refs["HW-031"]["url"], r"/blob/[0-9a-f]{40}/docs/feature_roadmap\.md#L\d+-L\d+$")
+        self.assertRegex(self.hardware_refs["HW-0031"]["url"], r"/blob/[0-9a-f]{40}/docs/feature_roadmap\.md#L\d+-L\d+$")
 
 
 class ChainReferenceAndRankTest(unittest.TestCase, LeftoverData):
     def test_ch_116_is_the_v488_release_page(self):
         # plan #71 D17: checked under log D120; a release-notes page, not a code file, so it keeps its tag
-        ref = self.chain_refs["CH-116"]
+        ref = self.chain_refs["CH-0116"]
         self.assertEqual(ref["url"], "https://github.com/RaoFoundation/subtensor/releases/tag/v488")
         self.assertEqual(ref["date"], "2026-11-05")
 
@@ -218,7 +218,7 @@ class DroppedMarkerTest(unittest.TestCase):
 
     def test_a_dropped_reference_is_no_word(self):
         # plan #71 D17: the marker keeps a reference out of the word count
-        self.assertEqual(sitedata.visible_words("Accounts [[CH-001]] [[CH-002]]."), 1)
+        self.assertEqual(sitedata.visible_words("Accounts [[CH-0001]] [[CH-0002]]."), 1)
 
 
 class RowCountsTest(unittest.TestCase):

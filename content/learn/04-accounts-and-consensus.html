@@ -10,7 +10,7 @@ but they are replaced in very different ways, by different people, on different 
 <h2>Two kinds of key</h2>
 
 <p>On Ethereum, an ordinary account signs with {{ecdsa}} on the secp256k1 curve. Each {{validator|validator}} signs its blocks
-and attestations with a {{bls|BLS}} signature on the BLS12-381 curve [[LE-008]].</p>
+and attestations with a {{bls|BLS}} signature on the BLS12-381 curve [[LE-0008]].</p>
 
 <p>BLS has a special property: thousands of
 signatures on the same message can be combined into one short signature, which is how Ethereum checks votes from
@@ -44,12 +44,12 @@ eventually enforced by switching the old scheme off.</p>
 aggregation;</li>
 <li>Ethereum researchers therefore work on hash-based signatures whose many copies are compressed with a proof, and on
 freezing their parameters (leanSPHINCS and leanXMSS), while the Ethereum Foundation favours bringing a post-quantum
-execution layer first, with Hegotá in the first quarter of 2027 [[TL-040]]; a first consensus step, the
+execution layer first, with Hegotá in the first quarter of 2027 [[TL-0040]]; a first consensus step, the
 registration of validators' post-quantum keys ([[std:eip-8483]]), was scheduled for Hegotá on 10 December 2026
-[[TL-069]];</li>
+[[TL-0069]];</li>
 <li>a transition step is a hybrid: validators keep their classical key and add a post-quantum one. NEAR, for example,
 plans hybrid consensus with an extra ML-DSA validator key, in the first quarter of 2027 according to a media
-report of its post on X [[TL-043]].</li>
+report of its post on X [[TL-0043]].</li>
 </ul>
 
 <h2>Why the two columns move apart</h2>

@@ -12,9 +12,9 @@ from pathlib import Path
 
 from pqsite import sitedata
 
-LESSON_HTML = "<h1>The threat</h1>\n<p>About {{ml-dsa}} [[LE-001]].</p>\n"
+LESSON_HTML = "<h1>The threat</h1>\n<p>About {{ml-dsa}} [[LE-0001]].</p>\n"
 # Every post-quantum algorithm needs one Security research entry (pq-roadmap-site-v2 §3.2, D9).
-SECURITY_ENTRY = {"date": "2024-08", "kind": "standard", "finding": "Published as a standard.", "refs": ["AL-001"]}
+SECURITY_ENTRY = {"date": "2024-08", "kind": "standard", "finding": "Published as a standard.", "refs": ["AL-0001"]}
 
 
 def minimal_data_files() -> dict[str, object]:
@@ -22,18 +22,18 @@ def minimal_data_files() -> dict[str, object]:
     entry_alpha = {
         "id": "alpha", "name": "Alpha", "url": "https://alpha.example/", "kind": "L1",
         "layers": {
-            "accounts": {"level": "live", "text": "ML-DSA accounts {{ml-dsa}}", "refs": ["CH-001"]},
-            "consensus": {"level": "testing", "where": "testnet", "text": "testnet [[CH-002]]", "refs": []},
+            "accounts": {"level": "live", "text": "ML-DSA accounts {{ml-dsa}}", "refs": ["CH-0001"]},
+            "consensus": {"level": "testing", "where": "testnet", "text": "testnet [[CH-0002]]", "refs": []},
         },
         "schemes": ["ml-dsa"], "today": ["ecdsa-secp256k1"], "params": "ML-DSA-65",
-        "milestone": {"text": "Mainnet fork", "date": "2027-03", "refs": ["CH-002"]},
-        "details": [{"text": "A detail", "refs": ["CH-001"]}],
+        "milestone": {"text": "Mainnet fork", "date": "2027-03", "refs": ["CH-0002"]},
+        "details": [{"text": "A detail", "refs": ["CH-0001"]}],
         "as_of": "2026-12-08",
     }
     entry_beta = {
         "id": "beta", "name": "Beta", "url": "https://beta.example/",
         "layers": {
-            "accounts": {"level": "planned", "text": "draft", "refs": ["CH-002"]},
+            "accounts": {"level": "planned", "text": "draft", "refs": ["CH-0002"]},
             "consensus": {"level": "none", "text": "no published plan found (searched 2026-12-09)", "refs": []},
         },
         "schemes": [], "as_of": "2026-12-09",
@@ -49,19 +49,19 @@ def minimal_data_files() -> dict[str, object]:
     reference = {"publisher": "Example", "date": "2026-12-01", "kind": "official", "accessed": "2026-12-09"}
     return {
         "categories/chains.json": {
-            "id": "chains", "title": "Blockchains", "intro": "Intro citing [[CH-001]].", "as_of": "2026-12-09",
+            "id": "chains", "title": "Blockchains", "intro": "Intro citing [[CH-0001]].", "as_of": "2026-12-09",
             # Every category carries the header menu's one-liner (pq-plan73#D82), checked like `short`.
             "nav_line": "What each chain has published on its account and consensus signatures.",
             "layers": ["accounts", "consensus"], "entries": [entry_alpha, entry_beta, entry_gamma],
-            "gaps": [{"text": "A gap", "refs": ["CH-002"]}], "takeaways": [{"text": "Check {{ml-dsa|keys}}", "refs": []}],
+            "gaps": [{"text": "A gap", "refs": ["CH-0002"]}], "takeaways": [{"text": "Check {{ml-dsa|keys}}", "refs": []}],
         },
         "references/chains.json": [
-            {"id": "CH-001", "title": "Alpha PQ", "url": "https://alpha.example/pq", **reference},
-            {"id": "CH-002", "title": "Alpha testnet", "url": "https://alpha.example/testnet", **reference},
+            {"id": "CH-0001", "title": "Alpha PQ", "url": "https://alpha.example/pq", **reference},
+            {"id": "CH-0002", "title": "Alpha testnet", "url": "https://alpha.example/testnet", **reference},
         ],
-        "references/algorithms.json": [{"id": "AL-001", "title": "FIPS 204", "url": "https://al.example/", **reference}],
-        "references/learn.json": [{"id": "LE-001", "title": "A lesson source", "url": "https://learn.example/", **reference}],
-        "references/timeline.json": [{"id": "TL-001", "title": "An advisory", "url": "https://tl.example/", **reference}],
+        "references/algorithms.json": [{"id": "AL-0001", "title": "FIPS 204", "url": "https://al.example/", **reference}],
+        "references/learn.json": [{"id": "LE-0001", "title": "A lesson source", "url": "https://learn.example/", **reference}],
+        "references/timeline.json": [{"id": "TL-0001", "title": "An advisory", "url": "https://tl.example/", **reference}],
         "algorithms.json": [
             {"id": "ml-dsa", "name": "ML-DSA", "classical": False, "family": "lattice", "use": "signature",
              "sizes": {}, "summary": "", "refs": [], "security": [SECURITY_ENTRY]},
@@ -69,9 +69,9 @@ def minimal_data_files() -> dict[str, object]:
              "sizes": {}, "summary": "", "refs": [], "security_searched": "2026-12-11"},
         ],
         "terms.json": [{"id": "ml-dsa", "term": "ML-DSA", "short": "A lattice signature.", "long": "", "related": [], "refs": []}],
-        "timeline.json": [{"date": "2026-12-02", "who": "NSA", "what": "Advisory", "refs": ["TL-001"], "categories": ["chains"], "topic": "government"}],
+        "timeline.json": [{"date": "2026-12-02", "who": "NSA", "what": "Advisory", "refs": ["TL-0001"], "categories": ["chains"], "topic": "government"}],
         "guidance.json": [{"id": "nist", "authority": "NIST", "country": "US",
-                           "latest": {"text": "Statement", "date": "2026-12-03", "refs": ["TL-001"]},
+                           "latest": {"text": "Statement", "date": "2026-12-03", "refs": ["TL-0001"]},
                            "algorithms": "ML-DSA", "hybrid": "Allowed", "deadlines": "2035", "links": []}],
         "gaps.json": [],
     }
@@ -128,8 +128,8 @@ class LoadTest(SiteDataCase):
     def test_load_reads_every_file(self):
         site = self.load()
         self.assertEqual(list(site.categories), ["chains"])
-        self.assertEqual(set(site.refs), {"AL-001", "CH-001", "CH-002", "LE-001", "TL-001"})
-        self.assertEqual(site.ref_files["LE-001"], "learn")
+        self.assertEqual(set(site.refs), {"AL-0001", "CH-0001", "CH-0002", "LE-0001", "TL-0001"})
+        self.assertEqual(site.ref_files["LE-0001"], "learn")
         self.assertIn("ml-dsa", site.terms)
         self.assertEqual(set(site.algorithms), {"ml-dsa", "ecdsa-secp256k1"})
         self.assertEqual(len(site.timeline), 1)
@@ -203,7 +203,7 @@ class LevelTest(SiteDataCase):
 
 class RefsRequiredTest(SiteDataCase):
     def test_inline_marker_counts_as_a_reference(self):
-        self.assertEqual(self.cell("alpha", "consensus")["refs"], [])  # cites only through [[CH-002]] in its text
+        self.assertEqual(self.cell("alpha", "consensus")["refs"], [])  # cites only through [[CH-0002]] in its text
         self.assertNoErrors()
 
     def test_live_partial_planned_without_reference_are_errors(self):
@@ -231,8 +231,8 @@ class SearchedSuffixTest(SiteDataCase):
 
 class UnknownIdTest(SiteDataCase):
     def test_unknown_reference_id_in_refs_is_an_error_naming_the_entry(self):
-        self.entry("alpha")["details"][0]["refs"] = ["CH-999"]
-        self.assertError("categories/chains.json#alpha: unknown reference id 'CH-999'")
+        self.entry("alpha")["details"][0]["refs"] = ["CH-0999"]
+        self.assertError("categories/chains.json#alpha: unknown reference id 'CH-0999'")
 
     def test_unknown_reference_id_in_a_marker_is_an_error(self):
         self.files["categories/chains.json"]["intro"] = "See [[XX-404]]."
@@ -272,9 +272,9 @@ class ClosedAlgorithmListTest(SiteDataCase):
 
 class ReferenceEntryTest(SiteDataCase):
     def test_prefix_of_another_file_is_a_warning(self):
-        self.files["references/learn.json"].append({"id": "CH-900", "title": "Misfiled", "url": "https://m.example/",
+        self.files["references/learn.json"].append({"id": "CH-0900", "title": "Misfiled", "url": "https://m.example/",
                                                    "kind": "official"})
-        self.files["categories/chains.json"]["intro"] += " [[CH-900]]"
+        self.files["categories/chains.json"]["intro"] += " [[CH-0900]]"
         self.assertWarning("id does not carry this file's prefix LE-")
         self.assertNoErrors()
 
@@ -299,9 +299,9 @@ class ReferenceEntryTest(SiteDataCase):
         self.assertNoErrors()
 
     def test_reference_never_cited_is_a_warning(self):
-        self.files["references/chains.json"].append({"id": "CH-003", "title": "Unused", "url": "https://u.example/",
+        self.files["references/chains.json"].append({"id": "CH-0003", "title": "Unused", "url": "https://u.example/",
                                                     "kind": "official"})
-        self.assertWarning("references/chains.json#CH-003: reference never cited")
+        self.assertWarning("references/chains.json#CH-0003: reference never cited")
 
 
 class EntryShapeTest(SiteDataCase):

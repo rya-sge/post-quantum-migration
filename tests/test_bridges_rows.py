@@ -33,12 +33,12 @@ INSTEAD = (
 )
 
 # A `today` id named only in a detail that cites documentation, while the pinned verifier code sits in another
-# detail of the same row. The IBC light client checks whatever key type the counterparty chain uses (BR-287 is
-# key-type agnostic), so the scheme rests on the Cosmos docs and the Cosmos row; citing BR-287 beside "Ed25519"
+# detail of the same row. The IBC light client checks whatever key type the counterparty chain uses (BR-0287 is
+# key-type agnostic), so the scheme rests on the Cosmos docs and the Cosmos row; citing BR-0287 beside "Ed25519"
 # would not show it. Remove the entry only when code that fixes the Hub's key type is cited in that detail.
 TODAY_CODE_ELSEWHERE = {
-    ("ibc", "eddsa-ed25519"): "Ed25519 is named beside the Cosmos docs (BR-251) and the Cosmos row (CH-030); the "
-                              "key-type-agnostic light-client check (BR-287) is cited in the detail before it",
+    ("ibc", "eddsa-ed25519"): "Ed25519 is named beside the Cosmos docs (BR-0251) and the Cosmos row (CH-0030); the "
+                              "key-type-agnostic light-client check (BR-0287) is cited in the detail before it",
 }
 
 ZK_ROLLUP_BRIDGES = ("linea", "scroll", "zksync", "polygon-zkevm")
@@ -54,7 +54,7 @@ EXPLORER_PATH = re.compile(r"/(?:#/)?(?:address|contract)/(?:0x[0-9a-fA-F]{40}|T
 SOURCIFY_PAGE = re.compile(r"^https://repo\.sourcify\.dev/(?P<chain_id>\d+)/0x[0-9a-fA-F]{40}$")
 # Reads that are not of a contract: their own reason. Remove an entry when the reference changes.
 READ_NOT_A_CONTRACT = {
-    "BR-288": "Cosmos Hub IBC client state, read from the public REST endpoint: a client id, no contract address",
+    "BR-0288": "Cosmos Hub IBC client state, read from the public REST endpoint: a client id, no contract address",
 }
 
 

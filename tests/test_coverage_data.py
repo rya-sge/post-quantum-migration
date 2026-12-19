@@ -36,7 +36,7 @@ ABSENCE_CLAIM = re.compile(r"no announcement of the activation[a-z ]*(?:found|pu
 # The announcement's own reference ids, not a sentence: the first version of this rule keyed on the wording
 # the fix happened to use ("had successfully activated") and so missed the real defect, where the corrected
 # field said "has". A reference id survives any rewrite of the prose around it.
-ANNOUNCED = re.compile(r"CH-914|NL-021")
+ANNOUNCED = re.compile(r"CH-0914|NL-0021")
 
 Violations = list[str]
 
@@ -219,7 +219,7 @@ class ContradictedAbsenceTest(RuleCase):
 
     def test_the_rule_catches_the_v1_11_shape(self):
         broken = {"chains.json": {"entries": [{"layers": {"accounts": {
-            "text": "Zcash announced it activated [[CH-914]]"}},
+            "text": "Zcash announced it activated [[CH-0914]]"}},
             "milestone": {"text": "the chain passed the height; no announcement of the activation found when checked"}}]}}
         self.assertRuleFails(contradicted_absence_claims(broken), "while the site cites the announcement")
 
@@ -229,7 +229,7 @@ class ContradictedAbsenceTest(RuleCase):
         One field corrected and its sibling in another file forgotten is V1-11's own shape, and a per-file
         reading calls it clean: the forgotten file denies without citing, so nothing inside it contradicts.
         The validator built this exact state and the rule was green on it."""
-        split = {"chains.json": {"entries": [{"layers": {"accounts": {"text": "announced [[CH-914]]"}}}]},
+        split = {"chains.json": {"entries": [{"layers": {"accounts": {"text": "announced [[CH-0914]]"}}}]},
                  "node-upgrades/l1.json": [{"enables": "past that height, with no announcement of the "
                                                        "activation published when this was checked."}]}
         self.assertRuleFails(contradicted_absence_claims(split), "node-upgrades/l1.json")

@@ -26,7 +26,7 @@ KEM_SIZES = {
     "X25519MLKEM768 (TLS 1.3 hybrid)": (1216, 1120, 64),
 }
 KEM_ROW = {"set": "ML-KEM-512", "category": 1, "public_key": 800, "ciphertext": 768, "shared_secret": 32,
-           "refs": ["AL-001"]}
+           "refs": ["AL-0001"]}
 # The quantity a note segment names, and the row field it must agree with.
 SEGMENT_FIELDS = {"public key": "public_key", "signature": "signature",
                   "encapsulation key": "public_key", "ciphertext": "ciphertext"}

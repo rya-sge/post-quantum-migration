@@ -10,7 +10,7 @@ from pqsite.render import quantum as quantum_page
 from tests.test_sitedata import SiteDataCase
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QC_REFERENCE = {"id": "QC-001", "title": "A paper", "publisher": "arXiv", "date": "2026-03-30",
+QC_REFERENCE = {"id": "QC-0001", "title": "A paper", "publisher": "arXiv", "date": "2026-03-30",
                 "url": "https://qc.example/", "kind": "paper", "accessed": "2026-12-11"}
 
 
@@ -18,14 +18,14 @@ def minimal_quantum() -> dict:
     return {
         "checked": "2026-12-11",
         "hardware": [{"date": "2026-10", "who": "Lab", "modality": "ions", "kind": "vendor paper",
-                      "finding": "Below threshold {{ml-dsa}}.", "refs": ["QC-001"]}],
-        "targets": [{"who": "Vendor", "year": "2029", "kind": "target", "target": "A big machine.", "refs": ["QC-001"]}],
+                      "finding": "Below threshold {{ml-dsa}}.", "refs": ["QC-0001"]}],
+        "targets": [{"who": "Vendor", "year": "2029", "kind": "target", "target": "A big machine.", "refs": ["QC-0001"]}],
         "estimates": [{"target": "RSA-2048", "date": "2025-05-21", "paper": "Someone", "logical_qubits": "1,399",
                        "toffoli": None, "physical_qubits": "897,864", "runtime": "a week", "physical_model": "yes",
-                       "error_model": "0.1%", "refs": ["QC-001"]}],
+                       "error_model": "0.1%", "refs": ["QC-0001"]}],
         "survey": {"name": "A survey", "published": "2026-03-09", "experts": 26, "question": "When?",
-                   "findings": [{"text": "28% to 49%.", "refs": ["QC-001"]}], "framing": "Opinions.", "refs": ["QC-001"]},
-        "deadlines": [{"who": "NIST", "text": "2035.", "refs": ["QC-001"]}],
+                   "findings": [{"text": "28% to 49%.", "refs": ["QC-0001"]}], "framing": "Opinions.", "refs": ["QC-0001"]},
+        "deadlines": [{"who": "NIST", "text": "2035.", "refs": ["QC-0001"]}],
     }
 
 
@@ -37,7 +37,7 @@ class QuantumDataTest(SiteDataCase):
 
     def test_minimal_quantum_data_passes(self):
         self.assertNoErrors()
-        self.assertEqual(self.load().ref_files["QC-001"], "quantum")
+        self.assertEqual(self.load().ref_files["QC-0001"], "quantum")
 
     def test_an_unknown_kind_is_an_error(self):
         self.files["quantum.json"]["hardware"][0]["kind"] = "blog"
@@ -71,7 +71,7 @@ class QuantumDataTest(SiteDataCase):
         self.assertIn("survey of opinions", html)
         self.assertIn('Page last checked: <time datetime="2026-12-11">', html)
         self.assertIn('title="not given in the source"', html)
-        self.assertIn('id="ref-QC-001"', html)
+        self.assertIn('id="ref-QC-0001"', html)
         self.assertNotIn("[[", html)
 
     def test_the_nav_links_the_page_after_learn(self):

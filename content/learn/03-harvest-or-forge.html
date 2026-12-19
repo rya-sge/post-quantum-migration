@@ -19,8 +19,8 @@ computer, they could later recover the key and read everything.</p>
 ten or twenty years is already at risk, because the recording can happen today.</p>
 
 <p>That is why key exchange moved first. Standards bodies tell organisations to protect long-lived secrets early
-[[GU-013]], and much of the web already uses a {{kem}}, ML-KEM, alongside the classical exchange: Cloudflare reported
-that about 73% of human traffic reaching it was post-quantum encrypted by December 2026 [[TL-008]].</p>
+[[GU-0013]], and much of the web already uses a {{kem}}, ML-KEM, alongside the classical exchange: Cloudflare reported
+that about 73% of human traffic reaching it was post-quantum encrypted by December 2026 [[TL-0008]].</p>
 
 <p>How TLS 1.3 combines the two exchanges is drawn on the ML-KEM page: <a href="../algorithms/ml-kem.html#fig-hybrid-key-exchange-x25519-mlkem768">hybrid key exchange, X25519 + ML-KEM-768</a>.</p>
 
@@ -36,7 +36,7 @@ mostly useful while the key still controls something, such as coins, a validator
 <p>One exception concerns proof-of-stake chains, which guard against old validator keys being used to rewrite history: a node that syncs from
 scratch without a recent trusted checkpoint could be shown a fake history signed with keys that no longer hold any
 stake (a long-range attack), so Ethereum's specifications let a syncing node start from a trusted weak-subjectivity checkpoint
-[[LE-012]].</p>
+[[LE-0012]].</p>
 
 <p>For a blockchain this is the central risk:</p>
 
@@ -64,7 +64,7 @@ then.</p>
 
 <h2>Why the deadlines are what they are</h2>
 
-<p>The UK NCSC puts discovery and planning first, by 2028, and the highest-priority migrations by 2031 [[GU-012]].
+<p>The UK NCSC puts discovery and planning first, by 2028, and the highest-priority migrations by 2031 [[GU-0012]].
 For a blockchain, "highest priority" usually means signatures that control large amounts for a long time: exchange and
 custody wallets, bridge and oracle signers, and validator keys.</p>
 

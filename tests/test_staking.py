@@ -14,7 +14,7 @@ DATA_DIR = ROOT / "data"
 CITED_LEVELS = ("production", "live", "partly-live", "testing", "planned", "research")
 PRIMARY_KINDS = ("official", "code", "x")
 # Ethereum's validator-key EIPs and their references stay on Ethereum's chain row (log D45; plan #69 D20).
-D20_MARKERS = ("eip-8483", "eip-8365", "CH-141", "CH-142")
+D20_MARKERS = ("eip-8483", "eip-8365", "CH-0141", "CH-0142")
 
 
 def read_json(relative: str):

@@ -33,19 +33,19 @@ XMSS_SIGNATURES = {"XMSS-SHA2_10_256": 2500, "XMSS-SHA2_20_256": 2820}
 
 ASSUMPTIONS = {
     "as_of": "2026-12-11",
-    "intro": ["An intro [[AL-001]]."],
-    "note": ["A note [[AL-001]]."],
+    "intro": ["An intro [[AL-0001]]."],
+    "note": ["A note [[AL-0001]]."],
     "rows": [{
         "algorithm": "ecdsa-secp256k1",
-        "rests_on": {"text": "ECDLP [[AL-001]].", "refs": ["AL-001"]},
-        "designed": {"text": "128 bits [[AL-001]].", "refs": ["AL-001"]},
+        "rests_on": {"text": "ECDLP [[AL-0001]].", "refs": ["AL-0001"]},
+        "designed": {"text": "128 bits [[AL-0001]].", "refs": ["AL-0001"]},
         "classical": {"none_searched": "2026-12-11"},
         "pitfall": {"none_searched": "2026-12-11"},
         "quantum": {"none_searched": "2026-12-11"},
         "exposes": {"none_searched": "2026-12-11"},
     }],
 }
-SIZE_ROW = {"set": "ML-DSA-44", "category": 2, "public_key": 1312, "signature": 2420, "refs": ["AL-001"]}
+SIZE_ROW = {"set": "ML-DSA-44", "category": 2, "public_key": 1312, "signature": 2420, "refs": ["AL-0001"]}
 
 
 def read_json(relative: str):
@@ -76,7 +76,7 @@ class AssumptionsRulesTest(SiteDataCase):
         self.assertError("quantum: missing cell")
 
     def test_empty_text_is_refused(self):
-        self.row()["rests_on"] = {"text": " ", "refs": ["AL-001"]}
+        self.row()["rests_on"] = {"text": " ", "refs": ["AL-0001"]}
         self.assertError("rests_on: empty cell")
 
     def test_figure_without_reference_is_refused(self):

@@ -166,7 +166,7 @@ class RealTimelineTopicsTest(unittest.TestCase):
 
 
 def fixture_event(when: str, topic: str, index: int) -> dict:
-    return {"date": when, "who": f"Publisher {index}", "what": f"Event {index}", "refs": ["TL-001"], "categories": [],
+    return {"date": when, "who": f"Publisher {index}", "what": f"Event {index}", "refs": ["TL-0001"], "categories": [],
             "topic": topic}
 
 
@@ -355,7 +355,7 @@ class StandardsTimelineCheckTest(unittest.TestCase):
         self.assertEqual(self.problems(date="2026-12-15", state="planned"), [])
 
     def test_an_unknown_std_ref_is_refused(self):
-        for ref in ("std:fips-999", "fips-203", "TL-001"):
+        for ref in ("std:fips-999", "fips-203", "TL-0001"):
             with self.subTest(ref=ref):
                 self.assertTrue(any(repr(ref) in message and "is not std:<id>" in message
                                     for message in self.problems(refs=[ref])))

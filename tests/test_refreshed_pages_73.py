@@ -11,7 +11,7 @@ settled here:
 
 The second one is settled. **`bridges/starknet` showed "not stated"** in Signatures today with no dated search note
 anywhere on its row, the one case the acceptance names, and the test for it was committed **skipped** as finding F1
-(board post #4289). D194 fixed the row — the curves are named in `today` on the strength of BR-313's syscall table,
+(board post #4289). D194 fixed the row — the curves are named in `today` on the strength of BR-0313's syscall table,
 not by dating a search — so the test runs, unskipped, against the real data.
 
 `REFRESHED_ON_OR_AFTER` is the plan's own date, not today's: a page re-checked on 15 December stays fresh for this
@@ -171,7 +171,7 @@ class NotStatedNeedsASearchDateTest(RefreshedPages):
         """Ran skipped for one commit as finding F1 (board post #4289): `bridges/starknet` showed "not stated"
         with no dated search note anywhere on its row, the one case US12's acceptance names, and its `planned`
         level puts it out of `SEARCHED_SUFFIX`'s reach. Settled by D194, which names the curves in `today` on
-        the strength of BR-313 rather than dating a search that never happened."""
+        the strength of BR-0313 rather than dating a search that never happened."""
         unstated = self.rows_saying_not_stated(f"{CATEGORY_US12_NAMES}.html")
         self.assertTrue(unstated, "no row says 'not stated'; this test has nothing to guard")
         for row_id in unstated:
