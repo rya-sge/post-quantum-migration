@@ -116,6 +116,9 @@ Each entry says who decided:
   - [D252 — Reference ids sort by their number, not by their text (2026-12-18)](#d252--reference-ids-sort-by-their-number-not-by-their-text-2026-12-18)
   - [D257 — Signature-free consensus research is recorded on the Stellar and Aptos rows, and moves neither level (2026-12-19)](#d257--signature-free-consensus-research-is-recorded-on-the-stellar-and-aptos-rows-and-moves-neither-level-2026-12-19)
   - [D259 — A source with no publication date of its own says "undated" (2026-12-19)](#d259--a-source-with-no-publication-date-of-its-own-says-undated-2026-12-19)
+  - [D273 — A proposal id is spelled the way its own project spells it (2026-12-21)](#d273--a-proposal-id-is-spelled-the-way-its-own-project-spells-it-2026-12-21)
+  - [D274 — Live means available by the provider's own code; use has to be shown separately (2026-12-21)](#d274--live-means-available-by-the-providers-own-code-use-has-to-be-shown-separately-2026-12-21)
+  - [D275 — A scheme is listed when a network can use it, not when the code defines it (2026-12-21)](#d275--a-scheme-is-listed-when-a-network-can-use-it-not-when-the-code-defines-it-2026-12-21)
   - [D272 — Cardano's post-quantum work is placed outside every scheduled hard fork, and that is not a downgrade (2026-12-21)](#d272--cardanos-post-quantum-work-is-placed-outside-every-scheduled-hard-fork-and-that-is-not-a-downgrade-2026-12-21)
   - [D265 — Four of seven post-quantum sources of 19-21 December were recorded as nothing, and why (2026-12-21)](#d265--four-of-seven-post-quantum-sources-of-19-21-december-were-recorded-as-nothing-and-why-2026-12-21)
   - [D266 — Solana's consensus safety and Algorand's ML-DSA, and what each rests on (2026-12-21)](#d266--solanas-consensus-safety-and-algorands-ml-dsa-and-what-each-rests-on-2026-12-21)
@@ -1206,6 +1209,71 @@ Each entry says who decided:
 
 
 
+
+
+### D273 — A proposal id is spelled the way its own project spells it (2026-12-21)
+
+**Decision:** `aip-137`, unpadded, because Aptos writes `aip: 137` in the
+document's frontmatter, `AIP-137` in its title and `aip-137-…` in its filename.
+`STANDARD_ID` gained `aip-\d+` for it; it had no pattern for an AIP at all, so
+the row would have been rejected whatever its id.
+
+**Why:** the site follows upstream's own spelling rather than imposing one.
+Cardano pads (`CIP-0206`, `CPS-0027`) because Cardano pads. Our `cap-0087` pads
+an id whose document is called "CAP-87", which is ours rather than upstream's,
+and is the mistake this decision avoids repeating.
+
+**Alternatives considered:** pad to four digits for a uniform look across the
+standards list (rejected: it makes our citation differ from the document's own
+name, which is what a reader searches for).
+
+**Decided by:** a seat's default the maintainer's orchestrator accepted.
+
+**Known gap:** `EIP-8355` on SKALE's row and `KIP-16` on Kaia's are still plain
+text with no standards row, and `kip-` is also missing from `STANDARD_ID`.
+
+### D274 — Live means available by the provider's own code; use has to be shown separately (2026-12-21)
+
+**Decision:** Aptos' accounts layer is `live`, not `partly-live` or
+`production`, on the day its mainnet feature flag came on.
+
+**Why:** the flag is on and the code is in the framework, so the capability is
+available — that is what `live` says. `partly-live` is "in real use, but
+limited" and `production` needs proof of use beyond the provider's own
+announcement, and neither could be shown three hours after activation. The
+indexer query that would have looked for real signatures timed out and then hit
+a rate limit, and AIP-137's own milestone list still leaves CLI support,
+indexer support and documentation unticked.
+
+**What the row deliberately does not say.** It does not state that no use was
+found. The search that would justify that sentence did not run, and an absence
+claim needs a search that completed, not one that failed.
+
+**Alternatives considered:** `partly-live` on the grounds that tooling is
+behind the flag (rejected: that describes the tooling, not the level, and the
+unticked milestones are already in the row).
+
+**Decided by:** a seat's default the maintainer's orchestrator accepted.
+
+### D275 — A scheme is listed when a network can use it, not when the code defines it (2026-12-21)
+
+**Decision:** `ml-dsa` stays out of Aptos' `schemes` while its feature flag is
+off. aptos-core defines `ML_DSA_44_SIGNATURE = 133`, added on 17 December 2026,
+and flag 133 reads disabled on mainnet, testnet and devnet alike. No AIP
+proposes it. The row names it in prose instead.
+
+**Why:** `schemes` drives what the site says a chain can do, and a reader filters
+on it. A scheme defined in a framework but switched off everywhere is a plan at
+most, and listing it would put Aptos in the ML-DSA set beside chains that
+actually sign with it.
+
+**Alternatives considered:** list it with a qualifier in the text (rejected: the
+filter has no qualifier, so the qualifier would not reach the reader who used
+it).
+
+**Decided by:** a seat's default the maintainer's orchestrator accepted. The
+same reasoning took SLH-DSA out of Bittensor's schemes on the same day, where
+the release supports it and mainnet does not use it.
 
 ### D272 — Cardano's post-quantum work is placed outside every scheduled hard fork, and that is not a downgrade (2026-12-21)
 
