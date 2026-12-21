@@ -1191,7 +1191,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-21"
+      "as_of": "2026-12-21",
+      "legacy_keys": {
+        "label": "Classical key still signs",
+        "text": "The PQ Key Registry records a commitment to post-quantum keys “authorized by its current signature”, and Anza's own steps put the change last, “switch, only if needed”, after the chain stops accepting {{eddsa|Ed25519}} [[CH-0017]]. Until then the Ed25519 key signs every transaction, and it can replace or remove the commitment “at any time” [[CH-0017]]",
+        "refs": [
+          "CH-0017"
+        ]
+      }
     },
     {
       "id": "sui",
@@ -2684,7 +2691,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-21"
+      "as_of": "2026-12-21",
+      "legacy_keys": {
+        "label": "Revoked",
+        "text": "[[std:eip-7851]], a draft that All Core Devs Execution #251 scheduled into Hegotá, lets a delegated account write an ECDSA-disabled delegation after which “the original ECDSA key can no longer authorize transactions”, and states as its invariant that once that authority is disabled “it can never be restored” [[CH-1048]] [[CH-1031]]. It reaches only an account that has already delegated to wallet code under [[std:eip-7702]]; for accounts whose keys never move, the Foundation calls freezing a community governance question with no choice made [[CH-0852]]",
+        "refs": [
+          "CH-1048",
+          "CH-1031",
+          "CH-0852"
+        ]
+      }
     },
     {
       "id": "base",
@@ -3335,7 +3351,15 @@
           "id": "q-proof"
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-18",
+      "legacy_keys": {
+        "label": "Sunset by rule",
+        "text": "[[std:bip-361]], a draft, restricts {{ecdsa|ECDSA}} and {{schnorr|Schnorr}} spends from a flag-day five years after activation by encumbering them with a quantum-safe rescue protocol, and counts it as supply discipline that “abandoned keys that never migrate remain unspendable” [[CH-0074]]. No rescue protocol is believed possible for P2PK outputs, which the BIP leaves to a separate proposal, and the developers' own cryptography-upgrade design takes no stance on freezing [[CH-0074]] [[CH-0071]]",
+        "refs": [
+          "CH-0074",
+          "CH-0071"
+        ]
+      }
     },
     {
       "id": "cardano",
@@ -6432,7 +6456,14 @@
           "id": "avalanche"
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-15",
+      "legacy_keys": {
+        "label": "Both keys sign",
+        "text": "Flare's hybrid stage, planned for Q2 2027, has an owner register a post-quantum key for an existing address, “after which transactions are signed by both the user's {{ecdsa|ECDSA}} and PQ keys” [[CH-0850]]. Flare does not say whether a transaction signed with the ECDSA key alone is refused before the post-quantum-only {{hard-fork|hard fork}}, whose timing it says will be decided in reaction to quantum advances [[CH-0850]]",
+        "refs": [
+          "CH-0850"
+        ]
+      }
     },
     {
       "id": "mantle",

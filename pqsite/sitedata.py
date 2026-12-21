@@ -1027,11 +1027,13 @@ def _check_path(entry: dict, layers: list[str], where: str) -> list[Problem]:
 LEGACY_KEYS_CATEGORIES = frozenset({"chains"})
 LEGACY_KEYS_LABELS = (
     "No classical key",          # the chain never had one: Abelian, Cellframe, Mochimo, QRL, Quantus
-    "Revoked",                   # off for good: Bittensor
+    "Revoked",                   # off for good, per account and by the holder's choice: Bittensor, Ethereum
     "Replaced",                  # off, and the post-quantum key can hand authority back: Algorand, Aptos
     "Valid until removed",       # both sign at one address until the holder removes the classical key
+    "Both keys sign",            # both are required, and neither can be removed: Flare
     "Separate account",          # the old account is untouched; the post-quantum option is a different account
-    "Classical key still signs", # a post-quantum key is registered and authorises nothing: QANplatform, TON
+    "Classical key still signs", # a post-quantum key is registered and authorises nothing: QANplatform, Solana, TON
+    "Sunset by rule",            # a consensus rule stops honouring it chain-wide, on a schedule: Bitcoin
     "Retirement announced",      # no account can migrate yet, and the end of classical signatures has no date
     "Not stated",                # there is a post-quantum path and the project has not said
 )
@@ -1039,8 +1041,9 @@ LEGACY_KEYS_LABELS = (
 
 def _check_legacy_keys(entry: dict, where: str, site: Site) -> list[Problem]:
     """A row's optional "Old keys" answer: a label from the vocabulary, a sentence in the project's own terms, and at
-    least one reference. "Not stated" cites too, unlike `old_keys`: a source that was read and does not answer the
-    question is worth showing, and without a citation a reader cannot tell it from a row nobody looked at."""
+    least one reference. "Not stated" cites too: a source that was read and does not answer the question is worth
+    showing, and without a citation a reader cannot tell it from a row nobody looked at. `old_keys` above is governed
+    the same way since D15 was amended (D276), so the identical phrase now means the identical thing on both lines."""
     if "legacy_keys" not in entry:
         return []
     category_id = where.split("/")[-1].split(".json")[0].split("#")[0]

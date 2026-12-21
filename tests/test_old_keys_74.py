@@ -8,14 +8,17 @@ Four things are tested:
 - **the editorial rule**: every chain row whose accounts layer is at `testing` or above carries a labelled, cited
   answer, because those are the rows a reader can ask the question of. The rule self-maintains: a row that rises to
   `testing` without a surveyed answer fails here rather than shipping a silent gap;
-- **each rule of `_check_legacy_keys`**, on a bad copy of a real row, with its message. "Not stated" still has to cite,
-  which is the one deliberate difference from `old_keys`: a source that was read and does not answer the question is
-  worth showing, and without a citation a reader cannot tell it from a row nobody looked at;
+- **each rule of `_check_legacy_keys`**, on a bad copy of a real row, with its message. "Not stated" still has to cite:
+  a source that was read and does not answer the question is worth showing, and without a citation a reader cannot
+  tell it from a row nobody looked at. `old_keys` was governed the opposite way for a few hours on 2026-12-21 and now
+  matches, D15 having been amended for it (D276), so the identical phrase means the identical thing on both lines;
 - **the rendered line**, once per row that has the field, as the label then the project's own answer;
 - **the two fields stay apart**. `old_keys` belongs to a published upgrade path and says what the plan does with keys
   whose holder never moves them; `legacy_keys` says what the migration on offer does to the classical key of an
-  account that does migrate. NEAR and Algorand answer "Not stated" to the first and carry a documented answer to the
-  second, which is why a row must be able to hold the field with no path at all.
+  account that does migrate. NEAR, Algorand and Flare answer "Not stated" to the first and carry a documented answer
+  to the second, which is why a row must be able to hold the field with no path at all. The other direction is checked
+  too: a row developed enough to publish an ordered upgrade path is developed enough to answer this question, so all
+  nine path rows carry an answer even though four of them sit below `testing`.
 
 Bad fixtures are built from a deep copy of a real row; nothing is written into `data/`.
 """
@@ -126,6 +129,16 @@ class OldKeysDataTest(unittest.TestCase):
                              if self.site.algorithms.get(algo_id, {}).get("classical")]
                 self.assertEqual(classical, [])
 
+    def test_every_row_with_an_upgrade_path_answers(self):
+        # A row whose project published ordered steps is developed enough to answer, whatever its accounts level:
+        # four of the nine sit at `planned`, and Bitcoin's is the only published case of a consensus rule retiring
+        # the key rather than a holder or an announcement.
+        with_a_path = [row_id for row_id, entry in self.rows.items() if entry.get("path")]
+        self.assertGreaterEqual(len(with_a_path), 9)
+        for row_id in with_a_path:
+            with self.subTest(row=row_id):
+                self.assertIn("legacy_keys", self.rows[row_id])
+
     def test_a_row_may_answer_without_an_upgrade_path(self):
         # `legacy_keys` is not `old_keys`: most answering rows publish no ordered upgrade path at all.
         without_a_path = [row_id for row_id, entry in self.rows.items()
@@ -133,8 +146,8 @@ class OldKeysDataTest(unittest.TestCase):
         self.assertGreaterEqual(len(without_a_path), 15)
 
     def test_the_two_key_fields_are_not_the_same_answer(self):
-        # NEAR and Algorand: silent roadmap, documented account docs. If these ever matched, one field is redundant.
-        for row_id in ("near", "algorand"):
+        # Silent roadmap, documented account docs. If these ever matched, one of the two fields is redundant there.
+        for row_id in ("near", "algorand", "flare"):
             with self.subTest(row=row_id):
                 entry = self.rows[row_id]
                 self.assertEqual(entry["old_keys"]["text"], sitedata.OLD_KEYS_NOT_STATED)
@@ -217,11 +230,14 @@ class OldKeysPageTest(unittest.TestCase):
         self.assertEqual(rendered, answered)
 
     def test_the_line_carries_the_rows_own_answer(self):
-        # Spot-checks across four labels, each the project's own wording.
+        # Spot-checks across seven labels, each the project's own wording.
         self.assertIn("only the Falcon key can authorize its transactions", self.page)
         self.assertIn("can&#x27;t be undone", self.page)
         self.assertIn("old addresses keep working, and the network does not fork", self.page)
         self.assertIn("no new account type, no address change, no balance migration", self.page)
+        self.assertIn("abandoned keys that never migrate remain unspendable", self.page)
+        self.assertIn("it can never be restored", self.page)
+        self.assertIn("switch, only if needed", self.page)
 
     def test_a_row_with_no_answer_has_no_line(self):
         silent = [row_id for row_id, entry in self.rows.items() if "legacy_keys" not in entry]

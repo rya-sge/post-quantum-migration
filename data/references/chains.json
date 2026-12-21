@@ -4786,5 +4786,14 @@
     "url": "https://mainnet-idx.4160.nodely.dev/v2/transactions",
     "kind": "third-party",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1048",
+    "title": "EIP-7851: Code-Controlled EOA Delegation (Draft): an ECDSA-disabled delegation after which \"the original ECDSA key can no longer authorize transactions\", with the invariant that once disabled it \"can never be restored\"",
+    "publisher": "Ethereum (Liyi Guo, Nicolas Consigny)",
+    "date": "2024-12-27",
+    "url": "https://eips.ethereum.org/EIPS/eip-7851",
+    "kind": "official",
+    "accessed": "2026-12-21"
   }
 ]
