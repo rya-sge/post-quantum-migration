@@ -4813,5 +4813,14 @@
     "url": "https://consensys.com/blog/our-pqai-commitment-for-lineth",
     "kind": "official",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1051",
+    "title": "The Stacks Post-Quantum Roadmap: Protected Blocks, Assets and Accounts by March 2027 (published 4 Dec 2026, updated 21 Dec 2026, which moved the upgrade to 31 Mar 2027)",
+    "publisher": "Stacks Labs",
+    "date": "2026-12-21",
+    "url": "https://www.stacks.co/blog/stacks-post-quantum-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-21"
   }
 ]

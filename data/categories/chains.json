@@ -3753,30 +3753,36 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Next post-quantum upgrades targeted for April 2027, after a Lamport-signature vault test on mainnet (contract level) [[CH-0120]] [[CH-0088]]",
+          "text": "Native post-quantum transaction signing is targeted for the 31 Mar 2027 network upgrade, opt-in at first by registering a post-quantum key and signing with both [[CH-1051]]. It needs a hard fork and SIP approval, and Stacks Labs is still evaluating whether holders can keep their address; {{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}} are both intended [[CH-1051]] [[CH-0088]]",
+          "short": "Native post-quantum transaction signing targeted for the 31 Mar 2027 upgrade, opt-in, needing a hard fork and SIP approval",
           "refs": [
-            "CH-0120",
+            "CH-1051",
             "CH-0088"
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "No plan; anchored to Bitcoin (searched 2026-12-09)",
-          "refs": []
+          "level": "planned",
+          "text": "Block authorization is in the same 31 Mar 2027 upgrade: Stacks Labs is \"adding post-quantum signatures to every block, alongside the conventional signatures miners and signers use today\", with both required, and names {{ml-dsa|ML-DSA}} its primary candidate [[CH-1051]]. Miners and signers must register and rotate post-quantum keys, after which a conventional key alone must not replace one [[CH-1051]] (searched 2026-12-21)",
+          "short": "Post-quantum signatures to be required on every block beside the conventional ones, targeted 31 Mar 2027, {{ml-dsa|ML-DSA}} the candidate",
+          "refs": [
+            "CH-1051"
+          ]
         }
       },
       "schemes": [
+        "ml-dsa",
+        "slh-dsa",
         "hash-based-other"
       ],
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "Lamport one-time signature (vault test)",
+      "params": "ML-DSA primary candidate for block authorization, SLH-DSA also intended for Clarity verification and transaction signing; Lamport one-time signature in the mainnet vault test",
       "milestone": {
-        "text": "April 2027: next post-quantum upgrades [[CH-0120]]",
-        "date": "2027-04",
+        "text": "31 Mar 2027 (target): one network upgrade with post-quantum block authorization, Clarity verification and transaction signing [[CH-1051]]",
+        "date": "2027-03-31",
         "refs": [
-          "CH-0120"
+          "CH-1051"
         ]
       },
       "details": [
@@ -3804,9 +3810,28 @@
           "refs": [
             "CH-0206"
           ]
+        },
+        {
+          "text": "The roadmap's dates moved: Stacks announced April 2027 on 4 Dec 2026 [[CH-0120]], and the roadmap post, updated 21 Dec 2026, folds native transaction signing into the same upgrade as block authorization and Clarity verification and targets 31 Mar 2027 [[CH-1051]]",
+          "refs": [
+            "CH-0120",
+            "CH-1051"
+          ]
+        },
+        {
+          "text": "Also on the roadmap: an opt-in post-quantum vault, live on testnet with an audited mainnet version targeted for February 2027, and concealment of stakers' Bitcoin public keys for new bonds in Q1 2027, which needs no Stacks protocol change [[CH-1051]]",
+          "refs": [
+            "CH-1051"
+          ]
+        },
+        {
+          "text": "Stacks Labs says Falcon/{{fn-dsa|FN-DSA}} is smaller and it expects to move to it once standardised, without holding the upgrade for it, and that the account model is built to add or swap a scheme later [[CH-1051]]",
+          "refs": [
+            "CH-1051"
+          ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-21",
       "see_also": [
         {
           "category": "bitcoin-layers",

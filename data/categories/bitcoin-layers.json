@@ -15,7 +15,7 @@
       "Coins held in a Bitcoin output also depend on Bitcoin's own migration, on the Bitcoin row of the Blockchains page."
     ]
   ],
-  "as_of": "2026-12-19",
+  "as_of": "2026-12-21",
   "layers": [
     "user-funds",
     "peg"
@@ -373,36 +373,39 @@
       "layers": {
         "user-funds": {
           "level": "planned",
-          "text": "Accounts sign with recoverable secp256k1 {{ecdsa}} [[CH-0206]]. Next post-quantum upgrades targeted for April 2027, after a Lamport-signature vault test on mainnet (contract level) [[CH-0120]] [[CH-0088]]",
+          "text": "Accounts sign with recoverable secp256k1 {{ecdsa}} [[CH-0206]]. Stacks Labs targets 31 Mar 2027 for a network upgrade carrying post-quantum transaction signing, with {{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}} intended and opt-in registration of a post-quantum key [[BL-0036]]. A post-quantum vault is live on testnet, with an audited mainnet version targeted for February 2027, after the Lamport-signature test [[BL-0036]] [[CH-0088]]",
+          "short": "Network upgrade targeted 31 Mar 2027 for post-quantum transaction signing; opt-in vault on testnet, mainnet targeted February 2027",
           "refs": [
             "CH-0206",
-            "CH-0120",
+            "BL-0036",
             "CH-0088"
           ]
         },
         "peg": {
           "level": "none",
-          "text": "The BTC behind sBTC is held in a taproot address controlled by the sBTC signers through threshold signatures [[BL-0021]] [[BL-0020]]; at launch 15 signers, and an operation needs 11 of them [[BL-0020]]. A community forum proposal lists post-quantum planning for BTC bridges with the sBTC teams, with no scheme or date [[CH-0089]]. No plan for post-quantum signer keys found (searched 2026-12-13)",
-          "short": "sBTC's BTC sits in a taproot address held by threshold signers, 11-of-15 at launch; no post-quantum signer plan (searched 2026-12-13)",
+          "text": "The BTC behind sBTC is held in a taproot address controlled by the sBTC signers through threshold signatures [[BL-0021]] [[BL-0020]]; at launch 15 signers, and an operation needs 11 of them [[BL-0020]]. Stacks Labs says the reserve's public keys are exposed and it plans to migrate the reserve \"when Bitcoin supports suitable post-quantum outputs\", but that post-quantum verification is \"still needed\" for the signers' own approvals, naming no scheme or date for those keys [[BL-0036]] (searched 2026-12-21)",
+          "short": "sBTC's BTC sits in a taproot address held by 11-of-15 threshold signers; no scheme or date for their keys",
           "refs": [
             "BL-0021",
             "BL-0020",
-            "CH-0089"
+            "BL-0036"
           ]
         }
       },
       "schemes": [
+        "ml-dsa",
+        "slh-dsa",
         "hash-based-other"
       ],
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "Lamport one-time signature (vault test)",
+      "params": "ML-DSA and SLH-DSA intended for transaction signing; Lamport one-time signature in the mainnet vault test",
       "milestone": {
-        "text": "April 2027: next post-quantum upgrades [[CH-0120]]",
-        "date": "2027-04",
+        "text": "31 Mar 2027 (target): network upgrade with post-quantum block authorization, Clarity verification and transaction signing [[BL-0036]]",
+        "date": "2027-03-31",
         "refs": [
-          "CH-0120"
+          "BL-0036"
         ]
       },
       "details": [
@@ -424,6 +427,19 @@
           "refs": [
             "CH-0073"
           ]
+        },
+        {
+          "text": "Stacks Labs supports [[std:bip-360]] \"as a step toward protecting the sBTC reserve\", but says moving the reserve to another ordinary taproot output would still expose a spending key, and that post-quantum verification is needed for the signatures inside those scripts, the sBTC signers' approvals among them [[BL-0036]].",
+          "refs": [
+            "BL-0036"
+          ]
+        },
+        {
+          "text": "The roadmap's dates moved: Stacks announced April 2027 on 4 Dec 2026 [[CH-0120]], and the roadmap post, updated 21 Dec 2026, folds native transaction signing into the same upgrade as block authorization and Clarity verification and targets 31 Mar 2027 [[BL-0036]].",
+          "refs": [
+            "CH-0120",
+            "BL-0036"
+          ]
         }
       ],
       "see_also": [
@@ -432,7 +448,7 @@
           "id": "stacks"
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-21"
     }
   ]
 }
