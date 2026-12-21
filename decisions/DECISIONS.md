@@ -75,6 +75,8 @@ Each entry says who decided:
   - [D246 — Solana stays planned after edgenet, and the tag is the reason (2026-12-18)](#d246--solana-stays-planned-after-edgenet-and-the-tag-is-the-reason-2026-12-18)
   - [D251 — Avalanche accounts move to testing after Quill, and a searched-absence claim is withdrawn (2026-12-18)](#d251--avalanche-accounts-move-to-testing-after-quill-and-a-searched-absence-claim-is-withdrawn-2026-12-18)
   - [D255 — Sui stays live after the ecosystem recap, because capability is not use (2026-12-18)](#d255--sui-stays-live-after-the-ecosystem-recap-because-capability-is-not-use-2026-12-18)
+  - [D270 — BNB Chain's accounts layer moves to Testing on the chain's answer, not the announcement (2026-12-21)](#d270--bnb-chains-accounts-layer-moves-to-testing-on-the-chains-answer-not-the-announcement-2026-12-21)
+  - [D271 — Cosmos keeps Testing although Cosmos Labs now says not to enable post-quantum keys (2026-12-21)](#d271--cosmos-keeps-testing-although-cosmos-labs-now-says-not-to-enable-post-quantum-keys-2026-12-21)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -844,7 +846,7 @@ Each entry says who decided:
 - **Alternatives considered:** moving to `production` on the recap, refused because a provider's own post cannot supply the independent proof `production` asks for, and because what it describes is readiness; rewriting the 15 December reading in light of the new one, refused because it records what the chain said that day, which stays true.
 - **Decided by:** the assistant, on reads of Sui's public mainnet GraphQL service. The maintainer has not reviewed it.
 
-### D<number to allocate> — BNB Chain's accounts layer moves to Testing on the chain's answer, not the announcement (2026-12-21)
+### D270 — BNB Chain's accounts layer moves to Testing on the chain's answer, not the announcement (2026-12-21)
 
 - **Decision:** the BNB Chain (BSC) accounts cell moves from Planned to **Testing (testnet)**, because the Hooke hard fork activated the post-quantum verification precompiles on the Chapel testnet on 21 December 2026 at 06:30 UTC. Consensus stays Planned: nothing moved there, and a transfer demo says nothing about validator votes.
 - **What settled it was the chain, not the post.** Reading Chapel at block 149,815,341 the same evening, the precompiles at `0x71` and `0x72` return a 32-byte word where an unused address returns nothing, and on mainnet all three return nothing. That was read on three nodes, two of them BNB Chain's own, running two different client implementations.
@@ -855,7 +857,7 @@ Each entry says who decided:
 - **Alternatives considered:** reading the level off the announcement, refused as above; moving consensus too, which nothing supports; treating the 11 December demo post as evidence of activation, refused because it predates the fork and targets a local node.
 - **Decided by:** assistant, on the on-chain evidence, under the published definition of Testing ("usable on a public testnet, or in released software not yet switched on").
 
-### D<number to allocate> — Cosmos keeps Testing although Cosmos Labs now says not to enable post-quantum keys (2026-12-21)
+### D271 — Cosmos keeps Testing although Cosmos Labs now says not to enable post-quantum keys (2026-12-21)
 
 - **Decision:** both Cosmos cells keep **Testing (released, not enabled)**, and the text carries the instruction instead. On 21 December 2026 Cosmos Labs told ledgers not to enable post-quantum keys yet, answered "no" to whether a ledger should enable them now, and said plainly not to enable ML-DSA consensus keys until a consolidated post-quantum release planned for Q1 2027.
 - **Why the level does not move.** "Released, not enabled" describes exactly the state the stack is in: the ML-DSA code is in Cosmos SDK v0.55 and CometBFT v0.40, and no chain has switched it on. The vendor saying "do not switch it on" strengthens the "not enabled" half of that label; it does not make the code unreleased.
