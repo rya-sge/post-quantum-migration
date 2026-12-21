@@ -2161,7 +2161,26 @@ the coins possibly unrecoverable.
 
 **That makes Bitcoin the one row where doing nothing can cost the funds even if
 no attacker ever appears.** Every other label's worst case for inaction is the
-same — still exposed to a quantum attacker. This one is the difference between
+same — still exposed to a quantum attacker.
+
+**Scope of that sentence, clarified 2026-12-21.** It is a claim about the ten
+old-keys labels, not about the whole site. Within the 31 rows that carry
+`legacy_keys`, Bitcoin is alone: Zcash's label is *Separate account*, for the
+post-quantum transparent addresses NU8 adds. But [item 13 of the gaps
+list](../data/gaps.json) records a second place where inaction can cost funds
+with no attacker: Zcash expects funds left in the Sprout, Sapling and Orchard
+pools to become permanently unspendable once those protocols are switched off.
+Celestia is a weaker case, planning to be able to freeze ECDSA accounts with
+recovery by a zero-knowledge proof of the seed phrase deferred, so its funds are
+frozen rather than lost.
+
+**Why the clarification was needed.** Read as a claim about the site, the
+sentence is false, and a draft written from it tonight said "the only published
+case" before a check against our own data caught it. The old-keys labels describe
+what a migration does to an account's own key; a pool being switched off is a
+different mechanism and sits in the gaps list, which is why one does not appear
+among the other's labels. Anything written for readers should say "on two
+chains", naming both mechanisms. This one is the difference between
 "migrate eventually" and "migrate before the flag-day", which is what a reader
 acts on.
 
