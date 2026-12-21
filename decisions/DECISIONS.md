@@ -844,6 +844,29 @@ Each entry says who decided:
 - **Alternatives considered:** moving to `production` on the recap, refused because a provider's own post cannot supply the independent proof `production` asks for, and because what it describes is readiness; rewriting the 15 December reading in light of the new one, refused because it records what the chain said that day, which stays true.
 - **Decided by:** the assistant, on reads of Sui's public mainnet GraphQL service. The maintainer has not reviewed it.
 
+### D<number to allocate> — BNB Chain's accounts layer moves to Testing on the chain's answer, not the announcement (2026-12-21)
+
+- **Decision:** the BNB Chain (BSC) accounts cell moves from Planned to **Testing (testnet)**, because the Hooke hard fork activated the post-quantum verification precompiles on the Chapel testnet on 21 December 2026 at 06:30 UTC. Consensus stays Planned: nothing moved there, and a transfer demo says nothing about validator votes.
+- **What settled it was the chain, not the post.** Reading Chapel at block 149,815,341 the same evening, the precompiles at `0x71` and `0x72` return a 32-byte word where an unused address returns nothing, and on mainnet all three return nothing. That was read on three nodes, two of them BNB Chain's own, running two different client implementations.
+- **Why the chain had to be read.** The blog post the maintainer sent is dated 11 December, describes `ML-DSA-44` rather than the `ML-DSA-65` the draft moved to on 17 December, and tells the reader to run "a local node at 127.0.0.1". A demo against a local node is not a public testnet, and on its own it would not have supported the level. The project's own developer account separately says transfers now work on the testnet, which agrees with what the chain shows.
+- **Two things disagree with the chain and were recorded rather than smoothed over.** BEP-0736 is still marked `Status: Draft` although it is merged to master and live, and BNB Chain's own announcement page still files Hooke under "Upcoming" with the activation in the future tense. Where a project's pages lag its chain, the row follows the chain and says that the pages differ.
+- **The mainnet date is unchanged.** Both the announcement page and the client release still say mid to late January 2027, and the release states that mainnet is not scheduled in it. Nothing in these sources firms or moves that.
+- **Old keys are not retired**, which the row now says: a post-quantum smart account is a new account that funds must be moved into, and BNB Chain warns that an ECDSA admin key, upgrade path or recovery module is a back door and that funds left in ordinary accounts stay exposed.
+- **Alternatives considered:** reading the level off the announcement, refused as above; moving consensus too, which nothing supports; treating the 11 December demo post as evidence of activation, refused because it predates the fork and targets a local node.
+- **Decided by:** assistant, on the on-chain evidence, under the published definition of Testing ("usable on a public testnet, or in released software not yet switched on").
+
+### D<number to allocate> — Cosmos keeps Testing although Cosmos Labs now says not to enable post-quantum keys (2026-12-21)
+
+- **Decision:** both Cosmos cells keep **Testing (released, not enabled)**, and the text carries the instruction instead. On 21 December 2026 Cosmos Labs told ledgers not to enable post-quantum keys yet, answered "no" to whether a ledger should enable them now, and said plainly not to enable ML-DSA consensus keys until a consolidated post-quantum release planned for Q1 2027.
+- **Why the level does not move.** "Released, not enabled" describes exactly the state the stack is in: the ML-DSA code is in Cosmos SDK v0.55 and CometBFT v0.40, and no chain has switched it on. The vendor saying "do not switch it on" strengthens the "not enabled" half of that label; it does not make the code unreleased.
+- **The case for moving it to Planned, recorded because it is arguable.** A reader may hold that software its own publisher tells you not to run is not meaningfully in testing, and that the real post-quantum release is the Q1 2027 one. This entry rests on what the label states rather than on a judgement about how usable the released code is, and the maintainer may prefer the other reading.
+- **This source is a brake, and the row says so.** It is the first Cosmos source to answer the in-place migration question with a date: there is no rekeying today, which is why a user must create a new account and transfer, and rekeying arrives with the Q1 2027 release. No live chain has rotated validator keys, and now the stack's publisher has told chains not to.
+- **The milestone gained a date it did not have**, Q1 2027, written `2027-03` as every other Q1 target on the site is written.
+- **The author is not named.** The post carries an individual byline; the row and this entry credit Cosmos Labs, as the site does not name a private person.
+- **Alternatives considered:** moving both cells to Planned, recorded above as arguable rather than taken; leaving the row untouched because no level changed, refused because the cells asserted an opt-in capability that the publisher now tells chains not to use.
+- **Decided by:** assistant, under the published level definitions; the arguable alternative is flagged for the maintainer.
+
+
 ## Sources and citations
 
 ### D82 — Every status cites a source (2026-12-09)
