@@ -4498,5 +4498,41 @@
     "url": "https://pq.ethereum.org/updates/",
     "kind": "official",
     "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1016",
+    "title": "Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof), pull request 3397, merged",
+    "publisher": "RaoFoundation (subtensor)",
+    "date": "2026-12-09",
+    "url": "https://github.com/RaoFoundation/subtensor/pull/3397",
+    "kind": "code",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1017",
+    "title": "Runtime 500 (proposed), the release that carries the post-quantum consensus and account work",
+    "publisher": "RaoFoundation (subtensor)",
+    "date": "2026-12-09",
+    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v500",
+    "kind": "code",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1018",
+    "title": "Since block 9,745,229, every block is produced with post-quantum signatures",
+    "publisher": "Opentensor Foundation (@opentensor)",
+    "date": "2026-12-18",
+    "url": "https://x.com/opentensor/status/2133937498858389968",
+    "kind": "x",
+    "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1019",
+    "title": "Post-quantum guide: migrating a coldkey in place, and what the move does to the original key (undated)",
+    "publisher": "Bittensor",
+    "date": "",
+    "url": "https://www.bittensor.com/docs/guides/post-quantum",
+    "kind": "official",
+    "accessed": "2026-12-19"
   }
 ]

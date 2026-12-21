@@ -114,7 +114,8 @@ class LevelSegmentFilterTest(unittest.TestCase):
         )
 
     def test_each_segment_states_the_number_of_rows_its_group_holds(self):
-        self.assertEqual(len(self.segments), 14)
+        # 15 since 2026-12-19: Bittensor gave consensus its first 'live' row, adding a segment.
+        self.assertEqual(len(self.segments), 15)
         for group, count, word in self.segments:
             self.assertEqual(int(count.replace(",", "")), len(self.members(group)), group)
             level = group.rsplit("-", 1)[0].replace("level-accounts-", "").replace("level-consensus-", "")

@@ -26,7 +26,9 @@ class GapsN7Test(unittest.TestCase):
 
     def test_consensus_without_a_plan_follows_the_levels(self):
         text = gap(self.chain_gaps, "Consensus without a plan")
-        named = {"stellar": "Stellar", "bittensor": "Bittensor", "stacks": "Stacks", "aptos": "Aptos",
+        # Bittensor left the gap on 2026-12-19: ML-DSA-44 signs its block seals and finality votes
+        # on mainnet from block 9,745,229, read from the chain rather than from the announcement.
+        named = {"stellar": "Stellar", "stacks": "Stacks", "aptos": "Aptos",
                  "xrp-ledger": "XRP Ledger", "avalanche": "Avalanche"}
         for chain_id, name in named.items():
             with self.subTest(chain=chain_id):
@@ -36,6 +38,7 @@ class GapsN7Test(unittest.TestCase):
                 self.assertNotIn(layers["accounts"]["level"], ("none", "na", "not-covered", "research"))
         # Monad's consensus moves to planned on the Monad Foundation's 9 Dec post (seat A of N7).
         self.assertNotIn("Monad", text)
+        self.assertNotIn("Bittensor", text)
 
     def test_hash_based_schemes_are_on_no_hsm_row(self):
         text = gap(self.cross, "other hash-based schemes")

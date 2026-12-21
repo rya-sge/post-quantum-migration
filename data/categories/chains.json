@@ -254,25 +254,32 @@
       "layers": {
         "accounts": {
           "level": "live",
-          "text": "{{ml-dsa|ML-DSA-65}}, Falcon-512 and Falcon-1024 wallets sign on mainnet, opt-in (runtime 488, 5 Nov 2026) [[CH-0116]] [[CH-0827]]; root's switch for them was on when read on 14 Dec [[CH-0828]]; on 16 Dec 2026 the chain held 6 registered rotating post-quantum accounts, one of which signed a mainnet transaction on 11 Dec 2026 (block 9,699,415); fixed-key accounts leave no record, so 6 is a floor [[CH-0895]] [[CH-0896]]",
+          "text": "{{ml-dsa|ML-DSA-65}}, Falcon-512 and Falcon-1024 wallets sign on mainnet, opt-in (runtime 488, 5 Nov 2026) [[CH-0116]] [[CH-0827]]; root's switch for them was on when read on 14 Dec [[CH-0828]]; on 16 Dec 2026 the chain held 6 registered rotating post-quantum accounts, one of which signed a mainnet transaction on 11 Dec 2026 (block 9,699,415); fixed-key accounts leave no record, so 6 is a floor [[CH-0895]] [[CH-0896]]; runtime 500 (merged 9 Dec 2026) adds binding a post-quantum key to an existing address, after which only that key signs for the coldkey and the change cannot be undone [[CH-1016]] [[CH-1019]]",
           "short": "{{ml-dsa|ML-DSA-65}} and Falcon wallets sign on mainnet, opt-in (runtime 488); 6 rotating accounts registered, one signed 11 Dec",
           "refs": [
             "CH-0116",
             "CH-0827",
             "CH-0828",
             "CH-0895",
-            "CH-0896"
+            "CH-0896",
+            "CH-1016",
+            "CH-1019"
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "No published plan; validator and session keys are classical (searched 2026-12-09)",
-          "refs": []
+          "level": "live",
+          "text": "{{ml-dsa|ML-DSA-44}} signs block seals and finality votes on mainnet: all 20 authorities hold ML-DSA-44 keys, and every block from 9,745,229 (17 Dec 2026) carries a post-quantum seal in place of a classical one [[CH-1016]] [[CH-1017]] [[CH-1018]]. Read from the chain on 19 Dec 2026, not from the announcement. The announcement also claims governance, which could not be confirmed: the root key held no post-quantum binding when read [[CH-1018]]",
+          "short": "{{ml-dsa|ML-DSA-44}} signs block seals and finality votes on mainnet since block 9,745,229 (17 Dec 2026)",
+          "refs": [
+            "CH-1016",
+            "CH-1017",
+            "CH-1018"
+          ]
         }
       },
       "schemes": [
-        "ml-dsa",
-        "fn-dsa"
+        "fn-dsa",
+        "ml-dsa"
       ],
       "today": [
         "sr25519",
@@ -281,7 +288,7 @@
         "ml-dsa",
         "fn-dsa"
       ],
-      "params": "ML-DSA-65, Falcon-512, Falcon-1024",
+      "params": "ML-DSA-44 (consensus), ML-DSA-65, Falcon-512, Falcon-1024",
       "milestone": {
         "text": "No milestone published",
         "refs": []
@@ -348,7 +355,7 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-19"
     },
     {
       "id": "algorand",
@@ -7733,10 +7740,9 @@
       ]
     },
     {
-      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-0037]], Bittensor (validator and session keys classical) [[CH-0006]], Stacks (anchored to Bitcoin) [[CH-0089]], Aptos (no consensus plan in Aptos sources; its CTO hopes to finish accounts and consensus by Q1, media) [[CH-0169]], XRP Ledger (validators and consensus being assessed, no scheme or date) [[CH-0027]], Avalanche (no consensus scheme or date) [[CH-0096]]",
+      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-0037]], Stacks (anchored to Bitcoin) [[CH-0089]], Aptos (no consensus plan in Aptos sources; its CTO hopes to finish accounts and consensus by Q1, media) [[CH-0169]], XRP Ledger (validators and consensus being assessed, no scheme or date) [[CH-0027]], Avalanche (no consensus scheme or date) [[CH-0096]]",
       "refs": [
         "CH-0037",
-        "CH-0006",
         "CH-0089",
         "CH-0169",
         "CH-0027",
