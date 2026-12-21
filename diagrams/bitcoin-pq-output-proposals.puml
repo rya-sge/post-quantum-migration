@@ -1,24 +1,26 @@
 @startuml bitcoin-pq-output-proposals
-' Bitcoin's main post-quantum proposals. Restated from "Design for a Bitcoin cryptography upgrade"
-' (Delving Bitcoin, 7 Dec 2026, edited 8 Dec; CH-071), BIP-360 (CH-073), BIP-361 (CH-074)
-' and BIP SHRINCS pull request #2407 (CH-140).
+' Bitcoin's main post-quantum proposals, as the design stood after its 17 Dec 2026
+' revision. Restated from "Design for a Bitcoin cryptography upgrade" (Delving
+' Bitcoin, 7 Dec 2026; CH-0071), its Waystone revision of 17 Dec (CH-0995),
+' BIP-361 (CH-0074) and BIP SHRINCS pull request #2407 (CH-0140).
 !include _style.iuml
 top to bottom direction
 skinparam nodesep 16
 skinparam ranksep 34
 
-rectangle "**New output type** (design of\n7 Dec 2026): commits to the root\nof a Merkle tree of scripts, like\nBIP-360's P2MR, which has no\nkey-path spend" as out <<pq>>
+rectangle "**New output type** (Waystone,\n17 Dec 2026): commits to the root\nof a Merkle tree of scripts, like\nBIP-360's P2MR, which has no\nkey-path spend" as out <<pq>>
 
-rectangle "**PQC leaf**\nSHRINCS (hash-\nbased), or\nSHRINCS + P-521,\nor SHRINCS\n+ P-521\n+ secp256k1" as pqc <<pq>>
-rectangle "**ECC leaf**\nP-521, or\nP-521\n+ secp256k1;\nmay be disabled\nby a later soft\nfork if P-521-only\nfunds are at\nimminent risk;\na Tripwire\nenshrines that" as ecc <<risk>>
+rectangle "**One leaf type**, where a prefix\nbyte (from the CHECKSIGMUX\nproposal) selects the key type:\nSHRINCS (hash-based), secp521r1,\nor a combination of them" as leaf <<pq>>
 
-out -down-> pqc
-out -down-> ecc
+out -down-> leaf
 
-rectangle "Wallets must keep a SHRINCS\npath, so that coins stay\nspendable if ECC leaves\nare disabled" as rule <<neutral>>
-pqc -[hidden]down-> rule
-ecc -[hidden]down-> rule
+rectangle "**No standalone secp256k1**, so an\naddress in the new output is safe\nagainst a weakened secp256k1.\nsecp521r1 alone is supported, and\nis not post-quantum" as keys <<risk>>
 
-rectangle "**BIP-361** (draft): a separate\nproposal by other authors; the\n7 Dec design takes no stance\non freezing. After a PQ output\ntype exists:\nPhase A, 160,000 blocks (about\n3 years) after BIP-361\nactivation: no coins may be\nsent to quantum-vulnerable\noutputs.\nPhase B, 2 years later: ECDSA\nand Schnorr spends are\nencumbered with a quantum-\nsafe rescue protocol" as b361 <<neutral>>
+leaf -down-> keys
+
+rectangle "A backup SHRINCS branch is\npossible but **not required**: the\n7 Dec Tripwire and the expected\ndisabling of the elliptic-curve\npath were dropped after push-back,\nwhich the authors say prioritises\nadoption of secp521r1" as rule <<neutral>>
+keys -[hidden]down-> rule
+
+rectangle "**BIP-361** (draft): a separate\nproposal by other authors; the\ndesign takes no stance on\nfreezing. After a PQ output\ntype exists:\nPhase A, 160,000 blocks (about\n3 years) after BIP-361\nactivation: no coins may be\nsent to quantum-vulnerable\noutputs.\nPhase B, 2 years later: ECDSA\nand Schnorr spends are\nencumbered with a quantum-\nsafe rescue protocol" as b361 <<neutral>>
 rule -[hidden]down-> b361
 @enduml
