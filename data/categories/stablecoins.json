@@ -313,11 +313,12 @@
       ]
     },
     {
-      "text": "Tokens issued on Ethereum [[CH-0054]], TRON [[CH-0040]] and other chains depend on each chain's own migration; Circle notes that each network needs its own path to post-quantum signatures [[ST-0001]], and no issuer says what it will do on chains that have no post-quantum plan.",
+      "text": "Tokens issued on Ethereum [[CH-0054]], TRON [[CH-0040]] and other chains depend on each chain's own migration; Circle notes that each network needs its own path to post-quantum signatures [[ST-0001]]. Circle alone says what it would do on a chain that falls behind: its whitepaper warns it \"may need to consider withdrawing support or pausing certain contract functionality\" where a host chain lacks adequate post-quantum protections within timelines Circle may set [[ST-0003]]. No other issuer addresses the question.",
       "refs": [
         "CH-0054",
         "CH-0040",
-        "ST-0001"
+        "ST-0001",
+        "ST-0003"
       ]
     }
   ],
