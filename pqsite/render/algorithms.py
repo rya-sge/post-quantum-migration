@@ -589,6 +589,8 @@ def _users(algo_id: str, algorithm: dict, site: Site, ctx: PageContext) -> str:
 
 
 def _user_item(category_id: str, entry: dict, ctx: PageContext) -> str:
-    target = ctx.link(f"{esc(category_id)}.html") + f"#e-{esc(entry.get('id', ''))}"
+    # The table row, not the details section: every row has a `row-` anchor, while a row with nothing to detail has
+    # no `e-` section (#D286). It is also where the reader can read the status across every layer at once.
+    target = ctx.link(f"{esc(category_id)}.html") + f"#row-{esc(entry.get('id', ''))}"
     params = f' <span class="params">{esc(entry["params"])}</span>' if entry.get("params") else ""
     return f'<li><a href="{target}">{esc(entry.get("name", entry.get("id", "")))}</a>{params}</li>'

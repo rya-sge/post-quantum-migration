@@ -253,6 +253,7 @@ Each entry says who decided:
   - [D244 — The table heading sticks from 80 rem, and a browser check holds the clip that lets it (2026-12-18)](#d244--the-table-heading-sticks-from-80-rem-and-a-browser-check-holds-the-clip-that-lets-it-2026-12-18)
   - [D245 — The filter boxes reserve their own height on a page the script has marked (2026-12-18)](#d245--the-filter-boxes-reserve-their-own-height-on-a-page-the-script-has-marked-2026-12-18)
   - [D269 — A figure that dates itself is still wrong if it illustrates a superseded design (2026-12-21)](#d269--a-figure-that-dates-itself-is-still-wrong-if-it-illustrates-a-superseded-design-2026-12-21)
+  - [D286 — A "details" link appears only where there is something to read (2026-12-21)](#d286--a-details-link-appears-only-where-there-is-something-to-read-2026-12-21)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -2835,6 +2836,77 @@ the references were already in the data).
 maintainer approved the fix. Found while assessing the workshop deck for figures
 worth porting to the site; the deck's own slide is stale the same way, which is
 how the site's copy surfaced.
+
+### D286 — A "details" link appears only where there is something to read (2026-12-21)
+
+**Decision:** a row's details section is rendered, and the "details" link in its
+name cell is emitted, only when the section would carry something a reader came
+for. That means a layer's full text, an "Old keys" answer, an upgrade path, a
+"Ready for users" checklist, a detail, a node-upgrades link, a figure, or the
+row's channels. The heading, the as-of line and the back-link do not count.
+
+One predicate decides both, so the link and the section can never disagree. Six
+rows lose a section they should never have had: HTX, Bitstamp and Poloniex, OCI
+Vault, Privacy Cash and RISC Zero. Every one of them keeps its table row, which
+is where its status is read.
+
+**Why:** the link promised more and delivered nothing. A reader clicked
+"details", moved down the page, and met the row's name, the date it was checked
+and a link back to where they came from — not one word they did not already
+have. The table already showed those rows' cells in full, which is exactly why
+there was nothing left to fold into a section: a cell is folded only when it has
+a `short` line, and these cells have none. **The section was empty by
+construction, not because anyone forgot to write it.**
+
+**Why channels count as content.** Fifteen further rows render a section holding
+only the row's X account or blog. That is thin, but those links appear nowhere
+else on the site, and [D46](#d46--social-links-stay-text-no-logos-2026-12-11)
+puts them in the details on purpose. A reader who clicks "details" and gets the
+project's own account has been told something. Those sections stay.
+
+This is the correction the task needed most: the defect was reported as 21
+content-free sections, and only 6 of the 21 are. Treating all 21 alike would have
+deleted 15 rows' channel links from the site, and the suite says so — a test
+asserts that every row with a handle has a section linking it.
+
+**The predicate reads the data and renders nothing, and this is the part worth
+remembering.** Rendering is not free of side effects: `ctx.cite` assigns each
+reference its number in call order, and `next_popover_id` does the same for a
+term's popover. **Any code that asks "what would this render?" in order to decide
+layout will renumber what a reader sees.** The first version of this change asked
+exactly that, calling the details renderer from the table row, and it renumbered
+the reference markers on every category page — Bitcoin's first milestone
+citation became `[2]` instead of `[1]`. No test caught it, because the suite
+checks that a reference resolves, not that its number is stable. The conditions
+in the predicate therefore mirror the renderer's, and a test asserts on every
+page that the link and the section agree, which is what keeps the two in step.
+
+**Why the "Who uses it" links moved.** An algorithm page listed each project
+using it with a link to `#e-<row>`, the details section. A row with no section no
+longer has that anchor, so those links now point at `#row-<row>`, which every row
+has. Three of the six affected rows were linked that way, from ML-DSA, BN254 and
+hash-based proofs. The table row is the better target regardless: it is what
+`see_also`, the search index, the top-chains list and the Node upgrades page
+already use, and it shows the project's status across every layer at once.
+
+**Alternatives considered:**
+
+- **Render the row's own cell text in the section** when it has no `short`
+  (rejected: it reprints sentences the reader has just read in the table, two
+  clicks from where they already were, and grows every category page to do it).
+- **Require `details` on every row** (rejected: it is a content rule answering a
+  renderer defect. It would hide the bug behind prose on two rows and leave it
+  standing on the rest, and the first text proposed for one of them was
+  unsourced, which [D82](#d82--every-status-cites-a-source-2026-12-09) forbids).
+- **Suppress the section but keep the link** (rejected: that is the dead end,
+  with the anchor gone as well).
+
+**What the reader gains:** every "details" link on the site now leads somewhere
+that answers it. A test asserts it on every rendered page, so a row that loses
+its last cell text fails the suite instead of shipping another dead end.
+
+**Decided by:** an assistant default, argued from the code and the suite. Not yet
+accepted by the maintainer.
 
 ## Privacy and security of the site
 

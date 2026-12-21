@@ -7,7 +7,7 @@ import unicodedata
 
 from ..sitedata import (
     TABLE_FILTERS, CATEGORY_TITLES, EXTRA_COLUMNS, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER, TESTING_WHERE, USE_PURPOSES,
-    USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site,
+    USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site, diagram_placements,
 )
 from . import charts
 from .base import (
@@ -261,9 +261,12 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
         head += _sortable_heading(STAGE_HEADING)
     groups = {entry.get("id", ""): _filter_groups(entry, category.get("filters", []), market_rank, site, layers)
               for entry in entries}
+    # Only a chains row links its node and client releases (pq-plan73#D48), and that line can be the only thing in a
+    # row's details, so the details link has to know about it too (#D286).
+    upgrade_counts = site.node_upgrade_counts() if category_id == RANK_CHAINS else {}
     rows = "\n".join(
         _status_row(entry, layers, show_today, market_rank, site, ctx, show_stage, groups[entry.get("id", "")],
-                    shown_columns)
+                    shown_columns, upgrade_counts)
         for entry in entries
     )
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
@@ -405,6 +408,7 @@ def _extra_cell(column: str, entry: dict, site: Site, ctx: PageContext) -> str:
 def _status_row(
     entry: dict, layers: list[str], show_today: bool, market_rank: MarketRank | None, site: Site, ctx: PageContext,
     show_stage: bool = False, groups: list[str] | None = None, shown_columns: list[str] | None = None,
+    upgrade_counts: dict[str, int] | None = None,
 ) -> str:
     shown_columns = shown_columns or []
     cells = []
@@ -412,8 +416,11 @@ def _status_row(
         rank = market_rank.by_entry.get(entry.get("id", ""))
         shown = str(rank) if rank is not None else '<span class="muted">unranked</span>'
         cells.append(f'<td data-label="{RANK_HEADING}" data-sort="{rank if rank is not None else ""}">{shown}</td>')
+    # The same test the details section itself applies, so the link appears exactly where the section does (#D286).
     cells.append(_name_cell(entry, site, ctx,
-                            filter_text=_row_filter_text(entry, layers, market_rank, site, shown_columns)))
+                            filter_text=_row_filter_text(entry, layers, market_rank, site, shown_columns),
+                            show_details=has_details(entry, site, ctx, layers,
+                                                     (upgrade_counts or {}).get(entry.get("id", ""), 0))))
     cells += _extra_cells(COLUMNS_AFTER_NAME, shown_columns, entry, site, ctx)
     entry_id = entry.get("id", "")
     cells += [
@@ -477,12 +484,14 @@ def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | N
     return fold_for_filter(" ".join(words))
 
 
-def _name_cell(entry: dict, site: Site, ctx: PageContext, filter_text: str = "") -> str:
-    """The row heading: name, kind, details link; it also carries the words the "Filter rows" box matches (#D43)."""
+def _name_cell(entry: dict, site: Site, ctx: PageContext, filter_text: str = "", show_details: bool = True) -> str:
+    """The row heading: name, kind, details link; it also carries the words the "Filter rows" box matches (#D43).
+
+    The details link is left out when the row has no details section to lead to (#D286)."""
     name_text = entry.get("name", entry.get("id", ""))
     name = external_link(entry.get("url", ""), esc(name_text))
     kind = f'<br><span class="kind-of">{esc(entry["kind"])}</span>' if entry.get("kind") else ""
-    details = f' <a class="to-details" href="#e-{esc(entry.get("id", ""))}">details</a>'
+    details = f' <a class="to-details" href="#e-{esc(entry.get("id", ""))}">details</a>' if show_details else ""
     words = f' data-filter-text="{esc(filter_text)}"' if filter_text else ""
     return f'<th scope="row" data-sort="{esc(name_text.casefold())}"{words}>{name}{kind}{details}{_row_see_also(entry, site, ctx)}</th>'
 
@@ -680,9 +689,10 @@ def _details(category_id: str, category: dict, site: Site, ctx: PageContext) -> 
     layers = category.get("layers", [])
     # Only a chains row links its node and client releases (pq-plan73#D48); every other category has none.
     upgrade_counts = site.node_upgrade_counts() if category_id == RANK_CHAINS else {}
+    # A row with nothing to show renders no section at all (#D286), so the empty strings are dropped here.
     sections = [
-        _entry_details(entry, site, ctx, layers, _node_upgrades_line(entry, upgrade_counts, ctx))
-        for entry in category.get("entries", [])
+        section for entry in category.get("entries", [])
+        if (section := _entry_details(entry, site, ctx, layers, _node_upgrades_line(entry, upgrade_counts, ctx)))
     ]
     return "<h2>Details</h2>\n" + "\n".join(sections) if sections else ""
 
@@ -730,13 +740,13 @@ def _old_keys_line(entry: dict, site: Site, ctx: PageContext) -> str:
             f'{text_with_refs(cell, site, ctx)}</li>')
 
 
-def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None,
+def _details_items(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None,
                    node_upgrades_line: str = "") -> str:
-    """The row's details: first the full text of each layer the table shows as a short line (#D2), in the page's
-    layer order (the row's own when not given), then its "Old keys" answer where it has one, then its upgrade path
-    (pq-provider-split-paths#D15), then its "Ready for users" checklist (pq-readability-nav#D17), then the details,
-    then `node_upgrades_line` where the row has node or client releases (pq-plan73#D48), then a link back to the
-    row (#D10)."""
+    """The list items of a row's details, in the order the section shows them: first the full text of each layer the
+    table shows as a short line (#D2), in the page's layer order (the row's own when not given), then its "Old keys"
+    answer where it has one, then its upgrade path (pq-provider-split-paths#D15), then its "Ready for users"
+    checklist (pq-readability-nav#D17), then the details, then `node_upgrades_line` where the row has node or client
+    releases (pq-plan73#D48)."""
     entry_id = entry.get("id", "")
     cells = entry.get("layers") or {}
     layers = list(cells) if layers is None else layers
@@ -744,16 +754,59 @@ def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] 
         f'<li id="e-{esc(entry_id)}-{esc(layer)}"><strong>{esc(_layer_label(layer))}:</strong> {text_with_refs(cells[layer], site, ctx)}</li>'
         for layer in layers if (cells.get(layer) or {}).get("short")
     )
-    items = full_texts + _old_keys_line(entry, site, ctx) + _upgrade_path(entry, site, ctx) + ready_block(entry, site, ctx) + "".join(
+    return full_texts + _old_keys_line(entry, site, ctx) + _upgrade_path(entry, site, ctx) + ready_block(entry, site, ctx) + "".join(
         f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", [])) + node_upgrades_line
-    listing = f"<ul>{items}</ul>" if items else ""
+
+
+def has_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None,
+                upgrade_count: int = 0) -> bool:
+    """Whether the row's details section would carry anything a reader clicked "details" for (#D286).
+
+    Content is a layer's full text, an "Old keys" answer, an upgrade path, a "Ready for users" checklist, a detail,
+    a node-upgrades link, a figure, or the row's channels. The heading, the as-of line and the back-link are not: a
+    row with nothing else gets neither the section nor the link, so no "details" link is a dead end.
+
+    **This reads the data and renders nothing, on purpose.** Rendering a cell is not free of side effects: a
+    reference marker takes the next number on the page from `ctx.cite`, and a term's popover takes the next id, both
+    in call order. Rendering the details here to look at them would number every reference in the details before the
+    table's own, renumbering the markers a reader sees and the ids the popovers use. The conditions below mirror
+    `_details_items`, `_channels` and `figures_at` one for one, and `tests/test_details_not_empty.py` asserts on
+    every page that the link and the section agree, so the two cannot drift apart unnoticed."""
+    cells = entry.get("layers") or {}
+    channels = entry.get("channels") or {}
+    # `site` is None in the unit tests that render one fragment, as it is for `figures_at`: no site, no diagrams.
+    figures = diagram_placements(site, ctx.path, f'entry:{entry.get("id", "")}') if site is not None else []
+    return bool(
+        any((cells.get(layer) or {}).get("short") for layer in (list(cells) if layers is None else layers))
+        or (entry.get("legacy_keys") or {}).get("text")
+        or entry.get("path")
+        or entry.get("ready")
+        or entry.get("details")
+        or upgrade_count
+        or channels.get("x")
+        or channels.get("blog")
+        or figures
+    )
+
+
+def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None,
+                   node_upgrades_line: str = "") -> str:
+    """The row's details: the items `_details_items` lists, then its figures, then a link back to the row (#D10),
+    under the row's name, its as-of line and its channels. A row whose section would carry nothing but that heading,
+    that as-of line and that back-link gets no section at all (#D286); `has_details` is the same test."""
+    entry_id = entry.get("id", "")
+    items = _details_items(entry, site, ctx, layers, node_upgrades_line)
+    channels = _channels(entry)
     figures = figures_at(ctx.path, f"entry:{entry_id}", site, ctx)
+    if not (items or channels or figures):
+        return ""
+    listing = f"<ul>{items}</ul>" if items else ""
     back = (f'<p class="back-to-table"><a href="#row-{esc(entry_id)}">Back to the table'
             f'<span class="visually-hidden">: {esc(entry.get("name", entry_id))}</span></a></p>')
     return (
         f'<section class="entry" id="e-{esc(entry_id)}">'
         f'<h3>{esc(entry.get("name", ""))}</h3>'
-        f'<p class="as-of">As of {time_tag(entry.get("as_of", ""))}.</p>{_channels(entry)}{listing}{figures}{back}</section>'
+        f'<p class="as-of">As of {time_tag(entry.get("as_of", ""))}.</p>{channels}{listing}{figures}{back}</section>'
     )
 
 

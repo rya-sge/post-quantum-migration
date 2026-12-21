@@ -61,6 +61,12 @@ def entry_section(page: str, entry_id: str) -> str:
     return page[start:page.index("</section>", start)]
 
 
+def has_entry_section(page: str, entry_id: str) -> bool:
+    """A row with nothing to detail renders no section at all (D286), so a check that reads one skips it. Every such
+    row is checked by `tests/test_details_not_empty.py`, which is what says the section is rightly absent."""
+    return f'<section class="entry" id="e-{entry_id}">' in page
+
+
 def plain(fragment: str) -> str:
     return " ".join(html.unescape(TAG.sub(" ", fragment)).split())
 
@@ -125,6 +131,10 @@ class ShortLineRenderingTest(RealSiteTestCase):
                 cells = entry.get("layers") or {}
                 expected = [f'e-{entry["id"]}-{layer}' for layer in category.get("layers", []) if (cells.get(layer) or {}).get("short")]
                 with self.subTest(entry=f'{category_id}/{entry["id"]}'):
+                    if not has_entry_section(page, entry["id"]):
+                        # D286: no section. `expected` is empty for such a row, so there was never an order to check.
+                        self.assertEqual(expected, [])
+                        continue
                     items = re.findall(r'<li(?: id="([^"]*)")?>', entry_section(page, entry["id"]))
                     self.assertEqual(items[:len(expected)], expected)
                     self.assertNotIn(f'e-{entry["id"]}-', " ".join(items[len(expected):]))
@@ -283,10 +293,13 @@ class BackToTableTest(RealSiteTestCase):
             page = self.pages[f"{category_id}.html"]
             for entry in category.get("entries", []):
                 with self.subTest(entry=f'{category_id}/{entry["id"]}'):
+                    # Every row has a table row to go back to, section or no section.
+                    self.assertIn(f'<tr id="row-{entry["id"]}"', page)
+                    if not has_entry_section(page, entry["id"]):
+                        continue  # D286: no section, so no back-link to check
                     section = entry_section(page, entry["id"])
                     self.assertRegex(section, rf'<p class="back-to-table"><a href="#row-{re.escape(entry["id"])}">Back to the table'
                                               r'<span class="visually-hidden">: [^<]+</span></a></p>$')
-                    self.assertIn(f'<tr id="row-{entry["id"]}"', page)
 
 
 class RankHeadingTest(unittest.TestCase):

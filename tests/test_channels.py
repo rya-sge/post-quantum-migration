@@ -122,6 +122,10 @@ class ChannelsRenderTest(unittest.TestCase):
         site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=ROOT / "no-rank-file.json")
         pages = category.render(site)
         for where, entry in rows_with_channels():
+            # A row whose only key is `x_none` publishes no link, so it has nothing to find here, and where it has
+            # nothing else to detail either it gets no section at all (D286). The handle rows below are unchanged.
+            if not (entry["channels"].get("x") or entry["channels"].get("blog")):
+                continue
             page_html = pages[f"{where.split('/')[0]}.html"]
             section = page_html.split(f'id="e-{entry["id"]}"', 1)[1].split("</section>", 1)[0]
             with self.subTest(row=where):
