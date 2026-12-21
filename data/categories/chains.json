@@ -276,13 +276,14 @@
           ]
         },
         "consensus": {
-          "level": "live",
-          "text": "{{ml-dsa|ML-DSA-44}} signs block seals and finality votes on mainnet: all 20 authorities hold ML-DSA-44 keys, and every block from 9,745,229 (17 Dec 2026) carries a post-quantum seal in place of a classical one [[CH-1016]] [[CH-1017]] [[CH-1018]]. Read from the chain on 19 Dec 2026, not from the announcement. The announcement also claims governance, which could not be confirmed: the root key held no post-quantum binding when read [[CH-1018]]",
-          "short": "{{ml-dsa|ML-DSA-44}} signs block seals and finality votes on mainnet since block 9,745,229 (17 Dec 2026)",
+          "level": "production",
+          "text": "{{ml-dsa|ML-DSA-44}} signs block seals and finality votes on mainnet: all 20 authorities hold ML-DSA-44 keys, and every block from 9,745,229 (17 December 2026) carries a post-quantum seal [[CH-1052]] [[CH-1053]]. Bittensor's guide states that since 17 December 2026 the nodes that produce and finalize blocks sign them with ML-DSA-44 keys [[CH-1019]]; the authority count and the heights are read from the chain, not from the announcement [[CH-1018]]. The announcement also claims governance, which no cited read confirms: whether the root key carries a post-quantum binding was not checked here (searched 21 December 2026).",
+          "short": "All 20 authorities sign block seals and finality votes with {{ml-dsa|ML-DSA-44}}, every block since 9,745,229 (17 December 2026)",
           "refs": [
-            "CH-1016",
-            "CH-1017",
-            "CH-1018"
+            "CH-1019",
+            "CH-1018",
+            "CH-1052",
+            "CH-1053"
           ]
         }
       },
@@ -333,6 +334,12 @@
         {
           "text": "Address model: Substrate-style SS58 addresses encode the public key, so {{public-key-exposure|keys are exposed}} from creation",
           "refs": []
+        },
+        {
+          "text": "Post-quantum and classical seals alternated for about nine minutes before the switch completed: the earliest post-quantum seal found is block 9,745,185 and the last classical seal is 9,745,228, with specVersion 508 on both sides, so the change was the authorities moving rather than a runtime upgrade [[CH-1053]].",
+          "refs": [
+            "CH-1053"
+          ]
         }
       ],
       "ready": {
@@ -364,7 +371,7 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-19",
+      "as_of": "2026-12-21",
       "legacy_keys": {
         "label": "Revoked",
         "text": "Binding a post-quantum key to an existing coldkey leaves only that key able to sign for it, and Bittensor's guide says the change “can't be undone” [[CH-1019]] [[CH-1016]]",
@@ -5448,7 +5455,7 @@
           ]
         },
         {
-          "text": "Consensys' plan names the scheme Ethereum is proposing, not one of Linea's: post-quantum accounts through frame transactions ([[std:eip-8141]]) with native leanSPHINCS signatures, proposed for Hegot\u00e1, which the Ethereum Foundation favours targeting for Q1 2027 [[CH-1050]]. Core developers have not agreed the scope or a date [[CH-1050]]",
+          "text": "Consensys' plan names the scheme Ethereum is proposing, not one of Linea's: post-quantum accounts through frame transactions ([[std:eip-8141]]) with native leanSPHINCS signatures, proposed for Hegotá, which the Ethereum Foundation favours targeting for Q1 2027 [[CH-1050]]. Core developers have not agreed the scope or a date [[CH-1050]]",
           "refs": [
             "CH-1050"
           ]

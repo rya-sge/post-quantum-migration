@@ -4509,15 +4509,6 @@
     "accessed": "2026-12-19"
   },
   {
-    "id": "CH-1017",
-    "title": "Runtime 500 (proposed), the release that carries the post-quantum consensus and account work",
-    "publisher": "RaoFoundation (subtensor)",
-    "date": "2026-12-09",
-    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v500",
-    "kind": "code",
-    "accessed": "2026-12-19"
-  },
-  {
     "id": "CH-1018",
     "title": "Since block 9,745,229, every block is produced with post-quantum signatures",
     "publisher": "Opentensor Foundation (@opentensor)",
@@ -4820,6 +4811,24 @@
     "publisher": "Stacks Labs",
     "date": "2026-12-21",
     "url": "https://www.stacks.co/blog/stacks-post-quantum-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1052",
+    "title": "Bittensor mainnet storage Aura.Authorities: 20 authorities, each a scheme-2 entry with a 1312-byte key, the ML-DSA-44 public-key length (finalized head 9,774,014), read 21 Dec 2026",
+    "publisher": "Opentensor public RPC",
+    "date": "2026-12-21",
+    "url": "https://entrypoint-finney.opentensor.ai",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1053",
+    "title": "Bittensor mainnet Aura seal payloads: 2,421 bytes on every block from 9,745,229 to 9,774,000 and 64 bytes at 9,745,228, 71 blocks sampled from 9,744,000, specVersion 508 on both sides, read 21 Dec 2026",
+    "publisher": "Opentensor public RPC",
+    "date": "2026-12-21",
+    "url": "https://entrypoint-finney.opentensor.ai",
     "kind": "official",
     "accessed": "2026-12-21"
   }

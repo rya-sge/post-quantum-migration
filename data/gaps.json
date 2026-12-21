@@ -1,19 +1,199 @@
 [
-  {"text": "Hardware wallets cannot yet sign for the post-quantum accounts that some chains already offer: NEAR has {{ml-dsa|ML-DSA-65}} on mainnet [[CH-0001]] [[CH-0003]], but Ledger devices sign Cosmos accounts with secp256k1 only, so Cosmos ML-DSA accounts cannot use a hardware wallet [[HW-0005]], and the Sui Ledger app cannot sign with ML-DSA-65 yet [[SW-0013]].", "refs": ["CH-0001", "CH-0003", "HW-0005", "SW-0013"]},
-  {"text": "Wallet software lags the chains: Base targets Q1 2027 and Solana 31 March 2027 for post-quantum accounts, yet no mainstream EVM or Solana wallet has published a plan [[SW-0006]] [[SW-0004]] [[SW-0001]].", "refs": ["SW-0006", "SW-0004", "SW-0001"]},
-  {"text": "{{bridge|Bridges}} and {{oracle|oracles}} lag the chains they serve: an asset bridged into a chain that becomes post-quantum still depends on the bridge's classical signers [[BR-0016]], and every destination-chain verifier contract has to be upgraded to accept the new signatures [[BR-0015]] [[OR-0012]].", "refs": ["BR-0016", "BR-0015", "OR-0012"]},
-  {"text": "{{bn254}} runs through several categories at once: most zk-rollup verifiers on Ethereum end in a BN254 pairing check [[RP-0007]] [[RP-0020]] [[RP-0021]], and {{bridge|bridges}} and {{oracle|oracles}} that verify BN254 proofs are exposed too, now that the Ethereum Foundation says BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" [[RP-0001]].", "refs": ["RP-0007", "RP-0020", "RP-0021", "RP-0001"]},
-  {"text": "No custodian has threshold ({{mpc}}) post-quantum signing in production: BitGo has run a simulation and Coinbase describes research [[CU-0003]] [[CU-0006]]. The same gap holds back chains' own threshold-signing networks, such as NEAR Chain Signatures [[CH-0121]].", "refs": ["CU-0003", "CU-0006", "CH-0121"]},
-  {"text": "The keys that mint, freeze and attest stablecoins have no published post-quantum plan except Circle's [[ST-0001]], and even CCTP's replacement scheme and date are not named [[ST-0004]].", "refs": ["ST-0001", "ST-0004"]},
-  {"text": "Several chains use or plan {{fn-dsa}} (Falcon), for example Solana and Algorand [[CH-0016]] [[CH-0007]], but none of the {{hsm|HSMs}} or cloud key services listed on the HSMs and cloud KMS page offers it [[CU-0016]] [[CU-0021]]. In a [[std:fips-140-3]] module's approved mode, a scheme NIST has not approved cannot protect data on its own; [[std:ir-8547]] allows hybrids and dual signatures when at least one component is NIST-approved [[GU-0002]].", "refs": ["CH-0016", "CH-0007", "CU-0016", "CU-0021", "GU-0002"]},
-  {"text": "Chains also use or plan other hash-based schemes: SHRINCS for Bitcoin [[CH-0140]], leanSPHINCS in Ethereum's draft [[std:eip-8141]] [[CH-0143]], Ax (XMSS-like) for votes in Anza's private Solana prototype [[CH-0017]] and Bonsai for Zcash's transparent addresses [[CH-0163]]. The hash-based schemes that the {{hsm|HSMs}} and cloud key services on the HSMs and cloud KMS page list are {{slh-dsa}}, LMS and {{xmss}}; none lists SHRINCS, leanSPHINCS, leanXMSS, Ax or Bonsai [[CU-0013]] [[CU-0014]] [[CU-0016]] [[CU-0025]] [[CU-0033]] [[CU-0034]] [[CU-0035]] [[CU-0036]] [[CU-0020]]. The XMSS they list is [[std:rfc-8391]]'s, while the draft [[std:eip-8530]] uses leanXMSS, \"a variant of XMSS designed for Ethereum consensus\" [[CH-0138]].", "refs": ["CH-0140", "CH-0143", "CH-0017", "CH-0163", "CU-0013", "CU-0014", "CU-0016", "CU-0025", "CU-0033", "CU-0034", "CU-0035", "CU-0036", "CU-0020", "CH-0138"]},
-  {"text": "SHRINCS's fallback path runs the {{slh-dsa}} algorithms of [[std:fips-205]] with a parameter set that the standard does not include, so it needs an implementation that accepts custom parameter sets [[CH-0140]]. Its designers write that this lets post-quantum {{hsm|HSMs}} sign Bitcoin transactions; in the same thread a developer asks whether any shipping HSM can sign for that path today [[HW-0006]].", "refs": ["CH-0140", "HW-0006"]},
-  {"text": "Accounts move before {{consensus|consensus}}: of the {chains} chains tracked, {accounts_before_consensus} have post-quantum accounts in production, live or in test while their consensus layer is only planned or at the research stage, has no published plan, or does not apply (for example NEAR [[CH-0002]], Aptos [[CH-0024]], XRP Ledger [[CH-0027]] and Stellar [[CH-0037]]).", "refs": ["CH-0002", "CH-0024", "CH-0027", "CH-0037"], "counts": true},
-  {"text": "Smart-contract wallets could verify post-quantum signatures before their chains do, but the accounts found that do so are experimental and on testnets, and Safe has published only a research priority [[SA-0004]] [[SA-0005]] [[SA-0006]].", "refs": ["SA-0004", "SA-0005", "SA-0006"]},
-  {"text": "One-time keys of {{stateful-signature|stateful}} hash-based signatures must never be used twice: [[std:sp-800-208]] says the key's state must be protected, and requires key and signature generation in hardware cryptographic modules that do not allow secret keying material to be exported, even in encrypted form, so a module cannot be backed up or cloned by copying the key; instead it allows several keys, or one HSS or XMSS^MT key whose subtrees sit in separate modules [[AL-0011]], and NSA's CNSA 2.0 FAQ adds that backup flows between modules must prevent state reuse [[GU-0041]]. Under the draft [[std:eip-8530]], Ethereum validators would sign with leanXMSS; signing two different messages at the same leaf lets anyone forge signatures at that leaf, so running one key on several machines, or restoring it without its slashing-protection history, is more dangerous than with BLS [[CH-0138]].", "refs": ["AL-0011", "GU-0041", "CH-0138"]},
-  {"text": "Restoring post-quantum keys from a backup is harder than today: a seed backup cannot hold the state of a stateful key, so SHRINCS keeps a stateless path for keys restored from a seed [[CH-0140]]. No party can derive a Bonsai public key from public data, so Zcash's draft ZIP 333 limits which keys a wallet gives out so that a restored wallet can find them, and notes that key generation takes several seconds on some hardware signers [[CH-0291]].", "refs": ["CH-0140", "CH-0291"]},
-  {"text": ["Coins whose public key is already on chain, and coins whose owner may never act again, are the part of a migration that no upgrade reaches:", ["on Bitcoin the exposure sits in early P2PK outputs, over 1.7 million BTC, in reused addresses and in {{taproot}} outputs [[AL-0022]]; a hashed address never spent from reveals its key only when it is spent [[CH-0075]]", "the authors of the draft [[std:bip-361]] say no rescue protocol is believed possible for P2PK coins, since their owner knows nothing an attacker would not, and back a separate proposal for them [[CH-0074]]", "the one wallet overlay tracked here that lets a holder commit a post-quantum claim to a coin covers single-key addresses only, and refuses P2PK and {{taproot}} outputs [[SW-0029]] [[SW-0024]]", "Zcash expects funds left in the Sprout, Sapling and Orchard pools to become permanently unspendable once those protocols are switched off [[CH-0050]]; Celestia plans to be able to freeze {{ecdsa}} accounts, with recovery by a {{zero-knowledge}} proof of the seed phrase deferred until a freeze is imminent [[CH-0250]]"], "Holders who can act did act: after the NSA's warning of 2 Dec 2026, more than 610,000 transactions moved over $30 billion out of addresses with exposed public keys, cutting their share of all bitcoin from 35.9% to 33%, about $1 billion of it untouched for ten years (Chainalysis, a third party) [[CH-0166]]. What stays behind is what no holder can move."], "refs": ["AL-0022", "CH-0075", "CH-0074", "SW-0029", "SW-0024", "CH-0050", "CH-0250", "CH-0166"]},
-  {"text": "Deriving post-quantum keys from a seed phrase: the draft [[std:erc-8499]] says no standard yet says how a phrase becomes a hash-based key, and that implementations have diverged, so the same phrase gives different keys in different wallets [[CH-0230]]. Two further drafts cover the seeds of Ethereum validators and builders [[std:erc-8517]] [[CH-0231]] and a password-encrypted keystore for them [[std:erc-8519]] [[CH-0232]]. Algorand's Falcon accounts can be derived from the usual 25-word mnemonic [[CH-0007]]; under Solana's planned PQ Key Registry, a wallet would derive post-quantum keys from its existing seed phrase [[CH-0016]].", "refs": ["CH-0230", "CH-0231", "CH-0232", "CH-0007", "CH-0016"]},
-  {"text": "Chains that derive post-quantum keys from a seed already do it differently: Sui uses SLIP-0010 on its own path m/94'/784'/… with an \"ML-DSA-65 seed\" master key [[CH-0290]]; the Cosmos SDK takes the ML-DSA seed from the same derivation path as the secp256k1 key, so its documentation says not to reuse a secp256k1 mnemonic [[HW-0005]]; Zcash's draft ZIP 333 derives Bonsai keys from a ZIP 32 registered subtree [[CH-0291]].", "refs": ["CH-0290", "HW-0005", "CH-0291"]},
-  {"text": ["Protocol admin keys and governance multisigs stay classical when users move to post-quantum accounts:", ["an Arbitrum chain's owner, which can upgrade its protocol contracts, can be an {{eoa}}, a multisig or a token-governance system, and the Arbitrum DAO's chains have token governance and a multisig, the Security Council, as owners [[CH-0700]]", "on Ethereum, Aave's governance executor and the Aave Protocol Guardian, a 4-of-7 Safe, can pause the pool [[CH-0701]] [[CH-0703]], and the Aave Governance Guardian, a 5-of-9 Safe, can cancel governance proposals and payloads [[CH-0702]] [[CH-0703]]."], "A Safe accepts each owner's approval as an {{ecdsa}} signature checked with ecrecover, as an on-chain approval sent by that owner, or, when the owner is a contract, through that contract's [[std:erc-1271]] check [[CH-0704]]; only owners replaced by contracts that verify a post-quantum signature leave the ECDSA path, and an owner that keeps its address, even one delegated through [[std:eip-7702]], can still approve with its secp256k1 key.", "A forged signature on an upgrade key can replace the code that holds every user's deposits, and on a guardian key it can halt a market or block governance: either acts on the whole protocol at once.", "Bridges and wrapped tokens hold such keys too:", ["Base's enclave-key registry has a single-key manager, and Safe multisigs own the registry and Base's SP1 proof gateway [[BR-0309]] [[BR-0186]]", "NEAR's bridge admin can replace the trusted MPC address [[BR-0229]]", "WBTC's Controller owner can swap the minting factory (see Wrapped assets) [[WA-0004]]", "Hyperliquid's cold validator set can install a new validator set while the bridge is paused [[BR-0219]]", "the Agglayer's upgrade timelock has no delay in an emergency [[BR-0273]]", "Circle's attester manager decides which keys may attest CCTP messages [[BR-0170]]", "an Across spoke pool's admin can upgrade it and replace its light client's program key [[BR-0169]] [[BR-0301]] [[BR-0187]]."]], "refs": ["CH-0700", "CH-0701", "CH-0702", "CH-0703", "CH-0704", "BR-0309", "BR-0186", "BR-0229", "WA-0004", "BR-0219", "BR-0273", "BR-0170", "BR-0169", "BR-0301", "BR-0187"]}
+  {
+    "text": "Hardware wallets cannot yet sign for the post-quantum accounts that some chains already offer: NEAR has {{ml-dsa|ML-DSA-65}} on mainnet [[CH-0001]] [[CH-0003]], but Ledger devices sign Cosmos accounts with secp256k1 only, so Cosmos ML-DSA accounts cannot use a hardware wallet [[HW-0005]], and the Sui Ledger app cannot sign with ML-DSA-65 yet [[SW-0013]].",
+    "refs": [
+      "CH-0001",
+      "CH-0003",
+      "HW-0005",
+      "SW-0013"
+    ]
+  },
+  {
+    "text": "Wallet software lags the chains: Base targets Q1 2027 and Solana 31 March 2027 for post-quantum accounts, yet no mainstream EVM or Solana wallet has published a plan [[SW-0006]] [[SW-0004]] [[SW-0001]].",
+    "refs": [
+      "SW-0006",
+      "SW-0004",
+      "SW-0001"
+    ]
+  },
+  {
+    "text": "{{bridge|Bridges}} and {{oracle|oracles}} lag the chains they serve: an asset bridged into a chain that becomes post-quantum still depends on the bridge's classical signers [[BR-0016]], and every destination-chain verifier contract has to be upgraded to accept the new signatures [[BR-0015]] [[OR-0012]].",
+    "refs": [
+      "BR-0016",
+      "BR-0015",
+      "OR-0012"
+    ]
+  },
+  {
+    "text": "{{bn254}} runs through several categories at once: most zk-rollup verifiers on Ethereum end in a BN254 pairing check [[RP-0007]] [[RP-0020]] [[RP-0021]], and {{bridge|bridges}} and {{oracle|oracles}} that verify BN254 proofs are exposed too, now that the Ethereum Foundation says BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" [[RP-0001]].",
+    "refs": [
+      "RP-0007",
+      "RP-0020",
+      "RP-0021",
+      "RP-0001"
+    ]
+  },
+  {
+    "text": "No custodian has threshold ({{mpc}}) post-quantum signing in production: BitGo has run a simulation and Coinbase describes research [[CU-0003]] [[CU-0006]]. The same gap holds back chains' own threshold-signing networks, such as NEAR Chain Signatures [[CH-0121]].",
+    "refs": [
+      "CU-0003",
+      "CU-0006",
+      "CH-0121"
+    ]
+  },
+  {
+    "text": "The keys that mint, freeze and attest stablecoins have no published post-quantum plan except Circle's [[ST-0001]], and even CCTP's replacement scheme and date are not named [[ST-0004]].",
+    "refs": [
+      "ST-0001",
+      "ST-0004"
+    ]
+  },
+  {
+    "text": "Several chains use or plan {{fn-dsa}} (Falcon), for example Solana and Algorand [[CH-0016]] [[CH-0007]], but none of the {{hsm|HSMs}} or cloud key services listed on the HSMs and cloud KMS page offers it [[CU-0016]] [[CU-0021]]. In a [[std:fips-140-3]] module's approved mode, a scheme NIST has not approved cannot protect data on its own; [[std:ir-8547]] allows hybrids and dual signatures when at least one component is NIST-approved [[GU-0002]].",
+    "refs": [
+      "CH-0016",
+      "CH-0007",
+      "CU-0016",
+      "CU-0021",
+      "GU-0002"
+    ]
+  },
+  {
+    "text": "Chains also use or plan other hash-based schemes: SHRINCS for Bitcoin [[CH-0140]], leanSPHINCS in Ethereum's draft [[std:eip-8141]] [[CH-0143]], Ax (XMSS-like) for votes in Anza's private Solana prototype [[CH-0017]] and Bonsai for Zcash's transparent addresses [[CH-0163]]. The hash-based schemes that the {{hsm|HSMs}} and cloud key services on the HSMs and cloud KMS page list are {{slh-dsa}}, LMS and {{xmss}}; none lists SHRINCS, leanSPHINCS, leanXMSS, Ax or Bonsai [[CU-0013]] [[CU-0014]] [[CU-0016]] [[CU-0025]] [[CU-0033]] [[CU-0034]] [[CU-0035]] [[CU-0036]] [[CU-0020]]. The XMSS they list is [[std:rfc-8391]]'s, while the draft [[std:eip-8530]] uses leanXMSS, \"a variant of XMSS designed for Ethereum consensus\" [[CH-0138]].",
+    "refs": [
+      "CH-0140",
+      "CH-0143",
+      "CH-0017",
+      "CH-0163",
+      "CU-0013",
+      "CU-0014",
+      "CU-0016",
+      "CU-0025",
+      "CU-0033",
+      "CU-0034",
+      "CU-0035",
+      "CU-0036",
+      "CU-0020",
+      "CH-0138"
+    ]
+  },
+  {
+    "text": "SHRINCS's fallback path runs the {{slh-dsa}} algorithms of [[std:fips-205]] with a parameter set that the standard does not include, so it needs an implementation that accepts custom parameter sets [[CH-0140]]. Its designers write that this lets post-quantum {{hsm|HSMs}} sign Bitcoin transactions; in the same thread a developer asks whether any shipping HSM can sign for that path today [[HW-0006]].",
+    "refs": [
+      "CH-0140",
+      "HW-0006"
+    ]
+  },
+  {
+    "text": "Accounts move before {{consensus|consensus}}: of the {chains} chains tracked, {accounts_before_consensus} have post-quantum accounts in production, live or in test while their consensus layer is only planned or at the research stage, has no published plan, or does not apply (for example NEAR [[CH-0002]], Aptos [[CH-0024]], XRP Ledger [[CH-0027]] and Stellar [[CH-0037]]).",
+    "refs": [
+      "CH-0002",
+      "CH-0024",
+      "CH-0027",
+      "CH-0037"
+    ],
+    "counts": true
+  },
+  {
+    "text": "Smart-contract wallets could verify post-quantum signatures before their chains do. Most of the accounts found that do so are experimental and on testnets, and Safe's leanSPHINCS verifier is merged but unreleased, targeted at H1 2027 [[SA-0004]] [[SA-0005]] [[SA-0014]] [[SA-0012]].",
+    "refs": [
+      "SA-0004",
+      "SA-0005",
+      "SA-0014",
+      "SA-0012"
+    ]
+  },
+  {
+    "text": "One-time keys of {{stateful-signature|stateful}} hash-based signatures must never be used twice: [[std:sp-800-208]] says the key's state must be protected, and requires key and signature generation in hardware cryptographic modules that do not allow secret keying material to be exported, even in encrypted form, so a module cannot be backed up or cloned by copying the key; instead it allows several keys, or one HSS or XMSS^MT key whose subtrees sit in separate modules [[AL-0011]], and NSA's CNSA 2.0 FAQ adds that backup flows between modules must prevent state reuse [[GU-0041]]. Under the draft [[std:eip-8530]], Ethereum validators would sign with leanXMSS; signing two different messages at the same leaf lets anyone forge signatures at that leaf, so running one key on several machines, or restoring it without its slashing-protection history, is more dangerous than with BLS [[CH-0138]].",
+    "refs": [
+      "AL-0011",
+      "GU-0041",
+      "CH-0138"
+    ]
+  },
+  {
+    "text": "Restoring post-quantum keys from a backup is harder than today: a seed backup cannot hold the state of a stateful key, so SHRINCS keeps a stateless path for keys restored from a seed [[CH-0140]]. No party can derive a Bonsai public key from public data, so Zcash's draft ZIP 333 limits which keys a wallet gives out so that a restored wallet can find them, and notes that key generation takes several seconds on some hardware signers [[CH-0291]].",
+    "refs": [
+      "CH-0140",
+      "CH-0291"
+    ]
+  },
+  {
+    "text": [
+      "Coins whose public key is already on chain, and coins whose owner may never act again, are the part of a migration that no upgrade reaches:",
+      [
+        "on Bitcoin the exposure sits in early P2PK outputs, over 1.7 million BTC, in reused addresses and in {{taproot}} outputs [[AL-0022]]; a hashed address never spent from reveals its key only when it is spent [[CH-0075]]",
+        "the authors of the draft [[std:bip-361]] say no rescue protocol is believed possible for P2PK coins, since their owner knows nothing an attacker would not, and back a separate proposal for them [[CH-0074]]",
+        "the one wallet overlay tracked here that lets a holder commit a post-quantum claim to a coin covers single-key addresses only, and refuses P2PK and {{taproot}} outputs [[SW-0029]] [[SW-0024]]",
+        "Zcash expects funds left in the Sprout, Sapling and Orchard pools to become permanently unspendable once those protocols are switched off [[CH-0050]]; Celestia plans to be able to freeze {{ecdsa}} accounts, with recovery by a {{zero-knowledge}} proof of the seed phrase deferred until a freeze is imminent [[CH-0250]]"
+      ],
+      "Holders who can act did act: after the NSA's warning of 2 Dec 2026, more than 610,000 transactions moved over $30 billion out of addresses with exposed public keys, cutting their share of all bitcoin from 35.9% to 33%, about $1 billion of it untouched for ten years (Chainalysis, a third party) [[CH-0166]]. What stays behind is what no holder can move."
+    ],
+    "refs": [
+      "AL-0022",
+      "CH-0075",
+      "CH-0074",
+      "SW-0029",
+      "SW-0024",
+      "CH-0050",
+      "CH-0250",
+      "CH-0166"
+    ]
+  },
+  {
+    "text": "Deriving post-quantum keys from a seed phrase: the draft [[std:erc-8499]] says no standard yet says how a phrase becomes a hash-based key, and that implementations have diverged, so the same phrase gives different keys in different wallets [[CH-0230]]. Two further drafts cover the seeds of Ethereum validators and builders [[std:erc-8517]] [[CH-0231]] and a password-encrypted keystore for them [[std:erc-8519]] [[CH-0232]]. Algorand's Falcon accounts can be derived from the usual 25-word mnemonic [[CH-0007]]; under Solana's planned PQ Key Registry, a wallet would derive post-quantum keys from its existing seed phrase [[CH-0016]].",
+    "refs": [
+      "CH-0230",
+      "CH-0231",
+      "CH-0232",
+      "CH-0007",
+      "CH-0016"
+    ]
+  },
+  {
+    "text": "Chains that derive post-quantum keys from a seed already do it differently: Sui uses SLIP-0010 on its own path m/94'/784'/… with an \"ML-DSA-65 seed\" master key [[CH-0290]]; the Cosmos SDK takes the ML-DSA seed from the same derivation path as the secp256k1 key, so its documentation says not to reuse a secp256k1 mnemonic [[HW-0005]]; Zcash's draft ZIP 333 derives Bonsai keys from a ZIP 32 registered subtree [[CH-0291]].",
+    "refs": [
+      "CH-0290",
+      "HW-0005",
+      "CH-0291"
+    ]
+  },
+  {
+    "text": [
+      "Protocol admin keys and governance multisigs stay classical when users move to post-quantum accounts:",
+      [
+        "an Arbitrum chain's owner, which can upgrade its protocol contracts, can be an {{eoa}}, a multisig or a token-governance system, and the Arbitrum DAO's chains have token governance and a multisig, the Security Council, as owners [[CH-0700]]",
+        "on Ethereum, Aave's governance executor and the Aave Protocol Guardian, a 4-of-7 Safe, can pause the pool [[CH-0701]] [[CH-0703]], and the Aave Governance Guardian, a 5-of-9 Safe, can cancel governance proposals and payloads [[CH-0702]] [[CH-0703]]."
+      ],
+      "A Safe accepts each owner's approval as an {{ecdsa}} signature checked with ecrecover, as an on-chain approval sent by that owner, or, when the owner is a contract, through that contract's [[std:erc-1271]] check [[CH-0704]]; only owners replaced by contracts that verify a post-quantum signature leave the ECDSA path, and an owner that keeps its address, even one delegated through [[std:eip-7702]], can still approve with its secp256k1 key.",
+      "A forged signature on an upgrade key can replace the code that holds every user's deposits, and on a guardian key it can halt a market or block governance: either acts on the whole protocol at once.",
+      "Bridges and wrapped tokens hold such keys too:",
+      [
+        "Base's enclave-key registry has a single-key manager, and Safe multisigs own the registry and Base's SP1 proof gateway [[BR-0309]] [[BR-0186]]",
+        "NEAR's bridge admin can replace the trusted MPC address [[BR-0229]]",
+        "WBTC's Controller owner can swap the minting factory (see Wrapped assets) [[WA-0004]]",
+        "Hyperliquid's cold validator set can install a new validator set while the bridge is paused [[BR-0219]]",
+        "the Agglayer's upgrade timelock has no delay in an emergency [[BR-0273]]",
+        "Circle's attester manager decides which keys may attest CCTP messages [[BR-0170]]",
+        "an Across spoke pool's admin can upgrade it and replace its light client's program key [[BR-0169]] [[BR-0301]] [[BR-0187]]."
+      ]
+    ],
+    "refs": [
+      "CH-0700",
+      "CH-0701",
+      "CH-0702",
+      "CH-0703",
+      "CH-0704",
+      "BR-0309",
+      "BR-0186",
+      "BR-0229",
+      "WA-0004",
+      "BR-0219",
+      "BR-0273",
+      "BR-0170",
+      "BR-0169",
+      "BR-0301",
+      "BR-0187"
+    ]
+  }
 ]

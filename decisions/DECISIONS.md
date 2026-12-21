@@ -82,6 +82,9 @@ Each entry says who decided:
   - [D283 — Linea's published roadmap moves three cells off "none" (2026-12-21)](#d283--lineas-published-roadmap-moves-three-cells-off-none-2026-12-21)
   - [D284 — The BN254 warning states a conclusion and no argument (2026-12-21)](#d284--the-bn254-warning-states-a-conclusion-and-no-argument-2026-12-21)
   - [D285 — The sBTC peg stays at none; its column grades the signers' keys (2026-12-21)](#d285--the-sbtc-peg-stays-at-none-its-column-grades-the-signers-keys-2026-12-21)
+  - [D287 — Production on a consensus layer is shown by the authority keys and a run of sealed blocks (2026-12-21)](#d287--production-on-a-consensus-layer-is-shown-by-the-authority-keys-and-a-run-of-sealed-blocks-2026-12-21)
+  - [D288 — Bittensor's consensus layer moves to production (2026-12-21)](#d288--bittensors-consensus-layer-moves-to-production-2026-12-21)
+  - [D289 — A chain read that carries a level is a reference, not a commit message (2026-12-21)](#d289--a-chain-read-that-carries-a-level-is-a-reference-not-a-commit-message-2026-12-21)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -1081,6 +1084,109 @@ consensus level and the peg's hold were a seat's calls, argued from the column
 definitions. Not yet accepted by the maintainer.
 
 
+### D287 — Production on a consensus layer is shown by the authority keys and a run of sealed blocks (2026-12-21)
+
+**Decision:** on a consensus layer, `production` is shown by two things read
+together: the chain's authority or validator keys readable in mainnet storage as
+post-quantum keys, and a sustained run of blocks carrying post-quantum seals.
+Neither alone is enough.
+
+The authority set answers "whose keys", the run of blocks answers "in use". A
+single sealed block is a demonstration; keys held by a minority of authorities
+leave the chain producing blocks classically.
+
+D277 gives the accounts layer its own standard, a dated count of transactions and
+distinct senders, and says so. Nothing equivalent covered consensus, so the
+question turned on whichever reader looked at it. Three readers stopped at the
+same cell before this was written.
+
+Both facts are read from the chain, which D133 permits as a source with the
+chain, the storage item, the block height, the endpoint and the read date.
+
+**Why:** a consensus layer has no transactions of its own to count, so D277's
+test cannot be carried across. What it has instead is a fixed set of signers and
+an unbroken sequence of blocks, and both are readable.
+
+**Alternatives considered:** requiring an independent third party to confirm the
+read, rejected because no such party publishes authority-key schemes; and
+counting blocks alone, rejected because it does not show how many signers moved.
+
+**Decided by:** the maintainer, on a seat's finding, asked and answered the same
+day.
+
+### D288 — Bittensor's consensus layer moves to production (2026-12-21)
+
+**Decision:** the Bittensor consensus cell moves from `live` to `production`, and
+the chain read it rests on is recorded as two references.
+
+The cell asserted "Read from the chain on 19 Dec 2026, not from the
+announcement", while none of its three references was a chain read: two were the
+project's own code and one its announcement, which is the `live` definition. The
+read was real and recorded in [D268](#d268--a-chains-level-is-read-from-the-chain-not-from-its-announcement-2026-12-21), but it had never been written down as a
+source, so the cell's own bibliography contradicted its text.
+
+Recorded as CH-1052 (20 authorities, each a scheme-2 entry with a 1312-byte key,
+the ML-DSA-44 public-key length, at finalized head 9,774,014) and CH-1053 (seal
+payloads of 2,421 bytes from block 9,745,229 against 64 bytes before it, 31
+blocks sampled to 9,774,000, specVersion 508 on both sides). Read 21 December
+2026 and reproduced that day.
+
+Three reference corrections went with it. CH-1019, Bittensor's own guide,
+publishes the ML-DSA-44 attribution and was cited on the accounts and old-keys
+cells but not on the consensus cell, the one place the site asserts it. CH-1016
+is about ML-DSA-65 account binding, not consensus, and leaves the cell. CH-1017
+called release tag v500 "the release that carries the post-quantum consensus
+work", but v500 is a prerelease and mainnet ran 502 on 11 December and 508 across
+the cutover, so its title was corrected.
+
+**Why:** the level was held down by a missing citation rather than by the
+evidence. [D287](#d287--production-on-a-consensus-layer-is-shown-by-the-authority-keys-and-a-run-of-sealed-blocks-2026-12-21) states what the layer requires and this row meets it; the legend's
+`live` reads "no real use found yet", a claim about our own searching that had
+become false.
+
+**Alternatives considered:** fixing the sourcing and holding the level, and
+dropping the chain-read sentence so the cell claimed only what its published
+sources carry. Both were offered to the maintainer, who chose to record the read.
+
+**Status:** this does not supersede [D268](#d268--a-chains-level-is-read-from-the-chain-not-from-its-announcement-2026-12-21), which argued only why the cell left
+`none` and does not mention `production`.
+
+**Decided by:** the maintainer, on a seat's finding.
+
+
+### D289 — A chain read that carries a level is a reference, not a commit message (2026-12-21)
+
+**Decision:** where a cell's level or text rests on a read of the chain, that read
+is recorded as a reference in the category's reference file, in [D133](#d133--on-chain-reads-as-sources-2026-12-14)'s form: the
+chain, the storage item or address, the block height, the endpoint, and the day
+it was read. A read recorded only in a commit message or a decision entry does
+not satisfy it.
+
+A cell may not say it was read from the chain unless such a reference is among
+its own refs.
+
+**Why:** Bittensor's consensus cell said "Read from the chain on 19 Dec 2026, not
+from the announcement" while citing a merged pull request about ML-DSA-65 account
+binding, a prerelease tag for a runtime mainnet never ran, and a post on X. The
+read was real and [D268](#d268--a-chains-level-is-read-from-the-chain-not-from-its-announcement-2026-12-21) records it in detail, but a reader following the cell's
+references arrives at the provider's own announcement and concludes the sentence
+is false.
+
+Three cold readers stopped at that cell, and one gave it as the reason they
+stopped trusting the level system. The accounts layer of the same row cites three
+such reads correctly, so the convention existed and one cell missed it.
+
+**What it also fixed:** the level. On the cited record the cell could only be
+`live`, whose legend reads "no real use found yet" — a claim about our own
+searching. With the read cited, [D62](#d62--production-needs-a-named-user-or-a-checkable-key-2026-12-11)'s checkable post-quantum key on mainnet is met.
+See [D288](#d288--bittensors-consensus-layer-moves-to-production-2026-12-21).
+
+**Alternatives considered:** treating a decision entry as the citation, refused
+because the decision log is not served to readers.
+
+**Decided by:** a seat's finding, accepted by the maintainer with the level move.
+
+
 ## Sources and citations
 
 ### D82 — Every status cites a source (2026-12-09)
@@ -1568,6 +1674,12 @@ Bittensor's consensus cell read "No published plan; validator and session keys
 are classical (searched 2026-12-09)". It was corrected to `live` after all twenty
 mainnet authorities were found to hold ML-DSA-44 keys, with every block from
 9,745,229 on 17 December 2026 carrying a post-quantum seal.
+
+**Status:** the cutover detail in this entry is wrong. It was later read as mixed
+for at least 44 blocks, about nine minutes, not three: the earliest post-quantum
+seal found is 9,745,185 and the last classical seal 9,745,228, over 71 blocks
+sampled on 21 December 2026. The block from which every block carries a
+post-quantum seal, 9,745,229, is unchanged. See [D288](#d288--bittensors-consensus-layer-moves-to-production-2026-12-21).
 
 The evidence is the chain: authority entries carrying scheme id 2 with a
 1312-byte key, a length unique to ML-DSA-44 among the four schemes the release

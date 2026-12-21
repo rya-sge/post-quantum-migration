@@ -200,7 +200,7 @@
           ]
         },
         {
-          "text": "Ambire writes that the Ethereum Foundation \"has made this its top priority and is targeting the Hegot\u00e1 upgrade in Q1 2027\" [[SA-0020]]. That is the Foundation's target as Ambire reports it, not a commitment by Ambire.",
+          "text": "Ambire writes that the Ethereum Foundation \"has made this its top priority and is targeting the Hegotá upgrade in Q1 2027\" [[SA-0020]]. That is the Foundation's target as Ambire reports it, not a commitment by Ambire.",
           "refs": [
             "SA-0020"
           ]
@@ -381,24 +381,29 @@
   ],
   "gaps": [
     {
-      "text": "Safe has published only a research priority, with no scheme or date, although it can already accept contract signatures [[SA-0006]] [[SA-0003]].",
+      "text": "Safe has named its scheme but not shipped it: a leanSPHINCS verifier and an [[std:erc-1271]] signer are merged and the version is bumped to 1.6.0, while the latest release remains v1.5.0 and the 1.6.0 target is H1 2027 [[SA-0014]] [[SA-0015]] [[SA-0012]] [[SA-0013]].",
       "refs": [
-        "SA-0006",
-        "SA-0003"
+        "SA-0014",
+        "SA-0015",
+        "SA-0012",
+        "SA-0013"
       ]
     },
     {
-      "text": "The post-quantum smart accounts found are open-source, experimental and on testnets (Kohaku on Sepolia, OpenZeppelin's Starknet accounts) [[SA-0004]] [[SA-0005]]; among wallet providers only Crossmint has published dates (searched 2026-12-11) [[SA-0007]].",
+      "text": "Most post-quantum smart accounts found are open-source, experimental and on testnets (Kohaku on Sepolia, OpenZeppelin's Starknet accounts) [[SA-0004]] [[SA-0005]]. Crossmint is the exception, with post-quantum signers on Stellar mainnet [[SA-0017]]. Safe and Ambire have published dates too, H1 2027 and early 2027, both for software not yet released (searched 2026-12-21) [[SA-0012]] [[SA-0020]].",
       "refs": [
         "SA-0004",
         "SA-0005",
-        "SA-0007"
+        "SA-0017",
+        "SA-0012",
+        "SA-0020"
       ]
     },
     {
-      "text": "On EVM chains, post-quantum verification costs millions of gas per signature until the chain adds a {{precompile}} [[SA-0004]].",
+      "text": "On EVM chains, verifying one lattice signature costs millions of gas until the chain adds a {{precompile}}; hash-based verification is far cheaper, which is why the wallets that have named a scheme have named leanSPHINCS [[SA-0004]] [[SA-0014]].",
       "refs": [
-        "SA-0004"
+        "SA-0004",
+        "SA-0014"
       ]
     }
   ],
