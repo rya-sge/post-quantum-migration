@@ -1254,11 +1254,21 @@ def _check_milestone_words(milestone: object, where: str, standards: dict[str, d
     """
     if not isinstance(milestone, dict):
         return []
+    problems: list[Problem] = []
+    # The date is also checked here, because the only other reader of it is the timeline strip, which
+    # indexes a month table with it and raises rather than reporting (`charts.py`, `_shown_date`). A
+    # quarter written as a quarter ("2027-Q1") is the shape that found this: it crashed the build with a
+    # traceback naming no row, where a validation error naming the row is what the author needs.
+    when = milestone.get("date", "")
+    if when and not re.fullmatch(r"\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?", str(when)):
+        problems.append(error(where, f"milestone date {when!r} is not a year, a year-month or a year-month-day "
+                                     "(YYYY, YYYY-MM or YYYY-MM-DD); write a quarter as its first month"))
     words = visible_words(milestone.get("text", ""), standards)
     if words <= SHORT_NEEDED_OVER_WORDS:
-        return []
-    return [warning(where, f"milestone has {words} visible words (over {SHORT_NEEDED_OVER_WORDS}); this column has no "
-                           "short line to fold into, so the sentence itself is what shortens")]
+        return problems
+    return problems + [warning(where, f"milestone has {words} visible words (over {SHORT_NEEDED_OVER_WORDS}); this "
+                                      "column has no short line to fold into, so the sentence itself is what "
+                                      "shortens")]
 
 
 def _check_short(cell: dict, where: str, standards: dict[str, dict] | None = None) -> list[Problem]:

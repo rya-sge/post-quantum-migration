@@ -387,6 +387,23 @@ class BlockchainsWithoutRanksTest(unittest.TestCase):
     def test_every_category_page_renders(self):
         self.assertEqual(set(self.pages), {f"{category_id}.html" for category_id in CATEGORY_TITLES})
 
+    def test_a_milestone_date_that_is_not_a_date_is_an_error_not_a_crash(self):
+        """A quarter written as a quarter used to reach the timeline strip and raise there.
+
+        `_shown_date` indexes a month table with characters 5 to 7 of the date, so "2027-Q1" raised a
+        ValueError naming no row, and the build died instead of reporting. Validation now names the row.
+        """
+        from pqsite.sitedata import _check_milestone_words
+
+        for bad in ("2027-Q1", "2027-13", "2027-00", "27-03", "2027-3"):
+            with self.subTest(date=bad):
+                problems = _check_milestone_words({"text": "x", "date": bad}, "chains/test")
+                self.assertTrue(problems, f"{bad!r} was accepted")
+                self.assertIn("not a year", problems[0].message)
+        for good in ("2027", "2027-03", "2027-03-09", ""):
+            with self.subTest(date=good):
+                self.assertEqual(_check_milestone_words({"text": "x", "date": good}, "chains/test"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
