@@ -464,5 +464,12 @@
     "title": "Post-quantum Aptos accounts via SLH-DSA-SHA2-128s signatures",
     "url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
     "body": "Aptos"
+  },
+  {
+    "id": "eip-2780",
+    "name": "EIP-2780",
+    "title": "Reduce intrinsic transaction gas",
+    "url": "https://eips.ethereum.org/EIPS/eip-2780",
+    "body": "Ethereum"
   }
 ]
