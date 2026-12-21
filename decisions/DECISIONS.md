@@ -79,6 +79,7 @@ Each entry says who decided:
   - [D271 — Cosmos keeps Testing although Cosmos Labs now says not to enable post-quantum keys (2026-12-21)](#d271--cosmos-keeps-testing-although-cosmos-labs-now-says-not-to-enable-post-quantum-keys-2026-12-21)
   - [D277 — Production on an accounts layer is shown by a dated count of transactions and senders (2026-12-21)](#d277--production-on-an-accounts-layer-is-shown-by-a-dated-count-of-transactions-and-senders-2026-12-21)
   - [D282 — Open access is itself the proof D62 asks for (2026-12-21)](#d282--open-access-is-itself-the-proof-d62-asks-for-2026-12-21)
+  - [D283 — Linea's published roadmap moves three cells off "none" (2026-12-21)](#d283--lineas-published-roadmap-moves-three-cells-off-none-2026-12-21)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -953,6 +954,58 @@ refused because one level would then mean two things on the site.
 wallet and a closed product such as Fireblocks. A review seat had graded the
 three wallets `live` on the stricter reading and flagged the tension rather than
 resolving it.
+
+
+### D283 — Linea's published roadmap moves three cells off "none" (2026-12-21)
+
+**Decision:** the Linea row on Rollup proofs, and both layers of the Linea row on
+Blockchains, move from `none` to `planned`. The Cross-chain bridges row stays at
+`none`.
+
+**Why:** three cells asserted "no plan found" against sources published before
+each was last searched — Consensys on 26 November and 10 December 2026, and Linea
+itself on 17 December. The bridges row stays at `none` because none of the three
+names a bridge component, which is the rule that page states.
+
+**Why planned and not research:** [D61](#d61--research-level-2026-12-12) settles
+it, not the legend's wording. Research requires "no commitment", and D61 ends "a
+commitment plus a proof of concept is planned". Linea and Consensys both publish
+named steps in roadmap tables, so there is a commitment.
+
+**Why planned and not testing:** gnark can export BLS12-381 verifiers today, but
+Consensys says BLS12-381 "is not post-quantum, so it is a stopgap". A released
+capability that is not post-quantum earns no post-quantum level. That rule is
+general and not particular to Linea.
+
+**A classical curve swap is not a post-quantum step.** Linea's dated, funded step
+moves the final proof from BN254 to BLS12-381, another classical curve; the
+hash-based step that would remove the curve has "no fork or date agreed yet".
+Reading the first as post-quantum progress is what a reader of the roadmap is
+most likely to get wrong.
+
+**Also changed in the same commit:** two gap sentences that encoded the old level.
+Rollup proofs said "Scroll, Linea, Taiko and Succinct have published no
+post-quantum plan", which was stale for Succinct too, since that row has been
+`planned` since 8 December. Blockchains listed Linea under "No published
+post-quantum plan at all".
+
+**Scheme fields:** Linea's `schemes` stays empty on Blockchains, because Linea
+names no scheme of its own; leanSPHINCS and leanXMSS are Consensys describing what
+Ethereum is doing. Rollup proofs gains `hash-based-proofs`, which Linea does name.
+
+**What the three cells say about our searching.** The earliest missed source is
+three weeks older than the search that missed it, not three days. Three stale
+cells across two categories from one project's publications is a search problem,
+not three unlucky rows, and it is the argument for re-reading every `none` row at
+each snapshot instead of trusting a row's own `searched` date.
+
+**Alternatives considered:** holding at `none` until a date is published, rejected
+because `planned` is "on a roadmap or in a proposal" and sets no date requirement.
+
+**Decided by:** an assistant default, not yet ruled on by the maintainer. The
+proposal was made with a request that it be checked rather than taken on trust;
+the check confirmed it against LEGEND and D61 and found a third stale cell the
+proposal had missed.
 
 
 ## Sources and citations
