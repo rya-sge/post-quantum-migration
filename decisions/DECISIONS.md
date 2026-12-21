@@ -80,6 +80,8 @@ Each entry says who decided:
   - [D277 — Production on an accounts layer is shown by a dated count of transactions and senders (2026-12-21)](#d277--production-on-an-accounts-layer-is-shown-by-a-dated-count-of-transactions-and-senders-2026-12-21)
   - [D282 — Open access is itself the proof D62 asks for (2026-12-21)](#d282--open-access-is-itself-the-proof-d62-asks-for-2026-12-21)
   - [D283 — Linea's published roadmap moves three cells off "none" (2026-12-21)](#d283--lineas-published-roadmap-moves-three-cells-off-none-2026-12-21)
+  - [D284 — The BN254 warning states a conclusion and no argument (2026-12-21)](#d284--the-bn254-warning-states-a-conclusion-and-no-argument-2026-12-21)
+  - [D285 — The sBTC peg stays at none; its column grades the signers' keys (2026-12-21)](#d285--the-sbtc-peg-stays-at-none-its-column-grades-the-signers-keys-2026-12-21)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -1006,6 +1008,76 @@ because `planned` is "on a roadmap or in a proposal" and sets no date requiremen
 proposal was made with a request that it be checked rather than taken on trust;
 the check confirmed it against LEGEND and D61 and found a third stale cell the
 proposal had missed.
+
+
+### D284 — The BN254 warning states a conclusion and no argument (2026-12-21)
+
+**Decision:** no page says why BN254 fell on 6 December 2026. Rows say that the
+Ethereum Foundation stated the conclusion, and point at PQAI #2 of 8 December,
+where Consensys says the reasoning sits. No mechanism, result or security-level
+figure goes anywhere on the site unless a source we have read publishes one.
+
+**Why:** the advisory's body is 180 words. It states that BN254 "should now be
+treated as insecure, including against classical, non-quantum attackers", tells
+Tornado Cash users to withdraw calmly, and asks rollups and bridges to
+"re-examine their defence in depth". It contains no cryptanalysis and no revised
+estimate, and the only digit strings in it are "1" and "254". The word "bit"
+does not appear.
+
+**What this rules out:** a figure of the form "estimates had already fallen to
+about 100 bits" must not appear, and nothing on the site may imply the Foundation
+published one. Consensys notes that CurveSmash has accepted cost estimates
+against pairing curves and that "none of them demonstrates a working attack",
+which is the nearest published statement and is not the same claim.
+
+**Why record it:** three pages call BN254 the most urgent risk, and an absent
+explanation invites each seat to supply one. A draft written here the same day
+carried the 100-bit figure as though the Foundation had given it. An advisory
+that gives a conclusion without an argument is a fact about the advisory, and
+leaving the gap visible is more honest than filling it.
+
+**Decided by:** an assistant default on a seat's reading of the advisory, carried
+to the other seats the same day. Not yet accepted by the maintainer.
+
+### D285 — The sBTC peg stays at none; its column grades the signers' keys (2026-12-21)
+
+**Decision:** the Stacks rows correct their date to 31 March 2027 and the
+Blockchains consensus cell moves from `none` to `planned`. The Bitcoin layers
+`peg` cell stays at `none`, with its text rewritten.
+
+**Why the date:** the site printed April 2027, from a Stacks post on X of 4
+December. Stacks Labs' own roadmap post, updated 21 December, folds native
+transaction signing into the same upgrade as block authorization and Clarity
+verification, and targets 31 March 2027. **A wrong figure is worse than a missing
+one, so this is a correction, not an update**, and a detail on each row records
+the supersession rather than erasing the April figure. The date was printed in
+four cells across two categories, which is the same multiplication the Linea
+staleness showed under [D283](#d283--lineas-published-roadmap-moves-three-cells-off-none-2026-12-21).
+
+**Why consensus moves:** the cell said "No plan; anchored to Bitcoin". Stacks
+Labs is "adding post-quantum signatures to every block, alongside the
+conventional signatures miners and signers use today", with both required, names
+ML-DSA its primary candidate, and dates it. That is a consensus plan with a
+scheme and a date, from the source the accounts cell now cites — leaving the next
+cell asserting no plan from the same post would have been worse than the state
+before.
+
+**Why the peg does not move**, although Stacks now publishes more about the
+reserve than before, including that "the reserve's Bitcoin public keys are
+exposed": the column's own definition is "who holds the BTC that backs the layer
+on Bitcoin, and that group's post-quantum plan for its keys". Stacks Labs plans
+to migrate the reserve "when Bitcoin supports suitable post-quantum outputs",
+which is about the output type on Bitcoin, and says post-quantum verification is
+"still needed" for the signers' own approvals, naming no scheme or date for those
+keys.
+
+**The principle:** a column's stated definition decides its level, not the volume
+of new material about the row. That is the same discipline keeping the Linea
+bridges row at `none` under D283 while two sibling rows move.
+
+**Decided by:** an assistant default on the instruction to correct the date; the
+consensus level and the peg's hold were a seat's calls, argued from the column
+definitions. Not yet accepted by the maintainer.
 
 
 ## Sources and citations
