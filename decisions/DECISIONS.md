@@ -114,6 +114,10 @@ Each entry says who decided:
   - [D252 — Reference ids sort by their number, not by their text (2026-12-18)](#d252--reference-ids-sort-by-their-number-not-by-their-text-2026-12-18)
   - [D257 — Signature-free consensus research is recorded on the Stellar and Aptos rows, and moves neither level (2026-12-19)](#d257--signature-free-consensus-research-is-recorded-on-the-stellar-and-aptos-rows-and-moves-neither-level-2026-12-19)
   - [D259 — A source with no publication date of its own says "undated" (2026-12-19)](#d259--a-source-with-no-publication-date-of-its-own-says-undated-2026-12-19)
+  - [D265 — Four of seven post-quantum sources of 19-21 December were recorded as nothing, and why (2026-12-21)](#d265--four-of-seven-post-quantum-sources-of-19-21-december-were-recorded-as-nothing-and-why-2026-12-21)
+  - [D266 — Solana's consensus safety and Algorand's ML-DSA, and what each rests on (2026-12-21)](#d266--solanas-consensus-safety-and-algorands-ml-dsa-and-what-each-rests-on-2026-12-21)
+  - [D267 — A trapped-ion control paper of July 2024 is out of scope, not a reading-list item (2026-12-21)](#d267--a-trapped-ion-control-paper-of-july-2024-is-out-of-scope-not-a-reading-list-item-2026-12-21)
+  - [D268 — A chain's level is read from the chain, not from its announcement (2026-12-21)](#d268--a-chains-level-is-read-from-the-chain-not-from-its-announcement-2026-12-21)
 - [Data and categories](#data-and-categories)
   - [D262 — A node upgrade's version links to the release it names, wherever the project publishes it (2026-12-19)](#d262--a-node-upgrades-version-links-to-the-release-it-names-wherever-the-project-publishes-it-2026-12-19)
   - [D263 — RGB joins Bitcoin layers, and a Bitcoin layer need not be a chain (2026-12-19)](#d263--rgb-joins-bitcoin-layers-and-a-bitcoin-layer-need-not-be-a-chain-2026-12-19)
@@ -232,6 +236,7 @@ Each entry says who decided:
   - [D243 — A milestone cell carries the same word budget as a layer cell (2026-12-18)](#d243--a-milestone-cell-carries-the-same-word-budget-as-a-layer-cell-2026-12-18)
   - [D244 — The table heading sticks from 80 rem, and a browser check holds the clip that lets it (2026-12-18)](#d244--the-table-heading-sticks-from-80-rem-and-a-browser-check-holds-the-clip-that-lets-it-2026-12-18)
   - [D245 — The filter boxes reserve their own height on a page the script has marked (2026-12-18)](#d245--the-filter-boxes-reserve-their-own-height-on-a-page-the-script-has-marked-2026-12-18)
+  - [D269 — A figure that dates itself is still wrong if it illustrates a superseded design (2026-12-21)](#d269--a-figure-that-dates-itself-is-still-wrong-if-it-illustrates-a-superseded-design-2026-12-21)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -1173,7 +1178,9 @@ Each entry says who decided:
 - **Alternatives considered:** leaving an undated source blank, which is the behaviour this replaces and which cannot be distinguished from an unrecorded date; printing the access date alone with no marker, refused for the same reason; wording it as "no publication date recorded", refused as above; marking pinned sources "pinned at &lt;commit&gt;", refused because several titles already say it.
 - **Decided by:** the maintainer, who stated the rule twice, approved this as its own change, and asked for the six to be dated before it shipped; the wording, the pinned exclusion and the test are an assistant's under that decision.
 
-### D<number to allocate> — Four of seven post-quantum sources of 19-21 December were recorded as nothing, and why (2026-12-21)
+
+
+### D265 — Four of seven post-quantum sources of 19-21 December were recorded as nothing, and why (2026-12-21)
 
 - **Decision:** of seven sources triaged on 21 December 2026, three changed rows and four were deliberately recorded nowhere.
   - **An individual's recap of Ethereum's `orb-devnet-0` is nothing**, because the devnet it describes is already recorded from its own explorer and the Ethereum Foundation's update page. A second-hand account of a source the site already holds adds a citation, not a fact.
@@ -1184,7 +1191,7 @@ Each entry says who decided:
 - **Alternatives considered:** citing the edgenet recap for the testnet numbers, refused because no primary source states them; adding Sherlock to the other-trackers list on the About page, not taken because its page is a lead form rather than a tracker a reader can check; filing the playbook's permit-token figure, refused because the page attributes it to an Ethereum Research post this site has not read.
 - **Decided by:** assistant, under the project's source policy, in the triage the maintainer asked for.
 
-### D<number to allocate> — Solana's consensus safety and Algorand's ML-DSA, and what each rests on (2026-12-21)
+### D266 — Solana's consensus safety and Algorand's ML-DSA, and what each rests on (2026-12-21)
 
 - **Decision:** three of the seven sources changed rows, and each is cited to the project rather than to the post that pointed at it.
   - **Solana's consensus cell names two steps instead of one.** SIMD-0772, an opt-in post-quantum finality signal over Alpenglow, is targeted for February 2027, about nine months earlier than the consensus date the row carried; Quantumglow, which replaces the consensus cryptography itself, stays at end 2027. Both remain Planned, so no level moves.
@@ -1197,13 +1204,56 @@ Each entry says who decided:
 - **Decided by:** assistant, under the project's source policy, in the triage the maintainer asked for.
 
 
-### D<number to allocate> — A trapped-ion control paper of July 2024 is out of scope, not a reading-list item (2026-12-21)
+### D267 — A trapped-ion control paper of July 2024 is out of scope, not a reading-list item (2026-12-21)
 
 - **Decision:** arXiv:2407.07694, "Scalable, high-fidelity all-electronic control of trapped-ion qubits" (submitted 10 July 2024, one version only, published as PRX Quantum 6, 040313 in 2025), is recorded nowhere.
 - **Why:** it is neither new nor ahead of what the site already holds. Its headline figures are 99.99916% single-qubit and 99.97% two-qubit fidelity on a device controlling up to 10 qubits, while the quantum page already records Quantinuum's Helios at 99.921% two-qubit across all pairs and IBM's Nighthawk r2 at 120 qubits. Printing a 10-qubit result beside those would invite a comparison the paper does not support.
 - **The site has no reading list to put it on.** The Learn section is seven written lessons, not an extensible list of papers, so a paper either earns a place in the quantum page's progress or targets, or it is not recorded. This one does neither: it reports control engineering, not a logical-qubit or error-rate milestone.
 - **Alternatives considered:** adding it to the `trapped-ion-qubit` glossary entry, refused because the entry's purpose is the current state of the art and this result is two years old; adding it to the quantum page's progress list, refused because that list is dated findings that move the capability estimate, which this does not.
 - **Decided by:** assistant; the maintainer asked whether the paper's age and version history made it news, and it does not.
+
+### D268 — A chain's level is read from the chain, not from its announcement (2026-12-21)
+
+**Decision:** where a claim can be checked on the chain itself, the level and the
+cell text are built from what the chain says, and the announcement is cited only
+for what it adds.
+
+Bittensor's consensus cell read "No published plan; validator and session keys
+are classical (searched 2026-12-09)". It was corrected to `live` after all twenty
+mainnet authorities were found to hold ML-DSA-44 keys, with every block from
+9,745,229 on 17 December 2026 carrying a post-quantum seal.
+
+The evidence is the chain: authority entries carrying scheme id 2 with a
+1312-byte key, a length unique to ML-DSA-44 among the four schemes the release
+supports, and block seals of 2,421 bytes where 64-byte seals used to be, which is
+one tag byte plus that scheme's signature.
+
+**Why:** the announcement and the chain disagreed, and the announcement was the
+less accurate of the two. Its "fully quantum-resistant" claim is contradicted by
+the project's own guide, which says wallets stay classical by default. A cell
+built from the announcement would have been wrong in a new way rather than
+right.
+
+Two claims are deliberately absent from the row. "Fully quantum-resistant" is
+not stated, for the reason above. Governance is recorded as unconfirmed rather
+than repeated or denied: the root key held no post-quantum binding when read.
+
+SLH-DSA is supported by the release but nothing on mainnet uses it, so the row
+does not list it as a scheme.
+
+**A limit of the evidence, recorded because it bounds the claim:** the public
+endpoint is not an archive node, so the cutover date rests on block headers and
+their timestamps, not on historical authority state.
+
+**Alternatives considered:** keep the dated absence until the project published
+more (rejected: the absence was false, not merely old); take the announcement's
+wording (rejected: it overstates what the chain does).
+
+**Decided by:** an assistant default the maintainer accepted. The dated-absence
+convention of D259 held and still went stale within hours — the search date was
+9 December and the change merged at 19:27 UTC the same day — which is an
+argument for re-reading `none` on chains that are visibly moving, not against
+dating absences.
 
 
 ## Data and categories
@@ -2231,6 +2281,39 @@ It is a page and not a category. It has its own data file `data/bitcoin-exposure
 - **What it costs:** on a page whose script is marked but never arrives, a reader sees blank space where the box would be. That is the only cost, and it needs the script to be blocked after `theme.js` has run.
 - **Alternatives considered:** building the box into the HTML and letting the script only wire it, which D204 named and which trades the principle that the page is complete without the script for a control that does nothing; and a reserved slot of a hand-written height, which D204 refused as trading a shift for a gap.
 - **Decided by:** the maintainer ruled that D204 be fixed by reserving rather than by drawing a dead control; reserving the element itself, rather than hiding the hint first, is an assistant default, awaiting the maintainer's confirmation.
+
+### D269 — A figure that dates itself is still wrong if it illustrates a superseded design (2026-12-21)
+
+**Decision:** a diagram is held to the same freshness as the row it sits beside.
+Dating the figure in its caption does not license leaving a superseded design as
+the primary illustration of a current row.
+
+`bitcoin-pq-output-proposals` drew the design of 7 December 2026 — two leaf
+types, a Tripwire, and a box stating that wallets must keep a SHRINCS path —
+while the Bitcoin row had said since 18 December that the 17 December revision,
+renamed Waystone, dropped the Tripwire and the forced SHRINCS path and collapsed
+the two leaf types into one with a prefix byte. The figure was placed on
+`chains.html` and on `algorithms/shrincs.html`.
+
+**Why:** the figure was honest about its date — its first box and its caption
+both said "7 December 2026" — and was still misleading in place. A reader who
+looks at the picture rather than the cell was being shown a design the adjacent
+text explains has been superseded.
+
+The redraw states two facts the earlier figure could not: that no standalone
+secp256k1 option exists, so an address in the new output is safe against a
+weakened secp256k1, and that secp521r1 alone is a supported combination and is
+not post-quantum. The Tripwire now appears only as something that was dropped.
+
+**Alternatives considered:** keep it as a dated historical figure and add a
+second for Waystone (rejected: two figures of one design on one row, with the
+superseded one first); remove it (rejected: the row is better with a figure, and
+the references were already in the data).
+
+**Decided by:** an assistant default the maintainer accepted, after the
+maintainer approved the fix. Found while assessing the workshop deck for figures
+worth porting to the site; the deck's own slide is stale the same way, which is
+how the site's copy surfaced.
 
 ## Privacy and security of the site
 
