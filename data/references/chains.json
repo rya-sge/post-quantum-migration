@@ -4606,5 +4606,32 @@
     "url": "https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/",
     "kind": "code",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1028",
+    "title": "Network upgrades: post-quantum cryptography, the only item under \"In research\"; names CPS-0030 and CPS-0027 by link and CIP-0206 in the text, and states that the hard fork plan lists quantum-secure signature schemes for future consideration, not yet assigned to a scheduled hard fork",
+    "publisher": "Cardano Foundation",
+    "date": "2026-12-09",
+    "url": "https://cardano.org/roadmap/",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1029",
+    "title": "Dijkstra hard-fork planning: \"Quantum-secure signature schemes\" appears once, under \"Wishlist / Future Consideration\" (community proposals not yet targeted at any scheduled hard fork), with no CIP number; page undated, its content last revised 2026-07-31",
+    "publisher": "Intersect (Product Committee)",
+    "date": "2026-07-31",
+    "url": "https://product.cardano.intersectmbo.org/hardfork-planning/dijkstra/",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1030",
+    "title": "CPS-0027: Approaches to post-quantum signatures, Category Plutus, Status Open, created 2026-01-29",
+    "publisher": "cardano-foundation/CIPs (GitHub)",
+    "date": "2026-01-29",
+    "url": "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027",
+    "kind": "official",
+    "accessed": "2026-12-21"
   }
 ]

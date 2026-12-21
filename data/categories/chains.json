@@ -3127,23 +3127,28 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "[[std:cip-0197]] (ZK wallets) [[CH-0076]] and [[std:cip-0206]] (ML-DSA and SLH-DSA Plutus builtins, status Proposed) [[CH-0987]] are under review. A further draft, \"Post-Quantum Credential Migration\", was opened on 7 Dec 2026 and sets two stages: at PQ Readiness a hard fork makes quantum-resistant credentials available to everyone and using them is voluntary, and at PQ Enabled governance retires {{eddsa|Ed25519}} for governance roles by parameter update [[CH-0988]]. That draft does not choose the post-quantum algorithms and does not itself authorise any hard fork [[CH-0988]]",
+          "text": "[[std:cip-0197]] (ZK wallets) [[CH-0076]] and [[std:cip-0206]] (ML-DSA and SLH-DSA Plutus builtins, status Proposed) [[CH-0987]] are under review; CIP-0206 answers CPS-0027, \"Approaches to post-quantum signatures\", which is itself still Open [[CH-1030]]; the Cardano Foundation lists all of this under \"In research\", not assigned to a scheduled hard fork [[CH-1028]] [[CH-1029]]. A further draft, \"Post-Quantum Credential Migration\", was opened on 7 Dec 2026 and sets two stages: at PQ Readiness a hard fork makes quantum-resistant credentials available to everyone and using them is voluntary, and at PQ Enabled governance retires {{eddsa|Ed25519}} for governance roles by parameter update [[CH-0988]]. That draft does not choose the post-quantum algorithms and does not itself authorise any hard fork [[CH-0988]]",
           "short": "CIP-0197 and CIP-0206 under review; a credential-migration draft stages PQ Readiness then PQ Enabled",
           "refs": [
             "CH-0076",
             "CH-0987",
-            "CH-0988"
+            "CH-0988",
+            "CH-1028",
+            "CH-1029",
+            "CH-1030"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "[[std:cps-0030]] merged [[CH-0078]]; {{ml-dsa|ML-DSA-44}} KES proposal (28 Nov) [[CH-0079]]; {{fn-dsa|Falcon}} studied [[CH-0080]]. Input Output Research presented a three-milestone roadmap to Intersect’s Technical Steering Committee on 9 Dec 2026, and a baseline CIP mapping migration options across cold keys, KES and credentials was announced as coming [[CH-0986]]",
+          "text": "[[std:cps-0030]] is merged, with its own status still Open and no solution proposed in it [[CH-0078]]; {{ml-dsa|ML-DSA-44}} KES proposal (28 Nov) [[CH-0079]]; {{fn-dsa|Falcon}} studied [[CH-0080]]. Input Output Research presented a three-milestone roadmap to Intersect’s Technical Steering Committee on 9 Dec 2026, and a baseline CIP mapping migration options across cold keys, KES and credentials was announced as coming [[CH-0986]]. Neither the Foundation's roadmap nor Intersect's hard fork plan assigns any of this to a scheduled hard fork [[CH-1028]] [[CH-1029]]",
           "short": "CPS-0030 merged; ML-DSA-44 KES proposed; a three-milestone roadmap presented to the TSC on 9 Dec",
           "refs": [
             "CH-0078",
             "CH-0079",
             "CH-0080",
-            "CH-0986"
+            "CH-0986",
+            "CH-1028",
+            "CH-1029"
           ]
         }
       },
@@ -3258,7 +3263,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-21"
     },
     {
       "id": "midnight",

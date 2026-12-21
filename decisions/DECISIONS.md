@@ -116,6 +116,7 @@ Each entry says who decided:
   - [D252 — Reference ids sort by their number, not by their text (2026-12-18)](#d252--reference-ids-sort-by-their-number-not-by-their-text-2026-12-18)
   - [D257 — Signature-free consensus research is recorded on the Stellar and Aptos rows, and moves neither level (2026-12-19)](#d257--signature-free-consensus-research-is-recorded-on-the-stellar-and-aptos-rows-and-moves-neither-level-2026-12-19)
   - [D259 — A source with no publication date of its own says "undated" (2026-12-19)](#d259--a-source-with-no-publication-date-of-its-own-says-undated-2026-12-19)
+  - [D272 — Cardano's post-quantum work is placed outside every scheduled hard fork, and that is not a downgrade (2026-12-21)](#d272--cardanos-post-quantum-work-is-placed-outside-every-scheduled-hard-fork-and-that-is-not-a-downgrade-2026-12-21)
   - [D265 — Four of seven post-quantum sources of 19-21 December were recorded as nothing, and why (2026-12-21)](#d265--four-of-seven-post-quantum-sources-of-19-21-december-were-recorded-as-nothing-and-why-2026-12-21)
   - [D266 — Solana's consensus safety and Algorand's ML-DSA, and what each rests on (2026-12-21)](#d266--solanas-consensus-safety-and-algorands-ml-dsa-and-what-each-rests-on-2026-12-21)
   - [D267 — A trapped-ion control paper of July 2024 is out of scope, not a reading-list item (2026-12-21)](#d267--a-trapped-ion-control-paper-of-july-2024-is-out-of-scope-not-a-reading-list-item-2026-12-21)
@@ -1204,6 +1205,50 @@ Each entry says who decided:
 - **Decided by:** the maintainer, who stated the rule twice, approved this as its own change, and asked for the six to be dated before it shipped; the wording, the pinned exclusion and the test are an assistant's under that decision.
 
 
+
+
+### D272 — Cardano's post-quantum work is placed outside every scheduled hard fork, and that is not a downgrade (2026-12-21)
+
+**Decision:** the Cardano row keeps both layers at Planned, and both notes
+record where the work sits: "In research" on the Cardano Foundation's roadmap,
+and "Wishlist / Future Consideration" on Intersect's Dijkstra hard-fork plan,
+assigned to no scheduled fork.
+
+Three note-level changes went with it: CPS-0027 joins the accounts note as the
+problem statement CIP-0206 answers; "CPS-0030 merged" becomes "merged, with its
+own status still Open and no solution proposed in it"; and both notes carry the
+placement.
+
+**Why the level does not move.** Planned is defined on this site as "on a
+roadmap or in a proposal". It does not require the work to sit inside a named or
+scheduled upgrade, and CIP-0206 is a proposal.
+
+**Why the wishlist row is not evidence of a decision.** Intersect's page shows
+post-quantum work once, as its last row, with "(no CIP yet)" where the rows
+above it link to CIP pull requests. That row was written in the page's first
+commit of 2026-07-22 and never edited, so it predates CIP-0206 (created
+2026-10-15), the November ML-DSA KES proposal and the 9 December roadmap. The
+"(no CIP yet)" cell is itself the evidence of age.
+
+**How the page's date was established.** It shows none: no byline, no structured
+date, and an empty "last updated" slot. The served copy carries a 2026-12-07
+`last-modified` header, which is a site rebuild, not a revision. The content
+date comes from the commit history of the file the page's own "Edit this page"
+link targets.
+
+**Alternatives considered:** lower one or both cells on the wishlist placement
+(rejected: the placement is a scheduling status, and the Foundation publishes
+the rule that work moves into a fork's changes once a plan schedules one);
+record nothing (rejected: the placement is true, sourced and useful to a reader
+judging how near this is).
+
+**Still open:** the accounts note cites CIP-0197 without a status qualifier
+while qualifying CIP-0206 as Proposed, and CIP-0197 appears to be unmerged
+upstream. Adding that as a published claim needs its own citation, so it is
+held rather than written.
+
+**Decided by:** an assistant default the maintainer accepted, from the two pages
+the maintainer supplied.
 
 ### D265 — Four of seven post-quantum sources of 19-21 December were recorded as nothing, and why (2026-12-21)
 
