@@ -1551,20 +1551,23 @@
         "accounts": {
           "level": "testing",
           "where": "released-off",
-          "text": "Stack: {{ml-dsa|ML-DSA-65}} accounts in Cosmos SDK v0.55, opt-in per chain (new account and transfer, no in-place migration) [[CH-0029]]. Cosmos Hub: not enabled (SDK v0.53.8) [[CH-0030]]",
+          "text": "Stack: {{ml-dsa|ML-DSA-65}} accounts in Cosmos SDK v0.55, opt-in per chain (new account and transfer, no in-place migration) [[CH-0029]]. Cosmos Labs told ledgers on 21 Dec 2026 not to enable post-quantum keys yet, and says rekeying of existing accounts arrives with a consolidated post-quantum release in Q1 2027 [[CH-1023]]. Cosmos Hub: not enabled (SDK v0.53.8) [[CH-0030]]",
           "refs": [
             "CH-0029",
+            "CH-1023",
             "CH-0030"
-          ]
+          ],
+          "short": "{{ml-dsa|ML-DSA-65}} accounts in Cosmos SDK v0.55, but Cosmos Labs says not to enable them yet; rekeying due Q1 2027"
         },
         "consensus": {
           "level": "testing",
           "where": "released-off",
-          "text": "Stack: ML-DSA-65 validator keys in CometBFT v0.40, rotation without {{hard-fork|hard fork}} [[CH-0031]], not yet for chains that use IBC [[CH-0029]]. Cosmos Hub: ed25519 only (checked on-chain 3 Dec) [[CH-0030]]",
-          "short": "{{ml-dsa|ML-DSA-65}} validator keys in CometBFT v0.40, not yet with IBC; Cosmos Hub uses ed25519 only",
+          "text": "Stack: ML-DSA-65 validator keys in CometBFT v0.40, rotation without {{hard-fork|hard fork}} [[CH-0031]], not yet for chains that use IBC [[CH-0029]]. Cosmos Labs now says plainly: do not enable ML-DSA consensus keys until the Q1 2027 release [[CH-1023]]. Cosmos Hub: ed25519 only (checked on-chain 3 Dec) [[CH-0030]]",
+          "short": "{{ml-dsa|ML-DSA-65}} validator keys in CometBFT v0.40, but Cosmos Labs says not to enable them; Cosmos Hub uses ed25519 only",
           "refs": [
             "CH-0031",
             "CH-0029",
+            "CH-1023",
             "CH-0030"
           ]
         }
@@ -1578,12 +1581,27 @@
       ],
       "params": "ML-DSA-65",
       "milestone": {
-        "text": "Each chain decides by upgrade and governance; no Cosmos Hub date [[CH-0032]]",
+        "text": "Q1 2027: one post-quantum release for accounts and validators, with rekeying [[CH-1023]]; each chain still decides by upgrade and governance, and the Hub has no date [[CH-0032]]",
         "refs": [
+          "CH-1023",
           "CH-0032"
-        ]
+        ],
+        "date": "2027-03"
       },
       "details": [
+        {
+          "text": "21 Dec 2026, and it is a brake rather than a step forward: Cosmos Labs tells ledgers not to enable post-quantum keys yet, and answers \"no\" to whether a ledger should enable them now [[CH-1023]]. Its reason is that existing accounts must be rekeyed first and the stack cannot do that yet; rekeying comes with a single post-quantum release planned for Q1 2027, whose details are not yet published [[CH-1023]]. The instruction about consensus keys is unconditional: do not enable ML-DSA consensus keys until then [[CH-1023]].",
+          "refs": [
+            "CH-1023"
+          ]
+        },
+        {
+          "text": "The same post changes how the stack is released: Cosmos Labs will support one version each of Cosmos SDK, CometBFT, Cosmos EVM and CosmWasm at a time, tested together, and the Q1 2027 post-quantum release is the first under that policy [[CH-1023]]. A replaced version keeps security patches for three months and then reaches end of life [[CH-1023]]. Cosmos SDK v0.54 and CometBFT v0.39 are already out of patches, so the post-quantum code in v0.55 and v0.40 is the only release carrying it [[CH-1023]] [[CH-0029]].",
+          "refs": [
+            "CH-1023",
+            "CH-0029"
+          ]
+        },
         {
           "text": "Software available: the Post-Quantum Ledger Security 2026.1 release (Cosmos SDK v0.55 / CometBFT v0.40, Jul-Oct 2026) adds ML-DSA-65 for both user accounts and validator consensus keys [[CH-0032]] [[CH-0029]]",
           "refs": [
@@ -1633,7 +1651,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-21"
     },
     {
       "id": "stellar",
@@ -2815,14 +2833,18 @@
       },
       "layers": {
         "accounts": {
-          "level": "planned",
-          "text": "Phase 0: post-quantum verification {{precompile|precompiles}} for {{smart-account|smart accounts}} (BEP-0736, draft), activating on the Chapel testnet with the Hooke hard fork on 21 Dec 2026 at 06:30 UTC, mainnet targeted mid to late Jan 2027 [[CH-0066]] [[CH-0911]]; phase 2: opt-in post-quantum keys keeping addresses ({{hard-fork|hard fork}}) [[CH-0067]]",
+          "level": "testing",
+          "text": "Phase 0: post-quantum verification {{precompile|precompiles}} for {{smart-account|smart accounts}} (BEP-0736, still draft) went live on the Chapel testnet with the Hooke hard fork on 21 Dec 2026 at 06:30 UTC [[CH-0066]] [[CH-1025]] [[CH-0911]]. Checked the same day: 0x71 and 0x72 answer on Chapel and not on mainnet [[CH-1027]], and BNB Chain says post-quantum wallet transfers now work on the testnet [[CH-1026]]. Mainnet is targeted mid to late Jan 2027 and is not scheduled in this release [[CH-1025]] [[CH-0911]]; phase 2: opt-in post-quantum keys keeping addresses ({{hard-fork|hard fork}}) [[CH-0067]]",
           "refs": [
             "CH-0066",
-            "CH-0067",
-            "CH-0911"
+            "CH-1025",
+            "CH-0911",
+            "CH-1027",
+            "CH-1026",
+            "CH-0067"
           ],
-          "short": "Phase 0 verification precompiles activate on testnet 21 Dec 2026; mainnet targeted mid to late Jan 2027"
+          "short": "Phase 0 precompiles live on Chapel testnet since Hooke on 21 Dec 2026; mainnet targeted mid to late Jan 2027",
+          "where": "testnet"
         },
         "consensus": {
           "level": "planned",
@@ -2843,13 +2865,37 @@
       ],
       "params": "ML-DSA-65, SLH-DSA-SHA2-128s (precompiles); pqSTARK vote aggregation (tested)",
       "milestone": {
-        "text": "21 Dec 2026: Hooke activates the verification precompiles on testnet; mainnet targeted mid to late Jan 2027 [[CH-0911]]",
-        "date": "2026-12-21",
+        "text": "Mid to late Jan 2027: mainnet activation, with the time to be announced; the testnet precompiles are live [[CH-0911]] [[CH-1025]]",
+        "date": "2027-01",
         "refs": [
-          "CH-0911"
+          "CH-0911",
+          "CH-1025"
         ]
       },
       "details": [
+        {
+          "text": "Hooke activated on the Chapel testnet on 21 Dec 2026 at 06:30 UTC, the time the client release names (Unix 1797834600), carried by BSC-Geth v1.8.3 and Reth-BSC v1.0.1 [[CH-1025]] [[CH-0911]]. This site checked it that evening at Chapel block 149,815,341: the precompiles at 0x71 and 0x72 return a 32-byte word where an unused address returns nothing, on two BNB Chain endpoints and one independent node, and all three return nothing on mainnet [[CH-1027]]. BEP-0736 is still marked Draft although it is merged and live, and BNB Chain's own announcement page still lists Hooke as upcoming [[CH-0066]] [[CH-0911]].",
+          "refs": [
+            "CH-1025",
+            "CH-0911",
+            "CH-1027",
+            "CH-0066"
+          ]
+        },
+        {
+          "text": "The wallet demo (11 Dec 2026) walks through an [[std:erc-4337]] account that stores only a hash of a post-quantum public key and checks signatures through the precompile; a bundler still submits the outer transaction with {{ecdsa|ECDSA}}, but only the post-quantum signature can move funds [[CH-1024]]. As published it used ML-DSA-44 against a local node, before the draft moved to ML-DSA-65; BNB Chain says the updated demo now runs on the testnet with ML-DSA-65 [[CH-1024]] [[CH-1026]].",
+          "refs": [
+            "CH-1024",
+            "CH-1026"
+          ]
+        },
+        {
+          "text": "Old keys are not retired by this: a post-quantum smart account is a new account that funds must be moved into, and BNB Chain warns that an ECDSA admin key, upgrade path or recovery module would be a back door, and that funds left in ordinary ECDSA accounts stay exposed [[CH-1024]]. Ordinary accounts, consensus, validator keys and finality voting are unchanged [[CH-0910]].",
+          "refs": [
+            "CH-1024",
+            "CH-0910"
+          ]
+        },
         {
           "text": "Roadmap announced 3 Dec 2026: proposed BEP-0713, four phases for BNB Smart Chain [[CH-0067]] [[CH-0069]] [[CH-0070]]",
           "refs": [
@@ -2897,7 +2943,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-17"
+      "as_of": "2026-12-21"
     },
     {
       "id": "bitcoin",

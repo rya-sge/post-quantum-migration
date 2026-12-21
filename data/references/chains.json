@@ -4561,5 +4561,50 @@
     "url": "https://x.com/Algorand/status/2134326392561299606",
     "kind": "x",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1023",
+    "title": "Preparing the Cosmos Stack for Post-Quantum Keys",
+    "publisher": "Cosmos Labs",
+    "date": "2026-12-21",
+    "url": "https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1024",
+    "title": "BSC Post-Quantum Wallet Demo: How a Quantum-Safe Transfer Works",
+    "publisher": "BNB Chain",
+    "date": "2026-12-11",
+    "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1025",
+    "title": "BSC client release v1.8.3: the Hooke hard fork activates on Chapel testnet at 2026-12-21 06:30:00 UTC (Unix 1797834600); mainnet not scheduled in this release",
+    "publisher": "bnb-chain/bsc (GitHub)",
+    "date": "2026-12-17",
+    "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1026",
+    "title": "Following the Hooke hard fork, post-quantum wallet transfers work on BSC testnet with ML-DSA-65 and SLH-DSA-SHA2-128s (on X)",
+    "publisher": "BNB Chain Developers (@BNBChainDevs)",
+    "date": "2026-12-21",
+    "url": "https://x.com/BNBChainDevs/status/2134968531225891155",
+    "kind": "x",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1027",
+    "title": "On-chain read by eth_call (BSC Chapel testnet (97), block 149,815,341, 2026-12-21 18:20 UTC): the precompiles at 0x71 and 0x72 return a 32-byte word, while 0xff returns empty; on BSC mainnet (56) all three return empty. Read on three nodes: two BNB Chain Geth v1.8.3 endpoints and one Reth-BSC v1.0.1",
+    "publisher": "BNB Chain JSON-RPC endpoints (bsc-testnet-dataseed.bnbchain.org, bsc-testnet.bnbchain.org, bsc-testnet-rpc.publicnode.com)",
+    "date": "2026-12-21",
+    "url": "https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/",
+    "kind": "code",
+    "accessed": "2026-12-21"
   }
 ]
