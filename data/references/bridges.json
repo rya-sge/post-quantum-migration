@@ -1,179 +1,1604 @@
 [
-  {"id": "BR-0001", "title": "BN254 security warning", "publisher": "Ethereum Foundation", "date": "2026-12-06", "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "BR-0002", "title": "PQAI #2: cryptographic war mode", "publisher": "Ethereum Foundation", "date": "2026-12-08", "url": "https://blog.ethereum.org/2026/12/08/pqai-2", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "BR-0003", "title": "LayerZero accelerates quantum resistance for Zero and ATLAS to 5 Feb 2027", "publisher": "PANews", "date": "2026-12-05", "url": "https://panews.io/articles/01a2453d-5eb3-741c-bc4a-beb48fa99a58", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "BR-0004", "title": "Post-quantum upgrade schedule: LayerZero Zero and ATLAS, 2027", "publisher": "Coin Gabbar", "date": "2026-12-05", "url": "https://www.coingabbar.com/en/post-quantum-upgrade-schedule-layerzero-zero-atlas-2027", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "BR-0005", "title": "LayerZero blog (Aerie: aggregating post-quantum signatures)", "publisher": "LayerZero Labs", "date": "", "url": "https://layerzero.network/blog", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "BR-0006", "title": "Chainlink's Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats", "publisher": "Chainlink", "date": "2026-12-07", "url": "https://chain.link/blog/post-quantum-security", "kind": "official", "accessed": "2026-12-10"},
-  {"id": "BR-0007", "title": "Chainlink (LINK) post-quantum cryptography rollout in 2027", "publisher": "BSC News", "date": "2026-12-08", "url": "https://bsc.news/news/chainlink-link-post-quantum-cryptography-2027", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "BR-0008", "title": "The quantum gap is closing", "publisher": "Circle", "date": "2026-08-31", "url": "https://www.circle.com/blog/the-quantum-gap-is-closing", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "BR-0009", "title": "Which blockchains are preparing for the post-quantum era: Circle, Polygon, Solana and more", "publisher": "crypto.news", "date": "2026-12-03", "url": "https://crypto.news/which-blockchains-are-preparing-for-the-post-quantum-era-circle-polygon-solana-and-more/", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "BR-0011", "title": "Base post-quantum roadmap", "publisher": "Base", "date": "2026-12-04", "url": "https://www.base.org/blog/post-quantum-roadmap", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "BR-0012", "title": "Polygon post-quantum readiness", "publisher": "Polygon", "date": "2026-12-03", "url": "https://polygon.technology/blog/polygon-post-quantum-readiness", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "BR-0013", "title": "Offchain Labs forms post-quantum working group for Arbitrum", "publisher": "TokenPost", "date": "2026-12-05", "url": "https://www.tokenpost.com/news/technology/69191", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "BR-0014", "title": "Eli Ben-Sasson on a hash-based, quantum-ready Starknet L1 (on X)", "publisher": "Eli Ben-Sasson (@EliBenSasson), StarkWare", "date": "2026-12-03", "url": "https://x.com/EliBenSasson/status/2128529650976473282", "kind": "x", "accessed": "2026-12-09"},
-  {"id": "BR-0015", "title": "Updates to Wormhole's supported networks", "publisher": "Wormhole", "date": "2026-11-04", "url": "https://wormhole.com/blog/updates-to-wormholes-supported-networks", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "BR-0016", "title": "Can a quantum-safe blockchain still depend on a vulnerable bridge?", "publisher": "crypto.news", "date": "2026-12", "url": "https://crypto.news/can-a-quantum-safe-blockchain-still-depend-on-a-vulnerable-bridge/", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "BR-0017", "title": "Axelar proposes ending integrations with 23 networks", "publisher": "TokenPost", "date": "2026-12", "url": "https://www.tokenpost.com/news/technology/69727", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "BR-0018", "title": "VAAs", "publisher": "Wormhole documentation", "date": "", "url": "https://wormhole.com/docs/protocol/infrastructure/vaas/", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "BR-0019", "title": "Threshold Signature Scheme (TSS) — thornode docs/bifrost/tss.md (commit 55ac22c7)", "publisher": "THORChain (GitLab)", "date": "2026-10-29", "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/docs/bifrost/tss.md", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0020", "title": "Chain.GetSigningAlgo and PubKeySet.GetAddress — thornode common/chain.go L209-217, common/pubkey.go L533-570 (commit 55ac22c7)", "publisher": "THORChain (GitLab)", "date": "2026-10-29", "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/common/chain.go#L209-217", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0021", "title": "Validator updates as Ed25519 — thornode x/thorchain/manager_validator_current.go L620 and L669, x/thorchain/genesis.go L198 (commit 55ac22c7)", "publisher": "THORChain (GitLab)", "date": "2026-10-29", "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/x/thorchain/manager_validator_current.go#L620", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0022", "title": "Technical FAQ: cryptographic algorithms — thornode docs/technical-faq.md L81-83 (commit 55ac22c7)", "publisher": "THORChain (GitLab)", "date": "2026-10-29", "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/docs/technical-faq.md", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0023", "title": "thornode go.mod L117: gitlab.com/thorchain/tss/tss-lib-private.git/v3 v3.0.0-rc6 (commit 55ac22c7)", "publisher": "THORChain (GitLab)", "date": "2026-10-29", "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/go.mod#L117", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0024", "title": "!5447 feat(app): upgrade to Cosmos SDK v0.55.1 and CometBFT v0.40.0 for native ML-DSA-65 (MR 4/7, open)", "publisher": "THORChain thornode (GitLab merge request, Son of Odin)", "date": "2026-12-03", "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5447", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0025", "title": "!5448 feat(thorchain): ML-DSA-65 validator updates and in-place consensus key rotation with PoP (MR 5/7, open)", "publisher": "THORChain thornode (GitLab merge request, Son of Odin)", "date": "2026-12-03", "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5448", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0026", "title": "!5449 feat(app,thorchain): opt-in ML-DSA-65 accounts and atomic PQ migration for RUNE, bonds, LPs, and THORNames (MR 6/7, open)", "publisher": "THORChain thornode (GitLab merge request, Son of Odin)", "date": "2026-12-03", "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0027", "title": "!5451 feat(ebifrost,bifrost,wasm): ABCI++ PQ vote-extension quorums, TLS 1.3/mTLS wire auth, and CosmWasm ML-DSA-65 host crypto (MR 7/7, open)", "publisher": "THORChain thornode (GitLab merge request, Son of Odin)", "date": "2026-12-03", "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5451", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0028", "title": "MsgTssPool with poolPubKeyFrost — thornode x/thorchain/types/msg_tss_pool.go L72-121 (commit 55ac22c7)", "publisher": "THORChain (GitLab)", "date": "2026-10-29", "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/x/thorchain/types/msg_tss_pool.go#L72", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0029", "title": "!5443 feat(bifrost/p2p): upgrade go-libp2p to v0.52 and prefer TLS 1.3 (X25519MLKEM768) (MR 1/7, open); !5445 crypto-agile SigningAlgo, PubKeySet, Vault, and PubKeyManager (MR 3/7, open)", "publisher": "THORChain thornode (GitLab merge requests, Son of Odin)", "date": "2026-12-03", "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5443", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0030", "title": "Guardian signer for AWS KMS (node/pkg/guardiansigner/amazonkms.go)", "publisher": "Wormhole Foundation (GitHub)", "date": "", "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/node/pkg/guardiansigner/amazonkms.go", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0031", "title": "Guardian signer setup (docs/guardian_signer.md)", "publisher": "Wormhole Foundation (GitHub)", "date": "", "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/docs/guardian_signer.md", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "BR-0100", "title": "SHARP: S-two proves all but the recursion roots, which Stone proves; the last proof goes to the Solidity verifier", "publisher": "Starknet (starknet-io/starknet-docs, GitHub)", "date": "2026-11-26", "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/sharp.mdx#L65-L77", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "BR-0101", "title": "SHARP: the on-chain GpsStatementVerifier, upgradeable through Proxy and CallProxy contracts", "publisher": "Starknet (starknet-io/starknet-docs, GitHub)", "date": "2026-11-26", "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/sharp.mdx#L89-L96", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "BR-0102", "title": "StarknetTokenBridge (L1): a ProxySupportImpl contract with Roles", "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)", "date": "2026-03-23", "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/StarknetTokenBridge.sol#L24-L31", "kind": "code", "accessed": "2026-12-13"},
-  {"id": "BR-0103", "title": "StarknetTokenBridge (L1): the security agent enables the withdrawal limit, only the security admin disables it", "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)", "date": "2026-03-23", "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/StarknetTokenBridge.sol#L345-L359", "kind": "code", "accessed": "2026-12-13"},
-  {"id": "BR-0104", "title": "Token settings: withdrawalLimitApplied, a per-token flag (false unless set)", "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)", "date": "2026-03-23", "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/StarknetTokenStorage.sol#L27", "kind": "code", "accessed": "2026-12-13"},
-  {"id": "BR-0105", "title": "WithdrawalLimit: default limit 5% per day", "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)", "date": "2026-03-23", "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/WithdrawalLimit.sol#L12-L40", "kind": "code", "accessed": "2026-12-13"},
-  {"id": "BR-0106", "title": "SNIP-25: a 12-member Security Council holding a multisig key vets upgrades of core contracts", "publisher": "Starknet (starknet-io/SNIPs, GitHub)", "date": "2026-05-19", "url": "https://github.com/starknet-io/SNIPs/blob/1789f44ea9eb1e4a3c9247a519d730a5ed8f17f0/SNIPS/snip-25.md#L22-L35", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "BR-0107", "title": "The architecture advantage: Starknet's quantum-readiness roadmap (updated November 2026)", "publisher": "StarkWare", "date": "2026-06-30", "url": "https://starkware.co/blog/the-architecture-advantage-starknets-quantum-readiness-roadmap/", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "BR-0108", "title": "Starknet docs: Security Council, a 12-member body with administrative control over core contracts on Starknet and Ethereum", "publisher": "Starknet (starknet-docs, GitHub)", "date": "", "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/security-council.mdx#L5-L7", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "BR-0150", "title": "LayerZero reference DVN: MultiSig.verifySignatures checks a quorum of 65-byte signatures with OpenZeppelin ECDSA.tryRecover", "publisher": "LayerZero Labs (GitHub)", "date": "2026-02-27", "url": "https://github.com/LayerZero-Labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/evm/messagelib/contracts/uln/dvn/MultiSig.sol#L93-L112", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0151", "title": "LayerZero ReceiveUlnBase: verifications recorded per calling DVN, then checked against the app's required and optional DVNs", "publisher": "LayerZero Labs (GitHub)", "date": "2026-02-27", "url": "https://github.com/LayerZero-Labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/evm/messagelib/contracts/uln/ReceiveUlnBase.sol#L43-L127", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0152", "title": "CCIP 1.6 (smartcontractkit/ccip, archived): MultiOCR3Base._transmit requires F+1 signatures and _verifySignatures recovers each with ecrecover", "publisher": "Chainlink (GitHub)", "date": "2025-03-14", "url": "https://github.com/smartcontractkit/ccip/blob/171f9f0cf249765116e3131b61f5b4157566f25f/contracts/src/v0.8/ccip/ocr/MultiOCR3Base.sol#L229-L320", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0153", "title": "CCIP 2.0: SignatureQuorumValidator._validateSignatures recovers a threshold of ordered, unique signers with ecrecover (v fixed at 27)", "publisher": "Chainlink (GitHub)", "date": "2026-11-12", "url": "https://github.com/smartcontractkit/chainlink-ccip/blob/f560834e0bb4ca24428d637b0f98e76f26443008/chains/evm/contracts/ccvs/components/SignatureQuorumValidator.sol#L53-L100", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0154", "title": "CCTP Attestable: _verifyAttestationSignatures requires signatureThreshold 65-byte signatures from enabled attesters, recovered with OpenZeppelin ECDSA.recover", "publisher": "Circle (GitHub)", "date": "2026-06-18", "url": "https://github.com/circlefin/evm-cctp-contracts/blob/a92a2b4e7e6ef99bf0b05dca71780f5ec190e729/src/roles/Attestable.sol#L227-L276", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0155", "title": "Base TEEVerifier.verify: OpenZeppelin ECDSA.tryRecover on the journal hash, allowlisted proposer, registered enclave signer, matching image hash", "publisher": "Base (GitHub)", "date": "2026-12-11", "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/tee/TEEVerifier.sol#L57-L99", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0156", "title": "Polygon PoS StakeManager.checkSignatures: each validator signature recovered with ECVerify.ecrecovery (ecrecover)", "publisher": "Polygon (maticnetwork/contracts, GitHub)", "date": "2024-03-01", "url": "https://github.com/maticnetwork/contracts/blob/eef53596046eda70a53653a8e5ff79b1cbf0a4f9/contracts/staking/stakeManager/StakeManager.sol#L588-L662", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0157", "title": "Base ZKVerifier.verify: forwards the proof to the SP1 verifier gateway (SP1_VERIFIER.verifyProof)", "publisher": "Base (GitHub)", "date": "2026-12-11", "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/zk/ZKVerifier.sol#L29-L42", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0158", "title": "Arbitrum AbsOutbox.recordOutputAsSpent: a withdrawal's Merkle proof must reach a send root posted by a confirmed assertion", "publisher": "Offchain Labs (nitro-contracts, GitHub)", "date": "2026-12-03", "url": "https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/bridge/AbsOutbox.sol#L253-L263", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0159", "title": "StarknetTokenBridge (L1) withdraw: succeeds only if the core contract holds a matching L2-to-L1 message (consumeMessageFromL2)", "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)", "date": "2026-03-23", "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/StarknetTokenBridge.sol#L475-L508", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0160", "title": "Wormhole core contract Messages.sol: verifyVMInternal accepts the current Guardian set, or an earlier one until it expires, rejects a VM below quorum; verifySignatures recovers each Guardian with ecrecover", "publisher": "Wormhole Foundation (GitHub)", "date": "2026-12-07", "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/ethereum/contracts/Messages.sol#L76-L141", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0161", "title": "Axelar BaseWeightedMultisig._validateSignatures: signers recovered with ECDSA.recover (ecrecover), weights summed to the threshold", "publisher": "Axelar (axelar-gmp-sdk-solidity, GitHub)", "date": "2026-06-02", "url": "https://github.com/axelarnetwork/axelar-gmp-sdk-solidity/blob/30196ca7cb9479fd5f79f0668523bd2a488093ed/contracts/governance/BaseWeightedMultisig.sol#L189-L229", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0162", "title": "Hyperlane AbstractMultisigIsm.verify: a threshold of validator signatures recovered with OpenZeppelin ECDSA.recover, in validator order", "publisher": "Hyperlane (hyperlane-monorepo, GitHub)", "date": "2026-12-11", "url": "https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/40c2db375ed233c7dc15fee0d4461d94ea211618/solidity/contracts/isms/multisig/AbstractMultisigIsm.sol#L95-L123", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0163", "title": "Across HubPool: proposeRootBundle opens a liveness window; executeRootBundle only after it", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/hub-pool/HubPool.sol#L560-L622", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0164", "title": "Across SpokePool.executeRelayerRefundLeaf: checks a Merkle proof against the relayed root bundle", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/SpokePool.sol#L1276-L1315", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0165", "title": "Across SP1Helios.update: callable only by STATE_UPDATER_ROLE; checks the update's proof with the verifier fixed at deployment", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/sp1-helios/SP1Helios.sol#L168-L193", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0166", "title": "SP1 v6.1.0 Groth16Verifier: the pairing check through precompile 0x08 (PRECOMPILE_VERIFY, L29), the BN254 pairing", "publisher": "Succinct (sp1-contracts, GitHub)", "date": "2026-04-28", "url": "https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/src/v6.1.0/Groth16Verifier.sol#L496-L506", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0167", "title": "Across SpokePool._verifyDepositorSignature: OpenZeppelin SignatureChecker (ECDSA or ERC-1271); the comment says some L2s may not support ecrecover", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/SpokePool.sol#L1589-L1607", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0168", "title": "deBridge SignatureVerifier.submit: oracles recovered with ecrecover; minimum, required and excess confirmations", "publisher": "deBridge (debridge-contracts-v1, GitHub)", "date": "2024-10-23", "url": "https://github.com/debridge-finance/debridge-contracts-v1/blob/2e9f9c73438738310b5293cec4cffe25741e9b1f/contracts/transfers/SignatureVerifier.sol#L58-L114", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0169", "title": "Across SpokePool: onlyAdmin guards _authorizeUpgrade, so the cross-domain admin can upgrade the spoke pool", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/SpokePool.sol#L296-L325", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0170", "title": "CCTP Attestable: the attester manager, set by the owner, enables and disables attesters and sets the signature threshold", "publisher": "Circle (GitHub)", "date": "2026-06-18", "url": "https://github.com/circlefin/evm-cctp-contracts/blob/a92a2b4e7e6ef99bf0b05dca71780f5ec190e729/src/roles/Attestable.sol#L77-L163", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0171", "title": "CCIP RateLimiter._consume: a token bucket that is skipped unless rate limiting is enabled", "publisher": "Chainlink (GitHub)", "date": "2026-11-12", "url": "https://github.com/smartcontractkit/chainlink-ccip/blob/f560834e0bb4ca24428d637b0f98e76f26443008/chains/evm/contracts/libraries/RateLimiter.sol#L37-L45", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0172", "title": "Polygon PoS StakeManager._increaseRewardAndAssertConsensus: signed stake must reach two-thirds plus one of the total", "publisher": "Polygon (maticnetwork/contracts, GitHub)", "date": "2024-03-01", "url": "https://github.com/maticnetwork/contracts/blob/eef53596046eda70a53653a8e5ff79b1cbf0a4f9/contracts/staking/stakeManager/StakeManager.sol#L885-L896", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0173", "title": "Across SP1AutoVerifier: \"a no-op verifier that accepts any proof\"", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/sp1-helios/SP1AutoVerifier.sol#L6-L11", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0174", "title": "Across Universal_SpokePool: executeMessage runs only calldata the HubPool stored on Ethereum, checked through the Helios light client; adminExecuteMessage lets the owner run any admin call once the light client has not been updated for ADMIN_UPDATE_BUFFER", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/Universal_SpokePool.sol#L118-L172", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0175", "title": "Proof Contracts (Base proof-system specification: AggregateVerifier, TEEVerifier, TEEProverRegistry, NitroValidator, ZKVerifier)", "publisher": "Base documentation", "date": "", "url": "https://docs.base.org/specifications/base-protocol/proofs/proof-contracts", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0176", "title": "Wormhole Messages.quorum: two-thirds of the Guardians plus one", "publisher": "Wormhole Foundation (GitHub)", "date": "2026-12-07", "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/ethereum/contracts/Messages.sol#L210-L217", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0177", "title": "Across HubPool.disputeRootBundle: a disputed bundle is deleted and the dispute sent to UMA's optimistic oracle", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/hub-pool/HubPool.sol#L709-L796", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0178", "title": "CCIP 2.0.0 changelog: the v1 DON is now the CommitteeVerifier, \"still the safe, default option\"; USDC uses the CCTPVerifier", "publisher": "Chainlink (GitHub)", "date": "2026-11-12", "url": "https://github.com/smartcontractkit/chainlink-ccip/blob/f560834e0bb4ca24428d637b0f98e76f26443008/chains/evm/CHANGELOG.md#L1-L12", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0179", "title": "Base TEEProverRegistry.registerSigner: the owner or manager registers an enclave key after a NitroValidator attestation check", "publisher": "Base (GitHub)", "date": "2026-12-11", "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/tee/TEEProverRegistry.sol#L131-L183", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0180", "title": "Base NitroValidator.validateAttestationWithHints: a P-384 ECDSA signature over the SHA-384 hash of the attestation, from a cached certificate chain", "publisher": "Base (nitro-validator, GitHub)", "date": "2026-08-05", "url": "https://github.com/base/nitro-validator/blob/0ea0d12366b4fa44f9e07e4755f2ad36561cb674/src/NitroValidator.sol#L99-L171", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0181", "title": "Base P384Verifier: verifies a P-384 ECDSA signature with off-chain inverse hints re-checked on chain", "publisher": "Base (nitro-validator, GitHub)", "date": "2026-08-05", "url": "https://github.com/base/nitro-validator/blob/0ea0d12366b4fa44f9e07e4755f2ad36561cb674/src/P384Verifier.sol#L8-L23", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0182", "title": "Base CertManager: the root of trust is the AWS Nitro root certificate (ecdsa-with-SHA384)", "publisher": "Base (nitro-validator, GitHub)", "date": "2026-08-05", "url": "https://github.com/base/nitro-validator/blob/0ea0d12366b4fa44f9e07e4755f2ad36561cb674/src/CertManager.sol#L12-L53", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0183", "title": "Azul: Base's first independent network upgrade (mainnet live 28 May 2026; multiproofs)", "publisher": "Base documentation", "date": "2026-05-28", "url": "https://docs.base.org/upgrades/azul/overview", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0184", "title": "Base AggregateVerifier: one proof resolves after SLOW_FINALIZATION_DELAY, two after FAST_FINALIZATION_DELAY (1 day); PROOF_THRESHOLD 1", "publisher": "Base (GitHub)", "date": "2026-12-11", "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/AggregateVerifier.sol#L69-L87", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0185", "title": "Base on Ethereum, read by eth_call at block 26629769: AnchorStateRegistry 0x909f…4E72 respectedGameType() returns 621; DisputeGameFactory 0x43ed…B40e gameImpls(621) returns AggregateVerifier 0x25bc…7f46, whose TEE_VERIFIER() is 0x1FbA…2228 and ZK_VERIFIER() is 0xB88D…9B75; version(): AggregateVerifier 0.3.0, TEEVerifier 0.2.0, ZkVerifier 0.1.0", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout", "date": "2026-12-14", "url": "https://eth.blockscout.com/address/0x25bc6CC6B8731D038d87c5Ca1cB707f16F927f46", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0186", "title": "Base on Ethereum, read by eth_call at block 26629769: ZkVerifier 0xB88D…9B75 SP1_VERIFIER() returns SP1VerifierGateway 0xdc32…C106 (not one of Succinct's listed gateways; owner 0x7bB4…595c, a 2-of-2 Safe). routes(0x5a093a2f) returns Succinct's SP1 v6.1.0 PLONK verifier 0xc3c6…AF2A (sp1-contracts deployments/1.json), not frozen; the Groth16 route (0x4388a21c, 0xb69f…f4e2) is frozen (RouteFrozen at block 25625906, 27 Jul 2026). The gateway's event logs since deployment (Blockscout): these are the only two routes it has added", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout; event logs from Blockscout's API", "date": "2026-12-14", "url": "https://eth.blockscout.com/address/0xdc32E228636273285Befa5F001dBB5142517C106", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0187", "title": "Across SP1Helios on BNB Chain (56), block 139258104: verifier() returns 0x9404…EFf2, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/56.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; gateway history from the owner's 19 transactions (EOA 0xBaB2…1126; archive state and receipts by RPC): Groth16 routes added for v4.0.0-rc.3, v5, v6.0 and v6.1.0, v5 and v6.0 frozen, v4.0.0-rc.3 (0x11b6a09d, 0x43f7…CB45) still live at block 139267898; roles at block 139266807: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x4e8E…d505 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://repo.sourcify.dev/56/0x19256DCEa4B63c56B3EFc8708cd62F595B2d1922", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0188", "title": "Across SP1Helios on Monad (143), block 130666367: verifier() returns 0x7DA8…2abd, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/143.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; routes() at block 130800342 (Monad's public RPC): Groth16 routes set for v5, v6.0 and v6.1.0, the first two frozen (history not re-read: the public RPC limits log ranges); roles at block 130679373: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0xd2ec…A449 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://monadvision.com/address/0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0189", "title": "Across SP1Helios on HyperEVM (999), block 53859199: verifier() returns 0x7DA8…2abd, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/999.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; gateway history not read (no archive RPC or free explorer API); at block 53863140 the v5 and v6.0 Groth16 routes are frozen and no PLONK route is set; roles at block 53863190: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x35E6…0E04 (owner a 2-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://hyperevmscan.io/address/0xc19B7EF43a6eBd393446F401d1eCFac01B181ac0#readContract", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0190", "title": "Across SP1Helios on Tempo (4217), block 53771230: verifier() returns 0x7DA8…2abd, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/4217.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; gateway history from its owners' transactions (RPC): Groth16 routes added for v5 and v6.1.0, v5 frozen; roles at block 53778563: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x2d47…955D (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://explore.mainnet.tempo.xyz/address/0x2BC84A3777469f67e040DAb9d00512a5D5258f39", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0191", "title": "Across SP1Helios on Robinhood Chain (4663), block 137682463: verifier() returns gateway 0xA759…1E91 (not in Succinct's deployment files; same bytecode as Succinct's gateway on BNB Chain), whose routes(0x4388a21c) returns 0x1059…0362, bytecode identical to Succinct's SP1 v6.1.0 Groth16 verifier; gateway logs (RPC getLogs, all blocks): only that route was ever added; roles at block 137718267: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0xD29C…7978 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://robinhoodchain.blockscout.com/address/0x9b4A302A548c7e313c2b74C461db7b84d3074A84?tab=read_contract", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0192", "title": "Across SP1Helios on Arc (5042), block 36284252: verifier() returns gateway 0xA759…1E91 (not in Succinct's deployment files; same bytecode as Succinct's gateway on BNB Chain), whose routes(0x4388a21c) returns 0x1059…0362, bytecode identical to Succinct's SP1 v6.1.0 Groth16 verifier; gateway history (RPC logs until block 4840519, when ownership passed to a 3-of-5 Safe, then that Safe's transactions): only that route was ever added; roles at block 36292038: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x9b4A…4A84 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://explorer.arc.io/address/0x3baD7AD0728f9917d1Bf08af5782dCbD516cDd96", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0193", "title": "Across SP1Helios on Plasma (9745), block 40257790: verifier() returns 0x7DA8…2abd, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/9745.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; routes() at block 40298208 (Plasma's public RPC): Groth16 routes set for v5, v6.0 and v6.1.0, the first two frozen (history not re-read: the public RPC limits log ranges); roles at block 40261734: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x5003…207a (owner a 2-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://plasmascan.to/address/0x6f1Cd5f317a7228269EaB2b496313862de712CCb#readContract", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0194", "title": "Across SP1Helios on Avalanche C-Chain (43114), block 103068468: verifier() returns gateway 0xA759…1E91 (not in Succinct's deployment files; same bytecode as Succinct's gateway on BNB Chain), whose routes(0x4388a21c) returns 0x1059…0362, bytecode identical to Succinct's SP1 v6.1.0 Groth16 verifier; gateway logs (Routescan getLogs): only that route was ever added; roles at block 103072461: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0xFE9D…a658 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://repo.sourcify.dev/43114/0x196767568F848fF7607145A7C1f3CDE44bb4Ce98", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0195", "title": "Across SP1Helios on Tron, block 88852931: verifier() returns TUsGvWXwp8fhFfJD2Qj3qGUWUFqH4sjm84, the SP1AutoVerifier that Across lists in its deployed addresses (no-op, accepts any proof); roles at block 88854244: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the SpokePool TTbCVPfUZmPhrB9sYC8GKgGBQQEdZovkmS (ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by TYZ5ekizCPH4QdsnMfqQUFXBLtsuTuUKjJ", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://tronscan.org/#/contract/TBQff32XdcRpknUY6iJVz2GkQe4aeB9eSm/code", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0196", "title": "LayerZero AxelarDVNAdapter: a DVN that carries the message through Axelar's gateway (a CCIPDVNAdapter sits beside it)", "publisher": "LayerZero Labs (GitHub)", "date": "2026-02-27", "url": "https://github.com/LayerZero-Labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/evm/messagelib/contracts/uln/dvn/adapters/axelar/AxelarDVNAdapter.sol#L16-L32", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0197", "title": "CCIP 1.6 OffRamp._afterOCR3ConfigSet: the commit plugin's configuration is refused unless signature verification is on", "publisher": "Chainlink (GitHub)", "date": "2025-03-14", "url": "https://github.com/smartcontractkit/ccip/blob/171f9f0cf249765116e3131b61f5b4157566f25f/contracts/src/v0.8/ccip/offRamp/OffRamp.sol#L882-L890", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0198", "title": "Arbitrum RollupUserLogic.confirmAssertion: an assertion is confirmed only after confirmPeriodBlocks and, if challenged, only as the winner of the challenge", "publisher": "Offchain Labs (nitro-contracts, GitHub)", "date": "2026-12-03", "url": "https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/rollup/RollupUserLogic.sol#L75-L128", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0199", "title": "Altair light-client sync protocol: an update is accepted only if the sync committee's aggregate BLS signature verifies (bls.FastAggregateVerify)", "publisher": "Ethereum (consensus-specs, GitHub)", "date": "2026-10-23", "url": "https://github.com/ethereum/consensus-specs/blob/065bcd5c6ad96186cd2c0ac1c435f620a0b25373/specs/altair/light-client/sync-protocol.md#L470-L488", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0200", "title": "Bridge: deposits go to an off-chain ECDSA wallet that sweeps them on Bitcoin — tbtc-v2 solidity/contracts/bridge/Bridge.sol L40-L56 (commit 4a06aa2)", "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)", "date": "2026-12-01", "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/bridge/Bridge.sol#L40-L56", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0201", "title": "Fraud.submitFraudChallenge: the only check of a wallet's ECDSA signature on Ethereum — tbtc-v2 bridge/Fraud.sol L134-L160 (commit 4a06aa2)", "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)", "date": "2026-12-01", "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/bridge/Fraud.sol#L134-L160", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0202", "title": "Bridge2.checkValidatorSignatures: signers recovered and summed to more than two-thirds of the set's power — Bridge2.sol L418-L457 (commit d7e66aa)", "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)", "date": "2023-11-28", "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L418-L457", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0203", "title": "recoverSigner: ecrecover over an EIP-712 style digest — Signature.sol L40-L50 (commit d7e66aa)", "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)", "date": "2023-11-28", "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Signature.sol#L40-L50", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0204", "title": "Bridge2: cold-set setters for the dispute period, withdrawal invalidation, block duration and locker threshold, with no lower bound — Bridge2.sol L659-L730 (commit d7e66aa)", "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)", "date": "2023-11-28", "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L659-L730", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0208", "title": "What is the role of the Avalanche Bridge Nodes?", "publisher": "Avalanche Support (Ava Labs)", "date": "2025-10-14", "url": "https://support.avax.network/en/articles/5462271-what-is-the-role-of-the-avalanche-bridge-nodes", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0209", "title": "MainchainGatewayV3._submitWithdrawal (legacy Ronin Bridge): bridge operators' ECDSA signatures summed to a minimum vote weight — src/mainchain/MainchainGatewayV3.sol L245-L312 (commit a305964)", "publisher": "Ronin (ronin-chain/bridge-contract, GitHub)", "date": "2025-06-18", "url": "https://github.com/ronin-chain/bridge-contract/blob/a305964635dfeadc67861cc941268ff178a5ca45/src/mainchain/MainchainGatewayV3.sol#L245-L312", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0210", "title": "OmniBridge._finTransfer: ECDSA.recover must return nearBridgeDerivedAddress — evm/src/omni-bridge/contracts/OmniBridge.sol L304-L338 (commit e75be77)", "publisher": "NEAR (Near-One/omni-bridge, GitHub)", "date": "2026-12-07", "url": "https://github.com/Near-One/omni-bridge/blob/e75be77e9721eca1ecd9ea05d5965d1a85a22f0f/evm/src/omni-bridge/contracts/OmniBridge.sol#L304-L338", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0211", "title": "How Omni Bridge works", "publisher": "NEAR documentation", "date": "", "url": "https://docs.near.org/chain-abstraction/omnibridge/how-it-works", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0212", "title": "BitcoinTx.extractPubKeyHash: wallet outputs must be P2PKH or P2WPKH — tbtc-v2 bridge/BitcoinTx.sol L330-L381 (commit 4a06aa2)", "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)", "date": "2026-12-01", "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/bridge/BitcoinTx.sol#L330-L381", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0213", "title": "Wallets.registerNewWallet: the ECDSA Wallet Registry passes the new wallet's full public key (X, Y) to the Bridge — tbtc-v2 bridge/Wallets.sol L197-L225 (commit 4a06aa2)", "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)", "date": "2026-12-01", "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/bridge/Wallets.sol#L197-L225", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0214", "title": "RFC 2: wallet key generation with tss-lib among members drawn from a sortition pool — tbtc-v2 docs/rfc/rfc-2.adoc L9-L18 (commit 4a06aa2)", "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)", "date": "2026-12-01", "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/docs/rfc/rfc-2.adoc#L9-L18", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0215", "title": "TBTCOptimisticMinting: optimistic minting delay of 3 hours by default — tbtc-v2 vault/TBTCOptimisticMinting.sol L70-L76 (commit 4a06aa2)", "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)", "date": "2026-12-01", "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/vault/TBTCOptimisticMinting.sol#L70-L76", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0216", "title": "TBTCOptimisticMinting.cancelOptimisticMint: guardians cancel an optimistic mint — tbtc-v2 vault/TBTCOptimisticMinting.sol L380-L385 (commit 4a06aa2)", "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)", "date": "2026-12-01", "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/vault/TBTCOptimisticMinting.sol#L380-L385", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0217", "title": "Bridge2: withdrawals finalized by a finalizer only after the dispute period, in time and in blocks — Bridge2.sol L338-L416 (commit d7e66aa)", "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)", "date": "2023-11-28", "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L338-L416", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0218", "title": "Bridge2.voteEmergencyLock: the bridge pauses once lockerThreshold lockers have voted — Bridge2.sol L746-L753 (commit d7e66aa)", "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)", "date": "2023-11-28", "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L746-L753", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0219", "title": "Bridge2.emergencyUnlock: while paused, the cold set installs a new validator set at once — Bridge2.sol L773-L796 (commit d7e66aa)", "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)", "date": "2023-11-28", "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L773-L796", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0222", "title": "How is the Avalanche Bridge secured?", "publisher": "Avalanche Support (Ava Labs)", "date": "", "url": "https://support.avax.network/en/articles/6449794-how-is-the-avalanche-bridge-secured", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0223", "title": "BTC.b Technical Transition to Lombard's Architecture", "publisher": "Avalanche", "date": "2025-10-30", "url": "https://www.avalanche.com/about/blog/btc-b-technical-transition-to-lombards-architecture", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0224", "title": "The Ronin Bridge CCIP migration has begun!", "publisher": "Ronin", "date": "2025-04-11", "url": "https://blog.roninchain.com/p/the-ronin-bridge-ccip-migration", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0225", "title": "The Ronin Bridge <> Chainlink CCIP migration is complete!", "publisher": "Ronin", "date": "2025-04-25", "url": "https://blog.roninchain.com/p/the-ronin-bridge-chainlink-ccip-migration", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0228", "title": "Omni Bridge Solana program: secp256k1_recover must return the NEAR-derived public key — solana/programs/bridge_token_factory/src/state/message/mod.rs L24-L47 (commit e75be77)", "publisher": "NEAR (Near-One/omni-bridge, GitHub)", "date": "2026-12-07", "url": "https://github.com/Near-One/omni-bridge/blob/e75be77e9721eca1ecd9ea05d5965d1a85a22f0f/solana/programs/bridge_token_factory/src/state/message/mod.rs#L24-L47", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0229", "title": "OmniBridge: DEFAULT_ADMIN_ROLE sets nearBridgeDerivedAddress and authorises upgrades — evm/src/omni-bridge/contracts/OmniBridge.sol L593-L621 (commit e75be77)", "publisher": "NEAR (Near-One/omni-bridge, GitHub)", "date": "2026-12-07", "url": "https://github.com/Near-One/omni-bridge/blob/e75be77e9721eca1ecd9ea05d5965d1a85a22f0f/evm/src/omni-bridge/contracts/OmniBridge.sol#L593-L621", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0230", "title": "CCIP lane Ronin to Ethereum, read by eth_call at Ethereum block 26629786: Router 1.2.0 0x8022…6f7D getOffRamps() lists, for Ronin (selector 6916147374840168594), EVM2EVMOffRamp 1.5.0 0x9a3E…528D, whose CommitStore is CommitStore 1.5.0 0xE416…70a6, and OffRamp 2.0.0 0x4084…17c3, whose source config for Ronin is enabled with default CCV VersionedVerifierResolver 2.0.0 0x2CaA…C03b and no lane-mandated CCV; the resolver's inbound implementation is CommitteeVerifier 2.0.0 0x7BcE…1B7F, getSignatureConfig(Ronin) 15 signers, threshold 9; both off-ramps name ARMProxy 1.0.0 0x411d…5e81, whose getARM() is RMN 2.1.0 0x0B04…0602", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout", "date": "2026-12-14", "url": "https://eth.blockscout.com/address/0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0231", "title": "CCIP lane Ronin to Ethereum, Ronin block 64884002: Router 1.2.0 0x4652…Af99 getOnRamp(Ethereum) returns OnRamp 2.0.0 0xe01d…c5cb (message number 4179); the EVM2EVMOnRamp 1.5.0 0x02b6…9F1b expects sequence 144819 next, which is what CommitStore 1.5.0 0xE416…70a6 on Ethereum expects next (block 26627304)", "publisher": "block-explorer read (eth_call)", "date": "2026-12-14", "url": "https://app.roninchain.com/address/0x46527571D5D1B68eE7Eb60B18A32e6C60DcEAf99", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0232", "title": "CCIP 2.0 OffRamp.execute: RMN is consulted only through isCursed, then the source chain must be enabled — chains/evm/contracts/offRamp/OffRamp.sol L196-L204 (commit f560834)", "publisher": "Chainlink (GitHub)", "date": "2026-11-12", "url": "https://github.com/smartcontractkit/chainlink-ccip/blob/f560834e0bb4ca24428d637b0f98e76f26443008/chains/evm/contracts/offRamp/OffRamp.sol#L196-L204", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0233", "title": "CCIP 1.5 OCR2Base.transmit: f+1 signatures, each recovered with ecrecover, from unique registered signers — contracts/src/v0.8/ccip/ocr/OCR2Base.sol L228-L267 (commit 171f9f0)", "publisher": "Chainlink (smartcontractkit/ccip, GitHub)", "date": "2025-03-14", "url": "https://github.com/smartcontractkit/ccip/blob/171f9f0cf249765116e3131b61f5b4157566f25f/contracts/src/v0.8/ccip/ocr/OCR2Base.sol#L228-L267", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0234", "title": "CCIP 1.5 CommitStore.verify: a root counts only if the RMN has blessed it — contracts/src/v0.8/ccip/CommitStore.sol L183-L194 (commit 171f9f0)", "publisher": "Chainlink (smartcontractkit/ccip, GitHub)", "date": "2025-03-14", "url": "https://github.com/smartcontractkit/ccip/blob/171f9f0cf249765116e3131b61f5b4157566f25f/contracts/src/v0.8/ccip/CommitStore.sol#L183-L194", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0250", "title": "07-tendermint update.go: verifyHeader calls the CometBFT light verifier (light.Verify) with the client's trust level", "publisher": "IBC (lfdt-ibc/ibc-go, GitHub)", "date": "2026-12-10", "url": "https://github.com/lfdt-ibc/ibc-go/blob/465b4970efc15c3e6f4df4b030b4fa1d2224608b/modules/light-clients/07-tendermint/update.go#L109-L118", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0251", "title": "Post-quantum keys: IBC considerations", "publisher": "Cosmos SDK documentation", "date": "", "url": "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys#ibc-considerations", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0252", "title": "SP1ICS07Tendermint.sol: _verifySP1Proof calls the fixed SP1 verifier", "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)", "date": "", "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/ibc-solidity/contracts/light-clients/sp1-ics07/SP1ICS07Tendermint.sol#L522-L524", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0253", "title": "IBC Eureka contract addresses (Ethereum mainnet): security councils, ICS26 router, ICS20 transfer, light clients", "publisher": "Cosmos documentation (Skip Go)", "date": "", "url": "https://docs.cosmos.network/skip-go/eureka/contract-addresses", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0254", "title": "On-chain read by eth_call (Ethereum, block 26629710): VERIFIER() on the cosmoshub-0 light client 0xeA6F72650da80093A1012606Cc7328f5474ed378 returns 0x397A5f7f3dBd538f23DE225B51f532c34448dA9B (the same on ledger-mainnet-1 0xc9e8…76Ca and client-4 0x1Ba9…d76E)", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout (verified SP1ICS07Tendermint)", "date": "", "url": "https://eth.blockscout.com/address/0xeA6F72650da80093A1012606Cc7328f5474ed378", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0255", "title": "On-chain read by eth_call (Ethereum, block 26629769; event logs since deployment from Blockscout): the SP1 Groth16 gateway has added five routes (v3, v4-rc3, v5, v6.0, v6.1.0 Groth16) and frozen four; routes(0x4388a21c) returns the v6.1.0 Groth16 verifier 0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2, not frozen", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout; event logs from Blockscout's API", "date": "", "url": "https://eth.blockscout.com/address/0x397A5f7f3dBd538f23DE225B51f532c34448dA9B", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0257", "title": "SP1VerifierGateway.sol: routes proofs by their first 4 bytes; only the owner adds or freezes a route", "publisher": "Succinct (sp1-contracts, GitHub)", "date": "", "url": "https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/src/SP1VerifierGateway.sol#L19-L67", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0258", "title": "attestations signature.go: verifySignatures recovers secp256k1 ECDSA signers and requires a quorum of known attestors", "publisher": "IBC (lfdt-ibc/ibc-go, GitHub)", "date": "2026-12-10", "url": "https://github.com/lfdt-ibc/ibc-go/blob/465b4970efc15c3e6f4df4b030b4fa1d2224608b/modules/light-clients/attestations/signature.go#L43-L92", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0259", "title": "Attestations light client README: experimental, a fixed set of ECDSA attestors", "publisher": "IBC (lfdt-ibc/ibc-go, GitHub)", "date": "2026-12-10", "url": "https://github.com/lfdt-ibc/ibc-go/blob/465b4970efc15c3e6f4df4b030b4fa1d2224608b/modules/light-clients/attestations/README.md#L1-L30", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0260", "title": "UPGRADEABILITY.md: ICS26Router and ICS20Transfer are UUPS proxies upgraded by admins", "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)", "date": "", "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/UPGRADEABILITY.md#L7-L14", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0261", "title": "MessageVerification.sol: L1 proves an L2 message's inclusion in a settled batch root", "publisher": "Matter Labs (era-contracts, GitHub)", "date": "2026-12-09", "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/common/MessageVerification.sol#L17-L128", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0262", "title": "MultisigCommitter.sol: batch commits optionally locked behind extra validator signatures", "publisher": "Matter Labs (era-contracts, GitHub)", "date": "2026-12-09", "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/state-transition/validators/MultisigCommitter.sol#L22-L31", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0263", "title": "MultisigCommitter.sol: _checkSignatures requires a threshold of authorised signers (SignatureChecker: ECDSA or ERC-1271)", "publisher": "Matter Labs (era-contracts, GitHub)", "date": "2026-12-09", "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/state-transition/validators/MultisigCommitter.sol#L219-L261", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0264", "title": "Ecosystem deployment: a ProxyAdmin owned by Governance administers the bridge proxies (L1Nullifier, L1AssetRouter, L1NativeTokenVault, L1InteropHandler)", "publisher": "Matter Labs (era-contracts docs, GitHub)", "date": "2026-12-09", "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/docs/ecosystem-deployment.md#L66-L75", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0265", "title": "AssetRouterBase.sol: the owner pauses and unpauses the asset router", "publisher": "Matter Labs (era-contracts, GitHub)", "date": "2026-12-09", "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/bridge/asset-router/AssetRouterBase.sol#L377-L385", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0266", "title": "L1Nullifier.sol: the owner pauses and unpauses withdrawal finalisation", "publisher": "Matter Labs (era-contracts, GitHub)", "date": "2026-12-09", "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/bridge/L1Nullifier.sol#L254-L262", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0267", "title": "Ecosystem upgrade, roles: ProtocolUpgradeHandler owns the core proxies and the ProxyAdmin on the public ecosystems", "publisher": "Matter Labs (era-contracts docs, GitHub)", "date": "2026-12-09", "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/docs/ecosystem-upgrade.md#L45-L51", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0268", "title": "Ecosystem upgrade: ProtocolUpgradeHandler proposals approved by the Security Council and Guardians, or the emergency upgrade board", "publisher": "Matter Labs (era-contracts docs, GitHub)", "date": "2026-12-09", "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/docs/ecosystem-upgrade.md#L234-L241", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0269", "title": "deployments/1.json: Succinct's Ethereum mainnet SP1 verifier gateways and verifiers", "publisher": "Succinct (sp1-contracts, GitHub)", "date": "", "url": "https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/deployments/1.json#L1-L22", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0270", "title": "AgglayerBridge.sol: _verifyLeaf checks that the global exit root exists and verifies the claim's Merkle proofs", "publisher": "Agglayer (agglayer-contracts, GitHub)", "date": "2026-03-09", "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/contracts/AgglayerBridge.sol#L898-L955", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0271", "title": "AgglayerManager.sol: emergency state, by the emergency council at any time or by anyone after the halt timeout; lifted by the stop-emergency role", "publisher": "Agglayer (agglayer-contracts, GitHub)", "date": "2026-03-09", "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/contracts/AgglayerManager.sol#L1429-L1464", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0272", "title": "AgglayerBridge.sol: only the rollup manager activates or deactivates the bridge's emergency state", "publisher": "Agglayer (agglayer-contracts, GitHub)", "date": "2026-03-09", "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/contracts/AgglayerBridge.sol#L838-L852", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0273", "title": "AgglayerTimelock.sol: a TimelockController whose delay is zero while the system is in emergency state", "publisher": "Agglayer (agglayer-contracts, GitHub)", "date": "2026-03-09", "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/contracts/AgglayerTimelock.sol#L8-L50", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0274", "title": "On-chain read by eth_call and eth_getStorageAt (Ethereum, block 26629773): the AgglayerBridge proxy 0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe has ProxyAdmin 0x0f99738b2fc14d77308337f3e2596b63ae7bcc4a (its EIP-1967 admin slot), whose owner() is the timelock 0xEf1462451C30Ea7aD8555386226059Fe837CA4EF", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout", "date": "", "url": "https://eth.blockscout.com/address/0x0f99738b2fc14d77308337f3e2596b63ae7bcc4a", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0275", "title": "On-chain read by eth_call (Ethereum, block 26629773): getMinDelay() on the timelock 0xEf14…A4EF returns 259200 seconds (3 days); isEmergencyState() on the rollup manager the timelock names (polygonZkEVM(), 0x5132…7aB2) is false", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout", "date": "", "url": "https://eth.blockscout.com/address/0xEf1462451C30Ea7aD8555386226059Fe837CA4EF", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0276", "title": "Agglayer mainnet contracts: AgglayerManager, AgglayerBridge, AgglayerGER, AgglayerGateway, AgglayerTimelock", "publisher": "Agglayer (agglayer-contracts docs, GitHub)", "date": "2026-03-09", "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/docs/contracts/src/README.md#L7-L17", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0277", "title": "L1ScrollMessenger.sol: relayMessageWithProof requires a finalised batch and a Merkle proof against its withdraw root", "publisher": "Scroll (scroll-contracts, GitHub)", "date": "2026-11-13", "url": "https://github.com/scroll-tech/scroll-contracts/blob/34e1e8035169b8cd8870881a9faadd349e87428d/src/L1/L1ScrollMessenger.sol#L176-L200", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0278", "title": "ScrollMessengerBase.sol: setPause, owner only", "publisher": "Scroll (scroll-contracts, GitHub)", "date": "2026-11-13", "url": "https://github.com/scroll-tech/scroll-contracts/blob/34e1e8035169b8cd8870881a9faadd349e87428d/src/libraries/ScrollMessengerBase.sol#L108-L117", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0279", "title": "Scroll upgrades: an L1 multisig and timelock initiate and execute upgrades after a two-week timelock", "publisher": "Scroll documentation (GitHub)", "date": "", "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/overview/scroll-upgrades.mdx#L12-L19", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0280", "title": "Euclid upgrade: control transferred to the Security Council, 12 members, a 9/12 multisig", "publisher": "Scroll documentation (GitHub)", "date": "", "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/overview/scroll-upgrades/euclid-upgrade.mdx#L72", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0281", "title": "L1MessageService.sol: _claimMessageWithProof requires an anchored L2 Merkle root, applies the rate limit and verifies the message's Merkle proof", "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)", "date": "2026-12-14", "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/messaging/l1/L1MessageService.sol#L102-L137", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0282", "title": "LinethRollupBase.sol: finalizeBlocks verifies the proof, and finalisation anchors the L2 message Merkle roots", "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)", "date": "2026-12-14", "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/rollup/LinethRollupBase.sol#L359-L487", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0283", "title": "RateLimiter.sol: _addUsedAmount reverts once a period's withdrawals exceed the limit", "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)", "date": "2026-12-14", "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/security/limiting/RateLimiter.sol#L60-L74", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0284", "title": "IPauseManager.sol: pause by type, by the type's pause role after a cooldown, or by the Security Council without limits; only the Security Council lifts its own pauses", "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)", "date": "2026-12-14", "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/security/pausing/interfaces/IPauseManager.sol#L143-L161", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0285", "title": "Linea Security Council Charter: multisig signers schedule and execute upgrades through a TimelockController, for the rollup, message service and token bridge contracts", "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)", "date": "2026-12-14", "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/docs/security-council-charter.md#L5-L31", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0286", "title": "Lineth README: the Lineth stack powers Linea Mainnet, powered by Consensys and the Linea Consortium", "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)", "date": "2026-12-14", "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/README.md#L16-L22", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0287", "title": "CometBFT v0.40.1 light/verifier.go: VerifyNonAdjacent requires trustLevel of the trusted validators and more than 2/3 of the new validators", "publisher": "CometBFT (GitHub)", "date": "", "url": "https://github.com/cometbft/cometbft/blob/22a34944f1b94d090d8a485433716cea8029a596/light/verifier.go#L16-L74", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0288", "title": "On-chain read (Cosmos Hub, height 34323287): IBC client 08-wasm-1369 is an Ethereum sync-committee light client (sync_committee_size 512, min_sync_committee_participants 171, not frozen); Ethereum's ICS26 router returns it as the counterparty of cosmoshub-0 (getCounterparty, Ethereum block 26627307)", "publisher": "Cosmos Hub (IBC client state, public REST)", "date": "", "url": "https://cosmos-rest.publicnode.com/ibc/core/client/v1/client_states/08-wasm-1369", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0289", "title": "Ethereum light client verify.rs: validate_light_client_update requires min_sync_committee_participants, then fast_aggregate_verify of the sync committee's BLS signature", "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)", "date": "", "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/packages/ethereum/light-client/src/verify.rs#L166-L382", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0290", "title": "Ethereum light client README: \"under heavy development, and is not ready for use\"", "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)", "date": "", "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/packages/ethereum/light-client/README.md#L1-L7", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0291", "title": "On-chain read by eth_getCode and eth_call (Ethereum, block 26629710): the three listed SP1ICS07Tendermint light clients have the same code hash and return the same four program keys and VERIFIER, which their runtime code holds as immutables", "publisher": "Read by eth_getCode and eth_call on PublicNode's Ethereum RPC; address page on Blockscout (verified SP1ICS07Tendermint)", "date": "", "url": "https://eth.blockscout.com/address/0xeA6F72650da80093A1012606Cc7328f5474ed378", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0292", "title": "On-chain read by eth_call (Ethereum, block 26629774; role logs since deployment from Blockscout): the ICS26 router's AccessManager 0x3fa3…77Ec gives migrateClient and upgradeToAndCall to its admin role, held only by TimelockController 0xb399…b614 (getMinDelay 259200 s); its proposer and executor is the Eureka Security Council Safe 0x7B96…559a (4 of 7)", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout; event logs from Blockscout's API", "date": "", "url": "https://eth.blockscout.com/address/0x3fa3f45acE1645614c80679AeEcE0A82A93c77Ec", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0293", "title": "On-chain read by eth_call (Ethereum, block 26629786): ZKsync Era's diamond 0x3240…0324 has one active validator, validator timelock 0x2e51…b776 (ValidatorStatusUpdate logs from block 0 on Blockscout; isValidator true; also the chain type manager's validatorTimelockPostV29); its implementation 0x26c4…69f2 is ValidatorTimelock (Blockscout's verified name), not MultisigCommitter", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout; event logs and contract name from Blockscout's API", "date": "", "url": "https://eth.blockscout.com/address/0x2e5110cF18678Ec99818bFAa849B8C881744b776", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0294", "title": "ICS02ClientUpgradeable.sol: addClient and migrateClient are restricted (access manager); migrateClient points a client id to another light-client contract", "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)", "date": "", "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/ibc-solidity/contracts/utils/ICS02ClientUpgradeable.sol#L177-L192", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0295", "title": "LinethRollupBase.sol: _CONTRACT_VERSION = \"8.0\"", "publisher": "Lineth (LFDT-Lineth/lineth-monorepo, GitHub)", "date": "", "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/rollup/LinethRollupBase.sol#L62", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0296", "title": "On-chain read by eth_call and eth_getStorageAt (Ethereum, block 26629771): CONTRACT_VERSION() on the LineaRollup proxy 0xd19d4B5d358258f05D7B411E21A1460D11B0876F returns \"8.0\" (implementation 0x052b73d934e9412045bf731574463fd026d74645)", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout", "date": "", "url": "https://eth.blockscout.com/address/0xd19d4B5d358258f05D7B411E21A1460D11B0876F", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0300", "title": "SP1 v6.1.0 PlonkVerifier: the final KZG pairing check through precompile 0x08 (EC_PAIR, L171), the BN254 pairing", "publisher": "Succinct (sp1-contracts, GitHub)", "date": "2026-04-28", "url": "https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/src/v6.1.0/PlonkVerifier.sol#L894-L907", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0301", "title": "Across SP1Helios.updateHeliosProgramVkey: the VKEY_UPDATER_ROLE holder replaces the program key that update proofs are checked against", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/sp1-helios/SP1Helios.sol#L251-L261", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0302", "title": "Across SpokePool.executeExternalCall: the admin can call any contract, such as the light client's admin functions", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/SpokePool.sol#L408-L425", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0303", "title": "Across HubPool on Ethereum, read by eth_call at block 26629783: crossChainContracts(chainId) gives Universal adapters (SP1-Helios) for BNB Chain, Monad, HyperEVM, Tempo, Robinhood Chain, Arc, Plasma, Avalanche and Tron; OP Stack, Arbitrum, ZKsync, Linea and Scroll adapters for the rollups; Polygon_Adapter for Polygon; Solana_Adapter for Solana (adapter names from Across's deployed-addresses.json)", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout", "date": "2026-12-14", "url": "https://eth.blockscout.com/address/0xc186fA914353c44b2E33eBE05f21846F1048bEda", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0304", "title": "Across Solana_Adapter: the HubPool's messages to Solana are sent through Circle's CCTP V2", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/chain-adapters/Solana_Adapter.sol#L12-L44", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0305", "title": "Across Polygon_SpokePool: the HubPool's messages arrive through FxChild, Polygon PoS state sync", "publisher": "Across (across-protocol/contracts, GitHub)", "date": "2026-11-17", "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/Polygon_SpokePool.sol#L14-L44", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0306", "title": "Wormhole Setters.expireGuardianSet: an old Guardian set expires 86,400 seconds after a Guardian set upgrade (called from Governance.sol L105)", "publisher": "Wormhole Foundation (GitHub)", "date": "2026-12-07", "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/ethereum/contracts/Setters.sol#L13-L15", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0307", "title": "Wormhole core contract on Ethereum 0x98f3…288B, read by eth_call at block 26629771: getCurrentGuardianSetIndex() returns 7 (19 Guardians); getGuardianSet(6) has 19 keys and expirationTime 1782550043 (27 Jun 2026)", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout", "date": "2026-12-14", "url": "https://eth.blockscout.com/address/0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0308", "title": "Starknet docs, L1-L2 messaging: an L2-to-L1 message is stored in the Starknet Core Contract once the state update that includes it is proven, then consumed with consumeMessageFromL2", "publisher": "Starknet (starknet-io/starknet-docs, GitHub)", "date": "2026-11-26", "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/messaging.mdx#L45-L59", "kind": "official", "accessed": "2026-12-14"},
-  {"id": "BR-0309", "title": "Base TEEProverRegistry on Ethereum (proxy 0x1af2…A5aA), read by eth_call at block 26629786: version() 0.6.1; owner() 0x9855…46A1, a 3-of-6 Safe; manager() 0xd874…1b04, an externally owned account; MAX_AGE() 3600 s; gameType() 621; proxy admin 0x0475…059e, owned by the 2-of-2 Safe 0x7bB4…595c", "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout", "date": "2026-12-14", "url": "https://eth.blockscout.com/address/0x1af2A7E537DE2eE795DE5B8BfbB1Ad0DD513A5aA", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0310", "title": "Base TEEProverRegistry: setProposer and setGameType are onlyOwner and take effect at once", "publisher": "Base (GitHub)", "date": "2026-12-11", "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/tee/TEEProverRegistry.sol#L114-L129", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0311", "title": "Base AggregateVerifier: TEE_VERIFIER, TEE_IMAGE_HASH and ZK_VERIFIER are immutable, fixed when the game implementation is deployed", "publisher": "Base (GitHub)", "date": "2026-12-11", "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/AggregateVerifier.sol#L113-L121", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0312", "title": "SP1ICS07Tendermint.sol: the four program keys and VERIFIER are immutable, set only in the constructor", "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)", "date": "", "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/ibc-solidity/contracts/light-clients/sp1-ics07/SP1ICS07Tendermint.sol#L36-L85", "kind": "code", "accessed": "2026-12-14"},
-  {"id": "BR-0313", "title": "Starknet blockifier: the syscall table dispatching the secp256k1 and secp256r1 syscalls", "publisher": "StarkWare (starkware-libs/sequencer)", "date": "2026-06-15", "url": "https://github.com/starkware-libs/sequencer/blob/a45b17f41c0a7a64e4c6417bc1c83cc61650f782/crates/blockifier/src/execution/syscalls/vm_syscall_utils.rs#L603-L632", "kind": "code", "accessed": "2026-12-17"}
+  {
+    "id": "BR-0001",
+    "title": "BN254 security warning",
+    "publisher": "Ethereum Foundation",
+    "date": "2026-12-06",
+    "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0002",
+    "title": "PQAI #2: cryptographic war mode",
+    "publisher": "Ethereum Foundation",
+    "date": "2026-12-08",
+    "url": "https://blog.ethereum.org/2026/12/08/pqai-2",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0003",
+    "title": "LayerZero accelerates quantum resistance for Zero and ATLAS to 5 Feb 2027",
+    "publisher": "PANews",
+    "date": "2026-12-05",
+    "url": "https://panews.io/articles/01a2453d-5eb3-741c-bc4a-beb48fa99a58",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0004",
+    "title": "Post-quantum upgrade schedule: LayerZero Zero and ATLAS, 2027",
+    "publisher": "Coin Gabbar",
+    "date": "2026-12-05",
+    "url": "https://www.coingabbar.com/en/post-quantum-upgrade-schedule-layerzero-zero-atlas-2027",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0005",
+    "title": "LayerZero blog (Aerie: aggregating post-quantum signatures)",
+    "publisher": "LayerZero Labs",
+    "date": "",
+    "url": "https://layerzero.network/blog",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0006",
+    "title": "Chainlink's Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats",
+    "publisher": "Chainlink",
+    "date": "2026-12-07",
+    "url": "https://chain.link/blog/post-quantum-security",
+    "kind": "official",
+    "accessed": "2026-12-10"
+  },
+  {
+    "id": "BR-0007",
+    "title": "Chainlink (LINK) post-quantum cryptography rollout in 2027",
+    "publisher": "BSC News",
+    "date": "2026-12-08",
+    "url": "https://bsc.news/news/chainlink-link-post-quantum-cryptography-2027",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0008",
+    "title": "The quantum gap is closing",
+    "publisher": "Circle",
+    "date": "2026-08-31",
+    "url": "https://www.circle.com/blog/the-quantum-gap-is-closing",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0009",
+    "title": "Which blockchains are preparing for the post-quantum era: Circle, Polygon, Solana and more",
+    "publisher": "crypto.news",
+    "date": "2026-12-03",
+    "url": "https://crypto.news/which-blockchains-are-preparing-for-the-post-quantum-era-circle-polygon-solana-and-more/",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0011",
+    "title": "Base post-quantum roadmap",
+    "publisher": "Base",
+    "date": "2026-12-04",
+    "url": "https://www.base.org/blog/post-quantum-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0012",
+    "title": "Polygon post-quantum readiness",
+    "publisher": "Polygon",
+    "date": "2026-12-03",
+    "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0013",
+    "title": "Offchain Labs forms post-quantum working group for Arbitrum",
+    "publisher": "TokenPost",
+    "date": "2026-12-05",
+    "url": "https://www.tokenpost.com/news/technology/69191",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0014",
+    "title": "Eli Ben-Sasson on a hash-based, quantum-ready Starknet L1 (on X)",
+    "publisher": "Eli Ben-Sasson (@EliBenSasson), StarkWare",
+    "date": "2026-12-03",
+    "url": "https://x.com/EliBenSasson/status/2128529650976473282",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0015",
+    "title": "Updates to Wormhole's supported networks",
+    "publisher": "Wormhole",
+    "date": "2026-11-04",
+    "url": "https://wormhole.com/blog/updates-to-wormholes-supported-networks",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0016",
+    "title": "Can a quantum-safe blockchain still depend on a vulnerable bridge?",
+    "publisher": "crypto.news",
+    "date": "2026-12",
+    "url": "https://crypto.news/can-a-quantum-safe-blockchain-still-depend-on-a-vulnerable-bridge/",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0017",
+    "title": "Axelar proposes ending integrations with 23 networks",
+    "publisher": "TokenPost",
+    "date": "2026-12",
+    "url": "https://www.tokenpost.com/news/technology/69727",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "BR-0018",
+    "title": "VAAs",
+    "publisher": "Wormhole documentation",
+    "date": "",
+    "url": "https://wormhole.com/docs/protocol/infrastructure/vaas/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "BR-0019",
+    "title": "Threshold Signature Scheme (TSS) — thornode docs/bifrost/tss.md (commit 55ac22c7)",
+    "publisher": "THORChain (GitLab)",
+    "date": "2026-10-29",
+    "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/docs/bifrost/tss.md",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0020",
+    "title": "Chain.GetSigningAlgo and PubKeySet.GetAddress — thornode common/chain.go L209-217, common/pubkey.go L533-570 (commit 55ac22c7)",
+    "publisher": "THORChain (GitLab)",
+    "date": "2026-10-29",
+    "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/common/chain.go#L209-217",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0021",
+    "title": "Validator updates as Ed25519 — thornode x/thorchain/manager_validator_current.go L620 and L669, x/thorchain/genesis.go L198 (commit 55ac22c7)",
+    "publisher": "THORChain (GitLab)",
+    "date": "2026-10-29",
+    "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/x/thorchain/manager_validator_current.go#L620",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0022",
+    "title": "Technical FAQ: cryptographic algorithms — thornode docs/technical-faq.md L81-83 (commit 55ac22c7)",
+    "publisher": "THORChain (GitLab)",
+    "date": "2026-10-29",
+    "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/docs/technical-faq.md",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0023",
+    "title": "thornode go.mod L117: gitlab.com/thorchain/tss/tss-lib-private.git/v3 v3.0.0-rc6 (commit 55ac22c7)",
+    "publisher": "THORChain (GitLab)",
+    "date": "2026-10-29",
+    "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/go.mod#L117",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0024",
+    "title": "!5447 feat(app): upgrade to Cosmos SDK v0.55.1 and CometBFT v0.40.0 for native ML-DSA-65 (MR 4/7, open)",
+    "publisher": "THORChain thornode (GitLab merge request, Son of Odin)",
+    "date": "2026-12-03",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5447",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0025",
+    "title": "!5448 feat(thorchain): ML-DSA-65 validator updates and in-place consensus key rotation with PoP (MR 5/7, open)",
+    "publisher": "THORChain thornode (GitLab merge request, Son of Odin)",
+    "date": "2026-12-03",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5448",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0026",
+    "title": "!5449 feat(app,thorchain): opt-in ML-DSA-65 accounts and atomic PQ migration for RUNE, bonds, LPs, and THORNames (MR 6/7, open)",
+    "publisher": "THORChain thornode (GitLab merge request, Son of Odin)",
+    "date": "2026-12-03",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0027",
+    "title": "!5451 feat(ebifrost,bifrost,wasm): ABCI++ PQ vote-extension quorums, TLS 1.3/mTLS wire auth, and CosmWasm ML-DSA-65 host crypto (MR 7/7, open)",
+    "publisher": "THORChain thornode (GitLab merge request, Son of Odin)",
+    "date": "2026-12-03",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5451",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0028",
+    "title": "MsgTssPool with poolPubKeyFrost — thornode x/thorchain/types/msg_tss_pool.go L72-121 (commit 55ac22c7)",
+    "publisher": "THORChain (GitLab)",
+    "date": "2026-10-29",
+    "url": "https://gitlab.com/thorchain/thornode/-/blob/55ac22c790925dbbfa3607d11da2b2d226c1ffee/x/thorchain/types/msg_tss_pool.go#L72",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0029",
+    "title": "!5443 feat(bifrost/p2p): upgrade go-libp2p to v0.52 and prefer TLS 1.3 (X25519MLKEM768) (MR 1/7, open); !5445 crypto-agile SigningAlgo, PubKeySet, Vault, and PubKeyManager (MR 3/7, open)",
+    "publisher": "THORChain thornode (GitLab merge requests, Son of Odin)",
+    "date": "2026-12-03",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5443",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0030",
+    "title": "Guardian signer for AWS KMS (node/pkg/guardiansigner/amazonkms.go)",
+    "publisher": "Wormhole Foundation (GitHub)",
+    "date": "",
+    "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/node/pkg/guardiansigner/amazonkms.go",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0031",
+    "title": "Guardian signer setup (docs/guardian_signer.md)",
+    "publisher": "Wormhole Foundation (GitHub)",
+    "date": "",
+    "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/docs/guardian_signer.md",
+    "kind": "code",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "BR-0100",
+    "title": "SHARP: S-two proves all but the recursion roots, which Stone proves; the last proof goes to the Solidity verifier",
+    "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
+    "date": "2026-11-26",
+    "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/sharp.mdx#L65-L77",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "BR-0101",
+    "title": "SHARP: the on-chain GpsStatementVerifier, upgradeable through Proxy and CallProxy contracts",
+    "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
+    "date": "2026-11-26",
+    "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/sharp.mdx#L89-L96",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "BR-0102",
+    "title": "StarknetTokenBridge (L1): a ProxySupportImpl contract with Roles",
+    "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)",
+    "date": "2026-03-23",
+    "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/StarknetTokenBridge.sol#L24-L31",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "BR-0103",
+    "title": "StarknetTokenBridge (L1): the security agent enables the withdrawal limit, only the security admin disables it",
+    "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)",
+    "date": "2026-03-23",
+    "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/StarknetTokenBridge.sol#L345-L359",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "BR-0104",
+    "title": "Token settings: withdrawalLimitApplied, a per-token flag (false unless set)",
+    "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)",
+    "date": "2026-03-23",
+    "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/StarknetTokenStorage.sol#L27",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "BR-0105",
+    "title": "WithdrawalLimit: default limit 5% per day",
+    "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)",
+    "date": "2026-03-23",
+    "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/WithdrawalLimit.sol#L12-L40",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "BR-0106",
+    "title": "SNIP-25: a 12-member Security Council holding a multisig key vets upgrades of core contracts",
+    "publisher": "Starknet (starknet-io/SNIPs, GitHub)",
+    "date": "2026-05-19",
+    "url": "https://github.com/starknet-io/SNIPs/blob/1789f44ea9eb1e4a3c9247a519d730a5ed8f17f0/SNIPS/snip-25.md#L22-L35",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "BR-0107",
+    "title": "The architecture advantage: Starknet's quantum-readiness roadmap (updated November 2026)",
+    "publisher": "StarkWare",
+    "date": "2026-06-30",
+    "url": "https://starkware.co/blog/the-architecture-advantage-starknets-quantum-readiness-roadmap/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "BR-0108",
+    "title": "Starknet docs: Security Council, a 12-member body with administrative control over core contracts on Starknet and Ethereum",
+    "publisher": "Starknet (starknet-docs, GitHub)",
+    "date": "",
+    "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/security-council.mdx#L5-L7",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "BR-0150",
+    "title": "LayerZero reference DVN: MultiSig.verifySignatures checks a quorum of 65-byte signatures with OpenZeppelin ECDSA.tryRecover",
+    "publisher": "LayerZero Labs (GitHub)",
+    "date": "2026-02-27",
+    "url": "https://github.com/LayerZero-Labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/evm/messagelib/contracts/uln/dvn/MultiSig.sol#L93-L112",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0151",
+    "title": "LayerZero ReceiveUlnBase: verifications recorded per calling DVN, then checked against the app's required and optional DVNs",
+    "publisher": "LayerZero Labs (GitHub)",
+    "date": "2026-02-27",
+    "url": "https://github.com/LayerZero-Labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/evm/messagelib/contracts/uln/ReceiveUlnBase.sol#L43-L127",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0152",
+    "title": "CCIP 1.6 (smartcontractkit/ccip, archived): MultiOCR3Base._transmit requires F+1 signatures and _verifySignatures recovers each with ecrecover",
+    "publisher": "Chainlink (GitHub)",
+    "date": "2025-03-14",
+    "url": "https://github.com/smartcontractkit/ccip/blob/171f9f0cf249765116e3131b61f5b4157566f25f/contracts/src/v0.8/ccip/ocr/MultiOCR3Base.sol#L229-L320",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0153",
+    "title": "CCIP 2.0: SignatureQuorumValidator._validateSignatures recovers a threshold of ordered, unique signers with ecrecover (v fixed at 27)",
+    "publisher": "Chainlink (GitHub)",
+    "date": "2026-11-12",
+    "url": "https://github.com/smartcontractkit/chainlink-ccip/blob/f560834e0bb4ca24428d637b0f98e76f26443008/chains/evm/contracts/ccvs/components/SignatureQuorumValidator.sol#L53-L100",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0154",
+    "title": "CCTP Attestable: _verifyAttestationSignatures requires signatureThreshold 65-byte signatures from enabled attesters, recovered with OpenZeppelin ECDSA.recover",
+    "publisher": "Circle (GitHub)",
+    "date": "2026-06-18",
+    "url": "https://github.com/circlefin/evm-cctp-contracts/blob/a92a2b4e7e6ef99bf0b05dca71780f5ec190e729/src/roles/Attestable.sol#L227-L276",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0155",
+    "title": "Base TEEVerifier.verify: OpenZeppelin ECDSA.tryRecover on the journal hash, allowlisted proposer, registered enclave signer, matching image hash",
+    "publisher": "Base (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/tee/TEEVerifier.sol#L57-L99",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0156",
+    "title": "Polygon PoS StakeManager.checkSignatures: each validator signature recovered with ECVerify.ecrecovery (ecrecover)",
+    "publisher": "Polygon (maticnetwork/contracts, GitHub)",
+    "date": "2024-03-01",
+    "url": "https://github.com/maticnetwork/contracts/blob/eef53596046eda70a53653a8e5ff79b1cbf0a4f9/contracts/staking/stakeManager/StakeManager.sol#L588-L662",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0157",
+    "title": "Base ZKVerifier.verify: forwards the proof to the SP1 verifier gateway (SP1_VERIFIER.verifyProof)",
+    "publisher": "Base (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/zk/ZKVerifier.sol#L29-L42",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0158",
+    "title": "Arbitrum AbsOutbox.recordOutputAsSpent: a withdrawal's Merkle proof must reach a send root posted by a confirmed assertion",
+    "publisher": "Offchain Labs (nitro-contracts, GitHub)",
+    "date": "2026-12-03",
+    "url": "https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/bridge/AbsOutbox.sol#L253-L263",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0159",
+    "title": "StarknetTokenBridge (L1) withdraw: succeeds only if the core contract holds a matching L2-to-L1 message (consumeMessageFromL2)",
+    "publisher": "Starknet (starknet-io/starkgate-contracts, GitHub)",
+    "date": "2026-03-23",
+    "url": "https://github.com/starknet-io/starkgate-contracts/blob/07e11c39119a10d5742735be5b1d51894ebf5311/src/solidity/StarknetTokenBridge.sol#L475-L508",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0160",
+    "title": "Wormhole core contract Messages.sol: verifyVMInternal accepts the current Guardian set, or an earlier one until it expires, rejects a VM below quorum; verifySignatures recovers each Guardian with ecrecover",
+    "publisher": "Wormhole Foundation (GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/ethereum/contracts/Messages.sol#L76-L141",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0161",
+    "title": "Axelar BaseWeightedMultisig._validateSignatures: signers recovered with ECDSA.recover (ecrecover), weights summed to the threshold",
+    "publisher": "Axelar (axelar-gmp-sdk-solidity, GitHub)",
+    "date": "2026-06-02",
+    "url": "https://github.com/axelarnetwork/axelar-gmp-sdk-solidity/blob/30196ca7cb9479fd5f79f0668523bd2a488093ed/contracts/governance/BaseWeightedMultisig.sol#L189-L229",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0162",
+    "title": "Hyperlane AbstractMultisigIsm.verify: a threshold of validator signatures recovered with OpenZeppelin ECDSA.recover, in validator order",
+    "publisher": "Hyperlane (hyperlane-monorepo, GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/40c2db375ed233c7dc15fee0d4461d94ea211618/solidity/contracts/isms/multisig/AbstractMultisigIsm.sol#L95-L123",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0163",
+    "title": "Across HubPool: proposeRootBundle opens a liveness window; executeRootBundle only after it",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/hub-pool/HubPool.sol#L560-L622",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0164",
+    "title": "Across SpokePool.executeRelayerRefundLeaf: checks a Merkle proof against the relayed root bundle",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/SpokePool.sol#L1276-L1315",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0165",
+    "title": "Across SP1Helios.update: callable only by STATE_UPDATER_ROLE; checks the update's proof with the verifier fixed at deployment",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/sp1-helios/SP1Helios.sol#L168-L193",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0166",
+    "title": "SP1 v6.1.0 Groth16Verifier: the pairing check through precompile 0x08 (PRECOMPILE_VERIFY, L29), the BN254 pairing",
+    "publisher": "Succinct (sp1-contracts, GitHub)",
+    "date": "2026-04-28",
+    "url": "https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/src/v6.1.0/Groth16Verifier.sol#L496-L506",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0167",
+    "title": "Across SpokePool._verifyDepositorSignature: OpenZeppelin SignatureChecker (ECDSA or ERC-1271); the comment says some L2s may not support ecrecover",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/SpokePool.sol#L1589-L1607",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0168",
+    "title": "deBridge SignatureVerifier.submit: oracles recovered with ecrecover; minimum, required and excess confirmations",
+    "publisher": "deBridge (debridge-contracts-v1, GitHub)",
+    "date": "2024-10-23",
+    "url": "https://github.com/debridge-finance/debridge-contracts-v1/blob/2e9f9c73438738310b5293cec4cffe25741e9b1f/contracts/transfers/SignatureVerifier.sol#L58-L114",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0169",
+    "title": "Across SpokePool: onlyAdmin guards _authorizeUpgrade, so the cross-domain admin can upgrade the spoke pool",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/SpokePool.sol#L296-L325",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0170",
+    "title": "CCTP Attestable: the attester manager, set by the owner, enables and disables attesters and sets the signature threshold",
+    "publisher": "Circle (GitHub)",
+    "date": "2026-06-18",
+    "url": "https://github.com/circlefin/evm-cctp-contracts/blob/a92a2b4e7e6ef99bf0b05dca71780f5ec190e729/src/roles/Attestable.sol#L77-L163",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0171",
+    "title": "CCIP RateLimiter._consume: a token bucket that is skipped unless rate limiting is enabled",
+    "publisher": "Chainlink (GitHub)",
+    "date": "2026-11-12",
+    "url": "https://github.com/smartcontractkit/chainlink-ccip/blob/f560834e0bb4ca24428d637b0f98e76f26443008/chains/evm/contracts/libraries/RateLimiter.sol#L37-L45",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0172",
+    "title": "Polygon PoS StakeManager._increaseRewardAndAssertConsensus: signed stake must reach two-thirds plus one of the total",
+    "publisher": "Polygon (maticnetwork/contracts, GitHub)",
+    "date": "2024-03-01",
+    "url": "https://github.com/maticnetwork/contracts/blob/eef53596046eda70a53653a8e5ff79b1cbf0a4f9/contracts/staking/stakeManager/StakeManager.sol#L885-L896",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0173",
+    "title": "Across SP1AutoVerifier: \"a no-op verifier that accepts any proof\"",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/sp1-helios/SP1AutoVerifier.sol#L6-L11",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0174",
+    "title": "Across Universal_SpokePool: executeMessage runs only calldata the HubPool stored on Ethereum, checked through the Helios light client; adminExecuteMessage lets the owner run any admin call once the light client has not been updated for ADMIN_UPDATE_BUFFER",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/Universal_SpokePool.sol#L118-L172",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0175",
+    "title": "Proof Contracts (Base proof-system specification: AggregateVerifier, TEEVerifier, TEEProverRegistry, NitroValidator, ZKVerifier)",
+    "publisher": "Base documentation",
+    "date": "",
+    "url": "https://docs.base.org/specifications/base-protocol/proofs/proof-contracts",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0176",
+    "title": "Wormhole Messages.quorum: two-thirds of the Guardians plus one",
+    "publisher": "Wormhole Foundation (GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/ethereum/contracts/Messages.sol#L210-L217",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0177",
+    "title": "Across HubPool.disputeRootBundle: a disputed bundle is deleted and the dispute sent to UMA's optimistic oracle",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/hub-pool/HubPool.sol#L709-L796",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0178",
+    "title": "CCIP 2.0.0 changelog: the v1 DON is now the CommitteeVerifier, \"still the safe, default option\"; USDC uses the CCTPVerifier",
+    "publisher": "Chainlink (GitHub)",
+    "date": "2026-11-12",
+    "url": "https://github.com/smartcontractkit/chainlink-ccip/blob/f560834e0bb4ca24428d637b0f98e76f26443008/chains/evm/CHANGELOG.md#L1-L12",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0179",
+    "title": "Base TEEProverRegistry.registerSigner: the owner or manager registers an enclave key after a NitroValidator attestation check",
+    "publisher": "Base (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/tee/TEEProverRegistry.sol#L131-L183",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0180",
+    "title": "Base NitroValidator.validateAttestationWithHints: a P-384 ECDSA signature over the SHA-384 hash of the attestation, from a cached certificate chain",
+    "publisher": "Base (nitro-validator, GitHub)",
+    "date": "2026-08-05",
+    "url": "https://github.com/base/nitro-validator/blob/0ea0d12366b4fa44f9e07e4755f2ad36561cb674/src/NitroValidator.sol#L99-L171",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0181",
+    "title": "Base P384Verifier: verifies a P-384 ECDSA signature with off-chain inverse hints re-checked on chain",
+    "publisher": "Base (nitro-validator, GitHub)",
+    "date": "2026-08-05",
+    "url": "https://github.com/base/nitro-validator/blob/0ea0d12366b4fa44f9e07e4755f2ad36561cb674/src/P384Verifier.sol#L8-L23",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0182",
+    "title": "Base CertManager: the root of trust is the AWS Nitro root certificate (ecdsa-with-SHA384)",
+    "publisher": "Base (nitro-validator, GitHub)",
+    "date": "2026-08-05",
+    "url": "https://github.com/base/nitro-validator/blob/0ea0d12366b4fa44f9e07e4755f2ad36561cb674/src/CertManager.sol#L12-L53",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0183",
+    "title": "Azul: Base's first independent network upgrade (mainnet live 28 May 2026; multiproofs)",
+    "publisher": "Base documentation",
+    "date": "2026-05-28",
+    "url": "https://docs.base.org/upgrades/azul/overview",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0184",
+    "title": "Base AggregateVerifier: one proof resolves after SLOW_FINALIZATION_DELAY, two after FAST_FINALIZATION_DELAY (1 day); PROOF_THRESHOLD 1",
+    "publisher": "Base (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/AggregateVerifier.sol#L69-L87",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0185",
+    "title": "Base on Ethereum, read by eth_call at block 26629769: AnchorStateRegistry 0x909f…4E72 respectedGameType() returns 621; DisputeGameFactory 0x43ed…B40e gameImpls(621) returns AggregateVerifier 0x25bc…7f46, whose TEE_VERIFIER() is 0x1FbA…2228 and ZK_VERIFIER() is 0xB88D…9B75; version(): AggregateVerifier 0.3.0, TEEVerifier 0.2.0, ZkVerifier 0.1.0",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout",
+    "date": "2026-12-14",
+    "url": "https://eth.blockscout.com/address/0x25bc6CC6B8731D038d87c5Ca1cB707f16F927f46",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0186",
+    "title": "Base on Ethereum, read by eth_call at block 26629769: ZkVerifier 0xB88D…9B75 SP1_VERIFIER() returns SP1VerifierGateway 0xdc32…C106 (not one of Succinct's listed gateways; owner 0x7bB4…595c, a 2-of-2 Safe). routes(0x5a093a2f) returns Succinct's SP1 v6.1.0 PLONK verifier 0xc3c6…AF2A (sp1-contracts deployments/1.json), not frozen; the Groth16 route (0x4388a21c, 0xb69f…f4e2) is frozen (RouteFrozen at block 25625906, 27 Jul 2026). The gateway's event logs since deployment (Blockscout): these are the only two routes it has added",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout; event logs from Blockscout's API",
+    "date": "2026-12-14",
+    "url": "https://eth.blockscout.com/address/0xdc32E228636273285Befa5F001dBB5142517C106",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0187",
+    "title": "Across SP1Helios on BNB Chain (56), block 139258104: verifier() returns 0x9404…EFf2, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/56.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; gateway history from the owner's 19 transactions (EOA 0xBaB2…1126; archive state and receipts by RPC): Groth16 routes added for v4.0.0-rc.3, v5, v6.0 and v6.1.0, v5 and v6.0 frozen, v4.0.0-rc.3 (0x11b6a09d, 0x43f7…CB45) still live at block 139267898; roles at block 139266807: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x4e8E…d505 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://repo.sourcify.dev/56/0x19256DCEa4B63c56B3EFc8708cd62F595B2d1922",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0188",
+    "title": "Across SP1Helios on Monad (143), block 130666367: verifier() returns 0x7DA8…2abd, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/143.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; routes() at block 130800342 (Monad's public RPC): Groth16 routes set for v5, v6.0 and v6.1.0, the first two frozen (history not re-read: the public RPC limits log ranges); roles at block 130679373: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0xd2ec…A449 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://monadvision.com/address/0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0189",
+    "title": "Across SP1Helios on HyperEVM (999), block 53859199: verifier() returns 0x7DA8…2abd, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/999.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; gateway history not read (no archive RPC or free explorer API); at block 53863140 the v5 and v6.0 Groth16 routes are frozen and no PLONK route is set; roles at block 53863190: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x35E6…0E04 (owner a 2-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://hyperevmscan.io/address/0xc19B7EF43a6eBd393446F401d1eCFac01B181ac0#readContract",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0190",
+    "title": "Across SP1Helios on Tempo (4217), block 53771230: verifier() returns 0x7DA8…2abd, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/4217.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; gateway history from its owners' transactions (RPC): Groth16 routes added for v5 and v6.1.0, v5 frozen; roles at block 53778563: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x2d47…955D (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://explore.mainnet.tempo.xyz/address/0x2BC84A3777469f67e040DAb9d00512a5D5258f39",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0191",
+    "title": "Across SP1Helios on Robinhood Chain (4663), block 137682463: verifier() returns gateway 0xA759…1E91 (not in Succinct's deployment files; same bytecode as Succinct's gateway on BNB Chain), whose routes(0x4388a21c) returns 0x1059…0362, bytecode identical to Succinct's SP1 v6.1.0 Groth16 verifier; gateway logs (RPC getLogs, all blocks): only that route was ever added; roles at block 137718267: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0xD29C…7978 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://robinhoodchain.blockscout.com/address/0x9b4A302A548c7e313c2b74C461db7b84d3074A84?tab=read_contract",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0192",
+    "title": "Across SP1Helios on Arc (5042), block 36284252: verifier() returns gateway 0xA759…1E91 (not in Succinct's deployment files; same bytecode as Succinct's gateway on BNB Chain), whose routes(0x4388a21c) returns 0x1059…0362, bytecode identical to Succinct's SP1 v6.1.0 Groth16 verifier; gateway history (RPC logs until block 4840519, when ownership passed to a 3-of-5 Safe, then that Safe's transactions): only that route was ever added; roles at block 36292038: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x9b4A…4A84 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://explorer.arc.io/address/0x3baD7AD0728f9917d1Bf08af5782dCbD516cDd96",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0193",
+    "title": "Across SP1Helios on Plasma (9745), block 40257790: verifier() returns 0x7DA8…2abd, Succinct's SP1 Groth16 gateway (sp1-contracts deployments/9745.json); routes(0x4388a21c) returns Succinct's SP1 v6.1.0 Groth16 verifier 0xb69f…f4e2; routes() at block 40298208 (Plasma's public RPC): Groth16 routes set for v5, v6.0 and v6.1.0, the first two frozen (history not re-read: the public RPC limits log ranges); roles at block 40261734: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0x5003…207a (owner a 2-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://plasmascan.to/address/0x6f1Cd5f317a7228269EaB2b496313862de712CCb#readContract",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0194",
+    "title": "Across SP1Helios on Avalanche C-Chain (43114), block 103068468: verifier() returns gateway 0xA759…1E91 (not in Succinct's deployment files; same bytecode as Succinct's gateway on BNB Chain), whose routes(0x4388a21c) returns 0x1059…0362, bytecode identical to Succinct's SP1 v6.1.0 Groth16 verifier; gateway logs (Routescan getLogs): only that route was ever added; roles at block 103072461: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the Universal SpokePool 0xFE9D…a658 (owner a 3-of-5 Safe, ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by the EOA 0xf7bA…997c",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://repo.sourcify.dev/43114/0x196767568F848fF7607145A7C1f3CDE44bb4Ce98",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0195",
+    "title": "Across SP1Helios on Tron, block 88852931: verifier() returns TUsGvWXwp8fhFfJD2Qj3qGUWUFqH4sjm84, the SP1AutoVerifier that Across lists in its deployed addresses (no-op, accepts any proof); roles at block 88854244: DEFAULT_ADMIN_ROLE and VKEY_UPDATER_ROLE held by the SpokePool TTbCVPfUZmPhrB9sYC8GKgGBQQEdZovkmS (ADMIN_UPDATE_BUFFER 86400 s), STATE_UPDATER_ROLE by TYZ5ekizCPH4QdsnMfqQUFXBLtsuTuUKjJ",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://tronscan.org/#/contract/TBQff32XdcRpknUY6iJVz2GkQe4aeB9eSm/code",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0196",
+    "title": "LayerZero AxelarDVNAdapter: a DVN that carries the message through Axelar's gateway (a CCIPDVNAdapter sits beside it)",
+    "publisher": "LayerZero Labs (GitHub)",
+    "date": "2026-02-27",
+    "url": "https://github.com/LayerZero-Labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/evm/messagelib/contracts/uln/dvn/adapters/axelar/AxelarDVNAdapter.sol#L16-L32",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0197",
+    "title": "CCIP 1.6 OffRamp._afterOCR3ConfigSet: the commit plugin's configuration is refused unless signature verification is on",
+    "publisher": "Chainlink (GitHub)",
+    "date": "2025-03-14",
+    "url": "https://github.com/smartcontractkit/ccip/blob/171f9f0cf249765116e3131b61f5b4157566f25f/contracts/src/v0.8/ccip/offRamp/OffRamp.sol#L882-L890",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0198",
+    "title": "Arbitrum RollupUserLogic.confirmAssertion: an assertion is confirmed only after confirmPeriodBlocks and, if challenged, only as the winner of the challenge",
+    "publisher": "Offchain Labs (nitro-contracts, GitHub)",
+    "date": "2026-12-03",
+    "url": "https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/rollup/RollupUserLogic.sol#L75-L128",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0199",
+    "title": "Altair light-client sync protocol: an update is accepted only if the sync committee's aggregate BLS signature verifies (bls.FastAggregateVerify)",
+    "publisher": "Ethereum (consensus-specs, GitHub)",
+    "date": "2026-10-23",
+    "url": "https://github.com/ethereum/consensus-specs/blob/065bcd5c6ad96186cd2c0ac1c435f620a0b25373/specs/altair/light-client/sync-protocol.md#L470-L488",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0200",
+    "title": "Bridge: deposits go to an off-chain ECDSA wallet that sweeps them on Bitcoin — tbtc-v2 solidity/contracts/bridge/Bridge.sol L40-L56 (commit 4a06aa2)",
+    "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)",
+    "date": "2026-12-01",
+    "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/bridge/Bridge.sol#L40-L56",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0201",
+    "title": "Fraud.submitFraudChallenge: the only check of a wallet's ECDSA signature on Ethereum — tbtc-v2 bridge/Fraud.sol L134-L160 (commit 4a06aa2)",
+    "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)",
+    "date": "2026-12-01",
+    "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/bridge/Fraud.sol#L134-L160",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0202",
+    "title": "Bridge2.checkValidatorSignatures: signers recovered and summed to more than two-thirds of the set's power — Bridge2.sol L418-L457 (commit d7e66aa)",
+    "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)",
+    "date": "2023-11-28",
+    "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L418-L457",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0203",
+    "title": "recoverSigner: ecrecover over an EIP-712 style digest — Signature.sol L40-L50 (commit d7e66aa)",
+    "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)",
+    "date": "2023-11-28",
+    "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Signature.sol#L40-L50",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0204",
+    "title": "Bridge2: cold-set setters for the dispute period, withdrawal invalidation, block duration and locker threshold, with no lower bound — Bridge2.sol L659-L730 (commit d7e66aa)",
+    "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)",
+    "date": "2023-11-28",
+    "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L659-L730",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0208",
+    "title": "What is the role of the Avalanche Bridge Nodes?",
+    "publisher": "Avalanche Support (Ava Labs)",
+    "date": "2025-10-14",
+    "url": "https://support.avax.network/en/articles/5462271-what-is-the-role-of-the-avalanche-bridge-nodes",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0209",
+    "title": "MainchainGatewayV3._submitWithdrawal (legacy Ronin Bridge): bridge operators' ECDSA signatures summed to a minimum vote weight — src/mainchain/MainchainGatewayV3.sol L245-L312 (commit a305964)",
+    "publisher": "Ronin (ronin-chain/bridge-contract, GitHub)",
+    "date": "2025-06-18",
+    "url": "https://github.com/ronin-chain/bridge-contract/blob/a305964635dfeadc67861cc941268ff178a5ca45/src/mainchain/MainchainGatewayV3.sol#L245-L312",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0210",
+    "title": "OmniBridge._finTransfer: ECDSA.recover must return nearBridgeDerivedAddress — evm/src/omni-bridge/contracts/OmniBridge.sol L304-L338 (commit e75be77)",
+    "publisher": "NEAR (Near-One/omni-bridge, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/Near-One/omni-bridge/blob/e75be77e9721eca1ecd9ea05d5965d1a85a22f0f/evm/src/omni-bridge/contracts/OmniBridge.sol#L304-L338",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0211",
+    "title": "How Omni Bridge works",
+    "publisher": "NEAR documentation",
+    "date": "",
+    "url": "https://docs.near.org/chain-abstraction/omnibridge/how-it-works",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0212",
+    "title": "BitcoinTx.extractPubKeyHash: wallet outputs must be P2PKH or P2WPKH — tbtc-v2 bridge/BitcoinTx.sol L330-L381 (commit 4a06aa2)",
+    "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)",
+    "date": "2026-12-01",
+    "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/bridge/BitcoinTx.sol#L330-L381",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0213",
+    "title": "Wallets.registerNewWallet: the ECDSA Wallet Registry passes the new wallet's full public key (X, Y) to the Bridge — tbtc-v2 bridge/Wallets.sol L197-L225 (commit 4a06aa2)",
+    "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)",
+    "date": "2026-12-01",
+    "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/bridge/Wallets.sol#L197-L225",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0214",
+    "title": "RFC 2: wallet key generation with tss-lib among members drawn from a sortition pool — tbtc-v2 docs/rfc/rfc-2.adoc L9-L18 (commit 4a06aa2)",
+    "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)",
+    "date": "2026-12-01",
+    "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/docs/rfc/rfc-2.adoc#L9-L18",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0215",
+    "title": "TBTCOptimisticMinting: optimistic minting delay of 3 hours by default — tbtc-v2 vault/TBTCOptimisticMinting.sol L70-L76 (commit 4a06aa2)",
+    "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)",
+    "date": "2026-12-01",
+    "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/vault/TBTCOptimisticMinting.sol#L70-L76",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0216",
+    "title": "TBTCOptimisticMinting.cancelOptimisticMint: guardians cancel an optimistic mint — tbtc-v2 vault/TBTCOptimisticMinting.sol L380-L385 (commit 4a06aa2)",
+    "publisher": "Threshold Network (threshold-network/tbtc-v2, GitHub)",
+    "date": "2026-12-01",
+    "url": "https://github.com/threshold-network/tbtc-v2/blob/4a06aa25df3e6b5a80c4f94b340cdcd710882ab4/solidity/contracts/vault/TBTCOptimisticMinting.sol#L380-L385",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0217",
+    "title": "Bridge2: withdrawals finalized by a finalizer only after the dispute period, in time and in blocks — Bridge2.sol L338-L416 (commit d7e66aa)",
+    "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)",
+    "date": "2023-11-28",
+    "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L338-L416",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0218",
+    "title": "Bridge2.voteEmergencyLock: the bridge pauses once lockerThreshold lockers have voted — Bridge2.sol L746-L753 (commit d7e66aa)",
+    "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)",
+    "date": "2023-11-28",
+    "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L746-L753",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0219",
+    "title": "Bridge2.emergencyUnlock: while paused, the cold set installs a new validator set at once — Bridge2.sol L773-L796 (commit d7e66aa)",
+    "publisher": "Hyperliquid (hyperliquid-dex/contracts, GitHub)",
+    "date": "2023-11-28",
+    "url": "https://github.com/hyperliquid-dex/contracts/blob/d7e66aa751ffbd19bfd2b90fd5d9a3d8f32d99ee/Bridge2.sol#L773-L796",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0222",
+    "title": "How is the Avalanche Bridge secured?",
+    "publisher": "Avalanche Support (Ava Labs)",
+    "date": "",
+    "url": "https://support.avax.network/en/articles/6449794-how-is-the-avalanche-bridge-secured",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0223",
+    "title": "BTC.b Technical Transition to Lombard's Architecture",
+    "publisher": "Avalanche",
+    "date": "2025-10-30",
+    "url": "https://www.avalanche.com/about/blog/btc-b-technical-transition-to-lombards-architecture",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0224",
+    "title": "The Ronin Bridge CCIP migration has begun!",
+    "publisher": "Ronin",
+    "date": "2025-04-11",
+    "url": "https://blog.roninchain.com/p/the-ronin-bridge-ccip-migration",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0225",
+    "title": "The Ronin Bridge <> Chainlink CCIP migration is complete!",
+    "publisher": "Ronin",
+    "date": "2025-04-25",
+    "url": "https://blog.roninchain.com/p/the-ronin-bridge-chainlink-ccip-migration",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0228",
+    "title": "Omni Bridge Solana program: secp256k1_recover must return the NEAR-derived public key — solana/programs/bridge_token_factory/src/state/message/mod.rs L24-L47 (commit e75be77)",
+    "publisher": "NEAR (Near-One/omni-bridge, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/Near-One/omni-bridge/blob/e75be77e9721eca1ecd9ea05d5965d1a85a22f0f/solana/programs/bridge_token_factory/src/state/message/mod.rs#L24-L47",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0229",
+    "title": "OmniBridge: DEFAULT_ADMIN_ROLE sets nearBridgeDerivedAddress and authorises upgrades — evm/src/omni-bridge/contracts/OmniBridge.sol L593-L621 (commit e75be77)",
+    "publisher": "NEAR (Near-One/omni-bridge, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/Near-One/omni-bridge/blob/e75be77e9721eca1ecd9ea05d5965d1a85a22f0f/evm/src/omni-bridge/contracts/OmniBridge.sol#L593-L621",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0230",
+    "title": "CCIP lane Ronin to Ethereum, read by eth_call at Ethereum block 26629786: Router 1.2.0 0x8022…6f7D getOffRamps() lists, for Ronin (selector 6916147374840168594), EVM2EVMOffRamp 1.5.0 0x9a3E…528D, whose CommitStore is CommitStore 1.5.0 0xE416…70a6, and OffRamp 2.0.0 0x4084…17c3, whose source config for Ronin is enabled with default CCV VersionedVerifierResolver 2.0.0 0x2CaA…C03b and no lane-mandated CCV; the resolver's inbound implementation is CommitteeVerifier 2.0.0 0x7BcE…1B7F, getSignatureConfig(Ronin) 15 signers, threshold 9; both off-ramps name ARMProxy 1.0.0 0x411d…5e81, whose getARM() is RMN 2.1.0 0x0B04…0602",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout",
+    "date": "2026-12-14",
+    "url": "https://eth.blockscout.com/address/0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0231",
+    "title": "CCIP lane Ronin to Ethereum, Ronin block 64884002: Router 1.2.0 0x4652…Af99 getOnRamp(Ethereum) returns OnRamp 2.0.0 0xe01d…c5cb (message number 4179); the EVM2EVMOnRamp 1.5.0 0x02b6…9F1b expects sequence 144819 next, which is what CommitStore 1.5.0 0xE416…70a6 on Ethereum expects next (block 26627304)",
+    "publisher": "block-explorer read (eth_call)",
+    "date": "2026-12-14",
+    "url": "https://app.roninchain.com/address/0x46527571D5D1B68eE7Eb60B18A32e6C60DcEAf99",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0232",
+    "title": "CCIP 2.0 OffRamp.execute: RMN is consulted only through isCursed, then the source chain must be enabled — chains/evm/contracts/offRamp/OffRamp.sol L196-L204 (commit f560834)",
+    "publisher": "Chainlink (GitHub)",
+    "date": "2026-11-12",
+    "url": "https://github.com/smartcontractkit/chainlink-ccip/blob/f560834e0bb4ca24428d637b0f98e76f26443008/chains/evm/contracts/offRamp/OffRamp.sol#L196-L204",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0233",
+    "title": "CCIP 1.5 OCR2Base.transmit: f+1 signatures, each recovered with ecrecover, from unique registered signers — contracts/src/v0.8/ccip/ocr/OCR2Base.sol L228-L267 (commit 171f9f0)",
+    "publisher": "Chainlink (smartcontractkit/ccip, GitHub)",
+    "date": "2025-03-14",
+    "url": "https://github.com/smartcontractkit/ccip/blob/171f9f0cf249765116e3131b61f5b4157566f25f/contracts/src/v0.8/ccip/ocr/OCR2Base.sol#L228-L267",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0234",
+    "title": "CCIP 1.5 CommitStore.verify: a root counts only if the RMN has blessed it — contracts/src/v0.8/ccip/CommitStore.sol L183-L194 (commit 171f9f0)",
+    "publisher": "Chainlink (smartcontractkit/ccip, GitHub)",
+    "date": "2025-03-14",
+    "url": "https://github.com/smartcontractkit/ccip/blob/171f9f0cf249765116e3131b61f5b4157566f25f/contracts/src/v0.8/ccip/CommitStore.sol#L183-L194",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0250",
+    "title": "07-tendermint update.go: verifyHeader calls the CometBFT light verifier (light.Verify) with the client's trust level",
+    "publisher": "IBC (lfdt-ibc/ibc-go, GitHub)",
+    "date": "2026-12-10",
+    "url": "https://github.com/lfdt-ibc/ibc-go/blob/465b4970efc15c3e6f4df4b030b4fa1d2224608b/modules/light-clients/07-tendermint/update.go#L109-L118",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0251",
+    "title": "Post-quantum keys: IBC considerations",
+    "publisher": "Cosmos SDK documentation",
+    "date": "",
+    "url": "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys#ibc-considerations",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0252",
+    "title": "SP1ICS07Tendermint.sol: _verifySP1Proof calls the fixed SP1 verifier",
+    "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)",
+    "date": "",
+    "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/ibc-solidity/contracts/light-clients/sp1-ics07/SP1ICS07Tendermint.sol#L522-L524",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0253",
+    "title": "IBC Eureka contract addresses (Ethereum mainnet): security councils, ICS26 router, ICS20 transfer, light clients",
+    "publisher": "Cosmos documentation (Skip Go)",
+    "date": "",
+    "url": "https://docs.cosmos.network/skip-go/eureka/contract-addresses",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0254",
+    "title": "On-chain read by eth_call (Ethereum, block 26629710): VERIFIER() on the cosmoshub-0 light client 0xeA6F72650da80093A1012606Cc7328f5474ed378 returns 0x397A5f7f3dBd538f23DE225B51f532c34448dA9B (the same on ledger-mainnet-1 0xc9e8…76Ca and client-4 0x1Ba9…d76E)",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout (verified SP1ICS07Tendermint)",
+    "date": "",
+    "url": "https://eth.blockscout.com/address/0xeA6F72650da80093A1012606Cc7328f5474ed378",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0255",
+    "title": "On-chain read by eth_call (Ethereum, block 26629769; event logs since deployment from Blockscout): the SP1 Groth16 gateway has added five routes (v3, v4-rc3, v5, v6.0, v6.1.0 Groth16) and frozen four; routes(0x4388a21c) returns the v6.1.0 Groth16 verifier 0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2, not frozen",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout; event logs from Blockscout's API",
+    "date": "",
+    "url": "https://eth.blockscout.com/address/0x397A5f7f3dBd538f23DE225B51f532c34448dA9B",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0257",
+    "title": "SP1VerifierGateway.sol: routes proofs by their first 4 bytes; only the owner adds or freezes a route",
+    "publisher": "Succinct (sp1-contracts, GitHub)",
+    "date": "",
+    "url": "https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/src/SP1VerifierGateway.sol#L19-L67",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0258",
+    "title": "attestations signature.go: verifySignatures recovers secp256k1 ECDSA signers and requires a quorum of known attestors",
+    "publisher": "IBC (lfdt-ibc/ibc-go, GitHub)",
+    "date": "2026-12-10",
+    "url": "https://github.com/lfdt-ibc/ibc-go/blob/465b4970efc15c3e6f4df4b030b4fa1d2224608b/modules/light-clients/attestations/signature.go#L43-L92",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0259",
+    "title": "Attestations light client README: experimental, a fixed set of ECDSA attestors",
+    "publisher": "IBC (lfdt-ibc/ibc-go, GitHub)",
+    "date": "2026-12-10",
+    "url": "https://github.com/lfdt-ibc/ibc-go/blob/465b4970efc15c3e6f4df4b030b4fa1d2224608b/modules/light-clients/attestations/README.md#L1-L30",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0260",
+    "title": "UPGRADEABILITY.md: ICS26Router and ICS20Transfer are UUPS proxies upgraded by admins",
+    "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)",
+    "date": "",
+    "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/UPGRADEABILITY.md#L7-L14",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0261",
+    "title": "MessageVerification.sol: L1 proves an L2 message's inclusion in a settled batch root",
+    "publisher": "Matter Labs (era-contracts, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/common/MessageVerification.sol#L17-L128",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0262",
+    "title": "MultisigCommitter.sol: batch commits optionally locked behind extra validator signatures",
+    "publisher": "Matter Labs (era-contracts, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/state-transition/validators/MultisigCommitter.sol#L22-L31",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0263",
+    "title": "MultisigCommitter.sol: _checkSignatures requires a threshold of authorised signers (SignatureChecker: ECDSA or ERC-1271)",
+    "publisher": "Matter Labs (era-contracts, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/state-transition/validators/MultisigCommitter.sol#L219-L261",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0264",
+    "title": "Ecosystem deployment: a ProxyAdmin owned by Governance administers the bridge proxies (L1Nullifier, L1AssetRouter, L1NativeTokenVault, L1InteropHandler)",
+    "publisher": "Matter Labs (era-contracts docs, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/docs/ecosystem-deployment.md#L66-L75",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0265",
+    "title": "AssetRouterBase.sol: the owner pauses and unpauses the asset router",
+    "publisher": "Matter Labs (era-contracts, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/bridge/asset-router/AssetRouterBase.sol#L377-L385",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0266",
+    "title": "L1Nullifier.sol: the owner pauses and unpauses withdrawal finalisation",
+    "publisher": "Matter Labs (era-contracts, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/l1-contracts/contracts/bridge/L1Nullifier.sol#L254-L262",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0267",
+    "title": "Ecosystem upgrade, roles: ProtocolUpgradeHandler owns the core proxies and the ProxyAdmin on the public ecosystems",
+    "publisher": "Matter Labs (era-contracts docs, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/docs/ecosystem-upgrade.md#L45-L51",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0268",
+    "title": "Ecosystem upgrade: ProtocolUpgradeHandler proposals approved by the Security Council and Guardians, or the emergency upgrade board",
+    "publisher": "Matter Labs (era-contracts docs, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/matter-labs/era-contracts/blob/00da8a94edde2c7e5ce73b57fb81baa30655ae45/docs/ecosystem-upgrade.md#L234-L241",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0269",
+    "title": "deployments/1.json: Succinct's Ethereum mainnet SP1 verifier gateways and verifiers",
+    "publisher": "Succinct (sp1-contracts, GitHub)",
+    "date": "",
+    "url": "https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/deployments/1.json#L1-L22",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0270",
+    "title": "AgglayerBridge.sol: _verifyLeaf checks that the global exit root exists and verifies the claim's Merkle proofs",
+    "publisher": "Agglayer (agglayer-contracts, GitHub)",
+    "date": "2026-03-09",
+    "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/contracts/AgglayerBridge.sol#L898-L955",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0271",
+    "title": "AgglayerManager.sol: emergency state, by the emergency council at any time or by anyone after the halt timeout; lifted by the stop-emergency role",
+    "publisher": "Agglayer (agglayer-contracts, GitHub)",
+    "date": "2026-03-09",
+    "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/contracts/AgglayerManager.sol#L1429-L1464",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0272",
+    "title": "AgglayerBridge.sol: only the rollup manager activates or deactivates the bridge's emergency state",
+    "publisher": "Agglayer (agglayer-contracts, GitHub)",
+    "date": "2026-03-09",
+    "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/contracts/AgglayerBridge.sol#L838-L852",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0273",
+    "title": "AgglayerTimelock.sol: a TimelockController whose delay is zero while the system is in emergency state",
+    "publisher": "Agglayer (agglayer-contracts, GitHub)",
+    "date": "2026-03-09",
+    "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/contracts/AgglayerTimelock.sol#L8-L50",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0274",
+    "title": "On-chain read by eth_call and eth_getStorageAt (Ethereum, block 26629773): the AgglayerBridge proxy 0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe has ProxyAdmin 0x0f99738b2fc14d77308337f3e2596b63ae7bcc4a (its EIP-1967 admin slot), whose owner() is the timelock 0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout",
+    "date": "",
+    "url": "https://eth.blockscout.com/address/0x0f99738b2fc14d77308337f3e2596b63ae7bcc4a",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0275",
+    "title": "On-chain read by eth_call (Ethereum, block 26629773): getMinDelay() on the timelock 0xEf14…A4EF returns 259200 seconds (3 days); isEmergencyState() on the rollup manager the timelock names (polygonZkEVM(), 0x5132…7aB2) is false",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout",
+    "date": "",
+    "url": "https://eth.blockscout.com/address/0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0276",
+    "title": "Agglayer mainnet contracts: AgglayerManager, AgglayerBridge, AgglayerGER, AgglayerGateway, AgglayerTimelock",
+    "publisher": "Agglayer (agglayer-contracts docs, GitHub)",
+    "date": "2026-03-09",
+    "url": "https://github.com/agglayer/agglayer-contracts/blob/110bda5a03e70ee7331bc06407a8e79226d3e520/docs/contracts/src/README.md#L7-L17",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0277",
+    "title": "L1ScrollMessenger.sol: relayMessageWithProof requires a finalised batch and a Merkle proof against its withdraw root",
+    "publisher": "Scroll (scroll-contracts, GitHub)",
+    "date": "2026-11-13",
+    "url": "https://github.com/scroll-tech/scroll-contracts/blob/34e1e8035169b8cd8870881a9faadd349e87428d/src/L1/L1ScrollMessenger.sol#L176-L200",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0278",
+    "title": "ScrollMessengerBase.sol: setPause, owner only",
+    "publisher": "Scroll (scroll-contracts, GitHub)",
+    "date": "2026-11-13",
+    "url": "https://github.com/scroll-tech/scroll-contracts/blob/34e1e8035169b8cd8870881a9faadd349e87428d/src/libraries/ScrollMessengerBase.sol#L108-L117",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0279",
+    "title": "Scroll upgrades: an L1 multisig and timelock initiate and execute upgrades after a two-week timelock",
+    "publisher": "Scroll documentation (GitHub)",
+    "date": "",
+    "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/overview/scroll-upgrades.mdx#L12-L19",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0280",
+    "title": "Euclid upgrade: control transferred to the Security Council, 12 members, a 9/12 multisig",
+    "publisher": "Scroll documentation (GitHub)",
+    "date": "",
+    "url": "https://github.com/scroll-tech/scroll-documentation/blob/762fb923680aaea700ced619a88483a7005c4f9b/src/content/docs/en/technology/overview/scroll-upgrades/euclid-upgrade.mdx#L72",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0281",
+    "title": "L1MessageService.sol: _claimMessageWithProof requires an anchored L2 Merkle root, applies the rate limit and verifies the message's Merkle proof",
+    "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/messaging/l1/L1MessageService.sol#L102-L137",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0282",
+    "title": "LinethRollupBase.sol: finalizeBlocks verifies the proof, and finalisation anchors the L2 message Merkle roots",
+    "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/rollup/LinethRollupBase.sol#L359-L487",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0283",
+    "title": "RateLimiter.sol: _addUsedAmount reverts once a period's withdrawals exceed the limit",
+    "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/security/limiting/RateLimiter.sol#L60-L74",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0284",
+    "title": "IPauseManager.sol: pause by type, by the type's pause role after a cooldown, or by the Security Council without limits; only the Security Council lifts its own pauses",
+    "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/security/pausing/interfaces/IPauseManager.sol#L143-L161",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0285",
+    "title": "Linea Security Council Charter: multisig signers schedule and execute upgrades through a TimelockController, for the rollup, message service and token bridge contracts",
+    "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/docs/security-council-charter.md#L5-L31",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0286",
+    "title": "Lineth README: the Lineth stack powers Linea Mainnet, powered by Consensys and the Linea Consortium",
+    "publisher": "Linea (LFDT-Lineth/lineth-monorepo, GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/README.md#L16-L22",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0287",
+    "title": "CometBFT v0.40.1 light/verifier.go: VerifyNonAdjacent requires trustLevel of the trusted validators and more than 2/3 of the new validators",
+    "publisher": "CometBFT (GitHub)",
+    "date": "",
+    "url": "https://github.com/cometbft/cometbft/blob/22a34944f1b94d090d8a485433716cea8029a596/light/verifier.go#L16-L74",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0288",
+    "title": "On-chain read (Cosmos Hub, height 34323287): IBC client 08-wasm-1369 is an Ethereum sync-committee light client (sync_committee_size 512, min_sync_committee_participants 171, not frozen); Ethereum's ICS26 router returns it as the counterparty of cosmoshub-0 (getCounterparty, Ethereum block 26627307)",
+    "publisher": "Cosmos Hub (IBC client state, public REST)",
+    "date": "",
+    "url": "https://cosmos-rest.publicnode.com/ibc/core/client/v1/client_states/08-wasm-1369",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0289",
+    "title": "Ethereum light client verify.rs: validate_light_client_update requires min_sync_committee_participants, then fast_aggregate_verify of the sync committee's BLS signature",
+    "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)",
+    "date": "",
+    "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/packages/ethereum/light-client/src/verify.rs#L166-L382",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0290",
+    "title": "Ethereum light client README: \"under heavy development, and is not ready for use\"",
+    "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)",
+    "date": "",
+    "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/packages/ethereum/light-client/README.md#L1-L7",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0291",
+    "title": "On-chain read by eth_getCode and eth_call (Ethereum, block 26629710): the three listed SP1ICS07Tendermint light clients have the same code hash and return the same four program keys and VERIFIER, which their runtime code holds as immutables",
+    "publisher": "Read by eth_getCode and eth_call on PublicNode's Ethereum RPC; address page on Blockscout (verified SP1ICS07Tendermint)",
+    "date": "",
+    "url": "https://eth.blockscout.com/address/0xeA6F72650da80093A1012606Cc7328f5474ed378",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0292",
+    "title": "On-chain read by eth_call (Ethereum, block 26629774; role logs since deployment from Blockscout): the ICS26 router's AccessManager 0x3fa3…77Ec gives migrateClient and upgradeToAndCall to its admin role, held only by TimelockController 0xb399…b614 (getMinDelay 259200 s); its proposer and executor is the Eureka Security Council Safe 0x7B96…559a (4 of 7)",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout; event logs from Blockscout's API",
+    "date": "",
+    "url": "https://eth.blockscout.com/address/0x3fa3f45acE1645614c80679AeEcE0A82A93c77Ec",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0293",
+    "title": "On-chain read by eth_call (Ethereum, block 26629786): ZKsync Era's diamond 0x3240…0324 has one active validator, validator timelock 0x2e51…b776 (ValidatorStatusUpdate logs from block 0 on Blockscout; isValidator true; also the chain type manager's validatorTimelockPostV29); its implementation 0x26c4…69f2 is ValidatorTimelock (Blockscout's verified name), not MultisigCommitter",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout; event logs and contract name from Blockscout's API",
+    "date": "",
+    "url": "https://eth.blockscout.com/address/0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0294",
+    "title": "ICS02ClientUpgradeable.sol: addClient and migrateClient are restricted (access manager); migrateClient points a client id to another light-client contract",
+    "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)",
+    "date": "",
+    "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/ibc-solidity/contracts/utils/ICS02ClientUpgradeable.sol#L177-L192",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0295",
+    "title": "LinethRollupBase.sol: _CONTRACT_VERSION = \"8.0\"",
+    "publisher": "Lineth (LFDT-Lineth/lineth-monorepo, GitHub)",
+    "date": "",
+    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/c369e00c529781e311a1da6acb8868e5ec50604e/contracts/src/rollup/LinethRollupBase.sol#L62",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0296",
+    "title": "On-chain read by eth_call and eth_getStorageAt (Ethereum, block 26629771): CONTRACT_VERSION() on the LineaRollup proxy 0xd19d4B5d358258f05D7B411E21A1460D11B0876F returns \"8.0\" (implementation 0x052b73d934e9412045bf731574463fd026d74645)",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout",
+    "date": "",
+    "url": "https://eth.blockscout.com/address/0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0300",
+    "title": "SP1 v6.1.0 PlonkVerifier: the final KZG pairing check through precompile 0x08 (EC_PAIR, L171), the BN254 pairing",
+    "publisher": "Succinct (sp1-contracts, GitHub)",
+    "date": "2026-04-28",
+    "url": "https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/src/v6.1.0/PlonkVerifier.sol#L894-L907",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0301",
+    "title": "Across SP1Helios.updateHeliosProgramVkey: the VKEY_UPDATER_ROLE holder replaces the program key that update proofs are checked against",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/sp1-helios/SP1Helios.sol#L251-L261",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0302",
+    "title": "Across SpokePool.executeExternalCall: the admin can call any contract, such as the light client's admin functions",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/SpokePool.sol#L408-L425",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0303",
+    "title": "Across HubPool on Ethereum, read by eth_call at block 26629783: crossChainContracts(chainId) gives Universal adapters (SP1-Helios) for BNB Chain, Monad, HyperEVM, Tempo, Robinhood Chain, Arc, Plasma, Avalanche and Tron; OP Stack, Arbitrum, ZKsync, Linea and Scroll adapters for the rollups; Polygon_Adapter for Polygon; Solana_Adapter for Solana (adapter names from Across's deployed-addresses.json)",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout",
+    "date": "2026-12-14",
+    "url": "https://eth.blockscout.com/address/0xc186fA914353c44b2E33eBE05f21846F1048bEda",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0304",
+    "title": "Across Solana_Adapter: the HubPool's messages to Solana are sent through Circle's CCTP V2",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/chain-adapters/Solana_Adapter.sol#L12-L44",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0305",
+    "title": "Across Polygon_SpokePool: the HubPool's messages arrive through FxChild, Polygon PoS state sync",
+    "publisher": "Across (across-protocol/contracts, GitHub)",
+    "date": "2026-11-17",
+    "url": "https://github.com/across-protocol/contracts/blob/08df779bcedc4a7b867494cb3e6e50ba5c57995c/contracts/spoke-pools/Polygon_SpokePool.sol#L14-L44",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0306",
+    "title": "Wormhole Setters.expireGuardianSet: an old Guardian set expires 86,400 seconds after a Guardian set upgrade (called from Governance.sol L105)",
+    "publisher": "Wormhole Foundation (GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/ethereum/contracts/Setters.sol#L13-L15",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0307",
+    "title": "Wormhole core contract on Ethereum 0x98f3…288B, read by eth_call at block 26629771: getCurrentGuardianSetIndex() returns 7 (19 Guardians); getGuardianSet(6) has 19 keys and expirationTime 1782550043 (27 Jun 2026)",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout",
+    "date": "2026-12-14",
+    "url": "https://eth.blockscout.com/address/0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0308",
+    "title": "Starknet docs, L1-L2 messaging: an L2-to-L1 message is stored in the Starknet Core Contract once the state update that includes it is proven, then consumed with consumeMessageFromL2",
+    "publisher": "Starknet (starknet-io/starknet-docs, GitHub)",
+    "date": "2026-11-26",
+    "url": "https://github.com/starknet-io/starknet-docs/blob/cb11355fbaee0dc3c69ceef2eac07be3cda2f47f/learn/protocol/messaging.mdx#L45-L59",
+    "kind": "official",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0309",
+    "title": "Base TEEProverRegistry on Ethereum (proxy 0x1af2…A5aA), read by eth_call at block 26629786: version() 0.6.1; owner() 0x9855…46A1, a 3-of-6 Safe; manager() 0xd874…1b04, an externally owned account; MAX_AGE() 3600 s; gameType() 621; proxy admin 0x0475…059e, owned by the 2-of-2 Safe 0x7bB4…595c",
+    "publisher": "Read by eth_call on PublicNode's Ethereum RPC; address page on Blockscout",
+    "date": "2026-12-14",
+    "url": "https://eth.blockscout.com/address/0x1af2A7E537DE2eE795DE5B8BfbB1Ad0DD513A5aA",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0310",
+    "title": "Base TEEProverRegistry: setProposer and setGameType are onlyOwner and take effect at once",
+    "publisher": "Base (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/tee/TEEProverRegistry.sol#L114-L129",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0311",
+    "title": "Base AggregateVerifier: TEE_VERIFIER, TEE_IMAGE_HASH and ZK_VERIFIER are immutable, fixed when the game implementation is deployed",
+    "publisher": "Base (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/base/contracts/blob/144b78e1fb71de729535f391f8770f9761e60f1f/src/L1/proofs/AggregateVerifier.sol#L113-L121",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0312",
+    "title": "SP1ICS07Tendermint.sol: the four program keys and VERIFIER are immutable, set only in the constructor",
+    "publisher": "IBC (lfdt-ibc/ibc-contracts, GitHub)",
+    "date": "",
+    "url": "https://github.com/lfdt-ibc/ibc-contracts/blob/d497f505f6a81c8f239c4f2b92f1421f205e8942/ibc-solidity/contracts/light-clients/sp1-ics07/SP1ICS07Tendermint.sol#L36-L85",
+    "kind": "code",
+    "accessed": "2026-12-14"
+  },
+  {
+    "id": "BR-0313",
+    "title": "Starknet blockifier: the syscall table dispatching the secp256k1 and secp256r1 syscalls",
+    "publisher": "StarkWare (starkware-libs/sequencer)",
+    "date": "2026-06-15",
+    "url": "https://github.com/starkware-libs/sequencer/blob/a45b17f41c0a7a64e4c6417bc1c83cc61650f782/crates/blockifier/src/execution/syscalls/vm_syscall_utils.rs#L603-L632",
+    "kind": "code",
+    "accessed": "2026-12-17"
+  },
+  {
+    "id": "BR-0314",
+    "title": "Linea Mainnet's PQAI 2027 roadmap: the final proof moves from BN254 to BLS12-381 with no inner prover change, Lineth targeted for January 2027 and Linea Mainnet to follow in February after audit, testnet and governance approval; post-quantum accounts and post-quantum keys for governance and operations are listed in step with Ethereum, and the hash-based proof step has no fork or date agreed",
+    "publisher": "Linea",
+    "date": "2026-12-17",
+    "url": "https://linea.build/blog/linea-mainnet-pqai-2027-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  }
 ]
