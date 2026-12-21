@@ -372,10 +372,10 @@
     "id": "CH-0043",
     "title": "Ushuaia protocol upgrade announcement",
     "publisher": "Nomadic Labs",
-    "date": "2026-06",
+    "date": "2026-04-20",
     "url": "https://research-development.nomadic-labs.com/ushuaia-announcement.html",
     "kind": "official",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-21"
   },
   {
     "id": "CH-0044",
@@ -1560,10 +1560,10 @@
     "id": "CH-0201",
     "title": "Cryptographic Keys (signing algorithms)",
     "publisher": "XRP Ledger Foundation (xrpl.org)",
-    "date": "",
+    "date": "2026-06-22",
     "url": "https://xrpl.org/docs/concepts/accounts/cryptographic-keys",
     "kind": "official",
-    "accessed": "2026-12-12"
+    "accessed": "2026-12-21"
   },
   {
     "id": "CH-0202",

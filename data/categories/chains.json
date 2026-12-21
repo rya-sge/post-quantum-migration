@@ -1996,7 +1996,7 @@
           ]
         },
         {
-          "text": "Mainnet activation requires future protocol amendments (including {{stateful-signature|stateful}} addresses to attach post-quantum keys to existing addresses); no date [[CH-0043]]",
+          "text": "Mainnet activation requires future protocol amendments (including stateful addresses to attach post-quantum keys to existing addresses); no date [[CH-0043]]",
           "refs": [
             "CH-0043"
           ]
