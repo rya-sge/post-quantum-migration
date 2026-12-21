@@ -217,11 +217,15 @@ class PathRenderTest(unittest.TestCase):
         for row_id in PATH_CHAINS:
             with self.subTest(row=row_id):
                 closing = self.block(row_id).split("<p>Keys that never move: ", 1)[1]
+                # D15 amended 2026-12-21: "Not stated" cites too, so it no longer renders as the bare
+                # phrase but as the phrase plus its marker. Every closing now carries a reference; what
+                # separates the two cases is the text in front of it. A stated text cannot be compared to
+                # its source here, because glossary and reference markers are already expanded to markup.
+                self.assertIn('<sup class="ref">', closing)
                 if self.rows[row_id]["old_keys"]["text"] == OLD_KEYS_NOT_STATED:
-                    self.assertEqual(closing, OLD_KEYS_NOT_STATED)
+                    self.assertTrue(closing.startswith(OLD_KEYS_NOT_STATED + '<sup class="ref">'), closing[:120])
                 else:
-                    self.assertNotEqual(closing, OLD_KEYS_NOT_STATED)
-                    self.assertIn('<sup class="ref">', closing)
+                    self.assertFalse(closing.startswith(OLD_KEYS_NOT_STATED), closing[:120])
         self.assertIn("P2PK", self.block("bitcoin").split("<p>Keys that never move: ", 1)[1])
         self.assertIn("namespace root key", self.block("canton").split("<p>Keys that never move: ", 1)[1])
 
@@ -312,10 +316,16 @@ class PathCheckTest(unittest.TestCase):
         self.assertRejected(self.bad(lambda entry: entry.pop("old_keys")), expected)
         self.assertRejected(self.bad(lambda entry: entry.update(old_keys={"text": "", "refs": []})), expected)
 
-    def test_not_stated_takes_no_refs(self):
-        # plan #71 D15: "Not stated" comes with no refs.
-        self.assertRejected(self.bad(lambda entry: entry.update(old_keys={"text": OLD_KEYS_NOT_STATED, "refs": ["CH-0850"]})),
-                            f"old_keys {OLD_KEYS_NOT_STATED!r} takes no refs")
+    def test_not_stated_must_cite_the_source_that_was_read(self):
+        """D15 amended 2026-12-21: "Not stated" cites, it does not go bare.
+
+        The original rule refused a reference here. The `legacy_keys` field added the same day requires
+        one, so the identical phrase was governed two opposite ways a few items apart on one row. A
+        source read and found silent is evidence; an uncited "Not stated" cannot be told from a row
+        nobody checked.
+        """
+        self.assertRejected(self.bad(lambda entry: entry.update(old_keys={"text": OLD_KEYS_NOT_STATED, "refs": []})),
+                            "old_keys text must cite at least one reference")
 
     def test_stated_old_keys_must_cite(self):
         # plan #71 D15: a statement about keys that never move cites its source.

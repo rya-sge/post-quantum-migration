@@ -154,7 +154,9 @@
       ],
       "old_keys": {
         "text": "Not stated",
-        "refs": []
+        "refs": [
+          "CH-0121"
+        ]
       },
       "details": [
         {
@@ -501,7 +503,9 @@
       ],
       "old_keys": {
         "text": "Not stated",
-        "refs": []
+        "refs": [
+          "CH-0008"
+        ]
       },
       "details": [
         {
@@ -1304,9 +1308,8 @@
         }
       ],
       "old_keys": {
-        "text": "No forced migration: existing accounts keep working unchanged [[CH-0021]], and Sui says {{eddsa|Ed25519}} accounts, even dormant ones, can prove ownership of their seed and move to post-quantum keys at the same address [[CH-0761]]. Sui does not say how the seed proof works or when it is available, nor what happens to secp256k1, secp256r1 (passkey) and zkLogin accounts. A key with no seed behind it, such as one held by {{mpc}}, cannot use a seed proof.",
+        "text": "Sui says {{eddsa|Ed25519}} accounts, even dormant ones, can prove ownership of their seed and move to post-quantum keys at the same address [[CH-0761]]. Sui does not say how the seed proof works or when it is available, nor what happens to secp256k1, secp256r1 (passkey) and zkLogin accounts. A key with no seed behind it, such as one held by {{mpc}}, cannot use a seed proof.",
         "refs": [
-          "CH-0021",
           "CH-0761"
         ]
       },
@@ -6392,7 +6395,9 @@
       ],
       "old_keys": {
         "text": "Not stated",
-        "refs": []
+        "refs": [
+          "CH-0850"
+        ]
       },
       "details": [
         {

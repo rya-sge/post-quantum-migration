@@ -124,6 +124,7 @@ Each entry says who decided:
   - [D266 — Solana's consensus safety and Algorand's ML-DSA, and what each rests on (2026-12-21)](#d266--solanas-consensus-safety-and-algorands-ml-dsa-and-what-each-rests-on-2026-12-21)
   - [D267 — A trapped-ion control paper of July 2024 is out of scope, not a reading-list item (2026-12-21)](#d267--a-trapped-ion-control-paper-of-july-2024-is-out-of-scope-not-a-reading-list-item-2026-12-21)
   - [D268 — A chain's level is read from the chain, not from its announcement (2026-12-21)](#d268--a-chains-level-is-read-from-the-chain-not-from-its-announcement-2026-12-21)
+  - [D276 — "Not stated" cites the source that was read (2026-12-21)](#d276--not-stated-cites-the-source-that-was-read-2026-12-21)
 - [Data and categories](#data-and-categories)
   - [D262 — A node upgrade's version links to the release it names, wherever the project publishes it (2026-12-19)](#d262--a-node-upgrades-version-links-to-the-release-it-names-wherever-the-project-publishes-it-2026-12-19)
   - [D263 — RGB joins Bitcoin layers, and a Bitcoin layer need not be a chain (2026-12-19)](#d263--rgb-joins-bitcoin-layers-and-a-bitcoin-layer-need-not-be-a-chain-2026-12-19)
@@ -1392,6 +1393,31 @@ convention of D259 held and still went stale within hours — the search date wa
 9 December and the change merged at 19:27 UTC the same day — which is an
 argument for re-reading `none` on chains that are visibly moving, not against
 dating absences.
+
+### D276 — "Not stated" cites the source that was read (2026-12-21)
+
+**Decision:** an `old_keys` statement of `"Not stated"` carries at least one
+reference, like any other. The rule of plan #71 D15, which refused a reference
+here, is amended; three rows gained a citation (NEAR, Algorand, Flare).
+
+**Why:** the `legacy_keys` field added the same day requires a citation on the
+identical phrase, so one row could show "Not stated" twice, a few items apart,
+under opposite rules. A source read and found silent is evidence. Without the
+citation a reader cannot tell it from a row nobody looked at, which is the
+distinction the whole field exists to draw.
+
+**Alternatives considered:** merging the two fields into one, which would have
+removed the contradiction by removing the distinction between what a published
+plan says about keys nobody moves and what a migration does to the key of an
+account that moves; and leaving both rules as they were, which keeps two
+conventions for one phrase with nothing recorded to explain why.
+
+**Status:** amends plan #71 D15 on this point only. D15 otherwise stands:
+`old_keys` still belongs to a path, and a path still has to carry one.
+
+**Decided by:** the maintainer, in interview, on an assistant's recommendation.
+The contradiction was found by reading the checker, not by the survey that
+created it.
 
 
 ## Data and categories

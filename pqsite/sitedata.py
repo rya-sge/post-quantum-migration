@@ -1005,9 +1005,11 @@ def _check_path(entry: dict, layers: list[str], where: str) -> list[Problem]:
     old_keys = entry.get("old_keys")
     if not (isinstance(old_keys, dict) and isinstance(old_keys.get("text"), str) and old_keys["text"].strip()):
         problems.append(error(where, f"path without old_keys {{text, refs}}: say what happens to keys that never move, or {OLD_KEYS_NOT_STATED!r}"))
-    elif old_keys["text"] == OLD_KEYS_NOT_STATED and old_keys.get("refs"):
-        problems.append(error(where, f"old_keys {OLD_KEYS_NOT_STATED!r} takes no refs"))
-    elif old_keys["text"] != OLD_KEYS_NOT_STATED and not old_keys.get("refs"):
+    elif not old_keys.get("refs"):
+        # Every old_keys cites, "Not stated" included (D15 amended, 2026-12-21). The old rule refused a
+        # reference here, while `legacy_keys` a few items down the same row requires one: two opposite
+        # conventions for the identical phrase. A source that was read and does not answer is worth
+        # showing, because without it a reader cannot tell silence from a row nobody looked at.
         problems.append(error(where, "old_keys text must cite at least one reference"))
     return problems
 

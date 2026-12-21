@@ -4719,6 +4719,7 @@
     "id": "CH-1040",
     "title": "Algorand Developer Portal, Post-Quantum Accounts: \"Rekeying is the migration path\", the address stays, only the Falcon key authorizes afterwards, and a close-out recreates the account under its original Ed25519 key (undated)",
     "publisher": "Algorand Foundation",
+    "date": "",
     "url": "https://dev.algorand.co/concepts/accounts/post-quantum/",
     "kind": "official",
     "accessed": "2026-12-21"
@@ -4727,6 +4728,7 @@
     "id": "CH-1041",
     "title": "Algorand Developer Portal, Rekeying accounts: rekeying back to the account's own address removes the authorized address, and --close-to reverts signing authority to the original address (undated)",
     "publisher": "Algorand Foundation",
+    "date": "",
     "url": "https://dev.algorand.co/concepts/accounts/rekeying/",
     "kind": "official",
     "accessed": "2026-12-21"
