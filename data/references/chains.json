@@ -4438,10 +4438,10 @@
   },
   {
     "id": "CH-1009",
-    "title": "orb-devnet-0 produces blocks and finalizes: the devnet tests PQ Orbit from genesis, recorded at 00:04:48 UTC, and the page lists PQ Orbit as the option without leanVM",
-    "publisher": "Ethereum Foundation (pq.ethereum.org)",
-    "date": "2026-12-17",
-    "url": "https://pq.ethereum.org/updates/",
+    "title": "orb-devnet-0 spec (marked Draft, last revised 16 Dec 2026): Orbit consensus at genesis with 160-bit leanXMSS; the devnet follows the pq-orbit consensus-specs branch at CORE_SIZE 7,168 and ORBIT_SIZE 1,024, not EIP-8558's published 6,144 and 2,048; its execution layer runs a leanVM 0.23 leanSPHINCS precompile, so no post-quantum transactions",
+    "publisher": "ethPandaOps (notes.ethereum.org)",
+    "date": "2026-12-16",
+    "url": "https://notes.ethereum.org/@ethpandaops/orb-devnet-0",
     "kind": "official",
     "accessed": "2026-12-19"
   },
@@ -4456,11 +4456,11 @@
   },
   {
     "id": "CH-1011",
-    "title": "Izar gains a shared development specification: consensus-specs adds Izar as the common base for PQ Gasper and PQ Orbit, and the choice between the designs remains open",
-    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "title": "Introduce specs for Izar (#6014), commit 16d4169: consensus-specs gains Izar as a development specification, adding presets/mainnet/izar.yaml across 23 files",
+    "publisher": "ethereum/consensus-specs (GitHub)",
     "date": "2026-12-16",
-    "url": "https://pq.ethereum.org/updates/",
-    "kind": "official",
+    "url": "https://github.com/ethereum/consensus-specs/commit/16d41698f890079bacc7e7f8e3b37661b4c55e67",
+    "kind": "code",
     "accessed": "2026-12-19"
   },
   {
@@ -4492,11 +4492,11 @@
   },
   {
     "id": "CH-1015",
-    "title": "The Frames draft lowers the base transaction cost, from 12,000 to 9,000 gas, and the verification gas cap covers execution gas",
-    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "title": "Update EIP-8141: lower FRAME_TX_INTRINSIC_COST to 9000, commit cd68a8f: the rationale gives it as EIP-2780's 12,000 gas base cost less the 3,000 allocated to one ECDSA recovery, which frame transactions postpone to the point of verification; LEANSPHINCS_VERIFIER stays at 21,200 gas",
+    "publisher": "ethereum/EIPs (GitHub)",
     "date": "2026-12-18",
-    "url": "https://pq.ethereum.org/updates/",
-    "kind": "official",
+    "url": "https://github.com/ethereum/EIPs/commit/cd68a8f704038dd75361225044e852582f1d4ed1",
+    "kind": "code",
     "accessed": "2026-12-19"
   },
   {
@@ -4633,5 +4633,14 @@
     "url": "https://github.com/cardano-foundation/CIPs/tree/6021670d2a2785d08acf5b7bb779c60a22c9ac23/CPS-0027",
     "kind": "official",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1031",
+    "title": "All Core Devs Execution #251 corrected transcript at commit b00119d7: the chair moves EIP-7851 and EIP-8151 to Scheduled For Inclusion, and on the Hegotá specification freeze says \"Obviously, this cannot be guaranteed\"; the call also moves the next ACDE off Thursday 31 December to the Tuesday",
+    "publisher": "ethereum/pm (GitHub)",
+    "date": "2026-12-17",
+    "url": "https://github.com/ethereum/pm/blob/b00119d7cbd3e42cac19e80454572b7cd60456bb/.github/ACDbot/artifacts/acde/2026-12-17_251/transcript_corrected.vtt",
+    "kind": "code",
+    "accessed": "2026-12-19"
   }
 ]

@@ -2214,13 +2214,14 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "The EF favours releasing Hegotá on mainnet in Q1 2027 for a post-quantum execution layer ([[std:eip-8141]] frames, [[std:eip-8288]]), and the fork has no activation date; post-quantum {{smart-account|smart accounts}} via [[std:erc-4337]] meanwhile [[CH-0054]] [[CH-0991]]. The draft Strawmap, an EF Protocol document, places Hegotá in mid 2027 instead, on a drawing whose own disclaimer box calls it a strawman and its EF takes \"not authoritative or representative\" [[CH-1012]] [[CH-1013]]. On 17 Dec 2026 All Core Devs Execution #251 scheduled two account migration proposals into Hegotá: [[std:eip-7851]], which lets an account permanently disable its {{ecdsa}} key, and [[std:eip-8151]], which limits ecRecover [[CH-0991]]",
-          "short": "The EF favours Hegotá in Q1 2027 for a post-quantum execution layer; the draft Strawmap says mid 2027",
+          "text": "Hegotá, which carries the post-quantum execution layer ([[std:eip-8141]] frames, [[std:eip-8288]]), has no activation date, and the EF's own summary says so; the EF favours releasing it on mainnet in Q1 2027, while the draft Strawmap estimates mid 2027 [[CH-0054]] [[CH-0991]] [[CH-1012]]. The Strawmap is an EF Protocol document whose own disclaimer box calls it a strawman and its EF takes \"not authoritative or representative\", so its date is an estimate and not a schedule [[CH-1012]] [[CH-1013]]. On 17 Dec 2026 All Core Devs Execution #251 scheduled two account migration proposals into Hegotá: [[std:eip-7851]], which lets an account permanently disable its {{ecdsa}} key, and [[std:eip-8151]], which limits ecRecover [[CH-1031]] [[CH-0991]]; post-quantum {{smart-account|smart accounts}} via [[std:erc-4337]] meanwhile [[CH-0054]]",
+          "short": "Hegotá has no activation date; the EF favours Q1 2027 and the draft Strawmap estimates mid 2027",
           "refs": [
             "CH-0054",
             "CH-0991",
             "CH-1012",
-            "CH-1013"
+            "CH-1013",
+            "CH-1031"
           ]
         },
         "consensus": {
@@ -2368,7 +2369,7 @@
           ]
         },
         {
-          "text": "pq-orbit (Ethlabs: Caspar Schwarz-Schilling, Francesco and Barnabé, 10 Dec 2026): validators sign with leanXMSS, about 2.2 KB against 96 bytes for BLS, without aggregation, so only a capped set of attesters votes each epoch: the largest validators every epoch, the others in rotation; every validator still proposes [[CH-0161]]. The published [[std:eip-8558]] (Draft, created 11 Dec 2026, by Francesco D'Amato and Terence) replaces that post's preliminary 8,000 to 16,000 with CORE_SIZE 6,144 and ORBIT_SIZE 2,048, and states that it removes the dependency on proof aggregation rather than waiting for it [[CH-1008]]",
+          "text": "pq-orbit (Ethlabs: Caspar Schwarz-Schilling, Francesco and Barnabé, 10 Dec 2026): validators sign with leanXMSS, about 2.2 KB against 96 bytes for BLS, without aggregation, so only a capped set of attesters votes each epoch: the largest validators every epoch, the others in rotation; every validator still proposes [[CH-0161]]. The published [[std:eip-8558]] (Draft, created 11 Dec 2026, by Francesco D'Amato and Terence) replaces that post's preliminary 8,000 to 16,000 with CORE_SIZE 6,144 and ORBIT_SIZE 2,048, and states that it removes the dependency on proof aggregation rather than waiting for it [[CH-1008]]. The seat counts are not settled: orb-devnet-0 did not run the EIP's figures but the pq-orbit consensus-specs branch, at 7,168 core and 1,024 sampled seats [[CH-1009]]",
           "refs": [
             "CH-0161",
             "CH-1008"
@@ -2443,8 +2444,9 @@
           ]
         },
         {
-          "text": "That call set 29 December as the target for a Hegotá specification freeze and said the date cannot be guaranteed [[CH-0991]]",
+          "text": "That call set 29 December as the target for a Hegotá specification freeze, the Tuesday it moved the next ACDE to, and its chair said \"Obviously, this cannot be guaranteed\" [[CH-1031]] [[CH-0991]]",
           "refs": [
+            "CH-1031",
             "CH-0991"
           ]
         },
@@ -2465,13 +2467,13 @@
           ]
         },
         {
-          "text": "[[std:eip-8141]] lowered its base transaction cost from 12,000 to 9,000 gas on 18 Dec 2026, keeping the leanSPHINCS verifier at 21,200 gas, and the draft now signs over a 40-byte SHAKE256 hash [[CH-1015]]",
+          "text": "[[std:eip-8141]] lowered FRAME_TX_INTRINSIC_COST from 12,000 to 9,000 gas on 18 Dec 2026, keeping the leanSPHINCS verifier at 21,200 gas. That is not a discount: the rationale gives 9,000 as EIP-2780's 12,000 gas base cost less the 3,000 allocated to one ECDSA recovery, which a frame transaction postpones to the point where a signature is actually verified [[CH-1015]]",
           "refs": [
             "CH-1015"
           ]
         }
       ],
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-21"
     },
     {
       "id": "base",
