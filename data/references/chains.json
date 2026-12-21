@@ -4627,10 +4627,10 @@
   },
   {
     "id": "CH-1030",
-    "title": "CPS-0027: Approaches to post-quantum signatures, Category Plutus, Status Open, created 2026-01-29",
+    "title": "CPS-0027: Approaches to post-quantum signatures, Category Plutus, Status Open, created 2026-01-29; merged 2026-05-12 (pull request 1144), read at commit 6021670",
     "publisher": "cardano-foundation/CIPs (GitHub)",
     "date": "2026-01-29",
-    "url": "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027",
+    "url": "https://github.com/cardano-foundation/CIPs/tree/6021670d2a2785d08acf5b7bb779c60a22c9ac23/CPS-0027",
     "kind": "official",
     "accessed": "2026-12-21"
   }
