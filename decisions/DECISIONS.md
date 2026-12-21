@@ -191,6 +191,8 @@ Each entry says who decided:
   - [D226 — A channel that was checked and found not to exist says so (2026-12-18)](#d226--a-channel-that-was-checked-and-found-not-to-exist-says-so-2026-12-18)
   - [D234 — Twelve priority chains added, and the four claims that had to be checked first (2026-12-18)](#d234--twelve-priority-chains-added-and-the-four-claims-that-had-to-be-checked-first-2026-12-18)
   - [D258 — Bitcoin's exposed public keys are a page with its own data file, not a category, and no row names an owner (2026-12-19)](#d258--bitcoins-exposed-public-keys-are-a-page-with-its-own-data-file-not-a-category-and-no-row-names-an-owner-2026-12-19)
+  - [D280 — Old keys are labelled with ten unranked answers, not a graded level (2026-12-21)](#d280--old-keys-are-labelled-with-ten-unranked-answers-not-a-graded-level-2026-12-21)
+  - [D281 — Every row with a published path answers the old-keys question (2026-12-21)](#d281--every-row-with-a-published-path-answers-the-old-keys-question-2026-12-21)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
@@ -2019,6 +2021,79 @@ It is a page and not a category. It has its own data file `data/bitcoin-exposure
 - re-reading the chain on 19 December for the page, refused because the dataset is coherent as one snapshot; a spot-check of five addresses that day found four unchanged and the one Taproot address moved, which is why the caveat about balances moving block by block is on the page.
 
 **Decided by:** the maintainer asked for the page. That it is a page rather than a category was the run orchestrator's reading, checked against `pqsite/` before building. The owner-name check in the loader, the ordering by read balance, the withdrawal of the unverified Chainalysis figure and the wording of the P2PK uncertainty are assistant judgements made on the sources read.
+
+### D280 — Old keys are labelled with ten unranked answers, not a graded level (2026-12-21)
+
+**Decision:** each row with a published migration carries a `legacy_keys` line
+answering "do legacy keys still unlock funds after migration?" with one of ten
+labels: No classical key, Revoked, Replaced, Valid until removed, Separate
+account, Classical key still signs, Retirement announced, Sunset by rule, Both
+keys sign, Not stated. The labels are **unranked**, and the field is a line in
+the row's details rather than a ninth column.
+
+**Why unranked.** The site's eight columns measure progress toward
+post-quantum; this measures residual exposure *after* migrating, a different
+axis. A rank would make Aptos' reversible rotation look worse than Bittensor's
+irreversible revocation, when reversibility is a feature only the post-quantum
+key holder can use.
+
+**Why a line and not a column.** Sixty-three rows have no migration and so no
+answer. Sixty-three identical cells on a table already carrying eight columns
+would measure an axis ruled not comparable to them. Had it become a column, the
+empty rows would have read "No migration yet", never "not applicable": those are
+the rows whose old keys are entirely exposed, and "not applicable" reads as
+reassurance.
+
+**The idea is PQ Tracker's**, carried there as "Old keys" among eight metrics.
+The question was taken; the answers were not. Every row was built from the
+project's own documentation, code or proposals, and a credit line ships in the
+"Ideas from others" section.
+
+**Two labels were added by the second pass, against the first pass's own
+findings.** The survey of the 27 most advanced rows reported that no chain
+publishes a deadline and that none requires both signatures. Both were true of
+those 27 and false of the four rows below them: BIP-361 specifies a flag-day
+five years after activation, and Flare's hybrid stage has every transaction
+signed by both the ECDSA and the post-quantum key.
+
+**Boundaries that were argued rather than assumed.** *Sunset by rule* against
+*Revoked*: Bittensor's revocation is per account and chosen, Bitcoin's is
+chain-wide and happens whatever the holder does. *Sunset by rule* against
+*Retirement announced*: Arc, Stellar and the XRP Ledger state an intention,
+BIP-361 specifies a consensus mechanism on a schedule. *Both keys sign* against
+*Classical key still signs*: on TON and QANplatform the post-quantum key
+authorises nothing, on Flare it is in every signature and neither key can be
+removed.
+
+**A "Not stated" here cites its source**, unlike the upgrade-path field before
+D276 amended it. A source read and found silent is evidence.
+
+**Alternatives considered:** a graded level, rejected above; a ninth grid
+column, rejected above; merging *Valid until removed* with *Separate account*,
+offered by the survey and advised against by it; and folding Flare into *Not
+stated*, which would hide the only "both signatures" case on the site.
+
+**Decided by:** the maintainer, in interview, on the surveying seat's
+recommendation. The ten labels and their boundaries are that seat's work.
+
+### D281 — Every row with a published path answers the old-keys question (2026-12-21)
+
+**Decision:** a chain row carrying a `path` carries a `legacy_keys` line, and a
+test asserts it. A row that answers "Not stated" satisfies this; a row that is
+silent does not.
+
+**Why:** the first survey scoped itself to accounts at `testing` or above and
+found four rows below that line with published migrations and no answer — one
+of them Bitcoin, whose answer turned out to be the most consequential in the
+set. A scope rule that was reasonable when written left the most exposed rows
+unexamined, and nothing would have reported that.
+
+**What it does not require.** A row with no published path needs no line; those
+rows have no migration to ask about. The invariant follows the path, not the
+level.
+
+**Decided by:** a seat's finding after its own survey's scope proved too narrow,
+accepted as a default.
 
 
 ## Design, accessibility and theme
