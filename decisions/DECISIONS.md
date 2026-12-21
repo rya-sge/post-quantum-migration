@@ -77,6 +77,7 @@ Each entry says who decided:
   - [D255 — Sui stays live after the ecosystem recap, because capability is not use (2026-12-18)](#d255--sui-stays-live-after-the-ecosystem-recap-because-capability-is-not-use-2026-12-18)
   - [D270 — BNB Chain's accounts layer moves to Testing on the chain's answer, not the announcement (2026-12-21)](#d270--bnb-chains-accounts-layer-moves-to-testing-on-the-chains-answer-not-the-announcement-2026-12-21)
   - [D271 — Cosmos keeps Testing although Cosmos Labs now says not to enable post-quantum keys (2026-12-21)](#d271--cosmos-keeps-testing-although-cosmos-labs-now-says-not-to-enable-post-quantum-keys-2026-12-21)
+  - [D277 — Production on an accounts layer is shown by a dated count of transactions and senders (2026-12-21)](#d277--production-on-an-accounts-layer-is-shown-by-a-dated-count-of-transactions-and-senders-2026-12-21)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -125,6 +126,8 @@ Each entry says who decided:
   - [D267 — A trapped-ion control paper of July 2024 is out of scope, not a reading-list item (2026-12-21)](#d267--a-trapped-ion-control-paper-of-july-2024-is-out-of-scope-not-a-reading-list-item-2026-12-21)
   - [D268 — A chain's level is read from the chain, not from its announcement (2026-12-21)](#d268--a-chains-level-is-read-from-the-chain-not-from-its-announcement-2026-12-21)
   - [D276 — "Not stated" cites the source that was read (2026-12-21)](#d276--not-stated-cites-the-source-that-was-read-2026-12-21)
+  - [D278 — Where a project's documentation and its roadmap disagree about today, the documentation wins (2026-12-21)](#d278--where-a-projects-documentation-and-its-roadmap-disagree-about-today-the-documentation-wins-2026-12-21)
+  - [D279 — A project's newsletter is an official roadmap source (2026-12-21)](#d279--a-projects-newsletter-is-an-official-roadmap-source-2026-12-21)
 - [Data and categories](#data-and-categories)
   - [D262 — A node upgrade's version links to the release it names, wherever the project publishes it (2026-12-19)](#d262--a-node-upgrades-version-links-to-the-release-it-names-wherever-the-project-publishes-it-2026-12-19)
   - [D263 — RGB joins Bitcoin layers, and a Bitcoin layer need not be a chain (2026-12-19)](#d263--rgb-joins-bitcoin-layers-and-a-bitcoin-layer-need-not-be-a-chain-2026-12-19)
@@ -873,6 +876,39 @@ Each entry says who decided:
 - **Alternatives considered:** moving both cells to Planned, recorded above as arguable rather than taken; leaving the row untouched because no level changed, refused because the cells asserted an opt-in capability that the publisher now tells chains not to use.
 - **Decided by:** assistant, under the published level definitions; the arguable alternative is flagged for the maintainer.
 
+### D277 — Production on an accounts layer is shown by a dated count of transactions and senders (2026-12-21)
+
+**Decision:** where a chain's indexer offers a signature-scheme filter, the
+`production` level on an accounts layer is evidenced by a dated count of
+post-quantum-signed transactions **and distinct senders over a named day**. A
+single explorer link to a single transaction is not enough on its own.
+
+**Why:** the level asks for use beyond the provider's own announcement, and for
+that use to be real rather than one demonstration account. One transaction
+cannot tell those apart; a day's spread of senders and transaction types can.
+Algorand's row had rested on one explorer link for four months, and the count
+that replaced it found 10,696 Falcon-signed transactions from 169 senders on 19
+December 2026, across asset transfers, application calls, payments and key
+registrations.
+
+**Why distinct senders, and not a transaction total.** One busy account can
+produce any number of transactions. The sender count is what separates a live
+user base from a single integration, and the transaction types say whether the
+use is ordinary or a narrow test.
+
+**What this does not require.** A chain whose indexer offers no such filter is
+not held to it: Sui's does not, and its row says what could not be counted
+rather than claiming an absence. The rule raises what counts as proof where
+proof is available; it does not turn a missing tool into a level.
+
+**Alternatives considered:** accepting an explorer link as before, refused
+because it cannot show use is real; and requiring a count on every chain,
+refused because it would punish rows whose chains publish no filter.
+
+**Decided by:** a seat's finding, accepted as a default. The count was taken
+from a third-party indexer rather than the chain's own service, which is the
+stronger evidence for a level that asks to go beyond the provider's word.
+
 
 ## Sources and citations
 
@@ -1418,6 +1454,53 @@ conventions for one phrase with nothing recorded to explain why.
 **Decided by:** the maintainer, in interview, on an assistant's recommendation.
 The contradiction was found by reading the checker, not by the survey that
 created it.
+
+### D278 — Where a project's documentation and its roadmap disagree about today, the documentation wins (2026-12-21)
+
+**Decision:** when a project's reference documentation and its roadmap or
+marketing describe a different present, the row follows the documentation and
+says the roadmap slipped, rather than repeating the promise.
+
+**Why:** a roadmap states intent and ages without being corrected; documentation
+describes what the software does and is fixed when it is wrong. Algorand's June
+2026 roadmap promised native post-quantum multisig by the end of 2026, a
+November article wrote of hybrid accounts as already delivered, and the
+developer documentation says plainly that multisig accounts remain Ed25519-only
+by design. Algorand's own post of 18 December 2026 put both back under "Our
+roadmap", settling it the documentation's way.
+
+**What the row says instead of the promise.** That the capability is not there
+today, what the documentation gives as the limitation, and that the earlier date
+has moved — naming both dates, so a reader can see the slip rather than infer it.
+
+**Alternatives considered:** following the most recent source whatever its kind,
+refused because a marketing page is often the most recent; and reporting the
+disagreement without resolving it, refused because the question "does this exist
+today" has an answer.
+
+**Decided by:** a seat's finding, accepted as a default.
+
+### D279 — A project's newsletter is an official roadmap source (2026-12-21)
+
+**Decision:** a project's own newsletter counts as an official source for its
+roadmap, and supersedes an older dated roadmap page where the two conflict.
+
+**Why:** Algorand's *PQ Matters* newsletter of 10 December 2026 carried the
+network's ML-DSA plans nine days before the account post the row had been built
+on, in far more detail, and superseded every date in a roadmap page whose
+end-2026 targets had already lapsed. A row that cites only the standing roadmap
+page will go stale in exactly the way that page does.
+
+**What it does not change.** The kind stays `official` and the two dates still
+apply, the newsletter's own publication date and the date it was read. A
+newsletter is not evidence of what a network does, only of what the project says
+it plans; D274 still governs what a level may be read from.
+
+**Alternatives considered:** treating a newsletter as media, refused because the
+publisher is the project itself; and preferring the standing roadmap page as the
+canonical statement, refused because it had lapsed without being corrected.
+
+**Decided by:** a seat's finding, accepted as a default.
 
 
 ## Data and categories
