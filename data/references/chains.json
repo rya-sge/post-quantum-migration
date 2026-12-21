@@ -4795,5 +4795,23 @@
     "url": "https://eips.ethereum.org/EIPS/eip-7851",
     "kind": "official",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1049",
+    "title": "Linea Mainnet's PQAI 2027 roadmap: \"Post-quantum accounts, plus post-quantum keys for governance and operations\", \"In step with Ethereum as its standards finalize\"",
+    "publisher": "Linea",
+    "date": "2026-12-17",
+    "url": "https://linea.build/blog/linea-mainnet-pqai-2027-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1050",
+    "title": "Our PQAI Commitment for Lineth: \"Post-quantum QBFT, the approach set out in our Besu plan\", and post-quantum signatures for sequencer, operator and governance keys",
+    "publisher": "Consensys (Declan Fox)",
+    "date": "2026-12-10",
+    "url": "https://consensys.com/blog/our-pqai-commitment-for-lineth",
+    "kind": "official",
+    "accessed": "2026-12-21"
   }
 ]

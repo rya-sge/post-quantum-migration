@@ -475,5 +475,32 @@
     "url": "https://x.com/SuccinctLabs/status/2133998954236776812",
     "kind": "x",
     "accessed": "2026-12-18"
+  },
+  {
+    "id": "RP-0054",
+    "title": "Linea Mainnet's PQAI 2027 roadmap",
+    "publisher": "Linea",
+    "date": "2026-12-17",
+    "url": "https://linea.build/blog/linea-mainnet-pqai-2027-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "RP-0055",
+    "title": "Our PQAI Commitment for Lineth",
+    "publisher": "Consensys (Declan Fox)",
+    "date": "2026-12-10",
+    "url": "https://consensys.com/blog/our-pqai-commitment-for-lineth",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "RP-0056",
+    "title": "From hypothetical to scheduled: why PQ/AI has to come first",
+    "publisher": "Consensys (Kanchan Kaur)",
+    "date": "2026-11-26",
+    "url": "https://consensys.com/blog/from-hypothetical-to-scheduled-why-pq-ai-has-to-come-first",
+    "kind": "official",
+    "accessed": "2026-12-21"
   }
 ]

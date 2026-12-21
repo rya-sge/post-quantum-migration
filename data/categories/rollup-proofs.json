@@ -7,7 +7,7 @@
     "Most zk provers are hash-based inside but end in a small {{snark}} over the {{bn254}} curve to save gas, and on 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers [[RP-0001]].",
     "Optimistic rollups rely mostly on hash functions, but their signatures and blob checks are not post-quantum yet."
   ],
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-21",
   "layers": [
     "status"
   ],
@@ -211,20 +211,44 @@
       "kind": "zk-rollup (gnark, moving to RISC-V)",
       "layers": {
         "status": {
-          "level": "none",
-          "text": "No post-quantum roadmap published; its Ethereum verifier is a PLONK verifier over {{bn254}} [[RP-0015]] (searched 2026-12-09)",
-          "refs": ["RP-0015"]
+          "level": "planned",
+          "text": "Linea published a roadmap for the proof path on 17 Dec 2026 [[RP-0054]]: the final proof Ethereum checks moves from {{bn254}} to BLS12-381, then to \"a direct hash-based proof verified natively by Ethereum\". Consensys says BLS12-381 \"is not post-quantum, so it is a stopgap\" [[RP-0055]]. The hash-based step has \"no fork or date agreed yet\"; today's verifier is PLONK over BN254 [[RP-0054]] [[RP-0015]] (searched 2026-12-21)",
+          "short": "Roadmap of 17 Dec 2026: {{bn254}} to BLS12-381, a stopgap, then a hash-based proof with no agreed date.",
+          "refs": ["RP-0054", "RP-0055", "RP-0015"]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "hash-based-proofs"
+      ],
       "today": [
         "bn254"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-09)",
-        "refs": []
+        "text": "February 2027 (target): Linea Mainnet's final proof moves to BLS12-381, a classical stopgap, after audit, testnet and governance; the hash-based step has no agreed date [[RP-0054]]",
+        "date": "2027-02",
+        "refs": ["RP-0054"]
       },
       "details": [
+        {
+          "text": "The roadmap's three steps, in Linea's words: the final proof \"moves from BN254 to BLS12-381 with no inner prover change\"; the RISC-V prover follows, keeping a BLS12-381 final proof; then a direct hash-based proof \"when Ethereum supports it\" [[RP-0054]].",
+          "refs": ["RP-0054"]
+        },
+        {
+          "text": "Consensys, which maintains the stack, targets January 2027 for the Lineth release that moves the final proof, and says Linea Mainnet \"should follow in February after audit, testnet, and governance approval\" [[RP-0054]] [[RP-0055]]. Both posts call these engineering targets, and each network decides through its own governance [[RP-0054]] [[RP-0055]].",
+          "refs": ["RP-0054", "RP-0055"]
+        },
+        {
+          "text": "The RISC-V prover is targeted for end-to-end testing in the first quarter of 2027, still with a BLS12-381 final proof [[RP-0055]]. Aggregation then verifies hash-based proofs inside a guest program, which Consensys says leaves the final proof as the only curve step [[RP-0055]].",
+          "refs": ["RP-0055"]
+        },
+        {
+          "text": "Consensys said on 26 Nov 2026 that Lineth is \"already migrating their own L2 primitives to PQ/AI resistant ones, such as Blake hashing in place of Poseidon and post-quantum {{stark|STARKs}}\" [[RP-0056]]. That is the inner proof, which does not reach Ethereum.",
+          "refs": ["RP-0056"]
+        },
+        {
+          "text": "The {{bn254}} wrapper Lineth is removing is produced by gnark, the proving library Consensys maintains, and Consensys says the SP1 proofs Base accepts are PLONK proofs over BN254 produced with gnark [[RP-0055]]. It intends to publish a reusable BLS12-381 verifier and a migration guide for every gnark user [[RP-0055]].",
+          "refs": ["RP-0055"]
+        },
         {
           "text": "6 Dec 2026: Linea acknowledged the Ethereum Foundation's BN254 guidance and said it knows of no exploit [[RP-0016]].",
           "refs": ["RP-0016"]
@@ -234,11 +258,11 @@
           "refs": ["RP-0017"]
         },
         {
-          "text": "Lineth's README says the stack is \"built on lattice-based cryptography\" [[BR-0286]]. That does not reach Ethereum: the proof checked there is a PLONK proof over {{bn254}}, so a withdrawal is no more post-quantum than that pairing check [[RP-0015]].",
-          "refs": ["BR-0286", "RP-0015"]
+          "text": "Lineth's README says the stack is \"built on lattice-based cryptography\" [[BR-0286]]. Consensys says that core is Vortex, whose security rests on hash functions and the Ring-SIS lattice problem, with the curve layers on top because a pairing check is what Ethereum verifies cheaply today [[RP-0055]]. That does not reach Ethereum: the proof checked there is a PLONK proof over {{bn254}} [[RP-0015]].",
+          "refs": ["BR-0286", "RP-0055", "RP-0015"]
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-21",
       "rollup_stage": {
         "stage": 0,
         "label": "Full training wheels",
@@ -521,8 +545,8 @@
       "refs": ["RP-0001", "RP-0007", "RP-0020", "RP-0021"]
     },
     {
-      "text": "Scroll, Linea, Taiko and Succinct have published no post-quantum plan; Linea's promised roadmap was not found [[RP-0016]].",
-      "refs": ["RP-0016"]
+      "text": "Scroll and Taiko have published no post-quantum plan (each row gives its search date). Linea's arrived on 17 Dec 2026 and Succinct's on 8 Dec, and the first step of each is another curve: both move the proof Ethereum checks from {{bn254}} to BLS12-381, which Consensys calls a stopgap and which is not post-quantum [[RP-0054]] [[RP-0055]] [[RP-0042]].",
+      "refs": ["RP-0054", "RP-0055", "RP-0042"]
     },
     {
       "text": "Optimistic rollups' fault proofs are hash-based, but their blob checks use KZG over BLS12-381 and no published roadmap covers the proof system itself [[RP-0026]] [[RP-0029]] [[RP-0027]].",

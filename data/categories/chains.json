@@ -5383,19 +5383,22 @@
       "kind": "L2 (zk rollup)",
       "layers": {
         "accounts": {
-          "level": "none",
-          "text": "No Linea post-quantum plan for accounts found; account and transaction signing are not on its docs' list of differences from Ethereum Mainnet, and it supports [[std:eip-7702]] delegation [[CH-0257]] [[CH-0258]] (searched 2026-12-12)",
-          "short": "No Linea post-quantum plan for accounts found; it supports EIP-7702 delegation",
+          "level": "planned",
+          "text": "Linea's roadmap of 17 Dec 2026 lists \"post-quantum accounts, plus post-quantum keys for governance and operations\", timed \"in step with Ethereum as its standards finalize\", with no date of its own [[CH-1049]]. Consensys says a Lineth network inherits Ethereum's account signatures through Besu, and may adopt a finalised Ethereum specification for the rollup's own account signatures without waiting for mainnet's fork [[CH-1050]]. Linea names no scheme (searched 2026-12-21)",
+          "short": "Roadmap of 17 Dec 2026 lists post-quantum accounts \"in step with Ethereum\", with no date and no scheme named",
           "refs": [
+            "CH-1049",
+            "CH-1050",
             "CH-0257",
             "CH-0258"
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "Linea Mainnet runs a single, trusted Maru {{validator}} [[CH-0260]]; a transaction reaches hard finality when the ZK proof of its batch is verified on Ethereum and that L1 block is finalized [[CH-0261]]. No post-quantum plan for its validator or operator keys found (searched 2026-12-12)",
-          "short": "A single, trusted Maru {{validator}}; finality once the batch's ZK proof is verified on Ethereum; no post-quantum plan found",
+          "level": "planned",
+          "text": "Linea Mainnet runs a single, trusted Maru {{validator}} on QBFT [[CH-0260]], and a transaction reaches hard finality once its batch's ZK proof is verified on Ethereum [[CH-0261]]. Consensys plans post-quantum QBFT for Lineth, following its Besu plan, and says Ethereum's hash-based validator signatures on the beacon chain do not reach QBFT [[CH-1050]]. Sequencer, operator and governance keys are to support post-quantum signatures, with no date [[CH-1050]] (searched 2026-12-21)",
+          "short": "A single, trusted Maru {{validator}} on QBFT; Consensys plans post-quantum QBFT and post-quantum operator keys, with no date",
           "refs": [
+            "CH-1050",
             "CH-0260",
             "CH-0261"
           ]
@@ -5406,10 +5409,31 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-12)",
-        "refs": []
+        "text": "No date of Linea's own: accounts and operating keys move \"in step with Ethereum as its standards finalize\" [[CH-1049]]",
+        "refs": [
+          "CH-1049"
+        ]
       },
       "details": [
+        {
+          "text": "Linea's roadmap lists post-quantum accounts and post-quantum governance and operating keys alongside its three proof upgrades, and dates only the proof steps [[CH-1049]]. Consensys, which maintains the stack, says the Linea Consortium that governs Linea Mainnet sets that network's own plan and timetable [[CH-1050]]",
+          "refs": [
+            "CH-1049",
+            "CH-1050"
+          ]
+        },
+        {
+          "text": "Consensys' plan names the scheme Ethereum is proposing, not one of Linea's: post-quantum accounts through frame transactions ([[std:eip-8141]]) with native leanSPHINCS signatures, proposed for Hegot\u00e1, which the Ethereum Foundation favours targeting for Q1 2027 [[CH-1050]]. Core developers have not agreed the scope or a date [[CH-1050]]",
+          "refs": [
+            "CH-1050"
+          ]
+        },
+        {
+          "text": "For keys, Consensys intends Lineth to support post-quantum signatures for sequencer, operator and governance keys, \"with the next key registered before the current one is retired\", so each network can then retire the {{ecdsa|ECDSA}} authority they replace [[CH-1050]]",
+          "refs": [
+            "CH-1050"
+          ]
+        },
         {
           "text": "Linea's docs say functionality absent from their list of differences is identical to Ethereum Mainnet [[CH-0257]]; [[std:eip-7702]] transactions carry a signed authorization list whose entries each authorize the {{eoa|EOA}} to delegate to a specific contract [[CH-0258]]",
           "refs": [
@@ -5442,7 +5466,7 @@
           "id": "linea"
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-21"
     },
     {
       "id": "ink",
@@ -8163,7 +8187,7 @@
   ],
   "gaps": [
     {
-      "text": "No published post-quantum plan at all: Litecoin, Internet Computer (ICP), ZKsync Era (accounts) and Linea (both layers, searched 2026-12-12); Monero and Dogecoin have research only [[CH-0106]] [[CH-0100]] [[CH-0091]] [[CH-0829]]",
+      "text": "No published post-quantum plan at all: Litecoin, Internet Computer (ICP) and ZKsync Era (accounts); Monero and Dogecoin have research only (each row gives its search date) [[CH-0106]] [[CH-0100]] [[CH-0091]] [[CH-0829]]",
       "refs": [
         "CH-0106",
         "CH-0100",
