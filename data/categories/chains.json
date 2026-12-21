@@ -822,8 +822,8 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "Two steps, both planned. [[std:simd-0772]], an opt-in post-quantum finality signal for Alpenglow, is targeted for Feb 2027, about nine months earlier than before [[CH-1020]]: validators register {{ml-dsa|ML-DSA-44}} keys and sign finalisation votes, and the Foundation says a finalised block then cannot be reverted even if elliptic-curve cryptography is broken [[CH-1020]] [[CH-1021]]. Phase 2, the Quantumglow upgrade, still moves consensus itself to hash-based signatures by end 2027 [[CH-0016]] [[CH-0860]] [[CH-1020]]; a private prototype cluster runs all four cryptographic paths post-quantum: hash-based Ax votes, Falcon-512 for blocks and gossip, {{ml-kem}} for validator links [[CH-0017]]",
-          "short": "SIMD-0772 post-quantum finality for Alpenglow targeted Feb 2027, nine months earlier; Quantumglow still end 2027",
+          "text": "Two steps, both planned. [[std:simd-0772]], an opt-in post-quantum finality signal over Alpenglow, is targeted for Feb 2027, about nine months earlier than before [[CH-1020]]: validators register {{ml-dsa|ML-DSA-44}} keys and sign finalisation votes. The proposal covers finality safety only and guarantees neither liveness nor that the scheduled leader produced the block, so the Foundation's \"cannot be reverted even if elliptic-curve cryptography is broken\" is broader than what it specifies [[CH-1021]] [[CH-1020]]. Phase 2, the Quantumglow upgrade, still moves consensus itself to hash-based signatures by end 2027 [[CH-0016]] [[CH-0860]] [[CH-1020]]; a private prototype cluster runs all four cryptographic paths post-quantum: hash-based Ax votes, Falcon-512 for blocks and gossip, {{ml-kem}} for validator links [[CH-0017]]",
+          "short": "SIMD-0772 post-quantum finality for Alpenglow targeted Feb 2027, nine months earlier, but it covers safety only; Quantumglow still end 2027",
           "refs": [
             "CH-1020",
             "CH-1021",
