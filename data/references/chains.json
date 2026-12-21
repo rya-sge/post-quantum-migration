@@ -4714,5 +4714,39 @@
     "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
     "kind": "official",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1040",
+    "title": "Algorand Developer Portal, Post-Quantum Accounts: \"Rekeying is the migration path\", the address stays, only the Falcon key authorizes afterwards, and a close-out recreates the account under its original Ed25519 key (undated)",
+    "publisher": "Algorand Foundation",
+    "url": "https://dev.algorand.co/concepts/accounts/post-quantum/",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1041",
+    "title": "Algorand Developer Portal, Rekeying accounts: rekeying back to the account's own address removes the authorized address, and --close-to reverts signing authority to the original address (undated)",
+    "publisher": "Algorand Foundation",
+    "url": "https://dev.algorand.co/concepts/accounts/rekeying/",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1042",
+    "title": "Introducing the Quantum Preparedness Plan, stages 2 and 3: a quantum-safe signer added through set_options with no address change, then deprecation at a ledger still to be set, with dormant accounts frozen",
+    "publisher": "Stellar Development Foundation",
+    "date": "2026-06-09",
+    "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1043",
+    "title": "TIP-899, Account Migration: in-place permission replacement preserving the address, with a table of four strictness settings, and asset migration with old-account retirement as the second path",
+    "publisher": "TRON",
+    "date": "2026-07-01",
+    "url": "https://github.com/tronprotocol/tips/issues/899",
+    "kind": "official",
+    "accessed": "2026-12-21"
   }
 ]

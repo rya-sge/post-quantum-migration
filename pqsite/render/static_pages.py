@@ -265,12 +265,13 @@ no work exists.</li>
 They are not used as sources here.</p>
 <ul>{"".join(f"<li>{external_link(url, esc(label))}: {esc(note)}</li>" for url, label, note in OTHER_TRACKERS)}</ul>
 <h2 id="ideas-from-others">Ideas from others</h2>
-<p>Three features here were somebody else&rsquo;s idea. The data behind each is built from every project&rsquo;s own
+<p>Four features here were somebody else&rsquo;s idea. The data behind each is built from every project&rsquo;s own
 sources and is never copied from the site that gave the idea.</p>
 <ul>
 <li>The <a href="{ctx.link("node-upgrades.html")}">Node upgrades</a> page, from {external_link("https://www.alchemy.com/quantum-readiness", "Alchemy&rsquo;s Post-Quantum Readiness by Chain")}.</li>
 <li>The upgrade-path steps on the chain rows, from {external_link("https://www.certik.com/post-quantum/migration", "CertiK&rsquo;s post-quantum migration tracker")}.</li>
 <li>The &ldquo;Dates to watch&rdquo; list on the home page, from {external_link("https://x.com/hosseeb/status/2133048367219691619", "a post on X by @hosseeb")}.</li>
+<li>The &ldquo;Old keys&rdquo; answer in the <a href="{ctx.link("chains.html")}">chain</a> rows, from {external_link("https://pqtracker.xyz/", "PQ Tracker")}, which carries it as one of its eight metrics.</li>
 </ul>
 <h2>How it is built</h2>
 <p>The facts live in JSON data files. A short Python program using only the standard library checks every

@@ -241,7 +241,14 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-15",
+      "legacy_keys": {
+        "label": "Valid until removed",
+        "text": "A NEAR account keeps its address and its access keys are added and removed as the holder chooses: the docs say every account “can hold multiple keys from different schemes at the same time, allowing for a mix of classical and post-quantum keys if desired”, and nothing removes the {{eddsa|Ed25519}} or secp256k1 key for the holder [[CH-0146]]",
+        "refs": [
+          "CH-0146"
+        ]
+      }
     },
     {
       "id": "bittensor",
@@ -355,7 +362,15 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-19",
+      "legacy_keys": {
+        "label": "Revoked",
+        "text": "Binding a post-quantum key to an existing coldkey leaves only that key able to sign for it, and Bittensor's guide says the change “can't be undone” [[CH-1019]] [[CH-1016]]",
+        "refs": [
+          "CH-1019",
+          "CH-1016"
+        ]
+      }
     },
     {
       "id": "algorand",
@@ -533,7 +548,15 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-21"
+      "as_of": "2026-12-21",
+      "legacy_keys": {
+        "label": "Replaced",
+        "text": "Algorand's docs name rekeying as the migration path: the account keeps its public address and “from that point on, only the Falcon key can authorize its transactions” [[CH-1040]]. The switch is not permanent — rekeying back to the account's own address removes the authorized address, and a close-out on any transaction from a rekeyed account reverts signing authority to the original {{eddsa|Ed25519}} key [[CH-1040]] [[CH-1041]]",
+        "refs": [
+          "CH-1040",
+          "CH-1041"
+        ]
+      }
     },
     {
       "id": "qrl",
@@ -627,7 +650,15 @@
           ]
         }
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-15",
+      "legacy_keys": {
+        "label": "No classical key",
+        "text": "QRL has never had a classical account key: every transaction has been signed with {{xmss|XMSS}} since the June 2018 genesis [[CH-0009]], and the mainnet node rejects a transaction whose XMSS signature does not check [[CH-0173]]",
+        "refs": [
+          "CH-0009",
+          "CH-0173"
+        ]
+      }
     },
     {
       "id": "arc",
@@ -796,7 +827,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-15",
+      "legacy_keys": {
+        "label": "Retirement announced",
+        "text": "No account can migrate yet: Arc transactions are still signed with {{ecdsa|ECDSA}}, and the {{precompile}} only verifies post-quantum signatures for applications to use [[CH-0013]] [[CH-0857]]. Circle's whitepaper says the final phase “may require deprecating support for non-quantum-secure blockchains and accounts”, and that a post-quantum-only ecrecover “may break existing smart contracts and lead to stranded funds”, with no date [[CH-0012]]",
+        "refs": [
+          "CH-0013",
+          "CH-0857",
+          "CH-0012"
+        ]
+      }
     },
     {
       "id": "solana",
@@ -1318,7 +1358,14 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-18",
+      "legacy_keys": {
+        "label": "Valid until removed",
+        "text": "An existing address keeps its key and adds a post-quantum one to its alias set, and Sui's docs say the address “is post-quantum secure only after you remove every classical key from its alias set”, because until then “an attacker who recovers that key can still sign for the address” [[CH-0759]]. After the removal, signatures from the original key fail [[CH-0759]]",
+        "refs": [
+          "CH-0759"
+        ]
+      }
     },
     {
       "id": "aptos",
@@ -1475,7 +1522,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-21"
+      "as_of": "2026-12-21",
+      "legacy_keys": {
+        "label": "Replaced",
+        "text": "An account adopts the scheme in place, and a rotation replaces the authentication key outright, so the classical key it replaces can no longer authorise a transaction — but the same call can rotate back to a classical key [[CH-0299]]. Nothing is forced and no deadline is published: Aptos says accounts opt in at the same address and that the existing signature schemes keep working [[CH-1036]]",
+        "refs": [
+          "CH-0299",
+          "CH-1036"
+        ]
+      }
     },
     {
       "id": "xrp-ledger",
@@ -1566,7 +1621,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "legacy_keys": {
+        "label": "Retirement announced",
+        "text": "No post-quantum signature runs on Mainnet, and the mechanism Ripple names is the native regular key pair, after which “you can use either the master key pair or the regular key to authorize transactions”: “you cannot change or remove the master key pair, but you can disable it”, and a regular key can re-enable it [[CH-0201]]. Phase 1 of Ripple's roadmap is a Q-Day recovery in which the network stops accepting classical signatures [[CH-0026]]",
+        "refs": [
+          "CH-0201",
+          "CH-0026"
+        ]
+      }
     },
     {
       "id": "cosmos",
@@ -1681,7 +1744,15 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-21"
+      "as_of": "2026-12-21",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "The Cosmos SDK docs state today's path: “a user creates a new ML-DSA account and moves funds into it; there is no in-place migration” [[CH-0033]]. Rekeying of existing accounts arrives with the Q1 2027 release, and what a rekeyed account's old key can still do is not said [[CH-1023]]",
+        "refs": [
+          "CH-0033",
+          "CH-1023"
+        ]
+      }
     },
     {
       "id": "stellar",
@@ -1758,7 +1829,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-19",
+      "legacy_keys": {
+        "label": "Retirement announced",
+        "text": "Classic accounts are still {{eddsa|Ed25519}}: stage 2 in 2027 is to add a quantum-safe signer through set_options and then remove the legacy Ed25519 signer, with “no new account type, no address change, no balance migration” [[CH-1042]]. Stage 3 is deprecation, and the ledger “at which Ed25519 is no longer accepted for new transaction authorization” is not fixed; Stellar says a forced cutoff requires freezing dormant accounts, with recovery or permanent loss still to be decided [[CH-1042]]",
+        "refs": [
+          "CH-1042"
+        ]
+      }
     },
     {
       "id": "starknet",
@@ -1855,7 +1933,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-13",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "A post-quantum account is a new account contract a user deploys through Starknet's {{account-abstraction|account abstraction}}, experimental and not audited for production custody; migration tools for existing contracts are phase 2 of the roadmap, and no mechanism is described [[CH-0038]]",
+        "refs": [
+          "CH-0038"
+        ]
+      }
     },
     {
       "id": "tron",
@@ -1937,7 +2022,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-11",
+      "legacy_keys": {
+        "label": "Valid until removed",
+        "text": "[[std:tip-899]]'s recommended path is an in-place permission update that preserves “the old account address, assets, contract bindings, cross-chain whitelists, and DApp integrations” and rebalances weights “so that no purely-ECDSA signing set can satisfy threshold” [[CH-1043]]. How much power the {{ecdsa|ECDSA}} key keeps is the holder's choice: its own table marks the loosest setting “No — same as the status quo”, and its strictest removes the ECDSA key outright [[CH-1043]]",
+        "refs": [
+          "CH-1043"
+        ]
+      }
     },
     {
       "id": "tezos",
@@ -2002,7 +2094,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-11",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "tz5 is a new account type, and Tezos puts the point as “gradual migration: no disruption to existing accounts or signing schemes, which remain fully supported” [[CH-0043]]. Rotating a key while keeping an address is a later step, which needs the stateful addresses the Ushuaia announcement promises [[CH-0043]]",
+        "refs": [
+          "CH-0043"
+        ]
+      }
     },
     {
       "id": "canton",
@@ -2140,7 +2239,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-15",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "The Canton Foundation says existing identities and parties “can be preserved and migrated to new algorithms” [[CH-0820]], and migrating parties from elliptic-curve and RSA keys is step 3 of Digital Asset's plan [[CH-0046]]; neither says whether the elliptic-curve key keeps its authority afterwards",
+        "refs": [
+          "CH-0820",
+          "CH-0046"
+        ]
+      }
     },
     {
       "id": "zcash",
@@ -2230,7 +2337,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-17"
+      "as_of": "2026-12-17",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "NU8 adds post-quantum transparent addresses with their own key and address derivation, so funds move to a new address; the existing transaction formats stay valid after NU8, and the shielded pools keep their own cryptography [[CH-0164]]",
+        "refs": [
+          "CH-0164"
+        ]
+      }
     },
     {
       "id": "ethereum",
@@ -2975,7 +3089,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-21"
+      "as_of": "2026-12-21",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "“A post-quantum smart account is a new account that funds must be moved into”: BNB Chain warns that an {{ecdsa|ECDSA}} admin key, upgrade path or recovery module would be a back door, and that funds left in ordinary ECDSA accounts stay exposed [[CH-1024]]. Registering post-quantum keys on existing addresses is phase 2, which needs a {{hard-fork|hard fork}} [[CH-0067]]",
+        "refs": [
+          "CH-1024",
+          "CH-0067"
+        ]
+      }
     },
     {
       "id": "bitcoin",
@@ -3975,7 +4097,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-18",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Quill lets an existing [[std:erc-1271]] {{smart-account|smart account}} authorise with post-quantum signatures on a dedicated testnet L1, which leaves what becomes of that account's {{ecdsa|ECDSA}} owners to the account's own configuration; Ava Labs does not say, and the native P-Chain and X-Chain path has no date [[CH-0999]]",
+        "refs": [
+          "CH-0999"
+        ]
+      }
     },
     {
       "id": "zksync-era",
@@ -4188,7 +4317,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-11",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "Polygon says smart contracts and {{smart-account|smart accounts}} “will accept both classical and post-quantum signatures, so stablecoin issuers and payment apps can migrate users gradually”, and that users “do not need to change wallets or move funds now” [[CH-0104]]",
+        "refs": [
+          "CH-0104"
+        ]
+      }
     },
     {
       "id": "litecoin",
@@ -4471,7 +4607,14 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-18",
+      "legacy_keys": {
+        "label": "Classical key still signs",
+        "text": "TEP-0911 records the hashes of two post-quantum public keys on-chain and nothing more: spends are still authorised by {{eddsa|Ed25519}}, and the standard says it defines no recovery protocol and guarantees no recovery [[CH-0989]]",
+        "refs": [
+          "CH-0989"
+        ]
+      }
     },
     {
       "id": "plume",
@@ -4688,7 +4831,15 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-15",
+      "legacy_keys": {
+        "label": "No classical key",
+        "text": "Quantus has never had a classical account key: transactions are signed only with {{ml-dsa|ML-DSA}} since the mainnet genesis of 9 September 2026, ML-DSA-65 by default [[CH-0126]] [[CH-0127]]",
+        "refs": [
+          "CH-0126",
+          "CH-0127"
+        ]
+      }
     },
     {
       "id": "abelian",
@@ -4791,7 +4942,14 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-16",
+      "legacy_keys": {
+        "label": "No classical key",
+        "text": "Abelian has never had a classical account key: a spend from a full-privacy address is authorised by a lattice-based linkable ring signature, and a coin at a pseudonym address by a plain lattice signature [[CH-0295]]",
+        "refs": [
+          "CH-0295"
+        ]
+      }
     },
     {
       "id": "mochimo",
@@ -4874,7 +5032,15 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-16",
+      "legacy_keys": {
+        "label": "No classical key",
+        "text": "Mochimo has never had a classical account key: its main-net engine signs every transaction with the one-time hash-based WOTS+ [[CH-0130]], and Mochimo says its move to proof of stake leaves those signatures unchanged [[CH-0886]]",
+        "refs": [
+          "CH-0130",
+          "CH-0886"
+        ]
+      }
     },
     {
       "id": "cellframe",
@@ -4969,7 +5135,14 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-16",
+      "legacy_keys": {
+        "label": "No classical key",
+        "text": "Cellframe has never had a classical account key, and the keys it is retiring are three of its own pre-standard post-quantum schemes: node 6.0 “will completely remove support” for BLISS, Picnic and Tesla wallets, whose holders are told to create a new wallet and transfer their funds [[CH-0131]]",
+        "refs": [
+          "CH-0131"
+        ]
+      }
     },
     {
       "id": "celestia",
@@ -7198,7 +7371,14 @@
           "searched": "2026-12-18"
         }
       },
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-18",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "Nervos' docs give the path as deploy, adopt, migrate: a user creates an address referencing the new lock script's code hash and transfers assets to it, and “old addresses keep working, and the network does not fork” [[CH-0919]]",
+        "refs": [
+          "CH-0919"
+        ]
+      }
     },
     {
       "id": "pearl",
@@ -7299,7 +7479,16 @@
           "searched": "2026-12-18"
         }
       },
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-18",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "Pearl's post-quantum spend path is a pay-to-merkle-root output whose tapscript checks an {{xmss|XMSS}} signature [[CH-0926]] [[CH-0925]], while a {{taproot|Taproot}} key-path spend is still checked with a {{schnorr|Schnorr}} signature over secp256k1 [[CH-0953]]",
+        "refs": [
+          "CH-0926",
+          "CH-0925",
+          "CH-0953"
+        ]
+      }
     },
     {
       "id": "skale",
@@ -7362,7 +7551,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-18",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "The three {{ml-dsa|ML-DSA}} {{precompile|precompiles}} behave like empty accounts until a chain sets their activation timestamp, and no SKALE chain config was found that sets it [[CH-0932]]; nothing is published about what a post-quantum key would mean for an account's existing one",
+        "refs": [
+          "CH-0932"
+        ]
+      }
     },
     {
       "id": "qanplatform",
@@ -7430,7 +7626,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-18",
+      "legacy_keys": {
+        "label": "Classical key still signs",
+        "text": "A QAN TestNet account stays an ordinary secp256k1 account and “the transaction itself still carries the wallet's secp256k1 signature”; the second key only cross-signs the account, which a receiving node checks is current [[CH-0937]]. The eventual switch is described as quantum-safe “designated survivor” keys, with no mechanism and no date [[CH-0937]]",
+        "refs": [
+          "CH-0937"
+        ]
+      }
     },
     {
       "id": "gnosis-chain",

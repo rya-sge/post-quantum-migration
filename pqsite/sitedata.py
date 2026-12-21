@@ -957,6 +957,7 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
     if TRANSPORT_LAYER in layers:
         problems += _check_transport_use(entry, where)
     problems += _check_path(entry, layers, where)
+    problems += _check_legacy_keys(entry, where, site)
     for item in entry.get("see_also", []):
         # The same organisation's row on another page (#D45); a link that leads nowhere is an error.
         target = site.categories.get(item.get("category", "")) if isinstance(item, dict) else None
@@ -1009,6 +1010,71 @@ def _check_path(entry: dict, layers: list[str], where: str) -> list[Problem]:
     elif old_keys["text"] != OLD_KEYS_NOT_STATED and not old_keys.get("refs"):
         problems.append(error(where, "old_keys text must cite at least one reference"))
     return problems
+
+
+# "Old keys" (`legacy_keys`): what the migration a chain offers does to an account's classical key. The question is
+# PQ Tracker's, credited on the About page; every answer is built from the project's own sources.
+#
+# This is **not** `old_keys` above, which belongs to a published upgrade path and answers a different question: what
+# the plan says of keys whose holder never moves them. A row can honestly carry "Not stated" there and a documented
+# answer here, as NEAR and Algorand do — their roadmaps are silent, their account docs are not.
+#
+# The label is unranked on purpose (the maintainer, 2026-12-21): the other columns measure progress toward
+# post-quantum, this measures residual exposure after migrating, and ranking it would make a reversible rotation look
+# worse than an irreversible revocation when reversibility is a feature only the post-quantum key holder can use.
+LEGACY_KEYS_CATEGORIES = frozenset({"chains"})
+LEGACY_KEYS_LABELS = (
+    "No classical key",          # the chain never had one: Abelian, Cellframe, Mochimo, QRL, Quantus
+    "Revoked",                   # off for good: Bittensor
+    "Replaced",                  # off, and the post-quantum key can hand authority back: Algorand, Aptos
+    "Valid until removed",       # both sign at one address until the holder removes the classical key
+    "Separate account",          # the old account is untouched; the post-quantum option is a different account
+    "Classical key still signs", # a post-quantum key is registered and authorises nothing: QANplatform, TON
+    "Retirement announced",      # no account can migrate yet, and the end of classical signatures has no date
+    "Not stated",                # there is a post-quantum path and the project has not said
+)
+
+
+def _check_legacy_keys(entry: dict, where: str, site: Site) -> list[Problem]:
+    """A row's optional "Old keys" answer: a label from the vocabulary, a sentence in the project's own terms, and at
+    least one reference. "Not stated" cites too, unlike `old_keys`: a source that was read and does not answer the
+    question is worth showing, and without a citation a reader cannot tell it from a row nobody looked at."""
+    if "legacy_keys" not in entry:
+        return []
+    category_id = where.split("/")[-1].split(".json")[0].split("#")[0]
+    if category_id not in LEGACY_KEYS_CATEGORIES:
+        return [error(where, f"legacy_keys on category {category_id!r}: only "
+                             f"{', '.join(sorted(LEGACY_KEYS_CATEGORIES))} rows carry one")]
+    cell = entry["legacy_keys"]
+    if not isinstance(cell, dict):
+        return [error(where, "legacy_keys is not an object {label, text, refs}")]
+    problems = []
+    if cell.get("label") not in LEGACY_KEYS_LABELS:
+        problems.append(error(where, f"legacy_keys label {cell.get('label')!r} is not one of "
+                                     f"{', '.join(repr(label) for label in LEGACY_KEYS_LABELS)}"))
+    if not (isinstance(cell.get("text"), str) and cell["text"].strip()):
+        problems.append(error(where, "legacy_keys without a text: say what the migration does to the classical key"))
+    if not (isinstance(cell.get("refs"), list) and cell["refs"]):
+        problems.append(error(where, "legacy_keys text must cite at least one reference"))
+    problems += _check_legacy_keys_against_today(entry, cell, where, site)
+    return problems
+
+
+def _check_legacy_keys_against_today(entry: dict, cell: dict, where: str, site: Site) -> list[Problem]:
+    """"No classical key" and the row's `today` schemes have to agree, in the one direction the data supports.
+
+    A row whose `today` names a classical scheme cannot claim never to have had a classical account key. The reverse
+    is deliberately not checked: Abelian's `today` is empty, so "holds no classical scheme" is true of it for the
+    wrong reason, and an empty list must not be read as an answer. Filling that field would let this check run both
+    ways."""
+    today = entry.get("today")
+    if cell.get("label") != "No classical key" or not isinstance(today, list):
+        return []
+    classical = [algo_id for algo_id in today if site.algorithms.get(algo_id, {}).get("classical")]
+    if classical:
+        return [error(where, f"legacy_keys label 'No classical key' with classical schemes in today: "
+                             f"{', '.join(classical)}")]
+    return []
 
 
 # "Ready for users" (pq-readability-nav#D17, #D18): a cited four-point checklist beside the levels, never one.

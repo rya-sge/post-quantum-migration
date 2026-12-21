@@ -713,12 +713,30 @@ def _node_upgrades_line(entry: dict, upgrade_counts: dict[str, int], ctx: PageCo
     return f'<li><a href="{href}">Node upgrades: {count}</a></li>'
 
 
+def _old_keys_line(entry: dict, site: Site, ctx: PageContext) -> str:
+    """"Old keys" in a row's details: what the migration the chain offers does to an account's classical key, as the
+    label and then the project's own answer. The question is PQ Tracker's, credited on the About page; it is a line in
+    the details and not a ninth column, because only the rows with a migration can answer it and 63 of 90 would carry
+    the same cell. A row without the field gets no line.
+
+    It carries its class before its id, as the upgrade-path block does, so that it is not read as one of the row's
+    layer anchors: those are `e-<id>-<layer>`, they come first in the list, and the cells' "more" links point at
+    them (#D2)."""
+    cell = entry.get("legacy_keys") or {}
+    if not cell.get("text"):
+        return ""
+    return (f'<li class="old-keys" id="e-{esc(entry.get("id", ""))}-old-keys"><strong>Old keys:</strong> '
+            f'<span class="old-keys-label">{esc(cell.get("label", ""))}</span> \u2014 '
+            f'{text_with_refs(cell, site, ctx)}</li>')
+
+
 def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None,
                    node_upgrades_line: str = "") -> str:
     """The row's details: first the full text of each layer the table shows as a short line (#D2), in the page's
-    layer order (the row's own when not given), then its upgrade path (pq-provider-split-paths#D15), then its "Ready
-    for users" checklist (pq-readability-nav#D17), then the details, then `node_upgrades_line` where the row has
-    node or client releases (pq-plan73#D48), then a link back to the row (#D10)."""
+    layer order (the row's own when not given), then its "Old keys" answer where it has one, then its upgrade path
+    (pq-provider-split-paths#D15), then its "Ready for users" checklist (pq-readability-nav#D17), then the details,
+    then `node_upgrades_line` where the row has node or client releases (pq-plan73#D48), then a link back to the
+    row (#D10)."""
     entry_id = entry.get("id", "")
     cells = entry.get("layers") or {}
     layers = list(cells) if layers is None else layers
@@ -726,7 +744,7 @@ def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] 
         f'<li id="e-{esc(entry_id)}-{esc(layer)}"><strong>{esc(_layer_label(layer))}:</strong> {text_with_refs(cells[layer], site, ctx)}</li>'
         for layer in layers if (cells.get(layer) or {}).get("short")
     )
-    items = full_texts + _upgrade_path(entry, site, ctx) + ready_block(entry, site, ctx) + "".join(
+    items = full_texts + _old_keys_line(entry, site, ctx) + _upgrade_path(entry, site, ctx) + ready_block(entry, site, ctx) + "".join(
         f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", [])) + node_upgrades_line
     listing = f"<ul>{items}</ul>" if items else ""
     figures = figures_at(ctx.path, f"entry:{entry_id}", site, ctx)
