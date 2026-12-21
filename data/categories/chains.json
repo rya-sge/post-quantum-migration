@@ -3,7 +3,7 @@
   "title": "Blockchains",
   "nav_line": "What each chain has published on its account and consensus signatures.",
   "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
-  "as_of": "2026-12-19",
+  "as_of": "2026-12-21",
   "layers": [
     "accounts",
     "consensus"
@@ -1330,20 +1330,21 @@
       },
       "layers": {
         "accounts": {
-          "level": "testing",
-          "where": "testnet",
-          "text": "AIP-137 enabled on testnet, not on mainnet (on-chain feature flag 107, read 12 Dec 2026) [[CH-0167]] [[CH-0168]]; mainnet proposal 208 is open for voting 18–21 Dec 2026 and below its threshold, so nothing is switched on yet [[CH-1000]] [[CH-1001]]",
+          "level": "live",
+          "text": "Opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts are switched on for mainnet: on-chain feature flag 107 slh_dsa_sha2_128s_signature reads enabled on mainnet, at epoch 18443 (read 21 Dec 2026) [[CH-1032]], and aptos-core names 107 SLH_DSA_SHA2_128S_SIGNATURE [[CH-1033]]. Governance proposal 208 was executed the same day at 15:22 UTC with 309.9M APT for and none against, past the 300M APT minimum [[CH-1035]] [[CH-1034]]. Aptos says accounts opt in at the same address, keep their assets, and that the existing signature schemes keep working [[CH-1036]] [[CH-1037]]",
           "refs": [
-            "CH-0167",
-            "CH-0168",
-            "CH-1000",
-            "CH-1001"
+            "CH-1032",
+            "CH-1033",
+            "CH-1034",
+            "CH-1035",
+            "CH-1036",
+            "CH-1037"
           ],
-          "short": "AIP-137 runs on testnet; a mainnet vote is open until 21 Dec and below its threshold"
+          "short": "SLH-DSA accounts switched on for Aptos mainnet: proposal 208 executed, feature flag 107 enabled"
         },
         "consensus": {
           "level": "none",
-          "text": "No published consensus plan found in Aptos sources: none of the 148 AIPs proposes post-quantum consensus, and the three that touch consensus are about JSON web keys, order votes and the consensus observer [[CH-1007]]. The new Aptos Labs CTO told TheStreet he hopes to finish post-quantum accounts and consensus by Q1 (media) [[CH-0169]]. Separately, researchers at the Stellar Development Foundation and Aptos Labs have published and benchmarked a signature-free design that would need no post-quantum signatures on the consensus path, which is research by employees of both and not a plan of either network [[CH-1004]] (searched 2026-12-19)",
+          "text": "No published consensus plan found in Aptos sources: none of the 148 AIPs proposes post-quantum consensus, and the three that touch consensus are about JSON web keys, order votes and the consensus observer [[CH-1007]]. The new Aptos Labs CTO told TheStreet he hopes to finish post-quantum accounts and consensus by Q1 (media) [[CH-0169]]. Separately, researchers at the Stellar Development Foundation and Aptos Labs have published and benchmarked a signature-free design that would need no post-quantum signatures on the consensus path, which is research by employees of both and not a plan of either network [[CH-1004]] (searched 2026-12-21)",
           "short": "No post-quantum consensus AIP among 148; employees' signature-free research exists, and is not a plan",
           "refs": [
             "CH-1007",
@@ -1362,42 +1363,71 @@
       ],
       "params": "SLH-DSA-SHA2-128s",
       "milestone": {
-        "text": "Vote closes 21 Dec 2026: mainnet proposal 208 would switch on AIP-137; 234.3M APT for, none against, below the 300M needed [[CH-1000]]",
+        "text": "21 Dec 2026: governance proposal 208 was executed, switching {{slh-dsa|SLH-DSA-SHA2-128s}} accounts on for mainnet [[CH-1035]]",
         "date": "2026-12-21",
         "refs": [
-          "CH-1000",
-          "CH-0301"
+          "CH-1035",
+          "CH-1032"
         ]
       },
       "details": [
         {
-          "text": "AIP-137 (status Accepted, created 9 Dec 2025, last updated 12 Dec 2025) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA-0256 security [[CH-0023]]; the AIP still carries a TODO where its feature flag name should be (read 18 Dec 2026) [[CH-0298]], while the governance proposal that enables it names the flag slh_dsa_sha2_128s_signature (107) [[CH-1000]]",
+          "text": "[[std:aip-137]] (status Accepted, created 9 Dec 2025, last updated 12 Dec 2025, last call ended 9 Feb 2026) adds opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts, relying only on SHA2-256 security [[CH-0023]]. The AIP still carries a TODO where its feature flag name should be, and its text has not changed since 8 Dec 2026 (read 21 Dec 2026) [[CH-0298]] [[CH-1007]], while the governance proposal that enabled it names the flag slh_dsa_sha2_128s_signature (107) [[CH-1035]]",
           "refs": [
             "CH-0023",
             "CH-0298",
-            "CH-1000"
+            "CH-1007",
+            "CH-1035"
           ]
         },
         {
-          "text": "On-chain feature flag 107 is enabled on testnet and disabled on mainnet (read 12 Dec 2026); on 3 Dec it was enabled on devnet only; no deployment date [[CH-0167]] [[CH-0168]] [[CH-0025]]",
+          "text": "Feature flag 107 reads enabled on mainnet, testnet and devnet alike on 21 Dec 2026 [[CH-1032]] [[CH-1038]] [[CH-1039]]. On 12 Dec it read enabled on testnet and disabled on mainnet, and on 3 Dec on devnet only [[CH-0167]] [[CH-0168]] [[CH-0025]]",
           "refs": [
+            "CH-1032",
+            "CH-1038",
+            "CH-1039",
             "CH-0167",
             "CH-0168",
             "CH-0025"
           ]
         },
         {
-          "text": "Mainnet's gas schedule has priced these signatures since the v1.41 upgrade (Feb 2026) [[CH-0300]]. No mainnet proposal switched the accounts on up to 1 Dec 2026 [[CH-0301]]; proposal 208, opened 18 Dec 2026, is the first that would [[CH-1000]]",
+          "text": "Mainnet's gas schedule has priced these signatures since the v1.41 upgrade (Feb 2026) [[CH-0300]]. No mainnet proposal switched the accounts on up to 1 Dec 2026 [[CH-0301]]; proposal 208, opened 18 Dec 2026, is the one that did [[CH-1035]]",
           "refs": [
             "CH-0300",
             "CH-0301",
-            "CH-1000"
+            "CH-1035"
           ]
         },
         {
           "text": "Aptos derives an account's address from its first authentication key and keeps the two apart, so an account can rotate to a new key without changing address [[CH-0299]]",
           "refs": [
             "CH-0299"
+          ]
+        },
+        {
+          "text": "What happens to the old key: an account adopts the scheme in place, by rotating its authentication key with 0x1::account::rotate_authentication_key_call, the private entry function [[std:aip-137]] names for the purpose, so the address and the assets stay [[CH-0023]] [[CH-1036]]. A rotation replaces the authentication key outright, so the classical key it replaces can no longer authorise a transaction, and the same call can rotate back to a classical key [[CH-0299]]. Nothing is forced and no deadline is published: an account that never rotates keeps signing with {{eddsa|Ed25519}} or {{ecdsa}} as before [[CH-1036]]",
+          "refs": [
+            "CH-0023",
+            "CH-1036",
+            "CH-0299"
+          ]
+        },
+        {
+          "text": "SLH-DSA is an AnyPublicKey variant, so it can authenticate a SingleKey account on its own or sit in a K-of-N MultiKey account beside classical keys [[CH-0023]] [[CH-0200]]. Such a mixed account resists a quantum attacker only if its threshold cannot be met without the SLH-DSA signature.",
+          "refs": [
+            "CH-0023",
+            "CH-0200"
+          ]
+        },
+        {
+          "text": "A second post-quantum scheme sits in the code and on no network: aptos-core's features.move defines ML_DSA_44_SIGNATURE as flag 133, added on 17 Dec 2026 with the commit that put {{ml-dsa|ML-DSA-44}} into single_key [[CH-1033]]. That flag reads disabled on mainnet, testnet and devnet on 21 Dec 2026 [[CH-1032]] [[CH-1038]] [[CH-1039]], and no AIP proposes it: the 148 AIPs are unchanged since 8 Dec 2026 [[CH-1007]]",
+          "refs": [
+            "CH-1033",
+            "CH-1032",
+            "CH-1038",
+            "CH-1039",
+            "CH-1007"
           ]
         },
         {
@@ -1445,7 +1475,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-21"
     },
     {
       "id": "xrp-ledger",

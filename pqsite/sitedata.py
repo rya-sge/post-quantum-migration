@@ -368,7 +368,7 @@ DIAGRAM_SLOTS = ("summary", "intro", "marker")  # plus "entry:<entry id>" on a c
 SVG_SIZE = re.compile(r'<svg\b[^>]*\bviewBox="0 0 (\d+) (\d+)"')
 STANDARD_ID = re.compile(
     r"^(fips-\d+(-\d+)?|sp-800-\d+[a-z0-9]*|ir-\d+|rfc-\d+|draft-[a-z0-9-]+|eip-\d+|erc-\d+|bip-\d+"
-    r"|simd-\d{4}|cip-\d+|cps-\d{4}|tip-\d+|nep-\d+|cap-\d{4}"
+    r"|simd-\d{4}|cip-\d+|cps-\d{4}|tip-\d+|nep-\d+|cap-\d{4}|aip-\d+"
     # NIST's additional-signatures selection process, not a standard: the strip cites it for HAWK (pq-plan73#D56).
     r"|nist-pqc-additional-signatures)$"
 )
