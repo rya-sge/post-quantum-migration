@@ -384,7 +384,8 @@
         }
       },
       "schemes": [
-        "fn-dsa"
+        "fn-dsa",
+        "ml-dsa"
       ],
       "today": [
         "eddsa-ed25519",
@@ -410,12 +411,22 @@
           ]
         },
         {
-          "text": "Native Falcon-512 support, in development, planned for the end of 2026 [[CH-0008]]",
+          "text": "Native Falcon-512 support, in development: planned for the end of 2026 in the roadmap, which Algorand moved to \"early next year\" on 19 Dec 2026 [[CH-0008]] [[CH-1022]]",
           "layer": "accounts",
           "level": "planned",
-          "date": "2026",
+          "date": "2027",
           "refs": [
-            "CH-0008"
+            "CH-0008",
+            "CH-1022"
+          ]
+        },
+        {
+          "text": "Native {{ml-dsa|ML-DSA}} accounts, announced for \"early next year\" on 19 Dec 2026, which would put a second post-quantum signature family on the network beside Falcon [[CH-1022]]. Algorand gives no parameter set, no release and no month, and says only that more will follow [[CH-1022]].",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027",
+          "refs": [
+            "CH-1022"
           ]
         },
         {
@@ -480,6 +491,13 @@
         {
           "text": "Address model: addresses encode the {{eddsa|Ed25519}} public key, so keys are exposed from creation",
           "refs": []
+        },
+        {
+          "text": "19 Dec 2026, on X: Algorand says native ML-DSA accounts are coming to the network early next year, along with support for Falcon-512, and that more detail will follow [[CH-1022]]. That is the first time Algorand has named {{ml-dsa|ML-DSA}} for its own accounts, and it moves Falcon-512 past the end-2026 date in the roadmap [[CH-0008]] [[CH-1022]]. No post on the Algorand blog carries the announcement, so the account's post is the only source.",
+          "refs": [
+            "CH-1022",
+            "CH-0008"
+          ]
         }
       ],
       "ready": {
@@ -515,7 +533,7 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-21"
     },
     {
       "id": "qrl",
@@ -804,9 +822,11 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "Phase 2, the Quantumglow consensus upgrade, on mainnet by end 2027 [[CH-0016]] [[CH-0860]]; a private prototype cluster runs all four cryptographic paths post-quantum: hash-based Ax votes, Falcon-512 for blocks and gossip, {{ml-kem}} for validator links [[CH-0017]]",
-          "short": "Phase 2, Quantumglow consensus upgrade, on mainnet by end 2027; a private prototype cluster runs all four cryptographic paths post-quantum",
+          "text": "Two steps, both planned. [[std:simd-0772]], an opt-in post-quantum finality signal for Alpenglow, is targeted for Feb 2027, about nine months earlier than before [[CH-1020]]: validators register {{ml-dsa|ML-DSA-44}} keys and sign finalisation votes, and the Foundation says a finalised block then cannot be reverted even if elliptic-curve cryptography is broken [[CH-1020]] [[CH-1021]]. Phase 2, the Quantumglow upgrade, still moves consensus itself to hash-based signatures by end 2027 [[CH-0016]] [[CH-0860]] [[CH-1020]]; a private prototype cluster runs all four cryptographic paths post-quantum: hash-based Ax votes, Falcon-512 for blocks and gossip, {{ml-kem}} for validator links [[CH-0017]]",
+          "short": "SIMD-0772 post-quantum finality for Alpenglow targeted Feb 2027, nine months earlier; Quantumglow still end 2027",
           "refs": [
+            "CH-1020",
+            "CH-1021",
             "CH-0016",
             "CH-0860",
             "CH-0017"
@@ -825,12 +845,12 @@
       ],
       "params": "Falcon-512, ML-DSA-44 and SLH-DSA-128s in Solana's scheme comparison (recovery keys under several post-quantum schemes); Ax (hash-based, XMSS-like) for votes and Falcon-512 for transactions, blocks and gossip in Anza's prototype; ML-KEM for validator links; ML-DSA-44 for typed signers in SIMD-0759 (proposed)",
       "milestone": {
-        "text": "Feb 2027: phase 1 (assets), brought forward from 31 Mar 2027 [[CH-0916]]; end 2027: phase 2 (Quantumglow consensus upgrade) [[CH-0016]] [[CH-0860]]",
+        "text": "Feb 2027: post-quantum signatures on mainnet and [[std:simd-0772]] consensus safety, both brought forward [[CH-1020]] [[CH-0916]]; end 2027: Quantumglow, the consensus upgrade itself [[CH-0016]] [[CH-1020]]",
         "date": "2027-02",
         "refs": [
+          "CH-1020",
           "CH-0916",
-          "CH-0016",
-          "CH-0860"
+          "CH-0016"
         ]
       },
       "path": [
@@ -885,13 +905,24 @@
           ]
         },
         {
-          "text": "Consensus and liveness: the Quantumglow upgrade moves consensus and liveness to post-quantum cryptography, on mainnet by the end of 2027 [[CH-0016]] [[CH-0860]]. Anza's prototype uses hash-based votes and Falcon-512 for blocks and gossip [[CH-0017]]",
+          "text": "[[std:simd-0772]], post-quantum consensus safety: an opt-in finality signal on top of Alpenglow, targeted for Feb 2027 [[CH-1020]]. Validators register {{ml-dsa|ML-DSA-44}} keys on their vote accounts and sign finalisation votes after replaying a block Alpenglow has finalised; the signers must hold at least 60 per cent of admitted stake in both that epoch and the next [[CH-1021]]. The proposal covers finality safety only and states that it guarantees neither liveness nor that the scheduled leader produced the block; it is still Draft, with its three feature keys unassigned [[CH-1021]].",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "2027-02",
+          "refs": [
+            "CH-1020",
+            "CH-1021"
+          ]
+        },
+        {
+          "text": "Consensus and liveness: the Quantumglow upgrade moves consensus and liveness to post-quantum cryptography, on mainnet by the end of 2027, a date the Foundation repeated when it brought the other two forward [[CH-0016]] [[CH-0860]] [[CH-1020]]. Anza's prototype uses hash-based votes and Falcon-512 for blocks and gossip [[CH-0017]]",
           "layer": "consensus",
           "level": "planned",
           "date": "2027",
           "refs": [
             "CH-0016",
             "CH-0860",
+            "CH-1020",
             "CH-0017"
           ]
         }
@@ -927,9 +958,23 @@
           ]
         },
         {
-          "text": "Update of 17 Dec 2026 (on X): Anza says the timeline for post-quantum transaction signing on mainnet moves from March to Feb 2027, superseding the 14 Dec update above: 8,192-byte transactions ([[std:simd-0742]]) in Jan, then 12 kB transactions, post-quantum signatures starting with {{ml-dsa|ML-DSA-44}}, and post-quantum finality and consensus safety, the last three all in Feb [[CH-0916]]. Anza names [[std:simd-0772]] for that last step; this site has not read that proposal and reports only that Anza names it [[CH-0916]]. [[std:simd-0742]], the one proposal the announcement names that this site holds, is still marked Draft and has no feature key assigned, so a January mainnet date rests on a proposal that is not yet accepted",
+          "text": "Update of 17 Dec 2026 (on X): Anza says the timeline for post-quantum transaction signing on mainnet moves from March to Feb 2027, superseding the 14 Dec update above: 8,192-byte transactions ([[std:simd-0742]]) in Jan, then 12 kB transactions, post-quantum signatures starting with {{ml-dsa|ML-DSA-44}}, and post-quantum finality and consensus safety, the last three all in Feb [[CH-0916]]. Anza names [[std:simd-0772]] for that last step, and the Foundation confirmed it two days later [[CH-0916]] [[CH-1020]]. [[std:simd-0742]], the one proposal the announcement names that this site holds, is still marked Draft and has no feature key assigned, so a January mainnet date rests on a proposal that is not yet accepted",
           "refs": [
-            "CH-0916"
+            "CH-0916",
+            "CH-1020"
+          ]
+        },
+        {
+          "text": "Update of 17 Dec 2026: the Solana Foundation puts both post-quantum asset security and consensus safety at Feb 2027, moving assets up by a month and consensus safety by about nine months, and says the change follows a prototype cluster on Agave sustaining high throughput with Falcon-512, {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-128s}} [[CH-1020]]. It says self-custody holders will migrate by pressing a button in their wallet and that exchange and custodial holders will be migrated for them, with no mechanism given for either [[CH-1020]]. The working group is now \"70+ teams\", up from the 60 initial members of 9 Dec [[CH-1020]] [[CH-0136]].",
+          "refs": [
+            "CH-1020",
+            "CH-0136"
+          ]
+        },
+        {
+          "text": "[[std:simd-0772]] as filed (pull request opened 16 Dec 2026, proposal status Draft, three feature keys unassigned): an opt-in post-quantum finality signal layered on Alpenglow, not a replacement for its cryptography [[CH-1021]]. Validators attach an {{ml-dsa|ML-DSA-44}} public key to the vote account and broadcast finalisation votes for blocks Alpenglow has already directly finalised, and the signers must hold at least 60 per cent of admitted stake in both the block's epoch and the next [[CH-1021]]. The proposal says it addresses finality safety only: it guarantees neither liveness nor that the scheduled leader produced the post-quantum finalised block, and it names those as work for a later proposal [[CH-1021]]. If an epoch lacks a direct post-quantum proof, verifiers stop reporting post-quantum finality for the epochs after it [[CH-1021]].",
+          "refs": [
+            "CH-1021"
           ]
         },
         {
@@ -962,10 +1007,11 @@
           ]
         },
         {
-          "text": "Squads, the team behind the Altitude business account, says it has a working Falcon-512 signing implementation on Solana mainnet, is adding ML-DSA and plans a broader production rollout in early Q1 2027. Its target combines lattice-based and hash-based schemes; no program or transaction is cited [[CH-0866]] [[CH-0860]]",
+          "text": "Squads, the team behind the Altitude business account, says it has a working Falcon-512 signing implementation on Solana mainnet, is adding ML-DSA and plans a broader production rollout in early Q1 2027. Its target combines lattice-based and hash-based schemes; no program or transaction is cited [[CH-0866]] [[CH-0860]]. The Foundation's 17 Dec timeline lists a Squads post-quantum multisig as shipped on mainnet in Dec 2026 with {{ml-dsa|ML-DSA-44}} and Falcon-512, again naming no program or transaction [[CH-1020]]",
           "refs": [
             "CH-0866",
-            "CH-0860"
+            "CH-0860",
+            "CH-1020"
           ]
         },
         {
@@ -1037,7 +1083,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-21"
     },
     {
       "id": "sui",

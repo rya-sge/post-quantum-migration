@@ -4534,5 +4534,32 @@
     "url": "https://www.bittensor.com/docs/guides/post-quantum",
     "kind": "official",
     "accessed": "2026-12-19"
+  },
+  {
+    "id": "CH-1020",
+    "title": "Solana Accelerates Post-Quantum to February, Including Consensus",
+    "publisher": "Solana Foundation (Solana Media)",
+    "date": "2026-12-17",
+    "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1021",
+    "title": "SIMD-0772: Post-Quantum Consensus Safety (pull request #772, proposal status Draft)",
+    "publisher": "solana-foundation/solana-improvement-documents (GitHub); Charlie Li, Ashwin Sekar",
+    "date": "2026-12-16",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1022",
+    "title": "Native ML-DSA accounts and Falcon-512 support are coming to Algorand early next year (on X)",
+    "publisher": "Algorand (@Algorand)",
+    "date": "2026-12-19",
+    "url": "https://x.com/Algorand/status/2134326392561299606",
+    "kind": "x",
+    "accessed": "2026-12-21"
   }
 ]
