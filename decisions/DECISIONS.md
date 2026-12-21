@@ -78,6 +78,7 @@ Each entry says who decided:
   - [D270 — BNB Chain's accounts layer moves to Testing on the chain's answer, not the announcement (2026-12-21)](#d270--bnb-chains-accounts-layer-moves-to-testing-on-the-chains-answer-not-the-announcement-2026-12-21)
   - [D271 — Cosmos keeps Testing although Cosmos Labs now says not to enable post-quantum keys (2026-12-21)](#d271--cosmos-keeps-testing-although-cosmos-labs-now-says-not-to-enable-post-quantum-keys-2026-12-21)
   - [D277 — Production on an accounts layer is shown by a dated count of transactions and senders (2026-12-21)](#d277--production-on-an-accounts-layer-is-shown-by-a-dated-count-of-transactions-and-senders-2026-12-21)
+  - [D282 — Open access is itself the proof D62 asks for (2026-12-21)](#d282--open-access-is-itself-the-proof-d62-asks-for-2026-12-21)
 - [Sources and citations](#sources-and-citations)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
@@ -910,6 +911,48 @@ refused because it would punish rows whose chains publish no filter.
 **Decided by:** a seat's finding, accepted as a default. The count was taken
 from a third-party indexer rather than the chain's own service, which is the
 stronger evidence for a level that asks to go beyond the provider's word.
+
+### D282 — Open access is itself the proof D62 asks for (2026-12-21)
+
+**Decision:** D62's clause "or a released product anyone can use now" means what
+it says, and a product anyone can download and use today meets the `production`
+bar without a separate adoption count. A closed product does not: it needs a
+named client or a checkable key, account or transaction on mainnet.
+
+**Why:** D62 asks for proof beyond the provider's own announcement, and open
+access *is* that proof. A reader can install the wallet and find the
+post-quantum feature themselves; nothing is being taken on the vendor's word.
+Fireblocks is the opposite case — enterprise sales, no public access, nothing a
+reader can check — so the vendor's announcement is all there is, which is
+exactly what D62 excludes. The asymmetry is correct rather than inconsistent.
+
+**The test is the feature, not the download.** A product shipping its
+post-quantum feature behind a waitlist, an invite, a beta channel, or on testnet
+only does not qualify, however public its repository. Manatee is that case: an
+unaudited beta against a testnet example contract.
+
+**The proof is still a cited artifact** — release notes, a store listing, a
+tagged release — and never a test of our own, which D62 already forbids.
+
+**What this fixes.** The clause had been read as a loose exception and applied
+to chains strictly and to wallets not at all, so one page held both readings at
+once. On the literal reading, Zodl, Meteor Wallet, NEAR Mobile and Pera are
+`production`; the custody, HSM and MPC rows are unaffected, since those products
+are not open to anyone.
+
+**Status:** reads D62, which is unchanged. D62's text was never wrong; only its
+application was, so nothing there is amended. D277 is narrower and does not
+reach a wallet row: it governs an accounts layer on a chain whose indexer offers
+a signature-scheme filter.
+
+**Alternatives considered:** amending D62 in place, refused because its words
+were right; and splitting the rule so chains and wallets read it differently,
+refused because one level would then mean two things on the site.
+
+**Decided by:** the maintainer, who drew the distinction between a downloadable
+wallet and a closed product such as Fireblocks. A review seat had graded the
+three wallets `live` on the stricter reading and flagged the tension rather than
+resolving it.
 
 
 ## Sources and citations
