@@ -2057,13 +2057,25 @@ five years after activation, and Flare's hybrid stage has every transaction
 signed by both the ECDSA and the post-quantum key.
 
 **Boundaries that were argued rather than assumed.** *Sunset by rule* against
-*Revoked*: Bittensor's revocation is per account and chosen, Bitcoin's is
-chain-wide and happens whatever the holder does. *Sunset by rule* against
-*Retirement announced*: Arc, Stellar and the XRP Ledger state an intention,
-BIP-361 specifies a consensus mechanism on a schedule. *Both keys sign* against
-*Classical key still signs*: on TON and QANplatform the post-quantum key
-authorises nothing, on Flare it is in every signature and neither key can be
-removed.
+*Revoked* is not about who decides but about what happens to a reader who does
+nothing. Under *Revoked*, inaction keeps the old key working and keeps its
+exposure: Bittensor's binding and Ethereum's EIP-7851 fire only when the holder
+fires them. Under *Sunset by rule*, inaction ends with the key not working and
+the coins possibly unrecoverable.
+
+**That makes Bitcoin the one row where doing nothing can cost the funds even if
+no attacker ever appears.** Every other label's worst case for inaction is the
+same — still exposed to a quantum attacker. This one is the difference between
+"migrate eventually" and "migrate before the flag-day", which is what a reader
+acts on.
+
+*Sunset by rule* against *Retirement announced*: Arc, Stellar and the XRP Ledger
+state an intention, BIP-361 specifies a consensus mechanism on a schedule. If
+the vocabulary is ever cut back, Bitcoin merges there and **not** into *Revoked*,
+which would imply twice over that the holder chose it and that the old key dies
+only for those who act. *Both keys sign* against *Classical key still signs*: on
+TON and QANplatform the post-quantum key authorises nothing, on Flare it is in
+every signature and neither key can be removed.
 
 **A "Not stated" here cites its source**, unlike the upgrade-path field before
 D276 amended it. A source read and found silent is evidence.
