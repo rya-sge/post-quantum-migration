@@ -2063,7 +2063,7 @@
           ]
         },
         {
-          "text": "Further algorithms in releases through Q1 and Q2 2027: ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing and {{ml-kem|ML-KEM-1024}} for encryption, and AES-0256, with full MainNet support by July 2027 [[CH-0820]]",
+          "text": "Further algorithms in releases through Q1 and Q2 2027: ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing and {{ml-kem|ML-KEM-1024}} for encryption, and AES-256, with full MainNet support by July 2027 [[CH-0820]]",
           "layer": "other",
           "level": "planned",
           "date": "2027-07",
@@ -2072,7 +2072,7 @@
           ]
         },
         {
-          "text": "SHA-0384 hashing, after the signing and encryption changes [[CH-0820]]",
+          "text": "SHA-384 hashing, after the signing and encryption changes [[CH-0820]]",
           "layer": "other",
           "level": "planned",
           "date": "",
@@ -2090,7 +2090,7 @@
       },
       "details": [
         {
-          "text": "Signatures today: Canton's documentation lists Ed25519 signing (the default with Canton's software crypto provider, JCE) and {{ecdsa|ECDSA}} on P-256 (the default with AWS or GCP KMS), P-384 and secp256k1; asymmetric encryption uses ECIES with HMAC-SHA256 and AES-0128-CBC on P-256 (the JCE default) or RSA-OAEP with RSA-2048 (the KMS default) [[PL-0001]]",
+          "text": "Signatures today: Canton's documentation lists Ed25519 signing (the default with Canton's software crypto provider, JCE) and {{ecdsa|ECDSA}} on P-256 (the default with AWS or GCP KMS), P-384 and secp256k1; asymmetric encryption uses ECIES with HMAC-SHA256 and AES-128-CBC on P-256 (the JCE default) or RSA-OAEP with RSA-2048 (the KMS default) [[PL-0001]]",
           "refs": [
             "PL-0001"
           ]
@@ -2127,7 +2127,7 @@
           ]
         },
         {
-          "text": "Plan after activation (Canton Foundation, 8 Dec 2026): ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing (hybrid) and {{ml-kem|ML-KEM-1024}} for encryption, and AES-0256, through Q1 and Q2 2027, with full MainNet algorithm support by July 2027. Nodes not upgraded to Splice 0.10.6 halt at the December upgrade [[CH-0820]]",
+          "text": "Plan after activation (Canton Foundation, 8 Dec 2026): ML-DSA-87 and {{slh-dsa|SLH-DSA-SHA2-128s}} for signing, X-Wing (hybrid) and {{ml-kem|ML-KEM-1024}} for encryption, and AES-256, through Q1 and Q2 2027, with full MainNet algorithm support by July 2027. Nodes not upgraded to Splice 0.10.6 halt at the December upgrade [[CH-0820]]",
           "refs": [
             "CH-0820"
           ]
@@ -2701,7 +2701,7 @@
           ]
         },
         {
-          "text": "Hashing (SHA-0384) and symmetric encryption (AES-0256) are already considered post-quantum [[CH-0062]] [[CH-0123]]",
+          "text": "Hashing (SHA-384) and symmetric encryption (AES-256) are already considered post-quantum [[CH-0062]] [[CH-0123]]",
           "refs": [
             "CH-0062",
             "CH-0123"
@@ -3000,8 +3000,8 @@
         },
         "consensus": {
           "level": "na",
-          "text": "Not applicable: Nakamoto consensus uses no signatures, only SHA-0256. A block is valid when the double SHA-0256 hash of its header is at or below the target (proof-of-work) [[CH-0844]] [[CH-0845]] [[CH-0846]], and nodes follow the chain with the most cumulative work, not the most blocks [[CH-0847]] [[CH-0848]]",
-          "short": "Not applicable: Nakamoto consensus uses no signatures, only SHA-0256 proof-of-work and the chain with the most cumulative work",
+          "text": "Not applicable: Nakamoto consensus uses no signatures, only SHA-256. A block is valid when the double SHA-256 hash of its header is at or below the target (proof-of-work) [[CH-0844]] [[CH-0845]] [[CH-0846]], and nodes follow the chain with the most cumulative work, not the most blocks [[CH-0847]] [[CH-0848]]",
+          "short": "Not applicable: Nakamoto consensus uses no signatures, only SHA-256 proof-of-work and the chain with the most cumulative work",
           "refs": [
             "CH-0844",
             "CH-0845",
@@ -4274,7 +4274,7 @@
           "refs": []
         },
         {
-          "text": "Draft \"Post-Quantum Signature Commitments\" (libdogecoin, branch 0.1.5-dev): phase 1 adds a 32-byte SHA-0256 commitment to a post-quantum public key and its signature of the input’s signature hash, and can reveal the full key and signature through P2SH carrier outputs. The draft says commitments give \"publication and detectability, not script-level PQ enforcement\" [[CH-0829]]",
+          "text": "Draft \"Post-Quantum Signature Commitments\" (libdogecoin, branch 0.1.5-dev): phase 1 adds a 32-byte SHA-256 commitment to a post-quantum public key and its signature of the input’s signature hash, and can reveal the full key and signature through P2SH carrier outputs. The draft says commitments give \"publication and detectability, not script-level PQ enforcement\" [[CH-0829]]",
           "refs": [
             "CH-0829"
           ]
@@ -4287,7 +4287,7 @@
           ]
         },
         {
-          "text": "In the proposed opcode an output commits to an algorithm byte and the SHA-0256 of the public key, wrapped in P2SH; the spend reveals the key and signature, and a failed check aborts the script [[CH-0992]]",
+          "text": "In the proposed opcode an output commits to an algorithm byte and the SHA-256 of the public key, wrapped in P2SH; the spend reveals the key and signature, and a failed check aborts the script [[CH-0992]]",
           "refs": [
             "CH-0992"
           ]
@@ -4391,7 +4391,7 @@
       "layers": {
         "accounts": {
           "level": "partly-live",
-          "text": "TEP-0911, active since 16 Dec 2026, has a wallet derive two reserve key pairs from its existing mnemonic and record the SHA-0512 hashes of the {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} public keys on-chain [[CH-0989]] [[CH-0990]]. Gram Wallet and My Wallet support generating and registering these backup keys, and Tonscan shows whether an account has registered [[CH-0990]]. Spends are still authorised by {{eddsa|Ed25519}}: the commitment is a hash, and TEP-0911 states that it defines no recovery protocol and guarantees no recovery [[CH-0989]]",
+          "text": "TEP-0911, active since 16 Dec 2026, has a wallet derive two reserve key pairs from its existing mnemonic and record the SHA-512 hashes of the {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} public keys on-chain [[CH-0989]] [[CH-0990]]. Gram Wallet and My Wallet support generating and registering these backup keys, and Tonscan shows whether an account has registered [[CH-0990]]. Spends are still authorised by {{eddsa|Ed25519}}: the commitment is a hash, and TEP-0911 states that it defines no recovery protocol and guarantees no recovery [[CH-0989]]",
           "short": "ML-DSA-44 and SLH-DSA backup keys registrable on-chain from two wallets; spends still Ed25519",
           "refs": [
             "CH-0989",
@@ -4415,7 +4415,7 @@
       "today": [
         "eddsa-ed25519"
       ],
-      "params": "ML-DSA-44 and SLH-DSA-SHA2-192s (TEP-0911 backup keys, hashes with SHA-0512)",
+      "params": "ML-DSA-44 and SLH-DSA-SHA2-192s (TEP-0911 backup keys, hashes with SHA-512)",
       "milestone": {
         "text": "A roadmap for the Catchain 2.0 consensus and the wallet smart contracts is to be published separately; no date given [[CH-0990]]",
         "refs": [
@@ -4824,7 +4824,7 @@
       "today": [
         "hash-based-other"
       ],
-      "params": "WOTS+ (n = 32, w = 16, 67 chains, SHA-0256; 2,144-byte signatures)",
+      "params": "WOTS+ (n = 32, w = 16, 67 chains, SHA-256; 2,144-byte signatures)",
       "milestone": {
         "text": "No milestone published",
         "refs": []
@@ -6864,7 +6864,7 @@
           ]
         },
         {
-          "text": "The block header's signer is recovered from its signature [[CH-0627]]; the VRF is ECVRF over secp256k1 with SHA-0256, an elliptic-curve VRF that a quantum computer could break [[CH-0628]]",
+          "text": "The block header's signer is recovered from its signature [[CH-0627]]; the VRF is ECVRF over secp256k1 with SHA-256, an elliptic-curve VRF that a quantum computer could break [[CH-0628]]",
           "refs": [
             "CH-0627",
             "CH-0628"
@@ -6978,7 +6978,7 @@
           ]
         },
         {
-          "text": "The hashed key type keeps only the SHA-0256 of the ML-DSA-65 public key on the identity (32 bytes instead of 1,952) [[CH-0837]]",
+          "text": "The hashed key type keeps only the SHA-256 of the ML-DSA-65 public key on the identity (32 bytes instead of 1,952) [[CH-0837]]",
           "refs": [
             "CH-0837"
           ]

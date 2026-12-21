@@ -249,6 +249,21 @@ class RealDataTest(unittest.TestCase):
     def test_cited_cells_cite_a_primary_source(self):
         self.assertRuleHolds(primary_sources_on_cited_cells)
 
+    def test_no_algorithm_name_carries_a_padded_bit_length(self):
+        """SHA-256 is not SHA-0256, and a reference-id padding pass is how it became one.
+
+        Sixteen names across six chains read SHA-0256, AES-0256, SHA-0384, SHA-0512 and AES-0128 on
+        2026-12-21, while the same names were spelled correctly in four other category files. The shape
+        is a zero-pad meant for four-digit reference ids that also matched a bit length, so this guards
+        the data rather than the pass that did it.
+        """
+        padded = re.compile(r"\b(?:SHA|AES|SHA2|SHA3)-0\d{3}\b")
+        violations = []
+        for path in sorted(DATA_DIR.glob("**/*.json")):
+            for hit in sorted(set(padded.findall(path.read_text(encoding="utf-8")))):
+                violations.append(f"{path.relative_to(DATA_DIR)}: {hit}")
+        self.assertEqual(violations, [], f"{len(violations)} padded algorithm name(s): " + ", ".join(violations))
+
     def test_references_have_https_url_kind_and_accessed_date(self):
         self.assertRuleHolds(reference_fields)
 
