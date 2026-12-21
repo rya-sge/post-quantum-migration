@@ -384,9 +384,10 @@
       "layers": {
         "accounts": {
           "level": "production",
-          "text": "Native Falcon-1024 accounts live on mainnet (v5.0.0, Aug 2026), supported in the Pera wallet [[CH-0007]] [[SW-0009]]",
+          "text": "Native Falcon-1024 accounts live on mainnet (v5.0.0, Aug 2026) and in daily use: 10,696 Falcon-signed transactions on 19 Dec 2026, from 169 senders [[CH-0007]] [[CH-1047]] [[SW-0009]]",
           "refs": [
             "CH-0007",
+            "CH-1047",
             "SW-0009"
           ]
         },
@@ -408,9 +409,10 @@
       ],
       "params": "Falcon-1024",
       "milestone": {
-        "text": "By end 2027: broad quantum resilience [[CH-0007]]",
+        "text": "Second half of 2027: broad quantum resilience [[CH-1044]] [[CH-0007]]",
         "date": "2027-12",
         "refs": [
+          "CH-1044",
           "CH-0007"
         ]
       },
@@ -426,41 +428,65 @@
           ]
         },
         {
-          "text": "Native Falcon-512 support, in development: planned for the end of 2026 in the roadmap, which Algorand moved to \"early next year\" on 19 Dec 2026 [[CH-0008]] [[CH-1022]]",
+          "text": "Native Falcon-512 support, in development: promised for the end of 2026 in the roadmap, then placed in the next consensus release on 10 Dec 2026 [[CH-0008]] [[CH-1044]]. Its scheme identifier `f5` is defined in the protocol but not enabled [[CH-1040]]",
           "layer": "accounts",
           "level": "planned",
           "date": "2027",
           "refs": [
             "CH-0008",
-            "CH-1022"
+            "CH-1044",
+            "CH-1040"
           ]
         },
         {
-          "text": "Native {{ml-dsa|ML-DSA}} accounts, announced for \"early next year\" on 19 Dec 2026, which would put a second post-quantum signature family on the network beside Falcon [[CH-1022]]. Algorand gives no parameter set, no release and no month, and says only that more will follow [[CH-1022]].",
+          "text": "Native {{ml-dsa|ML-DSA}} accounts and AVM support, dated to early Q1 2027 on 10 Dec 2026, which would put a second post-quantum signature family on the network beside Falcon [[CH-1044]]. Algorand names no parameter set, though the node code already carries verifiers for ML-DSA-44, -65 and -87 [[CH-1046]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027-03",
+          "refs": [
+            "CH-1044",
+            "CH-1046"
+          ]
+        },
+        {
+          "text": "Hybrid MultiSig, mixing post-quantum and classical signatures: promised by the end of 2026, now dated to later in Q1 2027 [[CH-0008]] [[CH-1044]]. Today the documentation says there is no post-quantum native multisig [[CH-1040]]. Such a multisig resists a quantum attacker only if its classical signers alone cannot reach the threshold.",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027-03",
+          "refs": [
+            "CH-0008",
+            "CH-1044",
+            "CH-1040"
+          ]
+        },
+        {
+          "text": "{{hybrid-signature|Hybrid}} accounts, a classical key and a post-quantum key together through the multi-scheme account model, in the next consensus release [[CH-1044]]. The released node code has the flags for it, `EnableSigSchemeEd25519` and `EnableSigSchemeLogicSig`, set only in the unreleased `vFuture` version [[CH-1046]]",
           "layer": "accounts",
           "level": "planned",
           "date": "2027",
           "refs": [
-            "CH-1022"
+            "CH-1044",
+            "CH-1046"
           ]
         },
         {
-          "text": "Post-quantum multisig, including {{hybrid-signature|hybrid}} classical and post-quantum signers, by the end of 2026 [[CH-0008]]. Such a multisig resists a quantum attacker only if its classical signers alone cannot reach the threshold.",
-          "layer": "accounts",
-          "level": "planned",
-          "date": "2026",
-          "refs": [
-            "CH-0008"
-          ]
-        },
-        {
-          "text": "A post-quantum VRF for committee selection: research, with a paper expected early 2027 [[CH-0008]] [[CH-0007]]",
+          "text": "A post-quantum VRF for committee selection: research, with a paper expected early 2027 and the work to be finished in Q2 2027 [[CH-0008]] [[CH-0007]] [[CH-1044]]",
           "layer": "consensus",
           "level": "research",
-          "date": "2027",
+          "date": "2027-06",
           "refs": [
             "CH-0008",
-            "CH-0007"
+            "CH-0007",
+            "CH-1044"
+          ]
+        },
+        {
+          "text": "Post-quantum consensus voting: validators required to use post-quantum accounts and post-quantum signatures introduced into consensus voting in Q2 2027, with broad resilience across voting and committee selection in the second half of the year [[CH-1044]]",
+          "layer": "consensus",
+          "level": "planned",
+          "date": "2027-06",
+          "refs": [
+            "CH-1044"
           ]
         },
         {
@@ -491,10 +517,16 @@
           ]
         },
         {
-          "text": "Roadmap (Jun 2026, updated Sep): post-quantum multisig, including {{hybrid-signature|hybrid}} classical + post-quantum signers, and native Falcon-512 by the end of 2026; research on a post-quantum VRF, paper expected early 2027; consensus messages likely hybrid Ed25519 + Falcon for a while [[CH-0008]]. The Foundation's November article says the roadmap targets broad quantum resilience by the end of 2027 [[CH-0007]]",
+          "text": "Roadmap as Algorand restated it on 10 Dec 2026: {{hybrid-signature|hybrid}} accounts and support for {{ml-dsa|ML-DSA}} and Falcon-512 in the next consensus release; native ML-DSA accounts and AVM support in early Q1 2027; Hybrid MultiSig, and post-quantum protection for existing LogicSig and application accounts, later in Q1 [[CH-1044]]",
           "refs": [
-            "CH-0008",
-            "CH-0007"
+            "CH-1044"
+          ]
+        },
+        {
+          "text": "The same restatement puts Q2 2027 at requiring validators to use post-quantum accounts, putting post-quantum signatures into consensus voting and finishing the VRF research, with broad quantum resilience across voting and committee selection in the second half of 2027 [[CH-1044]]. The earlier roadmap (Jun 2026, updated Sep) had promised native Falcon-512 and native multi-cryptography multisig by the end of 2026 [[CH-0008]]",
+          "refs": [
+            "CH-1044",
+            "CH-0008"
           ]
         },
         {
@@ -508,10 +540,42 @@
           "refs": []
         },
         {
-          "text": "19 Dec 2026, on X: Algorand says native ML-DSA accounts are coming to the network early next year, along with support for Falcon-512, and that more detail will follow [[CH-1022]]. That is the first time Algorand has named {{ml-dsa|ML-DSA}} for its own accounts, and it moves Falcon-512 past the end-2026 date in the roadmap [[CH-0008]] [[CH-1022]]. No post on the Algorand blog carries the announcement, so the account's post is the only source.",
+          "text": "19 Dec 2026, on X: Algorand says native ML-DSA accounts are coming to the network early next year, along with support for Falcon-512, and that more detail will follow [[CH-1022]]. The blog had said it first: the PQ Matters newsletter of 10 Dec dates native ML-DSA accounts to early Q1 2027 and Hybrid MultiSig to later in Q1 [[CH-1044]]. The X post restates that, nine days on.",
           "refs": [
             "CH-1022",
-            "CH-0008"
+            "CH-1044"
+          ]
+        },
+        {
+          "text": "Multisig is the gap the roadmap has not closed. Algorand's developer documentation gives the limitation plainly: \"No post-quantum native multisig. Multisig accounts remain Ed25519-only by design\", with logic signatures offered instead for threshold control of a post-quantum account [[CH-1040]]",
+          "refs": [
+            "CH-1040"
+          ]
+        },
+        {
+          "text": "A multisig account can be rekeyed to a post-quantum address, which protects the funds, but the signer set then no longer applies: a single Falcon key controls the account [[CH-1040]]. Algorand's post of 18 Dec 2026 still lists hybrid accounts and post-quantum multisig as roadmap items, not shipped ones [[CH-1045]]",
+          "refs": [
+            "CH-1040",
+            "CH-1045"
+          ]
+        },
+        {
+          "text": "One post-quantum scheme is switched on. In go-algorand v5.1.2 the mainnet consensus versions v42 and v43 set only `EnablePQSchemeFalcon1024`; Falcon-512 and ML-DSA-44, -65 and -87 have verifiers in the code but are enabled only in `vFuture`, the unreleased test version [[CH-1046]]. The documentation says the same: scheme `f1` is Falcon-1024, and `f5` is reserved for Falcon-512, \"defined but not enabled\" [[CH-1040]]",
+          "refs": [
+            "CH-1046",
+            "CH-1040"
+          ]
+        },
+        {
+          "text": "Reads of a public Algorand mainnet indexer on 21 Dec 2026, filtering on `sig-type=pqsig`, found post-quantum signing in steady use four months after the upgrade: 10,696 Falcon-signed transactions on 19 Dec 2026 alone, from 169 distinct senders [[CH-1047]]. They were 7,722 asset transfers, 2,642 application calls, 325 payments, 5 asset configurations and 2 key registrations [[CH-1047]]",
+          "refs": [
+            "CH-1047"
+          ]
+        },
+        {
+          "text": "Algorand's own documentation tempers that: it calls migration \"a forward-looking capability rather than a step to take today\", because after rekeying every transaction must be Falcon-signed, and wallets, dApps and tooling may not support post-quantum signing or may assume the 1,000 µAlgo minimum fee rather than the 3,000 µAlgo a Falcon signature costs [[CH-1040]]",
+          "refs": [
+            "CH-1040"
           ]
         }
       ],

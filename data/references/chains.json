@@ -4748,5 +4748,41 @@
     "url": "https://github.com/tronprotocol/tips/issues/899",
     "kind": "official",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1044",
+    "title": "PQ Matters: December 2026 (newsletter): \"Now: native Falcon-1024 accounts\"; hybrid accounts and ML-DSA and Falcon-512 support in the next consensus release; native ML-DSA accounts in early Q1 2027 and Hybrid MultiSig later in Q1; consensus work in Q2",
+    "publisher": "Algorand Foundation",
+    "date": "2026-12-10",
+    "url": "https://algorand.co/blog/pq-matters-december-2026",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1045",
+    "title": "Migration mistakes to avoid, and how to evaluate a vendor's post-quantum claims: Algorand's own answers place hybrid accounts and post-quantum multisig on the roadmap, and name rekeying as the way to switch an account's signing authority to another scheme",
+    "publisher": "Algorand Foundation",
+    "date": "2026-12-18",
+    "url": "https://algorand.co/blog/migration-mistakes-to-avoid-and-how-to-evaluate-a-vendors-post-quantum-claims",
+    "kind": "official",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1046",
+    "title": "go-algorand v5.1.2-stable (commit 395260b), config/consensus.go: consensus v42 and v43 set only EnablePQSchemeFalcon1024, while EnableSigSchemeFalcon512, EnableSigSchemeEd25519, EnableSigSchemeLogicSig and EnableSigSchemeMLDSA44, 65 and 87 are set only in vFuture, the unreleased test version",
+    "publisher": "Algorand",
+    "date": "2026-12-14",
+    "url": "https://github.com/algorand/go-algorand/blob/395260b9073211c64c0d45d33f4dc9e0c92c2a27/config/consensus.go",
+    "kind": "code",
+    "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1047",
+    "title": "Algorand mainnet indexer reads, 21 Dec 2026: searchForTransactions with sig-type=pqsig, counted for 19 Dec 2026 (10,696 transactions, 169 senders) and for the first days after the August 2026 upgrade",
+    "publisher": "Nodely (public Algorand mainnet indexer, the unmodified indexer v2 API)",
+    "date": "2026-12-21",
+    "url": "https://mainnet-idx.4160.nodely.dev/v2/transactions",
+    "kind": "third-party",
+    "accessed": "2026-12-21"
   }
 ]
