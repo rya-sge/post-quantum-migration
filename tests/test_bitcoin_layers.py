@@ -62,7 +62,8 @@ class BitcoinLayersPageTest(unittest.TestCase):
         row = re.search(rf'<tr><th scope="row"><a href="{PAGE}">[^<]*</a></th><td[^>]*>(\d+)', overview)
         self.assertIsNotNone(row, "no overview row for the page")
         self.assertEqual(int(row.group(1)), len(self.data["entries"]))
-        self.assertEqual(len(self.data["entries"]), 5)
+        # 6 since 2026-12-22: Trustless Bitcoin Vaults, which has no Blockchains row of its own either.
+        self.assertEqual(len(self.data["entries"]), 6)
 
     def test_the_table_shows_its_two_columns(self):
         self.assertEqual(len(self.data["layers"]), 2)

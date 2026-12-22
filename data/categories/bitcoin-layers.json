@@ -15,7 +15,7 @@
       "Coins held in a Bitcoin output also depend on Bitcoin's own migration, on the Bitcoin row of the Blockchains page."
     ]
   ],
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "layers": [
     "user-funds",
     "peg"
@@ -449,6 +449,80 @@
         }
       ],
       "as_of": "2026-12-21"
+    },
+    {
+      "id": "trustless-bitcoin-vaults",
+      "name": "Trustless Bitcoin Vaults (Babylon)",
+      "url": "https://babylonlabs.io/trustless-bitcoin-vaults",
+      "kind": "Native bitcoin as collateral for DeFi on another chain; self-custodial vaults, no peg",
+      "layers": {
+        "user-funds": {
+          "level": "none",
+          "text": "Bitcoin is locked in a script its own holder creates, a {{taproot|Taproot}} address whose spending paths are Merkle-encoded, and who ends up owning it is settled by hash locks and time locks between the claimers' Bitcoin addresses, all of them fixed when the vault is made [[BL-0037]]. A {{hash-based-signature|Lamport}} one-time signature checked in Bitcoin script carries the dispute data, but the keys that own the coins are ordinary Bitcoin signatures, {{ecdsa}} or {{schnorr|Schnorr}} on {{secp256k1}}, so a vault is exposed as any other Taproot output is ([[std:bip-360]] [[CH-0073]]). No Babylon post-quantum plan for those keys found (searched 2026-12-22)",
+          "short": "Bitcoin sits in a Taproot vault its holder wrote, claimers fixed at creation; a Lamport signature carries disputes, not ownership.",
+          "refs": [
+            "BL-0037",
+            "CH-0073"
+          ]
+        },
+        "peg": {
+          "level": "na",
+          "text": "Not applicable: no peg, no bridging and no wrapping; the bitcoin stays in a Bitcoin output under a script its holder created, claimable only by the addresses fixed when the vault was made [[BL-0037]]",
+          "short": "Not applicable: no peg; the bitcoin stays in a Bitcoin output under its holder's own script.",
+          "refs": [
+            "BL-0037"
+          ]
+        }
+      },
+      "schemes": [
+        "hash-based-other"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "schnorr-secp256k1"
+      ],
+      "params": "Lamport one-time signature, verified in Bitcoin script, carrying the garbled circuit's inputs on chain for a dispute; the keys that own a vault's bitcoin stay classical",
+      "milestone": {
+        "text": "No post-quantum milestone found (searched 2026-12-22); TBV runs on a public testnet, with Aave V4 mainnet targeted for late 2026 [[BL-0039]]",
+        "refs": [
+          "BL-0039"
+        ]
+      },
+      "details": [
+        {
+          "text": "Babylon published \"Trustless BTCVault 101\" on 7 Jan 2026 [[BL-0037]]; Trustless Bitcoin Vaults is a top-level item in Babylon's own navigation with its own product page and a public testnet [[BL-0038]], after a private alpha testnet in February 2026 and a public one in June 2026 [[BL-0039]]. It is a borrowing product and not a staking one, which is why it sits here and not on the Staking & restaking page.",
+          "refs": [
+            "BL-0037",
+            "BL-0038",
+            "BL-0039"
+          ]
+        },
+        {
+          "text": "The protocol reduces a DeFi contract's result to a secret revealed on Bitcoin: a Groth16 {{zk-proof|proof}} attests to the contract's state transition, a garbled circuit encodes that proof's verifier so that a valid proof reveals one secret label, and the label opens a hash lock, while a time lock gives challengers their window [[BL-0037]]. Groth16 is pairing-based, so its soundness rests on a group whose discrete logarithm a quantum computer solves; Babylon names no curve for it and no post-quantum replacement (searched 2026-12-22).",
+          "refs": [
+            "BL-0037"
+          ]
+        },
+        {
+          "text": "Two sets are fixed when a vault is created, the addresses that may claim the bitcoin and the addresses that may challenge a claim, because a garbled circuit settles a dispute only pairwise; a claim then waits out a configurable delay of a few hours to one or two days [[BL-0037]]. Every one of those is a classical Bitcoin key, so a vault's quantum exposure is the exposure of its holder's and its claimers' keys.",
+          "refs": [
+            "BL-0037"
+          ]
+        },
+        {
+          "text": "On the other side of the vault, Aave's DAO passed an ARFC on 9 Nov 2026 to accept native bitcoin as collateral on Aave V4 through TBV, settling liquidations through a Babylon Spoke and a BTCVault Swap Spoke; Aave's own AIP stage is still to come and mainnet is targeted for late 2026 in a staged, restricted launch [[BL-0039]]. Whatever quantum exposure those contracts carry is Ethereum's, on its row of the Blockchains page.",
+          "refs": [
+            "BL-0039"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
+      "see_also": [
+        {
+          "category": "staking",
+          "id": "babylon"
+        }
+      ]
     }
   ]
 }

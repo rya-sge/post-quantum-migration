@@ -23,7 +23,7 @@ from pqsite import sitedata
 from .test_data import EXPECTED_ENTRY_COUNTS, category_files, read_json, reference_files
 
 # The coverage figures of the plan (US2-US4): chains, custody and MPC wallets, Bitcoin layers, and the gaps page.
-COVERAGE_COUNTS = {"chains": 90, "custody": 20, "mpc-wallets": 10, "bitcoin-layers": 5}
+COVERAGE_COUNTS = {"chains": 90, "custody": 20, "mpc-wallets": 10, "bitcoin-layers": 6}
 CUSTODY_AND_MPC = 30
 GAPS = 17  # plan #73 R12: the dormant and exposed coins gap
 
