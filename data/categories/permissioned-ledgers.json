@@ -5,8 +5,7 @@
   "intro": [
     "This page lists permissioned ledgers, where approved operators order and confirm transactions. In Besu's QBFT protocol, \"approved accounts, known as validators, validate transactions and blocks\" [[PL-0003]].",
     "As on the Blockchains page, each row has two layers: the keys parties sign transactions with, and the keys of the nodes that order or confirm them. Each row rests on the project's own documentation, code and posts.",
-    "Not yet assessed, for further analysis later: Hyperledger Fabric, a permissioned distributed ledger platform [[PL-0010]], and GoQuorum, which Consensys says is no longer actively maintained; its repository was archived on 5 June 2026 [[PL-0011]].",
-    "What Fabric's own code says meanwhile: its membership allow-list admits {{ecdsa|ECDSA}} certificates, and Ed25519 ones only where the channel's MSP is at version 3, so a post-quantum membership identity cannot be accepted today whatever the crypto library underneath supports (read at a commit, 2026-12-22) [[PL-0017]]. The work that would change this is an open, unmerged pull request on Fabric's own tracker, which adds ML-DSA identities behind a new channel capability [[PL-0014]] [[PL-0013]]."
+    "Not yet assessed, for further analysis later: GoQuorum, which Consensys says is no longer actively maintained; its repository was archived on 5 June 2026 [[PL-0011]]."
   ],
   "legend_note": [
     "Two columns, as on the Blockchains page.",
@@ -149,16 +148,84 @@
         }
       ],
       "as_of": "2026-12-22"
+    },
+    {
+      "id": "fabric",
+      "name": "Hyperledger Fabric",
+      "url": "https://www.lfdecentralizedtrust.org/projects/fabric",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Identities are X.509 certificates, and the membership service provider checks each certificate's own key algorithm against an allow-list: {{ecdsa|ECDSA}} always, Ed25519 only where the channel enables MSP version V3_0, and no post-quantum algorithm [[PL-0017]] [[PL-0018]]. An open, unmerged pull request would add {{ml-dsa|ML-DSA}} identities behind a new V3_2 channel capability, with integration tests and a drafted release note [[PL-0014]] [[PL-0013]]",
+          "short": "The membership allow-list admits ECDSA and Ed25519 only; an open pull request would add ML-DSA identities.",
+          "refs": [
+            "PL-0017",
+            "PL-0018",
+            "PL-0014",
+            "PL-0013"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "Orderers and peers carry the same X.509 membership identities, so the same allow-list governs them [[PL-0017]]. The same pull request has SmartBFT skip the low-S check for non-{{ecdsa|ECDSA}} signatures and verify cluster authentication with {{ml-dsa|ML-DSA}}; its integration tests run SmartBFT and Raft networks whose identities are ML-DSA only, TLS included. It is open and unmerged [[PL-0013]]",
+          "short": "Orderers carry the same membership identities; the open pull request covers SmartBFT and Raft on ML-DSA identities.",
+          "refs": [
+            "PL-0017",
+            "PL-0013"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-p256",
+        "eddsa-ed25519"
+      ],
+      "params": "ML-DSA-44, ML-DSA-65 and ML-DSA-87 (pull request only)",
+      "details": [
+        {
+          "text": "What blocks a post-quantum signing identity is the membership layer, not the cryptography under it. Fabric requires fabric-lib-go v1.1.6 [[PL-0019]], the version whose software provider gained {{ml-dsa|ML-DSA}} on 29 Nov 2026 [[PL-0016]], so the stack below could verify such a signature; the MSP rejects the identity first, on the certificate's own key algorithm, before it even builds the certification chain [[PL-0018]]",
+          "refs": [
+            "PL-0019",
+            "PL-0016",
+            "PL-0018"
+          ]
+        },
+        {
+          "text": "Fabric's own cryptogen tool generates either an {{ecdsa|ECDSA}} key on P-256 or an Ed25519 key, by its key-algorithm argument [[PL-0020]]; Ed25519 identities are accepted only from MSP version V3_0 on [[PL-0017]]",
+          "refs": [
+            "PL-0020",
+            "PL-0017"
+          ]
+        },
+        {
+          "text": "The pull request publishes its own limits: SmartBFT would not support an ML-DSA orderer certificate issued by an {{ecdsa|ECDSA}} certificate authority, PKCS#11 would not hold ML-DSA keys, and an ML-DSA-65 certificate is \"about 7.7 KB as PEM\". Its cryptogen changes would generate ML-DSA-44, ML-DSA-65 and ML-DSA-87 material [[PL-0013]]",
+          "refs": [
+            "PL-0013"
+          ]
+        },
+        {
+          "text": "Around the ledger the post-quantum pieces have landed: Fabric CA release v1.5.23 (7 Dec 2026) \"adds support for ML-DSA ([[std:fips-204]]) keys and certificates\" [[PL-0015]], and Fabric Smart Client closed its two {{ml-dsa|ML-DSA}} issues completed on 3 and 10 Dec 2026 [[PL-0021]]. A certificate authority and a client library are not the ledger's own signing layer, so neither sets this row's level",
+          "refs": [
+            "PL-0015",
+            "PL-0021"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
     }
   ],
   "gaps": [
     {
-      "text": "No ledger here signs with a post-quantum scheme at its consensus layer today: Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-0003]] [[PL-0002]], and Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-0007]]. Besu's tracker now carries a requirements issue for a post-quantum QBFT, opened 14 Dec 2026, which is a proposal and not yet code [[PL-0012]]; nothing comparable was found for Corda's notaries (searched 2026-12-22).",
+      "text": "No ledger here signs with a post-quantum scheme at its consensus layer today: Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-0003]] [[PL-0002]], Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-0007]], and Fabric's orderers carry {{ecdsa|ECDSA}} or Ed25519 membership identities [[PL-0017]]. Two of the three have published work towards it, Besu a requirements issue of 14 Dec 2026 [[PL-0012]] and Fabric an unmerged pull request [[PL-0013]]; nothing comparable was found for Corda's notaries (searched 2026-12-22).",
       "refs": [
         "PL-0003",
         "PL-0002",
         "PL-0007",
-        "PL-0012"
+        "PL-0017",
+        "PL-0012",
+        "PL-0013"
       ]
     },
     {
@@ -169,12 +236,9 @@
       ]
     },
     {
-      "text": "A platform's post-quantum timing is often set by its dependencies rather than by its own team, and it cuts both ways. Corda dropped SPHINCS-256 when it moved to the long-term-support Bouncy Castle, which did not support it [[PL-0008]]. Fabric is the opposite case: {{ml-dsa|ML-DSA}} is merged in its crypto library [[PL-0016]] and released in its certificate authority [[PL-0015]], and what is missing is the ledger itself [[PL-0013]].",
+      "text": "A platform's post-quantum timing is often set by its dependencies rather than by its own team, and it cuts both ways. Corda dropped SPHINCS-256 when it moved to the long-term-support Bouncy Castle, which did not support it [[PL-0008]]. Fabric is the reverse case: its library and its certificate authority moved first, and the ledger is now what holds it back.",
       "refs": [
-        "PL-0008",
-        "PL-0016",
-        "PL-0015",
-        "PL-0013"
+        "PL-0008"
       ]
     },
     {
@@ -184,12 +248,10 @@
       ]
     },
     {
-      "text": "Fabric and Corda identities are X.509 certificates [[PL-0010]] [[PL-0007]], so moving either to post-quantum signing takes both post-quantum certificate authorities and a platform that accepts what they issue. Fabric now has the first half and not the second: Fabric CA v1.5.23 of 7 Dec 2026 \"adds support for ML-DSA ([[std:fips-204]]) keys and certificates\" [[PL-0015]], while the ledger's own identity path is still an open pull request [[PL-0013]].",
+      "text": "Fabric and Corda identities are X.509 certificates [[PL-0010]] [[PL-0007]], so moving either to post-quantum signing takes both a certificate authority that issues post-quantum certificates and a platform that accepts what it issues. Corda has published neither (searched 2026-12-22); Fabric has the first and not the second, as its row sets out.",
       "refs": [
         "PL-0010",
-        "PL-0007",
-        "PL-0015",
-        "PL-0013"
+        "PL-0007"
       ]
     }
   ],
