@@ -205,5 +205,59 @@
     "url": "https://github.com/coinbase/smart-wallet",
     "kind": "code",
     "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0024",
+    "title": "Quip Network SDK (README at a56f099): the directory map puts the live Solidity contracts at WalletFactory (UUPS) and the SHRINCS wallet family, with the WOTS+ family \"sunset\" under contracts/deprecated/ and \"the intended default is Shrincs\"; stable releases are published to npm as @quip.network/ethereum-sdk, and src/v1/shrincs/addresses.ts \"ships them to integrators\"",
+    "publisher": "Quip Network (GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/QuipNetwork/ethereum-sdk/blob/a56f0993416165b0329796ee114ba75b9d0b0446/README.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0025",
+    "title": "Deployments (DEPLOYMENTS.md at a56f099): the V1.0.1 generation on BNB Chain 56 deployed 2026-12-14, Ethereum mainnet 1 deployed 2026-09-17 and Base mainnet 8453 deployed 2026-08-28, each with its transaction hashes, block numbers and gas used; the BNB Chain section records a wallet-only deployment whose paymaster proxy and implementation addresses \"hold no code on this chain\", and says all three contracts are verified on BscScan and full matches on Sourcify",
+    "publisher": "Quip Network (GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/QuipNetwork/ethereum-sdk/blob/a56f0993416165b0329796ee114ba75b9d0b0446/DEPLOYMENTS.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0026",
+    "title": "Audit reports (audit/README.md at a56f099): Oak Security (external), 2026-09-24, audited commit 800fa8d8d1, scope WalletFactory, ShrincsWallet and ShrincsPaymaster; also xoredtwice (external) 2025-05 at c4c2e64 for the WOTS+ family and two internal passes, 2026-05-08 and 2026-10-01",
+    "publisher": "Quip Network (GitHub)",
+    "date": "2026-09-24",
+    "url": "https://github.com/QuipNetwork/ethereum-sdk/blob/a56f0993416165b0329796ee114ba75b9d0b0446/audit/README.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0027",
+    "title": "Quip Ethereum SDK reference (SDK_README.md at a56f099): \"One-time leaves, budgeted\" and \"Trees never come back\" for the stateful path, the stateless half for break-glass recovery, \"Hash-based HD wallets have no external standard, so QUIP defines its own\", \"The SHRINCS profile is pre-standard\", the ERC-1271 key's signing budget as \"an OPERATIONAL rule the client MUST enforce\", and the storage-free ERC-7913 verifier the wallet pins",
+    "publisher": "Quip Network (GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/QuipNetwork/ethereum-sdk/blob/a56f0993416165b0329796ee114ba75b9d0b0446/SDK_README.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0028",
+    "title": "Governance and trust model (GOVERNANCE.md at a56f099): the WalletFactory and paymaster are \"owned by a single classical address\" that can vet implementations, set fees, withdraw the factory balance and replace the factory implementation \"all in a single transaction, with no on-chain timelock or staged approval\"; wallet funds are \"not at risk from a compromised factory owner\", and the recommended posture is a multisig owner, single-key ownership being \"acceptable only for testnets\"",
+    "publisher": "Quip Network (GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/QuipNetwork/ethereum-sdk/blob/a56f0993416165b0329796ee114ba75b9d0b0446/GOVERNANCE.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0029",
+    "title": "Roadmap and known gaps (TODO.md at a56f099): the operator key that owns the live factory and paymaster proxies on mainnet \"is still plaintext on disk, in .env.deploy\", and the \"proper end state for a key with mainnet upgrade authority\" is an encrypted keystore or a hardware wallet; the file gives no dates",
+    "publisher": "Quip Network (GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/QuipNetwork/ethereum-sdk/blob/a56f0993416165b0329796ee114ba75b9d0b0446/TODO.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
   }
 ]

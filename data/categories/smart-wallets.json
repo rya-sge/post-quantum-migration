@@ -387,6 +387,98 @@
         }
       ],
       "as_of": "2026-12-22"
+    },
+    {
+      "id": "quip",
+      "name": "Quip Network wallets",
+      "url": "https://github.com/QuipNetwork/ethereum-sdk",
+      "kind": "per-user post-quantum wallet contracts deployed by a factory, EVM chains",
+      "layers": {
+        "status": {
+          "level": "live",
+          "text": "Deployed on three mainnets by Quip's own deployment records: Ethereum (chain 1) on 17 Sep 2026, Base (8453) on 28 Aug 2026 and BNB Chain (56) on 14 Dec 2026, each contract verified on the chain's explorer [[SA-0025]]. A Quip wallet is a contract of its own, deployed for each user by a `WalletFactory`, and it acts on a {{shrincs|SHRINCS}} hash-based signature together with the owner's {{ecdsa|ECDSA}} signature [[SA-0024]] [[SA-0027]]. The canonical addresses ship to integrators in the SDK, published to npm as `@quip.network/ethereum-sdk` [[SA-0024]]. Oak Security audited `WalletFactory`, `ShrincsWallet` and `ShrincsPaymaster` at commit 800fa8d8d1 and reported on 24 Sep 2026 [[SA-0026]]. No use beyond Quip's own records was found (searched 2026-12-22).",
+          "short": "SHRINCS wallets deployed on Ethereum, Base and BNB Chain mainnets; audited by Oak Security, 24 Sep 2026.",
+          "refs": [
+            "SA-0025",
+            "SA-0024",
+            "SA-0027",
+            "SA-0026"
+          ]
+        }
+      },
+      "schemes": [
+        "shrincs"
+      ],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "SHRINCS 256s over Keccak, verified by a deployed ERC-7913 verifier contract; the owner's ECDSA signature is required alongside it.",
+      "uses": [
+        {
+          "scheme": "shrincs",
+          "params": "SHRINCS 256s over Keccak: a stateful one-time-leaf path for ordinary actions, a stateless SPHINCS+-C path for recovery, handover and ERC-1271",
+          "purpose": "transaction signing",
+          "status": "live",
+          "refs": [
+            "SA-0027",
+            "SA-0024"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "No dated post-quantum milestone published; the repository's roadmap file lists outstanding work without dates (read 2026-12-22) [[SA-0029]]",
+        "refs": [
+          "SA-0029"
+        ]
+      },
+      "details": [
+        {
+          "text": "SHRINCS as Quip uses it is two paths under one key bundle. Ordinary actions sign with a one-time leaf of a stateful tree, each leaf usable once per key epoch and tracked by a bitmap in the wallet; recovery, ownership handover and [[std:erc-1271]] signatures use a stateless SPHINCS+-C path [[SA-0027]]. The earlier WOTS+ wallet family is sunset under `contracts/deprecated/`, and Quip's README says \"the intended default is Shrincs\" [[SA-0024]].",
+          "refs": [
+            "SA-0027",
+            "SA-0024"
+          ]
+        },
+        {
+          "text": "The stateful half must never sign twice, and the contracts enforce what they can. Each wallet keeps a lifetime registry of every tree it has ever held and rejects a re-install, because a re-installed tree would start with a blank leaf bitmap under a fresh epoch and make every leaf it had already consumed valid again [[SA-0027]]. For the dedicated [[std:erc-1271]] key the budget cannot be metered on-chain at all, since a signature check there is a staticcall: Quip's own documentation calls counting the messages signed \"an OPERATIONAL rule the client MUST enforce\" [[SA-0027]].",
+          "refs": [
+            "SA-0027"
+          ]
+        },
+        {
+          "text": "Quip publishes no specification for the profile. Its SDK documentation says hash-based HD wallets \"have no external standard, so QUIP defines its own\", derives keys under an algorithm identifier it takes from the reserved experimental range, and states that \"the SHRINCS profile is pre-standard\" [[SA-0027]]. SHRINCS itself is a proposal for Bitcoin, not a standard.",
+          "refs": [
+            "SA-0027"
+          ]
+        },
+        {
+          "text": "Who can replace the logic: one classical key. The `WalletFactory` is upgradeable (UUPS) and owned by a single address that can vet implementations, change fees, withdraw the factory's balance and replace the factory implementation, each in one transaction with no timelock [[SA-0028]]. Quip's own recommended posture is a multisig owner, calling single-key ownership \"acceptable only for testnets\" [[SA-0028]].",
+          "refs": [
+            "SA-0028"
+          ]
+        },
+        {
+          "text": "What that key cannot do, in Quip's own account: it cannot move funds out of a wallet or upgrade a wallet, both of which need the wallet's own post-quantum signature; the blast radius it gives is a rogue vetted implementation, fees at the cap, the factory's fee revenue and denial of service on factory-mediated flows [[SA-0028]]. Quip's roadmap file says the operator key that holds mainnet upgrade authority \"is still plaintext on disk\", and names an encrypted keystore or a hardware wallet as the proper end state [[SA-0029]].",
+          "refs": [
+            "SA-0028",
+            "SA-0029"
+          ]
+        },
+        {
+          "text": "The address does not stay the same: a Quip wallet is a new contract the factory deploys, so funds move into it rather than the holder's existing account gaining a post-quantum signer [[SA-0024]].",
+          "refs": [
+            "SA-0024"
+          ]
+        },
+        {
+          "text": "On the [[std:erc-4337]] path a `ShrincsPaymaster` can sponsor operations, and the wallet's validation calls a storage-free verifier contract so that bundlers accept it [[SA-0027]]. The BNB Chain deployment is wallet-only: its paymaster addresses hold no code [[SA-0025]].",
+          "refs": [
+            "SA-0027",
+            "SA-0025"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
     }
   ],
   "gaps": [
