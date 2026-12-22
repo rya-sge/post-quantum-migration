@@ -232,9 +232,16 @@
           ]
         },
         {
-          "text": "The whitepaper says a custody wallet is published, but the address itself was not read from a Kraken source, so no exposure is measured here (searched 2026-12-22). Only a project's own published addresses are measured on this page.",
+          "text": "Kraken's whitepaper publishes the SPDI custody wallet itself, as a link to the address on a block explorer [[WA-0006]]. Read on 22 Dec 2026, that address had been paid 177 times and had never spent, holding 12426.96 BTC behind a public key that is not on-chain yet [[WA-0014]].",
           "refs": [
-            "WA-0006"
+            "WA-0006",
+            "WA-0014"
+          ]
+        },
+        {
+          "text": "One address holds that whole reserve, which is the opposite of the single-use pattern WBTC, Coinbase and Lombard are each moving towards. Nothing is revealed while it never spends; its first spend would reveal the one key holding all 12426.96 BTC at once [[WA-0014]].",
+          "refs": [
+            "WA-0014"
           ]
         }
       ],
@@ -402,9 +409,10 @@
       ]
     },
     {
-      "text": "Ask whether your wrapper publishes its reserve addresses at all, and if it does, whether those keys are already on-chain. Two issuers here publish them, and the answers differ: cbBTC's published reserve sits almost entirely behind keys not yet revealed, while both of BTC.b's published keys are already readable [[WA-0012]] [[WA-0011]] [[WA-0014]].",
+      "text": "Ask whether your wrapper publishes its reserve addresses at all, and if it does, whether those keys are already on-chain. Three issuers here publish them and the answers differ: cbBTC's reserve is spread over 38 addresses whose keys are almost all unrevealed, kBTC's sits in one reused address that has never spent, and both of BTC.b's keys are readable today [[WA-0012]] [[WA-0006]] [[WA-0011]] [[WA-0014]].",
       "refs": [
         "WA-0012",
+        "WA-0006",
         "WA-0011",
         "WA-0014"
       ]
