@@ -13,7 +13,7 @@
     ]
   ],
   "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements) and Bitpanda (added at the person's request, 2026-12-12); Bithumb left out: its own press release and notice answered HTTP 403 (2026-12-15), so no own source could be read, only media; Korbit (now Digital X) left out: only media (searched 2026-12-15). The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-22",
   "layers": [
     "keys",
     "chain-support",
@@ -90,17 +90,20 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "OKX says it treats post-quantum readiness \"as an enterprise security priority\" and \"is preparing additional safeguards\"; it names no algorithm, component or date for its own systems [[EX-0004]]. Its founder wrote that OKX Exchange and OKX Wallet are ready to support blockchains' migration to post-quantum cryptography [[EX-0007]]. No commitment with a scheme, component or date found (searched 2026-12-11)",
-          "short": "Post-quantum readiness called a priority and safeguards being prepared; no scheme, component or date named.",
+          "text": "OKX says it treats post-quantum readiness \"as an enterprise security priority\" and \"is preparing additional safeguards\"; it names no algorithm, component or date for its own systems [[EX-0004]]. Its 14 Dec 2026 roadmap names {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}} for X Layer, its own layer 2, and says it will \"work toward native support in OKX Wallet\" for post-quantum keys, with the timing to be confirmed [[EX-0033]]. Neither covers the keys of the exchange's own wallets (searched 2026-12-22)",
+          "short": "Its roadmap names post-quantum schemes for its own layer 2 and wallet app, not for the exchange's keys.",
           "refs": [
             "EX-0004",
-            "EX-0007"
+            "EX-0033"
           ]
         },
         "chain-support": {
           "level": "none",
-          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
-          "refs": []
+          "text": "Since 12 Dec 2026 the testnet of X Layer, OKX's own layer 2, verifies {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}} signatures through precompiles a contract can call; OKX says that release does not enable post-quantum signing for existing accounts, and that X Layer mainnet and the production OKX Wallet app are unchanged [[EX-0033]]. No post-quantum chain or post-quantum address type found in its own listings for deposits and withdrawals (searched 2026-12-22)",
+          "short": "No post-quantum deposits or withdrawals; its own layer 2 verifies post-quantum signatures on testnet only, mainnet unchanged.",
+          "refs": [
+            "EX-0033"
+          ]
         },
         "transport": {
           "level": "none",
@@ -121,13 +124,20 @@
           ]
         },
         {
-          "text": "\"If a blockchain introduces a new address type or migration process, OKX will provide clear, timely guidance\" [[EX-0004]].",
+          "text": "\"If a blockchain introduces a new address type or migration process, OKX will provide clear, timely guidance\" [[EX-0004]]. Its founder wrote that OKX Exchange and OKX Wallet are ready to support blockchains' migration to post-quantum cryptography [[EX-0007]].",
           "refs": [
-            "EX-0004"
+            "EX-0004",
+            "EX-0007"
           ]
         },
         {
-          "text": "OKX signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-0022]].",
+          "text": "The roadmap has four phases: verification on the X Layer testnet from 12 Dec 2026; tests of new post-quantum accounts and of upgrading existing externally owned accounts, targeted at 15-23 Dec 2026; mainnet and OKX Wallet, timing to be confirmed; post-quantum by default as a long-term direction [[EX-0033]]. Its demo link is an unfilled placeholder, so no test transaction can be cited.",
+          "refs": [
+            "EX-0033"
+          ]
+        },
+        {
+          "text": "OKX signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-0022]]. The letter has 83 signatory organisations, sets no deadline and names no scheme.",
           "refs": [
             "EX-0022"
           ]
@@ -139,7 +149,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-22"
     },
     {
       "id": "bybit",
@@ -420,13 +430,19 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "No post-quantum plan for its own systems published by Gemini (searched 2026-12-11)",
-          "refs": []
+          "text": "11 Dec 2026: Gemini says it is \"already hardening its custody for a post-quantum future\" and is not waiting for each network to upgrade, but it names no post-quantum scheme, component or date; the measures it does name reduce how long a public key is exposed and are not post-quantum cryptography [[EX-0034]] (searched 2026-12-22)",
+          "short": "11 Dec 2026: says it is hardening custody and not waiting for networks; no scheme, component or date named.",
+          "refs": [
+            "EX-0034"
+          ]
         },
         "chain-support": {
           "level": "none",
-          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
-          "refs": []
+          "text": "Gemini says that as each chain ships post-quantum signatures it plans to support the new schemes; it names no chain, scheme or date [[EX-0034]]. No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-22)",
+          "short": "No post-quantum chain or address type listed; it plans to support each chain's new schemes once they ship.",
+          "refs": [
+            "EX-0034"
+          ]
         },
         "transport": {
           "level": "none",
@@ -445,9 +461,15 @@
             "EX-0015",
             "EX-0016"
           ]
+        },
+        {
+          "text": "Over the coming months Gemini is moving to fresh change addresses on bitcoin, Zcash and other {{utxo}} chains, so that leftover funds never return to an address whose public key is already public, and it aims to spread large balances over more addresses [[EX-0034]]. A fresh address hides the public key only until the first spend from it.",
+          "refs": [
+            "EX-0034"
+          ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-22"
     },
     {
       "id": "mexc",
@@ -550,7 +572,7 @@
       "channels": {
         "x": "@DeribitOfficial"
       },
-      "kind": "derivatives exchange",
+      "kind": "derivatives exchange (owned by Coinbase)",
       "layers": {
         "keys": {
           "level": "none",
@@ -571,8 +593,15 @@
       "uses": [],
       "schemes": [],
       "today": [],
-      "details": [],
-      "as_of": "2026-12-15"
+      "details": [
+        {
+          "text": "Coinbase closed its acquisition of Deribit on 14 Aug 2025 [[EX-0035]]. Coinbase's own post-quantum posts of 23 Jul and 10 Dec 2026 do not mention Deribit, so no plan of its parent is shown here as covering it (searched 2026-12-22).",
+          "refs": [
+            "EX-0035"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "kucoin",
@@ -643,7 +672,8 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "Crypto.com signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-0022]]; no roadmap of its own published (searched 2026-12-11)",
+          "text": "Crypto.com signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-0022]], which has 83 signatory organisations, sets no deadline and names no scheme; no roadmap of its own published (searched 2026-12-11)",
+          "short": "Signed the Blockchain Association's joint commitment, which sets no deadline and names no scheme; no roadmap of its own.",
           "refs": [
             "EX-0022"
           ]
@@ -671,7 +701,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-22"
     },
     {
       "id": "poloniex",
@@ -712,7 +742,7 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "Coinbase's company-wide {{mpc}} key system, CoreKMS, is to get a post-quantum version; its plan and source are on Coinbase's custody row. On 10 Dec 2026 Coinbase said its vaults are being upgraded for the post-quantum signature schemes blockchains will adopt [[EX-0030]]. On-chain signing waits for each blockchain.",
+          "text": "Coinbase's company-wide {{mpc}} key system, CoreKMS, is to get a post-quantum version; its plan, its dates and its source are on Coinbase's custody row. On 10 Dec 2026 Coinbase said its vaults are being upgraded for the post-quantum signature schemes blockchains will adopt [[EX-0030]]. On-chain signing waits for each blockchain.",
           "short": "Its company-wide {{mpc}} key system, CoreKMS, is to get a post-quantum version (see its custody row); on-chain signing waits.",
           "refs": [
             "EX-0030"
@@ -743,7 +773,7 @@
       ],
       "details": [
         {
-          "text": "Coinbase set up a quantum advisory board [[EX-0024]] and signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-0022]].",
+          "text": "Coinbase set up a quantum advisory board [[EX-0024]] and signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-0022]]. The letter has 83 signatory organisations, sets no deadline and names no scheme.",
           "refs": [
             "EX-0024",
             "EX-0022"
@@ -760,7 +790,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-22"
     },
     {
       "id": "kraken",
@@ -795,13 +825,13 @@
       "today": [],
       "details": [
         {
-          "text": "Payward, Kraken's parent, signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-0022]].",
+          "text": "Payward, Kraken's parent, signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[EX-0022]]. The letter has 83 signatory organisations, sets no deadline and names no scheme.",
           "refs": [
             "EX-0022"
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-22"
     },
     {
       "id": "upbit",
@@ -925,6 +955,18 @@
         "EX-0025",
         "EX-0009"
       ]
+    },
+    {
+      "text": "The TLS transport column records what each exchange documents on its own pages. An exchange served through a CDN or a cloud edge may already negotiate a hybrid key exchange without saying so: Cloudflare says it enabled post-quantum encryption for all websites and APIs in 2022 [[TL-0008]]. The CDN and edge page covers that leg; no handshake is measured for this page.",
+      "refs": [
+        "TL-0008"
+      ]
+    },
+    {
+      "text": "An exchange's own chain is not the exchange. OKX's layer 2, X Layer, verifies {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}} signatures on its testnet, while OKX's own keys, deposits and withdrawals are unchanged [[EX-0033]]. This page grades the exchange, not a chain it runs.",
+      "refs": [
+        "EX-0033"
+      ]
     }
   ],
   "takeaways": [
@@ -939,6 +981,25 @@
       "text": "A post-quantum TLS connection protects what you send to the exchange's front servers from later decryption. It does not protect the exchange's wallet keys, whose on-chain signatures wait for each blockchain's own migration [[EX-0009]].",
       "refs": [
         "EX-0009"
+      ]
+    },
+    {
+      "text": "If your exchange runs its own chain, ask whether post-quantum accounts will reach that chain's mainnet before the exchange's own wallets move, and whether deposits from such accounts will be credited. OKX's first phase runs on the X Layer testnet only [[EX-0033]].",
+      "refs": [
+        "EX-0033"
+      ]
+    },
+    {
+      "text": "Ask whether its proof of reserves is hash-based or proved with pairing-based cryptography. A large enough quantum computer could forge the second kind, which would make a false solvency claim look valid; Binance's uses {{groth16|Groth16}} on {{bn254}} [[EX-0032]].",
+      "refs": [
+        "EX-0032"
+      ]
+    },
+    {
+      "text": "Ignore unsolicited \"quantum upgrade\" links and any request to move funds to a new address. OKX and Upbit both warn about them [[EX-0033]] [[EX-0025]].",
+      "refs": [
+        "EX-0033",
+        "EX-0025"
       ]
     }
   ],
