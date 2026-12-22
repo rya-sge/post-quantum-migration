@@ -12,7 +12,7 @@
       "TLS transport: a post-quantum or hybrid key exchange on the provider's own connections (its API, its internal links, its channels to enclaves). It keeps the recorded traffic of that link confidential, only when the client also offers it; it does not protect signatures, authentication or stored keys, and it is not counted in the row's summary."
     ]
   ],
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-22",
   "layers": [
     "keys",
     "chain-support",
@@ -414,25 +414,36 @@
       "kind": "institutional node, staking and MPC wallet infrastructure (Builder Vault)",
       "layers": {
         "keys": {
-          "level": "none",
-          "text": "Its Builder Vault TSM documentation lists only classical signing operations [[CU-0031]]; no post-quantum threshold protocol published by Blockdaemon (searched 2026-12-11)",
+          "level": "planned",
+          "text": "Its Builder Vault TSM documentation lists only classical signing operations [[CU-0031]]. Blockdaemon's post-quantum roadmap researches and performance-tests threshold post-quantum signing, with Aarhus University, and targets Q1 2027 to complete its evaluation of the available threshold protocols and confirm its approach for Builder Vault and Institutional Vault; production support is to follow once a protocol has been independently reviewed and supports key derivation, key refresh and key recovery [[CU-0158]]. For API and service authentication and for software signing it names P-384 or RSA-3072 as an interim step and {{ml-dsa|ML-DSA}} as the end state [[CU-0158]].",
+          "short": "Roadmap: a threshold post-quantum approach for Builder Vault confirmed in Q1 2027; {{ml-dsa|ML-DSA}} the end state for software signing.",
           "refs": [
-            "CU-0031"
+            "CU-0031",
+            "CU-0158"
           ]
         },
         "chain-support": {
-          "level": "none",
-          "text": "No post-quantum chain support published by Blockdaemon (searched 2026-12-11)",
-          "refs": []
+          "level": "planned",
+          "text": "Blockdaemon's roadmap targets Q1 2027 to complete the first post-quantum validator key upgrades on the networks that support them and to publish its readiness status for each supported network, with a signing strategy per network based on the signature scheme that network is adopting [[CU-0158]]. It names no network and no scheme for any of them (read 2026-12-22).",
+          "short": "Roadmap: the first post-quantum validator key upgrades and a readiness status per network in Q1 2027; none named.",
+          "refs": [
+            "CU-0158"
+          ]
         },
         "transport": {
-          "level": "none",
-          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
-          "refs": []
+          "level": "planned",
+          "text": "Roadmap: TLS 1.3 with the hybrid X25519MLKEM768 key exchange on the public endpoints Blockdaemon operates, targeted Q1 2027 and starting with those served through cloud providers; P-384 or RSA-3072 certificate authorities before Chrome's 15 March 2027 deadline for P-256 certificate-authority keys, with {{ml-dsa|ML-DSA}} to follow [[CU-0158]].",
+          "short": "Roadmap: TLS 1.3 with hybrid X25519MLKEM768 on its public endpoints, targeted Q1 2027.",
+          "refs": [
+            "CU-0158"
+          ]
         }
       },
       "key_tech": "MPC",
-      "schemes": [],
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
       "today": [
         "ecdsa-secp256k1",
         "ecdsa-p256",
@@ -442,8 +453,11 @@
         "rsa"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-11)",
-        "refs": []
+        "text": "Q1 2027: first post-quantum validator key upgrades on supported networks, hybrid key exchange on public endpoints, a confirmed threshold approach for Builder Vault [[CU-0158]]",
+        "date": "2027-01",
+        "refs": [
+          "CU-0158"
+        ]
       },
       "details": [
         {
@@ -451,10 +465,41 @@
           "refs": [
             "CU-0031"
           ]
+        },
+        {
+          "text": "Blockdaemon frames its own exposure as small: nodes have \"no real link to on-chain value\" and validators \"limited exposure to on-chain value (rewards, slashing risk, gas for voting)\". It says it is not a custodian, though it builds and deploys wallet software for its customers [[CU-0158]].",
+          "refs": [
+            "CU-0158"
+          ]
+        },
+        {
+          "text": "The roadmap is written against the NSA's guidance of 2 Dec 2026 and says its timings \"are our current targets and will be updated as networks and standards evolve\". Its later items are Q2 2027 for coordinated upgrades across hosted and client-operated deployments and for external signer and extended HSM integration, and Q3 2027 for post-quantum hardening of the secure enclave environments behind signing and approvals [[CU-0158]].",
+          "refs": [
+            "CU-0158"
+          ]
         }
       ],
-      "as_of": "2026-12-15",
-      "uses": []
+      "as_of": "2026-12-22",
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768, hybrid with X25519",
+          "purpose": "key exchange / transport",
+          "status": "planned",
+          "refs": [
+            "CU-0158"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "firmware or code signing",
+          "status": "planned",
+          "refs": [
+            "CU-0158"
+          ]
+        }
+      ]
     },
     {
       "id": "kaleido",
@@ -838,7 +883,7 @@
   ],
   "gaps": [
     {
-      "text": "None of the 7 vendors here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, DFNS targets a threshold library in the second half of 2027, Fireblocks describes research and implementations rolling out through 2027, Utila names no date for its keys (its live part is the key exchange of its API), and Blockdaemon and Cordial Systems have published none [[CU-0030]] [[CU-0032]] [[CU-0040]] [[CU-0038]] [[CU-0107]] [[CU-0031]] [[CU-0109]].",
+      "text": "None of the 7 vendors here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, DFNS targets a threshold library in the second half of 2027, Fireblocks describes research and implementations rolling out through 2027, Utila names no date for its keys (its live part is the key exchange of its API), Blockdaemon targets Q1 2027 to confirm its own threshold approach [[CU-0158]], and Cordial Systems has published none [[CU-0030]] [[CU-0032]] [[CU-0040]] [[CU-0038]] [[CU-0107]] [[CU-0031]] [[CU-0109]].",
       "refs": [
         "CU-0030",
         "CU-0032",
@@ -846,18 +891,20 @@
         "CU-0038",
         "CU-0107",
         "CU-0031",
-        "CU-0109"
+        "CU-0109",
+        "CU-0158"
       ]
     },
     {
-      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks [[CU-0032]]. Silence Laboratories plans {{slh-dsa}} {{mpc}} signing on Canton for January 2027, after a test-network demonstration with no named customer [[CU-0152]]; Fireblocks plans wallet signing through 2027, aligned with each chain, after a single NEAR mainnet demonstration account [[CU-0038]] [[CU-0001]]; Utila and Turnkey plan post-quantum signing with no date and no chain named [[CU-0107]] [[CU-0140]]. Blockdaemon, Cordial Systems, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12; Cordial Systems 2026-12-13; DFNS 2026-12-15).",
+      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks [[CU-0032]]. Silence Laboratories plans {{slh-dsa}} {{mpc}} signing on Canton for January 2027, after a test-network demonstration with no named customer [[CU-0152]]; Fireblocks plans wallet signing through 2027, aligned with each chain, after a single NEAR mainnet demonstration account [[CU-0038]] [[CU-0001]]; Utila and Turnkey plan post-quantum signing with no date and no chain named [[CU-0107]] [[CU-0140]]. Blockdaemon targets the first post-quantum validator key upgrades for Q1 2027 but names no network [[CU-0158]]; Cordial Systems, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12; Cordial Systems 2026-12-13; DFNS 2026-12-15; Blockdaemon 2026-12-22).",
       "refs": [
         "CU-0032",
         "CU-0152",
         "CU-0038",
         "CU-0001",
         "CU-0107",
-        "CU-0140"
+        "CU-0140",
+        "CU-0158"
       ]
     },
     {
