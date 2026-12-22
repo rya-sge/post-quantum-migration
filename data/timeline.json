@@ -1777,6 +1777,16 @@
     "topic": "government"
   },
   {
+    "date": "2026-12-03",
+    "who": "BSI (Germany)",
+    "what": "Press release: BSI advises companies, authorities and organisations to switch to quantum-safe cryptography “quickly and consistently”, moving high-risk use cases as early as possible, and gives no new date [[GU-0063]]. The timelines set against the quantum threat “must be significantly shortened” only if AI models make further substantial progress against classical cryptography; on BSI's current assessment there is no immediate, large-scale threat to the methods in standard use today [[GU-0063]].",
+    "refs": [
+      "GU-0063"
+    ],
+    "categories": [],
+    "topic": "government"
+  },
+  {
     "date": "2026-12-04",
     "who": "Circle",
     "what": "Circle's blog: its post-quantum program now covers USDC and CCTP, with chain-by-chain signature upgrades [[TL-0060]]. Because USDC lives on 30+ chains, each network needs its own path; CCTP attestations currently use {{ecdsa}} [[TL-0055]]. Circle's Arc chain already verifies post-quantum ({{slh-dsa}}) signatures on mainnet [[TL-0054]]; media had reported the extension a day earlier [[TL-0020]].",
