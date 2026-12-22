@@ -1767,6 +1767,16 @@
     "topic": "chains"
   },
   {
+    "date": "2026-12-03",
+    "who": "UK NCSC",
+    "what": "Blog on cryptographic agility as part of a post-quantum migration [[GU-0044]].",
+    "refs": [
+      "GU-0044"
+    ],
+    "categories": [],
+    "topic": "government"
+  },
+  {
     "date": "2026-12-04",
     "who": "Circle",
     "what": "Circle's blog: its post-quantum program now covers USDC and CCTP, with chain-by-chain signature upgrades [[TL-0060]]. Because USDC lives on 30+ chains, each network needs its own path; CCTP attestations currently use {{ecdsa}} [[TL-0055]]. Circle's Arc chain already verifies post-quantum ({{slh-dsa}}) signatures on mainnet [[TL-0054]]; media had reported the extension a day earlier [[TL-0020]].",
@@ -1839,6 +1849,26 @@
     "what": "Advisory AD-2026-020: after the recent post-quantum research findings and the US disclosures, CSA's quantum-safe migration recommendations and timelines remain unchanged; CII owners are required to complete migration by end-2031, other organisations are encouraged to by 2035 [[GU-0045]].",
     "refs": [
       "GU-0045"
+    ],
+    "categories": [],
+    "topic": "government"
+  },
+  {
+    "date": "2026-12-04",
+    "who": "ANSSI",
+    "what": "Opinion on the recent publications about AI-enabled advances and their impact on cryptography: as far as is known the results have no immediate practical implication, but they are a reason to continue the post-quantum migration, with hybridisation and {{crypto-agility|crypto-agility}} [[GU-0059]].",
+    "refs": [
+      "GU-0059"
+    ],
+    "categories": [],
+    "topic": "government"
+  },
+  {
+    "date": "2026-12-04",
+    "who": "Federal Council (Switzerland)",
+    "what": "Adopted the Digital Switzerland Strategy for 2027 and made post-quantum cryptography one of its four focus themes, asking for a framework to address the risks and systematically transition to quantum-safe cryptographic methods; no deadline is given [[GU-0062]].",
+    "refs": [
+      "GU-0062"
     ],
     "categories": [],
     "topic": "government"
@@ -2084,6 +2114,19 @@
     "topic": "companies"
   },
   {
+    "date": "2026-12-09",
+    "who": "Sui",
+    "what": "Announced {{ml-dsa|ML-DSA-65}} account signatures live on Sui mainnet at protocol version 145, carried by the sui-node mainnet-v1.85.3 release of 7 Dec, which also refuses legacy-format multisigs holding such a member [[NP-0022]] [[NP-0021]].",
+    "refs": [
+      "NP-0022",
+      "NP-0021"
+    ],
+    "categories": [
+      "chains"
+    ],
+    "topic": "chains"
+  },
+  {
     "date": "2026-12-10",
     "who": "Hedera",
     "what": "Post-quantum roadmap: opt-in {{ml-dsa|ML-DSA-87}} account keys on testnet by the end of Q1 2027, then mainnet; consensus signatures and TLS move to post-quantum during 2027; Falcon possibly later [[TL-0062]].",
@@ -2147,7 +2190,7 @@
   {
     "date": "2026-12-11",
     "who": "Chainalysis (third party)",
-    "what": "More than $30 billion in bitcoin moved out of addresses with exposed public keys after the NSA's 2 Dec warning; their share of all bitcoin fell from 35.9% to 33% [[CH-0166]].",
+    "what": "More than $30 billion in bitcoin moved out of addresses with exposed public keys after the NSA's 2 Dec warning [[CH-0166]]. The post itself gives no share of supply: a fall from 35.9% to 33% attributed to Chainalysis sits in a linked article this site could not read, so neither this page nor the Bitcoin exposure page carries it (checked 2026-12-22).",
     "refs": [
       "CH-0166"
     ],
@@ -2173,10 +2216,11 @@
   {
     "date": "2026-12-14",
     "who": "Solana Foundation",
-    "what": "Post-quantum update: targets unchanged (assets by 31 Mar 2027, the Quantumglow consensus upgrade by end 2027). New proposals: [[std:simd-0759]] for post-quantum fee payers, [[std:simd-0742]] for 8,192-byte transactions and [[std:simd-0714]] for faster cryptography in programs. Squads reports Falcon-512 signing on mainnet, and Blueshift's STARKraft runs on devnet [[CH-0860]] [[CH-0861]].",
+    "what": "Post-quantum update: targets unchanged (assets by 31 Mar 2027, the Quantumglow consensus upgrade by end 2027). New proposals: [[std:simd-0759]] for post-quantum fee payers, [[std:simd-0742]] for 8,192-byte transactions and [[std:simd-0714]] for faster cryptography in programs. Squads reports Falcon-512 signing on mainnet, and Blueshift's STARKraft runs on devnet [[CH-0860]] [[CH-0861]]. The assets target was superseded three days later, when Anza moved post-quantum transaction signing to Feb 2027 [[CH-0916]].",
     "refs": [
       "CH-0860",
-      "CH-0861"
+      "CH-0861",
+      "CH-0916"
     ],
     "categories": [
       "chains"
@@ -2291,12 +2335,39 @@
     "topic": "chains"
   },
   {
+    "date": "2026-12-17",
+    "who": "Zcash",
+    "what": "NU8 activated on Zcash Mainnet: the chain passed the activation height of 3,685,000, and Zcash announced the same day that the upgrade had successfully activated, turning on post-quantum transparent payments under the hash-based Bonsai signature scheme [[NL-0021]]. This met the Mainnet target the Zcash Foundation gave on 11 Dec [[CH-0165]].",
+    "refs": [
+      "NL-0021",
+      "CH-0165"
+    ],
+    "categories": [
+      "chains"
+    ],
+    "topic": "chains"
+  },
+  {
+    "date": "2026-12-19",
+    "who": "Canton Network",
+    "what": "The Global Synchronizer MainNet took the extraordinary logical synchronizer upgrade that Splice 0.10.6 prepares, turning {{ml-dsa|ML-DSA-65}} signing on for node, wallet and party signing keys; the Super Validator operations calendar carried it at 19 Dec 2026 09:00 with the status Confirmed [[NL-0029]]. Canton Network said the next day that post-quantum signing had reached its 19 Dec MainNet date [[NL-0030]]. Supporting the scheme is what the upgrade requires of a node; signing with it is a separate choice [[NL-0031]].",
+    "refs": [
+      "NL-0029",
+      "NL-0030",
+      "NL-0031"
+    ],
+    "categories": [
+      "chains"
+    ],
+    "topic": "chains"
+  },
+  {
     "date": "2026-12-21",
     "who": "Aptos",
-    "what": "Aptos governance executed proposal 208, switching on [[std:aip-137]]: opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts on Aptos mainnet, with 309.9M APT for and none against [[CH-1026]]. On-chain feature flag 107 reads enabled on mainnet the same day [[CH-1023]].",
+    "what": "Aptos governance executed proposal 208, switching on [[std:aip-137]]: opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} accounts on Aptos mainnet, with 309.9M APT for and none against [[CH-1035]]. On-chain feature flag 107 reads enabled on mainnet the same day [[CH-1032]].",
     "refs": [
-      "CH-1026",
-      "CH-1023"
+      "CH-1035",
+      "CH-1032"
     ],
     "categories": [
       "chains"
