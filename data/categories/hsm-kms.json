@@ -12,7 +12,7 @@
       "TLS transport: a post-quantum or hybrid key exchange on the vendor's own links to the HSM or service (client connections, API endpoints, links between HSMs), each cell naming its link. It keeps that link's recorded traffic confidential, only when the client also offers it; it does not protect signatures or stored keys, and it is not counted in the row's summary."
     ]
   ],
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-22",
   "layers": [
     "keys",
     "chain-support",
@@ -1204,6 +1204,14 @@
         "CU-0146",
         "CU-0147",
         "CU-0148"
+      ]
+    },
+    {
+      "text": "Wrapping a private key with a cloud KMS, rather than letting the KMS hold it, runs into the KMS's own plaintext limit: Digital Asset reports that \"the KMS encrypts at most 4096 bytes, and ML-DSA-65 private keys are larger\", so a Canton node with an encrypted private key store cannot hold {{ml-dsa|ML-DSA-65}} keys at all [[CH-0821]]. Keys the KMS generates itself are not affected, which is the path the AWS and Google rows here record [[CU-0017]] [[CU-0020]].",
+      "refs": [
+        "CH-0821",
+        "CU-0017",
+        "CU-0020"
       ]
     }
   ],
