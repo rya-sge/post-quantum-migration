@@ -349,6 +349,12 @@
         "ST-0001",
         "ST-0003"
       ]
+    },
+    {
+      "text": "A holder's [[std:erc-2612]] permit on USDC can be made never to expire: a `deadline` of the maximum uint256 is documented as signalling no expiration, and the contract accepts it [[ST-0013]]. An unused permit of that kind, signed and never broadcast, stays valid against the owner's current nonce, and the contract offers no way to cancel it; only a later permit by the same owner, which takes the next number in the sequence, makes it unusable [[ST-0013]].",
+      "refs": [
+        "ST-0013"
+      ]
     }
   ],
   "takeaways": [
@@ -363,8 +369,14 @@
       ]
     },
     {
-      "text": "For cross-chain transfers, burn-and-mint by the issuer (CCTP) moves the trust to the issuer's attestation key: follow that key's migration as closely as the chains'.",
+      "text": "For cross-chain transfers, burn-and-mint by the issuer (CCTP) moves the trust to the issuer's attestation key: follow that key's migration as closely as the chains'. Where a token crosses chains through a third-party messaging layer instead, the trust moves to that layer's own signers, which the Cross-chain bridges page grades.",
       "refs": []
+    },
+    {
+      "text": "An EIP-3009 transfer authorisation on USDC can be withdrawn, because the signer picks its nonce: `cancelAuthorization` marks that nonce used. A permit has no such path, so a permit you signed and never used stays usable until a later permit from the same account replaces it [[ST-0013]].",
+      "refs": [
+        "ST-0013"
+      ]
     }
   ]
 }
