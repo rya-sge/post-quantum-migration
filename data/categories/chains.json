@@ -1803,10 +1803,10 @@
           ]
         },
         {
-          "text": "Key-management tooling: the Cosmos SDK v0.55 notes say the new cosmos/kms remote signer supports {{ml-dsa|ML-DSA}} signing with AWS KMS and PKCS#11 {{hsm}} backends [[CH-0029]]. The repository itself says otherwise: ML-DSA-65 consensus signing is on the file backend, while the awskms and pkcs11 backends are listed as {{eddsa|Ed25519}} and the algorithm field defaults to ed25519, \"the only supported value today\" [[CH-1057]].",
+          "text": "Key-management tooling: the Cosmos SDK v0.55 notes say the new cosmos/kms remote signer supports {{ml-dsa|ML-DSA}} signing with AWS KMS and PKCS#11 {{hsm}} backends [[CH-0029]], and the source bears it out — ML-DSA-65 is registered on both backends and accepted by configuration validation [[CH-1058]]. The repository's own status table says the file backend alone, but it was last changed three days before ML-DSA reached the other two, so it is stale rather than a contradiction [[CH-1058]]. The signer carries no gRPC scheme for ML-DSA-65, so it is consensus signing only.",
           "refs": [
             "CH-0029",
-            "CH-1057"
+            "CH-1058"
           ]
         },
         {

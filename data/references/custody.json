@@ -1,125 +1,1118 @@
 [
-  {"id": "CU-0001", "title": "Keys, Post-Quantum and Everything: Rotating a Live NEAR Account to ML-DSA-65", "publisher": "Fireblocks", "date": "2026-10-01", "url": "https://www.fireblocks.com/blog/post-quantum-key-rotation-ml-dsa-near", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0002", "title": "NSA post-quantum guidance", "publisher": "Fireblocks", "date": "2026-12-03", "url": "https://www.fireblocks.com/blog/nsa-post-quantum-guidance", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0003", "title": "BitGo and Silence Laboratories Complete First Post-Quantum MPC Transaction Simulation by a Regulated Custodian", "publisher": "BitGo", "date": "2026-05-26", "url": "https://investors.bitgo.com/news/news-details/2026/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian/default.aspx", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0004", "title": "BitGo Announces New Quantum Risk Management Capabilities for Bitcoin Wallets", "publisher": "BitGo", "date": "2026-07-09", "url": "https://s21.q4cdn.com/773293151/files/doc_news/BitGo-Announces-New-Quantum-Risk-Management-Capabilities-for-Bitcoin-Wallets-2026.pdf", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0005", "title": "Anchorage Digital Outlines Industry-Leading Post-Quantum Compute Preparedness Strategy", "publisher": "Anchorage Digital", "date": "2026-12-03", "url": "https://www.anchorage.com/insights/anchorage-digital-outlines-industry-leading-post-quantum-compute-preparedness-strategy", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0006", "title": "What Coinbase is Doing to Prepare for Post-Quantum Cryptography", "publisher": "Coinbase", "date": "2026-07-23", "url": "https://www.coinbase.com/blog/what-coinbase-is-doing-to-prepare-for-post-quantum-cryptography", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0007", "title": "Working Together on Bitcoin's Post-Quantum Readiness", "publisher": "Coinbase", "date": "2026-10-13", "url": "https://www.coinbase.com/blog/working-together-on-btc-post-quantum-readiness", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0008", "title": "Post-quantum system upgrades already underway (on X)", "publisher": "Brian Armstrong (@brian_armstrong), Coinbase", "date": "2026-12-03", "url": "https://x.com/brian_armstrong/status/2128328520325529823", "kind": "x", "accessed": "2026-12-09"},
-  {"id": "CU-0009", "title": "Post-quantum ready", "publisher": "Taurus", "date": "2026-09", "url": "https://www.taurushq.com/security/post-quantum-ready/", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0010", "title": "What Ledger Is Doing To Prepare for Post-Quantum Cryptography", "publisher": "Ledger", "date": "2026-12-03", "url": "https://www.ledger.com/blog-preparing-post-quantum-cryptography", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0011", "title": "Luna HSM: post-quantum cryptography and quantum-safe encryption", "publisher": "Thales", "date": "2025-07-29", "url": "https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0012", "title": "Luna HSM FIPS 140-3 validation", "publisher": "Thales Trusted Cyber Technologies", "date": "2026-07-29", "url": "https://www.thalestct.com/hsm-fips140-3-validation/", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0013", "title": "Cryptographic Module Validation Program, certificate #5450", "publisher": "NIST", "date": "2026-07-29", "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5450", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0014", "title": "Quantum Protect", "publisher": "Utimaco", "date": "", "url": "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0015", "title": "Utimaco's Quantum Protect algorithms successfully passed NIST testing", "publisher": "Utimaco", "date": "2025-10-14", "url": "https://utimaco.com/news/press-releases/utimacos-quantum-protect-algorithms-successfully-passed-nist-testing", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0016", "title": "nShield Security World v13.9.9 release notes", "publisher": "Entrust", "date": "2026-11-09", "url": "https://nshielddocs.entrust.com/security-world-docs/release-notes/release-notes.html", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0017", "title": "AWS KMS now supports post-quantum ML-DSA digital signatures", "publisher": "AWS", "date": "2025-06-13", "url": "https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0018", "title": "Post-quantum keys in AWS KMS (developer guide)", "publisher": "AWS", "date": "", "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0019", "title": "Migrating to post-quantum cryptography", "publisher": "AWS", "date": "", "url": "https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0020", "title": "Future-proofing data integrity: quantum-safe digital signatures in Cloud KMS", "publisher": "Google Cloud", "date": "2026-07-29", "url": "https://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0021", "title": "Cloud KMS key purposes and algorithms", "publisher": "Google Cloud", "date": "", "url": "https://docs.cloud.google.com/kms/docs/algorithms", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0022", "title": "About Azure Key Vault keys", "publisher": "Microsoft Learn", "date": "2026-11-17", "url": "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0023", "title": "Quantum-safe security: progress towards next-generation cryptography", "publisher": "Microsoft", "date": "2025-08-20", "url": "https://www.microsoft.com/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0024", "title": "Microsoft advances quantum-safe security as the risk timeline shifts", "publisher": "Microsoft", "date": "2026-06-30", "url": "https://microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "CU-0025", "title": "Post-Quantum Cryptography HSM", "publisher": "Securosys", "date": "", "url": "https://www.securosys.com/en/hsm/post-quantum-cryptography", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0026", "title": "Future-Proofing Security for the Post-Quantum Era: Securosys Introduces PQC-ready Next-Generation Primus HSM CyberVault Series", "publisher": "Securosys", "date": "2025-03-19", "url": "https://www.securosys.com/en/news/securosys-launches-next-generation-hsm-pqc-ready", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0027", "title": "Post-quantum (OpenSSL with Primus HSM, tutorial)", "publisher": "Securosys documentation", "date": "2026-11-05", "url": "https://docs.securosys.com/openssl/Tutorials/post-quantum", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0028", "title": "Post-Quantum Migration Guide for Digital Asset Custody", "publisher": "Silence Laboratories", "date": "2026-07-11", "url": "https://silencelaboratories.com/blog/post-quantum-migration-guide", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0029", "title": "Post-quantum readiness for enterprise-grade digital asset custody (BitGo and Silence event)", "publisher": "Silence Laboratories", "date": "", "url": "https://silencelaboratories.com/events/post-quantum-readiness-for-enterprise-grade-digital-asset-custody", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0030", "title": "Quantum-Safe MPC Enterprise Wallet Launch", "publisher": "Silence Laboratories", "date": "2026-05-14", "url": "https://silencelaboratories.com/blog/silence-laboratories-launches-first-quantum-safe-mpc-enterprise-wallet-infrastructure", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0031", "title": "Cryptographic Operations (Builder Vault TSM documentation)", "publisher": "Blockdaemon", "date": "", "url": "https://builder-vault-tsm.docs.blockdaemon.com/docs/cryptographic-operations", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0032", "title": "Consortium launches cross-regional pilot on post-quantum security with participation from banks and regulatory stakeholders", "publisher": "Safeheron", "date": "2026-08-24", "url": "https://safeheron.com/blog/cross-regional-post-quantum-security-pilot/", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0033", "title": "[4.37] - March 28, 2025 (Fortanix DSM release notes)", "publisher": "Fortanix", "date": "2025-03-28", "url": "https://support.fortanix.com/docs/4-37-march-28-2025", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0034", "title": "Algorithm Support (Fortanix DSM)", "publisher": "Fortanix", "date": "2026-11-24", "url": "https://support.fortanix.com/docs/dsm-algorithm-support", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0035", "title": "Futurex Becomes Only HSM Supporting PQC That Has Been PCI HSM Validated", "publisher": "Futurex", "date": "2025-06-11", "url": "https://www.futurex.com/news/futurex-sets-pqc-ready-standard", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0036", "title": "Cryptographic Module Validation Program, certificate #5497 (Crypto4A QASM Cryptographic Module)", "publisher": "NIST", "date": "2026-08-19", "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5497", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0037", "title": "Products for the Quantum-Safe Era", "publisher": "Crypto4A", "date": "", "url": "https://crypto4a.com/products", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0038", "title": "Fireblocks' Post-Quantum Readiness", "publisher": "Fireblocks", "date": "2026-12-09", "url": "https://www.fireblocks.com/blog/post-quantum-readiness-roadmap", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0039", "title": "Key Management", "publisher": "DFNS", "date": "", "url": "https://dfns.co/key-management", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0040", "title": "DFNS Labs: research in threshold signatures, secure hardware and post-quantum cryptography", "publisher": "DFNS", "date": "", "url": "https://dfns.co/labs", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0041", "title": "Securosys HSM Integration", "publisher": "DFNS", "date": "2026-04-16", "url": "https://dfns.co/article/securosys-hsm-integration", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0042", "title": "Post-Quantum Readiness in Digital Assets: An Infrastructure Challenge for Institutions (Mariem Farhat)", "publisher": "Crypto Finance", "date": "2026-07-07", "url": "https://www.crypto-finance.com/post-quantum-readiness-in-digital-assets-an-infrastructure-challenge-for-institutions/", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0043", "title": "NIST and Multi-Party Threshold Schemes (IR 8214C published)", "publisher": "NIST", "date": "2026-01-20", "url": "https://csrc.nist.gov/News/2026/nist-and-multi-party-threshold-schemes", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0044", "title": "NIST First Call for Multi-Party Threshold Schemes (NIST IR 8214C, L. T. A. N. Brandão and R. Peralta)", "publisher": "NIST", "date": "2026-01", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8214C.pdf", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "CU-0045", "title": "Most of our assets are already stored in a post-quantum way (Coinbase CFO Alesia Haas, on X)", "publisher": "Coinbase Institutional (@CoinbaseInsto)", "date": "2026-12-08", "url": "https://x.com/CoinbaseInsto/status/2130382528943112572", "kind": "x", "accessed": "2026-12-11"},
-  {"id": "CU-0046", "title": "Bitpanda Enterprise Custody", "publisher": "Bitpanda", "date": "", "url": "https://www.bitpanda.com/en/enterprise/products/custody", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "CU-0047", "title": "Press release: Bitpanda Enterprise", "publisher": "Bitpanda", "date": "", "url": "https://a.storyblok.com/f/176646/x/ca22e56f78/press-release_-bitpanda-enterprise-1.pdf", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "CU-0048", "title": "Privy is a founding partner of Tempo's Post-Quantum Readiness Group (on X)", "publisher": "Privy (@privy_io)", "date": "2026-12-08", "url": "https://x.com/privy_io/status/2130104725529886820", "kind": "x", "accessed": "2026-12-12"},
-  {"id": "CU-0049", "title": "Privy is joining Solana's Post-Quantum Working Group (on X)", "publisher": "Privy (@privy_io)", "date": "2026-12-09", "url": "https://x.com/privy_io/status/2130678329472913889", "kind": "x", "accessed": "2026-12-12"},
-  {"id": "CU-0050", "title": "Security architecture (wallet infrastructure)", "publisher": "Privy", "date": "", "url": "https://docs.privy.io/security/wallet-infrastructure/architecture", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0051", "title": "Threat models & security FAQ", "publisher": "Privy", "date": "", "url": "https://docs.privy.io/security/security-faqs", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "CU-0052", "title": "Tier 1 wallet integration", "publisher": "Privy", "date": "", "url": "https://docs.privy.io/recipes/tier-1-wallet-integration", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "CU-0053", "title": "Payment giant Stripe to buy crypto wallet firm Privy", "publisher": "The Block (RT Watson)", "date": "2025-06-11", "url": "https://www.theblock.co/news/deals/2025-06-11-payment-giant-stripe-to-buy-crypto-wallet-firm-privy-report-357803", "kind": "media", "accessed": "2026-12-12"},
-  {"id": "CU-0054", "title": "Custodial or Non-Custodial Under MiCAR", "publisher": "DFNS (Christopher Grilhault des Fontaines)", "date": "2025-04-08", "url": "https://dfns.co/article/custodial-or-non-custodial-under-micar", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "CU-0055", "title": "Liste des PSAN radiés (DFNS CUSTODY SAS, E2023-108, radiée le 02/07/2026)", "publisher": "Autorité des marchés financiers", "date": "2026-07-10", "url": "https://www.amf-france.org/fr/espace-professionnels/fintech/mes-relations-avec-lamf/prestataire-de-services-sur-crypto-actifs-psca/liste-des-psan-radies", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "CU-0056", "title": "Virtual Currency Business Licensing (regulated entities: Fireblocks Trust Company, LLC, Limited Purpose Trust Charter, 2024-08)", "publisher": "New York State Department of Financial Services", "date": "", "url": "https://www.dfs.ny.gov/virtual_currency_businesses", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "CU-0057", "title": "Fireblocks Regulated Entities", "publisher": "Fireblocks", "date": "", "url": "https://www.fireblocks.com/fireblocks-regulated-entities/", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "CU-0058", "title": "Cryptographic Module Validation Program, certificate #5588 (Marvell LS2 HSM Family module)", "publisher": "NIST CSRC", "date": "2026-11-16", "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5588", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0059", "title": "CAVP validation A6877, LS2-OQS-Crypto 1.0 (Marvell)", "publisher": "NIST CSRC", "date": "2025-05-01", "url": "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/details?product=19612", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0060", "title": "Hardware Security Modules", "publisher": "Marvell", "date": "", "url": "https://www.marvell.com/products/hardware-security-modules.html", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0061", "title": "Quantum-safe security for IBM Z", "publisher": "IBM", "date": "", "url": "https://www.ibm.com/z/quantum-safe", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0062", "title": "Common Cryptographic Architecture functional overview", "publisher": "IBM Documentation", "date": "", "url": "https://www.ibm.com/docs/en/linuxonibm/lxcc/wskc_c_ch1ccafuncover.html", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0063", "title": "Using ML-DSA and ML-KEM on IBM Z", "publisher": "IBM Crypto Education Community (Richard Kisley et al.)", "date": "2025-11-06", "url": "https://community.ibm.com/community/user/blogs/richard-kisley1/2025/11/06/using-ml-dsa-and-ml-kem-on-ibm-z", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0064", "title": "IBM PCIe Cryptographic Coprocessor", "publisher": "IBM", "date": "", "url": "https://www.ibm.com/security/cryptocards/pciecc/overview", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0065", "title": "IBM Cloud Hyper Protect Crypto Services", "publisher": "IBM", "date": "", "url": "https://www.ibm.com/products/hyper-protect-crypto", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0066", "title": "Post-Quantum Cryptography GVSM (Chinese mainland)", "publisher": "Alibaba Cloud", "date": "2026-09-15", "url": "https://www.alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0067", "title": "Key management types and key specifications", "publisher": "Alibaba Cloud", "date": "", "url": "https://help.aliyun.com/en/kms/key-management-service/user-guide/key-types-and-specifications", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0069", "title": "Overview of Vault (OCI Key Management)", "publisher": "Oracle", "date": "", "url": "https://docs.oracle.com/en-us/iaas/Content/KeyManagement/Concepts/keyoverview.htm", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0070", "title": "Ripple Accelerates Institutional Custody Adoption with Security, Compliance, and Staking Capabilities", "publisher": "Ripple", "date": "2026-02-09", "url": "https://ripple.com/ripple-press/ripple-accelerates-institutional-custody-adoption-with-security-compliance-and-staking-capabilities/", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0071", "title": "Key management (Ripple Custody cryptographic trust model)", "publisher": "Ripple", "date": "", "url": "https://docs.ripple.com/products/custody/overview/security/cryptographic-trust-model", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0072", "title": "Bitcoin's Largest Institutions Launch $15m Security Initiative", "publisher": "Galaxy Research (Will Owens)", "date": "2026-07-24", "url": "https://www.galaxy.com/insights/research/bitcoin-quantum-security-consortium", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0073", "title": "Bitcoin's Path to Quantum Resistance", "publisher": "Fidelity Digital Assets (Daniel Gray)", "date": "2026-09-01", "url": "https://fidelitydigitalassets.com/research-and-insights/bitcoins-path-quantum-resistance", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0074", "title": "BlackRock, Coinbase and Strategy back Bitcoin developers' quantum security push", "publisher": "The Block (Jason Shubnell)", "date": "2026-12-07", "url": "https://theblock.co/news/ecosystems/2026-12-07-bitcoin-security-consortium-blackrock-coinbase-strategy-post-quantum-signatures-451113", "kind": "media", "accessed": "2026-12-13"},
-  {"id": "CU-0075", "title": "Deep cold storage for long-term security (Sygnum Cryo)", "publisher": "Sygnum", "date": "", "url": "https://www.sygnum.com/digital-asset-banking/cold-storage-sygnum-cryo/", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0076", "title": "Sygnum: Comment after the NSA warning", "publisher": "Sygnum Bank (Presseportal)", "date": "2026-12-02", "url": "https://www.presseportal.ch/de/pm/100103723/100944012", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0100", "title": "Hex Trust: Custody", "publisher": "Hex Trust", "date": "", "url": "https://www.hextrust.com/services/custody", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0101", "title": "Hex Trust: Trust Center (licences; how assets are held)", "publisher": "Hex Trust", "date": "", "url": "https://hextrust.com/trust-center", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0102", "title": "Cobo Custodial Wallets", "publisher": "Cobo", "date": "", "url": "https://cobo.com/custody", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0103", "title": "Ceffu: institutional crypto asset management", "publisher": "Ceffu", "date": "", "url": "https://www.ceffu.com/", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0104", "title": "Ceffu Qualified Wallet", "publisher": "Ceffu", "date": "", "url": "https://www.ceffu.com/wallets/qualified-wallet", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0105", "title": "Liminal: custody and wallet infrastructure platform for institutions", "publisher": "Liminal Custody", "date": "", "url": "https://www.liminalcustody.com/", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0106", "title": "What Is Post-Quantum Cryptography and How Does It Help Banks?", "publisher": "Liminal Custody", "date": "2026-10-05", "url": "https://www.liminalcustody.com/blog/what-is-post-quantum-cryptography-banks/", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0107", "title": "Post-Quantum Cryptography: Utila's Position and Roadmap", "publisher": "Utila (Sam Eiderman, CTO)", "date": "2026-12", "url": "https://utila.io/blog/post-quantum-cryptography", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0108", "title": "Utila: Security", "publisher": "Utila", "date": "", "url": "https://utila.io/security", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0109", "title": "Cordial Systems: Institutional wallet on your terms (Cordial Treasury)", "publisher": "Cordial Systems", "date": "", "url": "https://cordial.systems/", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0110", "title": "Cryptographic Module Validation Program, certificate #5223 (Utimaco u.trust Anchor)", "publisher": "NIST CSRC", "date": "2026-04-01", "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5223", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0111", "title": "Post-Quantum Cryptography Keys and Signatures (EJBCA 9.6)", "publisher": "Keyfactor", "date": "", "url": "https://docs.keyfactor.com/ejbca/9.6/post-quantum-cryptography-keys-and-signatures", "kind": "third-party", "accessed": "2026-12-13"},
-  {"id": "CU-0112", "title": "Cryptographic Module Validation Program: validated modules search, vendor Futurex, active certificates", "publisher": "NIST CSRC", "date": "", "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search?SearchMode=Basic&Vendor=Futurex&CertificateStatus=Active&ValidationYear=0", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0113", "title": "Marvell LiquidSecurity Selected for Microsoft Azure Cloud HSM", "publisher": "Marvell", "date": "2025-08-18", "url": "https://investor.marvell.com/news-events/press-releases/detail/87/marvell-liquidsecurity-selected-for-microsoft-azure-cloud-hsm", "kind": "official", "accessed": "2026-12-13"},
-  {"id": "CU-0114", "title": "Coinbase’s product readiness for post quantum and other cryptography updates", "publisher": "Coinbase", "date": "2026-12-10", "url": "https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0140", "title": "A peek behind the curtain: Moving Turnkey to post-quantum", "publisher": "Turnkey", "date": "2026-12-10", "url": "https://www.turnkey.com/blog/project-q-post-quantum-cryptography", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0141", "title": "Luna Appliance Software 7.9.1 (customer release notes)", "publisher": "Thales", "date": "2026-02", "url": "https://www.thalesdocs.com/gphsm/luna/7/docs/network/Content/CRN/Luna/appliance/7-9-1.htm", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0142", "title": "nShield Security World v13.9.6 Release Notes", "publisher": "Entrust", "date": "2026-07-29", "url": "https://nshielddocs.entrust.com/release-notes/nshield-security-world-v13-9-6-release-notes.html", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0143", "title": "Configure TLS and Post-Quantum Key Exchange in DSM", "publisher": "Fortanix", "date": "", "url": "https://support.fortanix.com/docs/configure-tls-and-post-quantum-key-exchange-in-dsm", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0144", "title": "Using hybrid post-quantum TLS with AWS KMS (developer guide)", "publisher": "AWS", "date": "", "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0145", "title": "ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager", "publisher": "AWS Security Blog", "date": "2025-04-07", "url": "https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0146", "title": "PQC in Plaintext: Google Cloud's post-quantum cryptography roadmap", "publisher": "Google Cloud", "date": "2026-08-12", "url": "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0147", "title": "Quantum-Safe by Design: An Architectural Imperative for Hardware Security Modules in the Post-Quantum Era (white paper, PDF)", "publisher": "Crypto4A", "date": "2026-01-08", "url": "https://crypto4a.com/downloadable-content/2026-01-08-what-makes-an-hsm-quantum-safe-by-design.pdf", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0148", "title": "IBM z17 Technical Introduction, SG24-8580-01, Second Edition (Redbook, PDF)", "publisher": "IBM Redbooks", "date": "2026-07", "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248580.pdf", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0149", "title": "Taurus announces that it has executed together with Swissquote, on Taurus-PROTECT digital asset custody solution, the first ever post-quantum transactions on a mainnet by a bank.", "publisher": "Taurus", "date": "2026-12-15", "url": "https://www.taurushq.com/blog/taurus-announces-that-it-has-executed-together-with-swissquote-on-taurus-protect-digital-asset-custody-solution-the-first-ever-post-quantum-transactions/", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0150", "title": "Arc mainnet (5042) transactions 0x296c…5679 (14 Dec 2026, block 36360013) and 0x40b5…e057 (15 Dec 2026, block 36469446): handleOps on ERC-4337 EntryPoint v0.8 from the bundler EOA 0xaBf5…5939; user operations 0 and 1 of the BeaconProxy smart account 0x7216…f838 (implementation 0x35Cd…6607, source unverified, EIP-712 name SingleKeySlhDsaAccount, 32-byte public key), each with a 7,856-byte signature checked by a static call to Arc's PQ Signature Verify precompile 0x1800…0004; 0.1 USDC and 10 USDC sent; validateUserOp replayed by eth_call returns 0 with the original signature and 1 with one bit flipped, a 65-byte signature or a changed userOpHash; beacon 0x67c4…9EfF owner() 0xdc3f…6a25 (no code, nonce 0), upgradeTo from it succeeds by eth_call, from others reverts", "publisher": "Read by eth_call on Arc's public RPC; transaction page on Arc's Blockscout explorer", "date": "2026-12-15", "url": "https://explorer.arc.io/tx/0x40b52b2ecdde9fdd2e0dfc3dad81449ae33039ceac79eac192b14718815ce057?tab=internal", "kind": "code", "accessed": "2026-12-15"},
-  {"id": "CU-0151", "title": "Taurus and Swissquote: post-quantum transaction on Arc mainnet, authorized with SLH-DSA (on X)", "publisher": "Taurus (@taurus_hq)", "date": "2026-12-15", "url": "https://x.com/taurus_hq/status/2132833591902048694", "kind": "x", "accessed": "2026-12-15"},
-  {"id": "CU-0152", "title": "Canton Network and Silence Laboratories Bring Post-Quantum MPC Custody to Institutional Digital Assets", "publisher": "Silence Laboratories", "date": "2026-12-15", "url": "https://silencelaboratories.com/news/canton-network-and-silence-laboratories-bring-post-quantum-mpc-custody-to-institutional-digital-assets", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0153", "title": "How Canton Is Preparing for a Post-Quantum Future with Silence", "publisher": "Silence Laboratories", "date": "2026-12-15", "url": "https://silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0154", "title": "Pebble: Threshold ML-DSA Signing with Discrete Gaussians", "publisher": "Silence Laboratories", "date": "2026-09-01", "url": "https://silencelaboratories.com/blog/pebble-threshold-ml-dsa-signing-with-discrete-gaussians", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0155", "title": "Pebble: Normal Threshold ML-DSA (Kondi, Lapiha, Leontiadis, Sen)", "publisher": "Silence Laboratories", "date": "2026-07-28", "url": "https://silencelaboratories.com/papers/pebble-normal-threshold-ml-dsa.pdf", "kind": "paper", "accessed": "2026-12-15"},
-  {"id": "CU-0156", "title": "Silence Laboratories Launches First Quantum-Safe Vault for Digital Asset Custody", "publisher": "Silence Laboratories (press release, PR Newswire)", "date": "2026-04-28", "url": "https://www.prnewswire.com/news-releases/silence-laboratories-launches-first-quantum-safe-vault-for-digital-asset-custody-302755724.html", "kind": "official", "accessed": "2026-12-15"},
-  {"id": "CU-0157", "title": "Post-Quantum MPC (product page)", "publisher": "Silence Laboratories", "date": "", "url": "https://silencelaboratories.com/post-quantum-mpc", "kind": "official", "accessed": "2026-12-16"},
-  {"id": "CU-0158", "title": "Post-Quantum Cryptography: how Blockdaemon thinks about post-quantum cryptography, with its framework and its dated roadmap (the page carries no publication date of its own; it is written against the NSA guidance of 2 December 2026)", "publisher": "Blockdaemon", "date": "", "url": "https://www.blockdaemon.com/post-quantum-cryptography", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0159", "title": "Key Vault data-plane API 2026-07-01-preview, keys.json: the AKP and AKP-HSM key types, the ML-DSA-44, ML-DSA-65 and ML-DSA-87 algorithms and the external-mu signing option, at the commit that released the version", "publisher": "Microsoft (Azure/azure-rest-api-specs)", "date": "2026-09-28", "url": "https://github.com/Azure/azure-rest-api-specs/blob/e054e0def9d5daed1819f447be9a8f05ebdf099f/specification/keyvault/data-plane/Keys/preview/2026-07-01-preview/keys.json", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "CU-0160", "title": "Add Key Vault data-plane stable 2027-01-01 API version (pull request 48933, open): carries the preview's AKP/ML-DSA keys forward \"without adding new API behavior\"", "publisher": "Microsoft (Azure/azure-rest-api-specs)", "date": "2026-12-11", "url": "https://github.com/Azure/azure-rest-api-specs/pull/48933", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "CU-0161", "title": "cosmos/kms README, status table: ML-DSA-65 consensus signing on the file backend, the awskms and pkcs11 backends on Ed25519", "publisher": "Cosmos (cosmos/kms)", "date": "2026-12-18", "url": "https://github.com/cosmos/kms/blob/22218daf28cf87d23fbc302a70a63f51e322be66/README.md", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "CU-0162", "title": "Key Algorithms Supported by KMS (Data Encryption Workshop FAQs): the ML-DSA key type with the ML-DSA-44, ML-DSA-65 and ML-DSA-87 specifications, for “quantum-resistant digital signature and signature verification”, enabled by submitting a service ticket", "publisher": "Huawei Cloud", "date": "2026-08-24", "url": "https://support.huaweicloud.com/intl/en-us/dew_faq/dew_01_0189.html", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0163", "title": "Functions (Dedicated HSM), Data Encryption Workshop Service Overview: names no cryptographic algorithm, and says a dedicated keystore keeps customer master keys inside the HSMs", "publisher": "Huawei Cloud", "date": "2026-08-24", "url": "https://support.huaweicloud.com/intl/en-us/productdesc-dew/dew_01_0080.html", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0164", "title": "huaweicloud-sdk-go-v3, services/kms/v2/model/model_create_key_request_body.go: the CreateKey key-specification list, which carries no post-quantum entry", "publisher": "Huawei Cloud", "date": "2026-08-06", "url": "https://github.com/huaweicloud/huaweicloud-sdk-go-v3/blob/204f2b06f19e18923e7e46bea3e6dd0b510aef60/services/kms/v2/model/model_create_key_request_body.go", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "CU-0165", "title": "tencentcloud-sdk-go, tencentcloud/kms/v20190118/models.go: the ASYMMETRIC_SIGN_VERIFY_ML_DSA_44, _65 and _87 key usages and the ML_DSA_SHAKE_256 signing algorithm (cited as code because Tencent Cloud’s own KMS documentation pages are built in the browser and serve no algorithm name to a plain fetch)", "publisher": "Tencent Cloud", "date": "2026-12-10", "url": "https://github.com/TencentCloud/tencentcloud-sdk-go/blob/6d3d39a50d7c51afdbc79056e351e0b460334347/tencentcloud/kms/v20190118/models.go", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "CU-0166", "title": "YubiHSM 2 User Guide, Core Concepts: the algorithm table of every algorithm the YubiHSM 2 supports (the page carries no publication date of its own)", "publisher": "Yubico", "date": "", "url": "https://docs.yubico.com/hardware/yubihsm-2/hsm-2-user-guide/hsm2-intro-core-concepts.html", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0167", "title": "Post-Quantum Cryptography and Authentication (the page carries no publication date of its own)", "publisher": "Yubico", "date": "", "url": "https://www.yubico.com/pqc/", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0168", "title": "Capital Markets Day presentation, 19 November 2026, slide 27: “PQC-ready hardware root of trust: YubiKey, YubiHSM roadmap, PQ attestation”", "publisher": "Yubico", "date": "2026-11-19", "url": "https://investors.yubico.com/en/wp-content/uploads/sites/2/2026/11/Capital-Markets-Day-Nov-19th-presentation.pdf", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0169", "title": "Luna HSM Firmware 7.9.0 release notes: the ML-KEM and ML-DSA mechanisms, including CKM_EXTMU_ML_DSA, and “wrapping-off of ML-DSA and ML-KEM keys is not supported” (the page carries no publication date of its own)", "publisher": "Thales", "date": "", "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/CRN/Luna/firmware/7-9-0.htm", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0170", "title": "Luna Cloud HSM documentation: service guides, service plans, snapshots and supported client versions (the pages carry no publication date of their own)", "publisher": "Thales", "date": "", "url": "https://www.thalesdocs.com/dpod/services/luna_cloud_hsm/index.html", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0171", "title": "Data Protection on Demand customer release notes 1.11 (the page carries no publication date of its own)", "publisher": "Thales", "date": "", "url": "https://www.thalesdocs.com/dpod/support/release_notes/crn_1_11/index.html", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "CU-0172", "title": "Overview — Standard Plan, IBM Cloud Hyper Protect Crypto Services documentation: the deprecation notice, with no new instances from 28 March 2026 and existing premium instances supported until 28 March 2027", "publisher": "IBM", "date": "2026-07-01", "url": "https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-overview", "kind": "official", "accessed": "2026-12-22"}
+  {
+    "id": "CU-0001",
+    "title": "Keys, Post-Quantum and Everything: Rotating a Live NEAR Account to ML-DSA-65",
+    "publisher": "Fireblocks",
+    "date": "2026-10-01",
+    "url": "https://www.fireblocks.com/blog/post-quantum-key-rotation-ml-dsa-near",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0002",
+    "title": "NSA post-quantum guidance",
+    "publisher": "Fireblocks",
+    "date": "2026-12-03",
+    "url": "https://www.fireblocks.com/blog/nsa-post-quantum-guidance",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0003",
+    "title": "BitGo and Silence Laboratories Complete First Post-Quantum MPC Transaction Simulation by a Regulated Custodian",
+    "publisher": "BitGo",
+    "date": "2026-05-26",
+    "url": "https://investors.bitgo.com/news/news-details/2026/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian/default.aspx",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0004",
+    "title": "BitGo Announces New Quantum Risk Management Capabilities for Bitcoin Wallets",
+    "publisher": "BitGo",
+    "date": "2026-07-09",
+    "url": "https://s21.q4cdn.com/773293151/files/doc_news/BitGo-Announces-New-Quantum-Risk-Management-Capabilities-for-Bitcoin-Wallets-2026.pdf",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0005",
+    "title": "Anchorage Digital Outlines Industry-Leading Post-Quantum Compute Preparedness Strategy",
+    "publisher": "Anchorage Digital",
+    "date": "2026-12-03",
+    "url": "https://www.anchorage.com/insights/anchorage-digital-outlines-industry-leading-post-quantum-compute-preparedness-strategy",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0006",
+    "title": "What Coinbase is Doing to Prepare for Post-Quantum Cryptography",
+    "publisher": "Coinbase",
+    "date": "2026-07-23",
+    "url": "https://www.coinbase.com/blog/what-coinbase-is-doing-to-prepare-for-post-quantum-cryptography",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0007",
+    "title": "Working Together on Bitcoin's Post-Quantum Readiness",
+    "publisher": "Coinbase",
+    "date": "2026-10-13",
+    "url": "https://www.coinbase.com/blog/working-together-on-btc-post-quantum-readiness",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0008",
+    "title": "Post-quantum system upgrades already underway (on X)",
+    "publisher": "Brian Armstrong (@brian_armstrong), Coinbase",
+    "date": "2026-12-03",
+    "url": "https://x.com/brian_armstrong/status/2128328520325529823",
+    "kind": "x",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0009",
+    "title": "Post-quantum ready",
+    "publisher": "Taurus",
+    "date": "2026-09",
+    "url": "https://www.taurushq.com/security/post-quantum-ready/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0010",
+    "title": "What Ledger Is Doing To Prepare for Post-Quantum Cryptography",
+    "publisher": "Ledger",
+    "date": "2026-12-03",
+    "url": "https://www.ledger.com/blog-preparing-post-quantum-cryptography",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0011",
+    "title": "Luna HSM: post-quantum cryptography and quantum-safe encryption",
+    "publisher": "Thales",
+    "date": "2025-07-29",
+    "url": "https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0012",
+    "title": "Luna HSM FIPS 140-3 validation",
+    "publisher": "Thales Trusted Cyber Technologies",
+    "date": "2026-07-29",
+    "url": "https://www.thalestct.com/hsm-fips140-3-validation/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0013",
+    "title": "Cryptographic Module Validation Program, certificate #5450",
+    "publisher": "NIST",
+    "date": "2026-07-29",
+    "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5450",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0014",
+    "title": "Quantum Protect",
+    "publisher": "Utimaco",
+    "date": "",
+    "url": "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0015",
+    "title": "Utimaco's Quantum Protect algorithms successfully passed NIST testing",
+    "publisher": "Utimaco",
+    "date": "2025-10-14",
+    "url": "https://utimaco.com/news/press-releases/utimacos-quantum-protect-algorithms-successfully-passed-nist-testing",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0016",
+    "title": "nShield Security World v13.9.9 release notes",
+    "publisher": "Entrust",
+    "date": "2026-11-09",
+    "url": "https://nshielddocs.entrust.com/security-world-docs/release-notes/release-notes.html",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0017",
+    "title": "AWS KMS now supports post-quantum ML-DSA digital signatures",
+    "publisher": "AWS",
+    "date": "2025-06-13",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0018",
+    "title": "Post-quantum keys in AWS KMS (developer guide)",
+    "publisher": "AWS",
+    "date": "",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0019",
+    "title": "Migrating to post-quantum cryptography",
+    "publisher": "AWS",
+    "date": "",
+    "url": "https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0020",
+    "title": "Future-proofing data integrity: quantum-safe digital signatures in Cloud KMS",
+    "publisher": "Google Cloud",
+    "date": "2026-07-29",
+    "url": "https://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0021",
+    "title": "Cloud KMS key purposes and algorithms",
+    "publisher": "Google Cloud",
+    "date": "",
+    "url": "https://docs.cloud.google.com/kms/docs/algorithms",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0022",
+    "title": "About Azure Key Vault keys",
+    "publisher": "Microsoft Learn",
+    "date": "2026-11-17",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0023",
+    "title": "Quantum-safe security: progress towards next-generation cryptography",
+    "publisher": "Microsoft",
+    "date": "2025-08-20",
+    "url": "https://www.microsoft.com/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0024",
+    "title": "Microsoft advances quantum-safe security as the risk timeline shifts",
+    "publisher": "Microsoft",
+    "date": "2026-06-30",
+    "url": "https://microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "CU-0025",
+    "title": "Post-Quantum Cryptography HSM",
+    "publisher": "Securosys",
+    "date": "",
+    "url": "https://www.securosys.com/en/hsm/post-quantum-cryptography",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0026",
+    "title": "Future-Proofing Security for the Post-Quantum Era: Securosys Introduces PQC-ready Next-Generation Primus HSM CyberVault Series",
+    "publisher": "Securosys",
+    "date": "2025-03-19",
+    "url": "https://www.securosys.com/en/news/securosys-launches-next-generation-hsm-pqc-ready",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0027",
+    "title": "Post-quantum (OpenSSL with Primus HSM, tutorial)",
+    "publisher": "Securosys documentation",
+    "date": "2026-11-05",
+    "url": "https://docs.securosys.com/openssl/Tutorials/post-quantum",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0028",
+    "title": "Post-Quantum Migration Guide for Digital Asset Custody",
+    "publisher": "Silence Laboratories",
+    "date": "2026-07-11",
+    "url": "https://silencelaboratories.com/blog/post-quantum-migration-guide",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0029",
+    "title": "Post-quantum readiness for enterprise-grade digital asset custody (BitGo and Silence event)",
+    "publisher": "Silence Laboratories",
+    "date": "",
+    "url": "https://silencelaboratories.com/events/post-quantum-readiness-for-enterprise-grade-digital-asset-custody",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0030",
+    "title": "Quantum-Safe MPC Enterprise Wallet Launch",
+    "publisher": "Silence Laboratories",
+    "date": "2026-05-14",
+    "url": "https://silencelaboratories.com/blog/silence-laboratories-launches-first-quantum-safe-mpc-enterprise-wallet-infrastructure",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0031",
+    "title": "Cryptographic Operations (Builder Vault TSM documentation)",
+    "publisher": "Blockdaemon",
+    "date": "",
+    "url": "https://builder-vault-tsm.docs.blockdaemon.com/docs/cryptographic-operations",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0032",
+    "title": "Consortium launches cross-regional pilot on post-quantum security with participation from banks and regulatory stakeholders",
+    "publisher": "Safeheron",
+    "date": "2026-08-24",
+    "url": "https://safeheron.com/blog/cross-regional-post-quantum-security-pilot/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0033",
+    "title": "[4.37] - March 28, 2025 (Fortanix DSM release notes)",
+    "publisher": "Fortanix",
+    "date": "2025-03-28",
+    "url": "https://support.fortanix.com/docs/4-37-march-28-2025",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0034",
+    "title": "Algorithm Support (Fortanix DSM)",
+    "publisher": "Fortanix",
+    "date": "2026-11-24",
+    "url": "https://support.fortanix.com/docs/dsm-algorithm-support",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0035",
+    "title": "Futurex Becomes Only HSM Supporting PQC That Has Been PCI HSM Validated",
+    "publisher": "Futurex",
+    "date": "2025-06-11",
+    "url": "https://www.futurex.com/news/futurex-sets-pqc-ready-standard",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0036",
+    "title": "Cryptographic Module Validation Program, certificate #5497 (Crypto4A QASM Cryptographic Module)",
+    "publisher": "NIST",
+    "date": "2026-08-19",
+    "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5497",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0037",
+    "title": "Products for the Quantum-Safe Era",
+    "publisher": "Crypto4A",
+    "date": "",
+    "url": "https://crypto4a.com/products",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0038",
+    "title": "Fireblocks' Post-Quantum Readiness",
+    "publisher": "Fireblocks",
+    "date": "2026-12-09",
+    "url": "https://www.fireblocks.com/blog/post-quantum-readiness-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0039",
+    "title": "Key Management",
+    "publisher": "DFNS",
+    "date": "",
+    "url": "https://dfns.co/key-management",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0040",
+    "title": "DFNS Labs: research in threshold signatures, secure hardware and post-quantum cryptography",
+    "publisher": "DFNS",
+    "date": "",
+    "url": "https://dfns.co/labs",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0041",
+    "title": "Securosys HSM Integration",
+    "publisher": "DFNS",
+    "date": "2026-04-16",
+    "url": "https://dfns.co/article/securosys-hsm-integration",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0042",
+    "title": "Post-Quantum Readiness in Digital Assets: An Infrastructure Challenge for Institutions (Mariem Farhat)",
+    "publisher": "Crypto Finance",
+    "date": "2026-07-07",
+    "url": "https://www.crypto-finance.com/post-quantum-readiness-in-digital-assets-an-infrastructure-challenge-for-institutions/",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0043",
+    "title": "NIST and Multi-Party Threshold Schemes (IR 8214C published)",
+    "publisher": "NIST",
+    "date": "2026-01-20",
+    "url": "https://csrc.nist.gov/News/2026/nist-and-multi-party-threshold-schemes",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0044",
+    "title": "NIST First Call for Multi-Party Threshold Schemes (NIST IR 8214C, L. T. A. N. Brandão and R. Peralta)",
+    "publisher": "NIST",
+    "date": "2026-01",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8214C.pdf",
+    "kind": "official",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0045",
+    "title": "Most of our assets are already stored in a post-quantum way (Coinbase CFO Alesia Haas, on X)",
+    "publisher": "Coinbase Institutional (@CoinbaseInsto)",
+    "date": "2026-12-08",
+    "url": "https://x.com/CoinbaseInsto/status/2130382528943112572",
+    "kind": "x",
+    "accessed": "2026-12-11"
+  },
+  {
+    "id": "CU-0046",
+    "title": "Bitpanda Enterprise Custody",
+    "publisher": "Bitpanda",
+    "date": "",
+    "url": "https://www.bitpanda.com/en/enterprise/products/custody",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0047",
+    "title": "Press release: Bitpanda Enterprise",
+    "publisher": "Bitpanda",
+    "date": "",
+    "url": "https://a.storyblok.com/f/176646/x/ca22e56f78/press-release_-bitpanda-enterprise-1.pdf",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0048",
+    "title": "Privy is a founding partner of Tempo's Post-Quantum Readiness Group (on X)",
+    "publisher": "Privy (@privy_io)",
+    "date": "2026-12-08",
+    "url": "https://x.com/privy_io/status/2130104725529886820",
+    "kind": "x",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0049",
+    "title": "Privy is joining Solana's Post-Quantum Working Group (on X)",
+    "publisher": "Privy (@privy_io)",
+    "date": "2026-12-09",
+    "url": "https://x.com/privy_io/status/2130678329472913889",
+    "kind": "x",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0050",
+    "title": "Security architecture (wallet infrastructure)",
+    "publisher": "Privy",
+    "date": "",
+    "url": "https://docs.privy.io/security/wallet-infrastructure/architecture",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0051",
+    "title": "Threat models & security FAQ",
+    "publisher": "Privy",
+    "date": "",
+    "url": "https://docs.privy.io/security/security-faqs",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0052",
+    "title": "Tier 1 wallet integration",
+    "publisher": "Privy",
+    "date": "",
+    "url": "https://docs.privy.io/recipes/tier-1-wallet-integration",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0053",
+    "title": "Payment giant Stripe to buy crypto wallet firm Privy",
+    "publisher": "The Block (RT Watson)",
+    "date": "2025-06-11",
+    "url": "https://www.theblock.co/news/deals/2025-06-11-payment-giant-stripe-to-buy-crypto-wallet-firm-privy-report-357803",
+    "kind": "media",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0054",
+    "title": "Custodial or Non-Custodial Under MiCAR",
+    "publisher": "DFNS (Christopher Grilhault des Fontaines)",
+    "date": "2025-04-08",
+    "url": "https://dfns.co/article/custodial-or-non-custodial-under-micar",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0055",
+    "title": "Liste des PSAN radiés (DFNS CUSTODY SAS, E2023-108, radiée le 02/07/2026)",
+    "publisher": "Autorité des marchés financiers",
+    "date": "2026-07-10",
+    "url": "https://www.amf-france.org/fr/espace-professionnels/fintech/mes-relations-avec-lamf/prestataire-de-services-sur-crypto-actifs-psca/liste-des-psan-radies",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0056",
+    "title": "Virtual Currency Business Licensing (regulated entities: Fireblocks Trust Company, LLC, Limited Purpose Trust Charter, 2024-08)",
+    "publisher": "New York State Department of Financial Services",
+    "date": "",
+    "url": "https://www.dfs.ny.gov/virtual_currency_businesses",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0057",
+    "title": "Fireblocks Regulated Entities",
+    "publisher": "Fireblocks",
+    "date": "",
+    "url": "https://www.fireblocks.com/fireblocks-regulated-entities/",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "CU-0058",
+    "title": "Cryptographic Module Validation Program, certificate #5588 (Marvell LS2 HSM Family module)",
+    "publisher": "NIST CSRC",
+    "date": "2026-11-16",
+    "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5588",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0059",
+    "title": "CAVP validation A6877, LS2-OQS-Crypto 1.0 (Marvell)",
+    "publisher": "NIST CSRC",
+    "date": "2025-05-01",
+    "url": "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/details?product=19612",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0060",
+    "title": "Hardware Security Modules",
+    "publisher": "Marvell",
+    "date": "",
+    "url": "https://www.marvell.com/products/hardware-security-modules.html",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0061",
+    "title": "Quantum-safe security for IBM Z",
+    "publisher": "IBM",
+    "date": "",
+    "url": "https://www.ibm.com/z/quantum-safe",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0062",
+    "title": "Common Cryptographic Architecture functional overview",
+    "publisher": "IBM Documentation",
+    "date": "",
+    "url": "https://www.ibm.com/docs/en/linuxonibm/lxcc/wskc_c_ch1ccafuncover.html",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0063",
+    "title": "Using ML-DSA and ML-KEM on IBM Z",
+    "publisher": "IBM Crypto Education Community (Richard Kisley et al.)",
+    "date": "2025-11-06",
+    "url": "https://community.ibm.com/community/user/blogs/richard-kisley1/2025/11/06/using-ml-dsa-and-ml-kem-on-ibm-z",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0064",
+    "title": "IBM PCIe Cryptographic Coprocessor",
+    "publisher": "IBM",
+    "date": "",
+    "url": "https://www.ibm.com/security/cryptocards/pciecc/overview",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0065",
+    "title": "IBM Cloud Hyper Protect Crypto Services",
+    "publisher": "IBM",
+    "date": "",
+    "url": "https://www.ibm.com/products/hyper-protect-crypto",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0066",
+    "title": "Post-Quantum Cryptography GVSM (Chinese mainland)",
+    "publisher": "Alibaba Cloud",
+    "date": "2026-09-15",
+    "url": "https://www.alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0067",
+    "title": "Key management types and key specifications",
+    "publisher": "Alibaba Cloud",
+    "date": "",
+    "url": "https://help.aliyun.com/en/kms/key-management-service/user-guide/key-types-and-specifications",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0069",
+    "title": "Overview of Vault (OCI Key Management)",
+    "publisher": "Oracle",
+    "date": "",
+    "url": "https://docs.oracle.com/en-us/iaas/Content/KeyManagement/Concepts/keyoverview.htm",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0070",
+    "title": "Ripple Accelerates Institutional Custody Adoption with Security, Compliance, and Staking Capabilities",
+    "publisher": "Ripple",
+    "date": "2026-02-09",
+    "url": "https://ripple.com/ripple-press/ripple-accelerates-institutional-custody-adoption-with-security-compliance-and-staking-capabilities/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0071",
+    "title": "Key management (Ripple Custody cryptographic trust model)",
+    "publisher": "Ripple",
+    "date": "",
+    "url": "https://docs.ripple.com/products/custody/overview/security/cryptographic-trust-model",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0072",
+    "title": "Bitcoin's Largest Institutions Launch $15m Security Initiative",
+    "publisher": "Galaxy Research (Will Owens)",
+    "date": "2026-07-24",
+    "url": "https://www.galaxy.com/insights/research/bitcoin-quantum-security-consortium",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0073",
+    "title": "Bitcoin's Path to Quantum Resistance",
+    "publisher": "Fidelity Digital Assets (Daniel Gray)",
+    "date": "2026-09-01",
+    "url": "https://fidelitydigitalassets.com/research-and-insights/bitcoins-path-quantum-resistance",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0074",
+    "title": "BlackRock, Coinbase and Strategy back Bitcoin developers' quantum security push",
+    "publisher": "The Block (Jason Shubnell)",
+    "date": "2026-12-07",
+    "url": "https://theblock.co/news/ecosystems/2026-12-07-bitcoin-security-consortium-blackrock-coinbase-strategy-post-quantum-signatures-451113",
+    "kind": "media",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0075",
+    "title": "Deep cold storage for long-term security (Sygnum Cryo)",
+    "publisher": "Sygnum",
+    "date": "",
+    "url": "https://www.sygnum.com/digital-asset-banking/cold-storage-sygnum-cryo/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0076",
+    "title": "Sygnum: Comment after the NSA warning",
+    "publisher": "Sygnum Bank (Presseportal)",
+    "date": "2026-12-02",
+    "url": "https://www.presseportal.ch/de/pm/100103723/100944012",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0100",
+    "title": "Hex Trust: Custody",
+    "publisher": "Hex Trust",
+    "date": "",
+    "url": "https://www.hextrust.com/services/custody",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0101",
+    "title": "Hex Trust: Trust Center (licences; how assets are held)",
+    "publisher": "Hex Trust",
+    "date": "",
+    "url": "https://hextrust.com/trust-center",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0102",
+    "title": "Cobo Custodial Wallets",
+    "publisher": "Cobo",
+    "date": "",
+    "url": "https://cobo.com/custody",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0103",
+    "title": "Ceffu: institutional crypto asset management",
+    "publisher": "Ceffu",
+    "date": "",
+    "url": "https://www.ceffu.com/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0104",
+    "title": "Ceffu Qualified Wallet",
+    "publisher": "Ceffu",
+    "date": "",
+    "url": "https://www.ceffu.com/wallets/qualified-wallet",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0105",
+    "title": "Liminal: custody and wallet infrastructure platform for institutions",
+    "publisher": "Liminal Custody",
+    "date": "",
+    "url": "https://www.liminalcustody.com/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0106",
+    "title": "What Is Post-Quantum Cryptography and How Does It Help Banks?",
+    "publisher": "Liminal Custody",
+    "date": "2026-10-05",
+    "url": "https://www.liminalcustody.com/blog/what-is-post-quantum-cryptography-banks/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0107",
+    "title": "Post-Quantum Cryptography: Utila's Position and Roadmap",
+    "publisher": "Utila (Sam Eiderman, CTO)",
+    "date": "2026-12",
+    "url": "https://utila.io/blog/post-quantum-cryptography",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0108",
+    "title": "Utila: Security",
+    "publisher": "Utila",
+    "date": "",
+    "url": "https://utila.io/security",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0109",
+    "title": "Cordial Systems: Institutional wallet on your terms (Cordial Treasury)",
+    "publisher": "Cordial Systems",
+    "date": "",
+    "url": "https://cordial.systems/",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0110",
+    "title": "Cryptographic Module Validation Program, certificate #5223 (Utimaco u.trust Anchor)",
+    "publisher": "NIST CSRC",
+    "date": "2026-04-01",
+    "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5223",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0111",
+    "title": "Post-Quantum Cryptography Keys and Signatures (EJBCA 9.6)",
+    "publisher": "Keyfactor",
+    "date": "",
+    "url": "https://docs.keyfactor.com/ejbca/9.6/post-quantum-cryptography-keys-and-signatures",
+    "kind": "third-party",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0112",
+    "title": "Cryptographic Module Validation Program: validated modules search, vendor Futurex, active certificates",
+    "publisher": "NIST CSRC",
+    "date": "",
+    "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search?SearchMode=Basic&Vendor=Futurex&CertificateStatus=Active&ValidationYear=0",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0113",
+    "title": "Marvell LiquidSecurity Selected for Microsoft Azure Cloud HSM",
+    "publisher": "Marvell",
+    "date": "2025-08-18",
+    "url": "https://investor.marvell.com/news-events/press-releases/detail/87/marvell-liquidsecurity-selected-for-microsoft-azure-cloud-hsm",
+    "kind": "official",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "CU-0114",
+    "title": "Coinbase’s product readiness for post quantum and other cryptography updates",
+    "publisher": "Coinbase",
+    "date": "2026-12-10",
+    "url": "https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0140",
+    "title": "A peek behind the curtain: Moving Turnkey to post-quantum",
+    "publisher": "Turnkey",
+    "date": "2026-12-10",
+    "url": "https://www.turnkey.com/blog/project-q-post-quantum-cryptography",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0141",
+    "title": "Luna Appliance Software 7.9.1 (customer release notes)",
+    "publisher": "Thales",
+    "date": "2026-02",
+    "url": "https://www.thalesdocs.com/gphsm/luna/7/docs/network/Content/CRN/Luna/appliance/7-9-1.htm",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0142",
+    "title": "nShield Security World v13.9.6 Release Notes",
+    "publisher": "Entrust",
+    "date": "2026-07-29",
+    "url": "https://nshielddocs.entrust.com/release-notes/nshield-security-world-v13-9-6-release-notes.html",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0143",
+    "title": "Configure TLS and Post-Quantum Key Exchange in DSM",
+    "publisher": "Fortanix",
+    "date": "",
+    "url": "https://support.fortanix.com/docs/configure-tls-and-post-quantum-key-exchange-in-dsm",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0144",
+    "title": "Using hybrid post-quantum TLS with AWS KMS (developer guide)",
+    "publisher": "AWS",
+    "date": "",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0145",
+    "title": "ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager",
+    "publisher": "AWS Security Blog",
+    "date": "2025-04-07",
+    "url": "https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0146",
+    "title": "PQC in Plaintext: Google Cloud's post-quantum cryptography roadmap",
+    "publisher": "Google Cloud",
+    "date": "2026-08-12",
+    "url": "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0147",
+    "title": "Quantum-Safe by Design: An Architectural Imperative for Hardware Security Modules in the Post-Quantum Era (white paper, PDF)",
+    "publisher": "Crypto4A",
+    "date": "2026-01-08",
+    "url": "https://crypto4a.com/downloadable-content/2026-01-08-what-makes-an-hsm-quantum-safe-by-design.pdf",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0148",
+    "title": "IBM z17 Technical Introduction, SG24-8580-01, Second Edition (Redbook, PDF)",
+    "publisher": "IBM Redbooks",
+    "date": "2026-07",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248580.pdf",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0149",
+    "title": "Taurus announces that it has executed together with Swissquote, on Taurus-PROTECT digital asset custody solution, the first ever post-quantum transactions on a mainnet by a bank.",
+    "publisher": "Taurus",
+    "date": "2026-12-15",
+    "url": "https://www.taurushq.com/blog/taurus-announces-that-it-has-executed-together-with-swissquote-on-taurus-protect-digital-asset-custody-solution-the-first-ever-post-quantum-transactions/",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0150",
+    "title": "Arc mainnet (5042) transactions 0x296c…5679 (14 Dec 2026, block 36360013) and 0x40b5…e057 (15 Dec 2026, block 36469446): handleOps on ERC-4337 EntryPoint v0.8 from the bundler EOA 0xaBf5…5939; user operations 0 and 1 of the BeaconProxy smart account 0x7216…f838 (implementation 0x35Cd…6607, source unverified, EIP-712 name SingleKeySlhDsaAccount, 32-byte public key), each with a 7,856-byte signature checked by a static call to Arc's PQ Signature Verify precompile 0x1800…0004; 0.1 USDC and 10 USDC sent; validateUserOp replayed by eth_call returns 0 with the original signature and 1 with one bit flipped, a 65-byte signature or a changed userOpHash; beacon 0x67c4…9EfF owner() 0xdc3f…6a25 (no code, nonce 0), upgradeTo from it succeeds by eth_call, from others reverts",
+    "publisher": "Read by eth_call on Arc's public RPC; transaction page on Arc's Blockscout explorer",
+    "date": "2026-12-15",
+    "url": "https://explorer.arc.io/tx/0x40b52b2ecdde9fdd2e0dfc3dad81449ae33039ceac79eac192b14718815ce057?tab=internal",
+    "kind": "code",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0151",
+    "title": "Taurus and Swissquote: post-quantum transaction on Arc mainnet, authorized with SLH-DSA (on X)",
+    "publisher": "Taurus (@taurus_hq)",
+    "date": "2026-12-15",
+    "url": "https://x.com/taurus_hq/status/2132833591902048694",
+    "kind": "x",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0152",
+    "title": "Canton Network and Silence Laboratories Bring Post-Quantum MPC Custody to Institutional Digital Assets",
+    "publisher": "Silence Laboratories",
+    "date": "2026-12-15",
+    "url": "https://silencelaboratories.com/news/canton-network-and-silence-laboratories-bring-post-quantum-mpc-custody-to-institutional-digital-assets",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0153",
+    "title": "How Canton Is Preparing for a Post-Quantum Future with Silence",
+    "publisher": "Silence Laboratories",
+    "date": "2026-12-15",
+    "url": "https://silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0154",
+    "title": "Pebble: Threshold ML-DSA Signing with Discrete Gaussians",
+    "publisher": "Silence Laboratories",
+    "date": "2026-09-01",
+    "url": "https://silencelaboratories.com/blog/pebble-threshold-ml-dsa-signing-with-discrete-gaussians",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0155",
+    "title": "Pebble: Normal Threshold ML-DSA (Kondi, Lapiha, Leontiadis, Sen)",
+    "publisher": "Silence Laboratories",
+    "date": "2026-07-28",
+    "url": "https://silencelaboratories.com/papers/pebble-normal-threshold-ml-dsa.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0156",
+    "title": "Silence Laboratories Launches First Quantum-Safe Vault for Digital Asset Custody",
+    "publisher": "Silence Laboratories (press release, PR Newswire)",
+    "date": "2026-04-28",
+    "url": "https://www.prnewswire.com/news-releases/silence-laboratories-launches-first-quantum-safe-vault-for-digital-asset-custody-302755724.html",
+    "kind": "official",
+    "accessed": "2026-12-15"
+  },
+  {
+    "id": "CU-0157",
+    "title": "Post-Quantum MPC (product page)",
+    "publisher": "Silence Laboratories",
+    "date": "",
+    "url": "https://silencelaboratories.com/post-quantum-mpc",
+    "kind": "official",
+    "accessed": "2026-12-16"
+  },
+  {
+    "id": "CU-0158",
+    "title": "Post-Quantum Cryptography: how Blockdaemon thinks about post-quantum cryptography, with its framework and its dated roadmap (the page carries no publication date of its own; it is written against the NSA guidance of 2 December 2026)",
+    "publisher": "Blockdaemon",
+    "date": "",
+    "url": "https://www.blockdaemon.com/post-quantum-cryptography",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0159",
+    "title": "Key Vault data-plane API 2026-07-01-preview, keys.json: the AKP and AKP-HSM key types, the ML-DSA-44, ML-DSA-65 and ML-DSA-87 algorithms and the external-mu signing option, at the commit that released the version",
+    "publisher": "Microsoft (Azure/azure-rest-api-specs)",
+    "date": "2026-09-28",
+    "url": "https://github.com/Azure/azure-rest-api-specs/blob/e054e0def9d5daed1819f447be9a8f05ebdf099f/specification/keyvault/data-plane/Keys/preview/2026-07-01-preview/keys.json",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0160",
+    "title": "Add Key Vault data-plane stable 2027-01-01 API version (pull request 48933, open): carries the preview's AKP/ML-DSA keys forward \"without adding new API behavior\"",
+    "publisher": "Microsoft (Azure/azure-rest-api-specs)",
+    "date": "2026-12-11",
+    "url": "https://github.com/Azure/azure-rest-api-specs/pull/48933",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0161",
+    "title": "cosmos/kms README, status table: ML-DSA-65 consensus signing on the file backend, the awskms and pkcs11 backends on Ed25519",
+    "publisher": "Cosmos (cosmos/kms)",
+    "date": "2026-12-18",
+    "url": "https://github.com/cosmos/kms/blob/22218daf28cf87d23fbc302a70a63f51e322be66/README.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0162",
+    "title": "Key Algorithms Supported by KMS (Data Encryption Workshop FAQs): the ML-DSA key type with the ML-DSA-44, ML-DSA-65 and ML-DSA-87 specifications, for “quantum-resistant digital signature and signature verification”, enabled by submitting a service ticket",
+    "publisher": "Huawei Cloud",
+    "date": "2026-08-24",
+    "url": "https://support.huaweicloud.com/intl/en-us/dew_faq/dew_01_0189.html",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0163",
+    "title": "Functions (Dedicated HSM), Data Encryption Workshop Service Overview: names no cryptographic algorithm, and says a dedicated keystore keeps customer master keys inside the HSMs",
+    "publisher": "Huawei Cloud",
+    "date": "2026-08-24",
+    "url": "https://support.huaweicloud.com/intl/en-us/productdesc-dew/dew_01_0080.html",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0164",
+    "title": "huaweicloud-sdk-go-v3, services/kms/v2/model/model_create_key_request_body.go: the CreateKey key-specification list, which carries no post-quantum entry",
+    "publisher": "Huawei Cloud",
+    "date": "2026-08-06",
+    "url": "https://github.com/huaweicloud/huaweicloud-sdk-go-v3/blob/204f2b06f19e18923e7e46bea3e6dd0b510aef60/services/kms/v2/model/model_create_key_request_body.go",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0165",
+    "title": "tencentcloud-sdk-go, tencentcloud/kms/v20190118/models.go: the ASYMMETRIC_SIGN_VERIFY_ML_DSA_44, _65 and _87 key usages and the ML_DSA_SHAKE_256 signing algorithm (cited as code because Tencent Cloud’s own KMS documentation pages are built in the browser and serve no algorithm name to a plain fetch)",
+    "publisher": "Tencent Cloud",
+    "date": "2026-12-10",
+    "url": "https://github.com/TencentCloud/tencentcloud-sdk-go/blob/6d3d39a50d7c51afdbc79056e351e0b460334347/tencentcloud/kms/v20190118/models.go",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0166",
+    "title": "YubiHSM 2 User Guide, Core Concepts: the algorithm table of every algorithm the YubiHSM 2 supports (the page carries no publication date of its own)",
+    "publisher": "Yubico",
+    "date": "",
+    "url": "https://docs.yubico.com/hardware/yubihsm-2/hsm-2-user-guide/hsm2-intro-core-concepts.html",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0167",
+    "title": "Post-Quantum Cryptography and Authentication (the page carries no publication date of its own)",
+    "publisher": "Yubico",
+    "date": "",
+    "url": "https://www.yubico.com/pqc/",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0168",
+    "title": "Capital Markets Day presentation, 19 November 2026, slide 27: “PQC-ready hardware root of trust: YubiKey, YubiHSM roadmap, PQ attestation”",
+    "publisher": "Yubico",
+    "date": "2026-11-19",
+    "url": "https://investors.yubico.com/en/wp-content/uploads/sites/2/2026/11/Capital-Markets-Day-Nov-19th-presentation.pdf",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0169",
+    "title": "Luna HSM Firmware 7.9.0 release notes: the ML-KEM and ML-DSA mechanisms, including CKM_EXTMU_ML_DSA, and “wrapping-off of ML-DSA and ML-KEM keys is not supported” (the page carries no publication date of its own)",
+    "publisher": "Thales",
+    "date": "",
+    "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/CRN/Luna/firmware/7-9-0.htm",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0170",
+    "title": "Luna Cloud HSM documentation: service guides, service plans, snapshots and supported client versions (the pages carry no publication date of their own)",
+    "publisher": "Thales",
+    "date": "",
+    "url": "https://www.thalesdocs.com/dpod/services/luna_cloud_hsm/index.html",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0171",
+    "title": "Data Protection on Demand customer release notes 1.11 (the page carries no publication date of its own)",
+    "publisher": "Thales",
+    "date": "",
+    "url": "https://www.thalesdocs.com/dpod/support/release_notes/crn_1_11/index.html",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0172",
+    "title": "Overview — Standard Plan, IBM Cloud Hyper Protect Crypto Services documentation: the deprecation notice, with no new instances from 28 March 2026 and existing premium instances supported until 28 March 2027",
+    "publisher": "IBM",
+    "date": "2026-07-01",
+    "url": "https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-overview",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CU-0173",
+    "title": "cosmos/kms source at 22218da: signing/awskms/algo.go registers ML-DSA-65 with KeySpecMlDsa65 and external-mu, signing/pkcs11/algo.go registers it with CKM_ML_DSA, and config/validate.go accepts mldsa65 for both backends; grpcAlgorithms omits it, so it is privval-only with no gRPC SignerService path",
+    "publisher": "cosmos/kms",
+    "date": "",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/cosmos/kms/tree/22218da",
+    "kind": "code"
+  }
 ]

@@ -4867,5 +4867,14 @@
     "accessed": "2026-12-22",
     "url": "https://github.com/cosmos/kms/tree/22218da",
     "kind": "code"
+  },
+  {
+    "id": "CH-1058",
+    "title": "cosmos/kms source at 22218da: ML-DSA-65 is registered on the awskms backend (KeySpecMlDsa65, external-mu) and the pkcs11 backend (CKM_ML_DSA), and config/validate.go accepts mldsa65 for both; grpcAlgorithms omits it, so it is privval-only. README.md was last changed at 7932ceb (14 Jul 2026), three days before 0007b0d brought ML-DSA to those two backends",
+    "publisher": "cosmos/kms",
+    "date": "",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/cosmos/kms/tree/22218da",
+    "kind": "code"
   }
 ]

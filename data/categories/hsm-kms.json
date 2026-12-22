@@ -738,9 +738,10 @@
           ]
         },
         {
-          "text": "Cosmos's v0.55 release notes say AWS KMS supports {{ml-dsa}} signatures through Cosmos-KMS, its new {{validator}} remote signer [[CH-0029]]. The repository's own status table puts ML-DSA-65 consensus signing on the file backend, and lists the AWS KMS and PKCS#11 backends as {{eddsa|Ed25519}} [[CU-0161]] (read 2026-12-22). So the signer holds a validator key in an HSM or in KMS today, but not a post-quantum one.",
+          "text": "Cosmos's v0.55 release notes say AWS KMS supports {{ml-dsa}} signatures through Cosmos-KMS, its new {{validator}} remote signer [[CH-0029]], and the code bears that out: the AWS KMS backend registers ML-DSA-65 with external-mu, the PKCS#11 backend registers it too, and configuration validation accepts it for both [[CU-0173]]. The repository's status table still says the file backend alone, and was last changed three days before ML-DSA reached the other two, so it is stale rather than contradictory [[CU-0161]]. One limit is real: the signer carries no gRPC scheme for ML-DSA-65, so it is consensus signing only.",
           "refs": [
             "CH-0029",
+            "CU-0173",
             "CU-0161"
           ]
         }

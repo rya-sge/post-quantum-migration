@@ -139,6 +139,7 @@ Each entry says who decided:
   - [D278 — Where a project's documentation and its roadmap disagree about today, the documentation wins (2026-12-21)](#d278--where-a-projects-documentation-and-its-roadmap-disagree-about-today-the-documentation-wins-2026-12-21)
   - [D279 — A project's newsletter is an official roadmap source (2026-12-21)](#d279--a-projects-newsletter-is-an-official-roadmap-source-2026-12-21)
 - [Data and categories](#data-and-categories)
+  - [D298 — The Wrapped assets table asks about both key sets (2026-12-22)](#d298--the-wrapped-assets-table-asks-about-both-key-sets-2026-12-22)
   - [D297 — A "scheduled" node upgrade needs something named, not only a dated aim (2026-12-22)](#d297--a-scheduled-node-upgrade-needs-something-named-not-only-a-dated-aim-2026-12-22)
   - [D293 — A software wallet may carry an upgrade path (2026-12-22)](#d293--a-software-wallet-may-carry-an-upgrade-path-2026-12-22)
   - [D291 — The Oracles page grades first-party data providers, not messaging layers (2026-12-22)](#d291--the-oracles-page-grades-first-party-data-providers-not-messaging-layers-2026-12-22)
@@ -1879,6 +1880,35 @@ canonical statement, refused because it had lapsed without being corrected.
 
 
 
+
+### D298 — The Wrapped assets table asks about both key sets (2026-12-22)
+
+**Decision:** the single status column becomes two layers, `reserve-keys` and `token-keys`. D156 defined
+the category as "the keys that hold the reserves and that mint and redeem the token" — two key sets in one
+sentence — and then gave it one column, so a row could only answer both at once.
+
+**Why:** the page's own intro already named the two sets. A reader could not tell an issuer that has
+published nothing for its Bitcoin reserves from one that has published nothing for its minting and admin
+keys, and those are different risks with different owners: the reserve keys are the custodian's, the token
+keys are the issuer's on each chain where the token lives.
+
+Lombard is the row that proves it. Its reserve keys are `none` and its token keys `planned`: three dated
+workstreams cover validator, Bascule and multisig keys, while its own 4 December post calls public-key
+hiding "an interim measure" that needs "a suitable post-quantum spending path" Bitcoin does not have. One
+column had to pick one of those answers.
+
+**Applied:** all five existing rows were re-decided cell by cell rather than having their old level copied
+across, and all five landed at `none` on both on their own merits — which is the honest result, and the
+split's value for them is that two different absences stop being one sentence.
+
+**Alternatives considered:** a third layer for whether reserve addresses are published, which was rejected
+because it is not a level the legend can express; keeping one column and explaining the difference in
+prose, which is what the page did and what no reader could compare across rows.
+
+**Status:** supersedes the one-layer clause of [D156](#d156--a-wrapped-assets-page-2026-12-14) and nothing
+else in it — in particular the FBTC clause stands. Follows the same reasoning as the Rollup proofs split
+earlier the same day. Raised by the review, decided by the maintainer.
+
 ### D297 — A "scheduled" node upgrade needs something named, not only a dated aim (2026-12-22)
 
 **Decision:** an entry on the Node upgrades page with status `scheduled` names a client release, a
@@ -2329,6 +2359,7 @@ and LayerZero's V1 interfaces.
 
 ### D156 — A Wrapped assets page (2026-12-14)
 - **Decision:** a new category, Wrapped assets (reference prefix `WA`, one layer): the keys that hold the reserves and that mint and redeem the token.
+- **Status:** the single layer is superseded by [D298](#d298--the-wrapped-assets-table-asks-about-both-key-sets-2026-12-22), which splits it into reserve keys and token keys. The clause on the FBTC issuer site stands unchanged and is enforced by a test over all of `data/`.
 - WBTC and cbBTC move there from Cross-chain bridges with their references; BTCB, kBTC and FBTC are added.
 - The issuer site of FBTC is never linked or fetched; its row cites its verified contract source on Sourcify. Why: private reason, not recorded here.
 - **Decided by:** the maintainer (plan #69 D56).
