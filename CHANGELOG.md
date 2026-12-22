@@ -4,7 +4,7 @@ What changed on the Post-quantum migration tracker: what the site now claims tha
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0/), read as the Versioning section reads it for a site that publishes data rather than software anyone installs.
 
-This is one document for both audiences, and the site's changelog page shows all of it. Each release lists the data first and the machinery last, so a reader who follows the subject can stop where the build begins.
+This is one document for both audiences, and the site's changelog page shows all of it. Each release lists the data first, then the program, the tests and the documentation, so a reader who follows the subject can stop where `Build` begins.
 
 ## What earns an entry
 
