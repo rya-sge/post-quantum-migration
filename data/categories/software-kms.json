@@ -13,7 +13,7 @@
       "Whether keys can be held in an external HSM or cloud KMS is given in each row's details."
     ]
   ],
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-22",
   "layers": [
     "keys",
     "certificates",
@@ -21,7 +21,7 @@
   ],
   "gaps": [
     {
-      "text": "Neither product listed offers an {{ml-kem}} key for encryption as a service: Vault's Transit has none, and OpenBao's request to add one is accepted but not released [[KM-0004]] [[KM-0017]] [[KM-0018]].",
+      "text": "Neither secrets manager listed, Vault or OpenBao, offers an {{ml-kem}} key for encryption as a service: Vault's Transit has none, and OpenBao's request to add one is accepted but not released [[KM-0004]] [[KM-0017]] [[KM-0018]]. The other two rows are certificate authorities, with no key service to offer one.",
       "refs": [
         "KM-0004",
         "KM-0017",
@@ -345,10 +345,10 @@
           ]
         },
         "transport": {
-          "level": "none",
-          "text": "Keyfactor's post-quantum page covers no post-quantum key exchange or server authentication for EJBCA's own TLS listeners [[KM-0027]]. No post-quantum key exchange documented on its own pages (searched 2026-12-13)",
-          "short": "No post-quantum key exchange documented for EJBCA's own TLS listeners (searched 2026-12-13).",
-          "refs": ["KM-0027"]
+          "level": "planned",
+          "text": "Keyfactor documents no post-quantum key exchange for EJBCA's own listeners [[KM-0027]], and those listeners are the Java application server's: EJBCA 9.6 runs on OpenJDK 21 (21.0.5 or later) or OpenJDK 17, on WildFly or JBoss EAP [[KM-0031]]. The JDK gained the hybrid {{ml-kem}} groups X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 in Java 27, X25519MLKEM768 on by default ([[std:draft-ietf-tls-ecdhe-mlkem]]) [[KM-0032]]. Its backport to Java 21 is recorded against update 21.0.14, not released when this was checked (2026-12-22); a hybrid group protects confidentiality only, and server authentication still rests on the listener certificate [[KM-0033]].",
+          "short": "EJBCA's listeners are the Java server's: the JDK's hybrid {{ml-kem}} groups arrived in Java 27, not yet in Java 21.",
+          "refs": ["KM-0027", "KM-0031", "KM-0032", "KM-0033"]
         }
       },
       "schemes": [
@@ -384,7 +384,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-22",
       "uses": [
         {
           "scheme": "ml-dsa",
@@ -448,20 +448,24 @@
           "refs": []
         },
         "certificates": {
-          "level": "planned",
-          "text": "The main branch adds {{ml-dsa}} (FIPS 204) keys when step-ca is built with Go 1.27 or newer; JWK, JWS and JWT flows do not support them yet [[KM-0028]] [[KM-0029]]. No release includes it: the latest is v0.30.2 (22 Mar 2026) [[KM-0028]].",
-          "short": "The main branch adds {{ml-dsa}} keys with Go 1.27 or newer; no release includes it yet.",
+          "level": "live",
+          "text": "step-ca v0.31.0, released on 16 December 2026, adds {{ml-dsa}} (FIPS 204) keys when the binary is built with Go 1.27 or newer, and accepts ML-DSA-44, -65 and -87 account keys in ACME requests [[KM-0034]] [[KM-0028]]. The official linux/amd64 binary of that release reports Go 1.27.5, so the keys need no custom build [[KM-0034]]. The other JOSE flows, JWK, JWS and JWT tokens, still do not support ML-DSA [[KM-0028]] [[KM-0029]].",
+          "short": "step-ca v0.31.0 adds {{ml-dsa}} keys and ACME account keys; its official binary ships on Go 1.27.",
           "refs": [
+            "KM-0034",
             "KM-0028",
             "KM-0029"
           ]
         },
         "transport": {
-          "level": "testing",
-          "text": "smallstep said in April 2025 that step-ca releases after v0.28.3 can use the hybrid X25519MLKEM768 key exchange ({{ml-kem}} with X25519) in TLS 1.3, at first only with GODEBUG=tlsmlkem=1 until step-ca moved to Go 1.24, planned for August 2025 [[KM-0030]]. This protects session confidentiality; server authentication still rests on the certificate.",
-          "short": "Since April 2025, step-ca can use hybrid X25519MLKEM768 in TLS 1.3, at first behind a GODEBUG setting.",
+          "level": "live",
+          "text": "smallstep said in April 2025 that step-ca releases after v0.28.3 could use the hybrid X25519MLKEM768 key exchange ({{ml-kem}} with X25519) in TLS 1.3, at first only with GODEBUG=tlsmlkem=1 [[KM-0030]]. From Go 1.24 that opt-in no longer applies: the group is enabled by default when a server sets no curve preferences, and GODEBUG=tlsmlkem=0 is what reverts it [[KM-0036]]. Release v0.31.0 requires Go 1.26 or newer and its official binary is built with Go 1.27.5, so the default applies; server authentication still rests on the listener certificate [[KM-0028]] [[KM-0034]].",
+          "short": "From Go 1.24 hybrid X25519MLKEM768 is on by default, and step-ca v0.31.0 ships on Go 1.27.5.",
           "refs": [
-            "KM-0030"
+            "KM-0030",
+            "KM-0036",
+            "KM-0028",
+            "KM-0034"
           ]
         }
       },
@@ -471,8 +475,11 @@
       ],
       "today": [],
       "milestone": {
-        "text": "No release date for ML-DSA support published (searched 2026-12-13)",
-        "refs": []
+        "text": "16 Dec 2026: {{ml-dsa}} keys released in step-ca v0.31.0 [[KM-0034]]",
+        "date": "2026-12-16",
+        "refs": [
+          "KM-0034"
+        ]
       },
       "details": [
         {
@@ -480,27 +487,37 @@
           "refs": [
             "KM-0030"
           ]
+        },
+        {
+          "text": "Go version gates both columns: hybrid ML-KEM in crypto/tls from Go 1.24 [[KM-0036]], and the crypto/mldsa package, with ML-DSA keys and signatures in crypto/x509, from Go 1.27 [[KM-0035]]. v0.31.0 deprecates Go 1.25 and requires Go 1.26 or newer, so an ML-DSA build needs the newer toolchain [[KM-0028]].",
+          "refs": [
+            "KM-0036",
+            "KM-0035",
+            "KM-0028"
+          ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-22",
       "uses": [
         {
           "scheme": "ml-dsa",
-          "params": "ML-DSA keys (main branch, Go 1.27 or newer)",
+          "params": "ML-DSA-44/65/87, from v0.31.0, built with Go 1.27 or newer (crypto/mldsa)",
           "purpose": "other: X.509 certificate issuance",
-          "status": "planned",
+          "status": "live",
           "refs": [
+            "KM-0034",
             "KM-0028",
-            "KM-0029"
+            "KM-0035"
           ]
         },
         {
           "scheme": "ml-kem",
-          "params": "X25519MLKEM768 (hybrid), opt-in with GODEBUG",
+          "params": "X25519MLKEM768 (hybrid), on by default from Go 1.24",
           "purpose": "key exchange / transport",
-          "status": "testing",
+          "status": "live",
           "refs": [
-            "KM-0030"
+            "KM-0030",
+            "KM-0036"
           ]
         }
       ]
