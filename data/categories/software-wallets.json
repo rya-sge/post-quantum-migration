@@ -510,7 +510,7 @@
       "layers": {
         "status": {
           "level": "live",
-          "text": "TON states that Gram Wallet \"now supports post-quantum key generation and registration\" under TEP-911, which has a wallet derive {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} reserve keys from its existing mnemonic and record their public-key hashes on-chain [[CH-0990]] [[CH-0989]]. The commitment signs nothing: the standard \"does not define such a protocol, guarantee recovery, or prescribe the signature schemes\" a future recovery would use [[CH-0989]]. Gram Wallet publishes nothing of its own that could be reached on 21 Dec 2026, so the row rests on TON's statement and cites no release of the wallet's own [[CH-0990]].",
+          "text": "TON states that Gram Wallet \"now supports post-quantum key generation and registration\" under TEP-911, which has a wallet derive {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} reserve keys from its existing mnemonic and record their public-key hashes on-chain [[CH-0990]] [[CH-0989]]. The commitment signs nothing: the standard \"does not define such a protocol, guarantee recovery, or prescribe the signature schemes\" a future recovery would use [[CH-0989]]. No page or release of Gram Wallet's own could be reached (searched 2026-12-21), so this row rests on TON's statement about the wallet rather than on the wallet's.",
           "short": "TON says Gram Wallet registers ML-DSA-44 and SLH-DSA-SHA2-192s backup keys; the commitment signs nothing.",
           "refs": [
             "CH-0990",
