@@ -4,7 +4,7 @@
   "nav_line": "Software wallets, and whether each can create, back up and sign new keys.",
   "provider": true,
   "intro": "A chain can accept post-quantum signatures and still leave its users exposed until their wallet can create, back up and sign with the new keys. Wallets also decide how users move funds from exposed keys, and whether an address can be kept through the upgrade. Each wallet therefore has its own post-quantum timeline, separate from the chains it supports [[SW-0006]].",
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-22",
   "layers": [
     "status"
   ],
@@ -81,18 +81,19 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "31 Mar 2027 (Solana's network step, which Phantom says it will support): a wallet can add post-quantum backup keys to its existing address [[SW-0038]] [[SW-0004]]",
+        "text": "31 Mar 2027, Phantom's own target: a wallet can add post-quantum backup keys to its existing address [[SW-0038]]",
         "date": "2027-03-31",
         "refs": [
-          "SW-0038",
-          "SW-0004"
+          "SW-0038"
         ]
       },
       "details": [
         {
-          "text": "Chain context: the Solana Foundation targets 31 Mar 2027 for holders to be able to secure assets with post-quantum cryptography and says no action is needed today [[SW-0004]].",
+          "text": "Chain context: the Solana Foundation said on 3 Dec 2026 that no action is needed today [[SW-0004]], and on 17 Dec 2026 Anza brought the network's first step, securing assets, forward from 31 Mar 2027 to February 2027 [[CH-0916]]. Phantom's own 31 Mar 2027 date has not moved with it [[SW-0038]].",
           "refs": [
-            "SW-0004"
+            "SW-0004",
+            "CH-0916",
+            "SW-0038"
           ]
         },
         {
@@ -102,7 +103,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-17"
+      "as_of": "2026-12-22"
     },
     {
       "id": "trust-wallet",
@@ -604,11 +605,13 @@
       ]
     },
     {
-      "text": "Base targets Q1 2027 and Solana 31 Mar 2027 for post-quantum accounts, yet no mainstream EVM or Solana wallet has published a plan; MetaMask has only an unmerged proof of concept [[SW-0006]] [[SW-0004]] [[SW-0001]].",
+      "text": "Base targets Q1 2027 and Solana February 2027 for post-quantum accounts [[SW-0006]] [[CH-0916]]. Phantom has published a dated plan, but no mainstream EVM wallet has: MetaMask's only code is an unmerged proof of concept [[SW-0038]] [[SW-0001]]. Solana's own upgrade page puts the wallet layer first: wallets, SDKs and indexers \"will need to add v2 support before anyone can move funds to an ML-DSA-44 address on mainnet\" [[SW-0043]].",
       "refs": [
         "SW-0006",
-        "SW-0004",
-        "SW-0001"
+        "CH-0916",
+        "SW-0038",
+        "SW-0001",
+        "SW-0043"
       ]
     },
     {
