@@ -3691,12 +3691,6 @@
       "id": "aztec",
       "name": "Aztec",
       "url": "https://aztec.network",
-      "see_also": [
-        {
-          "category": "rollup-proofs",
-          "id": "aztec"
-        }
-      ],
       "channels": {
         "x": "@aztecnetwork",
         "blog": "https://aztec.network/blog"
@@ -3781,6 +3775,12 @@
           "refs": [
             "CH-0205"
           ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "rollup-proofs",
+          "id": "aztec"
         }
       ],
       "as_of": "2026-12-17"
