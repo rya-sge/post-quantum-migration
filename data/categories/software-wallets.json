@@ -473,9 +473,7 @@
       "schemes": [
         "ml-dsa"
       ],
-      "today": [
-        "ml-dsa"
-      ],
+      "today": [],
       "uses": [
         {
           "scheme": "ml-dsa",
