@@ -26,7 +26,7 @@ EXPECTED_ENTRY_COUNTS = {
     "bridges": 23,  # D56: WBTC and cbBTC moved to wrapped-assets
     "hardware-wallets": 16,
     "stablecoins": 7,
-    "wrapped-assets": 5,  # D56
+    "wrapped-assets": 6,  # D56; Lombard (LBTC and BTC.b), from the wrapped-assets review (22 Dec)
     "software-wallets": 18,  # + Zodl, Meteor, NEAR Mobile, Gram Wallet, My Wallet: the wallets that ship a post-quantum feature today
     "custody": 20,  # second review (2026-12-13): vendor rows from their own sources; coverage plan: 4 vendors (D3)
     "mpc-wallets": 10,  # coverage plan: Utila, Cordial Systems (D3); Turnkey (pq-provider-split-paths#D11)

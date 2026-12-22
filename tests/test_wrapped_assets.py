@@ -22,7 +22,10 @@ from tests.test_checks_v2 import built_site
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 CATEGORY_ID = "wrapped-assets"
-ROWS = {"wbtc", "cbbtc", "btcb", "kbtc", "fbtc"}
+ROWS = {"wbtc", "cbbtc", "btcb", "kbtc", "fbtc", "lombard"}
+# The page's two key sets, one column each since 22 December. D156 created the category with a single
+# `status` layer; the intro always defined two key sets, and the table now asks both questions.
+LAYERS = ["reserve-keys", "token-keys"]
 CITED_LEVELS = ("production", "live", "partly-live", "testing", "planned", "research")
 # D56: each moved bridges reference and the WA id it became, with a piece of its source that must have moved with it.
 MOVED_REFERENCES = {
@@ -55,16 +58,25 @@ class WrappedAssetsCategoryTest(unittest.TestCase):
         self.category = read_json(f"categories/{CATEGORY_ID}.json")
         self.refs = {ref["id"]: ref for ref in read_json(f"references/{CATEGORY_ID}.json")}
 
-    def test_registered_with_its_title_prefix_and_one_status_layer(self):
+    def test_registered_with_its_title_prefix_and_its_two_key_set_layers(self):
         self.assertEqual(sitedata.CATEGORY_TITLES[CATEGORY_ID], "Wrapped assets")
         self.assertEqual(self.category["title"], "Wrapped assets")
         self.assertEqual(sitedata.REFERENCE_PREFIXES[CATEGORY_ID], "WA")
-        self.assertEqual(self.category["layers"], ["status"])
-        self.assertEqual(self.category["layers"], read_json("categories/stablecoins.json")["layers"])
+        self.assertEqual(self.category["layers"], LAYERS)
+        # This assertion used to read `== stablecoins["layers"]`, when both pages carried one `status`
+        # layer. The split makes that equality false by design, so what it was guarding — that the
+        # Stablecoins page is a single-status page and was not dragged along — is asserted directly.
+        self.assertEqual(read_json("categories/stablecoins.json")["layers"], ["status"])
 
-    def test_five_rows(self):
+    def test_six_rows(self):
         self.assertEqual({entry["id"] for entry in self.category["entries"]}, ROWS)
-        self.assertEqual(len(self.category["entries"]), 5)
+        self.assertEqual(len(self.category["entries"]), 6)
+
+    def test_every_row_answers_both_key_sets(self):
+        """A missing cell for a declared layer is only a warning, so the count is asserted here."""
+        for entry in self.category["entries"]:
+            with self.subTest(entry=entry["id"]):
+                self.assertEqual(sorted(entry["layers"]), sorted(LAYERS))
 
     def test_references_carry_the_wa_prefix(self):
         self.assertTrue(self.refs)
@@ -72,15 +84,21 @@ class WrappedAssetsCategoryTest(unittest.TestCase):
             self.assertRegex(ref_id, r"^WA-\d{4,}$")
 
     def test_each_status_is_cited_or_a_dated_none(self):
-        """D35: every row cites a source, at none with "(searched <date>)"."""
+        """D35: every row cites a source, at none with "(searched <date>)".
+
+        Written against the single `status` layer; it now runs over both of the row's cells, so each
+        assertion holds for every cell rather than for one of two. A `.get("status")` left in place
+        would have passed an empty dict here and asserted nothing at all.
+        """
         for entry in self.category["entries"]:
-            cell = entry["layers"]["status"]
-            with self.subTest(entry=entry["id"]):
-                self.assertTrue(cell["refs"])
-                self.assertTrue(set(cell["refs"]) <= set(self.refs), "the page cites its own WA references")
-                if cell["level"] not in CITED_LEVELS:
-                    self.assertEqual(cell["level"], "none")
-                    self.assertRegex(cell["text"], sitedata.SEARCHED_SUFFIX)
+            for layer in LAYERS:
+                cell = entry["layers"][layer]
+                with self.subTest(entry=entry["id"], layer=layer):
+                    self.assertTrue(cell["refs"])
+                    self.assertTrue(set(cell["refs"]) <= set(self.refs), "the page cites its own WA references")
+                    if cell["level"] not in CITED_LEVELS:
+                        self.assertEqual(cell["level"], "none")
+                        self.assertRegex(cell["text"], sitedata.SEARCHED_SUFFIX)
 
     def test_moved_references_keep_their_sources(self):
         for old_id, (new_id, source) in MOVED_REFERENCES.items():
