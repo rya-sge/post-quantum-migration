@@ -1,9 +1,94 @@
 [
   {
+    "chain": "bnb-chain",
+    "client": "BSC Geth",
+    "version": "Hooke hard fork",
+    "enables": "The {{precompile|precompiles}} of BEP-736 on the Chapel testnet, which let a contract verify {{ml-dsa|ML-DSA-65}} ([[std:fips-204]]) signatures at address 0x71 for 9,000 gas and {{slh-dsa|SLH-DSA-SHA2-128s}} ([[std:fips-205]]) at 0x72 for 30,000 gas; each takes a public key, a 32-byte message and a signature and answers with a 32-byte result rather than reverting [[NL-0038]]. Transactions are still signed with {{ecdsa}}: the precompiles reach only assets held in a {{smart-account|smart account}} that requires such a signature. A read of the chain on 22 Dec 2026 finds them live on Chapel and absent from mainnet: 0x71 and 0x72 each answer with a 32-byte word where the unused address 0xff answers with nothing, and on mainnet both answer with nothing [[NL-0039]]. BEP-736 is still marked Draft [[NL-0038]].",
+    "network": "testnet",
+    "date": "2026-12-21",
+    "status": "activated",
+    "refs": [
+      "NL-0036",
+      "NL-0037",
+      "NL-0038",
+      "NL-0039"
+    ]
+  },
+  {
+    "chain": "bnb-chain",
+    "client": "BSC Geth",
+    "version": "v1.8.3",
+    "enables": "Carries BEP-736's post-quantum verification {{precompile|precompiles}} and sets the Hooke hard fork on the Chapel testnet for 21 Dec 2026 at 06:30 UTC; it schedules no mainnet activation. What an operator has to do is in the release: replace the Geth binary with v1.8.3 and restart the node before Hooke activates, since the upgrade is mandatory for every Chapel node [[NL-0036]]. BSC-Reth v1.0.1 is the other Hooke-compatible testnet client [[NL-0037]].",
+    "network": "testnet",
+    "date": "2026-12-17",
+    "status": "released",
+    "release_ref": "NL-0036",
+    "refs": [
+      "NL-0036",
+      "NL-0037"
+    ]
+  },
+  {
+    "chain": "bnb-chain",
+    "client": "BSC Geth",
+    "version": "Hooke hard fork",
+    "enables": "The same two verification {{precompile|precompiles}} on mainnet. BNB Chain targets mid to late January 2027 and says the exact activation time and the mainnet client releases will be announced separately, so no block or hour is set yet; the testnet release schedules no mainnet activation [[NL-0037]] [[NL-0036]]. A read of mainnet on 22 Dec 2026 finds neither precompile answering [[NL-0039]].",
+    "network": "mainnet",
+    "date": "2027-01",
+    "status": "scheduled",
+    "refs": [
+      "NL-0037",
+      "NL-0036",
+      "NL-0039"
+    ]
+  },
+  {
+    "chain": "aptos",
+    "client": "aptos-core",
+    "version": "governance proposal 208 (feature flag 107)",
+    "enables": "Switches opt-in {{slh-dsa|SLH-DSA-SHA2-128s}} ([[std:fips-205]]) account signatures on for mainnet, the scheme [[std:aip-137]] specifies: an account adopts it by rotating its authentication key, so its address and its assets stay where they are. Proposal 208 reads Executed at 21 Dec 2026 15:22:44 UTC, with 309,913,791.82 APT for and none against against a 300,000,000 APT minimum [[NL-0034]]. The vote is not the activation, so the flag itself was read: on 22 Dec 2026 feature flag 107 `slh_dsa_sha2_128s_signature` reads enabled in mainnet's `0x1::features::Features` at ledger version 8,609,354,618, epoch 18,452 [[NL-0032]], and the proposal's own on-chain record reads resolved at that same second [[NL-0033]]. A second scheme sits in the code and on no network: `ml_dsa_44_signature` (flag 133) is not set on mainnet [[NL-0032]] and reads disabled on testnet [[NL-0035]].",
+    "network": "mainnet",
+    "date": "2026-12-21",
+    "status": "activated",
+    "refs": [
+      "NL-0032",
+      "NL-0033",
+      "NL-0034"
+    ]
+  },
+  {
+    "chain": "aptos",
+    "client": "aptos-core",
+    "version": "feature flag 107",
+    "enables": "{{slh-dsa|SLH-DSA-SHA2-128s}} account signatures on testnet, nine days before mainnet. Aptos published no date for this step and no governance proposal names it, so the date is the first day a read of the chain found the flag on: feature flag 107 `slh_dsa_sha2_128s_signature` read enabled in testnet's `0x1::features::Features` on 12 Dec 2026, and still reads enabled on 22 Dec 2026 [[NL-0035]]. It was on testnet while mainnet's own read was still disabled, which is what makes this a separate step rather than the same one [[NL-0032]].",
+    "network": "testnet",
+    "date": "2026-12-12",
+    "status": "activated",
+    "refs": [
+      "NL-0035",
+      "NL-0032"
+    ]
+  },
+  {
+    "chain": "canton",
+    "client": "Splice",
+    "version": "0.10.6 (Logical Synchronizer Upgrade)",
+    "enables": "Turns {{ml-dsa|ML-DSA-65}} ([[std:fips-204]]) signing on for node, wallet and party signing keys on the Global Synchronizer MainNet, through the extraordinary logical synchronizer upgrade that Splice 0.10.6 prepares; a node that has not upgraded to that patch by the freeze halts until it does [[NL-0028]]. The Super Validator operations calendar, the schedule the Super Validators run to, carries the upgrade as \"MainNet: Logical Synchronizer Upgrade (0.10.6 Required) (December 2026)\" at 19 Dec 2026 09:00, with the status Confirmed and the description \"Enables ML-DSA-65 Post Quantum Cryptography\" [[NL-0029]], and Canton Network said the next day that post-quantum signing had \"reached its Dec 19 MainNet date\" [[NL-0030]]. Supporting the scheme is what the upgrade requires of a node; signing with it is a separate choice, and the Canton Foundation says a participant opts in by moving assets to a compatible wallet, pairing it with a validator configured for ML-DSA-65 [[NL-0031]].",
+    "network": "mainnet",
+    "date": "2026-12-19",
+    "status": "activated",
+    "refs": [
+      "NL-0028",
+      "NL-0029",
+      "NL-0030",
+      "NL-0031"
+    ]
+  },
+  {
     "chain": "canton",
     "client": "Splice",
     "version": "0.10.6",
-    "enables": "Makes {{ml-dsa|ML-DSA-65}} signing generally available for node, wallet and party signing keys on the Global Synchronizer TestNet. Turning it on is a separate step: the release notes say the next extraordinary logical synchronizer upgrade, once Super Validators have upgraded to this patch, enables ML-DSA-65 support, and nodes that have not upgraded by then halt until they do. The Canton Foundation's rollout plan of 8 Dec 2026 scheduled that TestNet activation for 15 Dec 2026, and no source published on or after that date confirms it took effect: the project's blog, its release notes, its news index, its X account and its own operations calendar all give the schedule rather than the event [[NL-0019]] [[NL-0020]] (searched 2026-12-17)",
+    "enables": "Makes {{ml-dsa|ML-DSA-65}} signing generally available for node, wallet and party signing keys on the Global Synchronizer TestNet. Turning it on is a separate step: the release notes say the next extraordinary logical synchronizer upgrade, once Super Validators have upgraded to this patch, enables ML-DSA-65 support, and nodes that have not upgraded by then halt until they do. The Canton Foundation's rollout plan of 8 Dec 2026 scheduled that TestNet activation for 15 Dec 2026 [[NL-0019]], and the Super Validator operations calendar still carries it as Confirmed [[NL-0029]]. No source states the TestNet event itself: the project's blog, its release notes, its news index, its X account and the calendar all give the schedule, and what Canton published afterwards is about MainNet [[NL-0020]] [[NL-0030]] (searched 2026-12-22)",
     "network": "testnet",
     "date": "2026-12-15",
     "status": "released",

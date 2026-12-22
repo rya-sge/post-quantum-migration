@@ -249,5 +249,101 @@
     "url": "https://docs.canton.network/global-synchronizer/release-notes/splice#0-10-6",
     "kind": "official",
     "accessed": "2026-12-19"
+  },
+  {
+    "id": "NL-0029",
+    "title": "Super Validator operations calendar: \"MainNet: Logical Synchronizer Upgrade (0.10.6 Required) (December 2026)\" at 2026-12-19 09:00, status Confirmed, description \"Enables ML-DSA-65 Post Quantum Cryptography\"; the DevNet upgrade of 14 Dec and the TestNet upgrade of 15 Dec carry the same description and the same status (live schedule, read not copied; the calendar carries no publication date of its own)",
+    "publisher": "Canton Foundation",
+    "url": "https://sv-cal.canton.foundation/",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0030",
+    "title": "Weekly roundup: \"ML-DSA-65 post-quantum signing reached its Dec 19 MainNet date\" (on X)",
+    "publisher": "Canton Network (@CantonNetwork)",
+    "date": "2026-12-20",
+    "url": "https://x.com/CantonNetwork/status/2134716463114326263",
+    "kind": "x",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0031",
+    "title": "Canton Network Fast-Tracks Its First Post-Quantum Upgrade for Onchain Finance: from 19 Dec 2026 participants opt in by moving assets to a compatible wallet, and pairing that with a validator configured for ML-DSA-65 extends the protection across the signing process; Q1 2027 for switching existing wallets and validators, H1 2027 for ML-DSA-87 and SLH-DSA, July 2027 for the full set",
+    "publisher": "Canton Foundation",
+    "date": "2026-12-18",
+    "url": "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0032",
+    "title": "Aptos mainnet on-chain feature flags (0x1::features::Features), read 22 Dec 2026 at 12:00 UTC: slh_dsa_sha2_128s_signature (107) reads enabled in the bitmap 0xaeffffffff5fbedfeff7cfefffbc01 (byte 13, bit 3), at ledger version 8,609,354,618, epoch 18,452, block height 1,270,807,541, chain id 1; the bitmap is 15 bytes long, so ml_dsa_44_signature (133) is not set",
+    "publisher": "Aptos Labs",
+    "date": "2026-12-22",
+    "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0033",
+    "title": "Aptos mainnet 0x1::voting view calls for governance proposal 208, read 22 Dec 2026: get_proposal_state returns 1 (succeeded), is_resolved returns true, and get_resolution_time_secs returns 1797866564, which is 21 Dec 2026 15:22:44 UTC",
+    "publisher": "Aptos Labs",
+    "date": "2026-12-22",
+    "url": "https://api.mainnet.aptoslabs.com/v1/view",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0034",
+    "title": "Aptos governance proposal 208, Enable SLH-DSA-SHA2-128s Signatures (AIP-137): status Executed, 21 Dec 2026 15:22:44, with 309,913,791.82 APT for and 0 APT against against a 300,000,000 APT minimum",
+    "publisher": "Aptos Foundation",
+    "date": "2026-12-21",
+    "url": "https://governance.aptosfoundation.org/proposal/208",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0035",
+    "title": "Aptos testnet on-chain feature flags (0x1::features::Features): slh_dsa_sha2_128s_signature (107) reads enabled, read 12 Dec 2026 and again on 22 Dec 2026 at ledger version 984,482,562, epoch 2,771, chain id 2; ml_dsa_44_signature (133) reads disabled on both days",
+    "publisher": "Aptos Labs",
+    "date": "2026-12-12",
+    "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0036",
+    "title": "BSC Geth v1.8.3 release: the Hooke hard fork activates on the Chapel testnet at 2026-12-21 06:30:00 UTC (Unix 1797834600), carrying BEP-736's ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles; \"Mainnet activation is not scheduled in this release\", and the procedure is to replace the Geth binary with v1.8.3 and restart the node before Hooke activates",
+    "publisher": "BNB Chain (bnb-chain/bsc)",
+    "date": "2026-12-17",
+    "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0037",
+    "title": "Upcoming Hooke Upgrade of BSC: Testnet 21 Dec 2026 at 06:30 UTC, Mainnet targeted for mid to late January 2027 with the exact activation time to be announced separately; Chapel node operators must upgrade to a Hooke-compatible release (BSC-Geth v1.8.3, BSC-Reth v1.0.1) and restart before the activation time; precompiles ML-DSA-65 at 0x71 for 9,000 gas and SLH-DSA-SHA2-128s at 0x72 for 30,000 gas (the announcement page carries no publication date of its own)",
+    "publisher": "BNB Chain",
+    "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0038",
+    "title": "BEP-736 at commit 6900c23a1d48, status Draft: MLDSA65VERIFY at 0x71 and SLHDSASHA2128SVERIFY at 0x72, each taking a public key, a 32-byte message and a signature and returning a 32-byte result; invalid input or a failed verification does not revert",
+    "publisher": "BNB Chain (bnb-chain/BEPs)",
+    "url": "https://github.com/bnb-chain/BEPs/blob/6900c23a1d48/BEPs/BEP-736.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "NL-0039",
+    "title": "On-chain read by eth_call, 22 Dec 2026: on the BSC Chapel testnet (chain 97, head block 150,029,844) the precompiles at 0x71 and 0x72 each return a 32-byte word where the unused address 0xff returns nothing, and on BSC mainnet (chain 56) both 0x71 and 0x72 return nothing",
+    "publisher": "BSC JSON-RPC endpoints (bsc-testnet-rpc.publicnode.com, bsc-rpc.publicnode.com)",
+    "date": "2026-12-22",
+    "url": "https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/",
+    "kind": "code",
+    "accessed": "2026-12-22"
   }
 ]

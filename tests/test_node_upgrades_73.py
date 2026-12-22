@@ -427,10 +427,10 @@ class ReleaseLinkTest(RuleCase):
         """A count, so that a `release_ref` dropped by a later edit shows up here rather than as a page quietly losing
         a link. Raise it when a row gains one; lower it when a project's release page goes away.
 
-        Of the 42 rows, 31 carry a release and 11 do not: nine name a protocol version, a fork, a genesis or a
-        feature phase rather than a release, and two are scheduled and not yet shipped."""
-        self.assertEqual(len(self.released_rows()), 31)
-        self.assertEqual(len(entries()) - len(self.released_rows()), 11)
+        Of the 48 rows, 32 carry a release and 16 do not: 13 name a protocol version, a fork, a genesis, a governance
+        proposal or a feature phase rather than a release, and three are scheduled and not yet shipped."""
+        self.assertEqual(len(self.released_rows()), 32)
+        self.assertEqual(len(entries()) - len(self.released_rows()), 16)
 
 
 def activation_has_a_witness(groups: dict[str, list], refs: dict[str, dict]) -> tuple[int, Violations]:
