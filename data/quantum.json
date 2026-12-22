@@ -164,7 +164,7 @@
       "who": "Quantinuum",
       "modality": "trapped ions",
       "kind": "paper",
-      "finding": "Universal fault-tolerant computation end to end on Helios (98 qubits) in a {{qldpc-code|qLDPC code}}: Bring's ⟦30,8,3⟧ code holds 8 {{logical-qubit|logical qubits}} in 30 physical ones, and an NVIDIA GPU decodes while the circuit runs (median 1.17 ms per decoder call, 11.54 ms at the 99th percentile, 34.17 ms at the longest). Decoding cuts the fitted block error per layer from 10.79% to 0.719%, on shots that pass the acceptance checks: a shot is discarded if any data qubit reports leakage at readout or an encoded-T preparation flag fires. The paper states that its goal was not break-even over unencoded physical qubits, and that fitting the blocks on 98 qubits forced distance 3.",
+      "finding": "Universal fault-tolerant computation end to end on Helios (98 qubits) in a {{qldpc-code|qLDPC code}}: Bring's ⟦30,8,3⟧ code, a hyperbolic surface code, holds 8 {{logical-qubit|logical qubits}} in 30 physical ones at distance 3, and an NVIDIA GPU decodes while the circuit runs (median 1.17 ms per decoder call, 11.54 ms at the 99th percentile, 34.17 ms at the longest). Decoding cuts the fitted block error per layer from 10.79% to 0.719%, on shots that pass the acceptance checks: a shot is discarded if any data qubit reports leakage at readout or an encoded-T preparation flag fires. The paper states that its goal was not break-even over unencoded physical qubits, and that fitting the blocks on 98 qubits forced distance 3.",
       "refs": ["QC-0051"]
     },
     {
@@ -655,6 +655,6 @@
     "A demonstrated logical qubit is not the same as one an attack needs: the estimates assume logical qubits that run tens of millions to billions of gates in one computation without a logical error, far beyond the short runs demonstrated.",
     "Fewer logical qubits often cost many more gates: 835 logical qubits need about 2 billion Toffoli gates, against 70–90 million at 1,200–1,450 [[QC-0033]] [[AL-0022]].",
     "The chart keeps results whose code can correct at least one error (distance 4 or more). Results that can only detect them (distance 2, every detected error discarded), such as up to 94 logical qubits on Quantinuum's Helios [[QC-0047]] and 30 on Infleqtion's Sqale [[QC-0054]], are left off. Litinski's 3,000 memory qubits are a stated overestimate, not a computed count, and are left off too [[QC-0031]].",
-    "Quantinuum's run of 8 logical qubits in Bring's ⟦30,8,3⟧ code, in December 2026, is left off as well: the paper states that its goal was not break-even over unencoded physical qubits, and that fitting the blocks on a 98-qubit processor forced distance 3 [[QC-0051]]."
+    "Quantinuum's run of 8 logical qubits in Bring's ⟦30,8,3⟧ code, in December 2026, is left off as well. Distance 3 corrects one error, one short of the distance 4 this chart asks for, and the paper states that its goal was not break-even over unencoded physical qubits and that fitting the blocks on a 98-qubit processor forced that distance [[QC-0051]]."
   ]
 }
