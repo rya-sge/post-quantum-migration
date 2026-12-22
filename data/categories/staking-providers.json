@@ -5,14 +5,14 @@
   "provider": true,
   "intro": [
     "This page lists staking providers, firms that run {{validator|validators}} for other people's stake. The staking and restaking protocols themselves, Lido, EigenLayer, Rocket Pool, SSV and Obol among them, are on the Staking & restaking page, not here; a protocol defines keys and contracts of its own, while a provider operates someone else's stake.",
-    "Blockdaemon, which also operates validators, is listed on the MPC & wallet infrastructure page for its Builder Vault key platform, and is not repeated here.",
+    "Blockdaemon has a row here, for the validators it operates, and a second row on the MPC & wallet infrastructure page, for its Builder Vault key platform. Each fact sits on one of the two rows and the rows link each other: the validator keys here, the threshold signing, transport and enclave work there.",
     "A provider's position on Ethereum's migration turns on one question it cannot answer alone. Post-quantum key registration [[std:eip-8483]] is sent from the execution address in a validator's withdrawal credentials, and only validators with compounding (0x02) credentials may register; in non-custodial staking that address belongs to the client or its custodian, so the firm running the validator cannot register it.",
     "Two consequences shape every row below:",
     [
       "Credential type comes first. A validator on BLS (0x00) or plain execution (0x01) credentials must be converted before it can register at all, and that conversion is signed by whoever holds the withdrawal key, not by the operator.",
       "Stateful keys break current practice. A {{leanxmss-leansphincs|leanXMSS}} key is a {{stateful-signature|stateful signature}}: each signature spends a one-time leaf, so a key restored from a backup without its signing history can forge. Segregated vaults, redundant signers and multiple key backups, which these firms publish as safeguards, are the practices that stateful keys make unsafe without synchronised state."
     ],
-    "No firm here has published a post-quantum plan for its own infrastructure, so every level is None; what each row records is who holds which key, and what that means when registration opens."
+    "One firm here, Blockdaemon, has published a post-quantum roadmap with a dated validator-key commitment, and it names no network and no scheme; the other four publish nothing for their own infrastructure. What every row records is who holds which key, and what that means when registration opens."
   ],
   "legend_note": [
     "Three columns.",
@@ -302,12 +302,80 @@
         }
       ],
       "as_of": "2026-12-19"
+    },
+    {
+      "id": "blockdaemon",
+      "name": "Blockdaemon",
+      "url": "https://www.blockdaemon.com",
+      "channels": {
+        "x": "@BlockdaemonHQ"
+      },
+      "kind": "validator operator and node infrastructure, non-custodial by its own statement; its Builder Vault key platform is on the MPC & wallet infrastructure page",
+      "layers": {
+        "validator-keys": {
+          "level": "planned",
+          "text": "The one published validator-key plan on this page. Blockdaemon's post-quantum roadmap targets Q1 2027 to \"Complete the first post-quantum validator key upgrades on the networks that support them\", and Q2 2027 for external signers and extended HSM integration \"so networks that adopt post-quantum signatures first are supported under the same policy controls\" [[SP-0015]]. It names no network, no scheme and nothing about carrying a stateful key's signing state across signers or backups; its own timings \"are our current targets\" (read 2026-12-22)",
+          "short": "Roadmap: the first post-quantum validator key upgrades in Q1 2027, external signers in Q2 2027; no network named.",
+          "refs": [
+            "SP-0015"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "Blockdaemon says it is not a custodian, and frames validators as carrying \"limited exposure to on-chain value (rewards, slashing risk, gas for voting)\" [[SP-0015]]. Its roadmap says nothing about withdrawal credentials, credential types, or who sends a post-quantum key registration for the validators it operates (searched 2026-12-22)",
+          "short": "Says it is not a custodian; nothing published on withdrawal credentials or who registers the validators it operates.",
+          "refs": [
+            "SP-0015"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "The roadmap names the schemes the networks it operates rely on, {{ecdsa|ECDSA}} on secp256k1 for Bitcoin and EVM networks, {{eddsa|Ed25519}} for Solana and {{bls|BLS12-381}} for Ethereum validators, and says each network sets its own scheme, so changing one depends on that network's own upgrade [[SP-0015]]. No post-quantum timeline for any network it operates validators on (searched 2026-12-22)",
+          "short": "Names the schemes its networks rely on, and that each network sets its own; no timeline for any of them.",
+          "refs": [
+            "SP-0015"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519",
+        "bls12-381"
+      ],
+      "milestone": {
+        "text": "Q1 2027: the first post-quantum validator key upgrades on the networks that support them [[SP-0015]]",
+        "date": "2027-01",
+        "refs": [
+          "SP-0015"
+        ]
+      },
+      "details": [
+        {
+          "text": "Blockdaemon's threshold post-quantum signing research with Aarhus University, its hybrid TLS and certificate work and its enclave hardening are recorded on its MPC & wallet infrastructure row and are not repeated here; this row carries the validator keys, which that page has no column for [[SP-0015]].",
+          "refs": [
+            "SP-0015"
+          ]
+        },
+        {
+          "text": "The roadmap is the only document on this page to put a date on a validator-key migration, and it is also the only one that does not say what the migration consists of: no scheme, no signer, no backup or state-handling practice (searched 2026-12-22).",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-22",
+      "see_also": [
+        {
+          "category": "mpc-wallets",
+          "id": "blockdaemon"
+        }
+      ]
     }
   ],
   "gaps": [
     {
-      "text": "None of the 4 providers here has published a post-quantum plan for its own validator keys, signers or backups: all 12 cells are None (searched 2026-12-19). Everstake publishes the fullest operator guidance [[SP-0008]] but says only that it monitors the transition [[SP-0009]]; Kiln, Figment and Chorus One publish nothing on the subject at all.",
+      "text": "Blockdaemon is the only one of the 5 providers here to publish a post-quantum plan for its own validator keys, and it names neither a network nor a scheme [[SP-0015]]; 14 of the 15 cells are None. Everstake publishes the fullest operator guidance [[SP-0008]] but says only that it monitors the transition [[SP-0009]]; Kiln, Figment and Chorus One publish nothing on the subject at all (searched 2026-12-19, and 2026-12-22 for Blockdaemon).",
       "refs": [
+        "SP-0015",
         "SP-0008",
         "SP-0009"
       ]
@@ -319,10 +387,11 @@
       ]
     },
     {
-      "text": "Everstake is the one provider here whose published documents do not say who holds the withdrawal credentials of the Ethereum validators it runs; its terms and its validator-as-a-service page describe delegated staking, where the delegator keeps the keys [[SP-0010]] [[SP-0011]] (searched 2026-12-19)",
+      "text": "Everstake and Blockdaemon are the two providers here whose published documents do not say who holds the withdrawal credentials of the Ethereum validators they run. Everstake's terms and its validator-as-a-service page describe delegated staking, where the delegator keeps the keys [[SP-0010]] [[SP-0011]] (searched 2026-12-19); Blockdaemon's roadmap says only that it is not a custodian [[SP-0015]] (searched 2026-12-22)",
       "refs": [
         "SP-0010",
-        "SP-0011"
+        "SP-0011",
+        "SP-0015"
       ]
     }
   ],

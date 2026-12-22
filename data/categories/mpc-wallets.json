@@ -424,8 +424,8 @@
         },
         "chain-support": {
           "level": "planned",
-          "text": "Blockdaemon's roadmap targets Q1 2027 to complete the first post-quantum validator key upgrades on the networks that support them and to publish its readiness status for each supported network, with a signing strategy per network based on the signature scheme that network is adopting [[CU-0158]]. It names no network and no scheme for any of them (read 2026-12-22).",
-          "short": "Roadmap: the first post-quantum validator key upgrades and a readiness status per network in Q1 2027; none named.",
+          "text": "Blockdaemon's roadmap targets Q1 2027 to publish its readiness status for each supported network, with a signing strategy per network based on the signature scheme that network is adopting [[CU-0158]]. It names no network and no scheme for any of them (read 2026-12-22). The validator keys themselves are on its Staking providers row, which has a column for them.",
+          "short": "Roadmap: a readiness status and a signing strategy per network in Q1 2027; no network or scheme named.",
           "refs": [
             "CU-0158"
           ]
@@ -453,7 +453,7 @@
         "rsa"
       ],
       "milestone": {
-        "text": "Q1 2027: first post-quantum validator key upgrades on supported networks, hybrid key exchange on public endpoints, a confirmed threshold approach for Builder Vault [[CU-0158]]",
+        "text": "Q1 2027: hybrid key exchange on the public endpoints it operates, and a confirmed threshold post-quantum approach for Builder Vault and Institutional Vault [[CU-0158]]",
         "date": "2027-01",
         "refs": [
           "CU-0158"
@@ -480,6 +480,12 @@
         }
       ],
       "as_of": "2026-12-22",
+      "see_also": [
+        {
+          "category": "staking-providers",
+          "id": "blockdaemon"
+        }
+      ],
       "uses": [
         {
           "scheme": "ml-kem",
@@ -896,7 +902,7 @@
       ]
     },
     {
-      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks [[CU-0032]]. Silence Laboratories plans {{slh-dsa}} {{mpc}} signing on Canton for January 2027, after a test-network demonstration with no named customer [[CU-0152]]; Fireblocks plans wallet signing through 2027, aligned with each chain, after a single NEAR mainnet demonstration account [[CU-0038]] [[CU-0001]]; Utila and Turnkey plan post-quantum signing with no date and no chain named [[CU-0107]] [[CU-0140]]. Blockdaemon targets the first post-quantum validator key upgrades for Q1 2027 but names no network [[CU-0158]]; Cordial Systems, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12; Cordial Systems 2026-12-13; DFNS 2026-12-15; Blockdaemon 2026-12-22).",
+      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks [[CU-0032]]. Silence Laboratories plans {{slh-dsa}} {{mpc}} signing on Canton for January 2027, after a test-network demonstration with no named customer [[CU-0152]]; Fireblocks plans wallet signing through 2027, aligned with each chain, after a single NEAR mainnet demonstration account [[CU-0038]] [[CU-0001]]; Utila and Turnkey plan post-quantum signing with no date and no chain named [[CU-0107]] [[CU-0140]]. Blockdaemon targets Q1 2027 for a readiness status and a signing strategy for each network it supports, but names no network and no scheme [[CU-0158]]; Cordial Systems, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12; Cordial Systems 2026-12-13; DFNS 2026-12-15; Blockdaemon 2026-12-22).",
       "refs": [
         "CU-0032",
         "CU-0152",

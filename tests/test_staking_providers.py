@@ -47,9 +47,9 @@ class StakingProvidersTest(unittest.TestCase):
             with self.subTest(layer=layer):
                 self.assertIn(layer, LAYER_LABELS)
 
-    def test_the_four_rows_the_maintainer_settled(self):
+    def test_the_five_rows_the_maintainer_settled(self):
         self.assertEqual([entry["id"] for entry in self.entries],
-                         ["kiln", "figment", "everstake", "chorus-one"])
+                         ["kiln", "figment", "everstake", "chorus-one", "blockdaemon"])
 
     def test_no_row_carries_a_country(self):
         """Ruled 2026-12-18: the country field ships on no row of this category, sourced or not.
@@ -96,11 +96,21 @@ class StakingProvidersTest(unittest.TestCase):
         self.assertIn("Lido", intro)
         self.assertIn("Blockdaemon", intro)
 
-    def test_blockdaemon_is_named_elsewhere_and_not_repeated_here(self):
-        """Open point 1 of the plan, resolved the DFNS way: one row, named in the intro."""
-        self.assertNotIn("blockdaemon", {entry["id"] for entry in self.entries})
-        mpc_rows = {entry["id"] for entry in read_json("categories/mpc-wallets.json")["entries"]}
-        self.assertIn("blockdaemon", mpc_rows)
+    def test_blockdaemon_has_a_row_on_both_pages_and_they_link_each_other(self):
+        """The maintainer reversed the DFNS arrangement (2026-12-22): the MPC & wallet infrastructure page has
+        no `validator-keys` column, so Blockdaemon's dated validator-key commitment had no home there. It now
+        has a row on each page, each row linking the other, with the fact stated once (D45).
+        """
+        row = next(entry for entry in self.entries if entry["id"] == "blockdaemon")
+        mpc = {entry["id"]: entry for entry in read_json("categories/mpc-wallets.json")["entries"]}
+        self.assertIn("blockdaemon", mpc)
+        self.assertIn({"category": "mpc-wallets", "id": "blockdaemon"}, row["see_also"])
+        self.assertIn({"category": CATEGORY_ID, "id": "blockdaemon"}, mpc["blockdaemon"]["see_also"])
+        # The validator-key upgrade is this page's fact; the MPC row keeps the threshold, transport and
+        # enclave work and no longer restates it.
+        self.assertIn("validator key upgrades", row["layers"]["validator-keys"]["text"])
+        self.assertNotIn("validator key upgrades", json.dumps(mpc["blockdaemon"]))
+        self.assertNotIn("validator-keys", mpc["blockdaemon"]["layers"])
 
     def test_no_custody_model_is_claimed_without_a_source(self):
         """The fault the plan caught in its own work: "non-custodial" asserted on bare prose.
@@ -123,7 +133,9 @@ class StakingProvidersTest(unittest.TestCase):
         for ref in read_json(f"references/{CATEGORY_ID}.json"):
             with self.subTest(ref=ref["id"]):
                 self.assertTrue(ref.get("publisher"))
-                self.assertEqual(ref["accessed"], "2026-12-19")
+                # The four firms of the first pass were read on one day; Blockdaemon's page was read on the
+                # day its row was added (2026-12-22).
+                self.assertIn(ref["accessed"], {"2026-12-19", "2026-12-22"})
                 self.assertIn("date", ref)
 
     def test_no_reference_points_at_a_host_the_run_may_not_fetch(self):

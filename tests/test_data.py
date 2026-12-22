@@ -38,7 +38,7 @@ EXPECTED_ENTRY_COUNTS = {
     "privacy-protocols": 9,  # coverage plan: Seal, Starknet Privacy (D33)
     "enclaves": 14,  # Android Keystore / KeyMint, from the enclaves review (22 Dec)
     "staking": 13,  # N7 (review §7); P1: seat3 ssv, obol, rocket-pool, ether-fi; seat4 six rows
-    "staking-providers": 4,  # Kiln, Figment, Everstake, Chorus One
+    "staking-providers": 5,  # Kiln, Figment, Everstake, Chorus One; Blockdaemon, the maintainer reversing the DFNS arrangement (22 Dec)
     "bitcoin-layers": 5,  # D117; RGB added, which has no Blockchains row of its own
     # CDN & edge: the five researched providers, plus the candidates with a published position
     # (bunny.net, Netlify, Vercel) and two dated absences (Gcore, Imperva). Edgio makes no row:
