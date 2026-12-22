@@ -276,7 +276,9 @@
       "schemes": [
         "fn-dsa"
       ],
-      "today": [],
+      "today": [
+        "fn-dsa"
+      ],
       "uses": [
         {
           "scheme": "fn-dsa",
@@ -308,9 +310,16 @@
           "refs": [
             "SW-0010"
           ]
+        },
+        {
+          "text": "The level rests on open access: Quantum Accounts are in the released wallet, and anyone can create one or rekey an existing account [[SW-0009]]. No Falcon rekey attributable to Pera is cited; the dated count of Falcon-signed transactions on Algorand evidences the chain, not this wallet [[CH-1047]].",
+          "refs": [
+            "SW-0009",
+            "CH-1047"
+          ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-22"
     },
     {
       "id": "zodl",
@@ -941,6 +950,19 @@
       "refs": [
         "SW-0009",
         "SW-0001"
+      ]
+    },
+    {
+      "text": "Adding a post-quantum key is only half the move: remove the classical one. Meteor says an account is \"not fully\" quantum-safe until the old key is revoked, because \"any full access key can control the account\" [[CH-0869]].",
+      "refs": [
+        "CH-0869"
+      ]
+    },
+    {
+      "text": "Start any migration from inside the wallet app. My Wallet warns about \"quantum upgrade\" sites and names its own official channel, and Phantom says an upgrade \"will only ever happen inside the app: we will never ask you to type your recovery phrase into a website\" [[SW-0049]] [[SW-0038]].",
+      "refs": [
+        "SW-0049",
+        "SW-0038"
       ]
     }
   ]
