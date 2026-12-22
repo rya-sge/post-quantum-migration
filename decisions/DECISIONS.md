@@ -35,6 +35,7 @@ Each entry says who decided:
   - [D222 — A page dated by the build says so, instead of promising dates that are still ahead (2026-12-18)](#d222--a-page-dated-by-the-build-says-so-instead-of-promising-dates-that-are-still-ahead-2026-12-18)
   - [D236 — "Within 30 days": the imminent few are highlighted, and each says how far off it is (2026-12-18)](#d236--within-30-days-the-imminent-few-are-highlighted-and-each-says-how-far-off-it-is-2026-12-18)
 - [Levels and criteria](#levels-and-criteria)
+  - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
   - [D56 — How levels are assigned (2026-12-11)](#d56--how-levels-are-assigned-2026-12-11)
@@ -488,6 +489,40 @@ Each entry says who decided:
 - **Decided by:** the maintainer gave the selection rule on 18 December 2026 and confirmed the reading of "top 5" as a cap. The design, the wording, the precision marker and the fallback are assistant defaults, confirmed by the run's orchestrator. The scope of "blockchains" above is awaiting the maintainer.
 
 ## Levels and criteria
+
+
+### D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)
+
+**Decision:** where a product's transport security comes from its host or its runtime rather than from
+its own code, the row carries the level, and the cell names whose link or library provides it. `na`
+stays for a component that has no such link at all — a secure element on an I²C bus, a CPU feature, an
+architecture specification.
+
+**Why:** two pages were answering the same question opposite ways. On Software key management, step-ca is
+`live` and EJBCA `planned` for a post-quantum key exchange their runtimes provide — Go's group and the
+JDK's — which neither vendor wrote. On Secure enclaves, AWS Nitro's transport was `na` because an
+enclave reaches AWS KMS through the parent instance, so the page credited the endpoint instead of the
+enclave.
+
+The enclaves page was already inconsistent with itself, which settled it: Google Confidential Space
+carries `production` for post-quantum key exchange on Google's own API endpoints — the inherited case,
+already credited — while Nitro, in the same position on the same page, carried `na`.
+
+What this site answers is what a deployer gets, so the level follows the protection and the cell carries
+the attribution. The attribution is the condition, not a courtesy: a cell that claimed the protection
+without naming whose it was would overstate what the vendor had done.
+
+**Applied:** `enclaves/aws-nitro-enclaves` transport moves `na` → `production`, naming the parent
+instance's networking and AWS's documented hybrid post-quantum TLS for all API calls to AWS KMS, and
+saying that nothing post-quantum is documented for the enclave's own attestation path. The eleven other
+`na` transport cells on that page stand: each is a component with no network of its own.
+
+**Alternatives considered:** never crediting a runtime, which is cleaner attribution but would make the
+site understate what a user of step-ca gets today; keeping both patterns scoped by layer, which is the
+status quo and leaves a reader to infer which rule a given row followed.
+
+**Status:** reaches beyond the two pages it came from. Raised by the software-KMS seat, which found the
+disagreement while settling EJBCA's level; decided by the maintainer.
 
 ### D71 — The first level scale, and a dated "none" (2026-12-09)
 

@@ -842,11 +842,13 @@
           "refs": []
         },
         "transport": {
-          "level": "na",
-          "text": "Not applicable: AWS says an enclave \"has no external network connectivity\"; its calls to AWS KMS go through the parent instance's networking [[SE-0020]].",
+          "level": "production",
+          "text": "An enclave has no network of its own: AWS says it \"has no external network connectivity\", and its calls to AWS KMS go through the parent instance's networking [[SE-0020]]. That link is the one that carries post-quantum protection, and it is AWS KMS's, not the enclave's: AWS documents hybrid post-quantum TLS for all API calls to AWS KMS, on every endpoint in the Regions where it is available [[CU-0144]]. Nothing post-quantum is documented for the enclave's own attestation path (searched 2026-12-22).",
           "refs": [
-            "SE-0020"
-          ]
+            "SE-0020",
+            "CU-0144"
+          ],
+          "short": "No network of its own; its {{ml-kem}} protection is AWS KMS's link, reached through the parent instance"
         }
       },
       "schemes": [],
