@@ -35,7 +35,7 @@
    "type": "P2SH",
    "name": "pay to script hash",
    "address_form": "3…",
-   "when": "once the address has spent: the redeem script names every key in it",
+   "when": "once the address has spent: the key or keys appear in the redeem script, or in the witness where that script wraps SegWit",
    "exposed": "after one spend"
   },
   {
@@ -438,13 +438,13 @@
    "type": "P2WSH",
    "address": "bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97",
    "where": "input 0 of transaction 7910fdb3…2ac944a4",
-   "revealed": "a 3-of-n witness script naming each of its public keys"
+   "revealed": "a 3-of-5 witness script naming all five of its public keys"
   },
   {
    "type": "P2SH",
    "address": "3LYJfcfHPXYJreMsASk2jkn69LWEYKzexb",
    "where": "input 0 of transaction 54030597…7b71e9bc",
-   "revealed": "a redeem script wrapping one key, 02dc957b…d93c598c"
+   "revealed": "a P2SH-wrapped SegWit input: the redeem script holds only a hash, and the public key 02dc957b…d93c598c is the second witness item"
   },
   {
    "type": "P2PKH",
@@ -564,15 +564,23 @@
    "refs": []
   },
   {
+   "text": "The count is of addresses, and one key set can stand behind more than one of them. 3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd and 3FM9vDYsN2iuMPKWjAcqgyahdwdrUxhbJ3 publish the same three public keys, in redeem scripts that differ only by four bytes the script then drops, so the 66,987 BTC in those two rows sits behind one 2-of-3 key set that two private keys would open.",
+   "refs": []
+  },
+  {
    "text": "An address is not an owner. Many large addresses are held by exchanges and custodians on behalf of other people, and this page attributes none of them; an explorer's label is not verification.",
    "refs": []
   },
   {
-   "text": "Exposure attaches to the address, not to the coin. Once an address has spent once, every coin still sitting there is behind a key anyone can read, including coins paid in afterwards.",
+   "text": "Exposure attaches to the address, not to the coin. Once an address has spent once, every coin still sitting there is behind a key anyone can read, including coins paid in afterwards. Read again four days later, on 22 December 2026 at block 981,179, these 49 addresses held 1,554,616 BTC, 4,072 more than the table above: 16 of them had gained 14,694 BTC between them while 9 had lost 10,622.",
    "refs": []
   },
   {
    "text": "Balances move block by block, and four of the 49 held nothing when the chain was read because they had already spent everything. They stay listed: their keys are public whatever the balance is.",
+   "refs": []
+  },
+  {
+   "text": "One address, bc1qx9t2l3pyny2spqpqlye8svce70nppwtaxwdrp4, has spent exactly one output, worth 7.20 BTC, so its public key was published in whichever transaction spent that output. The spending transaction was not located in the history read on 22 December 2026, at block 981,179; not finding it is not evidence that there is none, and the page's rule makes the address exposed either way.",
    "refs": []
   },
   {
