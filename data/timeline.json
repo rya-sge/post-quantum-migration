@@ -2127,6 +2127,18 @@
     "topic": "chains"
   },
   {
+    "date": "2026-12-09",
+    "who": "Blockchain Association",
+    "what": "A Joint Industry Commitment to Post-Quantum Security: signatories undertake to develop and publicly communicate post-quantum roadmaps, Coinbase, OKX, Crypto.com and Payward (Kraken) among them [[EX-0022]]. The letter has 83 signatory organisations, sets no deadline and names no scheme [[EX-0022]].",
+    "refs": [
+      "EX-0022"
+    ],
+    "categories": [
+      "exchanges"
+    ],
+    "topic": "companies"
+  },
+  {
     "date": "2026-12-10",
     "who": "Hedera",
     "what": "Post-quantum roadmap: opt-in {{ml-dsa|ML-DSA-87}} account keys on testnet by the end of Q1 2027, then mainnet; consensus signatures and TLS move to post-quantum during 2027; Falcon possibly later [[TL-0062]].",
@@ -2309,6 +2321,34 @@
     "topic": "chains"
   },
   {
+    "date": "2026-12-16",
+    "who": "LayerZero",
+    "what": "“The Last Blockchain Architecture in a Post-Quantum World”: LayerZero says Zero's {{guardian|Guardians}} sign with {{ml-dsa}}, and names four network upgrades to make Zero post-quantum end to end by 5 Feb 2027, the first “Gingerbread on December 18” [[BR-0315]]. Whether Gingerbread activated on 18 Dec was not confirmed by any source found (searched 2026-12-22). The {{dvn}} quorum that authorises a bridged transfer is not covered [[BR-0150]].",
+    "refs": [
+      "BR-0315",
+      "BR-0150"
+    ],
+    "categories": [
+      "bridges"
+    ],
+    "topic": "companies"
+  },
+  {
+    "date": "2026-12-16",
+    "who": "TON",
+    "what": "TEP-911, post-quantum backup commitments for TON wallets, became active: a wallet derives {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} reserve keys from its existing mnemonic and records their public-key hashes on-chain [[CH-0990]] [[CH-0989]]. A spend is still signed with Ed25519, and the standard does not define a recovery protocol, guarantee recovery or prescribe the schemes a future recovery would use [[CH-0989]]. This met the “within two weeks” TON Core gave on 5 Dec [[TL-0035]].",
+    "refs": [
+      "CH-0990",
+      "CH-0989",
+      "TL-0035"
+    ],
+    "categories": [
+      "chains",
+      "software-wallets"
+    ],
+    "topic": "chains"
+  },
+  {
     "date": "2026-12-17",
     "who": "Anza (Solana)",
     "what": "Anza said its timeline for post-quantum transaction signing on mainnet moves from March to Feb 2027: 8,192-byte transactions ([[std:simd-0742]]) in Jan, then 12 kB transactions, post-quantum signatures starting with {{ml-dsa|ML-DSA-44}}, and post-quantum finality and consensus safety in Feb [[CH-0916]]. [[std:simd-0742]] is still marked Draft, with no feature key assigned.",
@@ -2348,6 +2388,18 @@
     "topic": "chains"
   },
   {
+    "date": "2026-12-17",
+    "who": "Linea",
+    "what": "PQAI 2027 roadmap: Linea Mainnet's final proof is targeted to move to {{bls|BLS12-381}} in February 2027, a classical stopgap, after audit, testnet and governance, with a RISC-V prover; the hash-based step has no agreed date [[RP-0054]].",
+    "refs": [
+      "RP-0054"
+    ],
+    "categories": [
+      "rollup-proofs"
+    ],
+    "topic": "chains"
+  },
+  {
     "date": "2026-12-19",
     "who": "Canton Network",
     "what": "The Global Synchronizer MainNet took the extraordinary logical synchronizer upgrade that Splice 0.10.6 prepares, turning {{ml-dsa|ML-DSA-65}} signing on for node, wallet and party signing keys; the Super Validator operations calendar carried it at 19 Dec 2026 09:00 with the status Confirmed [[NL-0029]]. Canton Network said the next day that post-quantum signing had reached its 19 Dec MainNet date [[NL-0030]]. Supporting the scheme is what the upgrade requires of a node; signing with it is a separate choice [[NL-0031]].",
@@ -2368,6 +2420,21 @@
     "refs": [
       "CH-1035",
       "CH-1032"
+    ],
+    "categories": [
+      "chains"
+    ],
+    "topic": "chains"
+  },
+  {
+    "date": "2026-12-21",
+    "who": "BNB Chain",
+    "what": "The Hooke hard fork activated on the Chapel testnet at 06:30 UTC, adding the BEP-736 {{ml-dsa|ML-DSA-65}} (0x71) and {{slh-dsa|SLH-DSA-SHA2-128s}} (0x72) verification {{precompile|precompiles}} for {{smart-account|smart accounts}} [[CH-1025]] [[CH-1026]]. Read the same day by eth_call, 0x71 and 0x72 answer on Chapel and return empty on mainnet, where this release does not schedule the fork; BNB Chain targets mainnet mid to late Jan 2027 [[CH-1027]] [[CH-0911]].",
+    "refs": [
+      "CH-1025",
+      "CH-1026",
+      "CH-1027",
+      "CH-0911"
     ],
     "categories": [
       "chains"
