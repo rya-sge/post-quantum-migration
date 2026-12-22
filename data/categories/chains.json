@@ -61,7 +61,7 @@
       "params": "ML-DSA-65",
       "milestone": {
         "text": "Q1 2027: hybrid consensus with post-quantum checkpoints (nearcore 2.16, expected early February); March 2027: enforced (2.18) [[CH-0115]]",
-        "date": "2027-02",
+        "date": "2027-03",
         "refs": [
           "CH-0115"
         ]

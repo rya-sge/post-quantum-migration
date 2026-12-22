@@ -42,9 +42,11 @@ def _index_page(site: Site) -> str:
         "their security rests on, then the classical schemes they replace. Each page gives the standard, the sizes, "
         "what a quantum computer does to the scheme, and which projects use it, taken from the status data.</p>",
         prose(
-            "NIST's nine additional signature candidates (round 3, about two years of analysis) are on the timeline "
-            "[[TL-0107]]; no project on this site uses one. What the agencies tell organisations to use is on the "
-            "guidance page.",
+            "NIST's additional signature candidates (round 3, about two years of analysis) are on the timeline: nine "
+            "advanced in May 2026 [[TL-0107]], and eight remain since the HAWK team withdrew in July [[TL-0214]]. No "
+            "project on this site runs one in production; the XRP Ledger was reported on 9 December 2026 to have "
+            "tested UOV, one of the eight, on its experimental AlphaNet [[TL-0094]]. What the agencies tell "
+            "organisations to use is on the guidance page.",
             site,
             ctx,
         ),
@@ -413,8 +415,11 @@ def signature_ratio(signature: object) -> str:
 
 
 def _power_of_two(value: int) -> str:
+    """A power of two as `2^n`, not as a `<sup>` element: a superscript does not survive text extraction, so a screen
+    reader, a search engine and a copy-paste all read "2<sup>10</sup>" as "210" — a factor of five the wrong way. The
+    caret is this page's own notation for a power of two in prose ("at most 2^40 signatures per public key")."""
     exponent = value.bit_length() - 1
-    return f"2<sup>{exponent}</sup>" if value == 1 << exponent else f"{value:,}"
+    return f"2^{exponent}" if value == 1 << exponent else f"{value:,}"
 
 
 def stateful_text(row: dict) -> str:
