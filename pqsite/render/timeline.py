@@ -329,7 +329,8 @@ def dates_to_watch_band_block(items: list[DateToWatch], site: Site, ctx: PageCon
         f"<p>Of those, the blockchain dates whose period ends {window} of that same build "
         f"day, soonest first, at most {BAND_MOST} of them. "
         "Each says how far off it is, which the list further down does not."
-        + (f" No blockchain date falls within {BAND_WITHIN_DAYS} days of this build, so the window is the wider one."
+        + (f" No blockchain date in this list falls within {BAND_WITHIN_DAYS} days of this build, so the window is "
+           "the wider one."
            if title == BAND_WIDER_TITLE else "")
         + "</p>\n"
         f'<ol class="watch-band">\n{cards}\n</ol>'
