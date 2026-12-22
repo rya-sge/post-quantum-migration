@@ -35,6 +35,7 @@ Each entry says who decided:
   - [D222 — A page dated by the build says so, instead of promising dates that are still ahead (2026-12-18)](#d222--a-page-dated-by-the-build-says-so-instead-of-promising-dates-that-are-still-ahead-2026-12-18)
   - [D236 — "Within 30 days": the imminent few are highlighted, and each says how far off it is (2026-12-18)](#d236--within-30-days-the-imminent-few-are-highlighted-and-each-says-how-far-off-it-is-2026-12-18)
   - [D306 — Germany's BSI gets a Guidance row, built only from BSI's own documents (2026-12-22)](#d306--germanys-bsi-gets-a-guidance-row-built-only-from-bsis-own-documents-2026-12-22)
+  - [D322 — The cross-category gaps gain the EIP-7932 and EIP-8052 algorithm-type conflict (2026-12-22)](#d322--the-cross-category-gaps-gain-the-eip-7932-and-eip-8052-algorithm-type-conflict-2026-12-22)
 - [Levels and criteria](#levels-and-criteria)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
@@ -144,6 +145,8 @@ Each entry says who decided:
   - [D311 — USDC's contract is cited at a pinned commit, because Sourcify has no copy and Blockscout's is a stub (2026-12-22)](#d311--usdcs-contract-is-cited-at-a-pinned-commit-because-sourcify-has-no-copy-and-blockscouts-is-a-stub-2026-12-22)
   - [D312 — Findings of the stablecoins review left out, and why (2026-12-22)](#d312--findings-of-the-stablecoins-review-left-out-and-why-2026-12-22)
   - [D317 — A competing tracker is cited for its own author's plans, never for its assessments (2026-12-22)](#d317--a-competing-tracker-is-cited-for-its-own-authors-plans-never-for-its-assessments-2026-12-22)
+  - [D320 — A standard's own author line is published text, so a reference may name it (2026-12-22)](#d320--a-standards-own-author-line-is-published-text-so-a-reference-may-name-it-2026-12-22)
+  - [D323 — No leanSPHINCS figure is taken from ERC-8373's profile extension (2026-12-22)](#d323--no-leansphincs-figure-is-taken-from-erc-8373s-profile-extension-2026-12-22)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -220,6 +223,8 @@ Each entry says who decided:
   - [D281 — Every row with a published path answers the old-keys question (2026-12-21)](#d281--every-row-with-a-published-path-answers-the-old-keys-question-2026-12-21)
   - [D310 — Who can upgrade a smart account is prose in its row, not a column or a layer (2026-12-22)](#d310--who-can-upgrade-a-smart-account-is-prose-in-its-row-not-a-column-or-a-layer-2026-12-22)
   - [D316 — Vector at Testing and Squads at Planned, and Smart-contract wallets is their home (2026-12-22)](#d316--vector-at-testing-and-squads-at-planned-and-smart-contract-wallets-is-their-home-2026-12-22)
+  - [D318 — The Arc post-quantum account has one row, on Custody, and other pages link to it (2026-12-22)](#d318--the-arc-post-quantum-account-has-one-row-on-custody-and-other-pages-link-to-it-2026-12-22)
+  - [D319 — On Stablecoin issuers the Arc pilot is a page-level pointer, not a Circle detail (2026-12-22)](#d319--on-stablecoin-issuers-the-arc-pilot-is-a-page-level-pointer-not-a-circle-detail-2026-12-22)
   - [D313 — Stablecoin issuers shows "Signatures today" from one sourced row (2026-12-22)](#d313--stablecoin-issuers-shows-signatures-today-from-one-sourced-row-2026-12-22)
   - [D314 — The Paxos row names the four tokens its own text names (2026-12-22)](#d314--the-paxos-row-names-the-four-tokens-its-own-text-names-2026-12-22)
   - [D315 — A USDC permit that cannot expire is a gap; an EIP-3009 authorisation is guidance (2026-12-22)](#d315--a-usdc-permit-that-cannot-expire-is-a-gap-an-eip-3009-authorisation-is-guidance-2026-12-22)
@@ -283,6 +288,7 @@ Each entry says who decided:
   - [D286 — A "details" link appears only where there is something to read (2026-12-21)](#d286--a-details-link-appears-only-where-there-is-something-to-read-2026-12-21)
   - [D290 — The imminent-dates band widens to three months rather than vanishing (2026-12-22)](#d290--the-imminent-dates-band-widens-to-three-months-rather-than-vanishing-2026-12-22)
   - [D304 — A power of two is written 2^n, not as a superscript (2026-12-22)](#d304--a-power-of-two-is-written-2n-not-as-a-superscript-2026-12-22)
+  - [D321 — A busy month of the Timeline is grouped by day, not by topic, and this is not a calendar (2026-12-22)](#d321--a-busy-month-of-the-timeline-is-grouped-by-day-not-by-topic-and-this-is-not-a-calendar-2026-12-22)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -523,6 +529,19 @@ Each entry says who decided:
 - **What this decision does not add:** no row for Canada, Australia, the Netherlands, Japan, South Korea, the EU financial supervisors, or Germany's own financial supervisor BaFin. Each stays an open scope question for the maintainer, and BaFin is the best-evidenced of them.
 - **Alternatives considered:** the row as the review proposed it, from its secondary sources, rejected because the page would then attribute to BSI figures that no BSI document had been read for ([D284](#d284--the-bn254-warning-states-a-conclusion-and-no-argument-2026-12-21)); and leaving Germany out until TR-02102-1 is stored locally, rejected once BSI answered directly, since the documents could be read and cited the same day.
 - **Decided by:** the maintainer approved adding BSI. The sourcing discipline, the placement and the wording are assistant defaults under the run's brief, which required the row to be built from BSI's own publications or not at all.
+
+### D322 — The cross-category gaps gain the EIP-7932 and EIP-8052 algorithm-type conflict (2026-12-22)
+
+- **Decision:** `data/gaps.json` gains an eighteenth gap: EIP-7932 requires a signature algorithm type below 127 and reserves `0x7F`, while EIP-8052 gives Falcon-512 the types `0xFA` and `0xFB` and claims compliance with EIP-7932 without addressing that limit. It is cited from each proposal's own text, at a pinned commit, and never from the ERC that pointed at it.
+- **Why:** a numbering conflict between two Ethereum proposals is unfinished business on the way to post-quantum signatures, which is what the Gaps page is for. It is also checkable from primary text alone, so it does not depend on anyone's summary of it ([D284](#d284--the-bn254-warning-states-a-conclusion-and-no-argument-2026-12-21)).
+- **The clause reports the conflict and not its outcome.** Drafts conflict and get reconciled; which side moves is the editors' to decide, and the clause says so. It is also worded so that it cannot be read as a claim that a standard clients implement is broken — neither proposal is final, and neither is implemented on mainnet.
+- **It carries the date it was checked and the version it read.** Both pages were read live on 22 December 2026, and neither `eips.ethereum.org` page shows a last-changed date — only "Created", in 2025. So each reference pins the repository commit instead: EIP-7932 at `96d53ec2` (4 June 2026) and EIP-8052 at `87b06609` (18 February 2026). A bare rendered-page URL would have been a citation to a moving target ([D195](#d195--every-github-reference-names-a-commit-whatever-its-kind-2026-12-17), [D259](#d259--a-source-with-no-publication-date-of-its-own-says-undated-2026-12-19)).
+- **The clause also carries the half that was resolved, in one sentence**, because it is the more useful fact: EIP-8051 moved ML-DSA-65 and ML-DSA-87 to `0x12` and `0x13` on 10 December 2026 (`bdec619a`), below the limit and taken from each scheme's NIST object identifier, and no longer defines ML-DSA-44. A clause reporting only an unresolved conflict would hide the process working.
+- **Why it is not cited to ERC-8543, which is where it was found.** That draft's algorithm-type table still blames EIP-8051 for `0xD1` and ML-DSA-44. It was accurate when the ERC was created on 5 December 2026 and went stale five days later, and its own update of 17 December did not catch it. Citing it would have imported a stale claim behind a current-looking citation — the same trap found the same day in ERC-8373's leanSPHINCS profile ([D323](#d323--no-leansphincs-figure-is-taken-from-erc-8373s-profile-extension-2026-12-22)).
+- **The conflict is not fresh churn, which is part of why it is worth publishing.** EIP-8052 has not changed since 18 February 2026 and EIP-7932 not since 4 June 2026, so the disagreement has stood for months rather than being a drafting state of the week.
+- **What this decision does not add:** EIP-8052's internal disagreement about its own signature size, and its precompile addresses being "TBD by ACD". One clause carries one claim, and the size inconsistency is assessed separately.
+- **Alternatives considered:** leaving it out, on the ground that an unsettled number between two drafts is normal drafting, rejected because the Gaps page exists for exactly that kind of unfinished business; waiting for the editors, rejected because the clause is dated and makes no prediction; and adding a scheduled re-check, which the maintainer declined.
+- **Decided by:** the maintainer, on a seat's recommendation, after the conflict was found while reading six post-quantum ERC pull requests. The scope of the clause — the surviving half only, no ML-DSA-44, no ERC-8543 — is the orchestrator's, confirmed before it was written.
 
 ## Levels and criteria
 
@@ -2036,6 +2055,82 @@ timeline — but the tracker objection it led to is the real one and survives.
 **Decided by:** an assistant default in an assessment of the Smart-contract wallets review, applied by a
 seat.
 
+### D320 — A standard's own author line is published text, so a reference may name it (2026-12-22)
+
+**Decision:** a reference to an EIP or ERC may name the proposal's authors in `publisher`, in the form
+`Ethereum (<author>)`. The site's rule against naming a private individual does not reach a document's own
+published byline. Nothing changes: `CH-0231` and `CH-0232` keep "Ethereum (Manu Nalepa)", and the other
+nine draft references keep their author names.
+
+**Why:** the rule protects people who did not publish under their name, not an authorship credit the author
+placed in the document to be cited. An ERC's `author:` front matter is part of the standard's text, served
+at `ercs.ethereum.org`, and it is what tells one draft from another and leads to the Ethereum Magicians
+thread.
+
+**Scale, which is what settled it.** Of 1,914 references, **40 name an identifiable individual** in
+`publisher` — 36 as a parenthetical after an organisation, 4 as a bare personal name (`AL-0094`, `TE-0011`,
+`TL-0015`, `TL-0086`) — and three more name the pseudonym "conduition". **At least 12 titles** name
+individuals, almost all academic author lists. Reading the rule to cover bylines would strike about fifty
+references, including every paper citation, not fix two.
+
+**The convention is settled and consistent, which is why this is a question and not an oversight.** Eleven
+references use `Ethereum (<author>)` for post-quantum **draft** EIPs and ERCs, where the author
+distinguishes one draft from another: `CH-0138`, `CH-0142`, `CH-0143`, `CH-0144`, `CH-0230`, `CH-0231`,
+`CH-0232`, `CH-1008`, `CH-1048`, `SK-0101`, `TL-0066`. Twelve use `Ethereum Improvement Proposals` for
+established EIPs cited without an author, among them `AL-0029`, `AL-0090`, `TE-0013`, `TL-0090`, `TL-0092`
+and `TL-0100`. `data/standards.json` is separate again and names no one, giving every ERC `"body":
+"Ethereum"`.
+
+**If this is ever reversed, the substitute is `Ethereum Improvement Proposals`, not `Ethereum
+Foundation`.** The Foundation does not publish ERCs; the editors do, under the `ethereum/ERCs` repository,
+and the site already uses "Ethereum Foundation" for genuine Foundation output such as `CH-0141` and
+`TL-0087`. Reusing it for a proposal would blur a distinction the data currently keeps. A reversal would
+also have to apply to all eleven references, not to the one that prompted the question.
+
+**Alternatives considered:** replacing the names with "Ethereum Improvement Proposals", which is accurate
+and already in use, and was rejected because the rule does not require it; and "Ethereum Foundation",
+rejected as wrong for the reason above.
+
+**Decided by:** the maintainer, on a seat's recommendation, after a seat flagged `CH-0231` as a possible
+breach of the rule and the count showed an established convention rather than a lapse. The remaining
+inconsistency is one of style, not privacy: the parenthetical varies between full names (`CH-0231`),
+surnames (`CH-0138`) and surnames with "et al." (`CH-0143`). No convention was imposed on that.
+
+### D323 — No leanSPHINCS figure is taken from ERC-8373's profile extension (2026-12-22)
+
+**Decision:** the site takes no parameter, key size, signature size or gas figure from the `lean_sphincs.v1`
+profile extension proposed for ERC-8373. The site's leanSPHINCS figures keep coming from the leanSPHINCS
+repositories and from the verifiers that vendor them, each pinned at its own commit.
+
+**Why:** the profile pins 16-byte hash values — a 32-byte key laid out `PK.seed ‖ PK.root`, 16 bytes each —
+with a signature its own text calls provisional at about 7.7 KB, and its registry row's status is "tracking
+a draft". That is the generation before `ethereum/lean-sphincs` moved to 20-byte hashes on 14 December 2026,
+and its signature size matches neither figure this site holds. Taking a figure from it would put a
+superseded hash size behind a citation to a document created in August and still being amended.
+
+**What the site holds instead, and why both entries are right.** The current set is 159 bits at 20-byte hash
+values with a 6,772-byte signature, from Safe's vendored verifier at commit `28e8f927` (`SA-0021`). The
+earlier set, a 36-byte public key and a 5,646-byte signature at 21,200 gas, is EIP-8141's protocol verifier
+as of 11 December 2026 (`CH-0143`, `CH-0160`, `PL-0004`). "Superseded" belongs to the leanSPHINCS
+*repository* parameters, not to EIP-8141's verifier, and the two entries are not in conflict.
+
+**That distinction was checked, not assumed.** A draft ERC's own devnet runs of 15 and 16 December 2026
+measured the EIP-8141 leanSPHINCS proof frame at 5,746 octets for 21,300 gas, which is this site's
+5,646-byte signature plus a 36-byte key plus frame overhead, at this site's 21,200 gas price. So the
+EIP-8141 figures were corroborated a day after the repository change rather than left stale by it.
+
+**The general rule this confirms:** a leanSPHINCS figure on this site always names its source and commit,
+because there is no single answer to "how large is a leanSPHINCS signature". Three sizes were in circulation
+on the day this was written, and only the pin tells them apart.
+
+**Alternatives considered:** citing the profile as a third, separately dated parameter set, so the site shows
+that the question has no single answer; it was judged better as prose on the algorithms side than as a
+figure, and was not written. Rejected outright: using it as a current figure.
+
+**Decided by:** an assistant recommendation in an assessment of six post-quantum ERC pull requests, accepted
+by the run's orchestrator. D61 governs the wider point — a draft proposal one author is still amending is
+not work the project has taken up.
+
 ## Data and categories
 
 
@@ -2908,6 +3003,61 @@ authority and roadmap is a row.
 standing approval of the two rows.
 
 
+### D318 — The Arc post-quantum account has one row, on Custody, and other pages link to it (2026-12-22)
+
+**Decision:** the SLH-DSA smart account used in the Taurus and Swissquote pilot on Arc stays a single row
+on Custody. Smart-contract wallets carries a one-sentence `see_also` pointing at it and no row of its own,
+and the same holds for any other page the pilot touches.
+
+**Why:** the review asked for it as a row here on the grounds that the site shows it only on the home
+page. That premise is wrong — it is already a full row on Custody, with three references, plus a timeline
+entry and the Arc chain row — and the reason to leave it there is stronger than the reason to move it. The
+account is a custody product executed for one named bank, not a wallet a reader can obtain, so it does not
+meet the usability test this site applies to a Live or Testing wallet. Two pages carrying one pilot as
+independent rows is how they drift apart.
+
+**What is not lost.** The upgrade-key observation the review wanted surfaced is already written in the
+custody row's own reference: a single administrator address without contract code can replace the
+account's code at any time, without delay. The `see_also` sentence says that much and sends the reader to
+the row that holds the evidence.
+
+**Alternatives considered:** a row here as well, rejected as above; no mention at all, rejected because a
+reader of this page looking for post-quantum smart accounts on mainnet should be told one exists and
+where.
+
+**Decided by:** an assistant default in an assessment of the page review, applied by a seat. The
+stablecoins seat was told the same, since the pilot reaches that page too.
+
+
+### D319 — On Stablecoin issuers the Arc pilot is a page-level pointer, not a Circle detail (2026-12-22)
+
+**Decision:** Stablecoin issuers carries the Taurus and Swissquote pilot as a one-sentence page-level
+`see_also` to the Custody row, under [D318](#d318--the-arc-post-quantum-account-has-one-row-on-custody-and-other-pages-link-to-it-2026-12-22).
+The detail that had been added to the Circle row is removed. The sentence keeps the two things this page
+needs: that someone other than Circle has used Arc's verifier on mainnet, and that the pilot authorised an
+account's own operations rather than USDC token logic.
+
+**Why:** the detail restated the Custody row's `chain-support` cell almost item for item — the same two
+dates, the same ERC-4337 account, the same parameter set, the same verifier, the same two references — and
+that is what [D45](#d45--coinbase-in-both-categories-2026-12-11) forbids and how two pages drift apart.
+The custody cell is also the better place for it: it is graded against a custodian's keys, which is what
+the pilot is evidence about.
+
+**Status:** this supersedes the instruction in the page review's assessment, which called for a detail with
+refs and rejected a `see_also` on the ground that Taurus is not Circle. That objection holds for a *row*
+`see_also`, which names the same organisation on another page; it does not hold for the category's own
+`see_also`, which exists precisely to point at a row another page owns. Circle's row keeps its row-level
+`see_also` to the CCTP row on Cross-chain bridges, which is the same-organisation case.
+
+**Alternatives considered:** keeping a shortened detail, rejected because any wording long enough to tell
+the reader what the pilot was restates the custody cell; saying nothing, rejected for D318's reason, that a
+reader of this page should be told post-quantum authorisation exists on Arc mainnet and where the evidence
+is. The upgrade-authority limit is not restated either: it is in the custody row's own reference, and the
+sentence says that much.
+
+**Decided by:** the smart-wallets seat raised D318 and told this seat; applied here by the stablecoins seat
+after reading the custody row's cell text, which the first pass had not read.
+
 ### D313 — Stablecoin issuers shows "Signatures today" from one sourced row (2026-12-22)
 
 **Decision:** the Circle row's `today` is `["ecdsa-secp256k1"]`, which makes the "Signatures today"
@@ -3663,6 +3813,83 @@ copy-paste wrong.
 
 **Decided by:** an assistant default on a seat's reading of a review finding
 (O74 algorithms review, §2 #4). Not yet accepted by the maintainer.
+
+
+### D321 — A busy month of the Timeline is grouped by day, not by topic, and this is not a calendar (2026-12-22)
+
+**Decision:** a month with more than `SPLIT_ABOVE` events on the Timeline is
+grouped by day: one `<h4 id="m-YYYY-MM-dDD">` per day with entries, newest
+first, under a line saying how much the month holds, a day index linking each
+day with its count, and a `<details>` fold giving the same entries by topic.
+
+This replaces the topic split of pq-readability-nav#D16, which gave a busy month
+one `<h4>` and list per topic. The month anchor `m-YYYY-MM` and `event_anchor()`
+are unchanged, so the Search page's links are untouched.
+
+**Why the topic split had to go:** December 2026 holds 76 of the timeline's 191
+fully-dated entries, and the split put them in four topic lists. The page
+therefore had no date-ordered way into the month a reader most wants, and no way
+at all to ask what happened on a given day. The day index is that way in, and it
+is drawn only in months long enough to need it.
+
+**The topic axis survives as an index, not as a second copy.** The fold's summary
+carries each topic's count, which is all the old jump line gave, and inside it
+each topic lists the days it falls on as links to the same day groups. No entry
+text is repeated.
+
+**Why this is not a calendar, which is the question that prompted it.** A
+calendar at month resolution would restate a chart the page already draws: the
+events-per-month chart (#D20) runs from January 2025 to the newest month with
+the zero months included. The only resolution the page lacked is the day inside
+a month, so that is the only thing added. A uniform ten-year calendar would also
+be 120 grids, 83 of them empty.
+
+**And a heat calendar was refused on a second ground.** The gradient from one
+entry a year in 2016–2019 to 76 in one month is partly the field moving and
+partly what a tracker records about the present against the past, and nothing in
+the data separates the two. A drawn gradient would make that the loudest claim
+on the page while giving a reader no way to discount it.
+
+**An entry the build cannot place fails the build.** `day_group_key` raises on
+any date that is neither a day nor a month, so the month's lists and its own
+counts cannot disagree by one. None of the sixteen month-only entries falls in a
+busy month today, so the "no day given" group is exercised by a fixture in
+`tests/test_timeline_days_74.py` and nowhere else; without it the path would
+ship having never been drawn.
+
+**A month still running says so.** The count line of the month the page was built
+in adds that the month was not over on the build day, because such a month
+empties out towards its end for a reason that is not "nothing happened"
+([D222](#d222--a-page-dated-by-the-build-says-so-instead-of-promising-dates-that-are-still-ahead-2026-12-18)).
+No wording speaks of the reader's own today.
+
+**The day index is a list and not one line of prose,** because its items are
+parallel and a month of 31 days would run past the 80 words a paragraph of this
+site keeps to. Rendering it as one wrapped line is a CSS change that was not
+made here.
+
+**What was deliberately left out:** the drawn seven-column grid, its CSS and its
+media query. The maintainer refused them for now, and refusing them costs
+nothing: the navigation is in the text, so there was never anything only the
+picture could reach. The grid would also have needed a third cell state, for the
+days of a running month that have not happened.
+
+**Alternatives considered:** keeping the topic split and linking each day cell to
+that day's first entry, which lands a reader on one of twelve with the other
+eleven scattered across three lists; a grid for every month with entries, which
+spends 35 cells on October 2026's two; a recent window of twelve months, where
+seven hold six entries or fewer; naming December 2026 in the code, which stops
+being true; and a separate page, which would add a sitemap URL and a third place
+for the same dates to drift.
+
+**Decided by:** the maintainer chose the day index without the grid, and the
+topic cross-index, from a seat's proposal of 22 December 2026. The threshold,
+the wording, the raise and the fixture are assistant defaults under that choice.
+
+**Status:** supersedes pq-readability-nav#D16 in part — that log is not in this
+repository, so the supersession is recorded here. The threshold #D16 set is
+kept and still decides which months are busy; only the grouping inside such a
+month changes.
 
 
 ## Privacy and security of the site

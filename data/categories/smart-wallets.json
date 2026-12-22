@@ -8,8 +8,8 @@
     "The contract decides which signatures it accepts: through a module, a signer contract ([[std:erc-1271]]) or an [[std:erc-4337]] account, it can verify a post-quantum signature on-chain before the chain itself adds one [[SA-0001]] [[SA-0003]].",
     "Ordinary accounts can move to such contracts without changing address: OP Stack chains plan to have accounts delegate, through [[std:eip-7702]], to smart accounts that verify post-quantum signatures instead of {{ecdsa}} [[SA-0002]].",
     "The cost is gas, and it depends on the scheme: without a {{precompile}}, a hybrid classical-plus-post-quantum verification in the EVM takes millions of gas, 1.7M to 8.4M for the four schemes the Kohaku account measured, each figure an {{ecdsa|ECDSA}} verification plus a post-quantum one [[SA-0004]].",
-    "Hash-based verification is cheaper: Safe measured a transaction verifying one leanSPHINCS signature at about 250k gas, including about 5.6 KB of calldata [[SA-0014]]. That was the earlier parameter set; the vendored verifier now checks a 6,772-byte signature at 20-byte hash values, so the calldata is larger and Safe has published no figure for it [[SA-0021]].",
-    "The chain still matters: a bundler or relayer that submits the transaction signs it classically, and the chain's {{consensus|consensus}} stays classical until the chain itself migrates."
+    "Hash-based verification is cheaper, but the only figure Safe has published is for a parameter set its own code has since left behind: a transaction verifying one leanSPHINCS signature at about 250k gas, including about 5.6 KB of calldata, which is the 5,646-byte signature of the earlier set [[SA-0014]]. The vendored verifier now checks a 6,772-byte signature at 20-byte hash values, so the calldata is larger; no measurement of the current parameters was found (searched 2026-12-22) [[SA-0021]].",
+    "The chain still matters: a bundler or relayer that submits the transaction signs it classically, and the chain's {{consensus|consensus}} stays classical until the chain itself migrates. That key censors rather than spends; [[std:simd-0759]] puts it as \"such attacks cannot steal a post-quantum wallet's assets, but can prevent its owner from accessing them\" [[SA-0034]]."
   ],
   "as_of": "2026-12-22",
   "layers": [
@@ -668,32 +668,40 @@
     }
   ],
   "see_also": {
-    "text": "Solana's own account and consensus plans, and the proposal that would let a post-quantum signer pay its own fees, are on the Blockchains page:",
+    "text": "Two things this page points at rather than repeating. Solana's own account and consensus plans, and the proposal that would let a post-quantum signer pay its own fees, are on the Blockchains page. The post-quantum smart account used in the Taurus and Swissquote pilot on Arc, whose spending is post-quantum while its upgrade authority is a classical key, is a row on the Custody page:",
     "links": [
       {
         "category": "chains",
         "entry": "solana"
+      },
+      {
+        "category": "custody",
+        "entry": "taurus"
       }
     ]
   },
   "gaps": [
     {
-      "text": "Safe has named its scheme but not shipped it: a leanSPHINCS verifier and an [[std:erc-1271]] signer are merged and the version is bumped to 1.6.0, while the latest release remains v1.5.0 and the 1.6.0 target is H1 2027 [[SA-0014]] [[SA-0015]] [[SA-0012]] [[SA-0013]].",
+      "text": "Safe has named its scheme but not shipped it: a leanSPHINCS verifier and an [[std:erc-1271]] signer are merged and the version is bumped to 1.6.0, while the latest release remains v1.5.0 and the 1.6.0 target is H1 2027 [[SA-0014]] [[SA-0015]] [[SA-0012]] [[SA-0013]]. Two others here have named leanSPHINCS without naming a date for it: Ambire's \"early 2027\" is the first batch of the Ice device, not post-quantum signing [[SA-0020]], and Alchemy marks post-quantum validation for smart accounts as in progress with no date at all (searched 2026-12-22) [[SA-0035]].",
       "refs": [
         "SA-0014",
         "SA-0015",
         "SA-0012",
-        "SA-0013"
+        "SA-0013",
+        "SA-0020",
+        "SA-0035"
       ]
     },
     {
-      "text": "Most post-quantum smart accounts found are open-source, experimental and on testnets (Kohaku on Sepolia, OpenZeppelin's Starknet accounts) [[SA-0004]] [[SA-0005]]. Crossmint is the exception, with post-quantum signers on Stellar mainnet [[SA-0017]]. Safe and Ambire have published dates too, H1 2027 and early 2027, both for software not yet released (searched 2026-12-21) [[SA-0012]] [[SA-0020]].",
+      "text": "Post-quantum smart accounts do exist on mainnet, in three shapes: Crossmint's signers on Stellar, where the wallet keeps its address [[SA-0017]] [[SA-0007]]; Quip's wallet contracts on Ethereum, Base and BNB Chain, which a holder must move funds into [[SA-0025]]; and Blueshift's Vector programs on Solana, most of whose verifiers its own author marks unaudited [[SA-0031]] [[SA-0030]]. The rest of what was found is experimental and on testnets, Kohaku on Sepolia and OpenZeppelin's Starknet accounts (searched 2026-12-22) [[SA-0004]] [[SA-0005]].",
       "refs": [
-        "SA-0004",
-        "SA-0005",
         "SA-0017",
-        "SA-0012",
-        "SA-0020"
+        "SA-0007",
+        "SA-0025",
+        "SA-0031",
+        "SA-0030",
+        "SA-0004",
+        "SA-0005"
       ]
     },
     {
@@ -701,6 +709,33 @@
       "refs": [
         "SA-0004",
         "SA-0014"
+      ]
+    },
+    {
+      "text": "A post-quantum signer behind a classical upgrade key is only partly post-quantum, and this page shows it on three rows. Coinbase's wallet authorises an upgrade with `onlyOwner` and every owner type is classical [[SA-0022]]; Quip's factory is owned by one classical address with no timelock, a key its own roadmap file says is still plaintext on disk [[SA-0028]] [[SA-0029]]; and Vector's programs, verifiers included, share one ordinary Solana account as their upgrade authority [[SA-0031]]. Blueshift states the rule itself: \"an account trusts its verifier and whoever can upgrade it\" [[SA-0030]].",
+      "refs": [
+        "SA-0022",
+        "SA-0028",
+        "SA-0029",
+        "SA-0031",
+        "SA-0030"
+      ]
+    },
+    {
+      "text": "A one-time or stateful key must never sign twice, and most of the protection sits off-chain. Quip's wallets keep a lifetime registry of every key tree they have held, because a re-installed tree would make every leaf it had already consumed valid again, and the signing budget of its [[std:erc-1271]] key cannot be metered on-chain at all [[SA-0027]]. Vector's {{xmss|XMSS}} verifier gives a key 256 signatures, and a transaction that expires unsent still costs it one [[SA-0030]].",
+      "refs": [
+        "SA-0027",
+        "SA-0030"
+      ]
+    },
+    {
+      "text": "The verifier contracts are mostly unaudited, by their own authors' words. ZKNOX's ETHFALCON and ETHDILITHIUM, which the Kohaku account uses, both say \"not audited: DO NOT USE IN PRODUCTION\" [[SA-0036]] [[SA-0037]]; OpenZeppelin's Starknet accounts are marked \"experimental and unaudited\" [[SA-0005]]; and Vector marks five of its seven verifiers unaudited, Falcon-512, XMSS and MAYO-2 among them [[SA-0030]]. Quip is this page's exception, audited by Oak Security on 24 Sep 2026 (searched 2026-12-22) [[SA-0026]].",
+      "refs": [
+        "SA-0036",
+        "SA-0037",
+        "SA-0005",
+        "SA-0030",
+        "SA-0026"
       ]
     }
   ],
@@ -710,6 +745,27 @@
       "refs": [
         "SA-0003",
         "SA-0002"
+      ]
+    },
+    {
+      "text": "Ask who can upgrade your smart account, and with what key, not only how it signs. On three rows here the signature is post-quantum, or will be, while the key that can replace the account's logic is classical [[SA-0022]] [[SA-0028]] [[SA-0031]].",
+      "refs": [
+        "SA-0022",
+        "SA-0028",
+        "SA-0031"
+      ]
+    },
+    {
+      "text": "If your account signs with a one-time or stateful key, never sign twice with it, and keep the count where the signing happens: the contract usually cannot keep it for you [[SA-0027]] [[SA-0030]].",
+      "refs": [
+        "SA-0027",
+        "SA-0030"
+      ]
+    },
+    {
+      "text": "On Solana a post-quantum multisig still needs a classical fee payer until typed transaction signers are active. Forging that key cannot steal the account's assets, but it can stop the owner reaching them [[SA-0034]].",
+      "refs": [
+        "SA-0034"
       ]
     },
     {
