@@ -139,6 +139,11 @@ Each entry says who decided:
   - [D278 — Where a project's documentation and its roadmap disagree about today, the documentation wins (2026-12-21)](#d278--where-a-projects-documentation-and-its-roadmap-disagree-about-today-the-documentation-wins-2026-12-21)
   - [D279 — A project's newsletter is an official roadmap source (2026-12-21)](#d279--a-projects-newsletter-is-an-official-roadmap-source-2026-12-21)
 - [Data and categories](#data-and-categories)
+  - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
+  - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
+  - [D301 — The exposure figures are refreshed at each snapshot, with no time series (2026-12-22)](#d301--the-exposure-figures-are-refreshed-at-each-snapshot-with-no-time-series-2026-12-22)
+  - [D302 — The early-P2PK range stays ours, and an unreproducible figure is not cited (2026-12-22)](#d302--the-early-p2pk-range-stays-ours-and-an-unreproducible-figure-is-not-cited-2026-12-22)
+  - [D303 — No "keys to break" column on the exposed-keys page (2026-12-22)](#d303--no-keys-to-break-column-on-the-exposed-keys-page-2026-12-22)
   - [D298 — The Wrapped assets table asks about both key sets (2026-12-22)](#d298--the-wrapped-assets-table-asks-about-both-key-sets-2026-12-22)
   - [D297 — A "scheduled" node upgrade needs something named, not only a dated aim (2026-12-22)](#d297--a-scheduled-node-upgrade-needs-something-named-not-only-a-dated-aim-2026-12-22)
   - [D293 — A software wallet may carry an upgrade path (2026-12-22)](#d293--a-software-wallet-may-carry-an-upgrade-path-2026-12-22)
@@ -1880,6 +1885,91 @@ canonical statement, refused because it had lapsed without being corrected.
 
 
 
+
+
+### D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)
+
+**Decision:** the Bitcoin exposed-keys page keeps counting addresses. A note on the page names the two
+P2SH addresses that publish the same three public keys, so a reader knows the count is of addresses and
+not of keys. No second figure is added.
+
+**Why:** a seat verified the shared-key claim and found it sharper than the review that raised it. Both
+redeem scripts carry the same three keys in the same order, 2-of-3, and differ only by a four-byte
+constant the script immediately drops. That is one wallet minting distinct addresses from one key set by
+varying a dead tag, so the pattern has no natural bound — only addresses large enough to reach the top
+100 are visible here.
+
+The address count stays because it is reproducible from the chain for every row, and a key-set count is
+not: six of the nine P2SH addresses publish no key in their redeem script at all. A headline figure that
+cannot be derived for every row would cost the page the one property it is built on.
+
+**Alternatives considered:** reporting both figures, which adds a number that cannot be derived
+everywhere and needs its own re-measurement; counting key sets instead, which is closer to the effort a
+quantum attacker faces and is the direction to revisit if the derivation ever becomes complete.
+
+**Status:** decided by the maintainer on the seat's verification.
+
+### D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)
+
+**Decision:** the file stores the 51 unexposed addresses of the top-100 cohort beside the 49 exposed
+ones, in the same shape. A refresh then re-reads all hundred at one tip and moves `as_of` and
+`chain_height` with them.
+
+**Why:** the build enforces that the exposed and not-exposed totals sum, and only the exposed side was
+stored, so refreshing it alone would have shipped headline totals mixing two block heights. A seat hit
+this and correctly refused to move the dates, putting its two re-read figures in sentences carrying their
+own block instead. Storing both sides removes the reason for that restraint, and makes the unexposed set
+checkable — which is where the next spend will come from.
+
+**Alternatives considered:** keeping only the exposed rows, which makes every refresh need a decision
+about the cohort; storing the unexposed addresses without balances, which keeps the totals in step but
+leaves the not-exposed figure unrefreshable.
+
+**Status:** decided by the maintainer; it unblocks [D301](#d301--the-exposure-figures-are-refreshed-at-each-snapshot-with-no-time-series-2026-12-22).
+
+### D301 — The exposure figures are refreshed at each snapshot, with no time series (2026-12-22)
+
+**Decision:** the cohort is re-read when the site's data is refreshed, and the figures are replaced. No
+snapshot is stored and no trend is rendered.
+
+**Why:** the review proposed keeping each measurement and showing exposed balance, inflows and newly
+exposed addresses over time, which is genuinely informative — inflows to already-exposed addresses were
+14,694 BTC in four days. It needs a storage shape and a read-volume decision that the API's unread terms
+do not support yet. A refresh is about a hundred of our own reads; a series is that again at every
+snapshot, kept for ever.
+
+**Status:** decided by the maintainer. Revisit with the terms question, which is what bounds every read
+volume on this page.
+
+### D302 — The early-P2PK range stays ours, and an unreproducible figure is not cited (2026-12-22)
+
+**Decision:** the page keeps its own 1.6–1.9 million BTC range for early P2PK. The tighter figure a
+review derived from a 610-block stratified sample is not written on the page, not even attributed to the
+review as its own measurement.
+
+**Why:** this page's one property is that every figure is our own read at a stated block, citable with
+the chain, the address, the height and the link. Reproducing the sample is roughly 2,500 requests against
+an API whose terms are unread, and carrying a number we cannot reproduce would break that property even
+with an attribution beside it — a reader cannot check it, and the page would stop being what it says it
+is while still looking the same.
+
+**Status:** rejected for now rather than wrong; the review's method is sound and the figure may well be
+better than the range. Decided by the maintainer; a seat had already left the range alone on the same
+reasoning.
+
+### D303 — No "keys to break" column on the exposed-keys page (2026-12-22)
+
+**Decision:** the page does not add a column giving the number of keys an attacker must break per row —
+1 for single-key and Taproot, *m* for an *m*-of-*n* multisig.
+
+**Why:** it ranks attack effort better than balance alone, which is the review's point and a fair one.
+The cost is not small: a new required field on 49 rows, two code tables, about 150 further reads, and one
+row that would stay blank because its spend has never been located. The same information now reaches a
+reader through the shared-key note of [D299](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
+and the per-row descriptions, which already say 3-of-5 or 3-of-15 where that is what the script holds.
+
+**Status:** decided by the maintainer. Reconsider if the counting unit is ever revisited, since the two
+questions are the same one.
 
 ### D298 — The Wrapped assets table asks about both key sets (2026-12-22)
 
