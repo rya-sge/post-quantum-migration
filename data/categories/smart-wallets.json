@@ -8,7 +8,7 @@
     "The contract decides which signatures it accepts: through a module, a signer contract ([[std:erc-1271]]) or an [[std:erc-4337]] account, it can verify a post-quantum signature on-chain before the chain itself adds one [[SA-0001]] [[SA-0003]].",
     "Ordinary accounts can move to such contracts without changing address: OP Stack chains plan to have accounts delegate, through [[std:eip-7702]], to smart accounts that verify post-quantum signatures instead of {{ecdsa}} [[SA-0002]].",
     "The cost is gas, and it depends on the scheme: without a {{precompile}}, verifying one lattice signature in the EVM takes millions of gas, 1.7M to 8.4M for the schemes the Kohaku account measured [[SA-0004]].",
-    "Hash-based verification is cheaper: Safe measures a transaction verifying one leanSPHINCS signature at about 250k gas, including about 5.6 KB of calldata [[SA-0014]].",
+    "Hash-based verification is cheaper: Safe measured a transaction verifying one leanSPHINCS signature at about 250k gas, including about 5.6 KB of calldata [[SA-0014]]. That was the earlier parameter set; the vendored verifier now checks a 6,772-byte signature at 20-byte hash values, so the calldata is larger and Safe has published no figure for it [[SA-0021]].",
     "The chain still matters: a bundler or relayer that submits the transaction signs it classically, and the chain's {{consensus|consensus}} stays classical until the chain itself migrates."
   ],
   "as_of": "2026-12-17",
