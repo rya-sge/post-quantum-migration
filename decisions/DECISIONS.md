@@ -136,6 +136,7 @@ Each entry says who decided:
   - [D278 — Where a project's documentation and its roadmap disagree about today, the documentation wins (2026-12-21)](#d278--where-a-projects-documentation-and-its-roadmap-disagree-about-today-the-documentation-wins-2026-12-21)
   - [D279 — A project's newsletter is an official roadmap source (2026-12-21)](#d279--a-projects-newsletter-is-an-official-roadmap-source-2026-12-21)
 - [Data and categories](#data-and-categories)
+  - [D291 — The Oracles page grades first-party data providers, not messaging layers (2026-12-22)](#d291--the-oracles-page-grades-first-party-data-providers-not-messaging-layers-2026-12-22)
   - [D262 — A node upgrade's version links to the release it names, wherever the project publishes it (2026-12-19)](#d262--a-node-upgrades-version-links-to-the-release-it-names-wherever-the-project-publishes-it-2026-12-19)
   - [D263 — RGB joins Bitcoin layers, and a Bitcoin layer need not be a chain (2026-12-19)](#d263--rgb-joins-bitcoin-layers-and-a-bitcoin-layer-need-not-be-a-chain-2026-12-19)
   - [D261 — CDN and edge becomes a category, with a country column and a customer-action column (2026-12-19)](#d261--cdn-and-edge-becomes-a-category-with-a-country-column-and-a-customer-action-column-2026-12-19)
@@ -1788,6 +1789,37 @@ canonical statement, refused because it had lapsed without being corrected.
 
 
 ## Data and categories
+
+
+### D291 — The Oracles page grades first-party data providers, not messaging layers (2026-12-22)
+
+**Decision:** LayerZero and Wormhole leave the Oracles page. It grades providers that source a fact
+from off the chain and publish it on-chain under their own signing keys; those keys are what the page
+is about. The page's title narrows from "Oracles and cross-chain messaging" to "Oracles", its
+`nav_line` drops "messaging", its intro's first sentence drops "and cross-chain messaging protocols",
+and the two gaps that were only about LayerZero's signatures go with the row.
+
+**Why:** the maintainer asked for the two rows to be checked before removal, and the check went
+against the obvious answer. Both products do serve attested on-chain data to contracts: Wormhole's
+Queries page names "prices, rates, and liquidity" among what it returns and lists oracle networks such
+as Pyth as consumers of it (OR-0030), and LayerZero's lzRead lets contracts "pull external state data
+from other blockchains" (OR-0031). So "they are not oracles" would have been false on the site.
+
+What is true is narrower: neither sources facts from off the chain. They relay what another chain
+already says, attested by the very quorums graded on the Bridges page — Wormhole's Guardians at a 2/3
+quorum, LayerZero's DVN set. An Oracles row for either would restate its Bridges row with the same
+keys, the same scheme and the same migration, and nothing new to read.
+
+**Alternatives considered:** keeping both rows, rewritten to say they are graded on Bridges, which
+leaves two rows restating another page; deleting them silently, which tells a reader who looks for
+Wormhole nothing. The maintainer asked that the page say why they are absent, so the intro now carries
+a scope paragraph naming both, with each product's own documentation cited, so the question is not
+reopened later from the same starting point.
+
+**Status:** this narrows the page the maintainer created; it also resolves a disagreement that predates
+it, between `CATEGORY_TITLES["oracles"]` ("Oracles") in the navigation and the page's own longer title.
+Decided by the maintainer on a seat's finding, after the seat read each product's current documentation
+and LayerZero's V1 interfaces.
 
 ### D262 — A node upgrade's version links to the release it names, wherever the project publishes it (2026-12-19)
 

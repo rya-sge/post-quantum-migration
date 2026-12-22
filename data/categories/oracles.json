@@ -1,12 +1,13 @@
 {
   "id": "oracles",
-  "title": "Oracles and cross-chain messaging",
-  "nav_line": "Oracle and messaging networks, whose quorums sign the data chains accept.",
+  "title": "Oracles",
+  "nav_line": "Oracle networks, whose quorums sign the data chains accept.",
   "intro": [
-    "{{oracle|Oracles}} and cross-chain messaging protocols are signer networks: prices and messages are accepted because a quorum of operators signed them. Today those signatures are elliptic-curve ({{ecdsa}}, {{eddsa|Ed25519}}, {{schnorr|Schnorr}}) or pairing-based ({{bls|BLS}}), all in the scope of the NSA advisory of 2 December 2026 [[OR-0014]].",
+    "{{oracle|Oracles}} are signer networks: prices and messages are accepted because a quorum of operators signed them. Today those signatures are elliptic-curve ({{ecdsa}}, {{eddsa|Ed25519}}, {{schnorr|Schnorr}}) or pairing-based ({{bls|BLS}}), all in the scope of the NSA advisory of 2 December 2026 [[OR-0014]].",
     "An attacker able to forge a quorum could push false prices (liquidations, mispriced collateral) or mint bridged tokens, a risk independent of whether the host chain itself is post-quantum safe.",
     "Even when an oracle migrates, the verifying contract on each destination chain must accept the new signatures, so timelines depend on each chain's gas costs and {{precompile|precompiles}}.",
-    "Several {{bridge|bridges}} and apps also verify {{bn254}}-based proofs, which, the Ethereum Foundation now says, \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-0013]]."
+    "Several {{bridge|bridges}} and apps also verify {{bn254}}-based proofs, which, the Ethereum Foundation now says, \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-0013]].",
+    "Cross-chain messaging layers are not graded here. Both LayerZero and Wormhole do serve attested on-chain data to contracts, and Wormhole's Queries product names \"prices, rates, and liquidity\" among what it returns [[OR-0030]] [[OR-0031]]. Neither sources facts from off the chain and signs them, though, and both are attested by the quorums already graded on Bridges, so their keys and their migration are read there rather than here."
   ],
   "as_of": "2026-12-22",
   "layers": [
@@ -88,86 +89,6 @@
         },
         {
           "text": "Not yet published: the exact algorithms, and which products (data feeds, CCIP, DONs) get them first.",
-          "refs": []
-        }
-      ],
-      "as_of": "2026-12-22"
-    },
-    {
-      "id": "layerzero",
-      "name": "LayerZero",
-      "url": "https://layerzero.network",
-      "channels": {
-        "x": "@LayerZero_Core",
-        "blog": "https://layerzero.network/blog"
-      },
-      "kind": "Configurable verifier networks (DVNs) for messaging; Zero guardians",
-      "layers": {
-        "status": {
-          "level": "research",
-          "text": "LayerZero's post of 16 Dec 2026 says Zero's {{guardian|Guardians}} sign with {{ml-dsa}}, and sets four network upgrades to make Zero post-quantum end to end by 5 Feb 2027 [[OR-0028]]. Its prover already uses lattice-based Akita commitments [[OR-0018]]. The {{dvn}} quorum that accepts an OFT or omnichain message, which is what this page grades, is not covered.",
-          "short": "LayerZero's post: Zero's Guardians sign with {{ml-dsa}}; end to end by 5 Feb 2027; {{dvn}} path not covered.",
-          "refs": [
-            "OR-0028",
-            "OR-0018"
-          ]
-        }
-      },
-      "schemes": [
-        "hash-based-proofs",
-        "ml-dsa"
-      ],
-      "today": [
-        "ecdsa-secp256k1"
-      ],
-      "params": "Today: DVN signatures (classical; ECDSA in LayerZero's reference DVN) for messaging. Zero proving: lattice-based Akita commitments and a hash-based Jolt Pro prototype (LayerZero blog, read 2026-12-10). Guardian signature scheme: ML-DSA, per LayerZero's post of 16 Dec 2026.",
-      "milestone": {
-        "text": "5 Feb 2027: Zero post-quantum end to end, per LayerZero; the DVN path is not covered [[OR-0028]]",
-        "date": "2027-02-05",
-        "refs": [
-          "OR-0028"
-        ]
-      },
-      "details": [
-        {
-          "text": "The hash-based tag reflects LayerZero's post on hash-based proving for the Jolt Pro prover; the post says a hash-based polynomial commitment scheme gives Jolt Pro \"a second path to post-quantum proving\" without naming it, and that Akita, whose development LayerZero led, brought lattice-based commitments to Jolt (read 2026-12-12) [[OR-0018]].",
-          "refs": [
-            "OR-0018"
-          ]
-        },
-        {
-          "text": "Media report (5 Dec 2026): LayerZero accelerated its plan, with Zero and ATLAS end-to-end quantum-resistant by 5 Feb 2027 [[OR-0005]].",
-          "refs": [
-            "OR-0005"
-          ]
-        },
-        {
-          "text": "LayerZero's own post says Zero's state-transition execution is already post-quantum and that its {{guardian|Guardians}} sign with {{ml-dsa}}, with user custody and {{consensus|consensus}} still to be hardened [[OR-0028]]. For that work it names {{ml-dsa|ML-DSA-87}} and {{slh-dsa|SLH-DSA}}, and a hybrid NIST P-521 plus ML-DSA-87 scheme for Zero's consensus [[OR-0028]].",
-          "refs": [
-            "OR-0028"
-          ]
-        },
-        {
-          "text": "LayerZero names four successive network upgrades, the first \"Gingerbread on December 18\", and says the rest will be in place by 5 Feb 2027 [[OR-0028]]. The intermediate dates of 8 Jan and 22 Jan 2027 appear in a media report, not in LayerZero's post [[OR-0006]].",
-          "refs": [
-            "OR-0028",
-            "OR-0006"
-          ]
-        },
-        {
-          "text": "LayerZero's reference {{dvn|DVN}} contract accepts a message only with a quorum of 65-byte {{ecdsa|ECDSA}} signatures, recovered with OpenZeppelin's tryRecover [[BR-0150]].",
-          "refs": [
-            "BR-0150"
-          ]
-        },
-        {
-          "text": "Research: Aerie, aggregating 32,000 post-quantum signatures in under a second (LayerZero Labs, a16z crypto, CMU, Imperial College) [[OR-0007]].",
-          "refs": [
-            "OR-0007"
-          ]
-        },
-        {
-          "text": "Open point: the plan covers Zero and ATLAS; how the classical {{dvn}} signatures securing OFT and omnichain messages migrate is not detailed yet.",
           "refs": []
         }
       ],
@@ -292,53 +213,6 @@
       "as_of": "2026-12-22"
     },
     {
-      "id": "wormhole",
-      "name": "Wormhole (messaging)",
-      "url": "https://wormhole.com",
-      "channels": {
-        "x": "@wormhole",
-        "blog": "https://wormhole.com/blog"
-      },
-      "kind": "13-of-19 Guardian network (ECDSA on secp256k1)",
-      "layers": {
-        "status": {
-          "level": "none",
-          "text": "No published post-quantum plan found (searched 2026-12-22)",
-          "refs": []
-        }
-      },
-      "schemes": [],
-      "today": [
-        "ecdsa-secp256k1"
-      ],
-      "params": "13-of-19 Guardian ECDSA signatures on secp256k1.",
-      "milestone": {
-        "text": "None published",
-        "refs": []
-      },
-      "details": [
-        {
-          "text": "Messages (VAAs) are attested by 13 of 19 {{guardian|Guardians}}; Guardian signatures are {{ecdsa|ECDSA}} [[OR-0011]]. Pyth used Wormhole until its August 2026 move to its own routers.",
-          "refs": [
-            "OR-0011"
-          ]
-        },
-        {
-          "text": "No post-quantum statement found as of 22 Dec 2026, searched across Wormhole's own site and GitHub. The full analysis is on the cross-chain {{bridge|bridges}} page.",
-          "refs": []
-        },
-        {
-          "text": "Wormhole's VAA documentation specifies each Guardian signature as a 65-byte {{ecdsa|ECDSA}} signature over the double keccak256 hash of the VAA body [[OR-0019]]; the Guardian node's AWS KMS signer normalises each signature's s value against the secp256k1 curve order, and its setup guide asks for a KMS key of spec ECC_SECG_P256K1 [[OR-0020]] [[OR-0021]].",
-          "refs": [
-            "OR-0019",
-            "OR-0020",
-            "OR-0021"
-          ]
-        }
-      ],
-      "as_of": "2026-12-22"
-    },
-    {
       "id": "pyth",
       "name": "Pyth",
       "url": "https://www.pyth.network",
@@ -432,10 +306,9 @@
   ],
   "gaps": [
     {
-      "text": "Four of the seven oracle and messaging networks tracked (Chronicle, Wormhole, Pyth, API3) have no published post-quantum plan (searched 2026-12-22). All four still sign with elliptic curves: Chronicle with aggregated {{schnorr|Schnorr}} [[OR-0016]], Wormhole's {{guardian|Guardians}} [[OR-0011]], Pyth's routers with {{ecdsa|ECDSA}} [[OR-0012]] and API3's Airnodes with ECDSA [[OR-0029]].",
+      "text": "Three of the five oracle networks tracked (Chronicle, Pyth, API3) have no published post-quantum plan (searched 2026-12-22). All three still sign with elliptic curves: Chronicle with aggregated {{schnorr|Schnorr}} [[OR-0016]], Pyth's routers with {{ecdsa|ECDSA}} [[OR-0012]] and API3's Airnodes with ECDSA [[OR-0029]].",
       "refs": [
         "OR-0016",
-        "OR-0011",
         "OR-0012",
         "OR-0029"
       ]
@@ -444,19 +317,6 @@
       "text": "Chainlink has not published which algorithms it will use or which products (data feeds, CCIP, DONs) migrate first [[OR-0001]].",
       "refs": [
         "OR-0001"
-      ]
-    },
-    {
-      "text": "LayerZero's post names {{ml-dsa|ML-DSA-87}} for Zero's consensus and {{slh-dsa|SLH-DSA}} beside it, but gives no parameter set for the {{ml-dsa}} signatures its {{guardian|Guardians}} use [[OR-0028]].",
-      "refs": [
-        "OR-0028"
-      ]
-    },
-    {
-      "text": "LayerZero's plan covers Zero and ATLAS; its own post of 16 Dec 2026 publishes no migration path for the classical {{dvn}} signatures securing OFT and omnichain messages [[OR-0028]] [[OR-0005]].",
-      "refs": [
-        "OR-0028",
-        "OR-0005"
       ]
     },
     {

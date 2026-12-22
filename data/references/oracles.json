@@ -1,30 +1,227 @@
 [
-  {"id": "OR-0001", "title": "Chainlink's Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats", "publisher": "Chainlink", "date": "2026-12-07", "url": "https://chain.link/blog/post-quantum-security", "kind": "official", "accessed": "2026-12-10"},
-  {"id": "OR-0002", "title": "Chainlink upgrades DeFi security to resist future quantum attacks", "publisher": "Cryptowisser", "date": "2026-12-08", "url": "https://www.cryptowisser.com/news/chainlink-upgrades-defi-security-to-resist-future-quantum-attacks/", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "OR-0003", "title": "Chainlink post-quantum approach: hybrid cryptography and CRE quantum-risk tools", "publisher": "PANews", "date": "2026-12-08", "url": "https://panews.io/articles/01a253b4-7583-77af-bd5b-b6eae55465f6", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "OR-0004", "title": "Chainlink (LINK) post-quantum cryptography rollout in 2027", "publisher": "BSC News", "date": "2026-12-08", "url": "https://bsc.news/news/chainlink-link-post-quantum-cryptography-2027", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "OR-0005", "title": "LayerZero accelerates quantum resistance for Zero and ATLAS to 5 Feb 2027", "publisher": "PANews", "date": "2026-12-05", "url": "https://panews.io/articles/01a2453d-5eb3-741c-bc4a-beb48fa99a58", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "OR-0006", "title": "Post-quantum upgrade schedule: LayerZero Zero and ATLAS, 2027", "publisher": "Coin Gabbar", "date": "2026-12-05", "url": "https://www.coingabbar.com/en/post-quantum-upgrade-schedule-layerzero-zero-atlas-2027", "kind": "media", "accessed": "2026-12-09"},
-  {"id": "OR-0007", "title": "LayerZero blog (Aerie: aggregating post-quantum signatures)", "publisher": "LayerZero Labs", "date": "", "url": "https://layerzero.network/blog", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "OR-0008", "title": "Chronicle Protocol on GitHub (Scribe contracts)", "publisher": "Chronicle Protocol", "date": "", "url": "https://github.com/chronicleprotocol", "kind": "code", "accessed": "2026-12-09"},
-  {"id": "OR-0009", "title": "Oracle quantum-exposure review pack (third party)", "publisher": "araupooo (GitHub)", "date": "2026-12", "url": "https://github.com/araupooo/pftl-oracle-quantum-exposure-pack", "kind": "third-party", "accessed": "2026-12-09"},
-  {"id": "OR-0011", "title": "Updates to Wormhole's supported networks", "publisher": "Wormhole", "date": "2026-11-04", "url": "https://wormhole.com/blog/updates-to-wormholes-supported-networks", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "OR-0012", "title": "How Pyth Lazer works", "publisher": "Pyth Network", "date": "", "url": "https://docs.pyth.network/pro/how-lazer-works", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "OR-0013", "title": "BN254 security warning", "publisher": "Ethereum Foundation", "date": "2026-12-06", "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "OR-0014", "title": "NSA advises immediate transition to post-quantum cryptography to protect nation", "publisher": "NSA", "date": "2026-12-02", "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/", "kind": "official", "accessed": "2026-12-09"},
-  {"id": "OR-0015", "title": "Pyth Pro (Lazer) on-chain verifier contracts (lazer/contracts: aptos, cardano, evm, iota, sui)", "publisher": "Pyth Network (pyth-crosschain on GitHub)", "date": "", "url": "https://github.com/pyth-network/pyth-crosschain/tree/de5612d4a7a9f86de1a84308578c204184e8b767/lazer/contracts", "kind": "code", "accessed": "2026-12-13"},
-  {"id": "OR-0016", "title": "Schnorr Signature Scheme Specification (Scribe, docs/Schnorr.md): custom scheme on secp256k1; rogue-key note and proof of possession", "publisher": "Chronicle Protocol (GitHub)", "date": "", "url": "https://github.com/chronicleprotocol/scribe/blob/8479efff8877292978f9f8f5daee554f8a72ca66/docs/Schnorr.md#L3-L87", "kind": "code", "accessed": "2026-12-13"},
-  {"id": "OR-0017", "title": "Scribe documentation: optimistic-flavored Scribe (docs/Scribe.md)", "publisher": "Chronicle Protocol (GitHub)", "date": "", "url": "https://github.com/chronicleprotocol/scribe/blob/8479efff8877292978f9f8f5daee554f8a72ca66/docs/Scribe.md#L80-L86", "kind": "code", "accessed": "2026-12-13"},
-  {"id": "OR-0018", "title": "Hash-based proving for Jolt Pro", "publisher": "LayerZero Labs", "date": "2026-11-29", "url": "https://layerzero.network/blog/hash-based-proving-jolt-pro", "kind": "official", "accessed": "2026-12-12"},
-  {"id": "OR-0019", "title": "VAAs", "publisher": "Wormhole documentation", "date": "", "url": "https://wormhole.com/docs/protocol/infrastructure/vaas/", "kind": "official", "accessed": "2026-12-11"},
-  {"id": "OR-0020", "title": "Guardian signer for AWS KMS (node/pkg/guardiansigner/amazonkms.go)", "publisher": "Wormhole Foundation (GitHub)", "date": "", "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/node/pkg/guardiansigner/amazonkms.go", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "OR-0021", "title": "Guardian signer setup (docs/guardian_signer.md)", "publisher": "Wormhole Foundation (GitHub)", "date": "", "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/docs/guardian_signer.md", "kind": "code", "accessed": "2026-12-12"},
-  {"id": "OR-0022", "title": "Securitize Tokenized Funds Get Post-Quantum NAV Feeds From RedStone", "publisher": "RedStone", "date": "2026-12-15", "url": "https://www.redstone.finance/blog/securitize-tokenized-funds-get-post-quantum-nav-feeds-from-redstone/", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "OR-0023", "title": "libocr OCR1 aggregator (contract/OffchainAggregator.sol): each report signature is recovered with ecrecover and must belong to an authorized signer", "publisher": "Chainlink (GitHub)", "date": "", "url": "https://github.com/smartcontractkit/libocr/blob/7112dc75ac4720640a4aa9816ded8fc2ee398f7c/contract/OffchainAggregator.sol#L660-L672", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "OR-0024", "title": "libocr OCR2 aggregator (contract2/OCR2Aggregator.sol): report signatures recovered with ecrecover, under a section headed \"ECDSA signatures\"", "publisher": "Chainlink (GitHub)", "date": "", "url": "https://github.com/smartcontractkit/libocr/blob/7112dc75ac4720640a4aa9816ded8fc2ee398f7c/contract2/OCR2Aggregator.sol#L670-L682", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "OR-0025", "title": "libocr OCR3 attestation verifier (contract3/OCR3BLSAttestationVerifierLib.sol): \"Internal library for attestation verification using BLS aggregate signatures over BN254\"", "publisher": "Chainlink (GitHub)", "date": "", "url": "https://github.com/smartcontractkit/libocr/blob/7112dc75ac4720640a4aa9816ded8fc2ee398f7c/contract3/OCR3BLSAttestationVerifierLib.sol#L1-L10", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "OR-0026", "title": "RedStone SignatureLib.recoverSignerAddress: ecrecover, with v restricted to 27 or 28 and s below half the secp256k1 curve order", "publisher": "RedStone (GitHub)", "date": "", "url": "https://github.com/redstone-finance/redstone-public-contracts/blob/7792c563a51103f3aca54e4e583b03bababd0602/packages/evm-connector/contracts/libs/SignatureLib.sol#L18-L47", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "OR-0027", "title": "RedstoneConsumerBase declares getAuthorisedSignerIndex and getUniqueSignersThreshold virtual, so each integrating contract supplies its own signer list and threshold", "publisher": "RedStone (GitHub)", "date": "", "url": "https://github.com/redstone-finance/redstone-public-contracts/blob/7792c563a51103f3aca54e4e583b03bababd0602/packages/evm-connector/contracts/core/RedstoneConsumerBase.sol#L40-L56", "kind": "code", "accessed": "2026-12-22"},
-  {"id": "OR-0028", "title": "The Last Blockchain Architecture in a Post-Quantum World", "publisher": "LayerZero Labs", "date": "2026-12-16", "url": "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world", "kind": "official", "accessed": "2026-12-22"},
-  {"id": "OR-0029", "title": "API3 BeaconUpdatesWithSignedData.updateBeaconWithSignedData: the hash of template id, timestamp and data is prefixed per EIP-191 and recovered, and the signer must equal the named Airnode", "publisher": "API3 (GitHub)", "date": "", "url": "https://github.com/api3dao/contracts/blob/87ca9367c0a7de140841dc513d00895d898d06cb/contracts/api3-server-v1/BeaconUpdatesWithSignedData.sol#L26-L47", "kind": "code", "accessed": "2026-12-22"}
+  {
+    "id": "OR-0001",
+    "title": "Chainlink's Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats",
+    "publisher": "Chainlink",
+    "date": "2026-12-07",
+    "url": "https://chain.link/blog/post-quantum-security",
+    "kind": "official",
+    "accessed": "2026-12-10"
+  },
+  {
+    "id": "OR-0002",
+    "title": "Chainlink upgrades DeFi security to resist future quantum attacks",
+    "publisher": "Cryptowisser",
+    "date": "2026-12-08",
+    "url": "https://www.cryptowisser.com/news/chainlink-upgrades-defi-security-to-resist-future-quantum-attacks/",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0003",
+    "title": "Chainlink post-quantum approach: hybrid cryptography and CRE quantum-risk tools",
+    "publisher": "PANews",
+    "date": "2026-12-08",
+    "url": "https://panews.io/articles/01a253b4-7583-77af-bd5b-b6eae55465f6",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0004",
+    "title": "Chainlink (LINK) post-quantum cryptography rollout in 2027",
+    "publisher": "BSC News",
+    "date": "2026-12-08",
+    "url": "https://bsc.news/news/chainlink-link-post-quantum-cryptography-2027",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0005",
+    "title": "LayerZero accelerates quantum resistance for Zero and ATLAS to 5 Feb 2027",
+    "publisher": "PANews",
+    "date": "2026-12-05",
+    "url": "https://panews.io/articles/01a2453d-5eb3-741c-bc4a-beb48fa99a58",
+    "kind": "media",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0008",
+    "title": "Chronicle Protocol on GitHub (Scribe contracts)",
+    "publisher": "Chronicle Protocol",
+    "date": "",
+    "url": "https://github.com/chronicleprotocol",
+    "kind": "code",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0009",
+    "title": "Oracle quantum-exposure review pack (third party)",
+    "publisher": "araupooo (GitHub)",
+    "date": "2026-12",
+    "url": "https://github.com/araupooo/pftl-oracle-quantum-exposure-pack",
+    "kind": "third-party",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0011",
+    "title": "Updates to Wormhole's supported networks",
+    "publisher": "Wormhole",
+    "date": "2026-11-04",
+    "url": "https://wormhole.com/blog/updates-to-wormholes-supported-networks",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0012",
+    "title": "How Pyth Lazer works",
+    "publisher": "Pyth Network",
+    "date": "",
+    "url": "https://docs.pyth.network/pro/how-lazer-works",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0013",
+    "title": "BN254 security warning",
+    "publisher": "Ethereum Foundation",
+    "date": "2026-12-06",
+    "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0014",
+    "title": "NSA advises immediate transition to post-quantum cryptography to protect nation",
+    "publisher": "NSA",
+    "date": "2026-12-02",
+    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+    "kind": "official",
+    "accessed": "2026-12-09"
+  },
+  {
+    "id": "OR-0015",
+    "title": "Pyth Pro (Lazer) on-chain verifier contracts (lazer/contracts: aptos, cardano, evm, iota, sui)",
+    "publisher": "Pyth Network (pyth-crosschain on GitHub)",
+    "date": "",
+    "url": "https://github.com/pyth-network/pyth-crosschain/tree/de5612d4a7a9f86de1a84308578c204184e8b767/lazer/contracts",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "OR-0016",
+    "title": "Schnorr Signature Scheme Specification (Scribe, docs/Schnorr.md): custom scheme on secp256k1; rogue-key note and proof of possession",
+    "publisher": "Chronicle Protocol (GitHub)",
+    "date": "",
+    "url": "https://github.com/chronicleprotocol/scribe/blob/8479efff8877292978f9f8f5daee554f8a72ca66/docs/Schnorr.md#L3-L87",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "OR-0017",
+    "title": "Scribe documentation: optimistic-flavored Scribe (docs/Scribe.md)",
+    "publisher": "Chronicle Protocol (GitHub)",
+    "date": "",
+    "url": "https://github.com/chronicleprotocol/scribe/blob/8479efff8877292978f9f8f5daee554f8a72ca66/docs/Scribe.md#L80-L86",
+    "kind": "code",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "OR-0018",
+    "title": "Hash-based proving for Jolt Pro",
+    "publisher": "LayerZero Labs",
+    "date": "2026-11-29",
+    "url": "https://layerzero.network/blog/hash-based-proving-jolt-pro",
+    "kind": "official",
+    "accessed": "2026-12-12"
+  },
+  {
+    "id": "OR-0022",
+    "title": "Securitize Tokenized Funds Get Post-Quantum NAV Feeds From RedStone",
+    "publisher": "RedStone",
+    "date": "2026-12-15",
+    "url": "https://www.redstone.finance/blog/securitize-tokenized-funds-get-post-quantum-nav-feeds-from-redstone/",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "OR-0023",
+    "title": "libocr OCR1 aggregator (contract/OffchainAggregator.sol): each report signature is recovered with ecrecover and must belong to an authorized signer",
+    "publisher": "Chainlink (GitHub)",
+    "date": "",
+    "url": "https://github.com/smartcontractkit/libocr/blob/7112dc75ac4720640a4aa9816ded8fc2ee398f7c/contract/OffchainAggregator.sol#L660-L672",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "OR-0024",
+    "title": "libocr OCR2 aggregator (contract2/OCR2Aggregator.sol): report signatures recovered with ecrecover, under a section headed \"ECDSA signatures\"",
+    "publisher": "Chainlink (GitHub)",
+    "date": "",
+    "url": "https://github.com/smartcontractkit/libocr/blob/7112dc75ac4720640a4aa9816ded8fc2ee398f7c/contract2/OCR2Aggregator.sol#L670-L682",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "OR-0025",
+    "title": "libocr OCR3 attestation verifier (contract3/OCR3BLSAttestationVerifierLib.sol): \"Internal library for attestation verification using BLS aggregate signatures over BN254\"",
+    "publisher": "Chainlink (GitHub)",
+    "date": "",
+    "url": "https://github.com/smartcontractkit/libocr/blob/7112dc75ac4720640a4aa9816ded8fc2ee398f7c/contract3/OCR3BLSAttestationVerifierLib.sol#L1-L10",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "OR-0026",
+    "title": "RedStone SignatureLib.recoverSignerAddress: ecrecover, with v restricted to 27 or 28 and s below half the secp256k1 curve order",
+    "publisher": "RedStone (GitHub)",
+    "date": "",
+    "url": "https://github.com/redstone-finance/redstone-public-contracts/blob/7792c563a51103f3aca54e4e583b03bababd0602/packages/evm-connector/contracts/libs/SignatureLib.sol#L18-L47",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "OR-0027",
+    "title": "RedstoneConsumerBase declares getAuthorisedSignerIndex and getUniqueSignersThreshold virtual, so each integrating contract supplies its own signer list and threshold",
+    "publisher": "RedStone (GitHub)",
+    "date": "",
+    "url": "https://github.com/redstone-finance/redstone-public-contracts/blob/7792c563a51103f3aca54e4e583b03bababd0602/packages/evm-connector/contracts/core/RedstoneConsumerBase.sol#L40-L56",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "OR-0028",
+    "title": "The Last Blockchain Architecture in a Post-Quantum World",
+    "publisher": "LayerZero Labs",
+    "date": "2026-12-16",
+    "url": "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "OR-0029",
+    "title": "API3 BeaconUpdatesWithSignedData.updateBeaconWithSignedData: the hash of template id, timestamp and data is prefixed per EIP-191 and recovered, and the signer must equal the named Airnode",
+    "publisher": "API3 (GitHub)",
+    "date": "",
+    "url": "https://github.com/api3dao/contracts/blob/87ca9367c0a7de140841dc513d00895d898d06cb/contracts/api3-server-v1/BeaconUpdatesWithSignedData.sol#L26-L47",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "OR-0030",
+    "title": "Queries Overview: Guardian-attested on-chain data for contracts, \"such as prices, rates, and liquidity\"; its own use-case list names oracle networks such as Pyth as consumers of Queries",
+    "publisher": "Wormhole Docs",
+    "date": "2026-10-28",
+    "accessed": "2026-12-22",
+    "url": "https://wormhole.com/docs/products/queries/overview/",
+    "kind": "official"
+  },
+  {
+    "id": "OR-0031",
+    "title": "Omnichain Queries (LayerZero Read): contracts \"pull external state data from other blockchains\"; the page is undated",
+    "publisher": "LayerZero Docs",
+    "date": "",
+    "accessed": "2026-12-22",
+    "url": "https://docs.layerzero.network/v2/developers/evm/lzread/overview",
+    "kind": "official"
+  }
 ]
