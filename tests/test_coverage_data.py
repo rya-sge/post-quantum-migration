@@ -25,7 +25,7 @@ from .test_data import EXPECTED_ENTRY_COUNTS, category_files, read_json, referen
 # The coverage figures of the plan (US2-US4): chains, custody and MPC wallets, Bitcoin layers, and the gaps page.
 COVERAGE_COUNTS = {"chains": 90, "custody": 20, "mpc-wallets": 10, "bitcoin-layers": 6}
 CUSTODY_AND_MPC = 30
-GAPS = 17  # plan #73 R12: the dormant and exposed coins gap
+GAPS = 18  # plan #74: the EIP-7932 / EIP-8052 algorithm-type conflict (D322)
 
 # A GitHub file or folder link: github.com/<owner>/<repo>/(blob|tree)/<ref>/...
 GITHUB_LINK = re.compile(r"^https://github\.com/[^/]+/[^/]+/(?:blob|tree)/([^/?#]+)")
@@ -155,7 +155,7 @@ class CoverageCountsTest(unittest.TestCase):
         total = sum(len(categories[category_id]["entries"]) for category_id in ("custody", "mpc-wallets"))
         self.assertEqual(total, CUSTODY_AND_MPC)
 
-    def test_gaps_page_holds_17_gaps(self):
+    def test_gaps_page_holds_18_gaps(self):
         self.assertEqual(len(read_json("gaps.json")), GAPS)
 
 

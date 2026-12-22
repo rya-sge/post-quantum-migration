@@ -195,5 +195,13 @@
       "BR-0301",
       "BR-0187"
     ]
+  },
+  {
+    "text": "Two Ethereum drafts number post-quantum signature algorithms incompatibly: [[std:eip-7932]], which registers secondary signature algorithms, requires an algorithm type below 127 and reserves 0x7F as invalid, while [[std:eip-8052]] gives {{fn-dsa|Falcon-512}} the types 0xFA and 0xFB and says it provides them \"in compliance with\" that proposal without addressing the limit [[CH-1059]] [[CH-1060]]. [[std:eip-8051]] took the other path on 10 December 2026, moving {{ml-dsa|ML-DSA-65}} and ML-DSA-87 to 0x12 and 0x13, below the limit and taken from each scheme's NIST object identifier [[CH-1061]]. Checked 22 December 2026, when the Falcon proposal had not changed since 18 February and the registering one since 4 June; which side moves is for the editors, and two drafts disagreeing is unfinished drafting rather than a flaw in a standard anyone implements.",
+    "refs": [
+      "CH-1059",
+      "CH-1060",
+      "CH-1061"
+    ]
   }
 ]

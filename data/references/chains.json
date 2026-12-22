@@ -4876,5 +4876,32 @@
     "accessed": "2026-12-22",
     "url": "https://github.com/cosmos/kms/tree/22218da",
     "kind": "code"
+  },
+  {
+    "id": "CH-1059",
+    "title": "EIP-7932: Secondary Signature Algorithms (Draft) at 96d53ec2, last changed 4 Jun 2026: \"The algorithm type is reserved 0x7F as invalid / missing, algorithm types MUST be less than 127\"",
+    "publisher": "Ethereum Improvement Proposals",
+    "date": "2025-04-12",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/ethereum/EIPs/blob/96d53ec2/EIPS/eip-7932.md",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1060",
+    "title": "EIP-8052: Precompile for Falcon support (Draft, requires EIP-7932) at 87b06609, last changed 18 Feb 2026: ALG_TYPE 0xFA is Falcon-512 with SHAKE256 hash-to-point and 0xFB with Keccak-PRNG, and the text reads \"In compliance with EIP-7932, the necessary parameters and structure for its integration are provided\" without addressing the 127 limit",
+    "publisher": "Ethereum Improvement Proposals",
+    "date": "2025-10-17",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/ethereum/EIPs/blob/87b06609/EIPS/eip-8052.md",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1061",
+    "title": "EIP-8051: Precompile for ML-DSA signature verification (Draft) at bdec619a, changed 10 Dec 2026: ML-DSA-65 and ML-DSA-87 take ALG_TYPE 0x12 and 0x13, the last arc of each NIST object identifier, and the text reads \"Both values are below 0x7F, as required by EIP-7932\"; ML-DSA-44 is no longer defined",
+    "publisher": "Ethereum Improvement Proposals",
+    "date": "2025-10-15",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/ethereum/EIPs/blob/bdec619a/EIPS/eip-8051.md",
+    "kind": "official"
   }
 ]

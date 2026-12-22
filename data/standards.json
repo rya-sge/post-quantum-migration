@@ -478,5 +478,19 @@
     "title": "Reduce intrinsic transaction gas",
     "url": "https://eips.ethereum.org/EIPS/eip-2780",
     "body": "Ethereum"
+  },
+  {
+    "id": "eip-7932",
+    "name": "EIP-7932",
+    "title": "Secondary Signature Algorithms",
+    "url": "https://eips.ethereum.org/EIPS/eip-7932",
+    "body": "Ethereum"
+  },
+  {
+    "id": "eip-8052",
+    "name": "EIP-8052",
+    "title": "Precompile for Falcon support",
+    "url": "https://eips.ethereum.org/EIPS/eip-8052",
+    "body": "Ethereum"
   }
 ]
