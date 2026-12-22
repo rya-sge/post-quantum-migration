@@ -453,7 +453,42 @@
           ]
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-22",
+      "path": [
+        {
+          "text": "Add a post-quantum key: the account adds an optional {{ml-dsa|ML-DSA-65}} full-access key, in the web wallet, the Chrome extension or either mobile app, using a key it already holds [[CH-0869]].",
+          "layer": "status",
+          "level": "live",
+          "date": "2026-07",
+          "refs": [
+            "CH-0869"
+          ]
+        },
+        {
+          "text": "Make it primary, which is where the limit bites: Meteor says NEAR Intents, which powers cross-chain bridging, \"does not accept post-quantum signatures yet\", so bridging cannot be used while the post-quantum key is primary [[CH-0869]].",
+          "layer": "status",
+          "level": "partly-live",
+          "date": "2026-07",
+          "refs": [
+            "CH-0869"
+          ]
+        },
+        {
+          "text": "Revoke the old {{eddsa|Ed25519}} key. Until that step the account is \"not fully\" quantum-safe, because \"any full access key can control the account\" [[CH-0869]].",
+          "layer": "status",
+          "level": "live",
+          "date": "2026-07",
+          "refs": [
+            "CH-0869"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "Stays valid until the holder revokes it: the post-quantum key is added beside the Ed25519 key, not in place of it, and Meteor says an account is \"not fully\" quantum-safe while the old key remains, because \"any full access key can control the account\".",
+        "refs": [
+          "CH-0869"
+        ]
+      }
     },
     {
       "id": "near-mobile",

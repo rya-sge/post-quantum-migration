@@ -189,15 +189,6 @@
     "accessed": "2026-12-22"
   },
   {
-    "id": "OR-0028",
-    "title": "The Last Blockchain Architecture in a Post-Quantum World",
-    "publisher": "LayerZero Labs",
-    "date": "2026-12-16",
-    "url": "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
-    "kind": "official",
-    "accessed": "2026-12-22"
-  },
-  {
     "id": "OR-0029",
     "title": "API3 BeaconUpdatesWithSignedData.updateBeaconWithSignedData: the hash of template id, timestamp and data is prefixed per EIP-191 and recovered, and the signer must equal the named Airnode",
     "publisher": "API3 (GitHub)",

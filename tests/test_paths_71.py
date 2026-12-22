@@ -70,9 +70,14 @@ class PathDataTest(unittest.TestCase):
                 self.assertIn("old_keys", self.rows[row_id])
 
     def test_no_other_category_carries_a_path(self):
-        # plan #71 D15: `path` and `old_keys` sit on rows of chains.json only (Canton included, not permissioned-ledgers).
+        """`path` and `old_keys` sit on rows of the categories the gate admits, and nowhere else.
+
+        plan #71 D15 admitted chains alone (Canton included, not permissioned-ledgers). D293, 2026-12-22, added
+        software wallets, where the steps a holder must take are the page's practical point. This test reads the
+        gate rather than naming chains, so it keeps refusing every category the gate does not admit.
+        """
         for file in sorted((DATA_DIR / "categories").glob("*.json")):
-            if file.stem == "chains":
+            if file.stem in sitedata.PATH_CATEGORIES:
                 continue
             for entry in json.loads(file.read_text(encoding="utf-8")).get("entries", []):
                 with self.subTest(category=file.stem, row=entry.get("id")):
@@ -251,10 +256,20 @@ class PathCheckTest(unittest.TestCase):
         # plan #71 D15: the unchanged copy is the baseline every fixture below departs from.
         self.assertEqual(sitedata._check_path(copy.deepcopy(self.flare), CHAIN_LAYERS, FLARE_WHERE), [])
 
-    def test_path_outside_chains_is_refused(self):
-        # plan #71 D15: a path sits on chains.json rows only.
-        self.assertRejected(copy.deepcopy(self.flare), "path on category 'permissioned-ledgers': only chains rows carry one",
+    def test_path_outside_the_admitted_categories_is_refused(self):
+        """A category the gate does not admit still gets an error, not a warning (plan #71 D15; D293 widened it).
+
+        The message now lists every admitted category, so it changes when the gate does; building the expected
+        text from `PATH_CATEGORIES` keeps this test honest instead of pinning one wording.
+        """
+        admitted = ", ".join(sorted(sitedata.PATH_CATEGORIES))
+        self.assertRejected(copy.deepcopy(self.flare),
+                            f"path on category 'permissioned-ledgers': only {admitted} rows carry one",
                             where="categories/permissioned-ledgers.json#flare")
+
+    def test_software_wallets_is_admitted_and_chains_still_is(self):
+        """D293: the gate admits exactly chains and software wallets, so a later widening is a deliberate edit."""
+        self.assertEqual(sitedata.PATH_CATEGORIES, frozenset({"chains", "software-wallets"}))
 
     def test_old_keys_without_a_path_is_refused(self):
         # plan #71 D15: old_keys belongs to a path.

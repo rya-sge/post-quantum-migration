@@ -966,7 +966,9 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
     return problems
 
 
-PATH_CATEGORIES = frozenset({"chains"})  # pq-provider-split-paths#D15: an upgrade path sits on chain rows only
+# pq-provider-split-paths#D15 put an upgrade path on chain rows only; D293 (2026-12-22) adds software wallets,
+# where the steps a holder must take are the page's practical point. Every other category still rejects one.
+PATH_CATEGORIES = frozenset({"chains", "software-wallets"})
 PATH_OTHER_LAYER = "other"  # a step that changes neither user accounts nor validator consensus
 PATH_MIN_STEPS = 2  # pq-provider-split-paths#D16: a path is two or more ordered steps
 PATH_DATE = re.compile(r"^(\d{4}(-Q[1-4]|-(0[1-9]|1[0-2]))?)?$")  # "", YYYY, YYYY-Qn or YYYY-MM

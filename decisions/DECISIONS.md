@@ -136,6 +136,7 @@ Each entry says who decided:
   - [D278 — Where a project's documentation and its roadmap disagree about today, the documentation wins (2026-12-21)](#d278--where-a-projects-documentation-and-its-roadmap-disagree-about-today-the-documentation-wins-2026-12-21)
   - [D279 — A project's newsletter is an official roadmap source (2026-12-21)](#d279--a-projects-newsletter-is-an-official-roadmap-source-2026-12-21)
 - [Data and categories](#data-and-categories)
+  - [D293 — A software wallet may carry an upgrade path (2026-12-22)](#d293--a-software-wallet-may-carry-an-upgrade-path-2026-12-22)
   - [D291 — The Oracles page grades first-party data providers, not messaging layers (2026-12-22)](#d291--the-oracles-page-grades-first-party-data-providers-not-messaging-layers-2026-12-22)
   - [D262 — A node upgrade's version links to the release it names, wherever the project publishes it (2026-12-19)](#d262--a-node-upgrades-version-links-to-the-release-it-names-wherever-the-project-publishes-it-2026-12-19)
   - [D263 — RGB joins Bitcoin layers, and a Bitcoin layer need not be a chain (2026-12-19)](#d263--rgb-joins-bitcoin-layers-and-a-bitcoin-layer-need-not-be-a-chain-2026-12-19)
@@ -1791,6 +1792,28 @@ canonical statement, refused because it had lapsed without being corrected.
 
 ## Data and categories
 
+
+
+### D293 — A software wallet may carry an upgrade path (2026-12-22)
+
+**Decision:** `PATH_CATEGORIES` admits `software-wallets` beside `chains`, so a wallet row may carry an
+ordered `path` with its required `old_keys`. Every other category still rejects one with an error.
+Meteor is the first row to use it: add a post-quantum key, make it primary, revoke the old Ed25519 key.
+
+**Why:** the steps a holder must actually take are this page's practical point, and until now they could
+only be told in prose, which cannot be compared across rows. The three NEAR and TON wallets added on 22
+December all have real move-funds sequences. The change is one line and no renderer change, because
+`_upgrade_path` was never gated — only the validator was — and nine chain rows already prove the
+rendering.
+
+**Alternatives considered:** keeping the gate chains-only and leaving each sequence in prose and detail
+bullets, which is where Meteor's three steps already sat; extending `LEGACY_KEYS_CATEGORIES` at the same
+time, which was left for later so the page commits to one new field rather than two.
+
+**Status:** this narrows nothing and supersedes no entry; it extends the chains-only rule set in
+pq-provider-split-paths#D15. Raised by the software-wallets seat, decided by the maintainer. Note for
+whoever writes the next one: a path step's `layer` must be one the category itself declares, so on this
+page the steps carry `status`, not `accounts`.
 
 ### D291 — The Oracles page grades first-party data providers, not messaging layers (2026-12-22)
 
