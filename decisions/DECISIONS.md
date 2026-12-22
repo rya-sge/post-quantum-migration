@@ -86,6 +86,8 @@ Each entry says who decided:
   - [D288 — Bittensor's consensus layer moves to production (2026-12-21)](#d288--bittensors-consensus-layer-moves-to-production-2026-12-21)
   - [D289 — A chain read that carries a level is a reference, not a commit message (2026-12-21)](#d289--a-chain-read-that-carries-a-level-is-a-reference-not-a-commit-message-2026-12-21)
 - [Sources and citations](#sources-and-citations)
+  - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
+  - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
   - [D82 — Every status cites a source (2026-12-09)](#d82--every-status-cites-a-source-2026-12-09)
   - [D83 — The primary-source rule is tested and kept (2026-12-10)](#d83--the-primary-source-rule-is-tested-and-kept-2026-12-10)
   - [D7 — Standards become links, never a citation (2026-12-10)](#d7--standards-become-links-never-a-citation-2026-12-10)
@@ -1192,6 +1194,52 @@ because the decision log is not served to readers.
 
 
 ## Sources and citations
+
+
+### D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)
+
+**Decision:** two source rules, beside D284.
+
+- A vendor listing an algorithm **family** never establishes a **parameter set**. "ML-DSA" does not
+  establish ML-DSA-44, or 65, or 87. A cell naming a parameter set cites a source that names it.
+- A **CMVP or CAVP entry establishes what the certificate covers**, not the key type a caller can create
+  on a shipping product. A certificate listing "ML-DSA KeyGen/SigGen/SigVer" with no parameter set says
+  an implementation passed NIST's tests, which is a different claim from a module offering that key to a
+  user.
+
+**Why:** a review proposed a seventy-cell table of chain schemes against HSM vendors, filled by reading
+each vendor's family listing as a confirmation of every parameter set in that family. Utimaco disproves
+the method: its page names ML-KEM, ML-DSA, LMS/HSS and XMSS/XMSS-MT and **no parameter set at all**,
+while the table marked it confirmed for ML-DSA-44 and ML-DSA-65 and "in progress" for two SLH-DSA sets.
+Sourced one row at a time instead, seven of fourteen vendors publish their parameter sets and six name
+only the family.
+
+This is D284's instinct applied to a second kind of claim. D284 stops a figure no source publishes; this
+stops a specification no source publishes, which is harder to see because the family name is genuinely
+there on the page.
+
+**Alternatives considered:** leaving it as precedent inside the gap the seat wrote, which would make the
+next reader of a vendor page rediscover it; recording only the certificate half. The rule is written
+whole because both halves failed in the same table, and because every vendor page on the site — HSMs,
+enclaves, custody, MPC — lists families.
+
+**Status:** adds to D284 and supersedes nothing. Raised by the HSM seat, which applied it before it
+existed and said so; decided by the maintainer.
+
+### D295 — A "used by" link names a row that exists (2026-12-22)
+
+**Decision:** a `see_also` names a row on this site. A thing that uses a product but has no row of its
+own stays a detail with its own reference, and is not rendered as an unclickable name beside real links.
+
+**Why:** the question arose on the HSM page, where Taurus has a Custody row and could be linked, while
+Cosmos-KMS has no row anywhere and stayed a detail. Mixing the two would leave a reader unable to tell
+which names they can follow. It also keeps the build's error on a dangling `see_also` meaningful: every
+one of them is a real defect rather than a deliberate placeholder.
+
+**Alternatives considered:** allowing named mentions beside the links, which is more complete but makes
+the field two things at once — the same objection D282 raised against giving one level two meanings.
+
+**Status:** decided by the maintainer on the HSM seat's question.
 
 ### D82 — Every status cites a source (2026-12-09)
 
