@@ -129,7 +129,7 @@
           ]
         },
         {
-          "text": "Of those 38 addresses, 37 had never spent, so their public keys are not on-chain yet, and they hold all but 0.00004 BTC of the reserve; the one address that has spent, 54 times, is left with that remainder [[WA-0014]]. A never-spent address of this kind hides its key only until its first spend, and this measures the addresses Coinbase publishes, not every address it holds.",
+          "text": "Of those 38 addresses, 37 had never spent, so their public keys are not on-chain yet, and they hold all but 0.00004 BTC of the reserve; the one address that has spent, 54 times, is left with that remainder [[WA-0014]]. The page publishes the addresses and their balances and describes no message signed from them, which is what would otherwise reveal the keys of the 37 (searched 2026-12-22) [[WA-0012]]. A never-spent address of this kind hides its key only until its first spend, and this measures the addresses Coinbase publishes, not every address it holds.",
           "refs": [
             "WA-0014"
           ]
@@ -239,7 +239,7 @@
           ]
         },
         {
-          "text": "One address holds that whole reserve, which is the opposite of the single-use pattern WBTC, Coinbase and Lombard are each moving towards. Nothing is revealed while it never spends; its first spend would reveal the one key holding all 12426.96 BTC at once [[WA-0014]].",
+          "text": "One address holds that whole reserve, which is the opposite of the single-use pattern WBTC, Coinbase and Lombard are each moving towards. Nothing is revealed while it never spends, and the whitepaper describes no message signed from it, which would reveal the key without a spend (searched 2026-12-22) [[WA-0006]]. Its first spend would reveal the one key holding all 12426.96 BTC at once [[WA-0014]].",
           "refs": [
             "WA-0014"
           ]
@@ -316,8 +316,16 @@
           ]
         },
         {
-          "text": "The LBTC reserve addresses sit on a second Base list, whose contents were not read, so no exposure is measured for LBTC (searched 2026-12-22) [[WA-0011]].",
+          "text": "LBTC's reserve addresses sit on a second Base list, which holds 30237 of them, read on 22 Dec 2026 [[WA-0015]]. That count is the single-use pattern Workstream 1 describes, which BTC.b's two addresses are not [[WA-0010]].",
           "refs": [
+            "WA-0015",
+            "WA-0010"
+          ]
+        },
+        {
+          "text": "Those 30237 entries' stored proofs were not read, so no key of them is reported here: the call returning the list reverts for every index range tried, and the contract behind the proxy is not verified on Sourcify (searched 2026-12-22) [[WA-0015]]. Lombard's docs describe the same challenge for this list as for BTC.b's, where the proof does carry the key [[WA-0011]].",
+          "refs": [
+            "WA-0015",
             "WA-0011"
           ]
         }
@@ -389,10 +397,12 @@
       ]
     },
     {
-      "text": "Proving a reserve by signing a message publishes the key that address was meant to hide. Lombard's reserve list stores such a signature for each address, and its witness carries the public key, so BTC.b's never-spent cold wallet has its key on Base all the same [[WA-0011]] [[WA-0013]]. An issuer's proof-of-reserve method therefore belongs beside its address list when either is read.",
+      "text": "Proving a reserve by signing a message publishes the key that address was meant to hide, whatever the address type and even if it has never spent, because the signature a reader checks is what the key is recovered from. Lombard's BTC.b list stores such a signature for each address and its witness carries the public key, so that token's never-spent cold wallet has its key on Base all the same [[WA-0011]] [[WA-0013]]. So an issuer's proof-of-reserve method decides what its address list costs it: Coinbase's page and Kraken's whitepaper publish addresses and describe no signed message, and the keys there are not on-chain (searched 2026-12-22) [[WA-0012]] [[WA-0006]].",
       "refs": [
         "WA-0011",
-        "WA-0013"
+        "WA-0013",
+        "WA-0012",
+        "WA-0006"
       ]
     }
   ],
