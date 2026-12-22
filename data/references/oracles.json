@@ -202,7 +202,7 @@
     "title": "API3 BeaconUpdatesWithSignedData.updateBeaconWithSignedData: the hash of template id, timestamp and data is prefixed per EIP-191 and recovered, and the signer must equal the named Airnode",
     "publisher": "API3 (GitHub)",
     "date": "",
-    "url": "https://github.com/api3dao/contracts/blob/87ca9367c0a7de140841dc513d00895d898d06cb/contracts/api3-server-v1/BeaconUpdatesWithSignedData.sol#L26-L47",
+    "url": "https://github.com/api3dao/contracts/blob/87ca9367c0a7de140841dc513d00895d898d06cb/contracts/api3-server-v1/BeaconUpdatesWithSignedData.sol#L33-L39",
     "kind": "code",
     "accessed": "2026-12-22"
   },

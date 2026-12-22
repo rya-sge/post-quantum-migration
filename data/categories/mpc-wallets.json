@@ -432,7 +432,7 @@
         },
         "transport": {
           "level": "planned",
-          "text": "Roadmap: TLS 1.3 with the hybrid X25519MLKEM768 key exchange on the public endpoints Blockdaemon operates, targeted Q1 2027 and starting with those served through cloud providers; P-384 or RSA-3072 certificate authorities before Chrome's 15 March 2027 deadline for P-256 certificate-authority keys, with {{ml-dsa|ML-DSA}} to follow [[CU-0158]].",
+          "text": "Roadmap: TLS 1.3 with the hybrid X25519MLKEM768 key exchange, which pairs {{ml-kem|ML-KEM}}-768 with X25519, on the public endpoints Blockdaemon operates, targeted Q1 2027 and starting with those served through cloud providers; P-384 or RSA-3072 certificate authorities before Chrome's 15 March 2027 deadline for P-256 certificate-authority keys, with {{ml-dsa|ML-DSA}} to follow [[CU-0158]].",
           "short": "Roadmap: TLS 1.3 with hybrid X25519MLKEM768 on its public endpoints, targeted Q1 2027.",
           "refs": [
             "CU-0158"

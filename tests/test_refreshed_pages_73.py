@@ -211,7 +211,16 @@ class RollupProofsAfterTheExpertReviewTest(RefreshedPages):
         return next(entry for entry in self.site.categories["rollup-proofs"]["entries"] if entry.get("id") == row_id)
 
     def status_text(self, row_id: str) -> str:
-        return flat_text(((self.row_of(row_id).get("layers") or {}).get("status") or {}).get("text", ""))
+        """Every status cell of the row, joined.
+
+        The page carried one `status` layer when these assertions were written; on 22 December it was split into
+        `proof-generation` and `ethereum-verifier`, so a claim this test looks for now sits in whichever of the two
+        it belongs to. Reading every layer keeps each assertion exactly as strict as it was: the sentence must still
+        be on the row, and a `.get("status")` that silently returned "" would have passed nothing but an empty
+        string to every `assertIn` below.
+        """
+        layers = self.row_of(row_id).get("layers") or {}
+        return flat_text(" ".join((cell or {}).get("text", "") for cell in layers.values()))
 
     def test_a_move_to_a_stronger_classical_curve_says_it_is_classical(self):
         """log D188: a larger curve is classical hardening, never movement on the post-quantum levels. The rule is
