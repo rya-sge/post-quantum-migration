@@ -275,7 +275,7 @@
       "physical_qubits": "897,864",
       "runtime": "less than a week (4.96 days)",
       "physical_model": "yes",
-      "error_model": "0.1% uniform gate error, 1 µs surface-code cycle, 10 µs reaction time, square grid with nearest-neighbour connections",
+      "error_model": "0.1% uniform gate error, 1 µs surface-code cycle, 10 µs reaction time, square grid with nearest-neighbour connections; a target logical error rate of 10⁻¹⁵ per logical qubit per round, which distance 25 reaches in that model",
       "refs": ["AL-0051"]
     },
     {
@@ -511,10 +511,14 @@
     }
   ],
   "estimate_notes": {
+    "RSA-2048": [
+      "The papers do not define their logical error rates alike. Gidney's estimate targets 10⁻¹⁵ per logical qubit per round, which distance 25 reaches in that model [[AL-0051]]; Alice & Bob's is given per d cycles of the code, not per cycle [[QC-0036]]."
+    ],
     "ECC-256": [
       "Babbush et al. say their estimates are sensitive to curve parameters and do not apply unchanged to all elliptic curves used in blockchain cryptography; they expect the cost on many curves over finite fields with a 256-bit modulus and 256-bit group order to be of the same order of magnitude [[AL-0022]].",
       "No estimate for Ed25519 or Curve25519 specifically was found (searched 2026-12-13).",
       "No estimate for the pairing curves BN254 or BLS12-381 was found either (searched 2026-12-22). Every estimate above is for a 256-bit curve over a prime field, and Babbush et al.'s caution about curve parameters applies to these as to any other [[AL-0022]].",
+      "Häner et al. state a logical error rate of 9.34 × 10⁻¹² per syndrome-extraction cycle for their ⟦102,22,9⟧ code, at a physical error rate of 10⁻⁴ in their moving-qubit model [[QC-0034]]. The best demonstrated memory figure on this page is about 5 × 10⁻⁶ per round of syndrome extraction, at distance 7 [[QC-0045]].",
       "Schrottenloher published logical circuits for secp256k1 close to the costs that Babbush et al. attested without revealing their circuits, with the code in the open; Häner et al. build their trapped-ion estimate on them [[QC-0046]] [[QC-0034]].",
       "Most estimates since 2025 that include a physical model assume magic-state cultivation, which Google first reported on hardware in a preprint of 15 December 2025 [[QC-0044]] and published in Science on 15 October 2026 [[QC-0003]]. Those estimates are Gidney 2025, both Pinnacle papers, Cain et al., Babbush et al., and Sharma and Lau through Gidney's model. Häner et al. (trapped ions) use distillation, and Alice & Bob's cat-qubit estimate uses its own factories."
     ]
