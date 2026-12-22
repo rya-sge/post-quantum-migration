@@ -14,7 +14,7 @@
       "Staked validators & coins: the keys that control the validators or coins staked on the base chain (Ethereum validator keys and withdrawal credentials, Bitcoin staking scripts), as far as the protocol describes their migration; the base chain's own changes are on its Blockchains row."
     ]
   ],
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-22",
   "layers": [
     "protocol",
     "staked"
@@ -111,7 +111,7 @@
           ]
         },
         {
-          "text": "The deposit security module checks guardians through [[std:erc-1271]] [[SK-0020]], with signatures of any length; one guardian's signature can pause deposits or unvet keys, while a deposit needs a quorum of guardians [[SK-0080]]. Lido's deployment manifest lists delegation contracts for its guardian operators, each with an owner, a delegate address and a cooldown of 172,800 seconds (2 days) [[SK-0079]]. Each guardian could move to a contract that verifies a post-quantum scheme without a change to the module, but its check would run in every deposit: about 1.2 million gas plus about 0.5 million of calldata for {{ml-dsa|ML-DSA}}-65 with a Solidity verifier, against 17,000 gas with the precompile of the draft [[std:eip-8051]].",
+          "text": "The deposit security module checks guardians through [[std:erc-1271]] [[SK-0020]], with signatures of any length; one guardian's signature can pause deposits or unvet keys, while a deposit needs a quorum of guardians [[SK-0080]]. Lido's deployment manifest lists delegation contracts for its guardian operators, each with an owner, a delegate address and a cooldown of 172,800 seconds (2 days) [[SK-0079]]. Each guardian could move to a contract that verifies a post-quantum scheme without a change to the module, but its check would run in every deposit, and the draft [[std:eip-8051]] puts the cost of that check at about 1.2 million gas for an optimized Solidity verifier of {{ml-dsa|ML-DSA}}-65, plus about 0.5 million gas of calldata to carry the expanded public key, against the 17,000 gas it sets for its own precompile.",
           "refs": [
             "SK-0020",
             "SK-0080",
@@ -119,7 +119,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-22",
       "see_also": [
         {
           "category": "staking",
@@ -143,7 +143,7 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "Each service (AVS) picks ECDSA or {{bn254}} keys for an operator set, once and for good [[SK-0015]]; EigenLayer's contracts verify either secp256k1 ECDSA certificates or aggregate {{bls|BLS}} certificates on BN254 [[SK-0013]] [[SK-0014]], and its middleware checks BN254 aggregate signatures [[SK-0003]]. No EigenLayer post-quantum plan found (searched 2026-12-14)",
+          "text": "Each service (AVS) picks ECDSA or {{bn254}} keys for an operator set, once and for good [[SK-0015]]; EigenLayer's contracts verify either secp256k1 ECDSA certificates or aggregate {{bls|BLS}} certificates on BN254 [[SK-0013]] [[SK-0014]], and its middleware checks BN254 aggregate signatures [[SK-0003]]. No EigenLayer post-quantum plan found (searched 2026-12-22)",
           "short": "Services choose ECDSA or {{bn254}} keys per operator set; contracts verify ECDSA and BN254 certificates; no post-quantum plan.",
           "refs": [
             "SK-0015",
@@ -208,7 +208,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "babylon",
@@ -218,7 +218,7 @@
       "layers": {
         "protocol": {
           "level": "none",
-          "text": "Finality providers vote with extractable one-time signatures (EOTS), a {{schnorr}} variant on secp256k1 [[SK-0007]] [[SK-0012]] [[SK-0011]]; Babylon Genesis validators sign each epoch's last block with {{bls|BLS12-381}} signatures, aggregated into checkpoints [[SK-0008]] [[SK-0009]]. No Babylon post-quantum plan found (searched 2026-12-12)",
+          "text": "Finality providers vote with extractable one-time signatures (EOTS), a {{schnorr}} variant on secp256k1 [[SK-0007]] [[SK-0012]] [[SK-0011]]; Babylon Genesis validators sign each epoch's last block with {{bls|BLS12-381}} signatures, aggregated into checkpoints [[SK-0008]] [[SK-0009]]. No Babylon post-quantum plan found (searched 2026-12-22)",
           "short": "Finality providers sign with EOTS, a {{schnorr}} variant; validators sign checkpoints with {{bls|BLS12-381}}; no post-quantum plan.",
           "refs": [
             "SK-0007",
@@ -230,7 +230,7 @@
         },
         "staked": {
           "level": "none",
-          "text": "Staked bitcoin sits in Taproot outputs spent only through scripts: a timelock path with the staker's {{schnorr}} signature, or unbonding and slashing paths that also need a quorum of covenant-committee signatures and, for slashing, the finality provider's [[SK-0006]]. No Babylon plan for post-quantum staking scripts found (searched 2026-12-12)",
+          "text": "Staked bitcoin sits in Taproot outputs spent only through scripts: a timelock path with the staker's {{schnorr}} signature, or unbonding and slashing paths that also need a quorum of covenant-committee signatures and, for slashing, the finality provider's [[SK-0006]]. No Babylon plan for post-quantum staking scripts found (searched 2026-12-22)",
           "short": "Staked bitcoin sits in Taproot scripts needing the staker's {{schnorr}} signature or covenant-committee signatures; no post-quantum plan.",
           "refs": [
             "SK-0006"
@@ -243,11 +243,11 @@
         "bls12-381"
       ],
       "milestone": {
-        "text": "No post-quantum milestone found (searched 2026-12-14); a forum proposal (17 Nov 2026) suggests sunsetting Bitcoin staking by the end of 2026 [[SK-0010]], and Babylon's code holds an unreleased v5 upgrade that turns finality off and blocks new stakes, while existing stakes can still unbond [[SK-0022]] [[SK-0095]] (read 14 Dec 2026)",
+        "text": "No post-quantum milestone found (searched 2026-12-22); a forum proposal of 17 Nov 2026 suggests sunsetting Bitcoin staking [[SK-0010]], and the v5 upgrade that does it was released on 15 Dec but is not active [[SK-0099]] [[SK-0100]] (read 22 Dec 2026)",
         "refs": [
           "SK-0010",
-          "SK-0022",
-          "SK-0095"
+          "SK-0099",
+          "SK-0100"
         ]
       },
       "details": [
@@ -273,9 +273,18 @@
           ]
         },
         {
-          "text": "17 Nov 2026: a text proposal on the Babylon Foundation forum suggests sunsetting Bitcoin staking by the end of 2026 to focus on Trustless Bitcoin Vaults: rewards set to zero, staking finality and new registrations disabled, existing stakers still able to unstake [[SK-0010]].",
+          "text": "17 Nov 2026: a text proposal on the Babylon Foundation forum suggests sunsetting Bitcoin staking by the end of 2026 to focus on Trustless Bitcoin Vaults: rewards set to zero, staking finality and new registrations disabled, existing stakers still able to unstake [[SK-0010]]. The thread still holds that one post and no reply (read 22 Dec 2026) [[SK-0010]].",
           "refs": [
             "SK-0010"
+          ]
+        },
+        {
+          "text": "The sunset is released but not activated. Babylon tagged v5.0.1 on 15 Dec 2026 [[SK-0099]], the release that turns staking finality off and blocks new stakes while existing stakes can still unbond [[SK-0022]] [[SK-0095]]. Babylon Genesis reports application version v4.8.0, its newest governance proposal is #29 (the v4.8 upgrade) and no upgrade plan is scheduled, so the scripts and keys below are the ones in force (read 22 Dec 2026) [[SK-0100]].",
+          "refs": [
+            "SK-0099",
+            "SK-0022",
+            "SK-0095",
+            "SK-0100"
           ]
         },
         {
@@ -287,7 +296,7 @@
           ]
         },
         {
-          "text": "On 14 Dec 2026 Babylon's staking API reported about 4,070 BTC in active stakes [[SK-0021]]. Media reported a fall in active stakes from about 41,600 BTC on 25 Nov to 6,081 BTC at midnight UTC on 3 Dec 2026, and about 5,400 BTC later that day [[SK-0096]] [[SK-0038]].",
+          "text": "On 22 Dec 2026 Babylon's staking API reported about 3,476 BTC in active stakes, against about 4,070 BTC on 14 Dec [[SK-0021]]. Media reported a fall in active stakes from about 41,600 BTC on 25 Nov to 6,081 BTC at midnight UTC on 3 Dec 2026, and about 5,400 BTC later that day [[SK-0096]] [[SK-0038]].",
           "refs": [
             "SK-0021",
             "SK-0096",
@@ -295,7 +304,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "ssv",
@@ -378,12 +387,14 @@
         },
         "staked": {
           "level": "research",
-          "text": "Validators' {{bls|BLS12-381}} keys are split into threshold shares [[SK-0026]]. Obol researches distributed validators for post-quantum Ethereum: k-of-n multisignatures in which each operator keeps its own {{xmss}} key, checked inside the planned signature-aggregation proofs; Obol calls it its most promising work, with aggregation still open [[SK-0030]] [[SK-0031]].",
+          "text": "Validators' {{bls|BLS12-381}} keys are split into threshold shares [[SK-0026]]. Obol researches distributed validators for post-quantum Ethereum: k-of-n multisignatures in which each operator keeps its own {{xmss}} key, checked inside the planned signature-aggregation proofs; Obol calls it its most promising work, with aggregation still open [[SK-0030]] [[SK-0031]]. Ethereum has not chosen the design that would carry it, and one of the two candidates removes proof aggregation altogether (see the gap below) [[SK-0101]] [[SK-0102]].",
           "short": "Threshold BLS today; Obol researches k-of-n {{xmss}} multisignatures checked in Ethereum's planned aggregation proofs.",
           "refs": [
             "SK-0026",
             "SK-0030",
-            "SK-0031"
+            "SK-0031",
+            "SK-0101",
+            "SK-0102"
           ]
         }
       },
@@ -411,6 +422,13 @@
           "refs": [
             "SK-0031"
           ]
+        },
+        {
+          "text": "The research rests on something Ethereum has not settled. The post-quantum consensus draft the site follows aggregates leanXMSS signatures into proofs, which is where Obol's k-of-n group root would be checked, while a competing draft states that it removes that dependency on proof aggregation [[SK-0101]]; consensus-specs added a shared base for both on 16 Dec 2026, and the choice is open [[SK-0102]].",
+          "refs": [
+            "SK-0101",
+            "SK-0102"
+          ]
         }
       ],
       "see_also": [
@@ -419,7 +437,7 @@
           "id": "lido"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "rocket-pool",
@@ -798,7 +816,7 @@
       ]
     },
     {
-      "text": "EigenLayer's middleware checks operators' aggregate {{bls|BLS}} signatures on {{bn254}} [[SK-0003]], and the operator tables behind the certificates its own verifiers check are accepted only under a root confirmed by a BN254 certificate [[SK-0017]], a curve the Ethereum Foundation says \"should now be treated as insecure, including against classical, non-quantum attackers\" [[BR-0001]]. No EigenLayer statement on BN254 was found (searched 2026-12-14).",
+      "text": "EigenLayer's middleware checks operators' aggregate {{bls|BLS}} signatures on {{bn254}} [[SK-0003]], and the operator tables behind the certificates its own verifiers check are accepted only under a root confirmed by a BN254 certificate [[SK-0017]], a curve the Ethereum Foundation says \"should now be treated as insecure, including against classical, non-quantum attackers\" [[BR-0001]]. No EigenLayer statement on BN254 was found, sixteen days after that advisory of 6 Dec 2026 (searched 2026-12-22).",
       "refs": [
         "SK-0003",
         "SK-0017",
@@ -806,13 +824,15 @@
       ]
     },
     {
-      "text": "Distributed validators split each validator's {{bls|BLS12-381}} key into shares held by several operators and combine their partial signatures, which relies on a property of BLS signatures (linearity) that hash-based signatures lack [[SK-0026]]. No post-quantum threshold signature has been standardised yet: NIST's call for threshold schemes, published in January 2026, plans an initial report around 2027 [[CU-0043]] [[CU-0044]]. Obol is researching k-of-n multisignatures in which each operator keeps its own {{xmss}} key and the group is checked inside Ethereum's planned signature-aggregation proofs, which Ethereum would have to accept [[SK-0030]] [[SK-0031]]; bridges whose signers share one threshold key face a similar gap (see the Cross-chain bridges page).",
+      "text": "Distributed validators split each validator's {{bls|BLS12-381}} key into shares held by several operators and combine their partial signatures, which relies on a property of BLS signatures (linearity) that hash-based signatures lack [[SK-0026]]. No post-quantum threshold signature has been standardised yet: NIST's call for threshold schemes, published in January 2026, plans an initial report around 2027 [[CU-0043]] [[CU-0044]]. Obol is researching k-of-n multisignatures in which each operator keeps its own {{xmss}} key and the group is checked inside Ethereum's planned signature-aggregation proofs, which Ethereum would have to accept [[SK-0030]] [[SK-0031]]; Ethereum has not chosen the design that would carry it, since the draft [[std:eip-8558]] states that it removes the proof aggregation [[std:eip-8530]] depends on, and consensus-specs holds both as options [[SK-0101]] [[SK-0102]]; bridges whose signers share one threshold key face a similar gap (see the Cross-chain bridges page).",
       "refs": [
         "SK-0026",
         "CU-0043",
         "CU-0044",
         "SK-0030",
-        "SK-0031"
+        "SK-0031",
+        "SK-0101",
+        "SK-0102"
       ]
     },
     {
@@ -867,9 +887,10 @@
       ]
     },
     {
-      "text": "Bitcoin staked through Babylon stays in Taproot outputs until it is unstaked: the scripts check {{schnorr}} signatures, and the output key is public on-chain the whole time [[SK-0006]].",
+      "text": "Bitcoin staked through Babylon stays in Taproot outputs until it is unstaked: the scripts check {{schnorr}} signatures, and the output key is public on-chain the whole time [[SK-0006]]. Concealing that key is a Bitcoin-side practice a staking design can adopt on its own: Stacks Labs plans it for new staking bonds in Q1 2027 and says it needs no Stacks protocol change [[CH-1051]], while Babylon publishes no such step (searched 2026-12-22).",
       "refs": [
-        "SK-0006"
+        "SK-0006",
+        "CH-1051"
       ]
     }
   ]
