@@ -304,5 +304,41 @@
     "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/a435124815635364ed9ee91cafc79663afa9c9d1/proposals/0759-typed-transaction-signers.md",
     "kind": "official",
     "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0035",
+    "title": "Post-Quantum Readiness by Chain, step 05 \"Post-quantum wallet signers\", \"With partners and chains\": \"Post-quantum validation for smart accounts - In progress - Assessing how smart accounts, including EIP-7702 accounts, can verify leanSPHINCS signatures\" and \"Post-quantum transaction testing - Planned\". The page is Alchemy's own post-quantum tracker and says \"This tracker is a curated snapshot as of Dec 15, 2026\"; it is cited here only for Alchemy's own steps",
+    "publisher": "Alchemy",
+    "date": "2026-12-15",
+    "url": "https://www.alchemy.com/quantum-readiness",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0036",
+    "title": "ETHFALCON (README at 70ba38a): \"This is an experimental work, not audited: DO NOT USE IN PRODUCTION, LOSS OF FUND WILL OCCUR\"; the repository holds the NIST round-3 FALCON verifier, the EVM-friendly ETHFALCON variant that replaces SHAKE by Keccak, and EPERVIER",
+    "publisher": "ZKNOX (ZKNoxHQ, GitHub)",
+    "date": "2026-12-13",
+    "url": "https://github.com/ZKNoxHQ/ETHFALCON/blob/70ba38a006fd1d4b7cb916cdc6cc13b898fe02a3/README.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0037",
+    "title": "ETHDILITHIUM (README at ee33460): \"This is an experimental work, not audited: DO NOT USE IN PRODUCTION, LOSS OF FUND WILL OCCUR\"; the repository holds two DILITHIUM versions, one following the NIST released implementation and one tuned for EVM constraints, and its specification section reads \"TODO write specifications\"",
+    "publisher": "ZKNOX (ZKNoxHQ, GitHub)",
+    "date": "2026-12-20",
+    "url": "https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/ee33460ce48c428c649dc2ae1ac1c658f032b2b8/README.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0038",
+    "title": "ethereum/kohaku repository state read through GitHub's API: the default branch's head is still 80ab3b58 of 24 Nov 2026, the commit this page already cites, and the last change to packages/pq-account was 24 May 2026",
+    "publisher": "Ethereum Foundation, Kohaku (GitHub)",
+    "date": "",
+    "url": "https://github.com/ethereum/kohaku",
+    "kind": "code",
+    "accessed": "2026-12-22"
   }
 ]

@@ -252,8 +252,10 @@
         }
       ],
       "milestone": {
-        "text": "Testnets only (Sepolia, Arbitrum Sepolia); no mainnet date published (searched 2026-12-11)",
-        "refs": []
+        "text": "Testnets only (Sepolia, Arbitrum Sepolia); no mainnet date published, and the repository has not moved since 24 Nov 2026 (searched 2026-12-22) [[SA-0038]]",
+        "refs": [
+          "SA-0038"
+        ]
       },
       "details": [
         {
@@ -263,13 +265,21 @@
           ]
         },
         {
-          "text": "ML-DSA public keys (20 kB expanded) are stored in a separate contract. Verification gas, with {{ecdsa}} on secp256k1: ML-DSA 8.39M, MLDSAETH 5.12M, Falcon 4.06M, ETHFALCON 1.69M [[SA-0004]].",
+          "text": "ML-DSA public keys (20 kB expanded) are stored in a separate contract. Verification gas, with {{ecdsa}} on secp256k1, each figure an ECDSA verification plus a post-quantum one: ML-DSA 8.39M, MLDSAETH 5.12M, Falcon 4.06M, ETHFALCON 1.69M [[SA-0004]].",
           "refs": [
             "SA-0004"
           ]
+        },
+        {
+          "text": "The verifier contracts are ZKNOX's: ETHFALCON for Falcon and its Ethereum-friendly ETHFALCON variant, and ETHDILITHIUM for {{ml-dsa|ML-DSA}} and its MLDSAETH variant [[SA-0004]]. There is no separate MLDSAETH repository. Both carry their authors' own warning: \"This is an experimental work, not audited: DO NOT USE IN PRODUCTION, LOSS OF FUND WILL OCCUR\" [[SA-0036]] [[SA-0037]].",
+          "refs": [
+            "SA-0004",
+            "SA-0036",
+            "SA-0037"
+          ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-22"
     },
     {
       "id": "openzeppelin-starknet-pq",
@@ -615,6 +625,42 @@
           "text": "On Solana a post-quantum multisig still needs a classical fee payer. Until typed transaction signers are active, an {{eddsa|Ed25519}} key signs the transaction that carries the approval, and [[std:simd-0759]] says of an attacker who forges that key: \"Such attacks cannot steal a post-quantum wallet's assets, but can prevent its owner from accessing them\" [[SA-0034]]. The proposal is at status Idea and names Vector as one of the wallets it describes [[SA-0034]].",
           "refs": [
             "SA-0034"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "alchemy-smart-accounts",
+      "name": "Alchemy smart accounts",
+      "url": "https://www.alchemy.com",
+      "kind": "smart-account platform for EVM chains (accounts, bundler and gas manager)",
+      "layers": {
+        "status": {
+          "level": "planned",
+          "text": "Alchemy's own post-quantum roadmap puts wallet signers at step five, \"with partners and chains\". It says it is \"assessing how smart accounts, including [[std:eip-7702]] accounts, can verify leanSPHINCS signatures\", which it marks in progress, and lists post-quantum transaction testing through its bundler and gas manager as planned [[SA-0035]]. It also marks in progress a check of how the changes proposed for Ethereum's Hegotá upgrade affect its smart accounts, bundler and gas manager [[SA-0035]]. No proof of concept, benchmark or code is published, and no step carries a date (read 2026-12-22).",
+          "short": "Alchemy is assessing leanSPHINCS verification for its smart accounts; transaction testing planned, no code or date published.",
+          "refs": [
+            "SA-0035"
+          ]
+        }
+      },
+      "schemes": [
+        "hash-based-other"
+      ],
+      "today": [],
+      "params": "leanSPHINCS named as the scheme its smart accounts would verify; no parameter set given.",
+      "milestone": {
+        "text": "No dated post-quantum milestone published; Alchemy's roadmap gives stages, not dates (read 2026-12-22) [[SA-0035]]",
+        "refs": [
+          "SA-0035"
+        ]
+      },
+      "details": [
+        {
+          "text": "Alchemy's own framing of what a smart account can do: \"On Ethereum and other EVM chains, smart accounts can verify post-quantum signatures in their own code, so wallets can add post-quantum signers once their signing software supports them\" [[SA-0035]]. It notes that [[std:eip-7702]] accounts differ, because the original key keeps working until it is retired, which needs a change on each chain [[SA-0035]].",
+          "refs": [
+            "SA-0035"
           ]
         }
       ],

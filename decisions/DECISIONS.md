@@ -143,6 +143,7 @@ Each entry says who decided:
   - [D307 — Rejected: the claim that IR 8547 treats 112-bit algorithms differently from 128-bit ones (2026-12-22)](#d307--rejected-the-claim-that-ir-8547-treats-112-bit-algorithms-differently-from-128-bit-ones-2026-12-22)
   - [D311 — USDC's contract is cited at a pinned commit, because Sourcify has no copy and Blockscout's is a stub (2026-12-22)](#d311--usdcs-contract-is-cited-at-a-pinned-commit-because-sourcify-has-no-copy-and-blockscouts-is-a-stub-2026-12-22)
   - [D312 — Findings of the stablecoins review left out, and why (2026-12-22)](#d312--findings-of-the-stablecoins-review-left-out-and-why-2026-12-22)
+  - [D317 — A competing tracker is cited for its own author's plans, never for its assessments (2026-12-22)](#d317--a-competing-tracker-is-cited-for-its-own-authors-plans-never-for-its-assessments-2026-12-22)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -2007,6 +2008,33 @@ report.
 
 **Decided by:** a seat applying the review's assessment, as an assistant default. The ordering of what to
 take and what to drop is the assessment's.
+
+### D317 — A competing tracker is cited for its own author's plans, never for its assessments (2026-12-22)
+
+**Decision:** Alchemy's post-quantum readiness page is cited for Alchemy's own five steps and nothing
+else. No chain assessment, stage score or count is taken from it, and its reference says it is Alchemy's
+own tracker and carries the page's own words, "a curated snapshot as of Dec 15, 2026". The rule is
+general: where a source is both a project's own statement and a tracker of other projects, only the first
+half is citable here.
+
+**Why:** the page is this site's nearest equivalent — per-chain stage scores, TVL, a methodology section
+and a snapshot date — so taking its chain readings would be building rows from another tracker, which
+this site does not do. But Alchemy writing about Alchemy is a primary source, and refusing it for the
+company itself would lose the only published statement there is of what Alchemy's smart accounts are
+doing.
+
+The distinction also matters for the date. A snapshot page's claims about other projects go stale on the
+snapshot date; its claims about its own author are current until the page changes. Carrying both dates in
+the reference, the snapshot's and the access date, is what lets a later reader tell which kind of claim
+is being read.
+
+**Alternatives considered:** not citing the page at all, which was the first instinct after a sibling seat
+reported a deprecation notice on it; the report turned out to be wrong — the page carries no deprecation
+notice, and the only "deprecate" string on it is a milestone in Alchemy's own algorithm-deprecation
+timeline — but the tracker objection it led to is the real one and survives.
+
+**Decided by:** an assistant default in an assessment of the Smart-contract wallets review, applied by a
+seat.
 
 ## Data and categories
 

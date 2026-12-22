@@ -34,7 +34,7 @@ EXPECTED_ENTRY_COUNTS = {
     "software-kms": 4,  # D113: HashiCorp Vault, OpenBao, EJBCA and smallstep
     "exchanges": 19,
     "rollup-proofs": 12,  # Base, from the rollup-proofs review (22 Dec)
-    "smart-wallets": 9,
+    "smart-wallets": 10,
     "privacy-protocols": 9,  # coverage plan: Seal, Starknet Privacy (D33)
     "enclaves": 14,  # Android Keystore / KeyMint, from the enclaves review (22 Dec)
     "staking": 17,  # N7 (review §7); P1: seat3 ssv, obol, rocket-pool, ether-fi; seat4 six rows; the large LST/LRT set completed with Liquid Collective, Puffer, Kelp and Renzo (22 Dec)
