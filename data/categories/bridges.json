@@ -1397,7 +1397,7 @@
       },
       "details": [
         {
-          "text": "The bridge contract checks no signature: a claim must match a global exit root already recorded on Ethereum, through Merkle proofs of the exit [[BR-0270]]. Those roots are settled with validity or pessimistic proofs, whose curve is on the Polygon zkEVM row of Rollup proofs.",
+          "text": "The bridge contract checks no signature: a claim must match a global exit root already recorded on Ethereum, through Merkle proofs of the exit [[BR-0270]]. Those roots are settled with validity or pessimistic proofs, whose curve is on the Polygon Agglayer row of Rollup proofs.",
           "refs": [
             "BR-0270"
           ]
