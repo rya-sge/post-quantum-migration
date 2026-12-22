@@ -96,6 +96,31 @@ class DataContractTest(unittest.TestCase):
         self.assertAlmostEqual(totals["checked_btc"], totals["exposed_btc"] + totals["not_exposed_btc"], places=1)
         self.assertEqual(totals["checked"], totals["exposed_addresses"] + totals["not_exposed_addresses"])
 
+    def test_the_not_exposed_side_of_the_hundred_is_the_rows_it_stores(self):
+        """Before those rows were stored, `not_exposed_btc` was the one figure on the page that nothing could
+        check against anything (D300). Now it is a sum, like the exposed side."""
+        rows, totals = self.data["not_exposed"], self.data["top100"]
+        self.assertEqual(totals["not_exposed_addresses"], len(rows))
+        self.assertAlmostEqual(totals["not_exposed_btc"], sum(row["balance_btc"] for row in rows), places=1)
+        self.assertEqual(len(self.data["addresses"]) + len(rows), totals["checked"])
+
+    def test_a_not_exposed_row_claims_no_key_has_been_published(self):
+        for row in self.data["not_exposed"]:
+            self.assertEqual(row["spent_outputs"], 0, row["address"])
+            self.assertFalse(row["address"].startswith("bc1p"), row["address"])
+            self.assertEqual(row["why"], "never spent", row["address"])
+
+    def test_the_three_address_groups_never_hold_the_same_address_twice(self):
+        groups = ("addresses", "not_exposed", "exposed_outside_top100")
+        seen = [row["address"] for group in groups for row in self.data[group]]
+        self.assertEqual(len(seen), len(set(seen)), "an address in two groups at once")
+
+    def test_every_address_that_left_the_hundred_is_still_exposed(self):
+        for row in self.data["exposed_outside_top100"]:
+            self.assertIn(row["why"], BITCOIN_EXPOSURE_WHY, row["address"])
+            if row["why"] != "taproot":
+                self.assertGreater(row["spent_outputs"], 0, row["address"])
+
     def test_the_by_type_split_is_the_same_rows_counted_again(self):
         counted: dict[str, list] = {}
         for row in self.data["addresses"]:
@@ -186,6 +211,31 @@ class OwnerNameIsRefusedTest(unittest.TestCase):
         self.data["as_of"] = "yesterday"
         self.assertTrue(any("is not a YYYY-MM-DD date" in message for message in self.errors()))
 
+    def test_a_not_exposed_total_that_its_rows_do_not_support_is_an_error(self):
+        self.data["top100"]["not_exposed_btc"] = 9_000_000.0
+        self.assertTrue(any("not_exposed_btc says" in message for message in self.errors()))
+
+    def test_a_dropped_not_exposed_row_is_an_error_because_the_count_no_longer_matches(self):
+        self.data["not_exposed"] = self.data["not_exposed"][:-1]
+        self.assertTrue(any("not_exposed_addresses says" in message for message in self.errors()))
+
+    def test_a_not_exposed_row_that_has_spent_is_an_error(self):
+        """The group's whole claim is that these addresses have published no key, so a spend contradicts it."""
+        self.data["not_exposed"][0]["spent_outputs"] = 3
+        self.assertTrue(any("belongs in `addresses`" in message for message in self.errors()))
+
+    def test_a_taproot_address_cannot_be_listed_as_not_exposed(self):
+        self.data["not_exposed"][0]["address"] = "bc1pdwu79dady576y3fupmm82m3g7p2p9f6hgyeqy0tdg7ztxg7xrayqlkl8j9"
+        self.assertTrue(any("cannot be listed as not exposed" in message for message in self.errors()))
+
+    def test_a_row_that_left_the_hundred_still_has_to_say_why_it_is_exposed(self):
+        self.data["exposed_outside_top100"][0]["why"] = "never spent"
+        self.assertTrue(any("is not one of" in message for message in self.errors()))
+
+    def test_a_not_exposed_row_with_an_owner_is_an_error(self):
+        self.data["not_exposed"][0]["owner"] = "Some Exchange"
+        self.assertTrue(any("names no owner" in message for message in self.errors()))
+
     def test_a_by_type_line_that_no_row_supports_is_an_error(self):
         self.data["by_type"] = self.data["by_type"] + [{"type": "P2TR-2", "addresses": 1, "btc": 1.0}]
         self.assertTrue(any("is in no address row" in message for message in self.errors()))
@@ -212,6 +262,7 @@ class ThePageTest(unittest.TestCase):
         """A reader who finds an address here must be able to find it in the data. The page builds every row from
         the file, so an address in the HTML and not in the file would mean one was written into the prose."""
         known = {row["address"] for row in self.data["addresses"]}
+        known |= {row["address"] for row in self.data["exposed_outside_top100"]}
         known |= {proof["address"] for proof in self.data["proofs"]}
         found = set(re.findall(r"\b(?:bc1[a-z0-9]{39,59}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})\b", self.words))
         self.assertEqual(found - known, set())
@@ -231,10 +282,32 @@ class ThePageTest(unittest.TestCase):
             self.assertIn(f"{row['balance_btc']:,.2f}", self.page, row["address"])
             self.assertIn(f"{row['spent_outputs']:,}", self.page, row["address"])
 
-    def test_the_four_addresses_that_hold_nothing_are_listed_with_the_reason(self):
-        empty = [row for row in self.data["addresses"] if row["balance_btc"] == 0]
+    def test_the_addresses_that_hold_nothing_are_listed_with_the_reason(self):
+        """Every address that holds nothing has now left the hundred largest (D300), and the sentence that
+        explains why an empty row stays listed moved into that section with them."""
+        empty = [row for row in self.data["exposed_outside_top100"] if row["balance_btc"] == 0]
         self.assertTrue(empty, "no empty row left: drop this test with the sentence it guards")
-        self.assertIn(f"{len(empty)} had spent everything", self.words)
+        self.assertIn(f"{len(empty)} of them hold nothing at all", self.words)
+
+    def test_the_addresses_that_left_the_hundred_are_shown_and_counted_towards_nothing(self):
+        """Dropping them would make the headline fall for a reason that is not exposure, so they are kept out of
+        the figures but still printed, and the page says which of the two it is doing."""
+        left = self.data["exposed_outside_top100"]
+        self.assertTrue(left)
+        for row in left:
+            self.assertIn(row["address"], self.page, row["address"])
+        self.assertIn("Exposed, and no longer among the hundred largest", self.words)
+        self.assertIn("count towards none of the figures above", self.words)
+        # None of them is in the hundred, so none is in the exposed total.
+        counted = {row["address"] for row in self.data["addresses"]}
+        self.assertEqual(counted & {row["address"] for row in left}, set())
+
+    def test_the_never_spent_addresses_are_stored_but_not_printed(self):
+        """The reason they are stored is that the build can then hold `not_exposed_btc` to real rows. Printing a
+        table of addresses that have published no key is a different decision, and this page has not taken it."""
+        self.assertEqual(len(self.data["not_exposed"]), self.data["top100"]["not_exposed_addresses"])
+        for row in self.data["not_exposed"]:
+            self.assertNotIn(row["address"], self.page, row["address"])
 
     def test_the_comparison_keeps_every_source_and_what_its_method_measures(self):
         self.assertGreaterEqual(len(self.data["comparison"]), 3)

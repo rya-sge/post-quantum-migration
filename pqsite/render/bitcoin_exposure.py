@@ -9,6 +9,12 @@ renderer, and one link in the Networks column of the Categories menu.
 Everything shown comes from `data/bitcoin-exposure.json` through the loader and checks of `sitedata`; this module
 reads the data and validates nothing of its own. The one rule it enforces in code is the one that matters most:
 **no row names an owner.** The data holds addresses, balances and spend counts, and there is no field for a name.
+
+Three groups of the file carry addresses and only two of them are drawn (D300). `addresses` is the exposed side of
+the hundred and `exposed_outside_top100` the handful that have since dropped out of it, both shown. `not_exposed`
+is the never-spent remainder of the hundred: it is stored so that the build can hold `not_exposed_btc` to real
+rows instead of trusting the figure, and it is deliberately not drawn, because a table of addresses that have
+published no key is not what a reader comes to this page for.
 """
 
 from __future__ import annotations
@@ -79,6 +85,7 @@ def render(site: Site) -> dict[str, str]:
         _rules(data),
         _figures(data),
         _addresses(data),
+        _left_the_hundred(data),
         _proofs(data),
         _early_rewards(data),
         _comparison(data, site, ctx),
@@ -281,6 +288,48 @@ def _addresses(data: dict) -> str:
         + _table(ADDRESS_COLUMNS, "\n".join(rows), "exposed-addresses",
                  "Exposed addresses among the 100 largest")
         + "\n</div>\n</section>"
+    )
+
+
+def _left_the_hundred(data: dict) -> str:
+    """The exposed addresses that have dropped out of the hundred largest.
+
+    They are kept because the page's own principle says a published key stays published whatever the balance is,
+    and dropping them would make the headline fall for a reason that has nothing to do with exposure. They are
+    outside the hundred, so they count towards none of the figures above."""
+    rows = data.get("exposed_outside_top100") or []
+    if not rows:
+        return ""
+    written = []
+    for row in rows:
+        address = str(row.get("address", ""))
+        written.append(_row(
+            {
+                "address": f"<code>{esc(address)}</code>",
+                "address#class": ' class="btc-address"',
+                "type": f'<code>{esc(row.get("type", ""))}</code>',
+                "balance_btc": _btc(row.get("balance_btc", 0)),
+                "balance_btc#class": ' class="num"',
+                "spent_outputs": f'{row.get("spent_outputs", 0):,}',
+                "spent_outputs#class": ' class="num"',
+                "why": esc(WHY_WORDS.get(str(row.get("why", "")), row.get("why", ""))),
+            },
+            ADDRESS_COLUMNS,
+            "address",
+        ))
+    empty = sum(1 for row in rows if not (row.get("balance_btc") or 0))
+    return (
+        '<section id="left-the-hundred">\n<h2>Exposed, and no longer among the hundred largest</h2>\n'
+        f"<p>These {len(rows)} addresses were in the hundred largest when this page was first read and are not "
+        "any more, so they count towards none of the figures above. They are still listed, because the point of "
+        "the page is the key and not the balance.</p>\n"
+        + (f"<p>{empty} of them hold nothing at all, having spent everything they ever received. Their keys are "
+           "on the chain all the same, and a quantum attacker would not need them to hold anything today: coins "
+           "paid to one of these addresses tomorrow would arrive behind a key that is already public.</p>\n"
+           if empty else "")
+        + _table(ADDRESS_COLUMNS, "\n".join(written), "exposed-addresses",
+                 "Exposed addresses that have left the hundred largest")
+        + "\n</section>"
     )
 
 

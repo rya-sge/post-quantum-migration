@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-18",
- "chain_height": 980700,
+ "as_of": "2026-12-22",
+ "chain_height": 981181,
  "supply_btc": 20126820,
  "rules": [
   {
@@ -48,38 +48,38 @@
  ],
  "top100": {
   "checked": 100,
-  "checked_btc": 3118272.48,
-  "exposed_addresses": 49,
-  "exposed_btc": 1550544.09,
-  "exposed_still_holding": 45,
-  "not_exposed_addresses": 51,
-  "not_exposed_btc": 1567728.39
+  "checked_btc": 3199450.83,
+  "exposed_addresses": 43,
+  "exposed_btc": 1540701.15,
+  "exposed_still_holding": 43,
+  "not_exposed_addresses": 57,
+  "not_exposed_btc": 1658749.68
  },
  "by_type": [
   {
    "type": "P2WSH",
    "addresses": 13,
-   "btc": 564712.26
+   "btc": 563551.68
   },
   {
    "type": "P2WPKH",
-   "addresses": 17,
-   "btc": 517721.05
+   "addresses": 12,
+   "btc": 504220.19
   },
   {
    "type": "P2PKH",
    "addresses": 9,
-   "btc": 242426.74
+   "btc": 247534.69
   },
   {
    "type": "P2SH",
-   "addresses": 9,
-   "btc": 213042.04
+   "addresses": 8,
+   "btc": 212753.83
   },
   {
    "type": "P2TR",
    "addresses": 1,
-   "btc": 12642.0
+   "btc": 12640.76
   }
  ],
  "addresses": [
@@ -114,7 +114,7 @@
   {
    "address": "bc1q0ymzksy046tv4z88ts5nmu7s574umnwmdev3rt",
    "type": "P2WPKH",
-   "balance_btc": 72657.51,
+   "balance_btc": 76657.51,
    "spent_outputs": 4,
    "why": "spent"
   },
@@ -128,7 +128,7 @@
   {
    "address": "bc1qy3uw2kk45uj9vsy52rjfhydm2tnd6hreu8vha3",
    "type": "P2WPKH",
-   "balance_btc": 54316.18,
+   "balance_btc": 55086.18,
    "spent_outputs": 8,
    "why": "spent"
   },
@@ -140,6 +140,13 @@
    "why": "spent"
   },
   {
+   "address": "bc1qukw69mjxwp30adfqddv6gcyva26laxz562rhlk",
+   "type": "P2WPKH",
+   "balance_btc": 50466.6,
+   "spent_outputs": 20,
+   "why": "spent"
+  },
+  {
    "address": "bc1q0j55cut9nd2c88tnnsfultdx696c8lt6n4n0su",
    "type": "P2WPKH",
    "balance_btc": 48649.97,
@@ -147,37 +154,30 @@
    "why": "spent"
   },
   {
-   "address": "bc1qukw69mjxwp30adfqddv6gcyva26laxz562rhlk",
-   "type": "P2WPKH",
-   "balance_btc": 46466.6,
-   "spent_outputs": 20,
+   "address": "1Pzaqw98PeRfyHypfqyEgg5yycJRsENrE7",
+   "type": "P2PKH",
+   "balance_btc": 44628.57,
+   "spent_outputs": 504,
    "why": "spent"
   },
   {
    "address": "bc1q4j7fcl8zx5yl56j00nkqez9zf3f6ggqchwzzcs5hjxwqhsgxvavq3qfgpr",
    "type": "P2WSH",
-   "balance_btc": 42815.08,
-   "spent_outputs": 3784,
+   "balance_btc": 42781.58,
+   "spent_outputs": 3799,
    "why": "spent"
   },
   {
    "address": "1EoGpcfUVYtLqptk2C8y31brTGfow3PJFM",
    "type": "P2PKH",
-   "balance_btc": 42413.09,
+   "balance_btc": 42624.26,
    "spent_outputs": 22,
-   "why": "spent"
-  },
-  {
-   "address": "1Pzaqw98PeRfyHypfqyEgg5yycJRsENrE7",
-   "type": "P2PKH",
-   "balance_btc": 42118.04,
-   "spent_outputs": 500,
    "why": "spent"
   },
   {
    "address": "1PJiGp2yDLvUgqeBsuZVCBADArNsk6XEiw",
    "type": "P2PKH",
-   "balance_btc": 41074.58,
+   "balance_btc": 41183.58,
    "spent_outputs": 80,
    "why": "spent"
   },
@@ -217,6 +217,13 @@
    "why": "spent"
   },
   {
+   "address": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+   "type": "P2WPKH",
+   "balance_btc": 25052.27,
+   "spent_outputs": 111047,
+   "why": "spent"
+  },
+  {
    "address": "15cHRgVrGKz7qp2JL2N5mkB2MCFGLcnHxv",
    "type": "P2PKH",
    "balance_btc": 24996.85,
@@ -231,13 +238,6 @@
    "why": "spent"
   },
   {
-   "address": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
-   "type": "P2WPKH",
-   "balance_btc": 24612.45,
-   "spent_outputs": 110901,
-   "why": "spent"
-  },
-  {
    "address": "bc1qcpflj68s3ahy4xajez4d8v3vk28pvf7qte2jmlftvxzfke2u6mqsge3gvh",
    "type": "P2WSH",
    "balance_btc": 23866.33,
@@ -247,8 +247,8 @@
   {
    "address": "bc1qx2x5cqhymfcnjtg902ky6u5t5htmt7fvqztdsm028hkrvxcl4t2sjtpd9l",
    "type": "P2WSH",
-   "balance_btc": 21676.1,
-   "spent_outputs": 10512,
+   "balance_btc": 21707.21,
+   "spent_outputs": 10555,
    "why": "spent"
   },
   {
@@ -261,8 +261,8 @@
   {
    "address": "bc1q88zfnu6wjqqpxyaksmc3mcgakwaqt7z68tkw0jx87gdn25fhfkuqy23psm",
    "type": "P2WSH",
-   "balance_btc": 18000.16,
-   "spent_outputs": 1353,
+   "balance_btc": 18082.31,
+   "spent_outputs": 1372,
    "why": "spent"
   },
   {
@@ -273,45 +273,31 @@
    "why": "spent"
   },
   {
-   "address": "35Uf66xQuAyha4HwACSLEWrjfANiQGvQub",
-   "type": "P2SH",
-   "balance_btc": 16087.4,
-   "spent_outputs": 4,
+   "address": "12VuUfQHTGqWDvBzm8TBad1mZBm4hjGEzN",
+   "type": "P2PKH",
+   "balance_btc": 15776.28,
+   "spent_outputs": 658,
    "why": "spent"
   },
   {
-   "address": "12VuUfQHTGqWDvBzm8TBad1mZBm4hjGEzN",
-   "type": "P2PKH",
-   "balance_btc": 15770.4,
-   "spent_outputs": 657,
+   "address": "35Uf66xQuAyha4HwACSLEWrjfANiQGvQub",
+   "type": "P2SH",
+   "balance_btc": 15756.8,
+   "spent_outputs": 67,
    "why": "spent"
   },
   {
    "address": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
    "type": "P2PKH",
-   "balance_btc": 14568.07,
+   "balance_btc": 15087.24,
    "spent_outputs": 917,
    "why": "spent"
   },
   {
    "address": "bc1qlt5nm3kflne7rht4alsnzdzad878ld5rcu4na0",
    "type": "P2WPKH",
-   "balance_btc": 13429.56,
+   "balance_btc": 13474.36,
    "spent_outputs": 50604,
-   "why": "spent"
-  },
-  {
-   "address": "bc1qvzgrkefd8v536de2vqhx4d25e5rly7lgk3p2vp",
-   "type": "P2WPKH",
-   "balance_btc": 13394.15,
-   "spent_outputs": 218,
-   "why": "spent"
-  },
-  {
-   "address": "bc1qx9n80t5q7tfmutzaj0ramzzzsvtveara68zntc",
-   "type": "P2WPKH",
-   "balance_btc": 13169.2,
-   "spent_outputs": 35478,
    "why": "spent"
   },
   {
@@ -324,16 +310,23 @@
   {
    "address": "3FM9vDYsN2iuMPKWjAcqgyahdwdrUxhbJ3",
    "type": "P2SH",
-   "balance_btc": 12682.54,
+   "balance_btc": 12724.93,
    "spent_outputs": 368,
    "why": "spent"
   },
   {
    "address": "bc1pdwu79dady576y3fupmm82m3g7p2p9f6hgyeqy0tdg7ztxg7xrayqlkl8j9",
    "type": "P2TR",
-   "balance_btc": 12642.0,
-   "spent_outputs": 49067,
+   "balance_btc": 12640.76,
+   "spent_outputs": 49243,
    "why": "taproot"
+  },
+  {
+   "address": "1LVYbnSX6f6vE2Zn4zs2oZ4eKyBgzkqaay",
+   "type": "P2PKH",
+   "balance_btc": 12229.83,
+   "spent_outputs": 12,
+   "why": "spent"
   },
   {
    "address": "3FsnCQKoqVESiKaXbtE3cgxrtCfGcq5aq8",
@@ -345,15 +338,15 @@
   {
    "address": "bc1qxe6nlda4y4h6ekj7jm9klr6vn6h9pmy8pn6yzycceqzj08532z4qxxrlza",
    "type": "P2WSH",
-   "balance_btc": 11287.98,
-   "spent_outputs": 108,
+   "balance_btc": 11084.2,
+   "spent_outputs": 114,
    "why": "spent"
   },
   {
-   "address": "bc1q2tmtz7fje4qh3prfa3hjmghnh7c9fsyndlzf96w5rycw55jyxwnshqpgtd",
+   "address": "bc1qj32qetrlx24ylt0h2m87ef2hhuzc9w2d5vn0zdc4tefm69rxe07s238mxv",
    "type": "P2WSH",
-   "balance_btc": 10898.95,
-   "spent_outputs": 63,
+   "balance_btc": 10879.98,
+   "spent_outputs": 30,
    "why": "spent"
   },
   {
@@ -364,66 +357,31 @@
    "why": "spent"
   },
   {
-   "address": "bc1qj32qetrlx24ylt0h2m87ef2hhuzc9w2d5vn0zdc4tefm69rxe07s238mxv",
-   "type": "P2WSH",
-   "balance_btc": 10706.17,
-   "spent_outputs": 30,
-   "why": "spent"
-  },
-  {
-   "address": "bc1qdpjlmemwdvgmyj02eh97myu7pkxyqdwsmcq56dmdg468f2lag0yq7hg60d",
-   "type": "P2WSH",
-   "balance_btc": 10674.51,
-   "spent_outputs": 20,
+   "address": "bc1qx9n80t5q7tfmutzaj0ramzzzsvtveara68zntc",
+   "type": "P2WPKH",
+   "balance_btc": 10737.21,
+   "spent_outputs": 37452,
    "why": "spent"
   },
   {
    "address": "bc1qmcktr3a5977le0dw632ka3agj53eclxgzhzlu5",
    "type": "P2WPKH",
-   "balance_btc": 10666.68,
-   "spent_outputs": 10,
+   "balance_btc": 10626.93,
+   "spent_outputs": 11,
    "why": "spent"
   },
   {
-   "address": "1LVYbnSX6f6vE2Zn4zs2oZ4eKyBgzkqaay",
-   "type": "P2PKH",
-   "balance_btc": 10477.63,
-   "spent_outputs": 12,
+   "address": "bc1q2tmtz7fje4qh3prfa3hjmghnh7c9fsyndlzf96w5rycw55jyxwnshqpgtd",
+   "type": "P2WSH",
+   "balance_btc": 10200.36,
+   "spent_outputs": 64,
    "why": "spent"
   },
   {
-   "address": "bc1qumvs45e69rvfd9vqknzyz9wg0xzvnhmx6mt3cc",
-   "type": "P2WPKH",
-   "balance_btc": 6889.59,
-   "spent_outputs": 143,
-   "why": "spent"
-  },
-  {
-   "address": "bc1qyur7y9ryxcn628p2vxheaxklt9l40w9dz9wujd",
-   "type": "P2WPKH",
-   "balance_btc": 0.0,
-   "spent_outputs": 2,
-   "why": "spent"
-  },
-  {
-   "address": "38vgJYnab9swa5Bfz75JiKcZNxGekJw1dN",
-   "type": "P2SH",
-   "balance_btc": 0.0,
-   "spent_outputs": 1,
-   "why": "spent"
-  },
-  {
-   "address": "bc1q5vv5ecwkywy6xscwtyfecduz5wxwumzedhvysa",
-   "type": "P2WPKH",
-   "balance_btc": 0.0,
-   "spent_outputs": 616,
-   "why": "spent"
-  },
-  {
-   "address": "bc1qns6zyws6uq9kwl7fnn0fg3qmpnw3gul3nk88qx",
-   "type": "P2WPKH",
-   "balance_btc": 0.0,
-   "spent_outputs": 3,
+   "address": "bc1qdpjlmemwdvgmyj02eh97myu7pkxyqdwsmcq56dmdg468f2lag0yq7hg60d",
+   "type": "P2WSH",
+   "balance_btc": 10162.73,
+   "spent_outputs": 21,
    "why": "spent"
   }
  ],
@@ -517,7 +475,7 @@
    "refs": [
     "BX-0004"
    ],
-   "difference": "A whole-chain count, against our 100 addresses. Its P2PK figure sits inside our sampled range, and its reused-address total is the one our 1,537,902 BTC is a floor under."
+   "difference": "A whole-chain count, against our 100 addresses. Its P2PK figure sits inside our sampled range, and its reused-address total is the one our 1,528,060 BTC of exposed non-Taproot balance is a floor under."
   },
   {
    "source": "Chainalysis, on X",
@@ -530,8 +488,8 @@
   },
   {
    "source": "This page",
-   "source_as_of": "2026-12-18",
-   "figure": "7.7% of supply, 1,550,544 BTC, in 49 of the 100 largest addresses",
+   "source_as_of": "2026-12-22",
+   "figure": "7.7% of supply, 1,540,701 BTC, in 43 of the 100 largest addresses",
    "refs": [],
    "difference": "A floor from a hand-checkable list, not a total. Every row can be re-read from the chain in one request, which none of the network-wide figures can be."
   }
@@ -539,6 +497,10 @@
  "method": [
   {
    "text": "The candidate list is the published rich list of the 100 largest addresses [[BX-0001]]. It decides which addresses are checked and nothing else: every figure on this page was read again from the chain.",
+   "refs": []
+  },
+  {
+   "text": "That rich list refused our requests on 22 December 2026, so the candidate list for this read was taken second-hand, from a review that had read it the same day. The addresses it names are what we checked; their balances, spend counts and exposure are our own reads, but that these are the hundred largest is the one claim on this page we could not verify ourselves.",
    "refs": []
   },
   {
@@ -564,7 +526,7 @@
    "refs": []
   },
   {
-   "text": "The count is of addresses, and one key set can stand behind more than one of them. 3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd and 3FM9vDYsN2iuMPKWjAcqgyahdwdrUxhbJ3 publish the same three public keys, in redeem scripts that differ only by four bytes the script then drops, so the 66,987 BTC in those two rows sits behind one 2-of-3 key set that two private keys would open.",
+   "text": "The count is of addresses, and one key set can stand behind more than one of them. 3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd and 3FM9vDYsN2iuMPKWjAcqgyahdwdrUxhbJ3 publish the same three public keys, in redeem scripts that differ only by four bytes the script then drops, so the 67,030 BTC in those two rows sits behind one 2-of-3 key set that two private keys would open.",
    "refs": []
   },
   {
@@ -572,15 +534,19 @@
    "refs": []
   },
   {
-   "text": "Exposure attaches to the address, not to the coin. Once an address has spent once, every coin still sitting there is behind a key anyone can read, including coins paid in afterwards. Read again four days later, on 22 December 2026 at block 981,179, these 49 addresses held 1,554,616 BTC, 4,072 more than the table above: 16 of them had gained 14,694 BTC between them while 9 had lost 10,622.",
+   "text": "Exposure attaches to the address, not to the coin. Once an address has spent once, every coin still sitting there is behind a key anyone can read, including coins paid in afterwards. The 49 addresses this page listed on 18 December held 1,550,544 BTC then and 1,554,616 BTC four days later, 16 of them gaining 14,694 BTC between them while 9 lost 10,622: coins keep arriving behind keys that are already public.",
    "refs": []
   },
   {
-   "text": "Balances move block by block, and four of the 49 held nothing when the chain was read because they had already spent everything. They stay listed: their keys are public whatever the balance is.",
+   "text": "Balances move block by block, and four of the addresses below hold nothing at all, having already spent everything. All four have now fallen out of the hundred largest, and they stay listed for the same reason they were listed before: their keys are public whatever the balance is.",
    "refs": []
   },
   {
    "text": "One address, bc1qx9t2l3pyny2spqpqlye8svce70nppwtaxwdrp4, has spent exactly one output, worth 7.20 BTC, so its public key was published in whichever transaction spent that output. The spending transaction was not located in the history read on 22 December 2026, at block 981,179; not finding it is not evidence that there is none, and the page's rule makes the address exposed either way.",
+   "refs": []
+  },
+  {
+   "text": "The exposed figure fell between 18 and 22 December, and not because any key became private again. Six of the 49 addresses read on 18 December have dropped out of the hundred largest, so they no longer count towards the headline, while every address that joined the hundred has never spent.",
    "refs": []
   },
   {
@@ -590,6 +556,451 @@
   {
    "text": "A falling share is not a falling risk for any one holder. The share drops only because coins move to fresh addresses; a key that has been published stays published.",
    "refs": []
+  }
+ ],
+ "exposed_outside_top100": [
+  {
+   "address": "bc1qvzgrkefd8v536de2vqhx4d25e5rly7lgk3p2vp",
+   "type": "P2WPKH",
+   "balance_btc": 7797.94,
+   "spent_outputs": 221,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qumvs45e69rvfd9vqknzyz9wg0xzvnhmx6mt3cc",
+   "type": "P2WPKH",
+   "balance_btc": 5994.1,
+   "spent_outputs": 145,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qyur7y9ryxcn628p2vxheaxklt9l40w9dz9wujd",
+   "type": "P2WPKH",
+   "balance_btc": 0.0,
+   "spent_outputs": 2,
+   "why": "spent"
+  },
+  {
+   "address": "38vgJYnab9swa5Bfz75JiKcZNxGekJw1dN",
+   "type": "P2SH",
+   "balance_btc": 0.0,
+   "spent_outputs": 1,
+   "why": "spent"
+  },
+  {
+   "address": "bc1q5vv5ecwkywy6xscwtyfecduz5wxwumzedhvysa",
+   "type": "P2WPKH",
+   "balance_btc": 0.0,
+   "spent_outputs": 616,
+   "why": "spent"
+  },
+  {
+   "address": "bc1qns6zyws6uq9kwl7fnn0fg3qmpnw3gul3nk88qx",
+   "type": "P2WPKH",
+   "balance_btc": 0.0,
+   "spent_outputs": 3,
+   "why": "spent"
+  }
+ ],
+ "not_exposed": [
+  {
+   "address": "bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd",
+   "type": "P2WPKH",
+   "balance_btc": 100000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt",
+   "type": "P2WPKH",
+   "balance_btc": 94643.49,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1FeexV6bAHb8ybZjqQMjJrcCrHGW9sb6uF",
+   "type": "P2PKH",
+   "balance_btc": 79957.27,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q8yj0herd4r4yxszw3nkfvt53433thk0f5qst4g",
+   "type": "P2WPKH",
+   "balance_btc": 78317.04,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qa5wkgaew2dkv56kfvj49j0av5nml45x9ek9hz6",
+   "type": "P2WPKH",
+   "balance_btc": 69370.18,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qnpzv8j5q0m05s8axksa8z56mgr8h4crgpqz5mc",
+   "type": "P2WPKH",
+   "balance_btc": 66000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph",
+   "type": "P2WPKH",
+   "balance_btc": 54000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1LdRcdxfbSnmCYYNdeYpUnztiYzVfBEQeC",
+   "type": "P2PKH",
+   "balance_btc": 53880.07,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qjvwl8s36vpd22m7sxjfg7pencmfatspst4tpe5",
+   "type": "P2WPKH",
+   "balance_btc": 53000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1AC4fMwgY8j9onSbXEWeH6Zan8QGMSdmtA",
+   "type": "P2PKH",
+   "balance_btc": 51830.4,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qhauqjz4wae4tr4f52pjze5fwsfvq44lm4ajr8y",
+   "type": "P2WPKH",
+   "balance_btc": 50901.64,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q3rmpl50ppalxsd7szg6w3wyu00s6e0c0wme6mz",
+   "type": "P2WPKH",
+   "balance_btc": 47927.08,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qa48crqszqflx93ytzhwwr5lnkkjzaq9qg37mdd",
+   "type": "P2WPKH",
+   "balance_btc": 47581.89,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1LruNZjwamWJXThX2Y8C2d47QqhAkkc5os",
+   "type": "P2PKH",
+   "balance_btc": 44000.09,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q70wy90qqr4vh5js7mkull8t27uagvdhxvmaejh",
+   "type": "P2WPKH",
+   "balance_btc": 44000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qufj6y9n2l7r738n53gydte9j65qar6ja06m33m",
+   "type": "P2WPKH",
+   "balance_btc": 43017.35,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q4mnmkt6l2lztjasfvyyufe3rjteevwkk9wrpm9",
+   "type": "P2WPKH",
+   "balance_btc": 40457.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q7ydrtdn8z62xhslqyqtyt38mm4e2c4h3mxjkug",
+   "type": "P2WPKH",
+   "balance_btc": 36000.42,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "12tkqA9xSoowkzoERHMWNKsTey55YEBqkv",
+   "type": "P2PKH",
+   "balance_btc": 28151.06,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "3FsDiWdG76meMpdCLbVV4dUXhrFyaLrtxL",
+   "type": "P2SH",
+   "balance_btc": 27437.36,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "3HX6egtUnvcNk7UMbtHmUxMT2CJUNoucVU",
+   "type": "P2SH",
+   "balance_btc": 27378.48,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1N7jWmv63mkMdsYzbNUVHbEYDQfcq1u8Yp",
+   "type": "P2PKH",
+   "balance_btc": 24051.76,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q8nyl5d7vxg7lv5dp8ehx8vfgwqzatlqtg7lj5mfh0t76jlwgx6xssacw56",
+   "type": "P2WSH",
+   "balance_btc": 20000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1PeizMg76Cf96nUQrYg8xuoZWLQozU5zGW",
+   "type": "P2PKH",
+   "balance_btc": 19414.43,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q2pkj5vp7dly5pm2rkstf8u5jlwnxgr59mj5cv0",
+   "type": "P2WPKH",
+   "balance_btc": 18000.01,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qqppwyad27uzj9tqsh5pcrtfsaljxrqdrvg8578",
+   "type": "P2WPKH",
+   "balance_btc": 18000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qndz0s8ujsn4aqx3yqn82sjg6yvkfv7f57l3rxu",
+   "type": "P2WPKH",
+   "balance_btc": 18000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q6fh7klxmr9c5vcj470u2f2w7rgmycn4t22ph3l",
+   "type": "P2WPKH",
+   "balance_btc": 18000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qghl4u8vggk33k2ms78cwqnkgy3d75293v8jkuw",
+   "type": "P2WPKH",
+   "balance_btc": 18000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qq3npt5y4masfl8gunne9gettsk2mjvdy8cqkyc",
+   "type": "P2WPKH",
+   "balance_btc": 18000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qkwf94mh6x69qm5zms35f8m4ydh04eqlf3yqpj8",
+   "type": "P2WPKH",
+   "balance_btc": 18000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qdajf0dxcrph4x969qds39dw6k3es4vtdecmq58",
+   "type": "P2WPKH",
+   "balance_btc": 18000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q8ltjf3g48jsaxc8zll9c729dnthxc62qk5wwxj",
+   "type": "P2WPKH",
+   "balance_btc": 18000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qn9wf8p339sf6wa2ayq6anr6u7s3xj499y9qu9e",
+   "type": "P2WPKH",
+   "balance_btc": 18000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "38rFtDdFpXc4y6XPbSnNd2UvveEt5Xms2E",
+   "type": "P2SH",
+   "balance_btc": 16116.32,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qs3gt7579de9yuf4ff9d7zhq45x7wlsl04ac6jc",
+   "type": "P2WPKH",
+   "balance_btc": 15600.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "3HCD9DUSmrjm4E4V4z8GpAY1P6Ao8MxLNE",
+   "type": "P2SH",
+   "balance_btc": 15350.05,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qah9xh9glqhs795u8unkuhttjw52ttcgwkhkf9t",
+   "type": "P2WPKH",
+   "balance_btc": 15297.16,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "175mUv6t5BgXTvoo8UHfoYh3tbWraT5LsK",
+   "type": "P2PKH",
+   "balance_btc": 14745.56,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qxuqwdxvvufta6wxdwxp2jut6gkyhtuvjhw8awkzuvw6ac76rznvsuv2796",
+   "type": "P2WSH",
+   "balance_btc": 13333.95,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qvrwzs8unvu35kcred2z5ujjef36s5jgf3y6tp8",
+   "type": "P2WPKH",
+   "balance_btc": 13107.91,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q4vxn43l44h30nkluqfxd9eckf45vr2awz38lwa",
+   "type": "P2WPKH",
+   "balance_btc": 13003.02,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q77sdvedqmzyx4hhe764lt4u82nckkx27tlez5u",
+   "type": "P2WPKH",
+   "balance_btc": 13000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q56p075cgup705urqy2w8hwggcf7h7k039afh0g",
+   "type": "P2WPKH",
+   "balance_btc": 12426.96,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "3M8q3ZzwNtZcyCUz3HMkBSLx1piuv3i1Dn",
+   "type": "P2SH",
+   "balance_btc": 11987.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qvckrfwcppqkkx83nn0j3k5vlc6pa5a65huykdcnhypf6qtjjweus6zdp2s",
+   "type": "P2WSH",
+   "balance_btc": 11500.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1F34duy2eeMz5mSrvFepVzy7Y1rBsnAyWC",
+   "type": "P2PKH",
+   "balance_btc": 10770.54,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qxlth5har0qasqvattsjvgp80st2x402u5shuud",
+   "type": "P2WPKH",
+   "balance_btc": 10500.01,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qdd2ya55k24d9kc2ez5h67dwcfsd9mhtjvc7jlh",
+   "type": "P2WPKH",
+   "balance_btc": 10393.8,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "14FEEMRhaUwMbhf2rA1cFXmS1Zuk9nc9eq",
+   "type": "P2PKH",
+   "balance_btc": 10306.35,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1Q8QR5k32hexiMQnRgkJ6fmmjn5fMWhdv9",
+   "type": "P2PKH",
+   "balance_btc": 10216.72,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qsxdxm0exqdsmnl9ejrz250xqxrxpxkgf5nhhtq",
+   "type": "P2WPKH",
+   "balance_btc": 10001.74,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1Ki3WTEEqTLPNsN5cGTsMkL2sJ4m5mdCXT",
+   "type": "P2PKH",
+   "balance_btc": 10000.03,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "1CY7fykRLWXeSbKB885Kr4KjQxmDdvW923",
+   "type": "P2PKH",
+   "balance_btc": 10000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q0jnn5rduy92qr6uvmzps2pgf8t9j50fm25yt2w5t28h52vxkpd8q8j6xnx",
+   "type": "P2WSH",
+   "balance_btc": 10000.0,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1q3zw7an9mtg3aq3gdnvn7xqnl67f8j06wmn2xm7",
+   "type": "P2WPKH",
+   "balance_btc": 9975.55,
+   "spent_outputs": 0,
+   "why": "never spent"
+  },
+  {
+   "address": "bc1qxkhwkn623l5lg4rx9vx8cujmleaga0eg6wc7p6",
+   "type": "P2WPKH",
+   "balance_btc": 9799.99,
+   "spent_outputs": 0,
+   "why": "never spent"
   }
  ]
 }

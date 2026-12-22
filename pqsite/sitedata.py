@@ -193,6 +193,8 @@ BITCOIN_EXPOSURE_CITING = ("method", "caveats", "comparison")
 BITCOIN_EXPOSURE_ROWS: dict[str, tuple[str, ...]] = {
     "rules": ("type", "address_form", "when", "exposed"),
     "addresses": ("address", "type", "balance_btc", "spent_outputs", "why"),
+    "not_exposed": ("address", "type", "balance_btc", "spent_outputs", "why"),
+    "exposed_outside_top100": ("address", "type", "balance_btc", "spent_outputs", "why"),
     "proofs": ("type", "address", "where", "revealed"),
     "p2pk_sample": ("blocks", "coinbases", "p2pk", "unspent", "btc"),
     "comparison": ("source", "source_as_of", "figure", "difference"),
@@ -200,13 +202,18 @@ BITCOIN_EXPOSURE_ROWS: dict[str, tuple[str, ...]] = {
 # The counts and totals the page prints as its headline figures, each of which the rows must agree with.
 BITCOIN_EXPOSURE_TOTALS = ("checked", "checked_btc", "exposed_addresses", "exposed_btc", "exposed_still_holding",
                            "not_exposed_addresses", "not_exposed_btc")
-# Why a row is exposed: the two words `render/bitcoin_exposure.py` knows how to print.
+# Why a row is exposed: the two words `render/bitcoin_exposure.py` knows how to print. `not_exposed` rows carry the
+# opposite claim and have their own word, because "exposed" and "not exposed" are not the same question (D258).
 BITCOIN_EXPOSURE_WHY = ("spent", "taproot")
+BITCOIN_EXPOSURE_WHY_NOT_EXPOSED = ("never spent",)
+# The groups whose rows must every one be exposed, and so carry a word from BITCOIN_EXPOSURE_WHY. The six addresses
+# that have left the hundred largest are among them: they are exposed, and only their rank changed.
+BITCOIN_EXPOSURE_EXPOSED_ROWS = ("addresses", "exposed_outside_top100")
 # A field no row that carries an address may have. Publishing an address is a statement of fact about the chain;
 # publishing a name beside it is an attribution this project cannot support from the chain alone, so the shape of
 # the data refuses one rather than leaving it to a reviewer to notice (D258).
 BITCOIN_EXPOSURE_NAMES_AN_OWNER = ("owner", "entity", "label", "name", "exchange", "wallet", "attribution", "holder")
-BITCOIN_EXPOSURE_ADDRESS_ROWS = ("addresses", "proofs")  # the groups that check must run on
+BITCOIN_EXPOSURE_ADDRESS_ROWS = ("addresses", "not_exposed", "exposed_outside_top100", "proofs")
 BITCOIN_EXPOSURE_BTC_TOLERANCE = 0.5  # the rows are rounded to the cent; the total may differ by less than a bitcoin
 
 # Groups a reader can show on their own above a status table (the person's request, 2026-12-13): a category lists
@@ -1983,8 +1990,20 @@ def _check_bitcoin_exposure_rows(group: str, rows: list, fields: tuple[str, ...]
             if named:
                 problems.append(error(where, f"carries {', '.join(named)}: a row with an address names no owner "
                                              "unless that owner published the address themselves (D258)"))
-        if group == "addresses" and row.get("why") not in BITCOIN_EXPOSURE_WHY:
+        if group in BITCOIN_EXPOSURE_EXPOSED_ROWS and row.get("why") not in BITCOIN_EXPOSURE_WHY:
             problems.append(error(where, f"why {row.get('why')!r} is not one of {', '.join(BITCOIN_EXPOSURE_WHY)}"))
+        if group == "not_exposed":
+            if row.get("why") not in BITCOIN_EXPOSURE_WHY_NOT_EXPOSED:
+                problems.append(error(where, f"why {row.get('why')!r} is not one of "
+                                             f"{', '.join(BITCOIN_EXPOSURE_WHY_NOT_EXPOSED)}"))
+            # The one claim this group makes: these addresses have published no key. A spend, or a Taproot
+            # output, would make the row belong in `addresses` instead, so the loader refuses it here.
+            if (row.get("spent_outputs") or 0) > 0:
+                problems.append(error(where, f"spent_outputs {row.get('spent_outputs')} on a not-exposed row: "
+                                             "an address that has spent belongs in `addresses`"))
+            if str(row.get("address", "")).startswith("bc1p"):
+                problems.append(error(where, "a Taproot address publishes its key with no spend, so it cannot "
+                                             "be listed as not exposed"))
     return problems
 
 
@@ -1998,9 +2017,11 @@ def _check_bitcoin_exposure_totals(data: dict, where: str) -> list[Problem]:
     if problems:
         return problems
     rows = [row for row in data.get("addresses") or [] if isinstance(row, dict)]
+    unexposed = [row for row in data.get("not_exposed") or [] if isinstance(row, dict)]
     counted = {
         "exposed_addresses": len(rows),
         "exposed_still_holding": sum(1 for row in rows if (row.get("balance_btc") or 0) > 0),
+        "not_exposed_addresses": len(unexposed),
     }
     for name, found in counted.items():
         if totals[name] != found:
@@ -2009,6 +2030,12 @@ def _check_bitcoin_exposure_totals(data: dict, where: str) -> list[Problem]:
     if abs(summed - float(totals["exposed_btc"])) > BITCOIN_EXPOSURE_BTC_TOLERANCE:
         problems.append(error(f"{where}#top100", f"exposed_btc says {totals['exposed_btc']:,.2f} and the address "
                                                  f"rows sum to {summed:,.2f}"))
+    # The other side of the hundred, held to the same standard: before the never-spent addresses were stored, this
+    # figure was the one number on the page that nothing could check (D300).
+    unexposed_sum = sum(float(row.get("balance_btc") or 0) for row in unexposed)
+    if abs(unexposed_sum - float(totals["not_exposed_btc"])) > BITCOIN_EXPOSURE_BTC_TOLERANCE:
+        problems.append(error(f"{where}#top100", f"not_exposed_btc says {totals['not_exposed_btc']:,.2f} and the "
+                                                 f"not-exposed rows sum to {unexposed_sum:,.2f}"))
     whole = float(totals["not_exposed_btc"]) + float(totals["exposed_btc"])
     if abs(whole - float(totals["checked_btc"])) > BITCOIN_EXPOSURE_BTC_TOLERANCE:
         problems.append(error(f"{where}#top100", f"exposed_btc and not_exposed_btc sum to {whole:,.2f}, not to "
