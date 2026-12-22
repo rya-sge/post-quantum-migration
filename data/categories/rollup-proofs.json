@@ -870,6 +870,13 @@
         "RP-0042",
         "RP-0061"
       ]
+    },
+    {
+      "text": "Ask whether the verifier contract can be replaced at all, and who decides. Aztec's is immutable with no setter, so a post-quantum one means deploying a new rollup and having governance adopt it, while Starknet's sits behind Proxy and CallProxy contracts whose upgrade keys matter as much as the proof [[RP-0051]] [[RP-0038]].",
+      "refs": [
+        "RP-0051",
+        "RP-0038"
+      ]
     }
   ]
 }
