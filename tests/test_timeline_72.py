@@ -113,17 +113,22 @@ class RealTimelineTopicsTest(unittest.TestCase):
                 with self.subTest(period=anchor):
                     self.assertIn(anchor, self.ids)
 
-    def test_a_busy_real_month_keeps_its_month_anchor_above_its_topic_headings(self):
+    def test_a_busy_real_month_keeps_its_month_anchor_above_its_day_headings(self):
+        """D321: a busy month is grouped by day, newest first, and the month anchor still sits above the first."""
         per_month = Counter(event_anchor(str(item["date"])) for item in self.site.timeline)
         busy = [anchor for anchor, count in per_month.items() if count > SPLIT_ABOVE and anchor.startswith("m-")]
-        self.assertTrue(busy, "no month over the split threshold in the data: the real split is not exercised")
+        self.assertTrue(busy, "no month over the split threshold in the data: the real grouping is not exercised")
         for month in busy:
             with self.subTest(month=month):
-                topics = {item["topic"] for item in self.site.timeline if event_anchor(str(item["date"])) == month}
-                expected = [f"{month}-{topic}" for topic in TIMELINE_TOPICS if topic in topics]
+                dates = [str(item["date"]) for item in self.site.timeline if event_anchor(str(item["date"])) == month]
+                expected = [f"{month}-{key}" for key in
+                            [key for key, _ in timeline.day_groups(
+                                [item for item in self.site.timeline if event_anchor(str(item["date"])) == month])]]
                 found = [anchor for anchor, _ in H4.findall(self.page) if anchor.startswith(f"{month}-")]
                 self.assertEqual(found, expected)
+                self.assertEqual(len(found), len({when[:10] for when in dates}))
                 self.assertLess(self.page.index(f'id="{month}"'), self.page.index(f'id="{expected[0]}"'))
+                self.assertNotIn(f'id="{month}-chains"', self.page, "the topic split of #D16 is still being drawn")
 
     def chart_items(self) -> list[tuple[str, str]]:
         return CHART_ITEM.findall(section(self.page, '<div class="timeline-months">', "</figure>"))
@@ -178,8 +183,9 @@ QUIET_TOPICS = ["research", "government", "chains", "companies"] * 3 + ["chains"
 
 
 class SplitMonthTest(unittest.TestCase):
-    """US5, D16: a month with more than 15 events gets one `<h4 id="m-YYYY-MM-<topic>">` per topic present, in D15's
-    order, under a jump line; a month with 15 or fewer is not split; the month anchor stays."""
+    """US5, log D321: a month with more than 15 events gets one `<h4 id="m-YYYY-MM-dDD">` per day with entries,
+    newest first, under a day index and a by-topic fold; a month with 15 or fewer is not grouped; the month anchor
+    stays. This replaces the topic split of #D16, whose `<h4 id="m-YYYY-MM-<topic>">` headings are asserted gone."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -200,34 +206,65 @@ class SplitMonthTest(unittest.TestCase):
         self.assertEqual(len(QUIET_TOPICS), SPLIT_ABOVE)
         self.assertEqual([str(problem) for problem in self.site.validate() if problem.severity == "error"], [])
 
-    def test_a_busy_month_has_one_h4_per_topic_present_in_d15_order(self):
+    def test_a_busy_month_has_one_h4_per_day_newest_first(self):
+        """The fixture puts one event on each of days 1 to 16, so the headings are those sixteen days, reversed."""
         self.assertEqual(H4.findall(self.busy_body), [
-            (f"m-{BUSY_MONTH}-research", "Research &amp; standards"),
-            (f"m-{BUSY_MONTH}-chains", "Blockchains"),
-            (f"m-{BUSY_MONTH}-companies", "Companies &amp; products"),
+            (f"m-{BUSY_MONTH}-d{day:02d}", f"{day} March 2026") for day in range(len(BUSY_TOPICS), 0, -1)
         ])
-        self.assertNotIn(f"m-{BUSY_MONTH}-government", self.page)
+        for topic in TIMELINE_TOPICS:
+            self.assertNotIn(f'id="m-{BUSY_MONTH}-{topic}"', self.page, "#D16's topic headings are still drawn")
 
-    def test_each_topic_heading_lists_only_its_events(self):
+    def test_each_day_heading_lists_only_that_days_events(self):
         parts = re.split(r'<h4 id="[^"]+">[^<]*</h4>', self.busy_body)[1:]
         for (anchor, _), part in zip(H4.findall(self.busy_body), parts):
-            topic = anchor.rsplit("-", 1)[1]
-            with self.subTest(topic=topic):
-                words = [word for _, word in EVENT_TOPIC.findall(part)]
-                self.assertEqual(len(words), BUSY_TOPICS.count(topic))
-                self.assertEqual(set(words), {html.escape(TIMELINE_TOPICS[topic])})
+            day = anchor.rsplit("-d", 1)[1]
+            with self.subTest(day=day):
+                dates = [when for when, _ in EVENT_TOPIC.findall(part)]
+                self.assertEqual(dates, [f"{BUSY_MONTH}-{day}"])
 
-    def test_the_jump_line_links_each_topic_heading_with_its_count(self):
-        jump = re.search(r'<p class="timeline-jump">(.*?)</p>', self.busy_body)
-        self.assertIsNotNone(jump)
-        self.assertTrue(jump.group(1).startswith(f"{len(BUSY_TOPICS)} events. By topic: "))
-        links = re.findall(r'<a href="#([^"]+)">[^<]*</a> \((\d+)\)', jump.group(1))
-        self.assertEqual(links, [(f"m-{BUSY_MONTH}-{topic}", str(BUSY_TOPICS.count(topic)))
-                                 for topic in ("research", "chains", "companies")])
-        self.assertLess(self.busy_body.index("timeline-jump"), self.busy_body.index("<h4 "))
+    def test_the_day_index_links_each_day_heading_with_its_count(self):
+        index = re.search(r'<ul class="timeline-day-index">(.*?)</ul>', self.busy_body, re.S)
+        self.assertIsNotNone(index)
+        links = re.findall(r'<li><a href="#([^"]+)">([^<]*)</a> \((\d+)\)</li>', index.group(1))
+        self.assertEqual(links, [(f"m-{BUSY_MONTH}-d{day:02d}", f"{day} March", "1")
+                                 for day in range(len(BUSY_TOPICS), 0, -1)])
+        self.assertLess(self.busy_body.index("timeline-day-index"), self.busy_body.index("<h4 "))
         ids = set(ID_ATTR.findall(self.page))
-        for anchor, _count in links:
+        for anchor, _label, _count in links:
             self.assertIn(anchor, ids)
+
+    def test_the_count_line_says_how_much_the_month_holds(self):
+        line = re.search(r'<p class="timeline-day-count">(.*?)</p>', self.busy_body)
+        self.assertIsNotNone(line)
+        self.assertTrue(line.group(1).startswith(f"{len(BUSY_TOPICS)} entries on {len(BUSY_TOPICS)} days of "
+                                                 "March 2026, newest first."), line.group(1))
+        self.assertNotIn("no day given", line.group(1))
+        self.assertNotIn("was not over", line.group(1), "March 2026 is not the month the fixture was built in")
+        self.assertLess(self.busy_body.index("timeline-day-count"), self.busy_body.index("timeline-day-index"))
+
+    def test_the_topic_fold_keeps_both_axes_and_repeats_no_entry_text(self):
+        fold = re.search(r'<details class="timeline-topics">\n<summary>(.*?)</summary>(.*?)</details>',
+                         self.busy_body, re.S)
+        self.assertIsNotNone(fold)
+        summary, body = fold.group(1), fold.group(2)
+        self.assertEqual(summary, "By topic: " + ", ".join(
+            f"{html.escape(TIMELINE_TOPICS[topic])} ({BUSY_TOPICS.count(topic)})"
+            for topic in TIMELINE_TOPICS if BUSY_TOPICS.count(topic)))
+        ids = set(ID_ATTR.findall(self.page))
+        for topic in TIMELINE_TOPICS:
+            if not BUSY_TOPICS.count(topic):
+                continue
+            with self.subTest(topic=topic):
+                line = re.search(rf"<li>{re.escape(html.escape(TIMELINE_TOPICS[topic]))} "
+                                 rf"\({BUSY_TOPICS.count(topic)}\): (.*?)</li>", body)
+                self.assertIsNotNone(line, body)
+                days = re.findall(r'<a href="#([^"]+)">([^<]*)</a>', line.group(1))
+                expected = sorted((f"m-{BUSY_MONTH}-d{index + 1:02d}"
+                                   for index, name in enumerate(BUSY_TOPICS) if name == topic), reverse=True)
+                self.assertEqual([anchor for anchor, _ in days], expected)
+                for anchor, _label in days:
+                    self.assertIn(anchor, ids)
+        self.assertNotIn("<ol", body, "the fold repeats entry text instead of linking the days")
 
     def test_the_busy_month_keeps_its_month_and_period_anchors(self):
         ids = set(ID_ATTR.findall(self.page))
@@ -235,9 +272,10 @@ class SplitMonthTest(unittest.TestCase):
         self.assertIn("p-2026-h1", ids)
         self.assertEqual(H3_ID.findall(self.page), [f"m-{BUSY_MONTH}", f"m-{QUIET_MONTH}"])
 
-    def test_a_month_of_fifteen_events_is_not_split(self):
+    def test_a_month_of_fifteen_events_is_not_grouped_by_day(self):
         self.assertNotIn("<h4", self.quiet_body)
-        self.assertNotIn("timeline-jump", self.quiet_body)
+        self.assertNotIn("timeline-day-index", self.quiet_body)
+        self.assertNotIn("timeline-topics", self.quiet_body)
         self.assertEqual(len(EVENT_TOPIC.findall(self.quiet_body)), len(QUIET_TOPICS))
 
 

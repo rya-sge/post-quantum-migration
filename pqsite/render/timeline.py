@@ -5,8 +5,10 @@ where they are grouped by year (`<h3 id="y-YYYY">`). `event_anchor(date)` gives 
 Search page uses it too, so its links and the page's anchors cannot drift apart.
 
 Every event shows its topic after its date (pq-readability-nav#D15). A month with more than `SPLIT_ABOVE` events is
-split under one `<h4 id="m-YYYY-MM-<topic>">` per topic present, with a jump line under its heading (#D16); the month
-anchor stays. A chart of events per month since January 2025 sits between the intro and the period nav (#D20).
+grouped by day, under one `<h4 id="m-YYYY-MM-dDD">` per day with entries, newest first, with a day index and a
+by-topic fold above them (log D321); the month anchor stays. This replaces the topic split of #D16, which left a
+busy month with no date-ordered way in: December 2026's 76 entries sat in four topic lists. A chart of events per
+month since January 2025 sits between the intro and the period nav (#D20).
 
 The page opens with "Dates to watch" (pq-plan73#D70), the other direction in time: every date still ahead that a
 source has set, grouped by year. `dates_to_watch` builds that list and the home page shows its first items
@@ -35,8 +37,15 @@ TITLE = "Timeline"
 # Before this date, events are grouped by year; from it on, by month (a timeline date from 2025 on carries a month).
 MONTHS_FROM = "2025"
 
-# A month with more events than this is split by topic (pq-readability-nav#D16).
+# A month with more events than this is too long to scan as one list, and is grouped by day (log D321). It was split
+# by topic instead (pq-readability-nav#D16); the threshold is the same one, so a single rule decides both that a month
+# is busy and how it is then grouped.
 SPLIT_ABOVE = 15
+
+# The day group of a month-only entry inside a busy month: it has no day to sit under, so it heads its month.
+NO_DAY_KEY = "nd"
+NO_DAY_HEADING = "no day given"
+MONTH_PRECISION = len("2026-12")
 
 # (anchor, heading, first date in the period, first date after it), newest first. ISO dates, full or partial,
 # compare correctly as strings: "2026-06-30" < "2026-07" <= "2026-07-01".
@@ -394,7 +403,8 @@ def render(site: Site, today: date | None = None) -> dict[str, str]:
         for group, group_events in groupby(by_period[anchor], key=lambda event: event_anchor(str(event.get("date", "")))):
             group_events = list(group_events)
             label = group_label(str(group_events[0].get("date", "")))
-            groups.append(f'<h3 id="{esc(group)}">{esc(label)}</h3>\n' + _group_body(group, group_events, site, ctx))
+            groups.append(f'<h3 id="{esc(group)}">{esc(label)}</h3>\n'
+                          + _group_body(group, group_events, site, ctx, build_day))
         sections.append(_period_section(anchor, heading, first_after, len(by_period[anchor]), "\n".join(groups), build_day))
     links = " · ".join(f'<a href="#{esc(anchor)}">{esc(heading)}</a>' for anchor, heading, _ in present)
     intro = (
@@ -446,20 +456,132 @@ def _dates_to_watch_section(site: Site, ctx: PageContext, build_day: date) -> st
     )
 
 
-def _group_body(group: str, group_events: list[dict], site: Site, ctx: PageContext) -> str:
-    """A group's events as one list; a busy month as one `<h4>` and list per topic present, in TIMELINE_TOPICS
-    order, under a jump line to them (pq-readability-nav#D16)."""
+def _group_body(group: str, group_events: list[dict], site: Site, ctx: PageContext, build_day: date) -> str:
+    """A group's events as one list; a busy month grouped by day instead (log D321)."""
     if len(group_events) <= SPLIT_ABOVE or not group.startswith("m-"):
         return _event_list(group_events, site, ctx)
+    return _by_day(group, group_events, site, ctx, build_day)
+
+
+# --- A busy month, grouped by day (log D321, replacing the topic split of pq-readability-nav#D16) ----------------
+
+
+def day_group_key(iso: str) -> str:
+    """The day-group suffix of an event inside a busy month: `d03` for a date set to the day, `nd` for a month-only
+    one, which has no day to sit under.
+
+    Any other precision raises, rather than returning a key no group is drawn for. A busy month's groups, its day
+    index and its by-topic fold are all built from this one function, so an entry the build cannot place fails the
+    build instead of leaving the month's lists and its own counts disagreeing by one. A row vanished from a section
+    on 22 December 2026 because a date format was refused without a warning; this is that hazard one page over, and
+    no month-only entry falls in a busy month today, so only `tests/test_timeline_days_74.py` exercises `nd`.
+    """
+    if len(iso) == DAY_PRECISION:
+        return f"d{iso[8:10]}"
+    if len(iso) == MONTH_PRECISION:
+        return NO_DAY_KEY
+    raise ValueError(f"timeline date {iso!r} is in a month grouped by day, and is neither a day nor a month")
+
+
+def day_groups(group_events: list[dict]) -> list[tuple[str, list[dict]]]:
+    """A busy month's events in day groups: the month-only ones first, then the days newest first.
+
+    The month-only entries head the month because an entry with no day cannot be ordered among the days: it is
+    declared before them rather than buried after the last one.
+    """
+    by_day: dict[str, list[dict]] = {}
+    for event in group_events:
+        by_day.setdefault(day_group_key(str(event.get("date", ""))), []).append(event)
+    days = sorted((key for key in by_day if key != NO_DAY_KEY), reverse=True)
+    keys = ([NO_DAY_KEY] if NO_DAY_KEY in by_day else []) + days
+    return [(key, by_day[key]) for key in keys]
+
+
+def day_group_label(key: str, month: str) -> str:
+    """A day group's heading: "3 December 2026", or "December 2026, no day given"."""
+    if key == NO_DAY_KEY:
+        return f"{_month_year(month)}, {NO_DAY_HEADING}"
+    return event_date_words(f"{month}-{key[1:]}")
+
+
+def day_index_label(key: str, month: str) -> str:
+    """How a day reads in the month's own indexes: "3 December", or "No day given".
+
+    The year is left out because the month's own `<h3>` carries it two lines above. The month is not: a bare "3" is
+    a link of about nine pixels, under the 24 by 24 a target needs, and extracts as a numeral with nothing to say
+    what it is.
+    """
+    if key == NO_DAY_KEY:
+        return NO_DAY_HEADING.capitalize()
+    return f"{int(key[1:])} {date(int(month[:4]), int(month[5:7]), 1).strftime('%B')}"
+
+
+def _by_day(group: str, group_events: list[dict], site: Site, ctx: PageContext, build_day: date) -> str:
+    """A busy month: how much is in it, the day index, the by-topic fold, then one `<h4>` and list per day."""
+    month = group.removeprefix("m-")
+    groups = day_groups(group_events)
+    parts = [
+        _day_count_line(group_events, groups, month, build_day),
+        _day_index(group, groups, month),
+        _topic_index(group, group_events, month),
+    ]
+    for key, events in groups:
+        parts.append(f'<h4 id="{esc(group)}-{esc(key)}">{esc(day_group_label(key, month))}</h4>\n'
+                     + _event_list(events, site, ctx))
+    return "\n".join(parts)
+
+
+def _day_count_line(group_events: list[dict], groups: list[tuple[str, list[dict]]], month: str, build_day: date) -> str:
+    """How much the month holds, and — for the month the page was built in — that it was not over.
+
+    A month still running empties out towards its end for a reason that is not "nothing happened", and a reader
+    cannot tell the two apart from the index alone. The page already names the day it was built on for the same
+    reason (log D222).
+    """
+    days = [key for key, _ in groups if key != NO_DAY_KEY]
+    no_day = sum(len(events) for key, events in groups if key == NO_DAY_KEY)
+    said = (f"{len(group_events)} entries on {len(days)} day{'' if len(days) == 1 else 's'} of "
+            f"{_month_year(month)}, newest first")
+    if no_day:
+        said += f", and {no_day} with no day given"
+    unfinished = ("" if month != build_day.isoformat()[:MONTH_PRECISION] else
+                  f" The month was not over on {human_date(build_day.isoformat())}, when the page was built.")
+    return (f'<p class="timeline-day-count">{esc(said)}. '
+            f"The number after a day is how many entries fall on it.{unfinished}</p>")
+
+
+def _day_index(group: str, groups: list[tuple[str, list[dict]]], month: str) -> str:
+    """The month's days as a list of links, each with its count: the date-ordered way into a month whose list is too
+    long to scan. A list and not one line of prose, because the parallel items of a paragraph belong in bullets and a
+    month of 31 days would otherwise run past the 80 words a paragraph of this site keeps to."""
+    items = "\n".join(
+        f'<li><a href="#{esc(group)}-{esc(key)}">{esc(day_index_label(key, month))}</a> ({len(events)})</li>'
+        for key, events in groups
+    )
+    return f'<ul class="timeline-day-index">\n{items}\n</ul>'
+
+
+def _topic_index(group: str, group_events: list[dict], month: str) -> str:
+    """The same entries by topic, as a fold: the summary gives each topic's count, which is what #D16's jump line
+    gave, and inside it each topic lists the days it falls on, linking the same day groups.
+
+    Grouping by day costs the ability to read one topic's entries together, so the topic survives as an index over
+    the days rather than as a second copy of the entries. No entry text is repeated: these are links only.
+    """
     by_topic = {topic: [event for event in group_events if event.get("topic") == topic] for topic in TIMELINE_TOPICS}
     present = [(topic, events) for topic, events in by_topic.items() if events]
-    jumps = " · ".join(
-        f'<a href="#{esc(group)}-{esc(topic)}">{esc(TIMELINE_TOPICS[topic])}</a> ({len(events)})' for topic, events in present
-    )
-    parts = [f'<p class="timeline-jump">{len(group_events)} events. By topic: {jumps}</p>']
+    counts = ", ".join(f"{TIMELINE_TOPICS[topic]} ({len(events)})" for topic, events in present)
+    lines = []
     for topic, events in present:
-        parts.append(f'<h4 id="{esc(group)}-{esc(topic)}">{esc(TIMELINE_TOPICS[topic])}</h4>\n' + _event_list(events, site, ctx))
-    return "\n".join(parts)
+        keys = {day_group_key(str(event.get("date", ""))) for event in events}
+        ordered = ([NO_DAY_KEY] if NO_DAY_KEY in keys else []) + sorted(keys - {NO_DAY_KEY}, reverse=True)
+        days = ", ".join(f'<a href="#{esc(group)}-{esc(key)}">{esc(day_index_label(key, month))}</a>'
+                         for key in ordered)
+        lines.append(f"<li>{esc(TIMELINE_TOPICS[topic])} ({len(events)}): {days}</li>")
+    items = "\n".join(lines)
+    return ('<details class="timeline-topics">\n'
+            f"<summary>By topic: {esc(counts)}</summary>\n"
+            f"<ul>\n{items}\n</ul>\n</details>")
 
 
 def _event_list(events: list[dict], site: Site, ctx: PageContext) -> str:
