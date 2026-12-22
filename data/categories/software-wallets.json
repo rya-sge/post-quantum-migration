@@ -605,25 +605,45 @@
       "kind": "browser extension and mobile wallet (Sui)",
       "layers": {
         "status": {
-          "level": "planned",
-          "text": "Sui's post-quantum page says Slush will let users upgrade to post-quantum addresses in developer mode in December 2026, with a broader release in January 2027 [[CH-0761]]. As of 17 Dec 2026 Slush still says post-quantum signatures are \"live on Sui, and coming soon to Slush\", so the December 2026 developer-mode step has not been announced as released [[SW-0041]].",
+          "level": "live",
+          "text": "Sui's post-quantum page carries a Slush public release dated 18 Dec 2026: \"New Slush wallets get a post-quantum address by default (supported wallet types only)\", and wallets created from a recovery phrase or private key \"can move to a post-quantum address\" [[SW-0050]]. The same page's FAQ still says the public release is planned for January 2027, so the source disagrees with itself [[SW-0050]]. Slush has published nothing of its own since 17 Dec 2026, when it said post-quantum signatures were \"live on Sui, and coming soon to Slush\" [[SW-0041]].",
           "refs": [
-            "CH-0761",
+            "SW-0050",
             "SW-0041"
           ],
-          "short": "Post-quantum signatures live on Sui; Slush itself still says \"coming soon\" on 17 Dec 2026, public release planned January 2027."
+          "short": "18 Dec 2026: Sui records a Slush public release; Slush's own last word was \"coming soon\", on 17 Dec."
         }
       },
-      "schemes": [],
+      "schemes": [
+        "ml-dsa"
+      ],
       "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65, the account signature scheme Sui enables on mainnet",
+          "purpose": "transaction signing",
+          "status": "live",
+          "refs": [
+            "SW-0050",
+            "CH-0750"
+          ]
+        }
+      ],
       "milestone": {
-        "text": "January 2027: public release of post-quantum addresses [[CH-0761]]",
-        "date": "2027-01",
+        "text": "18 Dec 2026: Sui records Slush's public release, a post-quantum address by default for new wallets [[SW-0050]]",
+        "date": "2026-12-18",
         "refs": [
-          "CH-0761"
+          "SW-0050"
         ]
       },
       "details": [
+        {
+          "text": "Developer mode came first: Sui describes an alpha in which \"users can upgrade existing addresses or create new post-quantum ones\" [[SW-0050]].",
+          "refs": [
+            "SW-0050"
+          ]
+        },
         {
           "text": "Chain context: {{ml-dsa|ML-DSA-65}} accounts are on for Sui mainnet from protocol version 145 [[CH-0750]]; Sui said wallet, SDK and CLI support would arrive alongside [[SW-0012]] [[SW-0011]].",
           "refs": [
@@ -639,7 +659,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-17"
+      "as_of": "2026-12-22"
     },
     {
       "id": "electrum",
@@ -900,20 +920,22 @@
   ],
   "gaps": [
     {
-      "text": "Six of the eighteen wallets listed ship a post-quantum feature anyone can use, and four of the six can sign with a post-quantum key: Pera's Falcon-1024 accounts, Zodl's NU8 transparent addresses, Meteor's ML-DSA-65 keys and NEAR Mobile's vaults [[SW-0009]] [[SW-0044]] [[CH-0869]] [[SW-0046]]. Gram Wallet and My Wallet register TEP-911 backup keys that sign nothing today [[CH-0990]] [[CH-0989]].",
+      "text": "Seven of the eighteen wallets listed ship a post-quantum feature anyone can use, and five of the seven can sign with a post-quantum key: Pera's Falcon-1024 accounts, Zodl's NU8 transparent addresses, Meteor's keys, NEAR Mobile's vaults and Slush's addresses [[SW-0009]] [[SW-0044]] [[CH-0869]] [[SW-0046]] [[SW-0050]]. Gram Wallet and My Wallet register TEP-911 backup keys that sign nothing today [[CH-0990]] [[CH-0989]].",
       "refs": [
         "SW-0009",
         "SW-0044",
         "CH-0869",
         "SW-0046",
+        "SW-0050",
         "CH-0990",
         "CH-0989"
       ]
     },
     {
-      "text": "Sui enables {{ml-dsa|ML-DSA-65}} accounts on mainnet, but Slush's post-quantum addresses are only planned (developer mode December 2026, public January 2027) and the Sui Ledger app cannot sign with ML-DSA-65 yet [[CH-0761]] [[SW-0013]].",
+      "text": "Sui enables {{ml-dsa|ML-DSA-65}} accounts on mainnet and records a Slush public release on 18 Dec 2026, but the Sui Ledger app cannot sign with ML-DSA-65 yet, so a holder who keys from a Ledger device cannot follow [[CH-0761]] [[SW-0050]] [[SW-0013]].",
       "refs": [
         "CH-0761",
+        "SW-0050",
         "SW-0013"
       ]
     },
