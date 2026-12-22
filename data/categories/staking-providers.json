@@ -18,12 +18,12 @@
     "Three columns.",
     [
       "Validator keys: the validator signing keys the firm generates, holds and operates, how it stores and backs them up, and what it publishes about moving them to post-quantum signatures. Stateful-signature handling (leaf state across failover, backups and redundant signers) belongs here.",
-      "PQ registration: who controls the withdrawal address, the credential type of the validators the firm operates, and any published plan to register post-quantum material under [[std:eip-8483]]. Nothing can pass Planned today, because the registration contract is not on mainnet.",
+      "PQ registration: who controls the withdrawal address, the credential type of the validators the firm operates, and any published plan to register post-quantum material under [[std:eip-8483]]. Nothing can pass Planned today, because the registration contract is not on mainnet (checked 2026-12-22).",
       "Chain support: the other chains the firm operates on and what it publishes about their post-quantum timelines. Mirrors the same column on the Custody providers page."
     ],
     "A firm's custody model is a note on the row, not a level: it is descriptive, and it decides whether registration is the firm's to attempt at all."
   ],
-  "as_of": "2026-12-19",
+  "as_of": "2026-12-22",
   "layers": [
     "validator-keys",
     "registration",
@@ -161,7 +161,13 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-19",
+      "see_also": [
+        {
+          "category": "custody",
+          "id": "bitgo"
+        }
+      ]
     },
     {
       "id": "everstake",
@@ -322,8 +328,9 @@
   ],
   "takeaways": [
     {
-      "text": "If a provider runs validators for you, you hold the key that registers them. Check which withdrawal credentials your validators carry, because only compounding (0x02) ones can register post-quantum material [[std:eip-8483]], and the conversion is a transaction you sign, not your operator [[SP-0002]] [[SP-0005]].",
+      "text": "If a provider runs validators for you, the key that registers them is yours or your custodian's, never your operator's [[SP-0007]]. Check which withdrawal credentials your validators carry, because only compounding (0x02) ones can register post-quantum material [[std:eip-8483]], and the conversion is a transaction you sign, not your operator [[SP-0002]] [[SP-0005]].",
       "refs": [
+        "SP-0007",
         "SP-0002",
         "SP-0005"
       ]
