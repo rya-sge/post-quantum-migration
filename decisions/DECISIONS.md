@@ -34,7 +34,7 @@ Each entry says who decided:
   - [D203 — The Node upgrades page groups by chain, and a scheduled step can lead it (2026-12-17)](#d203--the-node-upgrades-page-groups-by-chain-and-a-scheduled-step-can-lead-it-2026-12-17)
   - [D222 — A page dated by the build says so, instead of promising dates that are still ahead (2026-12-18)](#d222--a-page-dated-by-the-build-says-so-instead-of-promising-dates-that-are-still-ahead-2026-12-18)
   - [D236 — "Within 30 days": the imminent few are highlighted, and each says how far off it is (2026-12-18)](#d236--within-30-days-the-imminent-few-are-highlighted-and-each-says-how-far-off-it-is-2026-12-18)
-  - [D304 — Germany's BSI gets a Guidance row, built only from BSI's own documents (2026-12-22)](#d304--germanys-bsi-gets-a-guidance-row-built-only-from-bsis-own-documents-2026-12-22)
+  - [D306 — Germany's BSI gets a Guidance row, built only from BSI's own documents (2026-12-22)](#d306--germanys-bsi-gets-a-guidance-row-built-only-from-bsis-own-documents-2026-12-22)
 - [Levels and criteria](#levels-and-criteria)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
@@ -140,7 +140,7 @@ Each entry says who decided:
   - [D278 — Where a project's documentation and its roadmap disagree about today, the documentation wins (2026-12-21)](#d278--where-a-projects-documentation-and-its-roadmap-disagree-about-today-the-documentation-wins-2026-12-21)
   - [D279 — A project's newsletter is an official roadmap source (2026-12-21)](#d279--a-projects-newsletter-is-an-official-roadmap-source-2026-12-21)
   - [D305 — The Algorithms intro gives the candidate count with its date, and narrows "uses" to production (2026-12-22)](#d305--the-algorithms-intro-gives-the-candidate-count-with-its-date-and-narrows-uses-to-production-2026-12-22)
-  - [D305 — Rejected: the claim that IR 8547 treats 112-bit algorithms differently from 128-bit ones (2026-12-22)](#d305--rejected-the-claim-that-ir-8547-treats-112-bit-algorithms-differently-from-128-bit-ones-2026-12-22)
+  - [D307 — Rejected: the claim that IR 8547 treats 112-bit algorithms differently from 128-bit ones (2026-12-22)](#d307--rejected-the-claim-that-ir-8547-treats-112-bit-algorithms-differently-from-128-bit-ones-2026-12-22)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -499,7 +499,7 @@ Each entry says who decided:
   - placing the band directly under the `<h2>`, which would have put a countdown on the page above the sentence naming the day it counts from.
 - **Decided by:** the maintainer gave the selection rule on 18 December 2026 and confirmed the reading of "top 5" as a cap. The design, the wording, the precision marker and the fallback are assistant defaults, confirmed by the run's orchestrator. The scope of "blockchains" above is awaiting the maintainer.
 
-### D304 — Germany's BSI gets a Guidance row, built only from BSI's own documents (2026-12-22)
+### D306 — Germany's BSI gets a Guidance row, built only from BSI's own documents (2026-12-22)
 
 - **Decision:** Guidance gains a `bsi` row (BSI, Germany), placed after `anssi` so the European national authorities read together before the EU row. Every figure in it comes from a BSI document, and the row cites no secondary source at all.
 - **Why:** the third Guidance review's first and largest proposal was a BSI row, and it was right that Germany was the page's largest gap. But eleven of its twelve references were third parties, media or vendors. This page's whole subject is what an authority itself says, so a vendor's account of a BSI deadline is the one thing on it that cannot stand in for the authority. [D127](#d127--five-guidance-rows-singapore-china-us-federal-international-2026-12-14) added five rows the same way, from the authorities themselves.
@@ -1932,7 +1932,7 @@ scope question left to the maintainer.
 (O74 algorithms review, §2 #1), checked against the timeline data. Not yet
 accepted by the maintainer.
 
-### D305 — Rejected: the claim that IR 8547 treats 112-bit algorithms differently from 128-bit ones (2026-12-22)
+### D307 — Rejected: the claim that IR 8547 treats 112-bit algorithms differently from 128-bit ones (2026-12-22)
 
 - **Decision:** the finding is rejected and nothing on the site states it. The `nist` row's deadline cell keeps the form it already had, "classical public-key cryptography deprecated after 2030, disallowed after 2035", which is what NIST IR 8547 says.
 - **The finding, and why it is false.** Two reviews on the same day, the Guidance review and the quantum page's, proposed adding that IR 8547 deprecates 112-bit algorithms after 2030 and disallows 128-bit ones after 2035. Both trace to the same December 2026 media piece. IR 8547's Table 2 (digital signatures) and Table 4 (key establishment) give every family the same transition, "deprecated after 2030 / disallowed after 2035", at ECDSA "≥ 112 bits of classical security strength", EdDSA "≥ 128 bits", RSA "≥ 112 bits", and DH and MQV "≥ 112 bits". The bits column states which parameter sets each row covers, not a different timeline.
