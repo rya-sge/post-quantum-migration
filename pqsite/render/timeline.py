@@ -434,7 +434,9 @@ def _dates_to_watch_section(site: Site, ctx: PageContext, build_day: date) -> st
         f"<p>The dates a source has set that were still ahead on {human_date(build_day.isoformat())}, when "
         f"the page was built: {len(items)} of them, soonest first. "
         "It holds network upgrades and migrations, and the deadlines standards bodies have set. "
-        "A company's own target for its products is not here.</p>\n"
+        "A company's own target for its products is not here, and neither are the deadlines regulators "
+        f'and supervisors have set, which the <a href="{esc(ctx.link("guidance.html"))}">Guidance</a> page '
+        "gives authority by authority, in the words each one used.</p>\n"
         + (f"{band}\n" if band else "")
         + "<p>Each entry names who set the date and links the row or the page that gives it in full. "
         "A year or a quarter is kept as its source gives it, and ordered by the end of that period.</p>\n"
