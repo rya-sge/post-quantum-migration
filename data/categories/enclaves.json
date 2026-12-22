@@ -64,6 +64,37 @@
       ]
     }
   ],
+  "takeaways": [
+    {
+      "text": "If a provider says it holds keys in an enclave, ask which enclave and which algorithm signs its attestation. Of the rows here only Microchip's MEC175xB signs attestation with {{ml-dsa}}, through an early-adopter programme [[SE-0007]]; AWS signs Nitro attestation documents with ECDSA ES384 [[SE-0018]] and Confidential Space tokens with RSA or ECDSA P-256 [[SE-0001]].",
+      "refs": [
+        "SE-0007",
+        "SE-0018",
+        "SE-0001"
+      ]
+    },
+    {
+      "text": "On a phone the operating-system version is not the whole answer: ask whether a key sits in the trusted execution environment or in StrongBox. {{ml-dsa}} is documented for the Android 17 TEE [[SE-0026]] and for Apple's Secure Enclave [[SE-0016]], while the algorithms Android lists for StrongBox are all classical [[SE-0028]].",
+      "refs": [
+        "SE-0026",
+        "SE-0016",
+        "SE-0028"
+      ]
+    },
+    {
+      "text": "Where a product signs with LMS or {{xmss}}, ask how the signing state is kept and whether an older copy of it can be restored: NIST allows signing only in modules that store the updated state before releasing a signature, and no source on this page says how these vendors do it [[AL-0011]].",
+      "refs": [
+        "AL-0011"
+      ]
+    },
+    {
+      "text": "Hardware is not automatically resistant to power analysis, and the countermeasures can be built out: Caliptra's post-quantum accelerator carries masking as an integration parameter, on by default, and shows first-order leakage across its ML-DSA operations when it is off [[SE-0033]] [[SE-0034]]. Where a chip embeds a post-quantum engine, ask whether its countermeasures are switched on.",
+      "refs": [
+        "SE-0033",
+        "SE-0034"
+      ]
+    }
+  ],
   "entries": [
     {
       "id": "google-confidential-space",
