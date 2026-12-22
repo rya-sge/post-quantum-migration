@@ -921,11 +921,237 @@
         }
       ],
       "as_of": "2026-12-22"
+    },
+    {
+      "id": "liquid-collective",
+      "name": "Liquid Collective (LsETH)",
+      "url": "https://liquidcollective.io",
+      "kind": "Liquid staking (Ethereum), institutional: enterprise node operators (LsETH)",
+      "layers": {
+        "protocol": {
+          "level": "none",
+          "text": "An Oracle contract forwards consensus-layer figures to the core River contract only once a quorum of Oracle members has reported the same ones, and that is what values LsETH; every core contract sits behind an upgradeable proxy that the protocol's administrators govern [[SK-0103]]. No Liquid Collective post-quantum plan found in its Ethereum documentation [[SK-0105]] (searched 2026-12-22)",
+          "short": "An Oracle quorum reports the rate to the River contract; every core contract sits behind an upgradeable proxy; no plan.",
+          "refs": [
+            "SK-0103",
+            "SK-0105"
+          ]
+        },
+        "staked": {
+          "level": "none",
+          "text": "All Liquid Collective validator keys use 0x01 withdrawal credentials pointing at the protocol's Withdraw contract; ETH is committed in fixed 32 ETH units, a constant in the deposit manager rather than a value read from the network, and the protocol does not consolidate validators [[SK-0104]]. No plan for post-quantum validator keys found (searched 2026-12-22)",
+          "short": "All validator keys use 0x01 credentials pointing at the Withdraw contract; stake is committed in fixed 32 ETH units.",
+          "refs": [
+            "SK-0104"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "The withdrawal address is the protocol's own Withdraw contract, an upgradeable proxy its administrators govern [[SK-0103]] [[SK-0104]], so a registration would be theirs to send and never a staker's, and the contract would need the call first. No Liquid Collective statement on who sends it found (searched 2026-12-22)",
+          "short": "The protocol's Withdraw contract holds the address, so registering would be its administrators' and needs the call first.",
+          "refs": [
+            "SK-0103",
+            "SK-0104"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-22)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The protocol's own documentation lists what it does not use: compounding (0x02) credentials, validator consolidation and execution-layer triggerable exits are each described as a capability Ethereum now offers that the deployed protocol does not take up [[SK-0104]].",
+          "refs": [
+            "SK-0104"
+          ]
+        },
+        {
+          "text": "Liquid Collective names its node operators as enterprise firms, among them Coinbase Cloud, Figment, Blockdaemon, Staked and Galaxy [[SK-0105]]. Two of those, Figment and Blockdaemon, are rows on the Staking providers page, where what each firm publishes about its own validator keys is recorded.",
+          "refs": [
+            "SK-0105"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "puffer",
+      "name": "Puffer (pufETH)",
+      "url": "https://www.puffer.fi",
+      "channels": {
+        "x": "@puffer_finance"
+      },
+      "kind": "Liquid restaking (Ethereum): node operators' validators in modules that control EigenPods (pufETH)",
+      "layers": {
+        "protocol": {
+          "level": "none",
+          "text": "A permissioned group of Guardians runs the protocol: a majority of them, \"e.g. 7 out of 8\" in Puffer's own wording, must agree before any significant action, and they vet or skip each validator registration [[SK-0108]]. Puffer calls the role interim, to be retired as Ethereum ships the proposals that would replace it [[SK-0108]]. No Puffer post-quantum plan found (searched 2026-12-22)",
+          "short": "A Guardian majority, 7 of 8 in Puffer's example, vets registrations and must agree to any significant action; no plan.",
+          "refs": [
+            "SK-0108"
+          ]
+        },
+        "staked": {
+          "level": "none",
+          "text": "Each module controls an EigenPod made up of many node operators' validators, and a validator's withdrawal credential must point at that module's EigenPod before the protocol provisions its 32 ETH [[SK-0106]] [[SK-0107]]. Node operators hand encrypted shares of their validator keys to the Guardians' enclaves, which sign only exit messages [[SK-0108]]. No Puffer plan for post-quantum validator keys found (searched 2026-12-22)",
+          "short": "Validators' credentials point at a module's EigenPod; key shares sit in the Guardians' enclaves, which sign only exits.",
+          "refs": [
+            "SK-0106",
+            "SK-0107",
+            "SK-0108"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "The withdrawal address is the module's EigenPod contract [[SK-0106]] [[SK-0107]], so a registration would be the protocol's to send, not a node operator's and not a pufETH holder's, and the pod would need the call (see EigenLayer's row). No Puffer statement on who sends it found (searched 2026-12-22)",
+          "short": "The module's EigenPod holds the withdrawal address, so registering would be the protocol's, not a node operator's.",
+          "refs": [
+            "SK-0106",
+            "SK-0107"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-22)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Puffer's Secure-Signer is a remote signer for Ethereum validators built to run in an Intel SGX enclave through the Occlum library OS [[SK-0109]]. It keeps slashing-protection records per public key, the latest signed block slot and the latest signed attestation source and target epochs, and with its `growable` flag false it keeps only the newest entry [[SK-0110]].",
+          "refs": [
+            "SK-0109",
+            "SK-0110"
+          ]
+        },
+        {
+          "text": "That is a {{bls|BLS}} high-water mark, not an {{xmss}} leaf index: it records how far a key has signed, not which one-time leaves it has spent, and nothing in the repository states that the record is sealed to the enclave or carried through re-provisioning [[SK-0110]]. No post-quantum or hash-based scheme appears anywhere in it, its README says \"SECURE SIGNER IS UNDER DEVELOPMENT\", and the head of its default branch is a commit of 23 Apr 2024 [[SK-0109]] (read 2026-12-22). So an enclave signer does not close this page's stateful-key gap.",
+          "refs": [
+            "SK-0110",
+            "SK-0109"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
+      "see_also": [
+        {
+          "category": "staking",
+          "id": "eigenlayer"
+        }
+      ]
+    },
+    {
+      "id": "kelp",
+      "name": "Kelp (rsETH)",
+      "url": "https://kelpdao.xyz",
+      "kind": "Liquid restaking (Ethereum): liquid staking tokens and native ETH restaked through EigenLayer (rsETH)",
+      "layers": {
+        "protocol": {
+          "level": "none",
+          "text": "A NodeDelegator contract deposits each asset into its EigenLayer strategy and delegates the resulting shares to an EigenLayer operator; both calls, and the creation of the EigenPod, are reserved to the protocol's LRT manager role [[SK-0111]]. No Kelp post-quantum plan found on its own pages or in that contract [[SK-0114]] (searched 2026-12-22)",
+          "short": "NodeDelegator contracts restake assets and delegate shares to an EigenLayer operator, all under the LRT manager role; no plan.",
+          "refs": [
+            "SK-0111",
+            "SK-0114"
+          ]
+        },
+        "staked": {
+          "level": "none",
+          "text": "Native staking runs through a NodeDelegator's own EigenPod: the contract creates the pod, stakes through EigenLayer's pod manager, and later proves validators whose withdrawal credentials point at that pod [[SK-0111]]. Part of rsETH's backing is other protocols' liquid staking tokens instead, which carry those protocols' keys. No Kelp plan for post-quantum validator keys found (searched 2026-12-22)",
+          "short": "A NodeDelegator creates its own EigenPod and proves validators whose credentials point at it; no plan found.",
+          "refs": [
+            "SK-0111"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "The withdrawal address is the NodeDelegator's EigenPod, whose actions are reserved to the protocol's LRT manager role [[SK-0111]], so a registration would be the protocol's to send and not a depositor's (see EigenLayer's row). No Kelp statement on who sends it found (searched 2026-12-22)",
+          "short": "The NodeDelegator's EigenPod holds the withdrawal address, under the LRT manager role, so registering would be the protocol's.",
+          "refs": [
+            "SK-0111"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-22)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Kelp's own documentation host did not resolve on 2026-12-22 and kelpdao.xyz redirects to its parent's site [[SK-0114]], so this row is read from the contract its repository publishes [[SK-0111]] rather than from a documentation page.",
+          "refs": [
+            "SK-0114",
+            "SK-0111"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
+      "see_also": [
+        {
+          "category": "staking",
+          "id": "eigenlayer"
+        }
+      ]
+    },
+    {
+      "id": "renzo",
+      "name": "Renzo (ezETH)",
+      "url": "https://renzofinance.com",
+      "kind": "Liquid restaking (Ethereum): native restaking through operator delegators on EigenLayer (ezETH)",
+      "layers": {
+        "protocol": {
+          "level": "none",
+          "text": "Renzo's operator delegator contracts hold the protocol's EigenLayer positions: each creates an EigenPod when it is set up, stakes through EigenLayer's pod manager and runs the pod's checkpoints and withdrawals [[SK-0113]]. Renzo names Chainlink as its primary oracle and Hyperlane for cross-chain native restaking [[SK-0112]]. No Renzo post-quantum plan found in its documentation (searched 2026-12-22)",
+          "short": "Operator delegator contracts create and run the EigenPods; Chainlink is the primary oracle, Hyperlane carries cross-chain restaking.",
+          "refs": [
+            "SK-0113",
+            "SK-0112"
+          ]
+        },
+        "staked": {
+          "level": "none",
+          "text": "ETH waits in the deposit queue contract until the 32 ETH minimum is met, then goes straight to the beacon chain deposit contract with the withdrawal credentials pointed at the EigenPod [[SK-0112]], which an operator delegator created and stakes through [[SK-0113]]. No Renzo plan for post-quantum validator keys found (searched 2026-12-22)",
+          "short": "ETH leaves the deposit queue in 32 ETH units with withdrawal credentials pointed at an EigenPod; no plan found.",
+          "refs": [
+            "SK-0112",
+            "SK-0113"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "The withdrawal address is the EigenPod an operator delegator created [[SK-0112]] [[SK-0113]], so a registration would be the protocol's to send and not an ezETH holder's, and the pod would need the call (see EigenLayer's row). No Renzo statement on who sends it found (searched 2026-12-22)",
+          "short": "An operator delegator's EigenPod holds the withdrawal address, so registering would be the protocol's, not a holder's.",
+          "refs": [
+            "SK-0112",
+            "SK-0113"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-22)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-22",
+      "see_also": [
+        {
+          "category": "staking",
+          "id": "eigenlayer"
+        }
+      ]
     }
   ],
   "gaps": [
     {
-      "text": "None of the 13 staking and restaking protocols here uses post-quantum keys yet. Lido describes protocol and validator preparation without a date for post-quantum keys [[SK-0001]], and Obol is researching post-quantum distributed validators [[SK-0030]]; no plan was found for the other 11 (searched 2026-12-14).",
+      "text": "None of the 17 staking and restaking protocols here uses post-quantum keys yet. Lido describes protocol and validator preparation without a date for post-quantum keys [[SK-0001]], and Obol is researching post-quantum distributed validators [[SK-0030]]; no plan was found for the other 15 (searched 2026-12-14, and 2026-12-22 for Liquid Collective, Puffer, Kelp and Renzo).",
       "refs": [
         "SK-0001",
         "SK-0030"

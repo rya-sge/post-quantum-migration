@@ -37,7 +37,7 @@ EXPECTED_ENTRY_COUNTS = {
     "smart-wallets": 6,
     "privacy-protocols": 9,  # coverage plan: Seal, Starknet Privacy (D33)
     "enclaves": 14,  # Android Keystore / KeyMint, from the enclaves review (22 Dec)
-    "staking": 13,  # N7 (review §7); P1: seat3 ssv, obol, rocket-pool, ether-fi; seat4 six rows
+    "staking": 17,  # N7 (review §7); P1: seat3 ssv, obol, rocket-pool, ether-fi; seat4 six rows; the large LST/LRT set completed with Liquid Collective, Puffer, Kelp and Renzo (22 Dec)
     "staking-providers": 5,  # Kiln, Figment, Everstake, Chorus One; Blockdaemon, the maintainer reversing the DFNS arrangement (22 Dec)
     "bitcoin-layers": 5,  # D117; RGB added, which has no Blockchains row of its own
     # CDN & edge: the five researched providers, plus the candidates with a published position
