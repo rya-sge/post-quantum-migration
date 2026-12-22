@@ -202,6 +202,7 @@ Each entry says who decided:
   - [D280 — Old keys are labelled with ten unranked answers, not a graded level (2026-12-21)](#d280--old-keys-are-labelled-with-ten-unranked-answers-not-a-graded-level-2026-12-21)
   - [D281 — Every row with a published path answers the old-keys question (2026-12-21)](#d281--every-row-with-a-published-path-answers-the-old-keys-question-2026-12-21)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
+  - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
   - [D93 — "?" help as a native popover (2026-12-09)](#d93---help-as-a-native-popover-2026-12-09)
   - [D94 — Author links as plain links (2026-12-09)](#d94--author-links-as-plain-links-2026-12-09)
@@ -2442,6 +2443,30 @@ accepted as a default.
 
 
 ## Design, accessibility and theme
+
+
+### D292 — A category may name its own "signatures today" column (2026-12-22)
+
+**Decision:** the column that shows a row's `today` list keeps the heading "Signatures today"
+everywhere except where a category names it, through `TODAY_HEADINGS` in `pqsite/render/category.py`.
+Rollup proofs names it "Classical today". The header and each cell's mobile `data-label` both read from
+that map, so the two views cannot drift apart.
+
+**Why:** the heading was hard-coded in two places and had become wrong on Rollup proofs. After this
+week's work that page's values are `bn254`, `bls12-381`, `ecdsa-secp256k1` and `ecdsa-p384` — two
+curves beside two signature schemes — so "Signatures today" misdescribes half of them. A pairing
+curve used to verify a proof is not a signature. "Classical today" is the one wording true of every
+value on that page, and it needs no data change.
+
+**Alternatives considered:** leaving the mismatch, which asks the reader to know that `bn254` is a
+curve and not a scheme; renaming the column site-wide, which would read oddly on the many pages whose
+values really are signature schemes, and would touch every category page. The seat that found this also
+suggested "Curve checked on Ethereum", which is wrong now that a TEE path's secp256k1 signature is
+checked on Ethereum without being a curve check.
+
+**Status:** Privacy protocols and Staking have the same mismatch less sharply and are left alone for
+now; each can be added to the map when someone decides its wording. Raised by the rollup-proofs seat,
+decided by the maintainer.
 
 ### D92 — A status is a shape and a word, never colour alone (2026-12-09)
 

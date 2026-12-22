@@ -46,6 +46,19 @@ LAYER_LABELS = {
 # layer, because it reads as the answer to "and what do I have to do about those columns?".
 EXTRA_COLUMN_HEADINGS = {"country": "Country (headquarters)", "customer-action": "Customer action"}
 assert set(EXTRA_COLUMN_HEADINGS) == set(EXTRA_COLUMNS)
+
+# The `today` column holds whatever a row's `today` lists, and that is not always a signature scheme:
+# on rollup-proofs the values are curves (bn254, bls12-381) beside schemes (ecdsa-secp256k1), so
+# "Signatures today" is wrong for half of them. A category may name the column; the rest keep the
+# default. D292, 2026-12-22.
+TODAY_HEADING_DEFAULT = "Signatures today"
+TODAY_HEADINGS = {"rollup-proofs": "Classical today"}
+assert set(TODAY_HEADINGS) <= set(CATEGORY_TITLES), "a today heading names a category that does not exist"
+
+
+def _today_heading(category_id: str) -> str:
+    return TODAY_HEADINGS.get(category_id, TODAY_HEADING_DEFAULT)
+
 COLUMNS_AFTER_NAME = ("country",)
 COLUMNS_AFTER_LAYERS = ("customer-action",)
 assert sorted(COLUMNS_AFTER_NAME + COLUMNS_AFTER_LAYERS) == sorted(EXTRA_COLUMNS)
@@ -255,7 +268,8 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     head += _extra_headings(COLUMNS_AFTER_NAME, shown_columns)
     head += "".join(_sortable_heading(esc(_layer_label(layer))) for layer in layers)
     head += _extra_headings(COLUMNS_AFTER_LAYERS, shown_columns)
-    head += '<th scope="col">PQ schemes</th>' + ('<th scope="col">Signatures today</th>' if show_today else "")
+    today_heading = _today_heading(category_id)
+    head += '<th scope="col">PQ schemes</th>' + (f'<th scope="col">{esc(today_heading)}</th>' if show_today else "")
     head += _sortable_heading("Next milestone")
     if show_stage:
         head += _sortable_heading(STAGE_HEADING)
@@ -266,7 +280,7 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     upgrade_counts = site.node_upgrade_counts() if category_id == RANK_CHAINS else {}
     rows = "\n".join(
         _status_row(entry, layers, show_today, market_rank, site, ctx, show_stage, groups[entry.get("id", "")],
-                    shown_columns, upgrade_counts)
+                    shown_columns, upgrade_counts, today_heading)
         for entry in entries
     )
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
@@ -408,7 +422,7 @@ def _extra_cell(column: str, entry: dict, site: Site, ctx: PageContext) -> str:
 def _status_row(
     entry: dict, layers: list[str], show_today: bool, market_rank: MarketRank | None, site: Site, ctx: PageContext,
     show_stage: bool = False, groups: list[str] | None = None, shown_columns: list[str] | None = None,
-    upgrade_counts: dict[str, int] | None = None,
+    upgrade_counts: dict[str, int] | None = None, today_heading: str = TODAY_HEADING_DEFAULT,
 ) -> str:
     shown_columns = shown_columns or []
     cells = []
@@ -436,7 +450,7 @@ def _status_row(
         cells.append(f'<td data-label="PQ schemes">{_algorithm_links(entry.get("schemes", []), "none", site, ctx)}{_params(entry)}</td>')
     if show_today:
         # An empty `today` means the source does not say, not that the entry uses no signature.
-        cells.append(f'<td data-label="Signatures today">{_algorithm_links(entry.get("today", []), "not stated", site, ctx)}</td>')
+        cells.append(f'<td data-label="{esc(today_heading)}">{_algorithm_links(entry.get("today", []), "not stated", site, ctx)}</td>')
     milestone = entry.get("milestone")
     cells.append(f'<td data-label="Next milestone" data-sort="{esc(_milestone_sort(milestone))}">'
                  f'{_milestone(milestone, site, ctx)}{_upgrade_path_link(entry)}</td>')
