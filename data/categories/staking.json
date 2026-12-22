@@ -8,16 +8,18 @@
     "What a base chain changes itself, such as Ethereum's validator keys and withdrawal credentials or Bitcoin's scripts, is on that chain's row of the Blockchains page, linked below, and is not repeated here."
   ],
   "legend_note": [
-    "Two columns.",
+    "Three columns.",
     [
       "Protocol keys & contracts: the signatures the protocol itself defines or checks, such as its contracts, its operators' or finality providers' keys, and its own chain.",
-      "Staked validators & coins: the keys that control the validators or coins staked on the base chain (Ethereum validator keys and withdrawal credentials, Bitcoin staking scripts), as far as the protocol describes their migration; the base chain's own changes are on its Blockchains row."
+      "Staked validators & coins: the keys that control the validators or coins staked on the base chain (Ethereum validator keys and withdrawal credentials, Bitcoin staking scripts), as far as the protocol describes their migration; the base chain's own changes are on its Blockchains row.",
+      "Who must send the PQ registration: who holds the withdrawal address of the validators or coins staked here, and so who would have to act before the switch — a protocol contract that would need an upgrade, the client, or a custodian. What the registration is and when it opens are Ethereum's own facts, on its row of the Blockchains page."
     ]
   ],
   "as_of": "2026-12-22",
   "layers": [
     "protocol",
-    "staked"
+    "staked",
+    "registration"
   ],
   "see_also": {
     "text": "The base chains' own validator-key, withdrawal-credential and script changes are on their rows:",
@@ -62,6 +64,15 @@
           "refs": [
             "SK-0001",
             "SK-0002"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "The withdrawal address is Lido's own withdrawal vault, not a staker's wallet, so a registration would be the protocol's to send; the vault sends only withdrawal and consolidation requests today, so it would need an upgrade first [[SK-0085]]. Lido contributors take part in the specification of Ethereum's post-quantum key registry [[SK-0001]], but name no contract and no method for registering Lido's own validators (searched 2026-12-22)",
+          "short": "Lido's withdrawal vault holds the address and today sends only withdrawal and consolidation requests; no contract named.",
+          "refs": [
+            "SK-0085",
+            "SK-0001"
           ]
         }
       },
@@ -158,6 +169,15 @@
           "refs": [
             "SK-0004"
           ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "A restaked validator's withdrawal credentials point to an EigenPod contract [[SK-0004]], so the pod owner holds no key that can act for it: the pod sends only withdrawal and consolidation requests, and an upgrade would come first [[SK-0086]]. No EigenLayer statement on who registers a post-quantum key found (searched 2026-12-22)",
+          "short": "Withdrawal credentials point to an EigenPod, which sends only withdrawal and consolidation requests; no statement found.",
+          "refs": [
+            "SK-0004",
+            "SK-0086"
+          ]
         }
       },
       "schemes": [],
@@ -232,6 +252,14 @@
           "level": "none",
           "text": "Staked bitcoin sits in Taproot outputs spent only through scripts: a timelock path with the staker's {{schnorr}} signature, or unbonding and slashing paths that also need a quorum of covenant-committee signatures and, for slashing, the finality provider's [[SK-0006]]. No Babylon plan for post-quantum staking scripts found (searched 2026-12-22)",
           "short": "Staked bitcoin sits in Taproot scripts needing the staker's {{schnorr}} signature or covenant-committee signatures; no post-quantum plan.",
+          "refs": [
+            "SK-0006"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "No Ethereum withdrawal address to act from: staked bitcoin is held by the staker's own {{schnorr}} key on the timelock path and by the covenant committee and the finality provider on the others [[SK-0006]], and Bitcoin has no key registration of this kind. No Babylon statement on registering a post-quantum key found (searched 2026-12-22)",
+          "short": "No Ethereum withdrawal address: the staker's own key holds the Taproot timelock path; nothing published.",
           "refs": [
             "SK-0006"
           ]
@@ -331,6 +359,14 @@
           "refs": [
             "SK-0025"
           ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "A cluster's operators hold only shares of the validator's {{bls|BLS12-381}} signing key [[SK-0025]], never its withdrawal credentials, so a registration would be the validator owner's to send and not the network's; where that owner is a staking protocol, its own row says what its contract can do. No SSV statement on registration found (searched 2026-12-14)",
+          "short": "Operators hold only signing-key shares, never the withdrawal credentials, so registering is the validator owner's.",
+          "refs": [
+            "SK-0025"
+          ]
         }
       },
       "schemes": [],
@@ -363,7 +399,7 @@
           "id": "lido"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "obol",
@@ -395,6 +431,15 @@
             "SK-0031",
             "SK-0101",
             "SK-0102"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "Charon splits the validator's {{bls|BLS12-381}} key across the cluster [[SK-0026]] and the cluster definition its operators sign governs the key, not the withdrawal address [[SK-0028]], so a registration would be the validator owner's to send. No Obol statement on registration found (searched 2026-12-14)",
+          "short": "The cluster holds the signing key, not the withdrawal address, so registering is the validator owner's; nothing published.",
+          "refs": [
+            "SK-0026",
+            "SK-0028"
           ]
         }
       },
@@ -461,6 +506,15 @@
             "SK-0032",
             "SK-0087"
           ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "Withdrawal credentials point to the operator's megapool contract for new validators [[SK-0032]] and to the validator's own minipool contract for older ones [[SK-0087]], so a registration would be the contract's to send and neither has a call for it. No Rocket Pool statement on registration found (searched 2026-12-14)",
+          "short": "A megapool or minipool contract holds the withdrawal address, and neither has a call that could register; nothing published.",
+          "refs": [
+            "SK-0032",
+            "SK-0087"
+          ]
         }
       },
       "schemes": [],
@@ -470,7 +524,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-22"
     },
     {
       "id": "ether-fi",
@@ -493,6 +547,16 @@
           "refs": [
             "SK-0089",
             "SK-0036"
+          ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "New validators' 0x02 credentials point to the node's EigenPod, or to the ether.fi node contract when it has none [[SK-0089]] [[SK-0036]], so a registration would be the contract's to send; the nodes pay fees only for withdrawal and consolidation requests and forward other calls without ETH [[SK-0088]]. No ether.fi statement on registration found (searched 2026-12-14)",
+          "short": "An EigenPod or the ether.fi node contract holds the withdrawal address and pays only for withdrawal and consolidation requests.",
+          "refs": [
+            "SK-0089",
+            "SK-0036",
+            "SK-0088"
           ]
         }
       },
@@ -518,7 +582,7 @@
           "id": "eigenlayer"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "cbeth",
@@ -543,6 +607,15 @@
           "refs": [
             "SK-0061"
           ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "Custodial: the validators are Coinbase's [[SK-0061]] and Coinbase's own design document says it controls all of the token's roles [[SK-0062]], so the withdrawal address and any registration are Coinbase's, never a cbETH holder's. No Coinbase statement on registering cbETH's validators found (searched 2026-12-14)",
+          "short": "Custodial: Coinbase holds the validators and the withdrawal address, so registering is Coinbase's, never a holder's.",
+          "refs": [
+            "SK-0061",
+            "SK-0062"
+          ]
         }
       },
       "schemes": [],
@@ -562,7 +635,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-22",
       "see_also": [
         {
           "category": "exchanges",
@@ -591,6 +664,14 @@
           "refs": [
             "SK-0064"
           ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "Custodial: an operator account moves deposited ETH to a staking address that the token's owner sets, and the validators are Binance's [[SK-0064]], so the withdrawal address and any registration are Binance's, never a wBETH holder's. No Binance statement on registering wBETH's validators found (searched 2026-12-14)",
+          "short": "Custodial: Binance holds the validators and the withdrawal address, so registering is Binance's, never a holder's.",
+          "refs": [
+            "SK-0064"
+          ]
         }
       },
       "schemes": [],
@@ -602,7 +683,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-22",
       "see_also": [
         {
           "category": "exchanges",
@@ -633,6 +714,15 @@
           "refs": [
             "SK-0065"
           ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "No Ethereum withdrawal credentials: the pool delegates SOL through stake accounts whose changes the pool's manager and staker sign [[SK-0066]] [[SK-0065]], and the vote keys follow Solana's own migration, on its Blockchains row. No Jito statement on registering a post-quantum key found (searched 2026-12-14)",
+          "short": "No Ethereum withdrawal credentials: the pool's manager and staker sign its stake accounts' changes; nothing published.",
+          "refs": [
+            "SK-0066",
+            "SK-0065"
+          ]
         }
       },
       "schemes": [],
@@ -652,7 +742,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-22",
       "see_also": [
         {
           "category": "chains",
@@ -687,6 +777,15 @@
           "refs": [
             "SK-0070"
           ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "No Ethereum withdrawal credentials: an admin, a validator-manager and a pause authority run the program, all Solana addresses with Ed25519 signers [[SK-0068]] [[SK-0069]], and the vote keys follow Solana's own migration, on its Blockchains row. No Marinade statement on registering a post-quantum key found (searched 2026-12-14)",
+          "short": "No Ethereum withdrawal credentials: admin, validator-manager and pause authorities run the program; nothing published.",
+          "refs": [
+            "SK-0068",
+            "SK-0069"
+          ]
         }
       },
       "schemes": [],
@@ -711,7 +810,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-22",
       "see_also": [
         {
           "category": "chains",
@@ -744,6 +843,15 @@
           "refs": [
             "SK-0072"
           ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "No validators and so no withdrawal credentials: vaults hold collateral tokens [[SK-0072]], and what a network asks of its operators is its own middleware's to define [[SK-0090]]. No Symbiotic statement on registering a post-quantum key found (searched 2026-12-14)",
+          "short": "No validators and so no withdrawal credentials: vaults hold collateral tokens; nothing published.",
+          "refs": [
+            "SK-0072",
+            "SK-0090"
+          ]
         }
       },
       "schemes": [],
@@ -755,7 +863,7 @@
         "refs": []
       },
       "details": [],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "lombard",
@@ -784,6 +892,14 @@
           "refs": [
             "SK-0076"
           ]
+        },
+        "registration": {
+          "level": "none",
+          "text": "No Ethereum withdrawal credentials: the bitcoin backing LBTC is held by the Security Consortium and, for a covered-call strategy, by Anchorage Digital Bank and Kraken Institutional [[SK-0076]], so whoever holds those keys is who would have to act on Bitcoin. No Lombard statement on registering a post-quantum key found (searched 2026-12-14)",
+          "short": "No Ethereum withdrawal credentials: the Security Consortium, Anchorage and Kraken hold LBTC's bitcoin; nothing published.",
+          "refs": [
+            "SK-0076"
+          ]
         }
       },
       "schemes": [],
@@ -804,7 +920,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     }
   ],
   "gaps": [

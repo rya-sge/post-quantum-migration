@@ -29,7 +29,8 @@ class StakingTest(unittest.TestCase):
     def test_registered_with_its_prefix_and_layer_labels(self):
         self.assertIn("staking", sitedata.CATEGORY_TITLES)
         self.assertEqual(sitedata.REFERENCE_PREFIXES["staking"], "SK")
-        self.assertEqual(self.category["layers"], ["protocol", "staked"])
+        # The third column, settled 2026-12-22: who holds the withdrawal address and so must act (D160).
+        self.assertEqual(self.category["layers"], ["protocol", "staked", "registration"])
         for layer in self.category["layers"]:
             self.assertIn(layer, LAYER_LABELS)
         self.assertTrue(all(ref_id.startswith("SK-") for ref_id in self.refs))
