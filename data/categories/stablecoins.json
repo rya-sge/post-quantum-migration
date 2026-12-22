@@ -7,6 +7,15 @@
   "layers": [
     "status"
   ],
+  "see_also": {
+    "text": "One thing this page points at rather than repeating. Arc's post-quantum verifier has been used on mainnet by someone other than Circle, in a custody pilot whose spending is post-quantum while its upgrade authority is a classical key; it authorised an account's own operations, not USDC token logic. It is a row on the Custody page:",
+    "links": [
+      {
+        "category": "custody",
+        "entry": "taurus"
+      }
+    ]
+  },
   "entries": [
     {
       "id": "tether",
@@ -91,13 +100,6 @@
           "refs": [
             "ST-0002",
             "ST-0001"
-          ]
-        },
-        {
-          "text": "Third-party use of Arc's verifier, 14 and 15 Dec 2026: Taurus and Swissquote authorised two USDC transfers from an [[std:erc-4337]] account on Arc mainnet with {{slh-dsa|SLH-DSA-SHA2-128s}} signatures, each checked by a static call to Arc's post-quantum verify precompile [[CU-0149]] [[CU-0150]]. It is a custody pilot, not USDC token logic: the account's implementation source is unverified, and one address with no code of its own can replace that implementation [[CU-0150]].",
-          "refs": [
-            "CU-0149",
-            "CU-0150"
           ]
         },
         {
