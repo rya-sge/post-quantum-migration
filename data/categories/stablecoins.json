@@ -75,7 +75,7 @@
       },
       "details": [
         {
-          "text": "USDC's token contract on Ethereum is a proxy, so the implementation its logic lives in can be replaced; Circle holds its owner, masterMinter, pauser, blacklister and rescuer roles. Holder authorisations, [[std:erc-2612]] permits and EIP-3009 transfer authorisations alike, go through one helper that recovers a {{ecdsa|secp256k1 ECDSA}} signature when the signer's address has no code and calls [[std:erc-1271]] when it does, so a contract signer decides its own signatures [[ST-0013]].",
+          "text": "USDC's token contract on Ethereum is a proxy, so the implementation its logic lives in can be replaced; Circle holds its owner, masterMinter, pauser, blacklister and rescuer roles. Holder authorisations, [[std:erc-2612]] permits and [[std:erc-3009]] transfer authorisations alike, go through one helper that recovers a {{ecdsa|secp256k1 ECDSA}} signature when the signer's address has no code and calls [[std:erc-1271]] when it does, so a contract signer decides its own signatures [[ST-0013]].",
           "refs": [
             "ST-0013"
           ]
@@ -373,7 +373,7 @@
       "refs": []
     },
     {
-      "text": "An EIP-3009 transfer authorisation on USDC can be withdrawn, because the signer picks its nonce: `cancelAuthorization` marks that nonce used. A permit has no such path, so a permit you signed and never used stays usable until a later permit from the same account replaces it [[ST-0013]].",
+      "text": "An [[std:erc-3009]] transfer authorisation on USDC can be withdrawn, because the signer picks its nonce: `cancelAuthorization` marks that nonce used. A permit has no such path, so a permit you signed and never used stays usable until a later permit from the same account replaces it [[ST-0013]].",
       "refs": [
         "ST-0013"
       ]

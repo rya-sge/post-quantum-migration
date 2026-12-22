@@ -141,6 +141,8 @@ Each entry says who decided:
   - [D279 — A project's newsletter is an official roadmap source (2026-12-21)](#d279--a-projects-newsletter-is-an-official-roadmap-source-2026-12-21)
   - [D305 — The Algorithms intro gives the candidate count with its date, and narrows "uses" to production (2026-12-22)](#d305--the-algorithms-intro-gives-the-candidate-count-with-its-date-and-narrows-uses-to-production-2026-12-22)
   - [D307 — Rejected: the claim that IR 8547 treats 112-bit algorithms differently from 128-bit ones (2026-12-22)](#d307--rejected-the-claim-that-ir-8547-treats-112-bit-algorithms-differently-from-128-bit-ones-2026-12-22)
+  - [D311 — USDC's contract is cited at a pinned commit, because Sourcify has no copy and Blockscout's is a stub (2026-12-22)](#d311--usdcs-contract-is-cited-at-a-pinned-commit-because-sourcify-has-no-copy-and-blockscouts-is-a-stub-2026-12-22)
+  - [D312 — Findings of the stablecoins review left out, and why (2026-12-22)](#d312--findings-of-the-stablecoins-review-left-out-and-why-2026-12-22)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -216,6 +218,9 @@ Each entry says who decided:
   - [D280 — Old keys are labelled with ten unranked answers, not a graded level (2026-12-21)](#d280--old-keys-are-labelled-with-ten-unranked-answers-not-a-graded-level-2026-12-21)
   - [D281 — Every row with a published path answers the old-keys question (2026-12-21)](#d281--every-row-with-a-published-path-answers-the-old-keys-question-2026-12-21)
   - [D310 — Who can upgrade a smart account is prose in its row, not a column or a layer (2026-12-22)](#d310--who-can-upgrade-a-smart-account-is-prose-in-its-row-not-a-column-or-a-layer-2026-12-22)
+  - [D313 — Stablecoin issuers shows "Signatures today" from one sourced row (2026-12-22)](#d313--stablecoin-issuers-shows-signatures-today-from-one-sourced-row-2026-12-22)
+  - [D314 — The Paxos row names the four tokens its own text names (2026-12-22)](#d314--the-paxos-row-names-the-four-tokens-its-own-text-names-2026-12-22)
+  - [D315 — A USDC permit that cannot expire is a gap; an EIP-3009 authorisation is guidance (2026-12-22)](#d315--a-usdc-permit-that-cannot-expire-is-a-gap-an-eip-3009-authorisation-is-guidance-2026-12-22)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -1944,6 +1949,64 @@ accepted by the maintainer.
 - **Why this is written down rather than only corrected.** The claim reached two reviews and the seat briefs built from them, so the next reader of either will meet it twice. The entry exists so that it is not re-proposed a third time.
 - **Decided by:** assistant, under delegated authority, from NIST IR 8547 (final, 27 October 2026) read directly; confirmed by the run's orchestrator, which verified the claim had reached no page.
 
+### D311 — USDC's contract is cited at a pinned commit, because Sourcify has no copy and Blockscout's is a stub (2026-12-22)
+
+**Decision:** ST-0013 cites `circlefin/stablecoin-evm` at commit `fc85788`, not an explorer page. D159's
+order still holds and this is the case it did not foresee: Sourcify answers 404 for the implementation
+the USDC proxy points at, and the Blockscout verification for that address is a `StubContract.sol` built
+with a different compiler, so a reader following it would see the wrong code.
+
+**Why:** the facts the Circle row now states are facts about the source, so the source is what to cite,
+and a commit cannot drift. The pinned files were checked line by line against the implementation the
+proxy points at, which differs from them only in its copyright header; the implementation address itself
+was read from the proxy's storage slot on a public node at block 26,686,840, as D159 asks.
+
+**Alternatives considered:** an Etherscan link, which holds the right verified source but is refused by
+D159 and by `tests/test_hardware_rows.py` wherever another route exists; the Blockscout page, rejected
+because its verified source is not this contract; citing nothing, which would leave the permit gap
+unsourced under D284.
+
+**Decided by:** a seat applying the page review's assessment. The review had cited three links on
+`master`, one of them a fork mirror.
+
+### D312 — Findings of the stablecoins review left out, and why (2026-12-22)
+
+**Decision:** from the review of the Stablecoin issuers page, these findings are not applied:
+
+- **Five new columns** (Chains count, Upgradeable token contract?, Accepts ERC-1271?, Commitments, Last
+  searched). Columns are code, not data: `EXTRA_COLUMNS` holds exactly `country` and `customer-action`.
+  The upgradeability and ERC-1271 questions are good and are now details on the Circle row instead. "Last
+  searched" already exists as each row's `as_of`. **Commitments is refused outright**, on the reasoning
+  of [D310](#d310--who-can-upgrade-a-smart-account-is-prose-in-its-row-not-a-column-or-a-layer-2026-12-22):
+  a column sits beside the level column and is read as a grade, and a signature naming no scheme, date or
+  path is exactly the over-counting the first gap exists to prevent.
+- **A "Signatures today" cell written as prose.** The field is a validated list of algorithm ids; the
+  prose goes in `params`.
+- **The key-role split as a column.** The six roles the review identifies are a real advance on treating
+  an issuer as one key set, and they are now in Circle's `params` and details. `path` and `old_keys` are
+  unavailable here: `PATH_CATEGORIES` holds `chains` alone.
+- **Filling Sky's and First Digital's details.** The review's Sky content is self-flagged as unconfirmed,
+  so filling it would invent content to close a hole. Sky does have citable material (DAI/USDS `permit`,
+  SkyLink) and is a sourcing pass of its own.
+- **USDD at `research`.** D61 reserves that level for the project's own proof of concept. A signature on
+  a statement that names no scheme, date or path is not one, and the precedent the review cites runs the
+  other way: both software-wallet rows citing the same statement sit at `none`.
+- **Ripple's two new facts**, which rest on a tracker and on DefiLlama. The project never copies another
+  tracker, and the "2028" they carry is already on the page from Ripple's own roadmap. That the row says
+  nothing about RLUSD on Ethereum is a real gap and a pass of its own.
+- **Restating the Solana working-group membership of Circle and Tether.** The Solana row on Blockchains
+  already names both, so under [D45](#d45--coinbase-in-both-categories-2026-12-11) neither stablecoin row
+  repeats it. Paxos, whom that row does not name, is stated here.
+
+**Why:** the review is better sourced than its siblings where it went to the contract, and its reading of
+that contract is right. Its failure is referencing: seven of its twenty-three references duplicate or
+downgrade something this repository already holds, five are aggregators or directories, and none carries
+an access date. Writing the reasons down is what stops the same findings arriving again from the same
+report.
+
+**Decided by:** a seat applying the review's assessment, as an assistant default. The ordering of what to
+take and what to drop is the assessment's.
+
 ## Data and categories
 
 
@@ -2780,6 +2843,60 @@ extra column, which is blocked by code — `EXTRA_COLUMN_HEADINGS` holds exactly
 
 **Decided by:** an assistant's recommendation in an assessment of the page review, applied by a seat. The
 review had asked for a column.
+
+
+### D313 — Stablecoin issuers shows "Signatures today" from one sourced row (2026-12-22)
+
+**Decision:** the Circle row's `today` is `["ecdsa-secp256k1"]`, which makes the "Signatures today"
+column appear on the page. The other six rows keep an empty `today`, which the renderer's own comment
+reads as "the source does not say", not "this row uses no signature". Each is filled only when a source
+read for that row supports it.
+
+**Why:** the review asked for the column and the brief assumed a code change and a decision. Neither is
+needed: the column is shown whenever any row of a category has a non-empty `today`. What was missing was
+a sourced row, and USDC's contract supplies one. The key roles the review wanted in the same cell are
+prose and go in `params`, since `today` is a validated list of algorithm ids.
+
+**Alternatives considered:** filling all seven rows at once, which would have meant assuming that every
+ERC-20 on the page is secp256k1 rather than reading each issuer's contract; leaving the column off until
+more rows are sourced, which withholds a fact the page can already state. The heading needs no entry in
+`TODAY_HEADINGS` ([D292](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)): on this
+page every value really is a signature scheme.
+
+**Decided by:** a seat applying the page review's assessment, as an assistant default.
+
+### D314 — The Paxos row names the four tokens its own text names (2026-12-22)
+
+**Decision:** the row is "Paxos (USDP, PYUSD, PAXG, USDG issuer)". Its text and `params` already named
+all four, citing Paxos's own blog, while the name listed two.
+
+**Why:** a reader scanning the table could not tell that the row covers USDG, and the review proposed
+adding it from a third-party issuer directory, which the page did not need. PAXG is tokenised gold rather
+than a stablecoin, but the row's name says which tokens the row's statements cover, and the statement
+Paxos published covers it with the others.
+
+**Alternatives considered:** "Paxos (USDP, PYUSD, USDG)" as the review proposed, which leaves the name
+disagreeing with the text about PAXG; moving PAXG out of the text, which would drop a token Paxos's own
+plan names.
+
+**Decided by:** a seat applying the page review's assessment, as an assistant default. Whether a gold
+token belongs on a stablecoin page at all is left to the maintainer.
+
+### D315 — A USDC permit that cannot expire is a gap; an EIP-3009 authorisation is guidance (2026-12-22)
+
+**Decision:** the two halves of the review's permit finding are split by whether a holder can act. The
+EIP-2612 permit, whose `deadline` may be the maximum uint256 and which has no cancel, goes in the gaps.
+The EIP-3009 authorisation, which `cancelAuthorization` can withdraw, goes in the takeaways. The review's
+advice to "revoke unlimited, non-expiring permits" is not written anywhere.
+
+**Why:** USDC has no permit-cancel, so that advice sends a holder looking for a control that does not
+exist. The exposure is also narrower than the review states: a permit is consumed once and its nonce is
+sequential, so what is at risk is an unused permit, signed and never broadcast, which a later permit by
+the same owner invalidates. EIP-3009 is the opposite case, keyed by a nonce the signer picks, and the
+review conflates the two.
+
+**Decided by:** a seat applying the page review's assessment, from the contract source (ST-0013). The
+split is the assessment's; the review had both halves as one bullet and as reader advice.
 
 
 ## Design, accessibility and theme
