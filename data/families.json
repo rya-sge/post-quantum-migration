@@ -6,6 +6,7 @@
     "description": [
       "These schemes rest on problems over structured lattices: ML-KEM on module learning-with-errors (MLWE), ML-DSA on MLWE and a variant of module short-integer-solution (MSIS), and FN-DSA on short vectors in NTRU lattices. No practical classical or quantum attack is known on the standardised parameters.",
       "In November 2026 Anthropic published a quantum quasi-polynomial-time algorithm for certain module-lattice problems; the cryptographers of the CIRG call its scale 'galactic' when applied to ML-KEM and ML-DSA, and Anthropic said it found no improvement in classical attacks on mainstream lattice cryptosystems [[TL-0007]] [[TL-0004]].",
+      "That last statement is about the November work, and is not the separate October 2026 result. After both labs published refutations of the Exponential Time Hypothesis, the CIRG noted that these enabled slightly sub-exponential classical attacks on structured lattices [[TL-0002]] [[TL-0003]] [[TL-0004]]. OpenAI said it checked and is confident that result does not break real cryptosystems [[TL-0002]].",
       "NIST standardised ML-KEM ([[std:fips-203]]) and ML-DSA ([[std:fips-204]]) in August 2024; FN-DSA ([[std:fips-206]]) is pending. Keys, ciphertexts and signatures are about 0.7 to 5 KB, against 32 to 64 bytes for elliptic curves, while computation stays fast."
     ]
   },

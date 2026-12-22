@@ -375,7 +375,8 @@
     ],
     "summary": [
       "FN-DSA is the NIST name for Falcon, a hash-and-sign signature over NTRU lattices [[AL-0006]]. It has the smallest public key plus signature of the selected post-quantum signatures, which makes it attractive for blockchains [[AL-0006]].",
-      "Its security rests on the short integer solution problem over NTRU lattices; signing needs Gaussian sampling with floating-point arithmetic, which is hard to implement in constant time [[AL-0006]]. The [[std:fips-206]] standard was still not public on 9 Dec 2026 [[AL-0007]]."
+      "Its security rests on the short integer solution problem over NTRU lattices; signing needs Gaussian sampling with floating-point arithmetic, which is hard to implement in constant time [[AL-0006]]. The [[std:fips-206]] standard was still not public on 22 December 2026, and NIST's project page described its standardisation as under way [[AL-0007]].",
+      "FN-DSA is the name NIST plans to give the standardised scheme, and [[std:fips-206]] is not published, so no project can run FN-DSA itself. The entries counted under this page run Falcon as submitted to NIST's round 3, or a variant of their own; each project's row names the one it uses."
     ],
     "refs": [
       "AL-0006",
@@ -433,7 +434,7 @@
     },
     "summary": [
       "HQC is a key-encapsulation mechanism that NIST selected as a backup to ML-KEM [[AL-0008]]. Its security rests on decoding random quasi-cyclic codes, a different mathematical family from lattices, so a break of ML-KEM would not carry over [[AL-0008]] [[AL-0009]].",
-      "Its keys and ciphertexts are larger than ML-KEM's [[AL-0069]]. No project on this site uses it yet."
+      "Its keys and ciphertexts are larger than ML-KEM's [[AL-0069]]. NIST said when it selected HQC that a draft standard was planned in about a year [[TL-0082]] [[AL-0008]]; its project page still described that standardisation as under way, and named no draft, when it was read on 22 December 2026 [[AL-0007]]. No project on this site uses it yet."
     ],
     "refs": [
       "AL-0008",
