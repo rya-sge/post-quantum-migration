@@ -4831,5 +4831,32 @@
     "url": "https://entrypoint-finney.opentensor.ai",
     "kind": "official",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "CH-1054",
+    "title": "Weekly roundup: \"ML-DSA-65 post-quantum signing reached its Dec 19 MainNet date\" (on X)",
+    "publisher": "Canton Network (@CantonNetwork)",
+    "date": "2026-12-20",
+    "url": "https://x.com/CantonNetwork/status/2134716463114326263",
+    "kind": "x",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CH-1055",
+    "title": "Canton Network Fast-Tracks Its First Post-Quantum Upgrade for Onchain Finance (the roadmap restated: 19 Dec 2026 opt-in by moving assets to a compatible wallet, Q1 2027 to switch existing wallets and validators, H1 2027 for ML-DSA-87 and SLH-DSA, July 2027 for the full set)",
+    "publisher": "Canton Foundation",
+    "date": "2026-12-18",
+    "url": "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "CH-1056",
+    "title": "Super Validator operations calendar: \"MainNet: Logical Synchronizer Upgrade (0.10.6 Required) (December 2026)\" at 2026-12-19 09:00, status Confirmed, with the MainNet weekly upgrade of 18 Jan 2027 requiring Splice 0.10.6 (schedule read 22 Dec 2026; live data, not copied)",
+    "publisher": "Canton Foundation",
+    "date": "",
+    "url": "https://sv-cal.canton.foundation/",
+    "kind": "official",
+    "accessed": "2026-12-22"
   }
 ]

@@ -3,7 +3,7 @@
   "title": "Blockchains",
   "nav_line": "What each chain has published on its account and consensus signatures.",
   "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "layers": [
     "accounts",
     "consensus"
@@ -2194,23 +2194,23 @@
       },
       "layers": {
         "accounts": {
-          "level": "testing",
-          "where": "released-off",
-          "text": "{{ml-dsa|ML-DSA-65}} generally available since Canton 3.7.7 (8 Dec 2026), not the default; external parties can sign with it [[CH-0821]]. Activation on the Global Synchronizer by a network upgrade: DevNet 14 Dec, TestNet 15 Dec, MainNet 19 Dec 2026 [[CH-0820]]",
-          "short": "{{ml-dsa|ML-DSA-65}} available since Canton 3.7.7, not the default; MainNet activation 19 Dec 2026",
+          "level": "live",
+          "text": "{{ml-dsa|ML-DSA-65}} has been generally available since Canton 3.7.7 (8 Dec 2026) and \"reached its Dec 19 MainNet date\" on the Global Synchronizer, Canton Network said the next day [[CH-0821]] [[CH-1054]]; the upgrade is Confirmed on the Super Validator calendar [[CH-1056]]. Nodes must support ML-DSA-65, but it is not the default signing scheme: a party opts in by moving assets to a compatible wallet [[CH-1055]]",
+          "short": "{{ml-dsa|ML-DSA-65}} reached its MainNet date 19 Dec 2026; support is mandatory, signing opt-in through a compatible wallet",
           "refs": [
             "CH-0821",
-            "CH-0820"
+            "CH-1054",
+            "CH-1056",
+            "CH-1055"
           ]
         },
         "consensus": {
-          "level": "testing",
-          "where": "released-off",
-          "text": "Node signing keys can be rotated to {{ml-dsa|ML-DSA-65}} (not yet the namespace root key), and new synchronizers require ML-DSA-65 support [[CH-0821]]; Global Synchronizer activation on the same dates as accounts [[CH-0820]]",
-          "short": "Node signing keys can rotate to {{ml-dsa|ML-DSA-65}}, not yet the namespace root key; activation on the same dates",
+          "level": "live",
+          "text": "A node moves by rotating its signing keys to {{ml-dsa|ML-DSA-65}}; its namespace root key, which authorises key changes, cannot be rotated [[CH-0821]]. New synchronizers add ML-DSA-65 to their supported schemes by default, so nodes must support it, and the Global Synchronizer reached its MainNet date on 19 Dec 2026 [[CH-0821]] [[CH-1054]]",
+          "short": "Node signing keys rotate to {{ml-dsa|ML-DSA-65}} from the 19 Dec 2026 MainNet date; the namespace root key cannot move",
           "refs": [
             "CH-0821",
-            "CH-0820"
+            "CH-1054"
           ]
         }
       },
@@ -2225,21 +2225,31 @@
       ],
       "params": "ML-DSA-65 (ML-DSA-87 and SLH-DSA-SHA2-128s planned)",
       "milestone": {
-        "text": "19 Dec 2026: MainNet activation of ML-DSA-65 by a Logical Synchronizer Upgrade (Splice 0.10.6) [[CH-0820]]",
-        "date": "2026-12-19",
+        "text": "Q1 2027: Canton plans to let operators switch existing wallets and validators to post-quantum keys [[CH-1055]]",
+        "date": "2027-01",
         "refs": [
-          "CH-0820"
+          "CH-1055"
         ]
       },
       "path": [
         {
-          "text": "{{ml-dsa|ML-DSA-65}} activated for node, wallet and party signing keys by a network upgrade (Splice 0.10.6): DevNet 14 Dec, TestNet 15 Dec, MainNet 19 Dec 2026 [[CH-0820]] [[CH-0821]]. The namespace root key, which authorises key changes, cannot move to ML-DSA-65 yet [[CH-0821]].",
+          "text": "{{ml-dsa|ML-DSA-65}} activated for node, wallet and party signing keys by a network upgrade (Splice 0.10.6): DevNet 14 Dec, TestNet 15 Dec, MainNet 19 Dec 2026 [[CH-0820]] [[CH-0821]]; on 20 Dec Canton Network said that MainNet date had been reached [[CH-1054]]. The namespace root key, which authorises key changes, cannot move to ML-DSA-65 [[CH-0821]].",
           "layer": "accounts",
-          "level": "testing",
+          "level": "live",
           "date": "2026-12",
           "refs": [
             "CH-0820",
-            "CH-0821"
+            "CH-0821",
+            "CH-1054"
+          ]
+        },
+        {
+          "text": "Q1 2027: Canton plans to let operators switch existing wallets and validators to post-quantum keys, rather than only new ones [[CH-1055]]",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027-Q1",
+          "refs": [
+            "CH-1055"
           ]
         },
         {
@@ -2262,9 +2272,10 @@
         }
       ],
       "old_keys": {
-        "text": "The Canton Foundation says existing identities and parties can be preserved and migrated to new algorithms [[CH-0820]]. Digital Asset's release notes say a node moves to {{ml-dsa|ML-DSA-65}} by rotating its signing keys, but its namespace root key currently cannot be rotated [[CH-0821]].",
+        "text": "The Canton Foundation says existing identities and parties can be preserved and migrated to new algorithms [[CH-0820]], and that switching existing wallets and validators to post-quantum keys is planned for Q1 2027 [[CH-1055]]. Digital Asset's release notes say a node moves to {{ml-dsa|ML-DSA-65}} by rotating its signing keys, but its namespace root key currently cannot be rotated [[CH-0821]].",
         "refs": [
           "CH-0820",
+          "CH-1055",
           "CH-0821"
         ]
       },
@@ -2318,14 +2329,33 @@
             "CH-0891",
             "CH-0892"
           ]
+        },
+        {
+          "text": "Setting {{ml-dsa|ML-DSA-65}} as a node's default signing scheme changes only the keys it generates afterwards, so Digital Asset says to set it \"before the node is initialized\"; an already initialised node moves by rotating its signing keys [[CH-0821]]",
+          "refs": [
+            "CH-0821"
+          ]
+        },
+        {
+          "text": "This ML-DSA-65 is not compatible with the experimental ML-DSA-65 of earlier Canton versions, which matters to an operator upgrading mid-migration [[CH-0821]]",
+          "refs": [
+            "CH-0821"
+          ]
+        },
+        {
+          "text": "Key stores: AWS KMS and GCP KMS hold {{ml-dsa|ML-DSA-65}} keys for a node whose crypto provider is the KMS, its root namespace key excepted; but a node using an encrypted private key store cannot hold ML-DSA-65 private keys at all, because the KMS encrypts at most 4,096 bytes and the keys are larger [[CH-0821]]",
+          "refs": [
+            "CH-0821"
+          ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-22",
       "legacy_keys": {
         "label": "Not stated",
-        "text": "The Canton Foundation says existing identities and parties “can be preserved and migrated to new algorithms” [[CH-0820]], and migrating parties from elliptic-curve and RSA keys is step 3 of Digital Asset's plan [[CH-0046]]; neither says whether the elliptic-curve key keeps its authority afterwards",
+        "text": "The Canton Foundation says existing identities and parties “can be preserved and migrated to new algorithms” [[CH-0820]] and plans to let operators switch existing wallets and validators to post-quantum keys in Q1 2027 [[CH-1055]]; migrating parties from elliptic-curve and RSA keys is step 3 of Digital Asset's plan [[CH-0046]]. None of them says whether the elliptic-curve key keeps its authority afterwards",
         "refs": [
           "CH-0820",
+          "CH-1055",
           "CH-0046"
         ]
       }
@@ -8303,6 +8333,12 @@
       ]
     },
     {
+      "text": "A root identity key that cannot move: on Canton a node's namespace root key, which authorises every key change, cannot be rotated to {{ml-dsa|ML-DSA-65}}, neither in software nor through a cloud KMS, so a node that has moved its signing keys still rests on a classical key at the top [[CH-0821]]. Digital Asset states the limit and gives no date for lifting it (read 2026-12-22).",
+      "refs": [
+        "CH-0821"
+      ]
+    },
+    {
       "text": "Published contingencies if current cryptography breaks: TON would halt the chain, the last validator set would hard-fork, and wallets with registered post-quantum keys would migrate [[CH-0109]]; XRP Ledger is fast-tracking a one-time-key contingency for accounts [[CH-0027]]; Solana's registry would let wallets switch to registered post-quantum keys, and seed-derived Ed25519 keys keep a fallback proof of ownership [[CH-0016]] [[CH-0017]]; on Bittensor, governance could freeze affected accounts (media) [[CH-0006]]. For Ethereum, a 2024 research post describes an emergency hard fork [[LE-0007]].",
       "refs": [
         "CH-0109",
@@ -8333,6 +8369,12 @@
       "text": "Migration is opt-in almost everywhere (NEAR, Sui, Aptos, Solana, Bittensor, Cosmos, Algorand, Stellar, Tezos, TRON): nothing happens to your account automatically, and on Cosmos it is not even address-preserving (a new account and a transfer) [[CH-0033]]",
       "refs": [
         "CH-0033"
+      ]
+    },
+    {
+      "text": "If you run a Canton validator, the {{ml-dsa|ML-DSA-65}} default applies only to the keys a node generates after it is set, so set it before the node is initialised; an initialised node moves by rotating its signing keys, and a node with an encrypted private key store cannot hold ML-DSA-65 keys at all [[CH-0821]]",
+      "refs": [
+        "CH-0821"
       ]
     },
     {
