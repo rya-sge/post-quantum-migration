@@ -281,6 +281,8 @@ Each entry says who decided:
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
   - [D40 — No new request from new pages (2026-12-11)](#d40--no-new-request-from-new-pages-2026-12-11)
 - [Build, tests and publishing](#build-tests-and-publishing)
+  - [D308 — What the quantum chart admits: error-corrected, or distance 4 (2026-12-22)](#d308--what-the-quantum-chart-admits-error-corrected-or-distance-4-2026-12-22)
+  - [D309 — A decision reference says which log it means (2026-12-22)](#d309--a-decision-reference-says-which-log-it-means-2026-12-22)
   - [D97 — A Python standard-library generator, docs/ committed (2026-12-09)](#d97--a-python-standard-library-generator-docs-committed-2026-12-09)
   - [D98 — Hosting, and outward actions confirmed one by one (2026-12-09)](#d98--hosting-and-outward-actions-confirmed-one-by-one-2026-12-09)
   - [D99 — The data contract (2026-12-09)](#d99--the-data-contract-2026-12-09)
@@ -3494,6 +3496,58 @@ copy-paste wrong.
 - **Why:** the hard rule of [D96](#d96--privacy-by-construction-2026-12-09).
 
 ## Build, tests and publishing
+
+
+### D308 — What the quantum chart admits: error-corrected, or distance 4 (2026-12-22)
+
+**Decision:** a demonstrated result reaches the quantum page's chart only if its `code` cell begins
+"error-corrected" or names a distance of **4 or more**. Distance 3 does not qualify, even though it
+corrects one error.
+
+**Why:** the bar is deliberately stricter than "not detection-only". A distance-2 code detects an error
+and discards the shot, which is not a logical qubit doing work, and excluding it was the rule's first
+purpose. But correcting one error is also not the claim the chart makes: it shows results that stand
+as logical qubits, and the field's own convention treats distance 4 as the point where a run is
+reported that way. Post-selection is not the test — two charted bars are already distance 4 with
+post-selection, and discarding shots on a flagged preparation is an acceptance criterion, not a
+weakness.
+
+The case that raised it illustrates the rule rather than straining it. Quantinuum's December result is
+Bring's ⟦30,8,3⟧ code, distance 3, and **its own paper says the goal was "not to demonstrate … break-even
+performance over unencoded physical qubits"**. So it stays off the chart on its authors' words as well
+as on the threshold, and the left-off note says which.
+
+**Alternatives considered:** lowering the threshold to 3 to match the phrase "corrects at least one
+error", which would admit that result against its own paper's disclaimer and require every other
+distance-3 run to be re-checked; replacing distance with the break-even question itself, which is the
+honest criterion the distance approximates but cannot be tested mechanically.
+
+**Status:** this rule has been enforced since plan #73 by
+`tests/test_quantum_page_73.py::test_a_demonstrated_count_corrects_errors_rather_than_only_detecting_them`,
+whose comment cites
+that plan's own D74. It was never in this log. Recording it does not change behaviour; it gives the next
+reader a decision to point at instead of a test docstring. Decided by the maintainer on a seat's finding.
+
+### D309 — A decision reference says which log it means (2026-12-22)
+
+**Decision:** in tests, data and prose, a reference to this log is written **`log D<n>`**. A plan's own
+decision keeps its plan name — `pq-plan73#D74`, `pq-roadmap-site-v3#D29`. A bare `#D<n>` is not used,
+because it reads as this log and usually is not.
+
+**Why:** the two numbering spaces overlap and collide silently. An audit of the test suite on 22 December
+found 69 distinct `#D<n>` citations, of which most are plan-local; for many of them this log holds an
+entry with the same number about something entirely different. `pq-plan73#D74` is the quantum chart's
+admission rule, while `log D74` is what counts as a "component" in the Planned criterion — and a seat
+reading the first reported it as the second, in good faith, because the bare form gives no way to tell.
+
+Seven cited numbers have no entry in this log at all. That is expected rather than wrong: they are plan
+decisions that were never site decisions. The defect is the notation, not the absence.
+
+**Alternatives considered:** renumbering one space, which would break every existing citation; leaving it,
+which keeps a trap that has already caught one reader.
+
+**Status:** the tests mostly already carry the plan prefix, so this records existing good practice and
+names the exception. Fixing the bare citations is not urgent and is not required by this entry.
 
 ### D97 — A Python standard-library generator, docs/ committed (2026-12-09)
 
