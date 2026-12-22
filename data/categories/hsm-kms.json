@@ -3,7 +3,7 @@
   "title": "HSMs & cloud KMS",
   "nav_line": "Hardware security modules, and the cloud key services an HSM protects.",
   "provider": true,
-  "intro": "This page lists hardware security modules ({{hsm|HSMs}}) and cloud key services that an HSM protects, not key-management software without one. Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware [[CU-0009]]; no listed HSM offers FN-DSA (Falcon), whose standard is not final. Whether an HSM or service offers the exact signature a chain uses, and whether it is validated, is listed row by row.",
+  "intro": "This page lists hardware security modules ({{hsm|HSMs}}) and cloud key services that an HSM protects, not key-management software without one. Taurus says tier-1 HSMs already support every post-quantum signature family, built in or through add-on modules and depending on firmware [[CU-0009]]; on this page that holds for the {{nist}}-standardised families alone, and not for every vendor in them. Which signature a module offers, at which protection level, and whether it is validated, is listed row by row.",
   "legend_note": [
     "Three columns.",
     [
@@ -225,7 +225,8 @@
       "layers": {
         "keys": {
           "level": "production",
-          "text": "{{ml-dsa}}, {{ml-kem}} and {{slh-dsa}} available from firmware v13.8 with the PostQuantum feature enabled [[CU-0016]].",
+          "text": "{{ml-dsa}}, {{ml-kem}} and {{slh-dsa}} available from firmware v13.8 with the PostQuantum feature enabled [[CU-0016]]. The Security World release notes name ML-DSA-44, ML-DSA-65 and ML-DSA-87, in deterministic and external-mu variants, the three [[std:fips-203]] {{ml-kem}} parameter sets, and all twelve {{slh-dsa}} parameter sets of [[std:fips-205]], SLH-DSA-SHA2-128s included [[CU-0016]].",
+          "short": "Firmware v13.8 with the PostQuantum feature: ML-DSA-44, -65 and -87, three ML-KEM sets, twelve SLH-DSA sets.",
           "refs": [
             "CU-0016"
           ]
@@ -257,12 +258,19 @@
           "CU-0016"
         ]
       },
-      "details": [],
-      "as_of": "2026-12-15",
+      "details": [
+        {
+          "text": "The same release notes say an {{ml-dsa}} private key can be imported by seed only [[CU-0016]]. That is the one row here whose sources answer the custody question of whether a post-quantum key can be derived from material the holder already has.",
+          "refs": [
+            "CU-0016"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
       "uses": [
         {
           "scheme": "ml-dsa",
-          "params": "",
+          "params": "ML-DSA-44, ML-DSA-65, ML-DSA-87; deterministic and external-mu",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -271,7 +279,7 @@
         },
         {
           "scheme": "ml-kem",
-          "params": "",
+          "params": "ML-KEM-512, ML-KEM-768, ML-KEM-1024",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -280,7 +288,7 @@
         },
         {
           "scheme": "slh-dsa",
-          "params": "",
+          "params": "all twelve FIPS 205 parameter sets",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -404,7 +412,7 @@
       "layers": {
         "keys": {
           "level": "production",
-          "text": "28 Mar 2025: Fortanix DSM 4.37 added the standard {{ml-dsa}} and {{ml-kem}} key types, replacing the earlier beta ones, and an {{xmss}} key type (SaaS first) [[CU-0033]]. Its algorithm list also covers {{slh-dsa}} and LMS [[CU-0034]].",
+          "text": "28 Mar 2025: Fortanix DSM 4.37 added the standard {{ml-dsa}} and {{ml-kem}} key types, replacing the earlier beta ones, and an {{xmss}} key type (SaaS first) [[CU-0033]]. Its algorithm list names ML-DSA-44, ML-DSA-65 and ML-DSA-87, offered pure, pre-hash, external-mu, hedged and deterministic, and ML-KEM-512, ML-KEM-768 and ML-KEM-1024 [[CU-0034]]. It also lists every {{slh-dsa}} parameter set of [[std:fips-205]], single-tree XMSS and LMS with HSS [[CU-0034]].",
           "short": "28 Mar 2025: DSM 4.37 added standard {{ml-dsa}} and {{ml-kem}} keys and {{xmss}}; {{slh-dsa}} and LMS also listed.",
           "refs": [
             "CU-0033",
@@ -442,11 +450,11 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-22",
       "uses": [
         {
           "scheme": "ml-dsa",
-          "params": "",
+          "params": "ML-DSA-44, ML-DSA-65, ML-DSA-87; pure, pre-hash, external-mu, hedged, deterministic",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -455,7 +463,7 @@
         },
         {
           "scheme": "ml-kem",
-          "params": "",
+          "params": "ML-KEM-512, ML-KEM-768, ML-KEM-1024",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -464,7 +472,7 @@
         },
         {
           "scheme": "xmss",
-          "params": "",
+          "params": "single-tree XMSS-SHA2_{10,16}_{192,256}",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -473,7 +481,7 @@
         },
         {
           "scheme": "slh-dsa",
-          "params": "",
+          "params": "every FIPS 205 parameter set",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -482,7 +490,7 @@
         },
         {
           "scheme": "lms",
-          "params": "",
+          "params": "LMS with HSS, L = 1 or 2",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -672,7 +680,7 @@
       "layers": {
         "keys": {
           "level": "production",
-          "text": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, held in [[std:fips-140-3]] Level 3 validated {{hsm|HSMs}} [[CU-0017]]; {{ml-kem}} keys and CloudHSM ML-DSA support are documented [[CU-0018]] [[CU-0019]].",
+          "text": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, held in [[std:fips-140-3]] Level 3 validated {{hsm|HSMs}} [[CU-0017]]. Its developer guide names the key specs ML_DSA_44, ML_DSA_65 and ML_DSA_87, signed over the message or over an externally computed 64-byte mu, and the {{ml-kem}} key specs ML_KEM_512, ML_KEM_768 and ML_KEM_1024, which are not available in the China Regions [[CU-0018]]. CloudHSM {{ml-dsa}} support is documented separately [[CU-0019]].",
           "short": "AWS KMS {{ml-dsa}} signing keys generally available since 13 Jun 2025, in FIPS 140-3 Level 3 HSMs.",
           "refs": [
             "CU-0017",
@@ -714,22 +722,30 @@
           "refs": [
             "CU-0018"
           ]
+        },
+        {
+          "text": "Cosmos's v0.55 release notes say AWS KMS supports {{ml-dsa}} signatures through Cosmos-KMS, its new {{validator}} remote signer [[CH-0029]]. The repository's own status table puts ML-DSA-65 consensus signing on the file backend, and lists the AWS KMS and PKCS#11 backends as {{eddsa|Ed25519}} [[CU-0161]] (read 2026-12-22). So the signer holds a validator key in an HSM or in KMS today, but not a post-quantum one.",
+          "refs": [
+            "CH-0029",
+            "CU-0161"
+          ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-22",
       "uses": [
         {
           "scheme": "ml-dsa",
-          "params": "ML-DSA (AWS KMS)",
+          "params": "ML_DSA_44, ML_DSA_65, ML_DSA_87 (AWS KMS)",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
-            "CU-0017"
+            "CU-0017",
+            "CU-0018"
           ]
         },
         {
           "scheme": "ml-kem",
-          "params": "ML-KEM (AWS KMS)",
+          "params": "ML_KEM_512, ML_KEM_768, ML_KEM_1024 (AWS KMS)",
           "purpose": "purpose not stated",
           "status": "production",
           "refs": [
@@ -759,7 +775,7 @@
       "layers": {
         "keys": {
           "level": "production",
-          "text": "Quantum-safe signatures ({{ml-dsa}}, {{slh-dsa}}) and {{kem|key encapsulation}} ({{ml-kem}}, and X-Wing, which combines ML-KEM-768 with X25519) generally available since 29 Jul 2026 [[CU-0020]]. Google's algorithm list offers them only at the software protection level, not at the HSM, single-tenant HSM or external levels [[CU-0021]].",
+          "text": "Quantum-safe signatures ({{ml-dsa}}, {{slh-dsa}}) and {{kem|key encapsulation}} ({{ml-kem}}, and X-Wing, which combines ML-KEM-768 with X25519) generally available since 29 Jul 2026 [[CU-0020]]. Google's algorithm list names ML-DSA-44, ML-DSA-65 and ML-DSA-87, pure and external-mu, and one {{slh-dsa}} parameter set, SLH-DSA-SHA2-128s [[CU-0021]]. It offers them only at the software protection level, not at the HSM, single-tenant HSM or external levels [[CU-0021]].",
           "short": "{{ml-dsa}}, {{slh-dsa}}, {{ml-kem}} and X-Wing generally available since 29 Jul 2026, at the software protection level only.",
           "refs": [
             "CU-0020",
@@ -795,7 +811,7 @@
         ]
       },
       "details": [],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-22",
       "uses": [
         {
           "scheme": "ml-dsa",
@@ -840,11 +856,13 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "Microsoft's company-wide roadmap names \"key and secret management\" among its core services [[CU-0023]] and targets post-quantum cryptography by 2029 [[CU-0024]]; nothing specific to Key Vault is published, and its documentation lists RSA, EC and AES keys only [[CU-0022]].",
-          "short": "Microsoft targets post-quantum cryptography by 2029; nothing specific to Key Vault, which lists RSA, EC and AES keys.",
+          "text": "Microsoft's company-wide roadmap names \"key and secret management\" among its core services [[CU-0023]] and targets post-quantum cryptography by 2029 [[CU-0024]]. The Key Vault data-plane API 2026-07-01-preview defines AKP and AKP-HSM key types, \"Algorithm Key Pair with private key material stored in HSM\", for {{ml-dsa|ML-DSA-44, ML-DSA-65 and ML-DSA-87}}, signed over the message or over an externally computed mu [[CU-0159]]; a pull request adding a stable 2027-01-01 version that carries them forward was open on 11 Dec 2026 [[CU-0160]] (read 2026-12-22). Microsoft's own key-type tables still list RSA, EC and AES (oct-HSM) keys only, and name the 256-bit AES key as its quantum-resistant option [[CU-0022]].",
+          "short": "API 2026-07-01-preview defines AKP-HSM {{ml-dsa}} keys; the documented key types stay RSA, EC and AES.",
           "refs": [
             "CU-0023",
             "CU-0024",
+            "CU-0159",
+            "CU-0160",
             "CU-0022"
           ]
         },
@@ -860,13 +878,15 @@
         }
       },
       "key_tech": "HSM",
-      "schemes": [],
+      "schemes": [
+        "ml-dsa"
+      ],
       "today": [],
       "milestone": {
-        "text": "2029: Microsoft-wide post-quantum target [[CU-0024]]",
-        "date": "2029",
+        "text": "28 Sep 2026: the preview API defining the ML-DSA key types was released [[CU-0159]]",
+        "date": "2026-09-28",
         "refs": [
-          "CU-0024"
+          "CU-0159"
         ]
       },
       "details": [
@@ -875,10 +895,26 @@
           "refs": [
             "CU-0113"
           ]
+        },
+        {
+          "text": "The preview API defines the {{ml-dsa}} key types [[CU-0159]]; it is not Microsoft saying that a vault or a managed {{hsm}} accepts one, which is why this row stays at planned.",
+          "refs": [
+            "CU-0159"
+          ]
         }
       ],
-      "as_of": "2026-12-15",
-      "uses": []
+      "as_of": "2026-12-22",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44, ML-DSA-65, ML-DSA-87 (AKP, AKP-HSM; API preview)",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-0159"
+          ]
+        }
+      ]
     },
     {
       "id": "marvell-liquidsecurity",
@@ -1168,7 +1204,7 @@
   ],
   "gaps": [
     {
-      "text": "No {{hsm}} or cloud KMS listed here offers {{fn-dsa}} (Falcon), which several chains use or plan; {{slh-dsa}} is offered by Entrust, Securosys, Fortanix, Crypto4A, Google Cloud KMS (software level) and Alibaba Cloud (in beta) [[CU-0016]] [[CU-0025]] [[CU-0034]] [[CU-0036]] [[CU-0021]] [[CU-0066]].",
+      "text": "No {{hsm}} or cloud KMS listed here offers {{fn-dsa}} (Falcon), whose standard is not final and which several chains use or plan; {{slh-dsa}} is offered by Entrust, Securosys, Fortanix, Crypto4A, Google Cloud KMS (software level) and Alibaba Cloud (in beta) [[CU-0016]] [[CU-0025]] [[CU-0034]] [[CU-0036]] [[CU-0021]] [[CU-0066]].",
       "refs": [
         "CU-0016",
         "CU-0025",
@@ -1204,6 +1240,29 @@
         "CU-0146",
         "CU-0147",
         "CU-0148"
+      ]
+    },
+    {
+      "text": "A chain verifies one exact parameter set, so a vendor's \"{{ml-dsa}}\" listing does not say whether its modules offer ML-DSA-44, ML-DSA-65 or ML-DSA-87. Seven rows name parameter sets in their own sources: Entrust, Fortanix, Securosys, AWS KMS, Google Cloud KMS, Alibaba Cloud and Azure's API preview [[CU-0016]] [[CU-0034]] [[CU-0027]] [[CU-0018]] [[CU-0021]] [[CU-0067]] [[CU-0159]]. Thales, Utimaco, Futurex, Crypto4A, Marvell and IBM name the family only, and a [[std:fips-140-3]] certificate lists the algorithm without its parameter set, so which sets those six modules offer is not published in the sources read here (searched 2026-12-22).",
+      "refs": [
+        "CU-0016",
+        "CU-0034",
+        "CU-0027",
+        "CU-0018",
+        "CU-0021",
+        "CU-0067",
+        "CU-0159"
+      ]
+    },
+    {
+      "text": "{{stateful-signature|Stateful}} hash-based keys spend a one-time leaf per signature, so the same key held on two modules, or restored from a backup, can sign twice at one leaf; others can then forge signatures at that leaf, as the Staking page's remote-signer gap records. Utimaco, Securosys, Fortanix, Crypto4A and Alibaba Cloud offer LMS or {{xmss}} keys, and Thales' certificate #5450 lists LMS [[CU-0014]] [[CU-0025]] [[CU-0034]] [[CU-0036]] [[CU-0066]] [[CU-0013]]. None of their sources read here says how the leaf state is kept across a high-availability cluster, a replica or a restore (searched 2026-12-22).",
+      "refs": [
+        "CU-0014",
+        "CU-0025",
+        "CU-0034",
+        "CU-0036",
+        "CU-0066",
+        "CU-0013"
       ]
     },
     {
