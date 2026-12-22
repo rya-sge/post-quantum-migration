@@ -85,7 +85,7 @@
           ]
         },
         {
-          "text": "The same issue puts transaction signing schemes out of scope, because Besu follows public Ethereum there, and calls Ethereum's own account work ([[std:eip-8141]] and EIP-7851) \"a necessary pre-requisite to enterprise chains being made PQ-safe\" [[PL-0012]]",
+          "text": "The same issue puts transaction signing schemes out of scope, because Besu follows public Ethereum there, and calls Ethereum's own account work ([[std:eip-8141]] and [[std:eip-7851]]) \"a necessary pre-requisite to enterprise chains being made PQ-safe\" [[PL-0012]]",
           "refs": [
             "PL-0012"
           ]
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "text": "Fabric and Corda identities are X.509 certificates [[PL-0010]] [[PL-0007]], so moving either to post-quantum signing takes both post-quantum certificate authorities and a platform that accepts what they issue. Fabric now has the first half and not the second: Fabric CA v1.5.23 of 7 Dec 2026 \"adds support for ML-DSA (FIPS 204) keys and certificates\" [[PL-0015]], while the ledger's own identity path is still an open pull request [[PL-0013]].",
+      "text": "Fabric and Corda identities are X.509 certificates [[PL-0010]] [[PL-0007]], so moving either to post-quantum signing takes both post-quantum certificate authorities and a platform that accepts what they issue. Fabric now has the first half and not the second: Fabric CA v1.5.23 of 7 Dec 2026 \"adds support for ML-DSA ([[std:fips-204]]) keys and certificates\" [[PL-0015]], while the ledger's own identity path is still an open pull request [[PL-0013]].",
       "refs": [
         "PL-0010",
         "PL-0007",
