@@ -631,6 +631,12 @@
       "id": "aztec",
       "name": "Aztec (Honk)",
       "url": "https://aztec.network",
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "aztec"
+        }
+      ],
       "channels": {
         "x": "@aztecnetwork",
         "blog": "https://aztec.network/blog"
