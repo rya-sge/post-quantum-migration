@@ -139,6 +139,7 @@ Each entry says who decided:
   - [D278 — Where a project's documentation and its roadmap disagree about today, the documentation wins (2026-12-21)](#d278--where-a-projects-documentation-and-its-roadmap-disagree-about-today-the-documentation-wins-2026-12-21)
   - [D279 — A project's newsletter is an official roadmap source (2026-12-21)](#d279--a-projects-newsletter-is-an-official-roadmap-source-2026-12-21)
 - [Data and categories](#data-and-categories)
+  - [D297 — A "scheduled" node upgrade needs something named, not only a dated aim (2026-12-22)](#d297--a-scheduled-node-upgrade-needs-something-named-not-only-a-dated-aim-2026-12-22)
   - [D293 — A software wallet may carry an upgrade path (2026-12-22)](#d293--a-software-wallet-may-carry-an-upgrade-path-2026-12-22)
   - [D291 — The Oracles page grades first-party data providers, not messaging layers (2026-12-22)](#d291--the-oracles-page-grades-first-party-data-providers-not-messaging-layers-2026-12-22)
   - [D262 — A node upgrade's version links to the release it names, wherever the project publishes it (2026-12-19)](#d262--a-node-upgrades-version-links-to-the-release-it-names-wherever-the-project-publishes-it-2026-12-19)
@@ -1876,6 +1877,33 @@ canonical statement, refused because it had lapsed without being corrected.
 ## Data and categories
 
 
+
+
+### D297 — A "scheduled" node upgrade needs something named, not only a dated aim (2026-12-22)
+
+**Decision:** an entry on the Node upgrades page with status `scheduled` names a client release, a
+protocol version, or a fork. A date a project is aiming at, with none of those three attached, does not
+get an entry. The date still reaches readers through the row's milestone and the Timeline, which is
+where an intention belongs.
+
+**Why:** the page's worth is that *released*, *activated* and *scheduled* each mean something a node
+operator can act on, and it confirms activations by reading the chain. A `scheduled` row that names only
+a month tells an operator nothing to prepare, and it sits in the same column as rows that name a binary
+to install.
+
+The review that prompted this proposed four such entries — Solana for February 2027, Sui's consensus for
+February 2027, Tempo for Q1 2027 and Aptos' consensus for Q1 2027 — all sourced to dated aims with no
+release, version or fork named. The same rule is what admits the BNB Chain mainnet entry beside them: its
+fork is Hooke, which is named, and its client is BSC Geth v1.8.3, which is released.
+
+**Alternatives considered:** listing every dated aim, which would make the page a second timeline and
+duplicate the one the site already has; listing none, which would drop a genuine scheduled fork an
+operator must prepare for.
+
+**Status:** applied in the same change that added the Aptos, Canton and BNB Chain entries, before this
+entry was written — the seat applied the criterion and said so, which is why it is recorded. Decided by
+the maintainer on the seat's finding. It does not supersede D236, which governs how the Timeline
+highlights imminent dates; the two cover different pages.
 
 ### D293 — A software wallet may carry an upgrade path (2026-12-22)
 
