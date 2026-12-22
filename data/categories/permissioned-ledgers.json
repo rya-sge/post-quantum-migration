@@ -15,7 +15,7 @@
       "Besu is also an Ethereum client: work in its code for Ethereum's devnets counts for its row, because private Besu networks run the same software; a branch that is not in a release is at most planned."
     ]
   ],
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-22",
   "layers": [
     "accounts",
     "consensus"
@@ -31,7 +31,7 @@
       "layers": {
         "accounts": {
           "level": "research",
-          "text": "Besu's hegota-devnet-0 branch follows [[std:eip-8141]]'s leanSPHINCS verifier (pull request merged 11 Dec 2026, \"a devnet-only EIP change\") [[PL-0004]]; the latest release is 26.11.3 (27 Nov 2026) [[PL-0006]]. Today keys are secp256k1, or secp256r1 on a private network configured for it [[PL-0002]]",
+          "text": "Besu's hegota-devnet-0 branch follows [[std:eip-8141]]'s leanSPHINCS verifier (pull request merged 11 Dec 2026, \"a devnet-only EIP change\") [[PL-0004]]; the latest release is 26.12.1 (21 Dec 2026), which names no post-quantum change [[PL-0006]]. Today keys are secp256k1, or secp256r1 on a private network configured for it [[PL-0002]]",
           "short": "A devnet-only branch follows Ethereum's leanSPHINCS verifier proposal; today keys are secp256k1 or secp256r1.",
           "refs": [
             "PL-0004",
@@ -40,13 +40,13 @@
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "QBFT {{validator|validators}} sign each block with their node key [[PL-0003]], on the network's curve, secp256k1 or secp256r1 [[PL-0002]]. Besu's code for Ethereum's post-quantum key registration of validators and builders ([[std:eip-8483]]) keeps the no-op request coordinator on proof-of-authority chains without the system contract addresses [[PL-0005]]. No post-quantum plan for QBFT or IBFT 2.0 found (searched 2026-12-12)",
-          "short": "QBFT validators sign blocks with secp256k1 or secp256r1 node keys; no post-quantum plan for QBFT or IBFT 2.0.",
+          "level": "planned",
+          "text": "QBFT {{validator|validators}} sign each block with their node key [[PL-0003]], on the network's curve, secp256k1 or secp256r1 [[PL-0002]]. An open issue on Besu's tracker, opened by a maintainer on 14 Dec 2026, gathers the requirements for a post-quantum, AI-safe Besu for BFT networks: \"At a minimum QBFT should be made PQ safe\", with {{ml-dsa|ML-DSA}}, {{fn-dsa|FN-DSA}} and {{slh-dsa|SLH-DSA}} named as the likely signing schemes for validator block seals [[PL-0012]]",
+          "short": "QBFT validators sign blocks with secp256k1 or secp256r1 node keys; an open Besu issue proposes post-quantum QBFT seals.",
           "refs": [
             "PL-0003",
             "PL-0002",
-            "PL-0005"
+            "PL-0012"
           ]
         }
       },
@@ -84,7 +84,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-22"
     },
     {
       "id": "corda",
@@ -140,11 +140,12 @@
   ],
   "gaps": [
     {
-      "text": "No ledger here offers post-quantum signing for its consensus nodes: Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-0003]] [[PL-0002]], and Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-0007]].",
+      "text": "No ledger here signs with a post-quantum scheme at its consensus layer today: Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-0003]] [[PL-0002]], and Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-0007]]. Besu's tracker now carries a requirements issue for a post-quantum QBFT, opened 14 Dec 2026, which is a proposal and not yet code [[PL-0012]]; nothing comparable was found for Corda's notaries (searched 2026-12-22).",
       "refs": [
         "PL-0003",
         "PL-0002",
-        "PL-0007"
+        "PL-0007",
+        "PL-0012"
       ]
     },
     {
