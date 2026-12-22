@@ -3,7 +3,7 @@
   "title": "Stablecoin issuers",
   "nav_line": "Stablecoin issuers, and the keys that mint, freeze and redeem each token.",
   "intro": "A stablecoin is only as safe as the keys that mint, freeze and redeem it, and the signatures that move it between chains. Those keys belong to the issuer, not to the chain: even on a chain that migrates to post-quantum signatures, an issuer's mint or attestation key that stays on elliptic curves remains a single point of failure. Issuers that run on many chains also need one migration path per chain [[ST-0001]].",
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-22",
   "layers": [
     "status"
   ],
@@ -62,8 +62,10 @@
       "schemes": [
         "slh-dsa"
       ],
-      "today": [],
-      "params": "SLH-DSA-SHA2-128s (on-chain verification on Arc mainnet); no scheme named yet for USDC or CCTP. Today: CCTP attestations in ECDSA signature format, Arc transactions in ECDSA (curve not named by Circle).",
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "SLH-DSA-SHA2-128s (on-chain verification on Arc mainnet); no scheme named yet for USDC or CCTP. Today: USDC's own contract on Ethereum checks holder authorisations as secp256k1 ECDSA, or through ERC-1271 when the signer is a contract, and its mint, freeze, pause, rescue and upgrade roles are Circle's; CCTP attestations are in ECDSA signature format; Arc transactions use ECDSA (curve not named by Circle).",
       "milestone": {
         "text": "31 Mar 2027 (target): Circle's most sensitive keys hardened across its products. The goal to move all USDC to post-quantum keys has no date, and no date is given for the contracts' on-chain checks [[ST-0010]]",
         "date": "2027-03-31",
@@ -72,6 +74,12 @@
         ]
       },
       "details": [
+        {
+          "text": "USDC's token contract on Ethereum is a proxy, so the implementation its logic lives in can be replaced; Circle holds its owner, masterMinter, pauser, blacklister and rescuer roles. Holder authorisations, [[std:erc-2612]] permits and EIP-3009 transfer authorisations alike, go through one helper that recovers a {{ecdsa|secp256k1 ECDSA}} signature when the signer's address has no code and calls [[std:erc-1271]] when it does, so a contract signer decides its own signatures [[ST-0013]].",
+          "refs": [
+            "ST-0013"
+          ]
+        },
         {
           "text": "CCTP attestations are 65-byte signatures in {{ecdsa}} signature format (r, s, v), per Circle's developer docs [[ST-0004]].",
           "refs": [
@@ -83,6 +91,13 @@
           "refs": [
             "ST-0002",
             "ST-0001"
+          ]
+        },
+        {
+          "text": "Third-party use of Arc's verifier, 14 and 15 Dec 2026: Taurus and Swissquote authorised two USDC transfers from an [[std:erc-4337]] account on Arc mainnet with {{slh-dsa|SLH-DSA-SHA2-128s}} signatures, each checked by a static call to Arc's post-quantum verify precompile [[CU-0149]] [[CU-0150]]. It is a custody pilot, not USDC token logic: the account's implementation source is unverified, and one address with no code of its own can replace that implementation [[CU-0150]].",
+          "refs": [
+            "CU-0149",
+            "CU-0150"
           ]
         },
         {
@@ -125,7 +140,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "see_also": [
+        {
+          "category": "bridges",
+          "id": "circle-cctp"
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "sky",
@@ -184,7 +205,7 @@
     },
     {
       "id": "paxos",
-      "name": "Paxos (USDP, PYUSD issuer)",
+      "name": "Paxos (USDP, PYUSD, PAXG, USDG issuer)",
       "url": "https://paxos.com",
       "channels": {
         "x": "@Paxos"
@@ -236,9 +257,15 @@
           "refs": [
             "ST-0012"
           ]
+        },
+        {
+          "text": "Paxos is one of the 60 initial members of Solana's Post-Quantum Working Group, which the Solana Foundation announced on 9 Dec 2026 [[CH-0136]]. Joining names no scheme and no date for Paxos's own tokens; the plan above is what Paxos has published about those.",
+          "refs": [
+            "CH-0136"
+          ]
         }
       ],
-      "as_of": "2026-12-17"
+      "as_of": "2026-12-22"
     },
     {
       "id": "ripple",
@@ -306,10 +333,12 @@
       ]
     },
     {
-      "text": "CCTP attestations are {{ecdsa}}-format signatures today and no post-quantum replacement scheme or date has been named [[ST-0004]] [[ST-0001]].",
+      "text": "CCTP attestations are {{ecdsa}}-format signatures today, recovered on chain by the contract that verifies them [[ST-0004]] [[BR-0154]], and no post-quantum replacement scheme has been named. Circle's 31 Mar 2027 target for its most sensitive keys does name CCTP, but no date is given for the check the contracts run [[ST-0001]] [[ST-0010]].",
       "refs": [
         "ST-0004",
-        "ST-0001"
+        "BR-0154",
+        "ST-0001",
+        "ST-0010"
       ]
     },
     {
