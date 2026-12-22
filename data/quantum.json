@@ -3,7 +3,8 @@
   "notes": [
     "This page covers quantum attacks only. In December 2026, OpenAI and Anthropic said their models had found weaknesses in some deployed cryptography, without naming the algorithms, and stated that the NIST post-quantum standards are not affected [[TL-0034]].",
     "The Ethereum Foundation said the pairing curve BN254 should be treated as insecure even against classical attackers [[AL-0032]].",
-    "The estimates below concern Shor's algorithm. {{grover-algorithm|Grover's algorithm}} speeds up a brute-force search, such as for a hash preimage, only quadratically. Babbush et al. judge Grover-based attacks on Bitcoin mining not practically relevant: error-correction overheads all but consume the speed-up, and the algorithm does not parallelise well [[AL-0022]]."
+    "The estimates below concern Shor's algorithm. {{grover-algorithm|Grover's algorithm}} speeds up a brute-force search, such as for a hash preimage, only quadratically. Babbush et al. judge Grover-based attacks on Bitcoin mining not practically relevant: error-correction overheads all but consume the speed-up, and the algorithm does not parallelise well [[AL-0022]].",
+    "Two figures seen in the press are not in the tables below. A code holding 1,156 logical qubits in 2,304 physical ones is a design measured in simulation under a circuit-level noise model, not a run on hardware [[QC-0055]]. A Google result of a million error-correction cycles dated 21 December 2026 was not found (searched 2026-12-22): the million-cycle figure is the real-time decoder's reach at distance 5 in the 2024 Willow paper below [[QC-0002]]."
   ],
   "hardware": [
     {
@@ -149,6 +150,30 @@
       "kind": "vendor",
       "finding": "Nighthawk r2 (120 qubits) and the Loon chip with the ingredients of a qLDPC error-correcting processor; no logical error rate published.",
       "refs": ["QC-0005", "QC-0006"]
+    },
+    {
+      "date": "2026-09-24",
+      "who": "Infleqtion",
+      "modality": "neutral atoms",
+      "kind": "vendor",
+      "finding": "Sqale entangles 30 {{logical-qubit|logical qubits}} held in 80 atoms: ten blocks of eight, each prepared in the distance-3 ⟦8,3,3⟧ code and then operated in the ⟦8,3,2⟧ distance-2 encoding, which detects any error or corrects one lost atom. About 1,000 physical operations, a hit fraction of about 25% where a uniformly random output would hit about 1 in 4,096, and loss correction applied in post-processing; the full paper the company promised was not found (searched 2026-12-22).",
+      "refs": ["QC-0054", "QC-0053"]
+    },
+    {
+      "date": "2026-12-01",
+      "who": "Quantinuum",
+      "modality": "trapped ions",
+      "kind": "paper",
+      "finding": "Universal fault-tolerant computation end to end on Helios (98 qubits) in a {{qldpc-code|qLDPC code}}: Bring's ⟦30,8,3⟧ code holds 8 {{logical-qubit|logical qubits}} in 30 physical ones, and an NVIDIA GPU decodes while the circuit runs (median 1.17 ms per decoder call, 11.54 ms at the 99th percentile, 34.17 ms at the longest). Decoding cuts the fitted block error per layer from 10.79% to 0.719%, on shots that pass the acceptance checks: a shot is discarded if any data qubit reports leakage at readout or an encoded-T preparation flag fires. The paper states that its goal was not break-even over unencoded physical qubits, and that fitting the blocks on 98 qubits forced distance 3.",
+      "refs": ["QC-0051"]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "USTC",
+      "modality": "superconducting",
+      "kind": "paper",
+      "finding": "{{surface-code|Surface-code}} logical operations, not only memory, on a 107-qubit processor: merge and split, patch growth and shrinking, and deformations by domain walls and twist defects, composed into logical state routing, a logical controlled-NOT and the single-qubit Hadamard and phase gates, which together generate the Clifford group. All of it on distance-3 rotated patches with multi-round syndrome extraction and neural-network decoding, without post-selection (Science).",
+      "refs": ["QC-0052"]
     }
   ],
   "targets": [
@@ -158,6 +183,20 @@
       "kind": "target",
       "target": "Full fault tolerance in a lab setting; a manufacturable, commercial system in 2028.",
       "refs": ["QC-0013"]
+    },
+    {
+      "who": "QuEra",
+      "year": "2028",
+      "kind": "target",
+      "target": "Libra: a fault-tolerant system on Amazon Braket with 256 logical qubits and a target logical error rate of 10⁻⁶.",
+      "refs": ["QC-0050"]
+    },
+    {
+      "who": "QuEra",
+      "year": "2028–2029",
+      "kind": "target",
+      "target": "A next-generation system with more than 1,000 logical qubits.",
+      "refs": ["QC-0050"]
     },
     {
       "who": "IBM",
@@ -200,20 +239,6 @@
       "kind": "target",
       "target": "Blue Jay: 1 billion quantum operations over 2,000 logical qubits.",
       "refs": ["QC-0007", "QC-0043"]
-    },
-    {
-      "who": "QuEra",
-      "year": "2028",
-      "kind": "target",
-      "target": "Libra: a fault-tolerant system on Amazon Braket with 256 logical qubits and a target logical error rate of 10⁻⁶.",
-      "refs": ["QC-0050"]
-    },
-    {
-      "who": "QuEra",
-      "year": "2028–2029",
-      "kind": "target",
-      "target": "A next-generation system with more than 1,000 logical qubits.",
-      "refs": ["QC-0050"]
     }
   ],
   "estimates": [
@@ -464,6 +489,10 @@
       {
         "text": "The previous report (December 2024, 32 experts) gave 19% to 34% within 10 years.",
         "refs": ["QC-0040"]
+      },
+      {
+        "text": "The report was published on 9 March 2026, so it predates most of the 2026 estimates and hardware results on this page.",
+        "refs": ["QC-0039"]
       }
     ],
     "framing": "These are averages of expert opinions, not measurements. The report frames the risk with {{mosca-inequality|Mosca's inequality}}: data is at risk if x (the years it must stay protected) plus y (the years a migration takes) exceeds z (the years until a quantum computer can break its cryptography). Example: records secret for 10 years, in a system needing 5 years to migrate, are at risk if such a machine exists within 15 years; no one knows z.",
@@ -472,8 +501,8 @@
   "deadlines": [
     {
       "who": "NIST (United States)",
-      "text": "Quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. On 3 Dec 2026 NIST said it will soon release a revised, more aggressive deprecation timeline; it was not published when this page was last checked [[GU-0001]].",
-      "refs": ["GU-0002", "GU-0001"]
+      "text": "Quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. On 3 Dec 2026 NIST said it will soon release a revised, more aggressive deprecation timeline; NIST's own publication news still carried no such timeline when it was last read, on 17 Dec 2026 [[GU-0001]] [[GU-0061]]. NIST wrote that statement after assessing research results reported by Anthropic, and gives the rapid advances of both AI and quantum computing as its reason to re-examine how long quantum-vulnerable algorithms stay adequate, so the revision is not a reading of the hardware above [[GU-0001]].",
+      "refs": ["GU-0002", "GU-0001", "GU-0061"]
     },
     {
       "who": "EU Member States (NIS Cooperation Group)",
@@ -485,8 +514,9 @@
     "ECC-256": [
       "Babbush et al. say their estimates are sensitive to curve parameters and do not apply unchanged to all elliptic curves used in blockchain cryptography; they expect the cost on many curves over finite fields with a 256-bit modulus and 256-bit group order to be of the same order of magnitude [[AL-0022]].",
       "No estimate for Ed25519 or Curve25519 specifically was found (searched 2026-12-13).",
+      "No estimate for the pairing curves BN254 or BLS12-381 was found either (searched 2026-12-22). Every estimate above is for a 256-bit curve over a prime field, and Babbush et al.'s caution about curve parameters applies to these as to any other [[AL-0022]].",
       "Schrottenloher published logical circuits for secp256k1 close to the costs that Babbush et al. attested without revealing their circuits, with the code in the open; Häner et al. build their trapped-ion estimate on them [[QC-0046]] [[QC-0034]].",
-      "Most estimates since 2025 that include a physical model assume magic-state cultivation, which Google tested on hardware in December 2025 at small scale [[QC-0044]]. Those estimates are Gidney 2025, both Pinnacle papers, Cain et al., Babbush et al., and Sharma and Lau through Gidney's model. Häner et al. (trapped ions) use distillation, and Alice & Bob's cat-qubit estimate uses its own factories."
+      "Most estimates since 2025 that include a physical model assume magic-state cultivation, which Google first reported on hardware in a preprint of 15 December 2025 [[QC-0044]] and published in Science on 15 October 2026 [[QC-0003]]. Those estimates are Gidney 2025, both Pinnacle papers, Cain et al., Babbush et al., and Sharma and Lau through Gidney's model. Häner et al. (trapped ions) use distillation, and Alice & Bob's cat-qubit estimate uses its own factories."
     ]
   },
   "progress": [
@@ -608,7 +638,7 @@
     },
     {
       "measure": "Magic-state quality",
-      "latest": "Lowest reported error of a cultivated T state: about 2 × 10⁻⁵ before it leaves the small code, keeping about three times as many attempts as Google's 8% [[QC-0044]]; after moving into a surface code, fidelity stayed above 0.99 ten rounds later at about 5% of attempts kept (Liao et al., on IBM's Nighthawk processor, preprint, Nov 2026) [[QC-0049]]. No experiment reports a production rate; the estimates assume millions to billions of magic states in one run.",
+      "latest": "Lowest reported error of a cultivated T state: about 2 × 10⁻⁵ at the T-state injection angle, in a distance-5 code on IBM's Nighthawk processor, which Liao et al. report as nearly ten times lower than the earlier experiment at about three times the attempts kept (preprint, Nov 2026) [[QC-0049]]. The earlier experiment is Google's cultivation on Willow, which cut the error about 40-fold to a fidelity of 0.9999, keeping 8% of attempts [[QC-0044]]. After the escape into a surface code, the Nighthawk run held the state's fidelity above 0.99 ten rounds later at about 5% of attempts kept [[QC-0049]]; no experiment reports a production rate, and the estimates assume millions to billions of magic states in one run.",
       "refs": ["QC-0049", "QC-0044"]
     },
     {
@@ -620,6 +650,7 @@
   "progress_notes": [
     "A demonstrated logical qubit is not the same as one an attack needs: the estimates assume logical qubits that run tens of millions to billions of gates in one computation without a logical error, far beyond the short runs demonstrated.",
     "Fewer logical qubits often cost many more gates: 835 logical qubits need about 2 billion Toffoli gates, against 70–90 million at 1,200–1,450 [[QC-0033]] [[AL-0022]].",
-    "The chart keeps results whose code can correct at least one error (distance 4 or more). Results that can only detect them (distance 2, every detected error discarded), such as up to 94 logical qubits on Quantinuum's Helios, are left off [[QC-0047]]. Litinski's 3,000 memory qubits are a stated overestimate, not a computed count, and are left off too [[QC-0031]]."
+    "The chart keeps results whose code can correct at least one error (distance 4 or more). Results that can only detect them (distance 2, every detected error discarded), such as up to 94 logical qubits on Quantinuum's Helios [[QC-0047]] and 30 on Infleqtion's Sqale [[QC-0054]], are left off. Litinski's 3,000 memory qubits are a stated overestimate, not a computed count, and are left off too [[QC-0031]].",
+    "Quantinuum's run of 8 logical qubits in Bring's ⟦30,8,3⟧ code, in December 2026, is left off as well: the paper states that its goal was not break-even over unencoded physical qubits, and that fitting the blocks on a 98-qubit processor forced distance 3 [[QC-0051]]."
   ]
 }

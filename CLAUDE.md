@@ -10,6 +10,42 @@
 - **The site moves** (another repository name or a custom domain): change `SITE_URL` in `pqsite/render/sitemap.py`.
 - After a rebuild, check that `docs/sitemap.xml` is in the commit with the pages.
 
+## Questions: always interview mode, always with a recommendation
+
+Every question put to the maintainer goes through interview mode (the `AskUserQuestion` tool), never as
+prose in a reply. At most four questions per round, each one self-contained — it must make sense on its
+own, because the dialog may be all the maintainer sees, without the message that led to it.
+
+**Every question carries a recommendation, and the recommended option comes first**, marked as such.
+Saying which option is better, and why, is the work; a question that lists options without a view hands
+the thinking back. Name the decision or rule that governs the choice where one does.
+
+What counts as a question for the maintainer:
+
+- a scope change: a row, category or layer added, removed or deliberately left out;
+- a level rule, a source policy, or anything that changes what a figure on the site claims;
+- a change to what a page counts or shows;
+- anything a seat flags as "needs a decision" rather than settling itself.
+
+Look up first what can be looked up: read the data, the code, the decision log and the sources before
+asking, and say in the question what was established. A question whose answer is already in the
+repository is a question that should not be asked.
+
+Added 2026-12-22 at the maintainer's request.
+
+## Data files: read a file's own indentation before writing it
+
+The JSON files do not share one indent. `data/categories/*.json` and `data/references/*.json` are two
+spaces; `data/bitcoin-exposure.json` is one. A `json.load` then `json.dump` round-trip with a fixed
+indent silently renormalises whichever file does not match, and the real change disappears into a
+thousand lines of reformatting.
+
+So read the file's own indentation first and write it back the same way, or edit the text in place. After
+any scripted edit, check `git diff --stat`: a one-sentence change that reports hundreds of lines has
+reformatted the file, and the fix is to restore the indentation rather than to commit the noise.
+
+Added 2026-12-22, after a one-sentence edit to `data/bitcoin-exposure.json` reformatted all of it.
+
 ## Decisions: record every important one
 
 Every important decision or choice made for this project goes into `decisions/DECISIONS.md`, in the same change that applies it. This covers decisions taken by the maintainer, choices made in a review, and defaults proposed by an assistant and accepted.
