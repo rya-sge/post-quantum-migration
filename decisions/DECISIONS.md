@@ -138,6 +138,7 @@ Each entry says who decided:
   - [D276 — "Not stated" cites the source that was read (2026-12-21)](#d276--not-stated-cites-the-source-that-was-read-2026-12-21)
   - [D278 — Where a project's documentation and its roadmap disagree about today, the documentation wins (2026-12-21)](#d278--where-a-projects-documentation-and-its-roadmap-disagree-about-today-the-documentation-wins-2026-12-21)
   - [D279 — A project's newsletter is an official roadmap source (2026-12-21)](#d279--a-projects-newsletter-is-an-official-roadmap-source-2026-12-21)
+  - [D305 — The Algorithms intro gives the candidate count with its date, and narrows "uses" to production (2026-12-22)](#d305--the-algorithms-intro-gives-the-candidate-count-with-its-date-and-narrows-uses-to-production-2026-12-22)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -271,6 +272,7 @@ Each entry says who decided:
   - [D269 — A figure that dates itself is still wrong if it illustrates a superseded design (2026-12-21)](#d269--a-figure-that-dates-itself-is-still-wrong-if-it-illustrates-a-superseded-design-2026-12-21)
   - [D286 — A "details" link appears only where there is something to read (2026-12-21)](#d286--a-details-link-appears-only-where-there-is-something-to-read-2026-12-21)
   - [D290 — The imminent-dates band widens to three months rather than vanishing (2026-12-22)](#d290--the-imminent-dates-band-widens-to-three-months-rather-than-vanishing-2026-12-22)
+  - [D304 — A power of two is written 2^n, not as a superscript (2026-12-22)](#d304--a-power-of-two-is-written-2n-not-as-a-superscript-2026-12-22)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -1880,6 +1882,40 @@ canonical statement, refused because it had lapsed without being corrected.
 **Decided by:** a seat's finding, accepted as a default.
 
 
+### D305 — The Algorithms intro gives the candidate count with its date, and narrows "uses" to production (2026-12-22)
+
+**Decision:** the Algorithms intro no longer says "NIST's nine additional
+signature candidates ... no project on this site uses one". It gives nine
+advancing in May 2026 and eight remaining after the HAWK withdrawal of 29 July
+2026, and it says no project runs one **in production**, naming the XRP Ledger's
+reported UOV test on AlphaNet.
+
+**Why:** both halves of the old sentence contradicted the site's own data. The
+timeline records the HAWK team's withdrawal and "eight candidates remain", and
+its 9 December 2026 entry records the XRP Ledger testing ML-DSA-44, UOV and
+Falcon on AlphaNet.
+
+**Why the counts are both kept:** a count without its date goes stale silently,
+which is how "nine" survived five months past the withdrawal. Giving the figure
+each source published, with the date it was published, is what the source rule
+asks for elsewhere.
+
+**What the narrowing does and does not claim:** the UOV test rests on a media
+report of 9 December 2026, not on a statement by Ripple or the XRP Ledger. A
+search of the projects' own channels on 22 December 2026 found no post-quantum
+plan published between 4 and 22 December, so the sentence says "was reported to
+have tested" and nothing stronger.
+
+**Alternatives considered:** dropping the claim about use altogether, refused
+because the comparison with the standardised schemes is the reason the sentence
+is there; and adding a UOV entry to the Algorithms page, which is a separate
+scope question left to the maintainer.
+
+**Decided by:** an assistant default on a seat's reading of a review finding
+(O74 algorithms review, §2 #1), checked against the timeline data. Not yet
+accepted by the maintainer.
+
+
 ## Data and categories
 
 
@@ -3367,6 +3403,37 @@ arithmetic.
 Both still hold; only the empty case changes.
 
 **Decided by:** the maintainer ("30 days if nothing => add 3 months").
+
+
+### D304 — A power of two is written `2^n`, not as a superscript (2026-12-22)
+
+**Decision:** the "Stateful (signatures per key)" column of the Algorithms page
+writes a power of two as `2^10`, and no longer as a `<sup>` element. The caret
+form is already the page's notation for a power of two in prose.
+
+**Why:** a superscript carries its meaning in the markup, not in the text. The
+column rendered `2<sup>10</sup>`, and text extraction flattens that to "210", so
+a screen reader, a search engine and a copy-paste all read the wrong number.
+
+**Why it is not a cosmetic point:** 2^10 read as 210 is a factor of five in the
+wrong direction, and 2^20 read as 220 is a factor of nearly five thousand. The
+column exists to tell a reader how many signatures one key allows, so an
+extraction that understates it defeats the column.
+
+**Why the caret and not an expansion:** this same page already writes "at most
+2^40 signatures per public key" and "more than 2^72 hash evaluations" in its
+notes, so the generated column was the outlier. Spelling the value out in
+parentheses was the alternative; it breaks down at 2^40, whose expansion is
+1,099,511,627,776, and it would have needed a size threshold with no source
+behind it.
+
+**Alternatives considered:** Unicode superscript characters, which survive a
+copy-paste but are read unevenly by screen readers; and an `aria-label` on a
+wrapper, which fixes the screen reader and leaves the search engine and the
+copy-paste wrong.
+
+**Decided by:** an assistant default on a seat's reading of a review finding
+(O74 algorithms review, §2 #4). Not yet accepted by the maintainer.
 
 
 ## Privacy and security of the site
