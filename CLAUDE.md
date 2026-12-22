@@ -63,7 +63,9 @@ How to record a decision:
 
 - Add an entry under the matching theme, with the next free number: `### D<n> — <short title> (<YYYY-MM-DD>)`.
 - Then regenerate the contents list between the `<!-- toc -->` markers with `gen_toc.py` (the generate-toc-markdown skill), so every entry has its line.
-- Give **Decision**, **Why**, **Alternatives considered** (when known) and, for a later change, **Status** with a link to the entry that replaces it. Never delete an old entry; mark it superseded.
+- Give **Decision**, **Why**, **Alternatives considered** (when known) and, for a later change, **Status** with a link to the entry that replaces it.
+- **A decision that changed is superseded, never deleted.** Keep the old entry and mark it, so the change of mind stays visible: that a question was answered one way and then another is often the most useful thing the log holds.
+- **A factual error inside an entry is rewritten clean**, with one dated correction line at the foot of it. An entry that misstates a source is not a change of mind, so there is no reasoning to preserve, and keeping the error in the body puts a retraction in the paragraph a seat reads to know what it may write. Added 2026-12-22, after D284 asked rows to cite a page that does not mention its subject.
 - Say who decided: the maintainer, or an assistant default that the maintainer accepted.
 - Never invent a reason. If none was given, write "Why: not recorded" and ask.
 - When a decision is made in a conversation, add it before the work is reported as done.
