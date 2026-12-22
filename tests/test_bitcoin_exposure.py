@@ -24,12 +24,13 @@ from __future__ import annotations
 import html
 import json
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
 from pqsite import sitedata
 from pqsite.render import PAGES
-from pqsite.render.base import PAGES_WITH_CONTENTS, category_columns
+from pqsite.render.base import PAGES_WITH_CONTENTS, category_columns, human_date
 from pqsite.render.bitcoin_exposure import PAGE_PATH, TITLE, WHY_WORDS, as_of
 from pqsite.render.sitemap import page_url, sitemap_xml
 from pqsite.sitedata import (
@@ -372,6 +373,103 @@ class ThePageTest(unittest.TestCase):
         self.assertIn('data-filter-list data-filter-noun="addresses"', self.page)
         self.assertEqual(self.page.count("data-filter-item"), len(self.data["addresses"]))
         self.assertIn('data-label="Balance (BTC)"', self.page)
+
+
+class DollarColumnTest(unittest.TestCase):
+    """The dollar column, and the two paths it has (D258, and #D5's storage rule reused).
+
+    The price lives outside the repository, so **the path that matters most is the missing one**: an ordinary
+    build finds no price file and must still produce the page, with no column, no empty cells and no zeros.
+    """
+
+    PRICE = {"source": "CoinMarketCap", "price_usd": 100_000.0, "fetched_at": "2026-12-22T16:45Z"}
+
+    def page_with(self, price: dict | None) -> tuple[str, sitedata.Site]:
+        with tempfile.TemporaryDirectory() as folder:
+            price_file = Path(folder) / "bitcoin-price.json"
+            if price is not None:
+                price_file.write_text(json.dumps(price), encoding="utf-8")
+            site = sitedata.load(ROOT / "data", ROOT / "content",
+                                 rank_file=ROOT / "no-rank-file.json", price_file=price_file)
+            return PAGES["bitcoin-exposure"](site)[PAGE_PATH], site
+
+    def test_without_a_price_file_the_page_builds_with_no_dollar_column(self):
+        page_html, site = self.page_with(None)
+        self.assertIsNone(site.bitcoin_price)
+        self.assertEqual(our_errors(site), [], "a missing price file is not an error")
+        self.assertNotIn("Value (USD)", page_html)
+        self.assertNotIn("Data provided by CoinMarketCap.com", page_html)
+        self.assertNotIn("Every dollar figure here", page_html)
+        # The page is still the page: the balances and the rest of the table are untouched.
+        self.assertIn('data-label="Balance (BTC)"', page_html)
+        self.assertIn("The exposed addresses", words_of(page_html))
+
+    def test_with_a_price_file_every_drawn_address_row_carries_its_value(self):
+        page_html, site = self.page_with(self.PRICE)
+        self.assertIsNotNone(site.bitcoin_price)
+        drawn = len(site.bitcoin_exposure["addresses"]) + len(site.bitcoin_exposure["exposed_outside_top100"])
+        self.assertEqual(page_html.count('data-label="Value (USD)"'), drawn)
+        # The not-exposed rows are not drawn, so they get no cell of their own.
+        self.assertEqual(drawn, len(site.bitcoin_exposure["addresses"]) + 6)
+
+    def test_the_dollar_figures_are_the_balance_times_the_one_price(self):
+        page_html, site = self.page_with(self.PRICE)
+        row = site.bitcoin_exposure["addresses"][0]
+        self.assertIn(f"${row['balance_btc'] * 100_000:,.0f}", page_html)
+        totals = site.bitcoin_exposure["top100"]
+        for figure in ("exposed_btc", "not_exposed_btc"):
+            self.assertIn(f"${totals[figure] * 100_000:,.0f}", page_html, figure)
+
+    def test_no_dollar_figure_is_printed_to_the_cent(self):
+        """A balance to eight decimals times a price quoted to the dollar makes no meaningful cent."""
+        page_html, _ = self.page_with(self.PRICE)
+        self.assertEqual(re.findall(r"\$[\d,]+\.\d", page_html), [])
+
+    def test_the_attribution_the_terms_require_is_on_the_page_and_linked(self):
+        """CoinMarketCap's commercial terms: the product "shall prominently provide attribution ... as follows:
+        'Data provided by CoinMarketCap.com' and shall include a hyperlink to such website" (read 2026-12-22)."""
+        page_html, _ = self.page_with(self.PRICE)
+        self.assertIn("Data provided by CoinMarketCap.com", page_html)
+        self.assertIn('href="https://coinmarketcap.com/"', page_html)
+        self.assertIn('class="attribution"', page_html)
+
+    def test_the_page_says_which_of_its_numbers_stays_true(self):
+        """The balances are pinned to a block; the price is pinned to nothing. A reader cannot tell them apart
+        unless the page says so, which is why the dollar column needed asking about at all."""
+        words = words_of(self.page_with(self.PRICE)[0])
+        self.assertIn("balance multiplied by one bitcoin price", words)
+        self.assertIn("will be out of date within the hour", words)
+        self.assertIn("22 December 2026 at 16:45 UTC", words)
+        # supply_btc is older than the balances, and the page dates it rather than letting a reader assume.
+        self.assertIn("not refreshed with the balances", words)
+
+    def test_the_price_instant_keeps_the_one_date_format(self):
+        """#D28, #D44: every `<time datetime>` the build writes is a plain date, and its words are `human_date`
+        of it. A price needs a minute, so the minute sits beside the `<time>` as words instead of inside it."""
+        page_html, _ = self.page_with(self.PRICE)
+        for iso, shown in re.findall(r'<time datetime="([^"]*)">([^<]*)</time>', page_html):
+            self.assertRegex(iso, r"^\d{4}(-\d{2}(-\d{2})?)?$", f"{iso!r} is a timestamp, not a date")
+            self.assertEqual(shown, human_date(iso))
+        self.assertIn('<time datetime="2026-12-22">22 December 2026</time> at 16:45 UTC', page_html)
+
+    def test_the_supply_is_dated_from_the_data_and_not_from_this_year(self):
+        """The supply figure is older than the balances. Dating it in the renderer would go stale in silence the
+        next time it is refreshed, so the date is a field and the page reads it."""
+        _, site = self.page_with(self.PRICE)
+        self.assertEqual(site.bitcoin_exposure["supply_as_of"], "2026-12-18")
+        self.assertLess(site.bitcoin_exposure["supply_as_of"], site.bitcoin_exposure["as_of"])
+
+    def test_a_malformed_price_file_is_an_error_rather_than_a_wrong_number(self):
+        for broken in ({"source": "CoinMarketCap"}, {"source": "C", "price_usd": 0, "fetched_at": "x"},
+                       {"source": "C", "price_usd": 1.0, "fetched_at": ""}):
+            with self.subTest(broken=broken):
+                with tempfile.TemporaryDirectory() as folder:
+                    price_file = Path(folder) / "bitcoin-price.json"
+                    price_file.write_text(json.dumps(broken), encoding="utf-8")
+                    site = sitedata.load(ROOT / "data", ROOT / "content",
+                                         rank_file=ROOT / "no-rank-file.json", price_file=price_file)
+                self.assertIsNone(site.bitcoin_price)
+                self.assertTrue([p for p in site.validate() if p.severity == "error"], broken)
 
 
 class WiringTest(unittest.TestCase):

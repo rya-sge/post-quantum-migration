@@ -2,6 +2,7 @@
  "as_of": "2026-12-22",
  "chain_height": 981181,
  "supply_btc": 20126820,
+ "supply_as_of": "2026-12-18",
  "rules": [
   {
    "type": "P2PK",

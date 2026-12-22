@@ -443,6 +443,26 @@ class MarketRank:
 
 
 @dataclass
+class BitcoinPrice:
+    """One bitcoin price, for the dollar values beside the balances on the Bitcoin exposed-keys page (D258).
+
+    Stored outside the repository, like the rank file and for the same reason: CoinMarketCap's commercial terms
+    allow the Content to be stored only "temporarily ... in order to make the Content available via Your Product"
+    and distributed "only as part of Your Product but not on a standalone basis" (read 2026-12-22). A price
+    committed to a public repository would be neither temporary nor part of the product, so #D5's storage rule is
+    reused here. What #D5 is *not* extended to is its display clause: the ranking alone is shown on the chains
+    table, while this page shows a figure derived from the price, which the maintainer decided separately.
+
+    One price, not one per row: rows re-read at different moments would drift apart while looking equally
+    authoritative. Every dollar figure on the page is a balance times this number, and the page says so.
+    """
+
+    source: str
+    price_usd: float
+    fetched_at: str  # the instant it was read, to the minute; a date alone does not date a price
+
+
+@dataclass
 class Site:
     categories: dict[str, dict]
     refs: dict[str, dict]
@@ -457,6 +477,8 @@ class Site:
     standards: dict[str, dict] = field(default_factory=dict)  # standard id -> {id, name, url, body}
     families: list[dict] = field(default_factory=list)  # {id, name, group, description}, in display order
     market_rank: MarketRank | None = None  # None when no rank file is in place: the site builds unranked
+    # None when no price file is in place: the Bitcoin exposed-keys page then shows no dollar column (D258)
+    bitcoin_price: BitcoinPrice | None = None
     quantum: dict = field(default_factory=dict)  # data/quantum.json (pq-roadmap-site-v3#D34); {} when missing
     assumptions: dict = field(default_factory=dict)  # {as_of, intro, note, rows}, pq-roadmap-site-v3#D29
     diagrams: dict[str, dict] = field(default_factory=dict)  # data/diagrams.json by id (v3.1 diagrams)
@@ -549,15 +571,18 @@ class _JsonReader:
 
 
 DEFAULT_RANK_FILE = Path.home() / ".cache" / "pq-roadmap" / "market-rank.json"
+DEFAULT_PRICE_FILE = Path.home() / ".cache" / "pq-roadmap" / "bitcoin-price.json"
 
 
-def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Site:
+def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None,
+         price_file: Path | None = None) -> Site:
     """Load the site; `rank_file` defaults to `~/.cache/pq-roadmap/market-rank.json`, outside the repository (#D5)."""
     reader = _JsonReader(Path(data_dir))
     categories = _load_categories(reader)
     refs, ref_files = _load_references(reader)
     lessons, lesson_problems = _load_lessons(Path(content_dir) / "learn")
     market_rank, rank_problems = _load_market_rank(categories.get("chains"), Path(rank_file or DEFAULT_RANK_FILE))
+    bitcoin_price, price_problems = _load_bitcoin_price(Path(price_file or DEFAULT_PRICE_FILE))
     site = Site(
         categories=categories,
         refs=refs,
@@ -578,8 +603,9 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None) -> Si
         standards_timeline=reader.read("standards-timeline.json", list, missing_is=None) or [],
         node_upgrades=_load_node_upgrades(reader),
         bitcoin_exposure=reader.read("bitcoin-exposure.json", dict, missing_is=None) or {},
+        bitcoin_price=bitcoin_price,
     )
-    site.load_problems = reader.problems + lesson_problems + rank_problems
+    site.load_problems = reader.problems + lesson_problems + rank_problems + price_problems
     return site
 
 
@@ -642,6 +668,29 @@ def _load_market_rank(chains: dict | None, rank_file: Path) -> tuple[MarketRank 
             by_entry[entry.get("id", "")] = rank
     # A file that ranks none of the chains leaves the site unranked: no Rank column, no attribution line.
     return (MarketRank(str(source), str(as_of), by_entry) if by_entry else None), problems
+
+
+def _load_bitcoin_price(price_file: Path) -> tuple[BitcoinPrice | None, list[Problem]]:
+    """The one bitcoin price, or None when the file is absent.
+
+    A missing file is **not** an error: the page drops its dollar column and still builds, as the site builds
+    unranked without the rank file. That is the path a future build will actually take, since the file lives
+    outside the repository and nothing checks it out. A file that is present but malformed *is* an error — a
+    half-read price would put a wrong number beside every balance.
+    """
+    if not price_file.is_file():
+        return None, []
+    where = str(price_file)
+    try:
+        content = json.loads(price_file.read_text(encoding="utf-8"))
+        source, price, fetched_at = content["source"], float(content["price_usd"]), str(content["fetched_at"])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        return None, [error(where, f"not a price file {{source, price_usd, fetched_at}}: {exc}")]
+    if not price > 0:
+        return None, [error(where, f"price_usd must be above zero, not {price!r}")]
+    if not fetched_at:
+        return None, [error(where, "fetched_at is empty; a dollar figure has to carry the instant it was priced")]
+    return BitcoinPrice(str(source), price, fetched_at), []
 
 
 def _load_categories(reader: _JsonReader) -> dict[str, dict]:

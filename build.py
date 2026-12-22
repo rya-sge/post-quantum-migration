@@ -9,6 +9,10 @@ The market-cap ranks come from `~/.cache/pq-roadmap/market-rank.json` (`--rank-f
 without it the site builds unranked. A chain with a `cmc_id` the file lacks is an error
 (pq-roadmap-site-v2 §3.2, #D5).
 
+The bitcoin price behind the dollar column of the exposed-keys page comes from
+`~/.cache/pq-roadmap/bitcoin-price.json` (`--price-file` to change it), outside the repository for the same
+reason as the rank file. Without it the page builds with no dollar column, which is not an error.
+
 Exits 1 on any error, from validation (nothing is written) or from the checks on the output (left for
 inspection). Warnings are printed and the build goes on.
 """
@@ -34,7 +38,7 @@ BUILD_OUTPUT_MARKER = ".nojekyll"
 
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
-    site = sitedata.load(args.data, args.content, rank_file=args.rank_file)
+    site = sitedata.load(args.data, args.content, rank_file=args.rank_file, price_file=args.price_file)
     if _report("validation", site.validate()):
         return 1
     if args.check:
@@ -64,6 +68,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--content", type=Path, default=REPO_DIR / "content", help="content folder (default: content)")
     parser.add_argument("--rank-file", type=Path, default=None,
                         help=f"market-cap rank file (default: {sitedata.DEFAULT_RANK_FILE})")
+    parser.add_argument("--price-file", type=Path, default=None,
+                        help=f"bitcoin price file (default: {sitedata.DEFAULT_PRICE_FILE})")
     parser.add_argument("--out", type=Path, default=REPO_DIR / "docs", help="output folder (default: docs)")
     return parser.parse_args(argv)
 
