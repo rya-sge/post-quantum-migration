@@ -1,0 +1,207 @@
+"""The changelog page (D325, D326): the releases of `CHANGELOG.md`, rendered as a page in the About menu.
+
+The file is the single source: there is no changelog data file and no second copy of the entries, because two
+copies of a list six seats append to would drift within a day. This module reads `CHANGELOG.md` from the
+repository root, the way `base` reads the page template, and renders the part of it from `## Unreleased` down.
+Everything above that - what earns an entry, the versioning rule, the change types - is written for whoever
+maintains the file; the page states in its own words what a reader needs.
+
+Only a small, fixed slice of Markdown is accepted, and anything else is an error naming the line: a release
+heading `## [0.1.0] - 2026-12-22`, a change-type heading `### Added`, one-line paragraphs, and bullets one level
+deep. Links are refused in a release body, so no half-rendered `[text](url)` can reach a page. A ValueError here
+fails the build; `tests/test_changelog.py` parses the repository's own file, so the suite catches a malformed
+entry before a build ever runs.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from ..sitedata import Site
+from .base import PageContext, esc, page, time_tag
+
+PAGE_PATH = "changelog.html"
+CHANGELOG_PATH = Path(__file__).resolve().parents[2] / "CHANGELOG.md"
+
+# `## Unreleased` opens the part this module renders; everything above it is for whoever maintains the file.
+UNRELEASED_HEADING = "## Unreleased"
+# The heading a reader sees in its place: on a site rebuilt by the same change that edits a row, an entry under
+# "Unreleased" is already published, and calling it unreleased would be false (D326).
+UNRELEASED_TITLE = "Since the last version"
+UNRELEASED_ID = "since-the-last-version"
+UNRELEASED_NOTE = (
+    "These changes are already on the site. They are numbered at the next version."
+)
+RELEASE_HEADING = re.compile(r"^## \[(?P<version>\d+\.\d+\.\d+)\] - (?P<date>\d{4}-\d{2}-\d{2})$")
+TYPE_HEADING = re.compile(r"^### (?P<heading>[A-Z][A-Za-z ]*)$")
+BULLET = re.compile(r"^(?P<indent> *)- (?P<text>\S.*)$")
+BULLET_INDENT = 2  # a sub-bullet is indented by exactly this much, and nothing is nested deeper
+CODE_SPAN = re.compile(r"`([^`]+)`")
+STRONG = re.compile(r"\*\*([^*]+)\*\*")
+QUOTED = re.compile(r'"([^"]*)"')
+
+
+class ChangelogError(ValueError):
+    """A line of `CHANGELOG.md` the page cannot render, named by its number."""
+
+
+def render(site: Site) -> dict[str, str]:
+    return {PAGE_PATH: _page(site, read_releases())}
+
+
+def newest_release_date(path: Path | None = None) -> str:
+    """The date of the newest numbered release, for the page's `<lastmod>`; empty while there is none.
+
+    Entries under "Since the last version" carry no date of their own, so they cannot move it: the sitemap's
+    dates come from the data and never from the build day, and an undated entry would have to guess one.
+    """
+    dated = [release.date for release in read_releases(path) if release.date]
+    return max(dated) if dated else ""
+
+
+# --- reading the file -------------------------------------------------------------------------
+
+
+class Release:
+    """One `## ` section of the changelog: a numbered release, or the unreleased entries above them."""
+
+    def __init__(self, version: str, date: str, anchor: str, title: str) -> None:
+        self.version = version
+        self.date = date
+        self.anchor = anchor
+        self.title = title
+        self.sections: list[tuple[str, list]] = []  # (change type, its blocks)
+
+
+def read_releases(path: Path | None = None) -> list[Release]:
+    """`CHANGELOG.md` from `## Unreleased` down, newest first, as the page needs it."""
+    text = (path or CHANGELOG_PATH).read_text(encoding="utf-8")
+    lines = text.splitlines()
+    try:
+        start = lines.index(UNRELEASED_HEADING)
+    except ValueError:
+        raise ChangelogError(f"CHANGELOG.md: no '{UNRELEASED_HEADING}' heading, so no release can be read") from None
+
+    releases: list[Release] = []
+    blocks: list = []
+    for number, line in enumerate(lines[start:], start=start + 1):
+        where = f"CHANGELOG.md line {number}"
+        if line == UNRELEASED_HEADING:
+            releases.append(Release("", "", UNRELEASED_ID, UNRELEASED_TITLE))
+            blocks = []
+            continue
+        release_heading = RELEASE_HEADING.match(line)
+        if release_heading:
+            version, date = release_heading.group("version"), release_heading.group("date")
+            releases.append(Release(version, date, f"v{version.replace('.', '-')}", version))
+            blocks = []
+            continue
+        if line.startswith("## "):
+            raise ChangelogError(f"{where}: not a release heading '## [x.y.z] - YYYY-MM-DD': {line!r}")
+        type_heading = TYPE_HEADING.match(line)
+        if type_heading:
+            blocks = []
+            releases[-1].sections.append((type_heading.group("heading"), blocks))
+            continue
+        if not line.strip():
+            continue
+        if not releases[-1].sections:
+            raise ChangelogError(f"{where}: text before any '### <change type>' heading: {line!r}")
+        _read_body_line(line, blocks, where)
+    return releases
+
+
+def _read_body_line(line: str, blocks: list, where: str) -> None:
+    """One line of a release body: a bullet, a sub-bullet of the bullet above it, or a one-line paragraph."""
+    bullet = BULLET.match(line)
+    if not bullet:
+        if line.startswith(" "):
+            raise ChangelogError(f"{where}: indented text that is not a '- ' bullet: {line!r}")
+        blocks.append(_inline(line, where))
+        return
+    indent, text = len(bullet.group("indent")), bullet.group("text")
+    if indent == 0:
+        blocks.append([(_inline(text, where), [])])
+        _merge_bullet(blocks)
+        return
+    if indent != BULLET_INDENT:
+        raise ChangelogError(f"{where}: a sub-bullet is indented by {BULLET_INDENT} spaces, not {indent}")
+    if not blocks or not isinstance(blocks[-1], list):
+        raise ChangelogError(f"{where}: a sub-bullet with no bullet above it: {line!r}")
+    blocks[-1][-1][1].append((_inline(text, where), []))
+
+
+def _merge_bullet(blocks: list) -> None:
+    """Keep one list block per run of bullets: the block just appended joins the run above it when there is one."""
+    if len(blocks) > 1 and isinstance(blocks[-2], list):
+        blocks[-2].extend(blocks.pop())
+
+
+def _inline(text: str, where: str) -> str:
+    """One line of the file as HTML: `**bold**`, `` `code` ``, the site's quotation marks, and nothing else."""
+    if "[" in text or "]" in text:
+        raise ChangelogError(f"{where}: a release body carries no link or bracket: {text!r}")
+    for code in CODE_SPAN.findall(text):
+        if '"' in code or "'" in code:
+            raise ChangelogError(f"{where}: a quotation mark inside `{code}` would be turned into a typographic one")
+    marked = QUOTED.sub("\u201c\\1\u201d", text).replace("'", "\u2019")
+    starred = marked.count("*")
+    if starred % 2 or (starred and not STRONG.search(marked)):
+        raise ChangelogError(f"{where}: '*' is read only as a matched '**bold**' pair: {text!r}")
+    rendered = STRONG.sub(lambda match: f"\u0000{match.group(1)}\u0001", marked)
+    rendered = CODE_SPAN.sub(lambda match: f"\u0002{match.group(1)}\u0003", rendered)
+    return (
+        esc(rendered)
+        .replace("\u0000", "<strong>").replace("\u0001", "</strong>")
+        .replace("\u0002", "<code>").replace("\u0003", "</code>")
+    )
+
+
+# --- the page ---------------------------------------------------------------------------------
+
+
+def _page(site: Site, releases: list[Release]) -> str:
+    ctx = PageContext(PAGE_PATH)
+    shown = [release for release in releases if release.sections or release.date]
+    body = _intro(ctx) + "\n" + "\n".join(_release(release) for release in shown)
+    return page("Changelog", body, site, ctx)
+
+
+def _intro(ctx: PageContext) -> str:
+    """What the page is, and the two distinctions a reader needs to read an entry (D326)."""
+    return f"""<p>What changed on this site: what it now claims that it did not claim before. Each entry names the
+category, the page or the row it is about.</p>
+<p>A level that moved, a row added, a figure corrected and a rule restated each earn an entry. A refreshed search
+date, an added source or a reworded cell do not: the row already carries its own date, and the page says the same
+thing in other words.</p>
+<p>&ldquo;Changed&rdquo; means the subject moved, and the site now follows what its new sources say.
+&ldquo;Fixed&rdquo; means this site was wrong, so the entry says what it claimed before as well as what it claims
+now.</p>
+<p>A version is cut from these entries. Nothing here is software anyone installs, so the number says what a change
+breaks: a page or a row the site did not have before moves the middle number, and a changed answer about something
+it already covered moves the last. See the <a href="{ctx.link("about.html")}">About page</a> for what the levels
+themselves mean.</p>"""
+
+
+def _release(release: Release) -> str:
+    """One release: its number and date as a heading, then one `<h3>` per change type."""
+    if release.date:
+        heading = f"{esc(release.title)} &mdash; {time_tag(release.date)}"
+        note = ""
+    else:
+        heading = esc(release.title)
+        note = f"<p>{esc(UNRELEASED_NOTE)}</p>\n"
+    sections = "\n".join(
+        f"<h3>{esc(change_type)}</h3>\n{_blocks(blocks)}" for change_type, blocks in release.sections
+    )
+    return f'<h2 id="{esc(release.anchor)}">{heading}</h2>\n{note}{sections}'
+
+
+def _blocks(blocks: list) -> str:
+    return "\n".join(_bullets(block) if isinstance(block, list) else f"<p>{block}</p>" for block in blocks)
+
+
+def _bullets(bullets: list) -> str:
+    items = "".join(f"<li>{text}{_bullets(children) if children else ''}</li>" for text, children in bullets)
+    return f"<ul>{items}</ul>"

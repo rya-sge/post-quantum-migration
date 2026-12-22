@@ -542,6 +542,9 @@ ABOUT_MENU = HeaderMenu("about", "About", _one_column("about", (
     HeaderMenuLink("gaps.html", "Gaps"),
     HeaderMenuLink("references.html", "References"),
     HeaderMenuLink("about.html", "About"),
+    # D325: beside About, because it is about the site itself; before the licence and privacy pair, which the
+    # footer also links and which a reader looks for together at the end of the list.
+    HeaderMenuLink("changelog.html", "Changelog"),
     HeaderMenuLink("terms-of-use.html", "Terms of use"),  # pq-readability-nav#D4
     HeaderMenuLink("privacy.html", "Privacy policy"),  # pq-plan73#D49
 )))

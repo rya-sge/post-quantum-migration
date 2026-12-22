@@ -36,6 +36,8 @@ Each entry says who decided:
   - [D236 — "Within 30 days": the imminent few are highlighted, and each says how far off it is (2026-12-18)](#d236--within-30-days-the-imminent-few-are-highlighted-and-each-says-how-far-off-it-is-2026-12-18)
   - [D306 — Germany's BSI gets a Guidance row, built only from BSI's own documents (2026-12-22)](#d306--germanys-bsi-gets-a-guidance-row-built-only-from-bsis-own-documents-2026-12-22)
   - [D322 — The cross-category gaps gain the EIP-7932 and EIP-8052 algorithm-type conflict (2026-12-22)](#d322--the-cross-category-gaps-gain-the-eip-7932-and-eip-8052-algorithm-type-conflict-2026-12-22)
+  - [D324 — EIP-8425 gets one sentence on the Ethereum row, because the row already poses the question it answers (2026-12-22)](#d324--eip-8425-gets-one-sentence-on-the-ethereum-row-because-the-row-already-poses-the-question-it-answers-2026-12-22)
+  - [D326 — A changelog page in the About menu, rendered from the file itself (2026-12-22)](#d326--a-changelog-page-in-the-about-menu-rendered-from-the-file-itself-2026-12-22)
 - [Levels and criteria](#levels-and-criteria)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
@@ -311,6 +313,7 @@ Each entry says who decided:
   - [D231 — The Glossary's no-script test reads the page's content, not the whole document (2026-12-18)](#d231--the-glossarys-no-script-test-reads-the-pages-content-not-the-whole-document-2026-12-18)
   - [D232 — Browser acceptance tests live in the repository, as tests/pw/ (2026-12-18)](#d232--browser-acceptance-tests-live-in-the-repository-as-testspw-2026-12-18)
   - [D254 — A conflict under docs/ is resolved by rebuilding, never by hand (2026-12-18)](#d254--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18)
+  - [D325 — What a version of this project is, and what earns a changelog entry (2026-12-22)](#d325--what-a-version-of-this-project-is-and-what-earns-a-changelog-entry-2026-12-22)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -543,6 +546,30 @@ Each entry says who decided:
 - **What this decision does not add:** EIP-8052's internal disagreement about its own signature size — `MAX_SIZE = 667` in the text against `len(signature_info) == 699` in its `verify` pseudocode — and its precompile addresses being "TBD by ACD". One clause carries one claim. The size inconsistency is a one-party drafting error, which tells a reader nothing about the migration, where a conflict needing two parties to settle does; it is also the kind of thing fixed without announcement, so a dated clause about it would go stale quickly.
 - **Alternatives considered:** leaving it out, on the ground that an unsettled number between two drafts is normal drafting, rejected because the Gaps page exists for exactly that kind of unfinished business; waiting for the editors, rejected because the clause is dated and makes no prediction; and adding a scheduled re-check, which the maintainer declined.
 - **Decided by:** the maintainer, on a seat's recommendation, after the conflict was found while reading six post-quantum ERC pull requests. The scope of the clause — the surviving half only, no ML-DSA-44, no ERC-8543 — is the orchestrator's, confirmed before it was written.
+
+### D324 — EIP-8425 gets one sentence on the Ethereum row, because the row already poses the question it answers (2026-12-22)
+
+- **Decision:** the Ethereum row's J\* paragraph gains one sentence naming EIP-8425, *secp256k1 Retirement and Account Recovery*: it would have clients reject protocol-validated secp256k1 signatures, remove `ecRecover`, and let an owner who missed migration recover the same address by a hash-based zero-knowledge proof of the wallet seed. The sentence says no fork has adopted it. `data/standards.json` gains `eip-8425`, 71 entries to 72.
+- **Why:** the paragraph already says in the site's own words that "how existing accounts retire their ECDSA key is still open, with SETSELFDELEGATE (EIP-7851) as the current candidate", and the site already tracks EIP-7851. EIP-8425 is a specification of that retirement, and on 11 December 2026 it was rewritten to build on EIP-7851 directly (`90057c79`). The site carried the mechanism and the open question but not the draft that joins them, and a reader standing on that sentence is the reader who would look for it.
+- **Why this clears [D61](#d61--research-level-2026-12-12) where six post-quantum ERCs read the same day did not, stated plainly so the next person does not read it as admitting every draft.** D61 excludes outside work the project has not taken up, and this draft has not been taken up either — which is why it gets a sentence and **no level, no cell and no row**. The narrow ground is that the site itself poses this question, names a candidate for it, and tracks that candidate; the sentence completes a statement the site already makes rather than importing a subject. The six ERCs were proposals about subjects the site covers generally, which is a different and much larger class.
+- **The test that keeps this narrow:** a draft earns a sentence only where the page already names the open question and the mechanism it builds on. A draft that merely concerns a topic the site covers does not, which is why ERC-8543, ERC-8547, ERC-8569 and the unnumbered stealth-account proposal got nothing.
+- **The existing sentence stays true and was not touched.** The retirement path is still open: EIP-8425 is a Draft, its own text says that whether to activate the response and when "remains a separate decision", and unlike EIP-7851 no fork has scheduled it. The addition is coverage, not a correction.
+- **Nothing rests on ERC-8543's account of EIP-8425.** That ERC's motivation turns on a "27 November 2026 revision" removing pre-freeze recovery commitments, and that date could not be confirmed: the file's commits are 29 November, 7 December and 11 December 2026, with none in that window. The sentence cites EIP-8425 itself at a commit and leaves the pre-freeze-commitment history out.
+- **Alternatives considered:** a cross-category gaps clause, rejected because the question is Ethereum's and the Gaps page would restate what the row already says; and leaving it out under D61, rejected because the row's own "still open" sentence is what makes the omission visible.
+- **Decided by:** the maintainer, on a seat's recommendation, after the draft was found while reading six post-quantum ERC pull requests. The placement and the D61 reasoning are the seat's, confirmed by the run's orchestrator.
+
+### D326 — A changelog page in the About menu, rendered from the file itself (2026-12-22)
+
+- **Decision:** the site gains `changelog.html`, listed in the About menu between About and Terms of use, built by `pqsite/render/changelog.py` from `CHANGELOG.md` itself.
+- **Why it renders the file and not a data file of its own:** two copies of a list that several seats append to every day would disagree within a day. The file is the source; the page is a view of it.
+- **What the page shows:** the part of the file from `## Unreleased` down. The conventions above that — what earns an entry, the versioning rule, the change types — are written for whoever maintains the file, and the page states in its own words what a reader needs to read an entry.
+- **Only a fixed slice of Markdown is accepted:** a release heading, a change-type heading, one-line paragraphs, and bullets one level deep. Anything else is an error naming the line, and a link inside an entry is refused, so no half-rendered `[text](url)` can reach a page.
+- **The guard is the test suite, not `--check`.** `CHANGELOG.md` is not a data file, so `build.py --check` never reads it: a malformed line fails the build itself. `tests/test_changelog.py` parses the repository's own file, which is what catches it first.
+- **"Unreleased" is shown as "Since the last version"**, with a line saying those changes are already on the site. The same change that edits a row rebuilds the pages, so there is no such thing as an unreleased site change, and calling it unreleased would be false.
+- **`<lastmod>`:** the date of the newest numbered release, as the Node upgrades and exposed-keys pages take theirs from their own data ([D115](#d115--a-sitemap-for-search-engines-written-by-the-build-2026-12-13)). Entries not yet in a version carry no date of their own, so they cannot move it.
+- **Where it sits:** beside About, because it is about the site itself, and ahead of Terms of use and Privacy policy, which the footer also links and which a reader looks for as a pair at the end of the list. The footer is unchanged.
+- **Alternatives considered:** a page built from a `data/changelog.json`, rejected because the file is what a contributor edits; a link to the repository's own file, rejected because [D42](#d42--the-footer-links-the-authors-github-profile-2026-12-11) keeps the repository out of the pages; showing only the data entries and hiding the `Build` and `Documentation` ones, rejected because the type order already puts the data first, and hiding content on a site whose premise is to check the source is the wrong instinct.
+- **Decided by:** an assistant default, accepted in advance by the maintainer's request for "a changelog page in About menu".
 
 ## Levels and criteria
 
@@ -1114,9 +1141,9 @@ proposal had missed.
 ### D284 — The BN254 warning states a conclusion and no argument (2026-12-21)
 
 **Decision:** no page says why BN254 fell on 6 December 2026. Rows say that the
-Ethereum Foundation stated the conclusion, and point at PQAI #2 of 8 December,
-where Consensys says the reasoning sits. No mechanism, result or security-level
-figure goes anywhere on the site unless a source we have read publishes one.
+Ethereum Foundation stated the conclusion, and nothing more. No mechanism,
+result or security-level figure goes anywhere on the site unless a source we
+have read publishes one.
 
 **Why:** the advisory's body is 180 words. It states that BN254 "should now be
 treated as insecure, including against classical, non-quantum attackers", tells
@@ -1127,9 +1154,8 @@ does not appear.
 
 **What this rules out:** a figure of the form "estimates had already fallen to
 about 100 bits" must not appear, and nothing on the site may imply the Foundation
-published one. Consensys notes that CurveSmash has accepted cost estimates
-against pairing curves and that "none of them demonstrates a working attack",
-which is the nearest published statement and is not the same claim.
+published one. No source has been found that supplies the argument the advisory
+omits (searched 2026-12-22).
 
 **Why record it:** three pages call BN254 the most urgent risk, and an absent
 explanation invites each seat to supply one. A draft written here the same day
@@ -1138,7 +1164,14 @@ that gives a conclusion without an argument is a fact about the advisory, and
 leaving the gap visible is more honest than filling it.
 
 **Decided by:** an assistant default on a seat's reading of the advisory, carried
-to the other seats the same day. Not yet accepted by the maintainer.
+to the other seats the same day. Accepted by the maintainer on 2026-12-22.
+
+**Corrected 2026-12-22:** an earlier version of this entry asked rows to point at
+PQAI #2 of 8 December as the place where the reasoning sits, and attributed to
+Consensys a note about CurveSmash cost estimates against pairing curves. Two
+reads of that page on 2026-12-22 found it never mentions BN254, pairing curves
+or CurveSmash. No published row ever carried that pointer, so no page was
+wrong; the error was in this entry alone.
 
 ### D285 — The sBTC peg stays at none; its column grades the signers' keys (2026-12-21)
 
@@ -4080,6 +4113,23 @@ names the exception. Fixing the bare citations is not urgent and is not required
 - **Why it gets its own entry.** The rebuild-and-diff method is recorded in [D241](#d241--the-overview-charts-numbers-filter-the-table-under-it-2026-12-18) as a bullet about that change, and someone meeting a merge conflict is not reading the entry about the chart filter.
 - **The companion rule:** [D253](#d253--a-dated-absence-may-not-be-republished-without-re-checking-it-2026-12-18) takes the same mid-merge case as its evidence and forbids republishing a dated absence without re-checking it. That entry says what must not be republished; this one says how the page carrying it is produced. **A hand-resolved page is one of the ways a stale absence reaches a reader**, so the two cover one failure from each end.
 - **Decided by:** an assistant default that the maintainer accepted, on a finding verified twice independently in `pqsite/render/sitemap.py` that the sitemap check cannot catch it.
+
+### D325 — What a version of this project is, and what earns a changelog entry (2026-12-22)
+
+- **Decision:** the project keeps a `CHANGELOG.md`, whose first version is 0.1.0 dated 22 December 2026, and reads semantic versioning as follows. MAJOR: a published address stops working, or a level stops meaning what it meant. MINOR: the site covers something it did not cover. PATCH: the site's answer about something it already covers changed.
+- **The test, in one line:** does the change add something to count, or change the answer of something already counted? Something added is MINOR; a changed answer is PATCH.
+- **Why a level move is only a PATCH.** It is the most interesting thing that happens here, and it still breaks nothing: no bookmark, no link, no published quotation. The version number ranks what a change breaks, and the entry itself carries the interest.
+- **Why MAJOR is about addresses and levels.** The project is not software anyone installs, so it has no API and no storage layout to break. What it does have is published URLs and a nine-level scale that readers are invited to cite with an access date, and those are the only things a change can take away from someone.
+- **What earns an entry:** a level that moved; a row, category, layer, column, page or lesson added or removed; a published figure a reader could quote; or a rule the site states about itself.
+- **What earns none:** a refreshed `as_of` or search date on a row whose levels and figures are unchanged, because the row already shows its own date; a source added to or swapped on an otherwise unchanged cell; a rewording that claims the same thing; and styling, accessibility, tests and refactoring that leave every claim identical.
+- **Why that threshold.** The data moves far more often than the program, and several seats append to it daily. An entry per edit would produce a file nobody reads, which is the same as having no changelog at all.
+- **One file, one list, for both audiences.** Each release lists the data first and the machinery last, so a reader who follows the subject stops where `Build` begins. Splitting the reader's changelog from the rebuilder's would create two documents that can disagree, for a saving of two bullets a release.
+- **`Changed` is not `Fixed`.** `Changed` means the subject moved and the site now follows its new sources; what it said before was right when it was written. `Fixed` means the site was wrong, so the entry states the old claim as well as the new one. This mirrors the rule this log took the same day, that a decision which changed is superseded while a factual error inside an entry is rewritten clean: a claim that changed is not a claim that was wrong, and a reader needs to know which happened.
+- **0.1.0 covers the whole history**, not a recent window: the first commit is 9 December 2026, so there are fourteen days to cover and no earlier release to date from. It is written as an inventory of what the site contains, because every later entry is read against it.
+- **Why 0.x and not 1.0.0:** the scale and the page set are still settling, so a change the MAJOR rule describes may still arrive in a MINOR release. The first 1.0.0 is the promise that it will not.
+- **Alternatives considered:** MAJOR left undefined and versions kept at `0.x` with no criterion, rejected because this project does have an interface to break, namely its addresses and its scale; numbering by release cadence instead of content, so that a weekly cut is a MINOR and a correction a PATCH, left to the maintainer as an open point.
+- **Two points left to the maintainer**, neither decided here: whether a seat must write its changelog line in the same change as the data, as a rule in `CLAUDE.md` beside the decision-log rule — without it the entries will not be written; and whether a level entry should carry its reference id, or rely on the row it names, which is written in the same change and already cites its sources.
+- **Decided by:** an assistant default, proposed for the maintainer's approval, on their request for a changelog starting at 0.1.0 and for future changes to be shown in it.
 
 ## Workflow and commits
 

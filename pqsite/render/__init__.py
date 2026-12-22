@@ -10,8 +10,8 @@ from typing import Callable
 
 from ..sitedata import Site
 from . import (
-    algorithms, bitcoin_exposure, category, gaps, guidance, home, learn, node_upgrades, quantum, references, search,
-    static_pages, terms, timeline,
+    algorithms, bitcoin_exposure, category, changelog, gaps, guidance, home, learn, node_upgrades, quantum,
+    references, search, static_pages, terms, timeline,
 )
 
 PAGES: dict[str, Callable[[Site], dict[str, str]]] = {
@@ -29,6 +29,7 @@ PAGES: dict[str, Callable[[Site], dict[str, str]]] = {
     "references": references.render,
     "search": search.render,
     "static": static_pages.render,
+    "changelog": changelog.render,  # D325
 }
 
 

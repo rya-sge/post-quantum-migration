@@ -480,7 +480,8 @@ class CategoryColumnsTest(RenderedSite):
         self.assertEqual([link["target"] for link in items[LEARN_MENU.menu_id].panel_links()],
                          ["learn/index.html", "quantum.html", "algorithms/index.html", "terms.html"])
         self.assertEqual([link["target"] for link in items[ABOUT_MENU.menu_id].panel_links()],
-                         ["gaps.html", "references.html", "about.html", "terms-of-use.html", "privacy.html"])
+                         ["gaps.html", "references.html", "about.html", "changelog.html",  # D325
+                          "terms-of-use.html", "privacy.html"])
 
     def test_the_privacy_page_is_named_privacy_policy_in_the_menu(self):
         # #D49: the footer link, the page title and its <h1> all read "Privacy policy"; so does the menu.
