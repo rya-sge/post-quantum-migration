@@ -1281,11 +1281,21 @@
         "CU-0013",
         "CU-0021"
       ]
+    },
+    {
+      "text": "Ask whether a post-quantum key can be imported or derived from material you already hold: of the sources read here, only Entrust's answer it, and only by importing an {{ml-dsa}} private key as a seed [[CU-0016]]. For a {{stateful-signature|stateful}} LMS or {{xmss}} key, ask how the leaf state survives failover, replication and a restore before you put value behind one.",
+      "refs": [
+        "CU-0016"
+      ]
     }
   ],
   "see_also": {
-    "text": "Key-management software without an HSM of its own is on the Software key management & PKI page; {{mpc}} and threshold-signing vendors, several of which plan to hold post-quantum keys in HSMs first, are on the MPC & wallet infrastructure page.",
+    "text": "Key-management software without an HSM of its own is on the Software key management & PKI page; {{mpc}} and threshold-signing vendors, several of which plan to hold post-quantum keys in HSMs first, are on the MPC & wallet infrastructure page. Taurus, the custodian quoted in the introduction, has its own row on the Custody page.",
     "links": [
+      {
+        "category": "custody",
+        "entry": "taurus"
+      },
       {
         "category": "software-kms",
         "entry": "hashicorp-vault"
