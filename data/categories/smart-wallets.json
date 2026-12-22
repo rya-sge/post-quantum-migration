@@ -479,8 +479,157 @@
         }
       ],
       "as_of": "2026-12-22"
+    },
+    {
+      "id": "vector",
+      "name": "Vector (Blueshift)",
+      "url": "https://github.com/blueshift-gg/vector",
+      "kind": "Solana program that lets an account act on any signing scheme, through a separate verifier program",
+      "layers": {
+        "status": {
+          "level": "testing",
+          "text": "Vector lets a Solana account act on a signature from any scheme, checked by a verifier program of its own, and the account keeps its address when its key changes [[SA-0030]]. Six verifiers are published with their program ids and compute-unit costs, among them {{ml-dsa|ML-DSA-44}} at 260K, Falcon-512 at 165–175K and an {{xmss|XMSS}} one at 38.3K [[SA-0030]]. Vector and all six answer on Solana mainnet as executable programs, read at slot 484,648,583 on 2026-12-22 [[SA-0031]]. Blueshift's own warning is that \"Vector 2.0 is not deployed and no audit of it is complete\": it marks ML-DSA-44 and {{eddsa|Ed25519}} as in audit, and EIP-191, secp256k1, Falcon-512, XMSS and MAYO-2 as unaudited [[SA-0030]].",
+          "short": "Vector and its six verifiers are executable on Solana mainnet; ML-DSA-44 in audit, Falcon-512, XMSS and MAYO-2 unaudited.",
+          "refs": [
+            "SA-0030",
+            "SA-0031"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "fn-dsa",
+        "xmss"
+      ],
+      "today": [
+        "eddsa-ed25519",
+        "ecdsa-secp256k1"
+      ],
+      "params": "ML-DSA-44 (FIPS 204), Falcon-512, XMSS (256 signatures per key) and MAYO-2, each a verifier program with its own address; Ed25519, secp256k1 and EIP-191 verifiers for classical keys.",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44 verifier program, 260K compute units per signature; marked in audit",
+          "purpose": "transaction signing",
+          "status": "testing",
+          "refs": [
+            "SA-0030",
+            "SA-0031"
+          ]
+        },
+        {
+          "scheme": "fn-dsa",
+          "params": "Falcon-512 verifier program, 165–175K compute units per signature; marked unaudited",
+          "purpose": "transaction signing",
+          "status": "testing",
+          "refs": [
+            "SA-0030",
+            "SA-0031"
+          ]
+        },
+        {
+          "scheme": "xmss",
+          "params": "XMSS verifier program, 256 signatures per key, 38.3K compute units per signature; marked unaudited",
+          "purpose": "transaction signing",
+          "status": "testing",
+          "refs": [
+            "SA-0030",
+            "SA-0031"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "No dated milestone published; Blueshift says Vector 2.0 is not deployed and no audit of it is complete (read 2026-12-22) [[SA-0030]]",
+        "refs": [
+          "SA-0030"
+        ]
+      },
+      "details": [
+        {
+          "text": "An account can migrate to a key of another verifier, Ed25519 today and post-quantum later, and keeps its address and everything it holds [[SA-0030]]. Blueshift's own caution is to \"migrate before the old key is broken\", because whoever can sign with the old key can migrate the account too [[SA-0030]].",
+          "refs": [
+            "SA-0030"
+          ]
+        },
+        {
+          "text": "Who can replace the verifiers: one classical key. Vector and the ML-DSA-44 and Falcon-512 verifier programs are all deployed under Solana's upgradeable loader with the same upgrade authority, b1ueHzJnyya1EKZmCD33cSw3L5KZLNp177hJEmUS4oc, which is an ordinary account with no code of its own, read on 2026-12-22 [[SA-0031]]. Blueshift states the consequence itself: \"an account trusts its verifier and whoever can upgrade it\", and \"a verifier that accepts a bad signature gives its accounts away\" [[SA-0030]].",
+          "refs": [
+            "SA-0031",
+            "SA-0030"
+          ]
+        },
+        {
+          "text": "The fee is still paid classically, and that is all the payer can do: Vector returns instructions for anyone to submit, and the signature covers \"every instruction, account and amount\", so a relayer \"can pay the fee or refuse to send, and nothing else\" [[SA-0030]].",
+          "refs": [
+            "SA-0030"
+          ]
+        },
+        {
+          "text": "The XMSS verifier's key signs 256 times, and Blueshift notes that a transaction that expires unsent still costs such a key the one signature it made [[SA-0030]].",
+          "refs": [
+            "SA-0030"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "squads",
+      "name": "Squads (Altitude)",
+      "url": "https://altitude.xyz",
+      "kind": "Solana multisig smart account (Altitude business account)",
+      "layers": {
+        "status": {
+          "level": "planned",
+          "text": "7 Dec 2026: Squads says it already has \"a working implementation of Falcon-512 (FN-DSA-512) signing on Solana mainnet\", is adding {{ml-dsa|ML-DSA}}, and plans \"a broader production rollout in early Q1 2027\"; its target design combines lattice-based and hash-based schemes [[SA-0032]]. It cites no program, transaction or release, so nothing here can be checked on-chain or used by a holder. The Solana Foundation's 17 Dec timeline lists a Squads post-quantum multisig as shipped on mainnet in Dec 2026 with ML-DSA-44 and Falcon-512, again naming no program or transaction [[SA-0033]].",
+          "short": "Squads says Falcon-512 signing runs on Solana mainnet but cites no program; broader rollout planned early Q1 2027.",
+          "refs": [
+            "SA-0032",
+            "SA-0033"
+          ]
+        }
+      },
+      "schemes": [
+        "fn-dsa",
+        "ml-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519"
+      ],
+      "params": "Falcon-512 (FN-DSA-512) in Squads's own words, ML-DSA-44 and Falcon-512 in the Solana Foundation's; no parameter set is given for the hash-based half of the target design.",
+      "milestone": {
+        "text": "Early Q1 2027 (Squads's own target): a broader production rollout of post-quantum signing [[SA-0032]]",
+        "date": "2027-01",
+        "refs": [
+          "SA-0032"
+        ]
+      },
+      "details": [
+        {
+          "text": "Squads makes the ability to change signing methods the foundation of its post-quantum approach, and says new methods can be introduced \"without asking customers to migrate their accounts or move their assets\" [[SA-0032]].",
+          "refs": [
+            "SA-0032"
+          ]
+        },
+        {
+          "text": "On Solana a post-quantum multisig still needs a classical fee payer. Until typed transaction signers are active, an {{eddsa|Ed25519}} key signs the transaction that carries the approval, and [[std:simd-0759]] says of an attacker who forges that key: \"Such attacks cannot steal a post-quantum wallet's assets, but can prevent its owner from accessing them\" [[SA-0034]]. The proposal is at status Idea and names Vector as one of the wallets it describes [[SA-0034]].",
+          "refs": [
+            "SA-0034"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
     }
   ],
+  "see_also": {
+    "text": "Solana's own account and consensus plans, and the proposal that would let a post-quantum signer pay its own fees, are on the Blockchains page:",
+    "links": [
+      {
+        "category": "chains",
+        "entry": "solana"
+      }
+    ]
+  },
   "gaps": [
     {
       "text": "Safe has named its scheme but not shipped it: a leanSPHINCS verifier and an [[std:erc-1271]] signer are merged and the version is bumped to 1.6.0, while the latest release remains v1.5.0 and the 1.6.0 target is H1 2027 [[SA-0014]] [[SA-0015]] [[SA-0012]] [[SA-0013]].",

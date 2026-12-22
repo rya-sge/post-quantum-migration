@@ -259,5 +259,50 @@
     "url": "https://github.com/QuipNetwork/ethereum-sdk/blob/a56f0993416165b0329796ee114ba75b9d0b0446/TODO.md",
     "kind": "code",
     "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0030",
+    "title": "Vector (Readme.md at a4b38f5): the verifier tables give the program id, key and signature sizes and compute units of ML-DSA-44 (260K, in audit), Ed25519 (in audit), EIP-191, secp256k1, Falcon-512 (165-175K), XMSS (256 signatures per key, 38.3K) and MAYO-2 (429K), all but the first two under \"Unaudited\"; \"Vector 2.0 is not deployed and no audit of it is complete\"; \"a relayer can pay the fee or refuse to send, and nothing else\"; \"migrate before the old key is broken\"; \"an account trusts its verifier and whoever can upgrade it\"",
+    "publisher": "Blueshift (blueshift-gg, GitHub)",
+    "date": "2026-12-21",
+    "url": "https://github.com/blueshift-gg/vector/blob/a4b38f550c9d491dad9927ad96decc146879ed53/Readme.md",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0031",
+    "title": "On-chain read by getAccountInfo (Solana mainnet, slot 484,648,583, 2026-12-22): the Vector program vector6ET6FCE7SuVSX4sySruk7LmVKbgrHKfGZMeny and the six verifier programs its README names are each present and executable, owned by BPFLoaderUpgradeab1e11111111111111111111111; the Vector, ML-DSA-44 and Falcon-512 program data accounts all carry the upgrade authority b1ueHzJnyya1EKZmCD33cSw3L5KZLNp177hJEmUS4oc, itself a system-owned account with zero data and no code. The same seven programs are also present on devnet",
+    "publisher": "Solana mainnet JSON-RPC (solana-rpc.publicnode.com)",
+    "date": "2026-12-22",
+    "url": "https://solana.com/docs/rpc/http/getaccountinfo",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0032",
+    "title": "Introducing the Altitude Asset Defense Framework",
+    "publisher": "Altitude (Squads)",
+    "date": "2026-12-07",
+    "url": "https://altitude.xyz/blog/asset-defense-framework",
+    "kind": "third-party",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0033",
+    "title": "Solana Accelerates Post-Quantum to February, Including Consensus",
+    "publisher": "Solana Foundation (Solana Media)",
+    "date": "2026-12-17",
+    "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0034",
+    "title": "SIMD-0759: Typed Transaction Signers (status Idea, merged proposal at a435124): \"the transactions that access them still fully depend upon an Ed25519 fee payer for liveness\", an attacker forging that key can drain, brick or grief it, and \"Such attacks cannot steal a post-quantum wallet's assets, but can prevent its owner from accessing them\"; the proposal names Blueshift's Vector among the post-quantum wallets viable today",
+    "publisher": "solana-foundation/solana-improvement-documents (GitHub)",
+    "date": "2026-12-18",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/a435124815635364ed9ee91cafc79663afa9c9d1/proposals/0759-typed-transaction-signers.md",
+    "kind": "official",
+    "accessed": "2026-12-22"
   }
 ]

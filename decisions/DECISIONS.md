@@ -218,6 +218,7 @@ Each entry says who decided:
   - [D280 — Old keys are labelled with ten unranked answers, not a graded level (2026-12-21)](#d280--old-keys-are-labelled-with-ten-unranked-answers-not-a-graded-level-2026-12-21)
   - [D281 — Every row with a published path answers the old-keys question (2026-12-21)](#d281--every-row-with-a-published-path-answers-the-old-keys-question-2026-12-21)
   - [D310 — Who can upgrade a smart account is prose in its row, not a column or a layer (2026-12-22)](#d310--who-can-upgrade-a-smart-account-is-prose-in-its-row-not-a-column-or-a-layer-2026-12-22)
+  - [D316 — Vector at Testing and Squads at Planned, and Smart-contract wallets is their home (2026-12-22)](#d316--vector-at-testing-and-squads-at-planned-and-smart-contract-wallets-is-their-home-2026-12-22)
   - [D313 — Stablecoin issuers shows "Signatures today" from one sourced row (2026-12-22)](#d313--stablecoin-issuers-shows-signatures-today-from-one-sourced-row-2026-12-22)
   - [D314 — The Paxos row names the four tokens its own text names (2026-12-22)](#d314--the-paxos-row-names-the-four-tokens-its-own-text-names-2026-12-22)
   - [D315 — A USDC permit that cannot expire is a gap; an EIP-3009 authorisation is guidance (2026-12-22)](#d315--a-usdc-permit-that-cannot-expire-is-a-gap-an-eip-3009-authorisation-is-guidance-2026-12-22)
@@ -2843,6 +2844,40 @@ extra column, which is blocked by code — `EXTRA_COLUMN_HEADINGS` holds exactly
 
 **Decided by:** an assistant's recommendation in an assessment of the page review, applied by a seat. The
 review had asked for a column.
+
+
+### D316 — Vector at Testing and Squads at Planned, and Smart-contract wallets is their home (2026-12-22)
+
+**Decision:** Blueshift's Vector and Squads's multisig become rows on Smart-contract wallets, at
+**Testing** and **Planned**. The two detail cells that carried them on the Solana row of Blockchains are
+replaced by one pointer to those rows, which still cites the same sources.
+
+**Why the levels.** The maintainer approved both rows on the condition that each project's own
+documentation be read first; reading it set the levels.
+
+- **Vector cannot be Live.** Its own README warns that "Vector 2.0 is not deployed and no audit of it is
+  complete", and marks five of its seven verifiers unaudited, Falcon-512, XMSS and MAYO-2 among them.
+  The programs are nonetheless deployed and executable on Solana mainnet, read by RPC on 22 December, so
+  Planned is too low. Testing is the fit: released software whose own documentation describes a version
+  that is not the one deployed.
+- **Squads cannot rest on mainnet evidence.** It says it has "a working implementation of Falcon-512
+  (FN-DSA-512) signing on Solana mainnet" and cites no program, transaction or release, and the Solana
+  Foundation's timeline repeats the claim without citing one either. A closed product needs a named
+  client or a checkable key, account or transaction, and there is none. What is checkable is the
+  roadmap, "a broader production rollout in early Q1 2027", which is Planned exactly.
+
+**Why here and not on Blockchains.** Both are products built on Solana, not parts of the chain's own
+plan, and both were already detail cells on the Solana row — a second home for the same facts is how two
+pages drift apart. The row is the canonical home and the chain row points at it.
+
+**Alternatives considered:** the review's own proposal, Vector at Live and Squads at Testing on the
+strength of three media reports of a "first 2-of-3 approval on mainnet" with no transaction hash,
+rejected because the projects' own documents say less than the media and the chain foundation do;
+leaving both as detail cells on Solana, rejected because a product with its own audit status, upgrade
+authority and roadmap is a row.
+
+**Decided by:** a seat, from each project's own documentation and an on-chain read, on the maintainer's
+standing approval of the two rows.
 
 
 ### D313 — Stablecoin issuers shows "Signatures today" from one sourced row (2026-12-22)

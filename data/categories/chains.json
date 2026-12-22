@@ -1122,16 +1122,11 @@
           ]
         },
         {
-          "text": "Squads, the team behind the Altitude business account, says it has a working Falcon-512 signing implementation on Solana mainnet, is adding ML-DSA and plans a broader production rollout in early Q1 2027. Its target combines lattice-based and hash-based schemes; no program or transaction is cited [[CH-0866]] [[CH-0860]]. The Foundation's 17 Dec timeline lists a Squads post-quantum multisig as shipped on mainnet in Dec 2026 with {{ml-dsa|ML-DSA-44}} and Falcon-512, again naming no program or transaction [[CH-1020]]",
+          "text": "Two products on Solana, not parts of the chain's own plan: Squads's multisig, which says it has a working Falcon-512 signing implementation on mainnet and cites no program or transaction [[CH-0866]] [[CH-0860]] [[CH-1020]], and Blueshift's Vector, which lets a program-controlled account sign with a verifier of its choice [[CH-0867]]. Each has its own row, with its sources, on the Smart-contract wallets page",
           "refs": [
             "CH-0866",
             "CH-0860",
-            "CH-1020"
-          ]
-        },
-        {
-          "text": "Blueshift's Vector lets a program-controlled account sign with a chosen verifier: ML-DSA-44 (in audit), Falcon-512, Winternitz, XMSS-style and MAYO-2 (unaudited). Vector 2.0 is not deployed, no audit is complete, and the Winternitz verifier's address is a placeholder. Blueshift warns that an account must migrate before its old key is broken, since whoever can sign with it can migrate the account too [[CH-0867]]",
-          "refs": [
+            "CH-1020",
             "CH-0867"
           ]
         },
@@ -1198,7 +1193,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "legacy_keys": {
         "label": "Classical key still signs",
         "text": "The PQ Key Registry records a commitment to post-quantum keys “authorized by its current signature”, and Anza's own steps put the change last, “switch, only if needed”, after the chain stops accepting {{eddsa|Ed25519}} [[CH-0017]]. Until then the Ed25519 key signs every transaction, and it can replace or remove the commitment “at any time” [[CH-0017]]",
