@@ -36,7 +36,7 @@ EXPECTED_ENTRY_COUNTS = {
     "rollup-proofs": 12,  # Base, from the rollup-proofs review (22 Dec)
     "smart-wallets": 6,
     "privacy-protocols": 9,  # coverage plan: Seal, Starknet Privacy (D33)
-    "enclaves": 13,
+    "enclaves": 14,  # Android Keystore / KeyMint, from the enclaves review (22 Dec)
     "staking": 13,  # N7 (review §7); P1: seat3 ssv, obol, rocket-pool, ether-fi; seat4 six rows
     "staking-providers": 4,  # Kiln, Figment, Everstake, Chorus One
     "bitcoin-layers": 5,  # D117; RGB added, which has no Blockchains row of its own

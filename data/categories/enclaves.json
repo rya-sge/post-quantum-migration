@@ -5,7 +5,7 @@
   "provider": true,
   "intro": [
     "Trusted execution environments (TEEs) and {{secure-element|secure elements}} hold keys and run code inside protected hardware; rows on other pages link here when their own source names an enclave or chip. This page lists the post-quantum cryptography each vendor states for its enclave or chip.",
-    "Rows: first the enclaves and chips that other rows on this site name (Google Cloud Confidential Space for Silence Laboratories, the three chips in PQ1), then the major CPU, cloud and chip vendors.",
+    "Rows: first the enclaves and chips that other rows on this site name (Google Cloud Confidential Space for Silence Laboratories, the three chips in PQ1), then the major CPU, cloud, chip and mobile-platform vendors. A row that another page depends on links to that page under its name.",
     "Keys (signing & encryption): the post-quantum algorithms the vendor's own source states for the product (firmware updates, attestation, key types, cryptographic libraries). TLS transport: a post-quantum key exchange on the product's own network connections, n/a for chips, CPU features and enclaves that have none.",
     "Chain support is n/a in every row: no vendor source here shows support for a post-quantum chain."
   ],
@@ -17,7 +17,7 @@
       "TLS transport: a post-quantum key exchange on the product's own network connections. It is shown, but not counted in the row's summary; a chip, a CPU feature or an enclave with no network connection of its own is n/a, while a cloud service reached over a network is rated."
     ]
   ],
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-22",
   "layers": [
     "keys",
     "chain-support",
@@ -25,21 +25,42 @@
   ],
   "gaps": [
     {
-      "text": "Attestation: Google's Confidential Space token reference lists RSA (PSS and PKCS #1 v1.5) and ECDSA P-256 for signed container images and no post-quantum algorithm [[SE-0001]]; Google's roadmap gives its Confidential Computing offerings, Confidential Space among them, post-quantum attestation by 2028 [[SE-0019]] [[SE-0024]]. Microchip's MEC175xB signs attestation with {{ml-dsa}}, through an early-adopter programme [[SE-0007]]. Intel names post-quantum cryptography and enhanced attestation for TDX without an algorithm or date [[SE-0008]]; AWS signs Nitro Enclaves attestation documents with ECDSA (COSE ES384) [[SE-0018]]. For Nitro Enclaves, Arm CCA realm attestation and Azure Attestation, nothing is published on post-quantum algorithms (searched 2026-12-11).",
+      "text": "Attestation: Google's Confidential Space token reference lists RSA (PSS and PKCS #1 v1.5) and ECDSA P-256 for signed container images and no post-quantum algorithm [[SE-0001]]; Google's roadmap gives its Confidential Computing offerings, Confidential Space among them, post-quantum attestation by 2028 [[SE-0019]] [[SE-0024]]. Microchip's MEC175xB signs attestation with {{ml-dsa}}, through an early-adopter programme [[SE-0007]]. Intel names post-quantum cryptography and enhanced attestation for TDX without an algorithm or date [[SE-0008]]; AWS signs Nitro Enclaves attestation documents with ECDSA (COSE ES384) [[SE-0018]]. Android 17 begins moving remote attestation to post-quantum algorithms by updating KeyMint's certificate chains, naming no algorithm [[SE-0026]]. For Nitro Enclaves, Arm CCA realm attestation and Azure Attestation, nothing is published on post-quantum algorithms (searched 2026-12-11).",
       "refs": [
         "SE-0001",
         "SE-0019",
         "SE-0024",
         "SE-0007",
         "SE-0008",
-        "SE-0018"
+        "SE-0018",
+        "SE-0026"
       ]
     },
     {
-      "text": "Transport: 11 of the 13 rows are chips, CPU features, an API or enclaves with no network connection of their own. For the two cloud services, Google's hybrid {{ml-kem}} key exchange on its API endpoints covers Confidential Space's attestation service [[SE-0019]] [[SE-0025]]; Microsoft documents none for Azure Attestation (searched 2026-12-15).",
+      "text": "Transport: 12 of the 14 rows are chips, CPU features, an API, a mobile keystore or enclaves with no network connection of their own. For the two cloud services, Google's hybrid {{ml-kem}} key exchange on its API endpoints covers Confidential Space's attestation service [[SE-0019]] [[SE-0025]]; Microsoft documents none for Azure Attestation (searched 2026-12-15).",
       "refs": [
         "SE-0019",
         "SE-0025"
+      ]
+    },
+    {
+      "text": "Side channels: post-quantum signing in hardware is not automatically resistant to power and electromagnetic analysis, and one engine behind this page is the only one whose evaluation is published. Caliptra's Adams Bridge accelerator, which supplies the {{ml-dsa}} and {{ml-kem}} behind the AMD row's Caliptra line, publishes a side-channel threat model and first-order TVLA results: with masking switched off its ML-DSA NTT, INTT, PWM, PWA and Keccak operations all leak at 100,000 power traces, and with masking on no first-order leakage is detected in those masked computations at one million traces, with threshold crossings left at input loading and output-share recombination [[SE-0033]]. Masking is an integration parameter, MASKING_EN, on by default, and it takes the accelerator from about 910,000 to about 1,398,000 gate equivalents, so whether a chip carries it is the integrator's choice [[SE-0032]] [[SE-0034]]; the same document says the design is not formally proven secure under the robust probing model and that profiled attacks are out of scope [[SE-0033]]. For the other products here, Microchip's ML-DSA in immutable hardware, Infineon's SLC27 cryptographic library, Apple's Secure Enclave key types and Android's Keystore among them, the sources cited on this page publish no side-channel evaluation of a post-quantum engine (searched 2026-12-22).",
+      "refs": [
+        "SE-0033",
+        "SE-0032",
+        "SE-0034"
+      ]
+    },
+    {
+      "text": "Stateful keys: several rows rest on a stateful hash-based signature, where signing twice from one one-time key makes forgery feasible. Infineon's OPTIGA TPMs take firmware updates signed with {{xmss}} [[SE-0002]], AMD states LMS for the EPYC 9006 root of trust [[SE-0009]], NXP pre-provisions LMS public keys for secure boot [[SE-0003]], and Arm's PSA extension defines LMS, HSS, XMSS and XMSS^MT [[SE-0010]]. On the chip these are verification: Caliptra's LMS support is a signature-verify command with hardware acceleration [[SE-0030]], and Microchip's LMS is verification [[SE-0007]]. The signing state therefore sits in each vendor's own infrastructure, which no source cited here describes, although NIST [[std:sp-800-208]] allows generation and signing only in validated hardware modules that store the updated state before releasing a signature, protected against rollback or cloning [[AL-0011]] (searched 2026-12-22).",
+      "refs": [
+        "SE-0002",
+        "SE-0009",
+        "SE-0003",
+        "SE-0010",
+        "SE-0030",
+        "SE-0007",
+        "AL-0011"
       ]
     }
   ],
@@ -83,6 +104,13 @@
       "today": [],
       "uses": [],
       "params": "",
+      "milestone": {
+        "text": "2028: post-quantum cryptography in Google's Confidential Computing offerings, attestation and vTPM included [[SE-0019]]",
+        "date": "2028",
+        "refs": [
+          "SE-0019"
+        ]
+      },
       "details": [
         {
           "text": "Named on this site by Silence Laboratories: its quantum-safe MPC wallet runs key-share operations inside Google Cloud Confidential Space or similar trusted execution environments [[CU-0030]].",
@@ -97,7 +125,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "see_also": [
+        {
+          "category": "mpc-wallets",
+          "id": "silence-laboratories"
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "infineon-optiga-trust-m",
@@ -141,7 +175,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "see_also": [
+        {
+          "category": "hardware-wallets",
+          "id": "pq1"
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "nxp-se050",
@@ -185,7 +225,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "see_also": [
+        {
+          "category": "hardware-wallets",
+          "id": "pq1"
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "stm32",
@@ -257,7 +303,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "see_also": [
+        {
+          "category": "hardware-wallets",
+          "id": "pq1"
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "infineon",
@@ -558,9 +610,22 @@
           "refs": [
             "SE-0008"
           ]
+        },
+        {
+          "text": "Named on this site by Taiko: Taiko says each mainnet block today carries an SGX proof alongside an SP1 proof [[RP-0034]]. With no post-quantum algorithm published for SGX and Diamond Rapids its last platform, a system resting on SGX proofs has a platform change ahead of it before any algorithm change [[SE-0008]].",
+          "refs": [
+            "RP-0034",
+            "SE-0008"
+          ]
         }
       ],
-      "as_of": "2026-12-15"
+      "see_also": [
+        {
+          "category": "rollup-proofs",
+          "id": "taiko"
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "amd",
@@ -610,9 +675,30 @@
           "refs": [
             "SE-0009"
           ]
+        },
+        {
+          "text": "Caliptra, the root of trust AMD's line names, is not an AMD product: it is open-source root-of-trust IP for datacenter SoCs, a specification with RTL, ROM and firmware, incepted at the Open Compute Project and developed in CHIPS Alliance under Apache 2.0 [[SE-0030]].",
+          "refs": [
+            "SE-0030"
+          ]
+        },
+        {
+          "text": "Caliptra's own releases go past LMS. Caliptra 2.0 adds an {{ml-dsa}} firmware signature and 2.1 adds {{ml-kem}}, both in its Adams Bridge accelerator [[SE-0030]] [[SE-0031]]; Adams Bridge Rev 3p0 (9 Dec 2026) implements ML-DSA-87 ([[std:fips-204]]) and ML-KEM-1024 ([[std:fips-203]]) [[SE-0032]]. AMD's page states LMS only for EPYC 9006 and names no ML-DSA, so that capability is upstream and not claimed for the shipping part [[SE-0009]].",
+          "refs": [
+            "SE-0030",
+            "SE-0031",
+            "SE-0032",
+            "SE-0009"
+          ]
+        },
+        {
+          "text": "Caliptra 1.3 also retrofits an ML-DSA-87 identity chain onto 1.x silicon in runtime firmware alone, with no hardware acceleration, which the project notes costs significant latency on some commands [[SE-0030]].",
+          "refs": [
+            "SE-0030"
+          ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-22"
     },
     {
       "id": "arm",
@@ -748,9 +834,41 @@
           "refs": [
             "SE-0018"
           ]
+        },
+        {
+          "text": "An enclave has no network connection of its own, so its calls to AWS KMS travel over the parent instance's networking [[SE-0020]]. AWS documents hybrid post-quantum TLS for all AWS KMS API calls, so what protects that link is the KMS endpoint's key exchange, on the AWS CloudHSM / KMS row, and not anything the enclave provides [[CU-0144]].",
+          "refs": [
+            "SE-0020",
+            "CU-0144"
+          ]
+        },
+        {
+          "text": "Named on this site by Base, Turnkey and Privy. Base registers the enclave key of its TEE withdrawal proof only after a Nitro attestation passes an on-chain ECDSA P-384 check, so a system verifying these attestations on chain inherits AWS's signing algorithm [[BR-0155]] [[BR-0179]].",
+          "refs": [
+            "BR-0155",
+            "BR-0179"
+          ]
         }
       ],
-      "as_of": "2026-12-15"
+      "see_also": [
+        {
+          "category": "hsm-kms",
+          "id": "aws"
+        },
+        {
+          "category": "rollup-proofs",
+          "id": "base"
+        },
+        {
+          "category": "mpc-wallets",
+          "id": "turnkey"
+        },
+        {
+          "category": "mpc-wallets",
+          "id": "privy"
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "apple-secure-enclave",
@@ -821,9 +939,109 @@
           "refs": [
             "SE-0012"
           ]
+        },
+        {
+          "text": "Named on this site by Crossmint: its documentation gives iOS 26 or later with the Secure Enclave as one of the device paths that gets an {{ml-dsa}} wallet signer [[SA-0018]]. The Smart-contract wallets row cites one Stellar mainnet transaction on that path, which Crossmint's own words call a test, so it does not show use in production here either [[SA-0017]] [[SA-0019]].",
+          "refs": [
+            "SA-0018",
+            "SA-0017",
+            "SA-0019"
+          ]
         }
       ],
-      "as_of": "2026-12-15"
+      "see_also": [
+        {
+          "category": "smart-wallets",
+          "id": "crossmint"
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "android-keystore",
+      "name": "Android Keystore / KeyMint",
+      "url": "https://developer.android.com/privacy-and-security/keystore",
+      "kind": "Mobile OS keystore (TEE)",
+      "layers": {
+        "keys": {
+          "level": "live",
+          "text": "Android's SDK reference lists KEY_ALGORITHM_ML_DSA, KEY_ALGORITHM_ML_DSA_65 and KEY_ALGORITHM_ML_DSA_87 as Android Keystore key types added in API level 37, which is Android 17; an application generates them through the standard KeyPairGenerator API [[SE-0027]] [[SE-0029]]. Google says the implementation runs inside the device's trusted execution environment, so an application signs \"entirely within the device's secure hardware\" [[SE-0026]]. No real use of this path was found (searched 2026-12-22).",
+          "short": "Android 17 (API level 37) adds ML-DSA-65 and ML-DSA-87 keys to Android Keystore, implemented in the device's TEE.",
+          "refs": [
+            "SE-0027",
+            "SE-0029",
+            "SE-0026"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Not applicable: no source on this page shows chain support for this product.",
+          "refs": []
+        },
+        "transport": {
+          "level": "na",
+          "text": "Not applicable: a keystore served by an on-device hardware abstraction layer that hands operations to a trusted application, with no network connection of its own [[SE-0028]].",
+          "refs": [
+            "SE-0028"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65, ML-DSA-87",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "SE-0027",
+            "SE-0026"
+          ]
+        }
+      ],
+      "params": "Android Keystore: ML-DSA-65 and ML-DSA-87, from API level 37; the reference's key-algorithm list names no key-encapsulation algorithm.",
+      "milestone": {
+        "text": "No date: post-quantum key encapsulation in KeyMint, Key Attestation and Remote Key Provisioning are next on Google's roadmap [[SE-0026]]",
+        "refs": [
+          "SE-0026"
+        ]
+      },
+      "details": [
+        {
+          "text": "Google says Android 17 also puts {{ml-dsa}} into Android Verified Boot, and begins moving remote attestation to post-quantum algorithms by updating KeyMint's certificate chains [[SE-0026]].",
+          "refs": [
+            "SE-0026"
+          ]
+        },
+        {
+          "text": "Keys held in StrongBox are a separate case. Android documents StrongBox as an implementation in an embedded secure element or integrated Secure Enclave rather than the trusted execution environment, and the algorithms it lists for StrongBox are RSA 2048, AES 128 and 256, ECDSA and ECDH P-256, HMAC-SHA256 and Triple DES, with no post-quantum algorithm among them (checked 2026-12-22) [[SE-0028]].",
+          "refs": [
+            "SE-0028"
+          ]
+        },
+        {
+          "text": "Google Play is to generate {{ml-dsa}} application-signing keys during the Android 17 release cycle, for new applications and for existing ones that opt in; those keys sit in Google Cloud KMS and not on the device [[SE-0026]].",
+          "refs": [
+            "SE-0026"
+          ]
+        },
+        {
+          "text": "Named on this site by Crossmint: its documentation gives Android 17 or later, where the hardware Keystore supports {{ml-dsa}}, as one of the device paths that gets an ML-DSA wallet signer [[SA-0018]].",
+          "refs": [
+            "SA-0018"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "smart-wallets",
+          "id": "crossmint"
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "azure-confidential-computing",
