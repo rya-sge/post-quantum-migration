@@ -313,6 +313,280 @@
       "as_of": "2026-12-12"
     },
     {
+      "id": "zodl",
+      "name": "Zodl (Zcash)",
+      "url": "https://github.com/zodl-inc/zodl-android",
+      "kind": "mobile Zcash wallet, formerly Zashi",
+      "layers": {
+        "status": {
+          "level": "production",
+          "text": "Zodl 3.23.0, published on 18 Dec 2026 and installable by anyone from the store listing, supports NU8's post-quantum transparent addresses, secured by the hash-based Bonsai scheme [[SW-0044]] [[SW-0045]]. Under More → Post Quantum the user chooses which funds to move from each pool [[SW-0044]]. The migration needs NU8 active, which it has been since 17 Dec 2026, and works for the Zodl account only, not Keystone, Ledger or view-only ones [[SW-0045]] [[CH-0914]].",
+          "short": "18 Dec 2026: Zodl 3.23.0 ships NU8 post-quantum transparent addresses; the user picks which funds to move.",
+          "refs": [
+            "SW-0044",
+            "SW-0045",
+            "CH-0914"
+          ]
+        }
+      },
+      "schemes": [
+        "hash-based-other"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "hash-based-other",
+          "params": "Bonsai, the hash-based signature scheme of Zcash's post-quantum transparent addresses (ZIP 280)",
+          "purpose": "transaction signing",
+          "status": "production",
+          "refs": [
+            "SW-0045",
+            "CH-0164"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "18 Dec 2026: 3.23.0 released with post-quantum transparent addresses [[SW-0044]] [[SW-0045]]",
+        "date": "2026-12-18",
+        "refs": [
+          "SW-0044",
+          "SW-0045"
+        ]
+      },
+      "details": [
+        {
+          "text": "Post-quantum transparent funds are public, so the move trades shielding for quantum resistance: the store listing says \"PQ transparent funds are public, and Zodl warns before a payment uses them\" [[SW-0044]].",
+          "refs": [
+            "SW-0044"
+          ]
+        },
+        {
+          "text": "Chain context: NU8 activated on Zcash mainnet on 17 Dec 2026, which is the gate this migration waits on [[CH-0914]].",
+          "refs": [
+            "CH-0914"
+          ]
+        },
+        {
+          "text": "The same release adds post-quantum encryption to the wallet's \"Private connection\", which is transport and not transaction signing [[SW-0044]].",
+          "refs": [
+            "SW-0044"
+          ]
+        },
+        {
+          "text": "The wallet was renamed from Zashi: Google Play gives the developer as Zcash Open Development Lab, and neither store listing states the rename [[SW-0044]].",
+          "refs": [
+            "SW-0044"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "meteor",
+      "name": "Meteor Wallet (NEAR)",
+      "url": "https://meteorwallet.app",
+      "kind": "web, browser extension and mobile wallet (NEAR)",
+      "layers": {
+        "status": {
+          "level": "production",
+          "text": "Optional {{ml-dsa|ML-DSA-65}} full-access keys, in the web wallet, the Chrome extension and both mobile apps, which anyone can add, make primary or revoke [[CH-0869]]. NEAR turned ML-DSA-65 on at mainnet on 20 July 2026, and named Meteor the first NEAR wallet to support it on 28 July 2026 [[CH-0869]]. Meteor says an account is \"not fully\" quantum-safe until the old ed25519 key is revoked, because \"any full access key can control the account\" [[CH-0869]].",
+          "short": "ML-DSA-65 full-access keys on NEAR since July 2026; the account stays exposed until the old key is revoked.",
+          "refs": [
+            "CH-0869"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519",
+        "ml-dsa"
+      ],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65 full-access keys, each with its own 24-word phrase",
+          "purpose": "transaction signing",
+          "status": "production",
+          "refs": [
+            "CH-0869"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "28 July 2026: NEAR named Meteor the first NEAR wallet to support ML-DSA-65 keys [[CH-0869]]",
+        "date": "2026-07-28",
+        "refs": [
+          "CH-0869"
+        ]
+      },
+      "details": [
+        {
+          "text": "Each post-quantum key has its own 24-word phrase, and Meteor says the keys \"are public on-chain, so you can check the new key in any NEAR explorer\" [[CH-0869]].",
+          "refs": [
+            "CH-0869"
+          ]
+        },
+        {
+          "text": "Bridging is the limit: Meteor says NEAR Intents, which powers cross-chain bridging, \"does not accept post-quantum signatures yet\", so it cannot be used while the post-quantum key is primary [[CH-0869]].",
+          "refs": [
+            "CH-0869"
+          ]
+        },
+        {
+          "text": "Chain context: NEAR stores an ML-DSA-65 access key on-chain by its hash, so an account's key list shows it as an ml-dsa-65-hash: key; the standard was merged on 21 July 2026 and the command-line and SDK support documented on 7 July 2026 [[SW-0047]] [[SW-0048]].",
+          "refs": [
+            "SW-0047",
+            "SW-0048"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "near-mobile",
+      "name": "NEAR Mobile",
+      "url": "https://www.nearmobile.app",
+      "kind": "mobile wallet (NEAR)",
+      "layers": {
+        "status": {
+          "level": "production",
+          "text": "Post-quantum vault accounts, which sign with {{ml-dsa|ML-DSA-65}} on NEAR mainnet, arrived in NEAR Mobile 4.1 on 9 Nov 2026; 4.2 has been the current release since 11 Dec 2026 [[SW-0046]]. An existing account cannot become one: \"existing accounts can't be converted into vaults. To protect funds you already hold, create a vault and move them into it\" [[SW-0046]]. A vault does send, receive, stake and apps that support post-quantum keys, and \"the rest of NEAR Mobile's features stay with your main account for now\" [[SW-0046]].",
+          "short": "Post-quantum ML-DSA-65 vaults since 4.1, 9 Nov 2026; funds have to be moved in, not converted.",
+          "refs": [
+            "SW-0046"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ml-dsa"
+      ],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65, in a separate vault account rather than the main account",
+          "purpose": "transaction signing",
+          "status": "production",
+          "refs": [
+            "SW-0046"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "9 Nov 2026: post-quantum vaults shipped in NEAR Mobile 4.1 [[SW-0046]]",
+        "date": "2026-11-09",
+        "refs": [
+          "SW-0046"
+        ]
+      },
+      "details": [
+        {
+          "text": "Chain context: ML-DSA-65 access keys are live on NEAR mainnet as an opt-in and are stored on-chain by their hash [[SW-0047]] [[SW-0048]].",
+          "refs": [
+            "SW-0047",
+            "SW-0048"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "gram-wallet",
+      "name": "Gram Wallet (TON)",
+      "kind": "standalone TON wallet",
+      "layers": {
+        "status": {
+          "level": "live",
+          "text": "TON states that Gram Wallet \"now supports post-quantum key generation and registration\" under TEP-911, which has a wallet derive {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} reserve keys from its existing mnemonic and record their public-key hashes on-chain [[CH-0990]] [[CH-0989]]. The commitment signs nothing: the standard \"does not define such a protocol, guarantee recovery, or prescribe the signature schemes\" a future recovery would use [[CH-0989]]. Gram Wallet publishes nothing of its own that could be reached on 21 Dec 2026, so the row rests on TON's statement and cites no release of the wallet's own [[CH-0990]].",
+          "short": "TON says Gram Wallet registers ML-DSA-44 and SLH-DSA-SHA2-192s backup keys; the commitment signs nothing.",
+          "refs": [
+            "CH-0990",
+            "CH-0989"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519"
+      ],
+      "milestone": {
+        "text": "16 Dec 2026: TON names Gram Wallet as supporting post-quantum backup keys [[CH-0990]]",
+        "date": "2026-12-16",
+        "refs": [
+          "CH-0990"
+        ]
+      },
+      "details": [
+        {
+          "text": "Chain context: TEP-911 has been active on TON since 16 Dec 2026, and a spend is still signed with Ed25519 [[CH-0990]] [[CH-0989]].",
+          "refs": [
+            "CH-0990",
+            "CH-0989"
+          ]
+        },
+        {
+          "text": "Two TON facts bear on any TON wallet: Telegram Wallets \"could be recovered through their association with Telegram accounts, even without prior registration\", and a wallet that has never sent a transaction does not expose its public key at all [[CH-0990]].",
+          "refs": [
+            "CH-0990"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "my-wallet",
+      "name": "My Wallet (TON)",
+      "url": "https://mywallet.io",
+      "kind": "mobile and browser TON wallet",
+      "layers": {
+        "status": {
+          "level": "partly-live",
+          "text": "Version 26.12.2, announced on 15 Dec 2026, registers post-quantum backup keys, which the wallet names {{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}} with FIPS 204 and FIPS 205 linked and no parameter set of its own [[SW-0049]]. One part stays classical: \"transfers are confirmed with the regular signature, and the record matters only in an emergency\" [[SW-0049]]. The feature \"exists only in wallets created from a secret phrase: Ledger wallets, view-only wallets and wallets added by private key do not have it\" [[SW-0049]].",
+          "short": "15 Dec 2026, version 26.12.2: post-quantum backup keys; transfers are still confirmed with the regular signature.",
+          "refs": [
+            "SW-0049"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519"
+      ],
+      "milestone": {
+        "text": "15 Dec 2026: version 26.12.2 registers post-quantum backup keys [[SW-0049]]",
+        "date": "2026-12-15",
+        "refs": [
+          "SW-0049"
+        ]
+      },
+      "details": [
+        {
+          "text": "The parameter sets come from TON and not from the wallet: TEP-911 names ML-DSA-44 and SLH-DSA-SHA2-192s, while the wallet's own post names neither them nor any TON standard number [[CH-0989]] [[SW-0049]].",
+          "refs": [
+            "CH-0989",
+            "SW-0049"
+          ]
+        },
+        {
+          "text": "Chain context: TEP-911 has been active on TON since 16 Dec 2026, and a spend is still signed with Ed25519 [[CH-0990]].",
+          "refs": [
+            "CH-0990"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
       "id": "slush",
       "name": "Slush (Sui)",
       "url": "https://slush.app",
@@ -617,9 +891,14 @@
   ],
   "gaps": [
     {
-      "text": "Of the thirteen wallets listed, only Pera ships post-quantum accounts to users today [[SW-0009]].",
+      "text": "Six of the eighteen wallets listed ship a post-quantum feature anyone can use, and four of the six can sign with a post-quantum key: Pera's Falcon-1024 accounts, Zodl's NU8 transparent addresses, Meteor's ML-DSA-65 keys and NEAR Mobile's vaults [[SW-0009]] [[SW-0044]] [[CH-0869]] [[SW-0046]]. Gram Wallet and My Wallet register TEP-911 backup keys that sign nothing today [[CH-0990]] [[CH-0989]].",
       "refs": [
-        "SW-0009"
+        "SW-0009",
+        "SW-0044",
+        "CH-0869",
+        "SW-0046",
+        "CH-0990",
+        "CH-0989"
       ]
     },
     {

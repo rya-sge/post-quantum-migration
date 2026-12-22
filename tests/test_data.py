@@ -27,7 +27,7 @@ EXPECTED_ENTRY_COUNTS = {
     "hardware-wallets": 16,
     "stablecoins": 7,
     "wrapped-assets": 5,  # D56
-    "software-wallets": 13,
+    "software-wallets": 18,  # + Zodl, Meteor, NEAR Mobile, Gram Wallet, My Wallet: the wallets that ship a post-quantum feature today
     "custody": 20,  # second review (2026-12-13): vendor rows from their own sources; coverage plan: 4 vendors (D3)
     "mpc-wallets": 10,  # coverage plan: Utila, Cordial Systems (D3); Turnkey (pq-provider-split-paths#D11)
     "hsm-kms": 14,  # second review (2026-12-13), less HashiCorp Vault (not an HSM, the person, 2026-12-13)
