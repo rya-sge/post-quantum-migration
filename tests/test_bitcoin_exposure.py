@@ -302,6 +302,27 @@ class ThePageTest(unittest.TestCase):
         counted = {row["address"] for row in self.data["addresses"]}
         self.assertEqual(counted & {row["address"] for row in left}, set())
 
+    def test_the_early_p2pk_note_sits_with_the_type_breakdown(self):
+        """The by-type table has no P2PK row and cannot have one, because such an output carries no address. The
+        page says so where the five types are in front of the reader, not in the method."""
+        self.assertIn("The largest exposed holdings of all are not on this list", self.words)
+        self.assertIn("the key has been readable all along", self.words)
+        # Anchored on visible text: the by-type table's caption is an aria-label, which a reader never sees and
+        # `words_of` strips, so the paragraph that introduces the table stands in for it.
+        # Anchored on prose that appears once: the by-type table's caption is an aria-label, which a reader never
+        # sees and `words_of` strips, and a section heading also appears in the "On this page" list at the top.
+        note = self.words.index("The largest exposed holdings of all")
+        self.assertGreater(note, self.words.index("Script addresses carry the most of it"))
+        self.assertLess(note, self.words.index("The Spends column is how many outputs"))
+        self.assertIn('id="figures"', self.page[:self.page.index("The largest exposed holdings of all")])
+
+    def test_the_page_never_names_the_holder_of_the_early_coins(self):
+        """The maintainer asked whether those rows could be marked with a possible owner and the answer was no:
+        the attribution rests on a mining pattern, not on proof, and this site names no private individual
+        (D258). The note describes the coins by what makes them reachable instead, so nothing here needs a name."""
+        for name in ("Nakamoto", "Patoshi"):
+            self.assertNotIn(name, self.page, f"the page names {name}")
+
     def test_the_never_spent_addresses_are_stored_but_not_printed(self):
         """The reason they are stored is that the build can then hold `not_exposed_btc` to real rows. Printing a
         table of addresses that have published no key is a different decision, and this page has not taken it."""

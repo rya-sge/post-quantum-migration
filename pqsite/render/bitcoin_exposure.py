@@ -244,6 +244,16 @@ def _figures(data: dict) -> str:
         "first spend, not one, so a single spend by a large custodial wallet exposes a whole key set.</p>\n"
         + _table((("type", "Type"), ("addresses", "Exposed addresses"), ("btc", "BTC")), type_rows,
                  "exposure-by-type", "Exposed bitcoin by output type")
+        # The table above has no P2PK row, and cannot have one: a pay-to-public-key output carries no address, so
+        # it reaches no address-derived list by construction. The reader meets that absence here, where the five
+        # types are in front of them, rather than discovering it in the method. The note describes the coins by
+        # what makes them reachable and attributes them to nobody: the holding is a fact about a script format,
+        # and an owner would be a claim about a person this project cannot support (D258).
+        + "\n<p>The largest exposed holdings of all are not on this list. Mining rewards from 2009 and 2010 were "
+        "paid to pay-to-public-key outputs, which have no address &mdash; so none of the hundred largest is one "
+        "&mdash; and which carry the key in the output script, exposed from the day they were mined. Moving "
+        "those coins to a fresh address today would publish nothing new, because the key has been readable all "
+        "along.</p>"
         + "\n</section>"
     )
 
