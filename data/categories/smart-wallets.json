@@ -7,11 +7,11 @@
     "A smart-contract wallet is an account whose rules live in a contract, so its post-quantum path differs from an ordinary wallet's.",
     "The contract decides which signatures it accepts: through a module, a signer contract ([[std:erc-1271]]) or an [[std:erc-4337]] account, it can verify a post-quantum signature on-chain before the chain itself adds one [[SA-0001]] [[SA-0003]].",
     "Ordinary accounts can move to such contracts without changing address: OP Stack chains plan to have accounts delegate, through [[std:eip-7702]], to smart accounts that verify post-quantum signatures instead of {{ecdsa}} [[SA-0002]].",
-    "The cost is gas, and it depends on the scheme: without a {{precompile}}, verifying one lattice signature in the EVM takes millions of gas, 1.7M to 8.4M for the schemes the Kohaku account measured [[SA-0004]].",
+    "The cost is gas, and it depends on the scheme: without a {{precompile}}, a hybrid classical-plus-post-quantum verification in the EVM takes millions of gas, 1.7M to 8.4M for the four schemes the Kohaku account measured, each figure an {{ecdsa|ECDSA}} verification plus a post-quantum one [[SA-0004]].",
     "Hash-based verification is cheaper: Safe measured a transaction verifying one leanSPHINCS signature at about 250k gas, including about 5.6 KB of calldata [[SA-0014]]. That was the earlier parameter set; the vendored verifier now checks a 6,772-byte signature at 20-byte hash values, so the calldata is larger and Safe has published no figure for it [[SA-0021]].",
     "The chain still matters: a bundler or relayer that submits the transaction signs it classically, and the chain's {{consensus|consensus}} stays classical until the chain itself migrates."
   ],
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-22",
   "layers": [
     "status"
   ],
@@ -336,9 +336,12 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published for the Coinbase Smart Wallet or Base Account; Base's post-quantum roadmap covers signature support and account migration on the chain and names no wallet (searched 2026-12-11)",
+          "text": "No post-quantum plan published for the Coinbase Smart Wallet or Base Account; Base's post-quantum roadmap covers signature support and account migration on the chain and names no wallet [[SA-0011]]. The contracts repository has not moved since 17 Jul 2026, its latest release is v1.1.0 of 14 Jul 2025, and no pull request or issue there names a post-quantum scheme [[SA-0023]] (searched 2026-12-22)",
           "short": "No post-quantum plan for the Coinbase Smart Wallet or Base Account; Base's chain roadmap names no wallet.",
-          "refs": []
+          "refs": [
+            "SA-0011",
+            "SA-0023"
+          ]
         }
       },
       "schemes": [],
@@ -364,6 +367,13 @@
           ]
         },
         {
+          "text": "Who can replace the logic: any owner. `CoinbaseSmartWallet` inherits `UUPSUpgradeable`, and `_authorizeUpgrade` is `onlyOwner`, so an owner calling `upgradeToAndCall` replaces the implementation, with no delay [[SA-0022]]. Today every owner type is classical, a secp256k1 address or a P-256 passkey [[SA-0010]], so a post-quantum signer added by a later version would sit behind a classical upgrade key until the owner set itself changes.",
+          "refs": [
+            "SA-0022",
+            "SA-0010"
+          ]
+        },
+        {
           "text": "Chain context: Base targets Q1 2027 for post-quantum signature support and account migration, and says it will work with wallet providers on testnet validation [[SA-0011]].",
           "refs": [
             "SA-0011"
@@ -376,7 +386,7 @@
           "id": "coinbase-wallet"
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-22"
     }
   ],
   "gaps": [

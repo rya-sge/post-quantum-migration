@@ -187,5 +187,23 @@
     "accessed": "2026-12-22",
     "url": "https://github.com/safe-fndn/safe-smart-account/blob/28e8f927/vendor/lean-sphincs/src/LeanSphincs.sol",
     "kind": "code"
+  },
+  {
+    "id": "SA-0022",
+    "title": "CoinbaseSmartWallet.sol at a4e83fd: \"contract CoinbaseSmartWallet is ERC1271, IAccount, MultiOwnable, UUPSUpgradeable, Receiver\" (line 22) and \"function _authorizeUpgrade(address) internal view virtual override(UUPSUpgradeable) onlyOwner {}\" (line 352)",
+    "publisher": "Coinbase (GitHub)",
+    "date": "2026-07-17",
+    "url": "https://github.com/coinbase/smart-wallet/blob/a4e83fd36c47b64cb4e21e1fa6bb9b04181a66da/src/CoinbaseSmartWallet.sol#L22-L352",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "SA-0023",
+    "title": "coinbase/smart-wallet repository state read through GitHub's API: the default branch's head is still a4e83fd3 of 17 Jul 2026, the latest release and tag is v1.1.0 of 14 Jul 2025, and none of the 100 most recent pull requests or issues names a post-quantum scheme",
+    "publisher": "Coinbase (GitHub)",
+    "date": "",
+    "url": "https://github.com/coinbase/smart-wallet",
+    "kind": "code",
+    "accessed": "2026-12-22"
   }
 ]

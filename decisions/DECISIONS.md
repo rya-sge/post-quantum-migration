@@ -215,6 +215,7 @@ Each entry says who decided:
   - [D258 — Bitcoin's exposed public keys are a page with its own data file, not a category, and no row names an owner (2026-12-19)](#d258--bitcoins-exposed-public-keys-are-a-page-with-its-own-data-file-not-a-category-and-no-row-names-an-owner-2026-12-19)
   - [D280 — Old keys are labelled with ten unranked answers, not a graded level (2026-12-21)](#d280--old-keys-are-labelled-with-ten-unranked-answers-not-a-graded-level-2026-12-21)
   - [D281 — Every row with a published path answers the old-keys question (2026-12-21)](#d281--every-row-with-a-published-path-answers-the-old-keys-question-2026-12-21)
+  - [D310 — Who can upgrade a smart account is prose in its row, not a column or a layer (2026-12-22)](#d310--who-can-upgrade-a-smart-account-is-prose-in-its-row-not-a-column-or-a-layer-2026-12-22)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -2758,6 +2759,27 @@ level.
 
 **Decided by:** a seat's finding after its own survey's scope proved too narrow,
 accepted as a default.
+
+
+### D310 — Who can upgrade a smart account is prose in its row, not a column or a layer (2026-12-22)
+
+**Decision:** on Smart-contract wallets, the upgrade or admin key of each account is written in that
+row's `details`, with one gaps bullet for the pattern. It is not a new column, and not a second status
+layer.
+
+**Why:** a post-quantum signer behind a classical upgrade key is only partly post-quantum, and the page
+can show it from primary sources on several rows today. But every level in the legend means
+*post-quantum readiness*, and "who can upgrade this" is a different axis: as a layer it would enter the
+level summary and the overview bars, where "Rows per level — Upgrade key" reads as nonsense. Prose costs
+no new vocabulary and sits beside the signature facts the reader is already reading.
+
+**Alternatives considered:** a second status layer, which the renderer does allow (`bitcoin-layers`
+declares two) and which would cost about six cells and one label line, rejected for the reason above; an
+extra column, which is blocked by code — `EXTRA_COLUMN_HEADINGS` holds exactly `country` and
+`customer-action`, asserted against `EXTRA_COLUMNS` in `pqsite/render/category.py`.
+
+**Decided by:** an assistant's recommendation in an assessment of the page review, applied by a seat. The
+review had asked for a column.
 
 
 ## Design, accessibility and theme
