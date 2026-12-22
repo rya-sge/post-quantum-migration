@@ -79,6 +79,18 @@
           ]
         },
         {
+          "text": "The migration issue #12284 sketches for an existing BFT chain: a genesis update setting a transition at a future timestamp, nodes restarted one by one, elliptic-curve block seals before that timestamp and post-quantum seals after. It also asks that existing chain data stay importable and that users be protected from importing chain data built with elliptic-curve seals, since \"historic blocks sealed with EC-based signatures will no longer be trustable\" [[PL-0012]]",
+          "refs": [
+            "PL-0012"
+          ]
+        },
+        {
+          "text": "The same issue puts transaction signing schemes out of scope, because Besu follows public Ethereum there, and calls Ethereum's own account work ([[std:eip-8141]] and EIP-7851) \"a necessary pre-requisite to enterprise chains being made PQ-safe\" [[PL-0012]]",
+          "refs": [
+            "PL-0012"
+          ]
+        },
+        {
           "text": "QBFT is \"the recommended enterprise-grade consensus protocol for private networks\"; a validator's node key can be kept in a hardware security module through a plugin [[PL-0003]], and which modules offer post-quantum signing is on the HSMs & cloud KMS page",
           "refs": [
             "PL-0003"
