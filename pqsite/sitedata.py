@@ -460,6 +460,7 @@ class BitcoinPrice:
     source: str
     price_usd: float
     fetched_at: str  # the instant it was read, to the minute; a date alone does not date a price
+    where: str = ""  # the file it was read from, so a problem can name it
 
 
 @dataclass
@@ -506,6 +507,7 @@ class Site:
         problems += _check_quantum(self)
         problems += _check_node_upgrades(self)
         problems += _check_bitcoin_exposure(self)
+        problems += _check_bitcoin_price(self)
         problems += _check_assumptions(self)
         problems += _check_signature_sizes(self)
         problems += _check_kem_sizes(self)
@@ -690,7 +692,7 @@ def _load_bitcoin_price(price_file: Path) -> tuple[BitcoinPrice | None, list[Pro
         return None, [error(where, f"price_usd must be above zero, not {price!r}")]
     if not fetched_at:
         return None, [error(where, "fetched_at is empty; a dollar figure has to carry the instant it was priced")]
-    return BitcoinPrice(str(source), price, fetched_at), []
+    return BitcoinPrice(str(source), price, fetched_at, where), []
 
 
 def _load_categories(reader: _JsonReader) -> dict[str, dict]:
@@ -1659,6 +1661,43 @@ def _check_standards(site: Site) -> list[Problem]:
 
 STANDARDS_TIMELINE_STATES = ("done", "planned")
 STD_REF_PREFIX = "std:"
+
+
+# How old a stored bitcoin price may be before the build says so. A week: short enough to catch a figure nobody
+# refreshed, long enough not to cry wolf on ordinary week-to-week work (the maintainer's choice, over a month).
+PRICE_STALE_DAYS = 7
+
+
+def _check_bitcoin_price(site: Site, today: date | None = None) -> list[Problem]:
+    """A stored price older than a week earns a warning, and still renders.
+
+    The price is the one figure on the site that goes wrong while nothing changes: the balances are pinned to a
+    block and stay true, but a rebuild three weeks from now would republish a three-week-old price as though it
+    were current, because the figure only moves when somebody re-runs the keyed call. The page dates it, which
+    relies on a reader looking; this tells whoever rebuilds.
+
+    A **warning, never an error, and the column is never dropped**: a stale figure that still renders and
+    announces itself is better than a page that silently loses a column, which is the variant the maintainer
+    rejected. The warning carries the age in days, because "stale" sends someone looking and "read 23 days ago"
+    tells them what to do.
+    """
+    price = site.bitcoin_price
+    if price is None:
+        return []
+    where = price.where or "the bitcoin price file"
+    day = price.fetched_at[:10]
+    try:
+        read_on = date.fromisoformat(day)
+    except ValueError:
+        # Nothing to age it against. Silence here is the failure this check exists to prevent, so it is said.
+        return [warning(where, f"fetched_at {price.fetched_at!r} does not start with a date, so the build cannot "
+                               f"tell how old this price is")]
+    age = (today or date.today()) - read_on
+    if age.days <= PRICE_STALE_DAYS:
+        return []
+    return [warning(where, f"the bitcoin price was read {age.days} days ago ({price.fetched_at}), over the "
+                           f"{PRICE_STALE_DAYS}-day limit; the dollar column on bitcoin-exposure.html still shows "
+                           f"it. Refresh it with a keyed {price.source} call, which rewrites this file")]
 
 
 def _check_standards_timeline(site: Site, today: date | None = None) -> list[Problem]:

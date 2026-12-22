@@ -26,6 +26,7 @@ import json
 import re
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 from pqsite import sitedata
@@ -458,6 +459,61 @@ class DollarColumnTest(unittest.TestCase):
         _, site = self.page_with(self.PRICE)
         self.assertEqual(site.bitcoin_exposure["supply_as_of"], "2026-12-18")
         self.assertLess(site.bitcoin_exposure["supply_as_of"], site.bitcoin_exposure["as_of"])
+
+    def site_priced(self, fetched_at: str) -> sitedata.Site:
+        """A site carrying one price, built without touching the live cache file, so these tests do not depend on
+        when they run or on whether anyone has refreshed the price today."""
+        site = sitedata.Site(categories={}, refs={}, terms={}, algorithms={}, timeline=[], guidance=[],
+                             gaps=[], lessons=[], snapshot="")
+        site.bitcoin_price = sitedata.BitcoinPrice("CoinMarketCap", 45_517.93, fetched_at, "/fixture/price.json")
+        return site
+
+    def test_a_price_within_the_week_says_nothing_and_one_past_it_warns(self):
+        """Both sides of the boundary: a 6-day-old price warning would be as wrong as a 30-day-old one staying
+        silent, and only the pair of them pins the limit where the maintainer put it."""
+        read_on = date(2026, 12, 1)
+        self.assertEqual(sitedata.PRICE_STALE_DAYS, 7)
+        for age in (0, 1, 6, 7):
+            with self.subTest(age=age):
+                problems = sitedata._check_bitcoin_price(self.site_priced("2026-12-01T15:45Z"),
+                                                         today=read_on + timedelta(days=age))
+                self.assertEqual(problems, [], f"a price read {age} days ago is not stale")
+        for age in (8, 23, 400):
+            with self.subTest(age=age):
+                problems = sitedata._check_bitcoin_price(self.site_priced("2026-12-01T15:45Z"),
+                                                         today=read_on + timedelta(days=age))
+                self.assertEqual(len(problems), 1)
+                self.assertEqual(problems[0].severity, "warning", "a stale price is never an error")
+                # The age itself, so the reader knows what to do rather than going looking for what "stale" means.
+                self.assertIn(f"read {age} days ago", problems[0].message)
+                self.assertIn("2026-12-01T15:45Z", problems[0].message)
+                self.assertIn("CoinMarketCap", problems[0].message, "say where the figure comes from")
+
+    def test_a_stale_price_still_renders_its_column(self):
+        """The maintainer rejected the disappearing variant: a stale figure that announces itself beats a page
+        that silently loses a column. The warning is the whole of the consequence."""
+        page_html, _ = self.page_with({**self.PRICE, "fetched_at": "2020-01-01T00:00Z"})
+        self.assertIn("Value (USD)", page_html)
+        self.assertIn("Data provided by CoinMarketCap.com", page_html)
+        self.assertIn("1 January 2020 at 00:00 UTC", words_of(page_html))
+
+    def test_a_price_with_no_readable_date_is_not_passed_over_in_silence(self):
+        """Skipping it quietly is the exact failure this check exists to prevent."""
+        problems = sitedata._check_bitcoin_price(self.site_priced("who knows"), today=date(2026, 12, 22))
+        self.assertEqual(len(problems), 1)
+        self.assertEqual(problems[0].severity, "warning")
+        self.assertIn("cannot tell how old this price is", problems[0].message)
+
+    def test_no_price_file_means_nothing_to_warn_about(self):
+        site = self.site_priced("2020-01-01T00:00Z")
+        site.bitcoin_price = None
+        self.assertEqual(sitedata._check_bitcoin_price(site, today=date(2026, 12, 22)), [])
+
+    def test_the_staleness_check_runs_in_the_build(self):
+        """Wired into `validate`, so it reaches the build's own warning list rather than only these tests."""
+        site = self.site_priced("2020-01-01T00:00Z")
+        stale = [p for p in site.validate() if "the bitcoin price was read" in p.message]
+        self.assertEqual(len(stale), 1, "validate() does not reach the price staleness check")
 
     def test_a_malformed_price_file_is_an_error_rather_than_a_wrong_number(self):
         for broken in ({"source": "CoinMarketCap"}, {"source": "C", "price_usd": 0, "fetched_at": "x"},
