@@ -4858,5 +4858,14 @@
     "url": "https://sv-cal.canton.foundation/",
     "kind": "official",
     "accessed": "2026-12-22"
+  },
+  {
+    "id": "CH-1057",
+    "title": "cosmos/kms status table and configuration reference: \"ML-DSA-65 consensus signing (file backend, post-quantum) — Supported\", while the awskms and pkcs11 key backends are listed as Ed25519 and the algorithm field \"Defaults to ed25519 (the only supported value today)\"",
+    "publisher": "cosmos/kms",
+    "date": "",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/cosmos/kms/tree/22218da",
+    "kind": "code"
   }
 ]

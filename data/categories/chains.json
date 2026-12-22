@@ -1803,9 +1803,10 @@
           ]
         },
         {
-          "text": "Key-management tooling: the new cosmos/kms remote signer supports ML-DSA signing with AWS KMS and PKCS#11 {{hsm}} backends [[CH-0029]]",
+          "text": "Key-management tooling: the Cosmos SDK v0.55 notes say the new cosmos/kms remote signer supports {{ml-dsa|ML-DSA}} signing with AWS KMS and PKCS#11 {{hsm}} backends [[CH-0029]]. The repository itself says otherwise: ML-DSA-65 consensus signing is on the file backend, while the awskms and pkcs11 backends are listed as {{eddsa|Ed25519}} and the algorithm field defaults to ed25519, \"the only supported value today\" [[CH-1057]].",
           "refs": [
-            "CH-0029"
+            "CH-0029",
+            "CH-1057"
           ]
         },
         {
@@ -1825,7 +1826,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "legacy_keys": {
         "label": "Separate account",
         "text": "The Cosmos SDK docs state today's path: “a user creates a new ML-DSA account and moves funds into it; there is no in-place migration” [[CH-0033]]. Rekeying of existing accounts arrives with the Q1 2027 release, and what a rekeyed account's old key can still do is not said [[CH-1023]]",
