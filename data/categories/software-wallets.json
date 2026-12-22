@@ -341,7 +341,9 @@
       "schemes": [
         "hash-based-other"
       ],
-      "today": [],
+      "today": [
+        "hash-based-other"
+      ],
       "uses": [
         {
           "scheme": "hash-based-other",
@@ -617,7 +619,9 @@
       "schemes": [
         "ml-dsa"
       ],
-      "today": [],
+      "today": [
+        "ml-dsa"
+      ],
       "uses": [
         {
           "scheme": "ml-dsa",
