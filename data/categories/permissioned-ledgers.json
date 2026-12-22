@@ -5,7 +5,8 @@
   "intro": [
     "This page lists permissioned ledgers, where approved operators order and confirm transactions. In Besu's QBFT protocol, \"approved accounts, known as validators, validate transactions and blocks\" [[PL-0003]].",
     "As on the Blockchains page, each row has two layers: the keys parties sign transactions with, and the keys of the nodes that order or confirm them. Each row rests on the project's own documentation, code and posts.",
-    "Not yet assessed, for further analysis later: Hyperledger Fabric, a permissioned distributed ledger platform [[PL-0010]], and GoQuorum, which Consensys says is no longer actively maintained; its repository was archived on 5 June 2026 [[PL-0011]]."
+    "Not yet assessed, for further analysis later: Hyperledger Fabric, a permissioned distributed ledger platform [[PL-0010]], and GoQuorum, which Consensys says is no longer actively maintained; its repository was archived on 5 June 2026 [[PL-0011]].",
+    "What Fabric's own code says meanwhile: its membership allow-list admits {{ecdsa|ECDSA}} certificates, and Ed25519 ones only where the channel's MSP is at version 3, so a post-quantum membership identity cannot be accepted today whatever the crypto library underneath supports (read at a commit, 2026-12-22) [[PL-0017]]. The work that would change this is an open, unmerged pull request on Fabric's own tracker, which adds ML-DSA identities behind a new channel capability [[PL-0014]] [[PL-0013]]."
   ],
   "legend_note": [
     "Two columns, as on the Blockchains page.",
@@ -78,7 +79,7 @@
           ]
         },
         {
-          "text": "QBFT is \"the recommended enterprise-grade consensus protocol for private networks\"; a validator's node key can be kept in a hardware security module through a plugin [[PL-0003]]",
+          "text": "QBFT is \"the recommended enterprise-grade consensus protocol for private networks\"; a validator's node key can be kept in a hardware security module through a plugin [[PL-0003]], and which modules offer post-quantum signing is on the HSMs & cloud KMS page",
           "refs": [
             "PL-0003"
           ]
@@ -96,7 +97,7 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Open-source Corda 4.15 supports four signature schemes, RSA, {{ecdsa|ECDSA}} on secp256k1 and on P-256, and Ed25519 (the default), plus composite keys built from them [[PL-0007]]; SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-0009]], was removed in April 2024, from Corda 4.12 on [[PL-0008]]. No post-quantum signing plan found (searched 2026-12-12)",
+          "text": "Open-source Corda 4.15 supports four signature schemes, RSA, {{ecdsa|ECDSA}} on secp256k1 and on P-256, and Ed25519 (the default), plus composite keys built from them [[PL-0007]]; SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-0009]], was removed in April 2024, from Corda 4.12 on [[PL-0008]]. No post-quantum signing plan found (searched 2026-12-22)",
           "short": "Corda 4.15 signs with RSA, ECDSA or Ed25519; experimental SPHINCS-256 removed from 4.12 on; no post-quantum plan.",
           "refs": [
             "PL-0007",
@@ -106,7 +107,7 @@
         },
         "consensus": {
           "level": "none",
-          "text": "Corda's Crypto object lists every signature scheme Corda supports: RSA, {{ecdsa|ECDSA}} on secp256k1 and P-256, Ed25519, and composite keys [[PL-0007]]; the post-quantum algorithms were removed in April 2024 [[PL-0008]]. No post-quantum plan for notary signatures found (searched 2026-12-12)",
+          "text": "Corda's Crypto object lists every signature scheme Corda supports: RSA, {{ecdsa|ECDSA}} on secp256k1 and P-256, Ed25519, and composite keys [[PL-0007]]; the post-quantum algorithms were removed in April 2024 [[PL-0008]]. No post-quantum plan for notary signatures found (searched 2026-12-22)",
           "short": "Corda supports RSA, ECDSA and Ed25519; post-quantum algorithms removed in April 2024; no post-quantum plan.",
           "refs": [
             "PL-0007",
@@ -135,7 +136,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-22"
     }
   ],
   "gaps": [
@@ -149,10 +150,34 @@
       ]
     },
     {
-      "text": "Corda removed SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-0009]], in April 2024 [[PL-0008]]; no post-quantum scheme has replaced it (searched 2026-12-12).",
+      "text": "Corda removed SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-0009]], in April 2024 [[PL-0008]]; no post-quantum scheme has replaced it (searched 2026-12-22).",
       "refs": [
         "PL-0009",
         "PL-0008"
+      ]
+    },
+    {
+      "text": "A platform's post-quantum timing is often set by its dependencies rather than by its own team, and it cuts both ways. Corda dropped SPHINCS-256 when it moved to the long-term-support Bouncy Castle, which did not support it [[PL-0008]]. Fabric is the opposite case: {{ml-dsa|ML-DSA}} is merged in its crypto library [[PL-0016]] and released in its certificate authority [[PL-0015]], and what is missing is the ledger itself [[PL-0013]].",
+      "refs": [
+        "PL-0008",
+        "PL-0016",
+        "PL-0015",
+        "PL-0013"
+      ]
+    },
+    {
+      "text": "A ledger whose client is no longer maintained gains no post-quantum signing at all: Consensys says GoQuorum is no longer actively maintained and archived its repository on 5 June 2026 [[PL-0011]], and no post-quantum work for it was found (searched 2026-12-22). A network still running it has to migrate its client before it can migrate its cryptography.",
+      "refs": [
+        "PL-0011"
+      ]
+    },
+    {
+      "text": "Fabric and Corda identities are X.509 certificates [[PL-0010]] [[PL-0007]], so moving either to post-quantum signing takes both post-quantum certificate authorities and a platform that accepts what they issue. Fabric now has the first half and not the second: Fabric CA v1.5.23 of 7 Dec 2026 \"adds support for ML-DSA (FIPS 204) keys and certificates\" [[PL-0015]], while the ledger's own identity path is still an open pull request [[PL-0013]].",
+      "refs": [
+        "PL-0010",
+        "PL-0007",
+        "PL-0015",
+        "PL-0013"
       ]
     }
   ],
@@ -162,10 +187,16 @@
       "refs": [
         "PL-0002"
       ]
+    },
+    {
+      "text": "On Fabric, check your Go toolchain version and whether your BCCSP is the software one or PKCS#11: the pull request that would add ML-DSA identities states that \"PKCS#11 never holds ML-DSA keys\", which \"stay in the software keystore\" [[PL-0013]].",
+      "refs": [
+        "PL-0013"
+      ]
     }
   ],
   "see_also": {
-    "text": "Canton's protocol also runs on private synchronizers; its row is on the Blockchains page (Canton Network).",
+    "text": "Canton's protocol also runs on private synchronizers; its row is on the Blockchains page (Canton Network). A synchronizer created with Canton 3.7.7 or later adds {{ml-dsa|ML-DSA-65}} to its supported schemes by default, so whether an existing private synchronizer has it depends on the Canton version it was created with and on whether a logical synchronizer upgrade has moved it [[CH-0821]].",
     "links": [
       {
         "category": "chains",
