@@ -91,12 +91,12 @@
   },
   {
     "id": "RP-0011",
-    "title": "Polygon zkEVM",
+    "title": "Polygon zkEVM | Mainnet Beta Sunset & Fund Claims: \"As of July 3, 2026, the Polygon zkEVM Mainnet Beta sequencer has been sunset\"; the Claims interface is retired on 31 Dec 2027",
     "publisher": "Polygon",
     "date": "",
-    "url": "https://polygon.technology/solutions/polygon-zkevm",
+    "url": "https://polygon.technology/polygon-zkevm",
     "kind": "official",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-22"
   },
   {
     "id": "RP-0012",
@@ -181,12 +181,12 @@
   },
   {
     "id": "RP-0021",
-    "title": "Security model",
+    "title": "Cryptographic Security Model (Version 3.1): the per-prover table \"Prover | Cryptographic Assumptions | Bits of Security | Quantum Safe?\", and \"The STARK to SNARK translator uses a Groth16 prover over the BN254 pairing-friendly curve\"",
     "publisher": "RISC Zero documentation",
     "date": "",
     "url": "https://dev.risczero.com/api/security-model",
     "kind": "official",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-22"
   },
   {
     "id": "RP-0022",
@@ -276,7 +276,7 @@
     "date": "",
     "url": "https://ethbeat.org/layer2s/summary",
     "kind": "third-party",
-    "accessed": "2026-12-11"
+    "accessed": "2026-12-22"
   },
   {
     "id": "RP-0032",
@@ -502,5 +502,59 @@
     "url": "https://consensys.com/blog/from-hypothetical-to-scheduled-why-pq-ai-has-to-come-first",
     "kind": "official",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "RP-0057",
+    "title": "Pessimistic Proof — Architecture Overview: \"Agglayer uses Succinct's SP1 Prover Network for faster, distributed proof generation\" and \"Verify the cryptographic proof locally using the SP1 verifier\"",
+    "publisher": "Polygon (Agglayer developer documentation)",
+    "date": "",
+    "url": "https://docs.polygon.technology/interoperability/agglayer/core-concepts/pessimistic-proof/architecture",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "RP-0058",
+    "title": "Pessimistic Proof — Proof Generation: \"Pessimistic Proof generation is a multi-step process that verifies state transitions mathematically before Agglayer accepts them\"",
+    "publisher": "Polygon (Agglayer developer documentation)",
+    "date": "",
+    "url": "https://docs.polygon.technology/interoperability/agglayer/core-concepts/pessimistic-proof/proof-generation",
+    "kind": "official",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "RP-0059",
+    "title": "agglayer README at the 15 Dec 2026 commit: \"Agglayer is the Rust-based service designed to: 1. Receive updates from Agglayer-connected chains 2. Verify their validity 3. Send them to the L1 for final settlement\"",
+    "publisher": "Polygon (agglayer, GitHub)",
+    "date": "2026-12-15",
+    "url": "https://github.com/agglayer/agglayer/blob/3f3d4512b31355c5e583429f552d37c76d1d8729/README.md#L50-L53",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "RP-0060",
+    "title": "pessimistic-proof-program main.rs: the Pessimistic Proof program is an SP1 zkVM guest program (sp1_zkvm::entrypoint!)",
+    "publisher": "Polygon (agglayer, GitHub)",
+    "date": "2026-12-15",
+    "url": "https://github.com/agglayer/agglayer/blob/3f3d4512b31355c5e583429f552d37c76d1d8729/crates/pessimistic-proof-program/src/main.rs#L8-L9",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "RP-0061",
+    "title": "Etna: switch consensus keys from secp256k1eth to ml_dsa_65 (issue 22473, closed): \"Landings still verify SGX, RISC0 and SP1 proofs, and their final proofs and L1 verifiers use BN254 and secp256k1. That stays out of scope here.\"",
+    "publisher": "Taiko (GitHub)",
+    "date": "2026-12-06",
+    "url": "https://github.com/taikoxyz/taiko-mono/issues/22473",
+    "kind": "code",
+    "accessed": "2026-12-22"
+  },
+  {
+    "id": "RP-0062",
+    "title": "Etna: move validator signatures to leanSPHINCS, checked through EIP-8141 proof frames (issue 22510, open): \"Etna should launch with leanSPHINCS validator keys\"",
+    "publisher": "Taiko (GitHub)",
+    "date": "2026-12-12",
+    "url": "https://github.com/taikoxyz/taiko-mono/issues/22510",
+    "kind": "code",
+    "accessed": "2026-12-22"
   }
 ]

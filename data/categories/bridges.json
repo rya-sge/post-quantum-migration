@@ -17,7 +17,7 @@
     "Most urgent, BN254: on 6 Dec 2026 the Ethereum Foundation said BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" and that rollups, bridges and applications using BN254 proofs \"should re-examine their defence in depth\" [[BR-0001]].",
     "Ordinary operational risk too: Wormhole stopped supporting Linea, Moca and Plume on 2 Dec 2026, and inbound transfers keep working only while 13 of 19 Guardians still sign [[BR-0015]]."
   ],
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-22",
   "layers": [
     "status"
   ],
@@ -47,23 +47,29 @@
       "layers": {
         "status": {
           "level": "research",
-          "text": "Post-quantum proving for Zero in development (lattice-based Akita commitments, a hash-based Jolt Pro prototype) [[OR-0018]]. Media report {{ml-dsa}} guardian signatures and a 5 Feb 2027 date (see details); no LayerZero primary source for either found (searched 2026-12-11). The {{dvn}} path is not detailed.",
-          "short": "Post-quantum proving for Zero in development; media report {{ml-dsa}} guardian signatures, no LayerZero source found; DVN path not detailed.",
+          "text": "LayerZero's post of 16 Dec 2026 says Zero's {{guardian|Guardians}} sign with {{ml-dsa}}, and sets four network upgrades to make Zero post-quantum end to end by 5 Feb 2027 [[BR-0315]]. Its prover already uses lattice-based Akita commitments [[OR-0018]]. The {{dvn}} quorum that authorises a bridged transfer, which is what this page grades, is not covered, and LayerZero's reference DVN still checks {{ecdsa}} signatures [[BR-0150]].",
+          "short": "LayerZero's post: Zero's {{guardian|Guardians}} sign with {{ml-dsa}}; end to end by 5 Feb 2027; {{dvn}} path not covered.",
           "refs": [
-            "OR-0018"
+            "BR-0315",
+            "OR-0018",
+            "BR-0150"
           ]
         }
       },
       "schemes": [
-        "hash-based-proofs"
+        "hash-based-proofs",
+        "ml-dsa"
       ],
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "DVN signatures (classical; ECDSA in LayerZero's reference DVN) for messaging. Zero proving: lattice-based Akita commitments and a hash-based Jolt Pro prototype. Guardian signature scheme: ML-DSA according to media only.",
+      "params": "DVN signatures (classical; ECDSA in LayerZero's reference DVN) for messaging. Zero proving: lattice-based Akita commitments and a hash-based Jolt Pro prototype. Guardian signature scheme: ML-DSA, per LayerZero's post of 16 Dec 2026.",
       "milestone": {
-        "text": "No date in a LayerZero primary source (searched 2026-12-11); media report 5 Feb 2027 for Zero and ATLAS; DVN path not detailed",
-        "refs": []
+        "text": "5 Feb 2027: Zero post-quantum end to end, per LayerZero; the DVN path is not covered [[BR-0315]]",
+        "date": "2027-02-05",
+        "refs": [
+          "BR-0315"
+        ]
       },
       "details": [
         {
@@ -73,11 +79,17 @@
           ]
         },
         {
-          "text": "Media report (5 Dec 2026): end-to-end quantum resistance for Zero and ATLAS targeted by 5 Feb 2027; Zero's execution, its {{guardian|Guardians}} (ML-DSA signatures) and the Jolt Pro prover already post-quantum; next user custody and {{consensus|consensus}} [[BR-0003]]; hard forks on 18 Dec 2026, 8 Jan, 22 Jan and 5 Feb 2027 [[BR-0004]]. LayerZero's own blog post covers only the prover [[OR-0018]].",
+          "text": "LayerZero's own post says Zero's state-transition execution is already post-quantum and that its {{guardian|Guardians}} sign with {{ml-dsa}}, with user custody and {{consensus|consensus}} still to be hardened [[BR-0315]]. For that work it names {{ml-dsa|ML-DSA-87}} and {{slh-dsa|SLH-DSA}}, and a {{hybrid-signature|hybrid}} NIST P-521 plus ML-DSA-87 scheme for Zero's consensus [[BR-0315]].",
           "refs": [
+            "BR-0315"
+          ]
+        },
+        {
+          "text": "LayerZero names four successive network upgrades, the first \"Gingerbread on December 18\", and says the rest will be in place by 5 Feb 2027 [[BR-0315]]. Its post names no other fork; the intermediate dates of 8 Jan and 22 Jan 2027 appear in media reports [[BR-0003]] [[BR-0004]]. Whether Gingerbread activated on 18 Dec 2026 was not confirmed by any source found (searched 2026-12-22).",
+          "refs": [
+            "BR-0315",
             "BR-0003",
-            "BR-0004",
-            "OR-0018"
+            "BR-0004"
           ]
         },
         {
@@ -100,7 +112,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "chainlink",
@@ -498,7 +510,7 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No published post-quantum plan found (searched 2026-12-09)",
+          "text": "No published post-quantum plan found (searched 2026-12-22)",
           "refs": []
         }
       },
@@ -542,7 +554,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "axelar",
@@ -555,7 +567,7 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No published post-quantum plan found (searched 2026-12-09)",
+          "text": "No published post-quantum plan found (searched 2026-12-22)",
           "refs": []
         }
       },
@@ -581,7 +593,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "thorchain",
@@ -680,7 +692,7 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No published post-quantum plan found (searched 2026-12-09)",
+          "text": "No published post-quantum plan found (searched 2026-12-22)",
           "refs": []
         }
       },
@@ -700,7 +712,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "across",
@@ -713,7 +725,7 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No published post-quantum plan found (searched 2026-12-09)",
+          "text": "No published post-quantum plan found (searched 2026-12-22)",
           "refs": []
         }
       },
@@ -814,7 +826,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "debridge",
@@ -827,7 +839,7 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No published post-quantum plan found (searched 2026-12-09)",
+          "text": "No published post-quantum plan found (searched 2026-12-22)",
           "refs": []
         }
       },
@@ -847,7 +859,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "tbtc",
@@ -860,8 +872,8 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "The bitcoin is held by wallets whose keys are threshold {{ecdsa}} keys on secp256k1 [[BR-0200]] [[BR-0214]]; nothing in the tBTC v2 repository or on Threshold's site names a post-quantum scheme, component or date. No published plan found (searched 2026-12-14)",
-          "short": "Bitcoin held by threshold {{ecdsa}} (secp256k1) wallets; no post-quantum scheme, component or date published (searched 2026-12-14)",
+          "text": "The bitcoin is held by wallets whose keys are threshold {{ecdsa}} keys on secp256k1 [[BR-0200]] [[BR-0214]]; nothing in the tBTC v2 repository or on Threshold's site names a post-quantum scheme, component or date. No published plan found (searched 2026-12-22)",
+          "short": "Bitcoin held by threshold {{ecdsa}} (secp256k1) wallets; no post-quantum scheme, component or date published (searched 2026-12-22)",
           "refs": [
             "BR-0200",
             "BR-0214"
@@ -911,7 +923,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "avalanche-bridge",
@@ -921,7 +933,7 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan for the bridge found; Avalanche's plan for its own chains is on the Blockchains page. No published plan found (searched 2026-12-14)",
+          "text": "No post-quantum plan for the bridge found; Avalanche's plan for its own chains is on the Blockchains page. No published plan found (searched 2026-12-22)",
           "refs": []
         }
       },
@@ -958,7 +970,7 @@
           "id": "avalanche"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "ronin-bridge",
@@ -968,8 +980,8 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "Since April 2025, transfers between Ethereum and Ronin go through Chainlink CCIP [[BR-0224]] [[BR-0225]]; on 14 Dec 2026 CCIP's Router on Ethereum lists a 1.5.0 and a 2.0.0 off-ramp for Ronin [[BR-0230]]. So the bridge depends on CCIP's plan (see the Chainlink CCIP row). No Ronin post-quantum plan for the bridge found (searched 2026-12-14)",
-          "short": "Since April 2025 transfers go through CCIP, so the bridge depends on CCIP's plan; no Ronin plan (searched 2026-12-14)",
+          "text": "Since April 2025, transfers between Ethereum and Ronin go through Chainlink CCIP [[BR-0224]] [[BR-0225]]; on 14 Dec 2026 CCIP's Router on Ethereum lists a 1.5.0 and a 2.0.0 off-ramp for Ronin [[BR-0230]]. So the bridge depends on CCIP's plan (see the Chainlink CCIP row). No Ronin post-quantum plan for the bridge found (searched 2026-12-22)",
+          "short": "Since April 2025 transfers go through CCIP, so the bridge depends on CCIP's plan; no Ronin plan (searched 2026-12-22)",
           "refs": [
             "BR-0224",
             "BR-0225",
@@ -1024,7 +1036,7 @@
           "id": "ronin"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "hyperliquid-bridge",
@@ -1034,8 +1046,8 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "On 4 Dec 2026 Hyperliquid called its move to post-quantum cryptography a top priority, with a technical proposal expected in Q1 2027 [[CH-0101]]. The opening of that post does not name the bridge, and no bridge scheme, component or date was found. No published plan found (searched 2026-12-14)",
-          "short": "Hyperliquid calls its post-quantum move a top priority, proposal expected Q1 2027, without naming the bridge; no plan (searched 2026-12-14)",
+          "text": "On 4 Dec 2026 Hyperliquid called its move to post-quantum cryptography a top priority, with a technical proposal expected in Q1 2027 [[CH-0101]]. The opening of that post does not name the bridge, and no bridge scheme, component or date was found. No published plan found (searched 2026-12-22)",
+          "short": "Hyperliquid calls its post-quantum move a top priority, proposal expected Q1 2027, without naming the bridge; no plan (searched 2026-12-22)",
           "refs": [
             "CH-0101"
           ]
@@ -1085,7 +1097,7 @@
           "id": "hyperliquid"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "near-omni-bridge",
@@ -1160,8 +1172,8 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "The Cosmos SDK docs say not to enable {{ml-dsa|ML-DSA}} {{validator|validator}} keys on chains that use IBC [[BR-0251]]. Once one validator signs with ML-DSA, relayers such as Hermes cannot relay, existing light clients may not verify, and IBC Eureka connections to Ethereum stop; full IBC support is due \"in a later release\" [[BR-0251]]. No IBC migration plan or date published (searched 2026-12-14)",
-          "short": "Cosmos docs: do not enable {{ml-dsa|ML-DSA}} validator keys on IBC chains; full IBC support \"in a later release\" (searched 2026-12-14)",
+          "text": "The Cosmos SDK docs say not to enable {{ml-dsa|ML-DSA}} {{validator|validator}} keys on chains that use IBC [[BR-0251]]. Once one validator signs with ML-DSA, relayers such as Hermes cannot relay, existing light clients may not verify, and IBC Eureka connections to Ethereum stop; full IBC support is due \"in a later release\" [[BR-0251]]. No IBC migration plan or date published (searched 2026-12-22)",
+          "short": "Cosmos docs: do not enable {{ml-dsa|ML-DSA}} validator keys on IBC chains; full IBC support \"in a later release\" (searched 2026-12-22)",
           "refs": [
             "BR-0251"
           ]
@@ -1244,7 +1256,7 @@
           "id": "cosmos"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "zksync",
@@ -1258,8 +1270,8 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "Matter Labs' post-quantum statements are about its Airbender prover, whose proofs still reach Ethereum through a {{bn254}} wrapper (see Rollup proofs) [[RP-0005]] [[RP-0008]]. No post-quantum plan names the bridge contracts (searched 2026-12-14)",
-          "short": "Matter Labs' post-quantum statements cover its prover, still wrapped in {{bn254}} for Ethereum; none names the bridge (searched 2026-12-14)",
+          "text": "Matter Labs' post-quantum statements are about its Airbender prover, whose proofs still reach Ethereum through a {{bn254}} wrapper (see Rollup proofs) [[RP-0005]] [[RP-0008]]. No post-quantum plan names the bridge contracts (searched 2026-12-22)",
+          "short": "Matter Labs' post-quantum statements cover its prover, still wrapped in {{bn254}} for Ethereum; none names the bridge (searched 2026-12-22)",
           "refs": [
             "RP-0005",
             "RP-0008"
@@ -1304,7 +1316,7 @@
           "id": "zksync"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "scroll",
@@ -1314,8 +1326,8 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "No post-quantum plan published by Scroll, for the bridge or the chain; its proofs are verified on Ethereum over {{bn254}} (see Rollup proofs). No bridge plan found (searched 2026-12-14)",
-          "short": "No post-quantum plan from Scroll for the bridge or chain; proofs verified on Ethereum over {{bn254}} (searched 2026-12-14)",
+          "text": "No post-quantum plan published by Scroll, for the bridge or the chain; its proofs are verified on Ethereum over {{bn254}} (see Rollup proofs). No bridge plan found (searched 2026-12-22)",
+          "short": "No post-quantum plan from Scroll for the bridge or chain; proofs verified on Ethereum over {{bn254}} (searched 2026-12-22)",
           "refs": []
         }
       },
@@ -1354,7 +1366,7 @@
           "id": "scroll"
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-22"
     },
     {
       "id": "polygon-zkevm",
@@ -1368,8 +1380,8 @@
       "layers": {
         "status": {
           "level": "none",
-          "text": "Polygon's post-quantum post names the PoS bridge, not the Agglayer bridge; it says the SP1 proofs Agglayer sends to Ethereum use an elliptic-curve wrapper, and promises a roadmap with dates for each Polygon product in early 2027 [[BR-0012]]. No plan for the Agglayer bridge found (searched 2026-12-14)",
-          "short": "Polygon's post-quantum post names the PoS bridge, not Agglayer's; dated roadmap promised early 2027 (searched 2026-12-14)",
+          "text": "Polygon's post-quantum post names the PoS bridge, not the Agglayer bridge; it says the SP1 proofs Agglayer sends to Ethereum use an elliptic-curve wrapper, and promises a roadmap with dates for each Polygon product in early 2027 [[BR-0012]]. No plan for the Agglayer bridge found (searched 2026-12-22)",
+          "short": "Polygon's post-quantum post names the PoS bridge, not Agglayer's; dated roadmap promised early 2027 (searched 2026-12-22)",
           "refs": [
             "BR-0012"
           ]
@@ -1413,7 +1425,7 @@
           "id": "polygon-zkevm"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-22"
     },
     {
       "id": "linea",

@@ -1600,5 +1600,14 @@
     "url": "https://linea.build/blog/linea-mainnet-pqai-2027-roadmap",
     "kind": "official",
     "accessed": "2026-12-21"
+  },
+  {
+    "id": "BR-0315",
+    "title": "The Last Blockchain Architecture in a Post-Quantum World",
+    "publisher": "LayerZero Labs",
+    "date": "2026-12-16",
+    "url": "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
+    "kind": "official",
+    "accessed": "2026-12-22"
   }
 ]

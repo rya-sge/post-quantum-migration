@@ -21,6 +21,7 @@ the end of its period and says so, so a period is never dressed up as a day.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from calendar import monthrange
 from datetime import date, timedelta
 from itertools import groupby
 
@@ -75,10 +76,19 @@ IDEA_SOURCE = ("https://x.com/hosseeb/status/2133048367219691619", "a post on X 
 
 # The maintainer's rule: "Within 30 days and top 5 blockchains". A date enters the band when its period ends within
 # BAND_WITHIN_DAYS days of the build day, and at most BAND_MOST of them are shown.
+#
+# When no blockchain date falls in those 30 days the band widens to BAND_WIDER_MONTHS calendar months rather than
+# disappearing (the maintainer, 2026-12-22: "30 days if nothing => add 3 months"). It vanished on 22 December when
+# its one card, Aptos' 21 December proposal, aged out, and a reader who saw it the day before got no explanation.
+# The heading and the paragraph always name the window actually used, so the page never implies 30 days when it
+# is showing three months.
 BAND_WITHIN_DAYS = 30
+BAND_WIDER_MONTHS = 3
 BAND_MOST = 5
 BAND_TITLE = f"Within {BAND_WITHIN_DAYS} days"
-BAND_ID = f"within-{BAND_WITHIN_DAYS}-days"
+BAND_WIDER_TITLE = f"Within {BAND_WIDER_MONTHS} months"
+# The anchor names neither window, so it stays put when the band widens or narrows between builds.
+BAND_ID = "dates-ahead"
 
 # What counts as a blockchain date, by the page the item links. The Blockchains category's rows are blockchains, and
 # every Node upgrades row is a chain of that same category (`_scheduled_upgrades` reads its names from it), so a
@@ -257,10 +267,35 @@ def dates_to_watch_band(items: list[DateToWatch], build_day: date) -> list[DateT
     The sort is the same one `dates_to_watch` applies, repeated here rather than assumed: the cap keeps the first
     few, so a caller that handed the items over in another order would silently change which dates are highlighted.
     """
-    last_day = (build_day + timedelta(days=BAND_WITHIN_DAYS)).isoformat()
+    return _band_near(items, band_window(items, build_day)[0])
+
+
+def months_ahead(day: date, months: int) -> date:
+    """The same day-of-month `months` later, clamped to the month's length (31 Dec + 2 months is 28 or 29 Feb)."""
+    whole = day.month - 1 + months
+    year, month = day.year + whole // 12, whole % 12 + 1
+    return date(year, month, min(day.day, monthrange(year, month)[1]))
+
+
+def _band_near(items: list[DateToWatch], last_day: str) -> list[DateToWatch]:
+    """The blockchain dates whose period ends by `last_day`, soonest first, at most BAND_MOST of them."""
     near = [item for item in items if item.page in BAND_PAGES and item.period_end <= last_day]
     near.sort(key=lambda item: (item.period_end, item.who, item.where))
     return near[:BAND_MOST]
+
+
+def band_window(items: list[DateToWatch], build_day: date) -> tuple[str, str, str]:
+    """The window the band uses: its last day, its heading, and the words its paragraph gives for it.
+
+    Thirty days normally; BAND_WIDER_MONTHS calendar months when no blockchain date falls inside those thirty, so
+    the band widens instead of vanishing. Both are returned together because the heading must name the window the
+    cards were actually chosen by: a reader cannot tell three months from thirty days by looking at the cards.
+    """
+    close = (build_day + timedelta(days=BAND_WITHIN_DAYS)).isoformat()
+    if _band_near(items, close):
+        return close, BAND_TITLE, f"within {BAND_WITHIN_DAYS} days"
+    return (months_ahead(build_day, BAND_WIDER_MONTHS).isoformat(), BAND_WIDER_TITLE,
+            f"within {BAND_WIDER_MONTHS} months")
 
 
 def band_countdown(item: DateToWatch, build_day: date) -> str:
@@ -284,15 +319,19 @@ def band_precision(item: DateToWatch) -> str:
 
 def dates_to_watch_band_block(items: list[DateToWatch], site: Site, ctx: PageContext, build_day: date) -> str:
     """The band: its heading, the rule it applies, and one card per date. "" when nothing qualifies."""
+    _, title, window = band_window(items, build_day)
     band = dates_to_watch_band(items, build_day)
     if not band:
         return ""
     cards = "\n".join(_band_card(item, site, ctx, build_day) for item in band)
     return (
-        f'<h3 id="{esc(BAND_ID)}">{esc(BAND_TITLE)}</h3>\n'
-        f"<p>Of those, the blockchain dates whose period ends within {BAND_WITHIN_DAYS} days of that same build "
+        f'<h3 id="{esc(BAND_ID)}">{esc(title)}</h3>\n'
+        f"<p>Of those, the blockchain dates whose period ends {window} of that same build "
         f"day, soonest first, at most {BAND_MOST} of them. "
-        "Each says how far off it is, which the list further down does not.</p>\n"
+        "Each says how far off it is, which the list further down does not."
+        + (f" No blockchain date falls within {BAND_WITHIN_DAYS} days of this build, so the window is the wider one."
+           if title == BAND_WIDER_TITLE else "")
+        + "</p>\n"
         f'<ol class="watch-band">\n{cards}\n</ol>'
     )
 

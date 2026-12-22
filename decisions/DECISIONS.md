@@ -257,6 +257,7 @@ Each entry says who decided:
   - [D245 — The filter boxes reserve their own height on a page the script has marked (2026-12-18)](#d245--the-filter-boxes-reserve-their-own-height-on-a-page-the-script-has-marked-2026-12-18)
   - [D269 — A figure that dates itself is still wrong if it illustrates a superseded design (2026-12-21)](#d269--a-figure-that-dates-itself-is-still-wrong-if-it-illustrates-a-superseded-design-2026-12-21)
   - [D286 — A "details" link appears only where there is something to read (2026-12-21)](#d286--a-details-link-appears-only-where-there-is-something-to-read-2026-12-21)
+  - [D290 — The imminent-dates band widens to three months rather than vanishing (2026-12-22)](#d290--the-imminent-dates-band-widens-to-three-months-rather-than-vanishing-2026-12-22)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -3019,6 +3020,42 @@ its last cell text fails the suite instead of shipping another dead end.
 
 **Decided by:** an assistant default, argued from the code and the suite. Not yet
 accepted by the maintainer.
+
+### D290 — The imminent-dates band widens to three months rather than vanishing (2026-12-22)
+
+**Decision:** the "Within 30 days" band on the Timeline keeps its rule, and when
+no blockchain date falls inside those thirty days it widens to three calendar
+months instead of not being drawn.
+
+The heading and the paragraph always name the window the cards were chosen by,
+so the page never implies thirty days while showing three months, and the
+paragraph says plainly that nothing fell within thirty days when the wider
+window is in use.
+
+The band's anchor is now `dates-ahead`, which names neither window, so a link to
+it keeps working as the band widens and narrows between builds. It was
+`within-30-days`.
+
+Three calendar months, not ninety days: the heading says months, so the
+arithmetic counts months, clamped to the shorter month. 30 November plus three
+is 28 February.
+
+**Why:** the band disappeared on 22 December 2026 when its only card, Aptos'
+governance proposal of the 21st, aged out. A reader who had seen it the day
+before got no explanation, and the page quietly lost a section for a reason
+nothing on it stated. The maintainer noticed the absence and asked for the
+fallback.
+
+**Alternatives considered:** drawing the band with a line saying no date falls
+in the window, which was offered and declined in favour of showing the next
+dates; and ninety days, rejected because the heading would then not match the
+arithmetic.
+
+**Status:** this extends [D236](#d236--within-30-days-the-imminent-few-are-highlighted-and-each-says-how-far-off-it-is-2026-12-18), which set the thirty-day rule and the cap of five.
+Both still hold; only the empty case changes.
+
+**Decided by:** the maintainer ("30 days if nothing => add 3 months").
+
 
 ## Privacy and security of the site
 

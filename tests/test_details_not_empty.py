@@ -85,11 +85,15 @@ class NoEmptyDetailsTest(unittest.TestCase):
                     self.assertIn(match.group(1), links, f"{path}: details section no row links to")
 
     def test_the_rows_that_lost_their_section_still_have_their_row(self):
-        """The six rows with nothing to detail keep their table row, which is where their status is read."""
+        """The rows with nothing to detail keep their table row, which is where their status is read.
+
+        Five, not the six this list began with: `rollup-proofs/risc-zero` gained details on 22 December from its
+        own per-component table, so it has something to read and draws a section again. A row leaves this list by
+        gaining content, which is the outcome the fix was for, not a failure of it.
+        """
         for page, row_id in (
             ("exchanges.html", "htx"), ("exchanges.html", "bitstamp"), ("exchanges.html", "poloniex"),
             ("hsm-kms.html", "oci-vault"), ("privacy-protocols.html", "privacy-cash"),
-            ("rollup-proofs.html", "risc-zero"),
         ):
             with self.subTest(page=page, row=row_id):
                 self.assertIn(f'<tr id="row-{row_id}"', self.pages[page])

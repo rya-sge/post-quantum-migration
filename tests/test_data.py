@@ -22,7 +22,7 @@ CONTENT_DIR = REPO_ROOT / "content"
 EXPECTED_ENTRY_COUNTS = {
     "chains": 90,  # Canton back on Blockchains (the person, 12 Dec); N7: Celestia, Injective, Linea, Ink; D117: Lightning, Liquid, Rootstock; seat2: eleven L1 rows; plan pq-tracker-coverage seat3: 10 rows; D234: twelve priority chains
     "permissioned-ledgers": 2,
-    "oracles": 6,
+    "oracles": 7,  # API3, from api3dao/contracts @ 87ca9367 (the oracles review, 22 Dec)
     "bridges": 23,  # D56: WBTC and cbBTC moved to wrapped-assets
     "hardware-wallets": 16,
     "stablecoins": 7,
@@ -33,7 +33,7 @@ EXPECTED_ENTRY_COUNTS = {
     "hsm-kms": 14,  # second review (2026-12-13), less HashiCorp Vault (not an HSM, the person, 2026-12-13)
     "software-kms": 4,  # D113: HashiCorp Vault, OpenBao, EJBCA and smallstep
     "exchanges": 19,
-    "rollup-proofs": 11,
+    "rollup-proofs": 12,  # Base, from the rollup-proofs review (22 Dec)
     "smart-wallets": 6,
     "privacy-protocols": 9,  # coverage plan: Seal, Starknet Privacy (D33)
     "enclaves": 13,

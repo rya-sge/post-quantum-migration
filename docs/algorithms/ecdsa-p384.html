@@ -50,9 +50,11 @@
 <h2 id="sizes">Sizes</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Notes on sizes of ECDSA (P-384)"><table class="sizes"><thead><tr><th scope="col">Parameter set or item</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row" data-label="Parameter set or item">public key</th><td data-label="Size">49 B compressed, 97 B uncompressed (SEC 1)</td></tr><tr><th scope="row" data-label="Parameter set or item">signature</th><td data-label="Size">96 B (r, s)</td></tr></tbody></table></div>
 <h2>Who uses it</h2>
-<p>1 entry on this site use it today, from the status data.</p>
+<p>2 entries on this site use it today, from the status data.</p>
 <h3><a href="../bridges.html">Cross-chain bridges</a></h3>
 <ul><li><a href="../bridges.html#row-base">Base canonical bridge</a> <span class="params">Today: a TEE proof is a 65-byte secp256k1 ECDSA signature from an enclave key, registered through an AWS Nitro attestation signed with P-384 ECDSA; a ZK proof is an SP1 PLONK proof checked with a BN254 pairing.</span></li></ul>
+<h3><a href="../rollup-proofs.html">Rollup proof systems</a></h3>
+<ul><li><a href="../rollup-proofs.html#row-base">Base (Azul checkpoint games)</a> <span class="params">Today: a TEE proof is a 65-byte secp256k1 ECDSA signature from an enclave key, registered through an AWS Nitro attestation checked on-chain with P-384 ECDSA; a ZK proof is an SP1 PLONK proof checked with a BN254 pairing.</span></li></ul>
 <section class="references" id="references">
 <h2>References</h2>
 <ol>
@@ -65,7 +67,7 @@
 </section>
 </main>
 <footer class="site-footer">
-<p>Snapshot: <time datetime="2026-12-21">21 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
+<p>Snapshot: <time datetime="2026-12-22">22 December 2026</time>. Each entry shows its own &ldquo;as of&rdquo; date.</p>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice. Check the sources: primary sources are preferred, media reports are marked.</p>
 <p class="contact-note">Something missing or wrong? Tell me on X: <a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">@ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
 <ul class="footer-links"><li><a href="../privacy.html">Privacy policy</a></li><li><a href="../terms-of-use.html">Terms of use</a></li><li><a href="../about.html">About</a></li><li><a href="https://x.com/ADCDIII" target="_blank" rel="noopener noreferrer">X: @ADCDIII<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/ryan-sge" target="_blank" rel="noopener noreferrer">LinkedIn: ryan-sge<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://github.com/rya-sge" target="_blank" rel="noopener noreferrer">GitHub<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>

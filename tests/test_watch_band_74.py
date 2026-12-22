@@ -35,13 +35,17 @@ from pqsite.render.timeline import (
     BAND_MOST,
     BAND_PAGES,
     BAND_TITLE,
+    BAND_WIDER_MONTHS,
+    BAND_WIDER_TITLE,
     BAND_WITHIN_DAYS,
     DATES_TO_WATCH_ID,
     DateToWatch,
     band_countdown,
     band_precision,
     dates_to_watch,
+    band_window,
     dates_to_watch_band,
+    months_ahead,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,9 +123,36 @@ class BandRule(unittest.TestCase):
         self.assertEqual([item.who for item in band], [f"Chain {day}" for day in range(1, BAND_MOST + 1)])
 
     def test_nothing_qualifying_gives_an_empty_band(self):
-        """Neither a far blockchain date nor a near date of another kind puts anything in the band."""
-        self.assertEqual(dates_to_watch_band([made_up(90), made_up(1, page="rollup-proofs.html")], BUILD_DAY), [])
+        """Neither a blockchain date past the wider window nor a near date of another kind puts anything in the band.
+
+        400 days, not 90: since the maintainer's 2026-12-22 rule a 90-day blockchain date falls inside the wider
+        window and does qualify, which `test_the_window_widens_to_three_months_when_thirty_days_is_empty` covers.
+        """
+        self.assertEqual(dates_to_watch_band([made_up(400), made_up(1, page="rollup-proofs.html")], BUILD_DAY), [])
         self.assertEqual(dates_to_watch_band([], BUILD_DAY), [])
+
+    def test_the_window_widens_to_three_months_when_thirty_days_is_empty(self):
+        """The maintainer's rule of 2026-12-22: "30 days if nothing => add 3 months"."""
+        self.assertEqual(BAND_WIDER_MONTHS, 3)
+        far = made_up(60)
+        self.assertEqual(dates_to_watch_band([far], BUILD_DAY), [far],
+                         "a 60-day date is outside 30 days and inside 3 months, so the band must widen to hold it")
+        last_day, title, window = band_window([far], BUILD_DAY)
+        self.assertEqual((last_day, title, window),
+                         (months_ahead(BUILD_DAY, BAND_WIDER_MONTHS).isoformat(), BAND_WIDER_TITLE, "within 3 months"))
+
+    def test_a_date_inside_thirty_days_keeps_the_narrow_window(self):
+        """The wider window is the fallback, never the default: one near date holds the band at 30 days."""
+        near, far = made_up(2), made_up(60)
+        self.assertEqual(dates_to_watch_band([near, far], BUILD_DAY), [near],
+                         "the 60-day date must stay out while a 30-day one qualifies")
+        self.assertEqual(band_window([near, far], BUILD_DAY)[1], BAND_TITLE)
+
+    def test_months_ahead_clamps_to_the_shorter_month(self):
+        """30 November plus three months is 28 February, not an invalid 30 February."""
+        self.assertEqual(months_ahead(date(2026, 11, 30), 3), date(2027, 2, 28))
+        self.assertEqual(months_ahead(date(2026, 12, 31), 3), date(2027, 3, 31))
+        self.assertEqual(months_ahead(date(2026, 12, 22), 3), date(2027, 3, 22))
 
     def test_the_band_chooses_from_the_list_and_invents_nothing(self):
         """On the real data: every card is one of the list's own items, and the rule holds for each."""
