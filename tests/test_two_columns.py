@@ -90,7 +90,7 @@ class TwoColumnTest(unittest.TestCase):
     def test_every_moved_row_kept_its_references(self):
         ids = [e["id"] for c in ("custody", "mpc-wallets", "hsm-kms") for e in self.cats[c]["entries"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(ids), 44)  # second review (2026-12-13): 7 custody and 4 HSM / KMS rows; coverage plan: 6 vendors; Turnkey (pq-provider-split-paths#D11)
+        self.assertEqual(len(ids), 47)  # second review (2026-12-13): 7 custody and 4 HSM / KMS rows; coverage plan: 6 vendors; Turnkey (pq-provider-split-paths#D11); three HSM / KMS rows from the review's candidate list (22 Dec)
 
     def _mpc_rows(self, category_id):
         return [e for e in self.cats[category_id]["entries"] if e["key_tech"] in ("MPC", "both", "MPC + TEE")]

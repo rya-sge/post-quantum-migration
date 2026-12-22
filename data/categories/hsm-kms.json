@@ -31,12 +31,13 @@
       "layers": {
         "keys": {
           "level": "production",
-          "text": "{{ml-kem}} and {{ml-dsa}} integrated in Luna firmware since v7.9 (Jul 2025) [[CU-0011]]; [[std:fips-140-3]] Level 3 certificate #5450 (Luna T7, 29 Jul 2026) lists ML-DSA, ML-{{kem}} and LMS [[CU-0013]] [[CU-0012]].",
+          "text": "{{ml-kem}} and {{ml-dsa}} integrated in Luna firmware since v7.9 (Jul 2025) [[CU-0011]]; [[std:fips-140-3]] Level 3 certificate #5450 (Luna T7, 29 Jul 2026) lists ML-DSA, ML-{{kem}} and LMS [[CU-0013]] [[CU-0012]]. Firmware 7.9.0 adds the PKCS#11 mechanisms for {{ml-kem}} and {{ml-dsa}} key generation and signing, external-mu signing among them, and needs Luna HSM Client 10.9.0 or newer [[CU-0169]].",
           "short": "{{ml-kem}} and {{ml-dsa}} in Luna firmware since v7.9; FIPS 140-3 Level 3 certificate #5450.",
           "refs": [
             "CU-0011",
             "CU-0013",
-            "CU-0012"
+            "CU-0012",
+            "CU-0169"
           ]
         },
         "chain-support": {
@@ -73,9 +74,22 @@
           "refs": [
             "CU-0013"
           ]
+        },
+        {
+          "text": "Those release notes also say that \"wrapping-off of ML-DSA and ML-KEM keys is not supported\" in 7.9.0, so a post-quantum key cannot be taken out of the module under a wrapping key [[CU-0169]].",
+          "refs": [
+            "CU-0169"
+          ]
+        },
+        {
+          "text": "This row is the on-premises Luna {{hsm}}, and does not cover Thales's Luna Cloud HSM service, sold through Data Protection on Demand: the service documentation and the Data Protection on Demand release notes name no post-quantum algorithm [[CU-0170]] [[CU-0171]] (searched 2026-12-22).",
+          "refs": [
+            "CU-0170",
+            "CU-0171"
+          ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-22",
       "uses": [
         {
           "scheme": "ml-kem",
@@ -1037,13 +1051,14 @@
           ]
         },
         {
-          "text": "IBM Cloud Hyper Protect Crypto Services names no post-quantum algorithm on its product page [[CU-0065]] (searched 2026-12-13).",
+          "text": "IBM Cloud Hyper Protect Crypto Services, the cloud service on this hardware, names no post-quantum algorithm on its product page [[CU-0065]] (searched 2026-12-13). IBM's documentation says the service is deprecated: no new instances since 28 Mar 2026, existing premium instances supported until 28 Mar 2027, and any that remain after that date are deleted [[CU-0172]].",
           "refs": [
-            "CU-0065"
+            "CU-0065",
+            "CU-0172"
           ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-22",
       "uses": [
         {
           "scheme": "ml-kem",
@@ -1200,6 +1215,175 @@
       "details": [],
       "as_of": "2026-12-15",
       "uses": []
+    },
+    {
+      "id": "huawei-cloud-kms",
+      "name": "Huawei Cloud KMS",
+      "url": "https://www.huaweicloud.com/intl/en-us/product/dew.html",
+      "kind": "cloud KMS and cloud HSM (Data Encryption Workshop: KMS and Dedicated HSM)",
+      "layers": {
+        "keys": {
+          "level": "live",
+          "text": "Huawei's KMS algorithm table lists an {{ml-dsa}} key type with the specifications ML-DSA-44, ML-DSA-65 and ML-DSA-87, for \"quantum-resistant digital signature and signature verification\", and says the algorithm is enabled by submitting a service ticket [[CU-0162]]. The same table lists no {{ml-kem}} and no {{slh-dsa}}. Whether such a key can be held in a Dedicated {{hsm}} is not published: the Dedicated HSM pages name no algorithm at all [[CU-0163]].",
+          "short": "KMS lists ML-DSA-44, -65 and -87, enabled by a service ticket; the protection level is not published.",
+          "refs": [
+            "CU-0162",
+            "CU-0163"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-22)",
+          "refs": []
+        }
+      },
+      "key_tech": "not disclosed",
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "24 Aug 2026: the KMS algorithm table carrying ML-DSA-44, -65 and -87 was last updated [[CU-0162]]",
+        "date": "2026-08-24",
+        "refs": [
+          "CU-0162"
+        ]
+      },
+      "details": [
+        {
+          "text": "Huawei's own Go SDK does not carry the key type: its CreateKey key-specification list names AES, RSA, the NIST curves, Ed25519, secp256k1, SM2 and SM4 and no {{ml-dsa}}, and its signing algorithms are {{ecdsa}}, Ed25519, RSASSA and SM2DSA_SM3 [[CU-0164]] (read 2026-12-22). That fits a feature released behind a service ticket which the generated SDK has not caught up with, but Huawei does not say so, and this row does not resolve it either.",
+          "refs": [
+            "CU-0164"
+          ]
+        },
+        {
+          "text": "SM2, SM3 and SM4, which appear in Huawei's key and signature lists, are China's commercial algorithms and are not post-quantum: SM2 signs on a 256-bit elliptic curve, which {{shor-algorithm|Shor's algorithm}} breaks as it breaks {{ecdsa}} [[CU-0164]].",
+          "refs": [
+            "CU-0164"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44, ML-DSA-65, ML-DSA-87",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-0162"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tencent-cloud-kms",
+      "name": "Tencent Cloud KMS",
+      "url": "https://www.tencentcloud.com/products/kms",
+      "kind": "cloud KMS, with an HSM cluster tier for its exclusive and managed instances",
+      "layers": {
+        "keys": {
+          "level": "live",
+          "text": "Tencent's own API model code accepts the key usages ASYMMETRIC_SIGN_VERIFY_ML_DSA_44, _65 and _87, each documented as creating an {{ml-dsa}} key for signing and verification, and the signing algorithm ML_DSA_SHAKE_256 [[CU-0165]]. It names no {{ml-kem}} and no {{slh-dsa}}. CreateKey also takes an {{hsm}} cluster id, for the exclusive and managed instances only, but the code does not say that an ML-DSA key can be created in one [[CU-0165]].",
+          "short": "The API accepts ML-DSA-44, -65 and -87 key usages; whether an HSM cluster holds one is unstated.",
+          "refs": [
+            "CU-0165"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-22)",
+          "refs": []
+        }
+      },
+      "key_tech": "not disclosed",
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "10 Dec 2026: the API model code read carries the ML-DSA key usages [[CU-0165]]",
+        "date": "2026-12-10",
+        "refs": [
+          "CU-0165"
+        ]
+      },
+      "details": [
+        {
+          "text": "Tencent Cloud's own KMS documentation pages are built in the browser: a plain fetch returns no algorithm name, and its announcement pages answer a bot check, so the API model code is the only Tencent source read here [[CU-0165]] (read 2026-12-22). The TLS transport search below reached only the pages a plain fetch serves, so read its absence as scoped to those.",
+          "refs": [
+            "CU-0165"
+          ]
+        },
+        {
+          "text": "SM2, which Tencent lists beside the {{ml-dsa}} key usages, is China's commercial elliptic-curve algorithm and is not post-quantum [[CU-0165]].",
+          "refs": [
+            "CU-0165"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44, ML-DSA-65, ML-DSA-87; ML_DSA_SHAKE_256 signing",
+          "purpose": "purpose not stated",
+          "status": "live",
+          "refs": [
+            "CU-0165"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yubihsm",
+      "name": "Yubico YubiHSM 2",
+      "url": "https://www.yubico.com/products/hardware-security-module/",
+      "kind": "HSM (USB module, used by validators and smaller custodians)",
+      "layers": {
+        "keys": {
+          "level": "none",
+          "text": "The YubiHSM 2 User Guide's algorithm table, the list of every algorithm the module supports, names AES, the Brainpool and {{nist}} curves, {{ecdsa}}, Ed25519, HMAC, MGF1 and RSA, and no post-quantum algorithm; the word \"quantum\" appears nowhere on the page [[CU-0166]]. Yubico's own post-quantum pages name {{ml-dsa}} and {{ml-kem}} for the YubiKey, not for the YubiHSM [[CU-0167]] (searched 2026-12-22)",
+          "short": "The product's own algorithm table names no post-quantum algorithm; Yubico's post-quantum pages cover the YubiKey.",
+          "refs": [
+            "CU-0166",
+            "CU-0167"
+          ]
+        },
+        "chain-support": {
+          "level": "na",
+          "text": "Sells the key-protection product, does not custody assets; no chain support stated in its sources",
+          "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-22)",
+          "refs": []
+        }
+      },
+      "key_tech": "HSM",
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "Yubico's Capital Markets Day presentation of 19 Nov 2026 lists a \"YubiHSM roadmap\" among its post-quantum work [[CU-0168]]. It names no algorithm and no date, so it places the product on a list and says nothing this page can record as a plan.",
+          "refs": [
+            "CU-0168"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
+      "uses": []
     }
   ],
   "gaps": [
@@ -1231,7 +1415,7 @@
       ]
     },
     {
-      "text": "Seven of the 14 vendors here document a post-quantum key exchange on one of their own links: client connections to Thales Luna and Entrust nShield 5 HSMs, Fortanix DSM on premises only, the AWS KMS and Google Cloud API endpoints, links between Crypto4A HSMs, and IBM's TKE workstation to its Crypto Express cards [[CU-0141]] [[CU-0142]] [[CU-0143]] [[CU-0144]] [[CU-0146]] [[CU-0147]] [[CU-0148]]. The other seven document none on their own pages (searched 2026-12-15).",
+      "text": "Seven of the 17 vendors here document a post-quantum key exchange on one of their own links: client connections to Thales Luna and Entrust nShield 5 HSMs, Fortanix DSM on premises only, the AWS KMS and Google Cloud API endpoints, links between Crypto4A HSMs, and IBM's TKE workstation to its Crypto Express cards [[CU-0141]] [[CU-0142]] [[CU-0143]] [[CU-0144]] [[CU-0146]] [[CU-0147]] [[CU-0148]]. Nine document none on their own pages (searched 2026-12-15, and 2026-12-22 for Huawei Cloud and Yubico). Tencent Cloud's own pages are built in the browser and could not be read, so its cell is left not recorded rather than counted as an absence.",
       "refs": [
         "CU-0141",
         "CU-0142",
@@ -1243,7 +1427,7 @@
       ]
     },
     {
-      "text": "A chain verifies one exact parameter set, so a vendor's \"{{ml-dsa}}\" listing does not say whether its modules offer ML-DSA-44, ML-DSA-65 or ML-DSA-87. Seven rows name parameter sets in their own sources: Entrust, Fortanix, Securosys, AWS KMS, Google Cloud KMS, Alibaba Cloud and Azure's API preview [[CU-0016]] [[CU-0034]] [[CU-0027]] [[CU-0018]] [[CU-0021]] [[CU-0067]] [[CU-0159]]. Thales, Utimaco, Futurex, Crypto4A, Marvell and IBM name the family only, and a [[std:fips-140-3]] certificate lists the algorithm without its parameter set, so which sets those six modules offer is not published in the sources read here (searched 2026-12-22).",
+      "text": "A chain verifies one exact parameter set, so a vendor's \"{{ml-dsa}}\" listing does not say whether its modules offer ML-DSA-44, ML-DSA-65 or ML-DSA-87. Nine rows name parameter sets in their own sources: Entrust, Fortanix, Securosys, AWS KMS, Google Cloud KMS, Alibaba Cloud, Huawei Cloud, Tencent Cloud and Azure's API preview [[CU-0016]] [[CU-0034]] [[CU-0027]] [[CU-0018]] [[CU-0021]] [[CU-0067]] [[CU-0162]] [[CU-0165]] [[CU-0159]]. Thales, Utimaco, Futurex, Crypto4A, Marvell and IBM name the family only, and a [[std:fips-140-3]] certificate lists the algorithm without its parameter set, so which sets those six modules offer is not published in the sources read here (searched 2026-12-22).",
       "refs": [
         "CU-0016",
         "CU-0034",
@@ -1251,6 +1435,8 @@
         "CU-0018",
         "CU-0021",
         "CU-0067",
+        "CU-0162",
+        "CU-0165",
         "CU-0159"
       ]
     },

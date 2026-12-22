@@ -30,7 +30,7 @@ EXPECTED_ENTRY_COUNTS = {
     "software-wallets": 18,  # + Zodl, Meteor, NEAR Mobile, Gram Wallet, My Wallet: the wallets that ship a post-quantum feature today
     "custody": 20,  # second review (2026-12-13): vendor rows from their own sources; coverage plan: 4 vendors (D3)
     "mpc-wallets": 10,  # coverage plan: Utila, Cordial Systems (D3); Turnkey (pq-provider-split-paths#D11)
-    "hsm-kms": 14,  # second review (2026-12-13), less HashiCorp Vault (not an HSM, the person, 2026-12-13)
+    "hsm-kms": 17,  # second review (2026-12-13), less HashiCorp Vault (not an HSM, the person, 2026-12-13); the six candidates of the HSM/KMS review researched (22 Dec): Huawei Cloud KMS and Tencent Cloud KMS at live, Yubico YubiHSM 2 at none
     "software-kms": 4,  # D113: HashiCorp Vault, OpenBao, EJBCA and smallstep
     "exchanges": 19,
     "rollup-proofs": 12,  # Base, from the rollup-proofs review (22 Dec)
