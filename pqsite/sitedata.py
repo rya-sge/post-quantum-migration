@@ -440,6 +440,7 @@ class MarketRank:
     source: str
     as_of: str
     by_entry: dict[str, int]  # chain entry id -> its market-cap rank
+    where: str = ""  # the file it was read from, so a problem can name it
 
 
 @dataclass
@@ -508,6 +509,7 @@ class Site:
         problems += _check_node_upgrades(self)
         problems += _check_bitcoin_exposure(self)
         problems += _check_bitcoin_price(self)
+        problems += _check_market_rank_age(self)
         problems += _check_assumptions(self)
         problems += _check_signature_sizes(self)
         problems += _check_kem_sizes(self)
@@ -669,7 +671,7 @@ def _load_market_rank(chains: dict | None, rank_file: Path) -> tuple[MarketRank 
         else:
             by_entry[entry.get("id", "")] = rank
     # A file that ranks none of the chains leaves the site unranked: no Rank column, no attribution line.
-    return (MarketRank(str(source), str(as_of), by_entry) if by_entry else None), problems
+    return (MarketRank(str(source), str(as_of), by_entry, where) if by_entry else None), problems
 
 
 def _load_bitcoin_price(price_file: Path) -> tuple[BitcoinPrice | None, list[Problem]]:
@@ -681,7 +683,12 @@ def _load_bitcoin_price(price_file: Path) -> tuple[BitcoinPrice | None, list[Pro
     half-read price would put a wrong number beside every balance.
     """
     if not price_file.is_file():
-        return None, []
+        # Not an error, and the page still builds with no dollar column: a fresh clone has no price file and must
+        # build. But the silence was wrong. Rebuilding without it strips every dollar figure and the attribution
+        # from a committed page while the build reports success, so it says that is what happened.
+        return None, [warning(str(price_file), "no bitcoin price file, so bitcoin-exposure.html is built with no "
+                                               "dollar column. A keyed CoinMarketCap call writes this file; this is "
+                                               "a normal state for a fresh checkout, not a fault")]
     where = str(price_file)
     try:
         content = json.loads(price_file.read_text(encoding="utf-8"))
@@ -1663,9 +1670,38 @@ STANDARDS_TIMELINE_STATES = ("done", "planned")
 STD_REF_PREFIX = "std:"
 
 
-# How old a stored bitcoin price may be before the build says so. A week: short enough to catch a figure nobody
-# refreshed, long enough not to cry wolf on ordinary week-to-week work (the maintainer's choice, over a month).
+# How old a stored market figure may be before the build says so. The two windows differ because the figures do:
+# a price moves hourly, so a week is short enough to catch one nobody refreshed and long enough not to cry wolf on
+# ordinary week-to-week work; a market-cap rank that has not moved in a week is very likely still correct, so a
+# 7-day window there would announce a problem that is not one, and a month fits. Both are the maintainer's choice.
 PRICE_STALE_DAYS = 7
+RANK_STALE_DAYS = 30
+
+
+def _stale_figure(where: str, stored: str, window: int, source: str, field: str,
+                  read_phrase: str, shows_phrase: str, today: date | None = None) -> list[Problem]:
+    """One stored market figure's age, for the price and the market-cap ranks alike.
+
+    Both are read by hand from a keyed call, kept outside the repository and built into the committed pages, so
+    both go wrong in the same way: nothing changes, nobody notices, and a rebuild republishes an old figure as
+    though it were current. The windows differ, the wording differs, the mechanism does not.
+
+    Always a **warning**, so a figure that is merely old still renders and still builds. "Over the window" means
+    strictly over: a figure read exactly `window` days ago is not yet stale, which is the same boundary the price
+    has had since it shipped.
+    """
+    day = (stored or "")[:10]
+    try:
+        read_on = date.fromisoformat(day)
+    except ValueError:
+        # Nothing to age it against. Silence here is the failure this check exists to prevent, so it is said.
+        return [warning(where, f"{field} {stored!r} does not start with a date, so the build cannot tell how old "
+                               f"this figure is")]
+    age = ((today or date.today()) - read_on).days
+    if age <= window:
+        return []
+    return [warning(where, f"{read_phrase} {age} days ago ({stored}), over the {window}-day limit; {shows_phrase}. "
+                           f"Refresh it with a keyed {source} call, which rewrites this file")]
 
 
 def _check_bitcoin_price(site: Site, today: date | None = None) -> list[Problem]:
@@ -1684,20 +1720,24 @@ def _check_bitcoin_price(site: Site, today: date | None = None) -> list[Problem]
     price = site.bitcoin_price
     if price is None:
         return []
-    where = price.where or "the bitcoin price file"
-    day = price.fetched_at[:10]
-    try:
-        read_on = date.fromisoformat(day)
-    except ValueError:
-        # Nothing to age it against. Silence here is the failure this check exists to prevent, so it is said.
-        return [warning(where, f"fetched_at {price.fetched_at!r} does not start with a date, so the build cannot "
-                               f"tell how old this price is")]
-    age = (today or date.today()) - read_on
-    if age.days <= PRICE_STALE_DAYS:
+    return _stale_figure(price.where or "the bitcoin price file", price.fetched_at, PRICE_STALE_DAYS,
+                         price.source, "fetched_at", "the bitcoin price was read",
+                         "the dollar column on bitcoin-exposure.html still shows it", today)
+
+
+def _check_market_rank_age(site: Site, today: date | None = None) -> list[Problem]:
+    """The market-cap ranks older than a month earn a warning, and still render.
+
+    A missing or unusable rank file is already an **error** under #D5, so the Rank column cannot vanish in
+    silence the way the dollar column could. What was unchecked is the file's age: a rank file from last spring
+    loads cleanly and ranks every chain, and nothing says the ranking is months out of date.
+    """
+    rank = site.market_rank
+    if rank is None:
         return []
-    return [warning(where, f"the bitcoin price was read {age.days} days ago ({price.fetched_at}), over the "
-                           f"{PRICE_STALE_DAYS}-day limit; the dollar column on bitcoin-exposure.html still shows "
-                           f"it. Refresh it with a keyed {price.source} call, which rewrites this file")]
+    return _stale_figure(rank.where or "the market-cap rank file", rank.as_of, RANK_STALE_DAYS,
+                         rank.source, "as_of", "the market-cap ranks were read",
+                         "the Rank column and the Top 10 list on chains.html still show them", today)
 
 
 def _check_standards_timeline(site: Site, today: date | None = None) -> list[Problem]:

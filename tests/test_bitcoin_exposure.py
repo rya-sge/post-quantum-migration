@@ -502,7 +502,7 @@ class DollarColumnTest(unittest.TestCase):
         problems = sitedata._check_bitcoin_price(self.site_priced("who knows"), today=date(2026, 12, 22))
         self.assertEqual(len(problems), 1)
         self.assertEqual(problems[0].severity, "warning")
-        self.assertIn("cannot tell how old this price is", problems[0].message)
+        self.assertIn("cannot tell how old this figure is", problems[0].message)
 
     def test_no_price_file_means_nothing_to_warn_about(self):
         site = self.site_priced("2020-01-01T00:00Z")
@@ -514,6 +514,63 @@ class DollarColumnTest(unittest.TestCase):
         site = self.site_priced("2020-01-01T00:00Z")
         stale = [p for p in site.validate() if "the bitcoin price was read" in p.message]
         self.assertEqual(len(stale), 1, "validate() does not reach the price staleness check")
+
+    def test_a_missing_price_file_now_says_so_without_failing_the_build(self):
+        """The whole claim, in one test: absent file, warning present, column absent, no error, page otherwise
+        intact. The silence was the defect — 108 lines of published figure can leave a committed page while the
+        build reports success — but a fresh checkout has no price file and must still build."""
+        unpriced, site = self.page_with(None)
+        self.assertIsNone(site.bitcoin_price)
+        problems = site.validate()
+        # These tests load with no rank file, which errors on every chain with a `cmc_id` (#D5); the claim here is
+        # that the *price* contributes no error, not that the fixture site is error-free.
+        self.assertEqual([p for p in problems if p.severity == "error" and "price" in p.where], [],
+                         "a missing price file never fails the build")
+        spoke = [p for p in problems if "no bitcoin price file" in p.message]
+        self.assertEqual(len(spoke), 1, "a missing price file is no longer silent")
+        self.assertEqual(spoke[0].severity, "warning")
+        self.assertIn("normal state for a fresh checkout", spoke[0].message, "say it is not a fault")
+        self.assertIn("CoinMarketCap", spoke[0].message, "say what writes the file")
+        # Column absent, and the rest of the page untouched: same rows, same headings, no stray dollar figures.
+        priced, _ = self.page_with(self.PRICE)
+        self.assertNotIn("Value (USD)", unpriced)
+        # Named rather than a blanket ban on "$": the comparison section legitimately quotes a source's own
+        # dollar figure, so what must be absent is everything this column computes, not every dollar sign.
+        for gone in ("Every dollar figure here", "Data provided by CoinMarketCap.com", "1,540,701 BTC ("):
+            self.assertNotIn(gone, unpriced, gone)
+        self.assertEqual(unpriced.count("data-filter-item"), priced.count("data-filter-item"))
+        for kept in ("The largest exposed holdings of all", "Script addresses carry the most of it",
+                     'data-label="Balance (BTC)"', "Exposed, and no longer among the hundred largest"):
+            self.assertIn(kept, unpriced, kept)
+
+    def test_a_missing_rank_file_is_an_error_and_stays_one(self):
+        """Not the same case, and the difference is load-bearing. #D5 makes a missing or unusable rank file an
+        **error**, so the Rank column cannot vanish in silence the way the dollar column could. Pinned here so
+        nobody softens it to a warning by analogy with the price."""
+        site = sitedata.load(ROOT / "data", ROOT / "content",
+                             rank_file=ROOT / "no-such-rank-file.json", price_file=ROOT / "no-such-price.json")
+        errors = [p for p in site.validate() if p.severity == "error"]
+        self.assertTrue(errors, "a missing rank file must still fail the build")
+        self.assertTrue(any("rank file" in p.message and "missing" in p.message for p in errors), errors[:3])
+
+    def test_the_rank_warns_at_a_month_and_the_price_at_a_week(self):
+        """The windows differ because the figures do: a rank unchanged for a week is very likely still correct,
+        and a 7-day window there would announce a problem that is not one."""
+        self.assertEqual(sitedata.RANK_STALE_DAYS, 30)
+        self.assertEqual(sitedata.PRICE_STALE_DAYS, 7)
+        read_on = date(2026, 12, 15)
+        for age, expected in ((0, 0), (7, 0), (29, 0), (30, 0), (31, 1), (400, 1)):
+            with self.subTest(age=age):
+                site = sitedata.Site(categories={}, refs={}, terms={}, algorithms={}, timeline=[], guidance=[],
+                                     gaps=[], lessons=[], snapshot="")
+                site.market_rank = sitedata.MarketRank("CoinMarketCap", "2026-12-15", {"solana": 5},
+                                                       "/fixture/market-rank.json")
+                problems = sitedata._check_market_rank_age(site, today=read_on + timedelta(days=age))
+                self.assertEqual(len(problems), expected, f"rank read {age} days ago")
+                if expected:
+                    self.assertEqual(problems[0].severity, "warning")
+                    self.assertIn(f"read {age} days ago", problems[0].message)
+                    self.assertIn("chains.html", problems[0].message, "name the columns that still show it")
 
     def test_a_malformed_price_file_is_an_error_rather_than_a_wrong_number(self):
         for broken in ({"source": "CoinMarketCap"}, {"source": "C", "price_usd": 0, "fetched_at": "x"},
