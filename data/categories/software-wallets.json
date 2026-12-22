@@ -160,7 +160,7 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No post-quantum milestone found for the wallet itself (searched 2026-12-17: the Base blog index and its post-quantum roadmap page, which name only \"wallet providers\" and no wallet product, and the Base documentation). The project's X account was read for 16 and 17 Dec only, so a post between 9 and 15 Dec would not have been seen.",
+        "text": "No post-quantum milestone found for the wallet itself (searched 2026-12-17: the Base blog, its post-quantum roadmap page and the Base documentation)",
         "refs": []
       },
       "details": [
@@ -175,9 +175,21 @@
           "refs": [
             "SW-0007"
           ]
+        },
+        {
+          "text": "This wallet is not one of the 21 names in the joint statement on post-quantum readiness of 14 Dec 2026, which some reports have read the other way [[SW-0039]].",
+          "refs": [
+            "SW-0039"
+          ]
+        },
+        {
+          "text": "What the 17 Dec 2026 search covered: the Base blog index and its post-quantum roadmap page, which name only \"wallet providers\" and no wallet product, and the Base documentation [[SW-0006]]. The project's X account was read for 16 and 17 Dec only, so a post between 9 and 15 Dec would not have been seen.",
+          "refs": [
+            "SW-0006"
+          ]
         }
       ],
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-22",
       "see_also": [
         {
           "category": "smart-wallets",
@@ -230,13 +242,18 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-17: the Exodus site, its full press-release index and its X account, whose most recent post is from 20 Nov 2026). Exodus is not among the 21 named signatories of the 14 Dec 2026 joint statement [[SW-0039]].",
-        "refs": [
-          "SW-0039"
-        ]
+        "text": "No published milestone found (searched 2026-12-17: the Exodus site, its press-release index and its X account, last posting 20 Nov 2026)",
+        "refs": []
       },
-      "details": [],
-      "as_of": "2026-12-17"
+      "details": [
+        {
+          "text": "Exodus is not one of the 21 names in the joint statement on post-quantum readiness of 14 Dec 2026, whose signatories undertake to \"prepare support for new signature schemes and secure migration pathways as networks become ready\" [[SW-0039]].",
+          "refs": [
+            "SW-0039"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "pera",
@@ -364,8 +381,16 @@
         "text": "No published milestone found (searched 2026-12-17: the Electrum 4.9.0 release notes, which contain no mention of quantum, the project's issue tracker and its X account).",
         "refs": []
       },
-      "details": [],
-      "as_of": "2026-12-17"
+      "details": [
+        {
+          "text": "Chain context: Bitcoin's consensus accepts no post-quantum signature, so no Bitcoin wallet can protect coins on its own; Sparrow's maintainer puts it as needing a soft fork, and Bitcoin Core developers made post-quantum signatures their top protocol priority on 3 Dec 2026 [[SW-0015]] [[SW-0017]].",
+          "refs": [
+            "SW-0015",
+            "SW-0017"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
     },
     {
       "id": "sparrow",
