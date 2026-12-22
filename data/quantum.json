@@ -501,7 +501,7 @@
   "deadlines": [
     {
       "who": "NIST (United States)",
-      "text": "Quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. On 3 Dec 2026 NIST said it will soon release a revised, more aggressive deprecation timeline; NIST's own publication news still carried no such timeline when it was last read, on 17 Dec 2026 [[GU-0001]] [[GU-0061]]. NIST wrote that statement after assessing research results reported by Anthropic, and gives the rapid advances of both AI and quantum computing as its reason to re-examine how long quantum-vulnerable algorithms stay adequate, so the revision is not a reading of the hardware above [[GU-0001]].",
+      "text": "Quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. On 3 Dec 2026 NIST said it will soon release a revised, more aggressive deprecation timeline; no revised timeline was in NIST's own publication news when it was last read, on 22 Dec 2026 [[GU-0001]] [[GU-0061]]. NIST wrote that statement after assessing research results reported by Anthropic, and gives the rapid advances of both AI and quantum computing as its reason to re-examine how long quantum-vulnerable algorithms stay adequate, so the revision is not a reading of the hardware above [[GU-0001]].",
       "refs": ["GU-0002", "GU-0001", "GU-0061"]
     },
     {
