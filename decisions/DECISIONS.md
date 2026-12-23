@@ -2886,9 +2886,14 @@ edition, as recorded above.
 
 ### D345 — An author is named; a person whose post is the evidence is described by role (2026-12-23)
 
-**Decision:** a person cited as the **author** of a public technical document is named in the reference. A
-person whose post is being used as **evidence** of a fact about a project is described by role instead —
-"DFINITY's founder", "Aptos Labs' chief technology officer" — and not named.
+**Decision:** a person cited as the **author** of a public document is named — in a reference field or in
+site prose alike. A person whose post is being used as **evidence** of a fact about a project is described
+by role instead — "DFINITY's founder", "Aptos Labs' chief technology officer" — and not named.
+
+**This entry was widened the same day it was written.** It first governed reference fields only. The
+maintainer extended it to site prose within hours, on the Bitcoin case below, so the rule is one rule and
+not two; the narrower first form is recorded here rather than left implied, because a later seat reading
+only the surrounding entries would not otherwise know the scope had moved.
 
 **Why both halves exist.** Naming the author of a document is citation, which is what a bibliography does
 everywhere, and removing the name would make the site worse at crediting work. Describing by role the person
@@ -2910,16 +2915,39 @@ are author citations: `CU-0107` and `HW-0066`/`HW-0067` are company blog posts b
 technology officer, and `AL-0053` is an academic paper carrying its three authors. No reference anywhere
 names a person whose post is being used as evidence. The sweep was a check and produced no edits.
 
-**One case sits outside this rule and is left to the maintainer.** A detail line of the Bitcoin row names
-nine Bitcoin Core developers in **site prose**, not in a reference, as the signatories of a public statement
-of priority. The rule above governs references; the stricter standing rule for site text is a separate
-question, and that row belongs to another seat.
+**The Bitcoin case is what widened the rule, and the nine names stay.** A detail line of the Bitcoin row
+names nine Bitcoin Core developers in site prose as the signatories of a public statement of 3 December 2026
+making post-quantum signatures their top priority. They signed under their own names for exactly that
+purpose, so they are authors cited as authors — and here the signature list **is** the evidence: without it
+the claim is weaker and a reader cannot check who made it. The row was not changed.
+
+**It sits beside the standing rule that the site does not name private individuals, not against it. The
+distinction is authorship, not prominence.** A well-known person whose private remark is quoted as evidence
+is still described by role; an unknown person who put their name to a public document is still named. Fame
+does not earn a name and obscurity does not forfeit one.
+
+**What the published prose actually contains, counted rather than assumed.** On `main`'s built Blockchains
+page the nine-name list appears **once**, not repeatedly, and two further people are named in prose: ten
+developers are described as led by the author of "Design for a Bitcoin cryptography upgrade", and a line of
+wallet guidance is attributed to the person who published it. Both are authors cited as authors. So the rule
+reaches three distinct prose patterns on one page, which is a better reason to write it down than any repeat
+count would have been.
+
+**The edge a later seat will hit, named here because it is genuinely close.** That guidance line rests on a
+personal X post, and `CH-1087` and `CH-1088` rest on personal X posts too, yet one is named and the others
+are described by role. The difference is what the post is being used for: the guidance is its author's own
+recommendation, attributed to him, while the other two are evidence of what Aptos and the Internet Computer
+are doing — a claim about an employer. **Ask what the claim is about, not what platform it was published
+on.**
 
 **Alternatives considered:** naming in both cases, rejected because it makes a private person the subject of
 a claim about a company; describing by role in both cases, rejected because it strips authors of credit and
-breaks the one thing a citation is for.
+breaks the one thing a citation is for; and keeping the rule to reference fields, rejected by the maintainer
+because the same act of citation happens in prose and a rule that stopped at the field boundary would have
+forced the nine signatories out of a line that needs them.
 
-**Decided by:** the maintainer, settling a question an assistant raised and had declined to decide.
+**Decided by:** the maintainer, in two steps the same day — the reference rule first, then the extension to
+prose on the Bitcoin case, both settling a question an assistant raised and had declined to decide.
 
 ### D347 — A retired source says so in its own title, for these three references only (2026-12-23)
 
