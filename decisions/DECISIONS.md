@@ -341,6 +341,7 @@ Each entry says who decided:
   - [D325 — What a version of this project is, and what earns a changelog entry (2026-12-22)](#d325--what-a-version-of-this-project-is-and-what-earns-a-changelog-entry-2026-12-22)
   - [D339 — What each check can see, written down because three of them were confused in one day (2026-12-23)](#d339--what-each-check-can-see-written-down-because-three-of-them-were-confused-in-one-day-2026-12-23)
   - [D344 — The changelog's one-line test governs, and its four conditions are instances of it (2026-12-23)](#d344--the-changelogs-one-line-test-governs-and-its-four-conditions-are-instances-of-it-2026-12-23)
+  - [D354 — A superseded figure on a published page earns a patch release, not a wait (2026-12-23)](#d354--a-superseded-figure-on-a-published-page-earns-a-patch-release-not-a-wait-2026-12-23)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -5175,6 +5176,58 @@ rejected because the one-line test already covers it and a fifth condition invit
 case unwritten, rejected because the next seat would re-derive the closed-list reading and omit the entry.
 
 **Decided by:** the orchestrator, on an assistant's flag that the two readings disagreed for this change.
+
+### D354 — A superseded figure on a published page earns a patch release, not a wait (2026-12-23)
+
+**Decision:** when a published row is found to carry a figure or a settled fact that its source has since
+revised, the update is cut as a patch release at once, rather than held for the next planned release.
+`0.2.1` was cut the same day as `0.2.0` for seven such statements across the Ethereum row, the Besu row and
+the validator registration diagram.
+
+**Why:** the maintainer decided it. A superseded figure is not new scope, and holding it leaves the site
+asserting something its own source no longer says. `CHANGELOG.md` already allows this: while the version is
+`0.x`, a change the MAJOR rule describes may arrive in a MINOR release, so a patch is within the scale the
+file states. It is also PATCH on
+[D325](#d325--what-a-version-of-this-project-is-and-what-earns-a-changelog-entry-2026-12-22)'s own
+definition, "the site's answer about something it already covers changed".
+
+**What moved.** EIP-8141 revised every leanSPHINCS parameter in one commit on 20 December 2026: the public
+key from 36 to 40 bytes, the signature from 5,646 to 6,772, the verifier from 21,200 to 23,500 gas, the
+signing limit from 340,000 to at most 130,687 requests for a standard key, and the claim key from the
+Keccak-256 hash of the public key to the key itself. The same revision carried the leanXMSS registration key
+from 36 to 40 bytes, which reached the Besu row and the diagram. Separately, All Core Devs Consensus #194
+made PQ Orbit Izar's lead change on 22 December, settling a choice the cell recorded as open.
+
+**These were `Changed`, not `Fixed`, and the EIP's history is what decides it.** Each figure was correct
+when written, and the cells carried their own date of 11 December, which is what the specification said
+then. The site was right when it published and the subject moved nine days later: exactly the distinction
+D325 draws. Two consequences follow. The entries do not state the old claim, because a claim that changed is
+not a claim that was wrong. And the reference whose title records "LEANSPHINCS_VERIFIER stays at 21,200 gas"
+is left as it stands, because it reports the commit it cites accurately, even though the cell beside it now
+says 23,500.
+
+**How it was found, and what no check could see.** A seat writing a LinkedIn post from the row was told to
+verify every figure at its source rather than trust the row, and found the first of them. No check on this
+repository could have: `build.py --check` validates shape, and every one of these figures was internally
+consistent and correctly dated. Only a comparison against the upstream document at its current head finds a
+figure whose source has moved, which is the same lesson as
+[D253](#d253--a-dated-absence-may-not-be-republished-without-re-checking-it-2026-12-18) for absences.
+
+**A dated cell is not a defence once the row is republished.** The cells said "as of 2026-12-11" and the
+row's `as_of` said 22 December, so a reader met nine-day-old parameters presented as current. An internal
+date-stamp records when a figure was read; it does not stop the row asserting it today.
+
+**Alternatives considered:** folding the updates into `0.3.0` without a version, rejected because the release
+history would then hold no record of the correction; and holding them until `0.3.0` closed, rejected by the
+maintainer because the superseded figures would stay published meanwhile.
+
+**Decided by:** the maintainer, in interview mode, choosing a patch release over both alternatives.
+
+*Correction, 2026-12-23: this entry first called the figures wrong rather than superseded, and classed the
+changelog entries as `Fixed`. The assistant had checked the figures against the current EIP only, not
+against its history, and put that framing to the maintainer in the question that settled the release. The
+EIP's git history shows every figure was accurate when written and revised on 20 December, so the entry and
+the changelog now read `Changed`.*
 
 ## Workflow and commits
 

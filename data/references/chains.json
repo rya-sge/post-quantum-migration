@@ -5341,5 +5341,14 @@
     "url": "https://www.stacks.co/blog/stacks-post-quantum-vault-testnet",
     "kind": "official",
     "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1112",
+    "title": "PQ Orbit becomes the lead change for Izar: \"All Core Devs Consensus (ACDC) #194 scheduled PQ Orbit as the lead change for Izar.\" The call \"confirmed the attester slashing pause for Glamsterdam, chose a zero registration fee for EIP-8483 and scheduled EIP-4758 for Hegotá\", and \"agreed to stage Izar in two upgrades, starting with a fork that stops processing key registrations\". On what is not settled: \"PQ Orbit's final parameters and the Izar activation date remain open.\" This supersedes the entry of 16 Dec 2026, which recorded that consensus-specs had added Izar as the common base for PQ Gasper and PQ Orbit and that \"the choice between the designs remains open\"",
+    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "date": "2026-12-22",
+    "url": "https://pq.ethereum.org/updates/",
+    "kind": "official",
+    "accessed": "2026-12-23"
   }
 ]

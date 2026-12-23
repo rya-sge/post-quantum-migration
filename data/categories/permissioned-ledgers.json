@@ -72,7 +72,7 @@
           ]
         },
         {
-          "text": "The same branch adds Ethereum's post-quantum registration requests for {{validator|validators}} and builders ([[std:eip-8483]], 36-byte leanXMSS keys); proof-of-authority chains without the system contracts keep a no-op request coordinator [[PL-0005]]",
+          "text": "The same branch adds Ethereum's post-quantum registration requests for {{validator|validators}} and builders ([[std:eip-8483]], 40-byte leanXMSS keys); proof-of-authority chains without the system contracts keep a no-op request coordinator [[PL-0005]]",
           "refs": [
             "PL-0005"
           ]
@@ -96,7 +96,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-23"
     },
     {
       "id": "corda",

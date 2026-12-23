@@ -62,6 +62,16 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 
 ## Unreleased
 
+## [0.2.1] - 2026-12-23
+
+### Changed
+
+- Blockchains, Ethereum — the leanSPHINCS parameters in the accounts cells, after EIP-8141 revised all of them on 20 December 2026. The public key is 40 bytes, a 20-byte seed followed by a 20-byte tree root; its signature is 6,772 bytes; its built-in verifier costs 23,500 gas, which is also what the cell on the intrinsic-cost change of 18 December now records; a standard key is specified for at most 130,687 signing requests and an automated key for 33,981,680, and neither the verifier nor the protocol counts them; and the key the verifier checks is the public key itself, where the earlier draft hashed it. The cells carried the previous figures under their own date of 11 December, which is what they specified then.
+- Blockchains, Ethereum — consensus. PQ Orbit is Izar's lead change, scheduled at All Core Devs Consensus #194 on 22 December, which also agreed to stage Izar in two upgrades and left PQ Orbit's final parameters and the Izar activation date open. The cell followed the call of 16 December, which recorded the choice between PQ Orbit and PQ Gasper as open.
+- The leanXMSS registration key size in two further places, after the same revision carried it from 36 to 40 bytes:
+  - Permissioned ledgers, Hyperledger Besu — the post-quantum registration requests carry 40-byte leanXMSS keys.
+  - The validator registration diagram — a validator's withdrawal address commits 80 bytes of post-quantum material, a 40-byte leanXMSS public key and 40 bytes intended for VRF data.
+
 ## [0.2.0] - 2026-12-23
 
 ### Added

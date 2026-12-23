@@ -2505,8 +2505,8 @@
         "consensus": {
           "level": "testing",
           "where": "devnet",
-          "text": "Two devnet families run: the pq-devnets, which aggregate leanXMSS ({{xmss}}) signatures with leanVM, and orb-devnet-0, which tests PQ Orbit from genesis without leanVM and reached finalised epochs on 17 Dec 2026 [[CH-0055]] [[CH-1009]] [[CH-1010]]; a consensus-layer path for Q1 2027 is being explored [[CH-0054]]; [[std:eip-8530]] (Draft, 3 Dec) specifies the switch from BLS to leanXMSS, with STARK proofs in place of aggregate signatures [[CH-0138]]; validator key registration ([[std:eip-8483]]) scheduled for Hegotá on 10 Dec [[CH-0141]]. Ethlabs' pq-orbit proposal of 10 Dec is now [[std:eip-8558]] (Draft, created 11 Dec), which drops proof aggregation and caps an epoch's attesters at 6,144 core seats plus 2,048 sampled ones [[CH-1008]] [[CH-0161]]. consensus-specs added Izar on 16 Dec as the shared base for both designs, and the choice between them is open [[CH-1011]]",
-          "short": "pq-devnets ({{xmss}}, leanVM) and orb-devnet-0 (PQ Orbit, no leanVM, finalised 17 Dec); EIP-8530 or EIP-8558, open",
+          "text": "Two devnet families run: the pq-devnets, which aggregate leanXMSS ({{xmss}}) signatures with leanVM, and orb-devnet-0, which tests PQ Orbit from genesis without leanVM and reached finalised epochs on 17 Dec 2026 [[CH-0055]] [[CH-1009]] [[CH-1010]]; a consensus-layer path for Q1 2027 is being explored [[CH-0054]]; [[std:eip-8530]] (Draft, 3 Dec) specifies the switch from BLS to leanXMSS, with STARK proofs in place of aggregate signatures [[CH-0138]]; validator key registration ([[std:eip-8483]]) scheduled for Hegotá on 10 Dec [[CH-0141]]. Ethlabs' pq-orbit proposal of 10 Dec is now [[std:eip-8558]] (Draft, created 11 Dec), which drops proof aggregation and caps an epoch's attesters at 6,144 core seats plus 2,048 sampled ones [[CH-1008]] [[CH-0161]]. consensus-specs added Izar on 16 Dec as the shared base for both designs [[CH-1011]], and on 22 Dec All Core Devs Consensus #194 made PQ Orbit the lead change for Izar, leaving its final parameters and the Izar activation date open [[CH-1112]]",
+          "short": "pq-devnets ({{xmss}}, leanVM) and orb-devnet-0 (PQ Orbit, finalised 17 Dec); PQ Orbit is Izar's lead change, date open",
           "refs": [
             "CH-0055",
             "CH-0054",
@@ -2516,7 +2516,8 @@
             "CH-1008",
             "CH-1009",
             "CH-1010",
-            "CH-1011"
+            "CH-1011",
+            "CH-1112"
           ]
         }
       },
@@ -2527,7 +2528,7 @@
         "ecdsa-secp256k1",
         "bls12-381"
       ],
-      "params": "leanSPHINCS (accounts); leanXMSS (validators), aggregated with leanVM in EIP-8530, or unaggregated with a capped attester set in EIP-8558",
+      "params": "leanSPHINCS (accounts); leanXMSS (validators), unaggregated with a capped attester set in EIP-8558, Izar's lead change since 22 Dec, rather than aggregated with leanVM in EIP-8530",
       "milestone": {
         "text": "Q1 2027: Hegotá on mainnet, favoured by the EF [[CH-0054]]",
         "date": "2027-03",
@@ -2560,14 +2561,15 @@
           ]
         },
         {
-          "text": "Izar: validators switch from BLS to leanXMSS, through PQ Gasper ([[std:eip-8530]], aggregated with leanVM) or PQ Orbit (not aggregated, a capped attester set), not chosen yet; the plan targets H1 2027, and PQ Orbit could come with Hegotá instead [[CH-0851]] [[CH-0138]] [[CH-0161]]",
+          "text": "Izar: validators switch from BLS to leanXMSS, and on 22 Dec All Core Devs Consensus #194 made PQ Orbit (not aggregated, a capped attester set) the lead change, over PQ Gasper ([[std:eip-8530]], aggregated with leanVM); the plan targets H1 2027, and PQ Orbit's parameters and the activation date are open [[CH-0851]] [[CH-0138]] [[CH-0161]] [[CH-1112]]",
           "layer": "consensus",
           "level": "planned",
           "date": "2027",
           "refs": [
             "CH-0851",
             "CH-0138",
-            "CH-0161"
+            "CH-0161",
+            "CH-1112"
           ]
         },
         {
@@ -2673,7 +2675,7 @@
           ]
         },
         {
-          "text": "[[std:eip-8141]] frame transactions define two built-in verifiers, as of 2026-12-11: secp256k1 at 3,000 gas and leanSPHINCS at 21,200 gas (a 36-byte public key and a 5,646-byte signature; the key is the Keccak-256 hash of the public key); the 11 Dec revision removed the P-256 verifier of the earlier draft [[CH-0143]] [[CH-0160]]; meanwhile an [[std:erc-4337]] account for leanSPHINCS, ready within a month or two before Hegotá, is being explored by the EF, Ethlabs and core developers [[CH-0145]]",
+          "text": "[[std:eip-8141]] frame transactions define two built-in verifiers, as of 2026-12-22: secp256k1 at 3,000 gas, whose key is the signer's address, and leanSPHINCS at 23,500 gas, whose key is the 40-byte public key itself, a 20-byte seed and a 20-byte tree root, checked against a 6,772-byte signature; the 11 Dec revision removed the P-256 verifier of the earlier draft [[CH-0143]] [[CH-0160]]; meanwhile an [[std:erc-4337]] account for leanSPHINCS, ready within a month or two before Hegotá, is being explored by the EF, Ethlabs and core developers [[CH-0145]]",
           "refs": [
             "CH-0143",
             "CH-0160",
@@ -2712,7 +2714,7 @@
           ]
         },
         {
-          "text": "A leanSPHINCS key is specified for a limited number of signatures, 340,000 in its standard profile, and the protocol does not count them, so a high-volume signer must move to a new key before the limit [[std:eip-8141]]",
+          "text": "A leanSPHINCS key is specified for a limited number of signing requests, 130,687 in its standard profile and 33,981,680 for an automated key, and neither the verifier nor the protocol counts them, so a high-volume signer must move to a new key before the limit [[std:eip-8141]]",
           "refs": []
         },
         {
@@ -2745,13 +2747,13 @@
           ]
         },
         {
-          "text": "[[std:eip-8141]] lowered FRAME_TX_INTRINSIC_COST from 12,000 to 9,000 gas on 18 Dec 2026, keeping the leanSPHINCS verifier at 21,200 gas. That is not a discount: the rationale gives 9,000 as [[std:eip-2780]]'s 12,000 gas base cost less the 3,000 allocated to one ECDSA recovery, which a frame transaction postpones to the point where a signature is actually verified [[CH-1015]]",
+          "text": "[[std:eip-8141]] lowered FRAME_TX_INTRINSIC_COST from 12,000 to 9,000 gas on 18 Dec 2026, keeping the leanSPHINCS verifier at 23,500 gas. That is not a discount: the rationale gives 9,000 as [[std:eip-2780]]'s 12,000 gas base cost less the 3,000 allocated to one ECDSA recovery, which a frame transaction postpones to the point where a signature is actually verified [[CH-1015]]",
           "refs": [
             "CH-1015"
           ]
         }
       ],
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "legacy_keys": {
         "label": "Revoked",
         "text": "[[std:eip-7851]], a draft that All Core Devs Execution #251 scheduled into Hegotá, lets a delegated account write an ECDSA-disabled delegation after which “the original ECDSA key can no longer authorize transactions”, and states as its invariant that once that authority is disabled “it can never be restored” [[CH-1048]] [[CH-1031]]. It reaches only an account that has already delegated to wallet code under [[std:eip-7702]]; for accounts whose keys never move, the Foundation calls freezing a community governance question with no choice made [[CH-0852]]",
