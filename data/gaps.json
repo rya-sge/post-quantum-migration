@@ -125,7 +125,7 @@
         "on Bitcoin the exposure sits in early P2PK outputs, over 1.7 million BTC, in reused addresses and in {{taproot}} outputs [[AL-0022]]; a hashed address never spent from reveals its key only when it is spent [[CH-0075]]",
         "the authors of the draft [[std:bip-361]] say no rescue protocol is believed possible for P2PK coins, since their owner knows nothing an attacker would not, and back a separate proposal for them [[CH-0074]]",
         "the one wallet overlay tracked here that lets a holder commit a post-quantum claim to a coin covers single-key addresses only, and refuses P2PK and {{taproot}} outputs [[SW-0029]] [[SW-0024]]",
-        "Zcash expects funds left in the Sprout, Sapling and Orchard pools to become permanently unspendable once those protocols are switched off [[CH-0050]]; Celestia plans to be able to freeze {{ecdsa}} accounts, with recovery by a {{zero-knowledge}} proof of the seed phrase deferred until a freeze is imminent [[CH-0250]]"
+        "Zcash's ZIP 2005 says funds left in the Sprout, Sapling and Orchard pools would not be recoverable and \"would be inaccessible after their respective protocols are disabled\" [[CH-0050]]; Celestia plans to be able to freeze {{ecdsa}} accounts, with recovery by a {{zero-knowledge}} proof of the seed phrase deferred until a freeze is imminent [[CH-0250]]"
       ],
       "Holders who can act did act: after the NSA's warning of 2 Dec 2026, more than 610,000 transactions moved over $30 billion out of addresses with exposed public keys, cutting their share of all bitcoin from 35.9% to 33%, about $1 billion of it untouched for ten years (Chainalysis, a third party) [[CH-0166]]. What stays behind is what no holder can move."
     ],

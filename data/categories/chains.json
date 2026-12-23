@@ -2366,9 +2366,9 @@
       },
       "layers": {
         "accounts": {
-          "level": "live",
-          "text": "Ironwood recoverable pool live [[CH-0050]]; NU8 (ZIP 280) activated on Mainnet at the fixed height 3,685,000, which the chain passed on 17 Dec 2026, adding post-quantum transparent addresses secured by the hash-based Bonsai signature scheme [[CH-0163]] [[CH-0164]] [[CH-0165]]; Zcash announced the same day that the upgrade \"has successfully activated on mainnet\" [[CH-0914]] [[CH-0906]] [[CH-0915]]. Only transparent addresses are covered: the shielded pools keep their existing cryptography, and Sapling is closed to new value; no Bonsai-signed or version 7 transaction has been found on Mainnet yet (searched 2026-12-17), which is why the level is \"live\" and not \"partly live\". ZIP 273 and ZIP 274 are both drafts, and ZIP 274 says an external audit of the scheme is in progress and that deployment depends on its outcome [[CH-0164]].",
-          "short": "NU8 activated on Mainnet at height 3,685,000 (17 Dec 2026): hash-based post-quantum transparent addresses, transparent only",
+          "level": "production",
+          "text": "Ironwood recoverable pool live [[CH-0050]]; NU8 (ZIP 280) activated on Mainnet at the fixed height 3,685,000, which the chain passed on 17 Dec 2026, adding post-quantum transparent addresses secured by the hash-based Bonsai signature scheme [[CH-0163]] [[CH-0164]] [[CH-0165]]; Zcash announced the same day that the upgrade \"has successfully activated on mainnet\" [[CH-0914]] [[CH-0906]] [[CH-0915]]. Only transparent addresses are covered: the shielded pools keep their existing cryptography, and Sapling takes no new value, though ZEC already in it can still be moved out. A measurement posted on the Zcash Community Forum on 19 Dec 2026 pulled every version 7 transaction from Mainnet since activation and counted 325 non-coinbase ones through block 3,691,238: 121 spend post-quantum inputs (228 inputs in all) and 288 create post-quantum outputs, which is the use the level \"in production\" asks for [[CH-1063]]. ZIP 273 and ZIP 274 are both drafts, and ZIP 274 says an external audit of the scheme is in progress and that deployment depends on its outcome [[CH-1064]] [[CH-0164]].",
+          "short": "325 version 7 transactions on Mainnet since NU8 activated, 121 spending post-quantum inputs (a community scan)",
           "refs": [
             "CH-0050",
             "CH-0163",
@@ -2376,7 +2376,9 @@
             "CH-0165",
             "CH-0906",
             "CH-0914",
-            "CH-0915"
+            "CH-0915",
+            "CH-1063",
+            "CH-1064"
           ]
         },
         "consensus": {
@@ -2437,6 +2439,19 @@
           ]
         },
         {
+          "text": "What the measurement of 19 Dec 2026 is and is not: a community member's own scan of Mainnet posted on the Zcash Community Forum, not an Electric Coin Company or Zcash Foundation publication, and the thread says its chart's ML-DSA bars are the author's own estimates [[CH-1063]]",
+          "refs": [
+            "CH-1063"
+          ]
+        },
+        {
+          "text": "Its transaction counts can be rechecked by anyone who reads the chain, and the per-input size it reports reconciles with ZIP 274's 7,812-byte signature and 40-byte public key [[CH-1063]] [[CH-1064]]",
+          "refs": [
+            "CH-1063",
+            "CH-1064"
+          ]
+        },
+        {
           "text": "Today: zcashd's key code signs with {{ecdsa}} on secp256k1 [[CH-0202]]; shielded Sapling and Orchard spends are authorised by RedJubjub and RedPallas spend authorization signatures [[CH-0203]]",
           "refs": [
             "CH-0202",
@@ -2444,7 +2459,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-22",
       "legacy_keys": {
         "label": "Separate account",
         "text": "NU8 adds post-quantum transparent addresses with their own key and address derivation, so funds move to a new address; the existing transaction formats stay valid after NU8, and the shielded pools keep their own cryptography [[CH-0164]]",
@@ -6064,19 +6079,24 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "SIP-5 (Draft, 27 Jul 2026) lets an EVM address register an {{ml-dsa|ML-DSA-44}} key and keep its address and balances; a later cutoff height set by governance disables classical {{eoa|EOA}} signatures [[CH-0513]] [[CH-0512]]",
-          "short": "Draft SIP-5 (27 Jul 2026): register an ML-DSA-44 key keeping the address; governance later disables classical signatures",
+          "text": "SIP-5, created 27 Jul 2026 and set to Final on 22 Dec 2026, lets an EVM address register an {{ml-dsa|ML-DSA-44}} key and keep its address and balances; a later cutoff height set by governance disables classical {{eoa|EOA}} signatures [[CH-1065]] [[CH-0513]] [[CH-0512]]",
+          "short": "SIP-5, Final on 22 Dec 2026: register an ML-DSA-44 key keeping the address; governance later disables classical signatures",
           "refs": [
+            "CH-1065",
             "CH-0513",
             "CH-0512"
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "SIP-5 leaves consensus keys out of scope [[CH-0514]]; validators sign with {{eddsa|Ed25519}} [[CH-0515]]. No post-quantum plan for consensus found (searched 2026-12-13)",
+          "level": "planned",
+          "text": "SIP-5 was rewritten on 16 Dec 2026 and set to Final on 22 Dec 2026, retitled \"Post-Quantum Authorization for EVM Accounts and Validators\": validators rotate their consensus keys from {{eddsa|Ed25519}} to {{ml-dsa|ML-DSA-44}}, with no dual-signature envelope and no fallback to the old key [[CH-1065]] [[CH-1066]]. A MsgRotateConsKey message rotates the key with a proof of possession and keeps the operator identity, delegations and voting power, and the governance parameter H_V is the first height at which classical consensus keys are disabled, schedulable only once every active validator and every pending validator-set update holds an ML-DSA-44 key [[CH-1066]] [[CH-1067]]. The implementation lags the specification: validator key generation on both main and release/v6.9 still accepts Ed25519 only, so Sei validators sign with Ed25519 today (checked 22 Dec 2026) [[CH-0515]] [[CH-1068]].",
+          "short": "SIP-5, Final on 22 Dec 2026, rotates consensus keys to ML-DSA-44; the code still generates Ed25519 keys only",
           "refs": [
-            "CH-0514",
-            "CH-0515"
+            "CH-1065",
+            "CH-1066",
+            "CH-1067",
+            "CH-0515",
+            "CH-1068"
           ]
         }
       },
@@ -6089,14 +6109,21 @@
       ],
       "params": "ML-DSA-44",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-13)",
+        "text": "No dated next step published: SIP-5 is Final, and its cutoff heights are left to governance (searched 2026-12-22)",
         "refs": []
       },
       "details": [
         {
-          "text": "Sei Labs presents SIP-5 as a proposal for the ecosystem to discuss; accounts that never add a post-quantum key could still receive funds after the cutoff but not send [[CH-0512]]",
+          "text": "Sei Labs presented SIP-5 in July 2026 as a proposal for the ecosystem to discuss; accounts that never add a post-quantum key could still receive funds after the cutoff but not send [[CH-0512]]",
           "refs": [
             "CH-0512"
+          ]
+        },
+        {
+          "text": "The July draft left consensus keys out of scope [[CH-0514]]; the rewrite of 16 Dec 2026 brought them in and retitled the proposal, and the status moved to Final on 22 Dec 2026 [[CH-1065]]",
+          "refs": [
+            "CH-0514",
+            "CH-1065"
           ]
         },
         {
@@ -6106,9 +6133,10 @@
           ]
         },
         {
-          "text": "Today: the validator key generator accepts only Ed25519 keys [[CH-0515]]",
+          "text": "Today: the validator key generator accepts only Ed25519 keys, on main as on the release/v6.9 branch [[CH-0515]] [[CH-1068]]",
           "refs": [
-            "CH-0515"
+            "CH-0515",
+            "CH-1068"
           ]
         },
         {
@@ -6118,7 +6146,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-22"
     },
     {
       "id": "sonic",
@@ -8325,7 +8353,7 @@
       ]
     },
     {
-      "text": "Coins whose owners cannot act, such as lost keys and early P2PK outputs: the authors of the draft [[std:bip-361]] say no rescue protocol is believed possible for P2PK coins, since the owner knows nothing an attacker would not, and back a separate Hourglass proposal for them [[CH-0074]]; Bitcoin's output-type proposals leave freezing or burning aside [[CH-0073]] [[HW-0006]]. Celestia plans to be able to freeze ECDSA accounts, with recovery by a {{zero-knowledge}} proof of the seed phrase deferred until a freeze is imminent [[CH-0250]]. Zcash's ZIP 2005 expects funds left in the Sprout, Sapling and Orchard pools to become permanently unspendable once those protocols are switched off [[CH-0050]].",
+      "text": "Coins whose owners cannot act, such as lost keys and early P2PK outputs: the authors of the draft [[std:bip-361]] say no rescue protocol is believed possible for P2PK coins, since the owner knows nothing an attacker would not, and back a separate Hourglass proposal for them [[CH-0074]]; Bitcoin's output-type proposals leave freezing or burning aside [[CH-0073]] [[HW-0006]]. Celestia plans to be able to freeze ECDSA accounts, with recovery by a {{zero-knowledge}} proof of the seed phrase deferred until a freeze is imminent [[CH-0250]]. Zcash's ZIP 2005 says funds left in the Sprout, Sapling and Orchard pools would not be recoverable and \"would be inaccessible after their respective protocols are disabled\" [[CH-0050]].",
       "refs": [
         "CH-0074",
         "CH-0073",

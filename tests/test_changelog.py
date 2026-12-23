@@ -84,7 +84,12 @@ class ChangelogPageTest(unittest.TestCase):
     def test_each_release_is_an_h2_with_its_date_in_the_one_format(self):
         headings = [(level, inner) for level, _, inner in HEADING.findall(self.html) if level == "2"]
         self.assertTrue(headings, "no release heading on the page")
-        self.assertIn("0.1.0", TAG.sub("", headings[0][1]))
+        words = [TAG.sub("", inner) for _, inner in headings]
+        # Newest first: the unreleased entries sit above the numbered releases, and the section only shows while
+        # it holds entries. So the first heading is "Since the last version" whenever `## Unreleased` has any.
+        if len(words) > 1:
+            self.assertEqual(words[0], "Since the last version", words)
+        self.assertTrue(any("0.1.0" in heading for heading in words), words)
         for iso, shown in TIME_TAG.findall(self.html):
             self.assertRegex(iso, r"^\d{4}-\d{2}-\d{2}$")
             self.assertEqual(shown, human_date(iso))

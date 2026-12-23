@@ -62,6 +62,18 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 
 ## Unreleased
 
+### Changed
+
+- Blockchains:
+  - Zcash — accounts, live to in production, on a count of version 7 transactions measured on Mainnet.
+  - Sei — consensus, no plan to planned, after SIP-5 was rewritten to cover validator keys and set to Final; the accounts cell now says the proposal is Final rather than a draft, and both cells say the implementation still generates Ed25519 keys only.
+- Privacy protocols:
+  - RAILGUN — a reported move from BN254 to the BLS12 family is now in the row, with the staker vote not held and no timeline published. Both layers keep no plan: BLS12 curves are pairing-based, so the move changes the curve and not the quantum exposure.
+
+### Fixed
+
+- Blockchains and Gaps — Zcash's ZIP 2005: the site said funds left in the Sprout, Sapling and Orchard pools become "permanently unspendable" once those protocols are switched off. The ZIP is conditional, and the pages now use its words: those funds "would not be" recoverable and "would be inaccessible after their respective protocols are disabled".
+
 ## [0.1.0] - 2026-12-22
 
 ### Summary

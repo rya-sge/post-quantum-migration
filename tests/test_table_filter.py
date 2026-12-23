@@ -44,7 +44,7 @@ class TableFilterTest(unittest.TestCase):
             self.assertRegex(self.chains, rf'data-filter="{group}" aria-pressed="false">[^<]+ \({count}\)</button>')
 
     def test_production_group_is_the_accounts_in_production(self):
-        self.assertEqual(self.members("pq-production"), {"qrl", "algorand", "quantus", "abelian", "mochimo", "cellframe", "nervos"})
+        self.assertEqual(self.members("pq-production"), {"qrl", "algorand", "quantus", "abelian", "mochimo", "cellframe", "nervos", "zcash"})
 
     def test_privacy_group_is_the_chains_the_privacy_page_links(self):
         self.assertEqual(
@@ -135,7 +135,7 @@ class LevelSegmentFilterTest(unittest.TestCase):
         """The number is a span of words, never a button the build would have to hide: without the script the reader
         keeps the sentence and meets no control that does nothing (log D212, D241)."""
         self.assertNotRegex(self.chains, r"<button[^>]*class=\"chart-count\"")
-        self.assertIn('<span class="chart-count" data-filter="level-accounts-production">7 In production</span>',
+        self.assertIn('<span class="chart-count" data-filter="level-accounts-production">8 In production</span>',
                       self.chains)
 
     def test_the_script_turns_a_segment_into_a_button_over_the_same_table(self):

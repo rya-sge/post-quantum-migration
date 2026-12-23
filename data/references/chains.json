@@ -4912,5 +4912,59 @@
     "accessed": "2026-12-22",
     "url": "https://github.com/ethereum/EIPs/blob/90057c79/EIPS/eip-8425.md",
     "kind": "official"
+  },
+  {
+    "id": "CH-1063",
+    "title": "NU8 PQ transparent spends: block space cost, measured on mainnet — a community member's own scan of every version 7 transaction since the activation height 3,685,000, reporting 325 non-coinbase version 7 transactions through block 3,691,238, of which 121 spend post-quantum inputs (228 inputs in all) and 288 create post-quantum outputs, with the per-input size reconciled against ZIP 274's 7,812-byte signature and 40-byte public key; the post says the chart's ML-DSA bars are the author's own estimates and \"not from any spec\"",
+    "publisher": "Zcash Community Forum (a community member, not Electric Coin Company or the Zcash Foundation)",
+    "date": "2026-12-19",
+    "accessed": "2026-12-22",
+    "url": "https://forum.zcashcommunity.com/t/nu8-pq-transparent-spends-block-space-cost-measured-on-mainnet/60332",
+    "kind": "third-party"
+  },
+  {
+    "id": "CH-1064",
+    "title": "ZIP 274: Bonsai: A Post-Quantum Transparent Signature Scheme (Draft): \"A public key is 40 bytes and a signature is 7,812 bytes\", and \"An external audit of this scheme is in progress, and deployment depends on its outcome\"",
+    "publisher": "Zcash (zips.z.cash)",
+    "date": "",
+    "accessed": "2026-12-22",
+    "url": "https://zips.z.cash/zip-0274",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1065",
+    "title": "SIP-5: Post-Quantum Authorization for EVM Accounts and Validators, Status Final at 544adcc9 (created 27 Jul 2026, rewritten 16 Dec 2026, set to Final 22 Dec 2026): \"Validators separately rotate their consensus keys from Ed25519 to ML-DSA-44. A validator cutoff ends classical consensus signing after the active validator set has migrated.\"",
+    "publisher": "Sei Improvement Proposals (GitHub)",
+    "date": "2026-12-22",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/sei-protocol/sips/blob/544adcc9720aa07d83d042e8c8c6d3fdf0e6ccd9/sips/sip-5.md#L11-L28",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1066",
+    "title": "SIP-5 at 544adcc9, validator consensus keys: the ml_dsa_44 consensus key type, with \"no dual-signature consensus envelope or fallback to its old Ed25519 key\"; the operator identity, delegations and voting power \"survive a consensus key rotation\"; and the operator-authorized MsgRotateConsKey with a proof of possession under the new key",
+    "publisher": "Sei Improvement Proposals (GitHub)",
+    "date": "2026-12-22",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/sei-protocol/sips/blob/544adcc9720aa07d83d042e8c8c6d3fdf0e6ccd9/sips/sip-5.md#L895-L911",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1067",
+    "title": "SIP-5 at 544adcc9, the validator cutoff: H_V is \"the first consensus signing height whose active validator set permits only post-quantum keys\", schedulable \"only when every member of the active set and every pending validator-set update has an ML-DSA-44 key\"; evidence first included at or after H_V that relies on a classical signature from before it \"MUST NOT trigger slashing\"",
+    "publisher": "Sei Improvement Proposals (GitHub)",
+    "date": "2026-12-22",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/sei-protocol/sips/blob/544adcc9720aa07d83d042e8c8c6d3fdf0e6ccd9/sips/sip-5.md#L948-L954",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1068",
+    "title": "sei-tendermint/privval/file.go on the release/v6.9 branch at f1efb1d8: GenFilePV refuses any key type other than Ed25519 and generates an Ed25519 secret key",
+    "publisher": "Sei Labs (sei-protocol/sei-chain, GitHub)",
+    "date": "2026-12-22",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/sei-protocol/sei-chain/blob/f1efb1d8fa9542a38d592748cb284ed3a2a14f32/sei-tendermint/privval/file.go#L220-L228",
+    "kind": "code"
   }
 ]

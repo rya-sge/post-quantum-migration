@@ -90,6 +90,8 @@ Each entry says who decided:
   - [D287 — Production on a consensus layer is shown by the authority keys and a run of sealed blocks (2026-12-21)](#d287--production-on-a-consensus-layer-is-shown-by-the-authority-keys-and-a-run-of-sealed-blocks-2026-12-21)
   - [D288 — Bittensor's consensus layer moves to production (2026-12-21)](#d288--bittensors-consensus-layer-moves-to-production-2026-12-21)
   - [D289 — A chain read that carries a level is a reference, not a commit message (2026-12-21)](#d289--a-chain-read-that-carries-a-level-is-a-reference-not-a-commit-message-2026-12-21)
+  - [D327 — Zcash accounts move to in production on a community measurement (2026-12-22)](#d327--zcash-accounts-move-to-in-production-on-a-community-measurement-2026-12-22)
+  - [D328 — Sei consensus moves to planned, and the row says the code lags the specification (2026-12-22)](#d328--sei-consensus-moves-to-planned-and-the-row-says-the-code-lags-the-specification-2026-12-22)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -149,6 +151,7 @@ Each entry says who decided:
   - [D317 — A competing tracker is cited for its own author's plans, never for its assessments (2026-12-22)](#d317--a-competing-tracker-is-cited-for-its-own-authors-plans-never-for-its-assessments-2026-12-22)
   - [D320 — A standard's own author line is published text, so a reference may name it (2026-12-22)](#d320--a-standards-own-author-line-is-published-text-so-a-reference-may-name-it-2026-12-22)
   - [D323 — No leanSPHINCS figure is taken from ERC-8373's profile extension (2026-12-22)](#d323--no-leansphincs-figure-is-taken-from-erc-8373s-profile-extension-2026-12-22)
+  - [D329 — A curve change between pairing-based families is not a post-quantum plan (2026-12-22)](#d329--a-curve-change-between-pairing-based-families-is-not-a-post-quantum-plan-2026-12-22)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -1317,6 +1320,81 @@ because the decision log is not served to readers.
 **Decided by:** a seat's finding, accepted by the maintainer with the level move.
 
 
+### D327 — Zcash accounts move to in production on a community measurement (2026-12-22)
+
+**Decision:** the Zcash accounts layer moves from `live` to `production`, on a
+measurement posted to the Zcash Community Forum on 19 December 2026 rather than
+on anything Electric Coin Company or the Zcash Foundation published.
+
+The measurement pulled every version 7 transaction from Mainnet since NU8's
+activation height and reported 325 non-coinbase ones through block 3,691,238, of
+which 121 spend post-quantum inputs and 288 create post-quantum outputs.
+
+**What the row now says about the source**, because the strength of the evidence
+is part of the claim:
+
+- it is a community member's own scan of the chain, not a provider publication;
+- the thread says its chart's ML-DSA bars are the author's own estimates;
+- the transaction counts can be rechecked by anyone who reads the chain, and the
+  per-input size it reports reconciles with ZIP 274's published sizes.
+
+**Why that is enough.** [D62](#d62--in-production-versus-live-announced-2026-12-12)
+asks for proof of use beyond the provider's own announcement, which is exactly
+what a third party counting transactions on the public chain is. A forum post is
+weak as authority and strong as a pointer: the numbers it gives are reproducible
+from the chain, so a reader does not have to trust the poster. The clause it
+replaces — "no Bonsai-signed or version 7 transaction has been found on Mainnet
+yet (searched 2026-12-17)" — was an absence claim, and an absence claim falls to
+one checkable find.
+
+**The precedent, stated narrowly:** a measurement anyone can reproduce from
+public chain data may carry a level, whoever published it, while an unverifiable
+assertion on the same forum may not. What is cited is the measurement, never the
+person, who is a private individual and is not named on the site.
+
+**Alternatives considered:** `partly-live`, rejected because transparent
+addresses are a whole layer of the published scheme rather than a limited or
+experimental corner of it; waiting for an Electric Coin Company or Zcash
+Foundation count, rejected because it would leave a false absence clause on the
+site for as long as the provider stays silent.
+
+**Decided by:** the maintainer.
+
+
+### D328 — Sei consensus moves to planned, and the row says the code lags the specification (2026-12-22)
+
+**Decision:** the Sei consensus layer moves from `none` to `planned`, and the
+cell states in its own text that the implementation lags the specification.
+
+SIP-5 was rewritten on 16 December 2026 and set to Final on 22 December 2026,
+retitled "Post-Quantum Authorization for EVM Accounts and Validators". It
+specifies an `ml_dsa_44` consensus key type with no dual-signature envelope and
+no fallback, a rotation message that preserves operator identity, delegations and
+voting power, and a governance height after which classical consensus signing
+ends.
+
+**Why `planned` and not `testing`:** validator key generation on both `main` and
+`release/v6.9` still refuses every key type but Ed25519, so there is nothing a
+validator can run. A Final specification with no code is a plan, which is what
+`planned` means.
+
+**Why the cell says so out loud.** "Planned" misleads in both directions here
+without the sentence: a reader who knows the specification is Final reads the
+level as too low, and a reader who does not reads it as work already under way.
+The row also keeps its code citation that Sei validators sign with Ed25519 today.
+
+**One trap recorded so the next seat does not fall into it:** SIP-5 specifies
+ML-DSA-44. Upstream CometBFT work has been reported at ML-DSA-65. They are
+different parameter sets and the row must not blur them
+([D294](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)).
+
+**Alternatives considered:** `testing`, rejected for want of any code a validator
+could run; leaving `none`, rejected because the cell's "No post-quantum plan for
+consensus found" was false from 16 December.
+
+**Decided by:** the maintainer.
+
+
 ## Sources and citations
 
 
@@ -2164,6 +2242,36 @@ figure, and was not written. Rejected outright: using it as a current figure.
 **Decided by:** an assistant recommendation in an assessment of six post-quantum ERC pull requests, accepted
 by the run's orchestrator. D61 governs the wider point — a draft proposal one author is still amending is
 not work the project has taken up.
+
+
+### D329 — A curve change between pairing-based families is not a post-quantum plan (2026-12-22)
+
+**Decision:** RAILGUN keeps `none` on both layers, and the privacy-protocols count stays 8 of 9 with no
+published post-quantum plan. The reported move from BN254 to the BLS12 family goes into the row as what it
+is, and the reported modular v3 goes into the details as an architecture note.
+
+**Why:** BLS12 curves are pairing-based, so the move changes which curve the proofs rest on and not whether
+they survive a quantum attacker. "v3 will be modular, so hash-based schemes and STARKs can be added later"
+names no scheme, no parameter set, no timeline and no cost; it says the door is left open, which is not a
+plan to walk through it.
+
+**What the row says about the evidence**, since none of it is RAILGUN's own text:
+
+- two outlets reported it on 17 December 2026, and they do not agree on whether the move belongs to v2 or
+  to v3 development;
+- the RAIL staker vote had not been held, and is reported only as expected "in the coming weeks";
+- RAILGUN's own post could not be read: its site serves no readable news page, and the X account the
+  reports point to describes itself as "RAILGUN Community Education & News Account. (not devs.)".
+
+**No figure is attached to the curve change.** [D284](#d284--the-bn254-warning-states-a-conclusion-and-no-argument-2026-12-21)
+governs BN254, and a move between two pairing-friendly families is not a security claim, so the row carries
+no bit figure for either curve.
+
+**Alternatives considered:** `planned`, rejected because a plan on this site names what it will use; leaving
+the reports out, rejected because the row would then say nothing about a change its sources report, and the
+next reader would look for it.
+
+**Decided by:** the maintainer.
 
 ## Data and categories
 
