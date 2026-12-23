@@ -91,6 +91,8 @@ Each entry says who decided:
   - [D288 — Bittensor's consensus layer moves to production (2026-12-21)](#d288--bittensors-consensus-layer-moves-to-production-2026-12-21)
   - [D289 — A chain read that carries a level is a reference, not a commit message (2026-12-21)](#d289--a-chain-read-that-carries-a-level-is-a-reference-not-a-commit-message-2026-12-21)
   - [D327 — Zcash accounts move to in production on a community measurement (2026-12-22)](#d327--zcash-accounts-move-to-in-production-on-a-community-measurement-2026-12-22)
+  - [D333 — A plan that excludes the layer is "not covered", not "no plan" (2026-12-23)](#d333--a-plan-that-excludes-the-layer-is-not-covered-not-no-plan-2026-12-23)
+  - [D332 — Six account levels move, and each row says what the level rests on (2026-12-23)](#d332--six-account-levels-move-and-each-row-says-what-the-level-rests-on-2026-12-23)
   - [D328 — Sei consensus moves to planned, and the row says the code lags the specification (2026-12-22)](#d328--sei-consensus-moves-to-planned-and-the-row-says-the-code-lags-the-specification-2026-12-22)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
@@ -152,6 +154,8 @@ Each entry says who decided:
   - [D320 — A standard's own author line is published text, so a reference may name it (2026-12-22)](#d320--a-standards-own-author-line-is-published-text-so-a-reference-may-name-it-2026-12-22)
   - [D323 — No leanSPHINCS figure is taken from ERC-8373's profile extension (2026-12-22)](#d323--no-leansphincs-figure-is-taken-from-erc-8373s-profile-extension-2026-12-22)
   - [D329 — A curve change between pairing-based families is not a post-quantum plan (2026-12-22)](#d329--a-curve-change-between-pairing-based-families-is-not-a-post-quantum-plan-2026-12-22)
+  - [D330 — A company channel is the organisation speaking; a personal account needs corroboration (2026-12-23)](#d330--a-company-channel-is-the-organisation-speaking-a-personal-account-needs-corroboration-2026-12-23)
+  - [D331 — An absence check reads the project's own blog and its own X account before it reports nothing (2026-12-23)](#d331--an-absence-check-reads-the-projects-own-blog-and-its-own-x-account-before-it-reports-nothing-2026-12-23)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -1361,6 +1365,86 @@ site for as long as the provider stays silent.
 **Decided by:** the maintainer.
 
 
+### D333 — A plan that excludes the layer is "not covered", not "no plan" (2026-12-23)
+
+**Decision:** Where a project has published a post-quantum plan and that plan leaves out the layer a row
+is rating, the cell is `not covered`, not `none`. The cell's text must say that a plan exists, that this
+layer sits outside it, and point at the plan, so a reader can see why rather than only that.
+
+**Applied today to three consensus cells**, the first use of this level anywhere on the site:
+
+- **QANplatform.** It "concluded the consensus-client decision" by selecting Lighthouse, and then chose a
+  design working "entirely within XLINK, with only minimal patches to the execution client" rather than
+  porting its post-quantum logic into that client. Its MainNet genesis binds each validator to a BLS key,
+  which is classical and pairing-based.
+- **Mantle.** Its plan stages the multisig that controls contract upgrades and names no key that posts
+  blocks.
+- **Fraxtal.** Frax's plan names the accounts, the upgrade multisig and the DVN attestations, and not the
+  sequencer or batcher keys.
+
+**Why this is not a level that moves anything:** `not covered` sits in the `no plan` band beside `none` and
+`n/a`, and in the set the Gaps page counts as a consensus layer behind its accounts layer. So the bands, the
+colours and every published figure stay exactly as they were, and the only new thing on the page is a
+"Not covered" segment of three in the table's overview. What changes is what the cell says, and that is
+the point: "a plan exists and excludes this layer" is a different fact from "no plan was found", and
+until today the site had nowhere to put it.
+
+**Why the rows were wrong before, and not merely out of date:** each said no plan was found on a date after
+the plan had been published. That is the same error as the four rows
+[D331](#d331--an-absence-check-reads-the-projects-own-blog-and-its-own-x-account-before-it-reports-nothing-2026-12-23)
+covers, but with the opposite cause: there a plan was missed, here a plan was read and its exclusion was
+recorded as an absence.
+
+**This governs more rows than these three.** Several OP Stack chains inherit an upstream roadmap that does
+not cover their own keys, and the question arises for each of them. Those rows are deliberately left for a
+later change rather than swept in with this one.
+
+**Alternatives considered:** `planned`, rejected because none of the three has a plan for the layer in
+question; keeping `none`, rejected because it says the project published nothing, which is false, and a
+reader comparing a chain that has published nothing with one whose plan stops short learns nothing from an
+identical cell.
+
+**Decided by:** the maintainer, on a seat's reading of QANplatform's own milestone posts.
+
+### D332 — Six account levels move, and each row says what the level rests on (2026-12-23)
+
+**Decision:** On Chains, the accounts layer moves for six rows, and the consensus layer moves with it where
+one source covers both.
+
+- **Hyperliquid to `testing`** (`where: testnet`). A reference client in Hyperliquid's own GitHub
+  organisation sets, uses and clears an SLH-DSA-SHA2-128s key beside an address's ECDSA key on the
+  testnet; mainnet is unchanged.
+- **Filecoin to `planned` on both layers.** Filecoin published a dated commitment on 11 December 2026 to
+  be fully quantum safe by the end of 2027, with accounts in phase 1 and consensus in phases 1 and 2.
+- **Pharos to `research` on both layers.** Pharos reports a proof of concept that passed internal
+  validation in November 2026; the post-quantum devnet is "in progress" and has not launched, so nothing
+  is usable and `testing` would overstate it.
+- **Mantle to `research`.** Mantle reports internal proofs of concept for two account-abstraction
+  directions and onchain verification tests on its Sepolia testnet, and commits to neither.
+- **Fraxtal to `planned`.** Frax committed to adopting EIP-8141 and its companions "as soon as they're
+  ready", which is a commitment with no date rather than work in progress.
+- **XDC to `research`.** XDC says seven signature approaches are live on eight devnets, ML-DSA-44 for
+  wallets among them. No devnet endpoint or transaction was confirmed, and XinFin's own post-quantum
+  branch states that wallet and transaction signatures are out of its scope, so the claim is the
+  project's and the evidence is not.
+
+**Why each row says what its level rests on:** these six levels rest on different kinds of evidence — code
+in the project's own organisation, a dated commitment, an internally validated prototype, and a claim
+nobody outside the project has checked. A reader comparing two rows at the same level needs to see which
+is which, so each cell names its evidence rather than only its conclusion.
+
+**Where the level is lower than the project's own words:** the row says so and says why, as the XDC row
+does. The site does not contradict a project; it reports what the project published and what could be
+confirmed.
+
+**Alternatives considered:** `testing` for Pharos and XDC, rejected because no network anyone outside the
+project can reach has been shown to exist; `planned` for Mantle, rejected because its own article says the
+direction is not chosen; `none` for XDC, rejected because the project's own account made a specific,
+dated, scheme-naming claim, and recording nothing would hide it.
+
+**Decided by:** an assistant default that the maintainer accepted, with the XDC level left to this seat's
+judgement.
+
 ### D328 — Sei consensus moves to planned, and the row says the code lags the specification (2026-12-22)
 
 **Decision:** the Sei consensus layer moves from `none` to `planned`, and the
@@ -2270,6 +2354,63 @@ no bit figure for either curve.
 **Alternatives considered:** `planned`, rejected because a plan on this site names what it will use; leaving
 the reports out, rejected because the row would then say nothing about a change its sources report, and the
 next reader would look for it.
+
+**Decided by:** the maintainer.
+
+### D330 — A company channel is the organisation speaking; a personal account needs corroboration (2026-12-23)
+
+**Decision:** A post on an organisation's own channel counts as that organisation's published statement,
+whatever the medium: its blog, its documentation, its repository, or its own X, Mastodon or LinkedIn
+account. A post by a founder, an executive or an employee on a personal account does not, on its own. It
+needs corroboration from a channel the organisation controls before a level moves on it.
+
+**Why:** The question a level answers is whether the project has published a plan, not whether the plan
+reached a particular kind of page. A chain that posts its roadmap as an X article and nowhere else has
+published it. A founder writing under their own name may be speaking for the company or thinking aloud,
+and the reader cannot tell which; requiring a second, company-controlled source is how that uncertainty
+stays out of the level.
+
+**What this settles, which had never been written down:**
+
+- Celo's own account counts, and Aptos Labs' CTO article does not on its own;
+- the Avalanche row has relied on this rule since it was written, citing a founder's X post, without the
+  rule existing;
+- the Internet Computer row stays `none`: DFINITY's founder published "PQAI on the Internet Computer" on
+  a personal account on 18 December 2026 and no DFINITY channel carried it. The row says what was
+  published and why it is not the organisation speaking.
+
+**A row that rests on a company channel says so**, because a reader who looks for a blog post will not
+find one. Where the only source is an X article, the row says that too.
+
+**Alternatives considered:** counting any post by a named employee, rejected because it makes a level turn
+on who an author works for rather than on what the project has committed to; requiring a blog or a
+repository and discounting social accounts, rejected because several chains publish nowhere else, and the
+rule would record an absence that is not there.
+
+**Decided by:** the maintainer.
+
+### D331 — An absence check reads the project's own blog and its own X account before it reports nothing (2026-12-23)
+
+**Decision:** Before a Chains row says that no post-quantum plan was found, the search must have read the
+project's own blog or news page and its own X or equivalent account, and the row's wording must say which
+stops were made. A search that read only documentation, a repository and a website may not support a
+"no plan found" sentence.
+
+**Why:** Eight rows said "no plan found" on a day when the plan already existed, and in each case the plan
+was on a channel the search had not opened. The failure was not judgement but coverage, so the fix belongs
+to the search's stops rather than to the level rules.
+
+**Which rows were wrong when written, and why the changelog records them as fixes:** Filecoin,
+QANplatform, Celo, Mantle, Aster, SKALE, Fraxtal and Pharos. Each said no plan was found on a date after
+the plan was published, which is a false statement about the world and not a level that has since moved.
+
+**This decision adds no rule to any instructions file.** It records what an absence check in this category
+must cover; whether it becomes a repository-wide instruction is the maintainer's to decide.
+
+**Alternatives considered:** keeping the rows at `none` until a non-social source appears, rejected by
+[D330](#d330--a-company-channel-is-the-organisation-speaking-a-personal-account-needs-corroboration-2026-12-23);
+re-dating the rows without saying they were wrong, rejected because a reader who saw the old sentence
+deserves to learn that it was wrong and not merely old.
 
 **Decided by:** the maintainer.
 

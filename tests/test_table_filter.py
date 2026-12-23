@@ -114,10 +114,11 @@ class LevelSegmentFilterTest(unittest.TestCase):
         )
 
     def test_each_segment_states_the_number_of_rows_its_group_holds(self):
-        # 16 since 2026-12-22: Canton's consensus moved testing -> live on its MainNet activation, and it is
-        # the only consensus row at that level (Bittensor's, the one the count was last raised for, has since
-        # gone to production), so `level-consensus-live` is a segment again.
-        self.assertEqual(len(self.segments), 16)
+        # 17 since 2026-12-23: QANplatform, Mantle and Fraxtal became the first `not covered` rows anywhere on
+        # the site (D333, a published plan that excludes the layer), so `level-consensus-not-covered` is a
+        # segment for the first time. It was 16 from 2026-12-22, when Canton's consensus moved testing -> live
+        # on its MainNet activation and made `level-consensus-live` a segment again.
+        self.assertEqual(len(self.segments), 17)
         for group, count, word in self.segments:
             self.assertEqual(int(count.replace(",", "")), len(self.members(group)), group)
             level = group.rsplit("-", 1)[0].replace("level-accounts-", "").replace("level-consensus-", "")

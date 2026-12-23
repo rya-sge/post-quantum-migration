@@ -67,11 +67,23 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 - Blockchains:
   - Zcash — accounts, live to in production, on a count of version 7 transactions measured on Mainnet.
   - Sei — consensus, no plan to planned, after SIP-5 was rewritten to cover validator keys and set to Final; the accounts cell now says the proposal is Final rather than a draft, and both cells say the implementation still generates Ed25519 keys only.
+  - Hyperliquid — accounts, no plan to testing, on a testnet key that signs beside an address's existing one, with a reference client in Hyperliquid's own GitHub organisation. Consensus keeps no plan: a technical proposal is promised for the first quarter of 2027 and names no scheme.
+  - XDC — accounts, no plan to research, after XDC said seven signature approaches run on eight devnets, ML-DSA-44 for wallets among them. No devnet could be reached and the project's own branch puts wallet signatures outside its scope, so the row records the claim and says what was not confirmed.
 - Privacy protocols:
   - RAILGUN — a reported move from BN254 to the BLS12 family is now in the row, with the staker vote not held and no timeline published. Both layers keep no plan: BLS12 curves are pairing-based, so the move changes the curve and not the quantum exposure.
 
 ### Fixed
 
+- Blockchains — four rows said no post-quantum plan was found on a date after the plan had been published. In each case the plan was on a channel the search did not open, and the row now says so.
+  - Filecoin — accounts and consensus, both no plan to planned. The row said "no post-quantum plan or FIP found (searched 2026-12-13)"; Filecoin had committed on 11 December 2026 to being fully quantum safe by the end of 2027, with accounts in the first phase.
+  - Fraxtal — accounts, no plan to planned. The row said "no Fraxtal post-quantum plan was found (searched 2026-12-18)"; Frax had committed on 7 December 2026 to adopting Ethereum's frame transactions as soon as they are ready.
+  - Pharos — accounts and consensus, both no plan to research. The row said no plan or proof of concept was found; Pharos had reported on 4 December 2026 a proof of concept that passed internal validation in November, with a devnet still to launch.
+  - Mantle — accounts, no plan to research. The row said "no Mantle post-quantum source found" and cited a news report instead; Mantle's own article of 3 December 2026 says the same things the report did, and is now the source.
+- Blockchains — three consensus cells said no post-quantum plan was found when the project had published one that leaves these keys out. They move to not covered, the first use of a level the site has always defined, and each cell now names the plan and says which layer it excludes. Not covered sits in the same no plan band as none, so the bands, the colours and the Gaps figures are unchanged; what is new on the page is a Not covered segment of three in the table's overview.
+  - QANplatform — consensus, no plan to not covered. QAN settled its consensus client by selecting Lighthouse and chose to keep its post-quantum logic outside it, in XLINK; its validators are enrolled and started on BLS keys.
+  - Mantle — consensus, no plan to not covered. Mantle's plan stages the multisig that controls contract upgrades and names no key that posts blocks.
+  - Fraxtal — consensus, no plan to not covered. Frax's plan names the accounts, the upgrade multisig and the DVN attestations, and not the sequencer or batcher keys.
+- Blockchains — Pharos, the scheme of each validator key. The row said the documentation names no signature scheme for either key. It does, in the tool the validator pages point to: the domain key is Prime256v1 and the stabilizing key is BLS12381.
 - Blockchains and Gaps — Zcash's ZIP 2005: the site said funds left in the Sprout, Sapling and Orchard pools become "permanently unspendable" once those protocols are switched off. The ZIP is conditional, and the pages now use its words: those funds "would not be" recoverable and "would be inaccessible after their respective protocols are disabled".
 
 ## [0.1.0] - 2026-12-22

@@ -499,5 +499,19 @@
     "title": "secp256k1 Retirement and Account Recovery",
     "url": "https://eips.ethereum.org/EIPS/eip-8425",
     "body": "Ethereum"
+  },
+  {
+    "id": "eip-8130",
+    "name": "EIP-8130",
+    "title": "Keystore Accounts",
+    "url": "https://eips.ethereum.org/EIPS/eip-8130",
+    "body": "Ethereum"
+  },
+  {
+    "id": "eip-8430",
+    "name": "EIP-8430",
+    "title": "AA Transaction Type",
+    "url": "https://eips.ethereum.org/EIPS/eip-8430",
+    "body": "Ethereum"
   }
 ]

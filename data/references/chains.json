@@ -4966,5 +4966,113 @@
     "accessed": "2026-12-22",
     "url": "https://github.com/sei-protocol/sei-chain/blob/f1efb1d8fa9542a38d592748cb284ed3a2a14f32/sei-tendermint/privval/file.go#L220-L228",
     "kind": "code"
+  },
+  {
+    "id": "CH-1069",
+    "title": "slh-auth-example README at 8cd7bc88, a repository of Hyperliquid's own GitHub organisation (not a fork, MIT, created 17 Dec 2026): \"On Hyperliquid testnet, an address can set an SLH-DSA-SHA2-128s (FIPS 205) public key in addition to its ECDSA key. Every action that the address signs must then be sent to /core with a signature of each key.\" A key is set with a setAuthState action and removed with a clear command; the README's link to the API documentation's \"slh-dsa-keys-testnet-only\" anchor had no such section on the published page",
+    "publisher": "Hyperliquid (hyperliquid-dex, GitHub)",
+    "date": "2026-12-20",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/hyperliquid-dex/slh-auth-example/blob/8cd7bc882861531df2e58367f2c8ee85415a2af8/README.md",
+    "kind": "code"
+  },
+  {
+    "id": "CH-1070",
+    "title": "Filecoin's Plan for Quantum Safety: \"Filecoin commits to being fully quantum safe by the end of 2027\", in three phases — post-quantum accounts and signatures in early 2027, hash-based consensus and storage proofs in late 2027, legacy signature retirement at the end of 2027. Accounts are to \"Introduce new accounts that pair classical and post-quantum signatures (e.g. ML-DSA)\" with aggregation costs evaluated for leanSPHINCS; block signatures are to \"combine BLS with a post-quantum scheme\" and leader election to use \"a hash-based election ticket, currently in prototype\". The full roadmap with target milestones is promised for January 2027",
+    "publisher": "Filecoin Foundation",
+    "date": "2026-12-11",
+    "accessed": "2026-12-22",
+    "url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1071",
+    "title": "FIP pull request 1339, \"f5 pq addresses\" (open, FIP status Draft, opened 17 Dec 2026, last updated 21 Dec 2026): it proposes an extensible f5 address class with signature id 0 for leanSPHINCS and id 1 for leanXMSS, opt-in and deprecating nothing, carries no date, and says of itself \"Still a stub so keeping in draft. I will move to ready for review when it is closer to completion.\"",
+    "publisher": "Filecoin (filecoin-project/FIPs, GitHub)",
+    "date": "2026-12-17",
+    "accessed": "2026-12-22",
+    "url": "https://github.com/filecoin-project/FIPs/pull/1339",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1072",
+    "title": "Where Pharos Stands on Post-Quantum Security: A Validated PoC and a Path to Phased Migration (an article on Pharos's own X account): SLH-DSA for transactions and for node identity, XMSS for consensus votes; internal validation of a proof of concept completed in November 2026 across all three; a post-quantum devnet \"in progress\" with the launch date to be announced; and a migration in which a validator registers a post-quantum public key on chain, replaces its key file and restarts, with classical and post-quantum validators voting in the same round",
+    "publisher": "Pharos (@pharos_network)",
+    "date": "2026-12-04",
+    "accessed": "2026-12-23",
+    "url": "https://x.com/pharos_network/status/2128767058099962274",
+    "kind": "x"
+  },
+  {
+    "id": "CH-1073",
+    "title": "PharosNetwork/ops README at b00aea0f: a validator's key files are \"domain.key - Prime256v1 encrypted private key (PEM format)\" and \"stabilizing.key - BLS12381 private key (hex with 0x prefix)\"",
+    "publisher": "Pharos (PharosNetwork/ops, GitHub)",
+    "date": "2026-09-30",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/PharosNetwork/ops/blob/b00aea0f0eafcc923609cdf647a176ce604677a3/README.md#L80-L83",
+    "kind": "code"
+  },
+  {
+    "id": "CH-1074",
+    "title": "Mantle's Road to Post-Quantum Security (an article on Mantle's own X account): contracts on Mantle can already verify post-quantum signatures in contract code; for native account abstraction Mantle is \"evaluating EIP-8141 (frame transactions) alongside EIP-8130 and EIP-8430, and have built internal proofs of concept for both directions\"; signing and verification experiments with ML-DSA, SLH-DSA and FN-DSA including \"early tests of verifying them onchain on our Mantle Sepolia testnet\"; and four stages for the multisig that controls contract upgrades, ending in post-quantum-only signers",
+    "publisher": "Mantle (@Mantle_Official)",
+    "date": "2026-12-03",
+    "accessed": "2026-12-22",
+    "url": "https://x.com/Mantle_Official/article/2128505666126147973",
+    "kind": "x"
+  },
+  {
+    "id": "CH-1075",
+    "title": "Frax is Ready and Quantum Secure (an article on Frax's own X account): \"Fraxtal is our own chain, so we set its upgrade schedule. We will adopt EIP-8141 and its companion EIPs, which let accounts switch to post-quantum signatures, as soon as they're ready.\" Multisig signers move to post-quantum smart accounts on leanSPHINCS \"once the audited version ships\"; Frax DVN attestations are to move to post-quantum signatures; and every public Frax endpoint, the Fraxtal RPC included, already negotiates X25519MLKEM768. No date is given for the account work",
+    "publisher": "Frax Finance (@fraxfinance)",
+    "date": "2026-12-07",
+    "accessed": "2026-12-22",
+    "url": "https://x.com/fraxfinance/status/2130023159533539636",
+    "kind": "x"
+  },
+  {
+    "id": "CH-1076",
+    "title": "Frax Finance biweekly project update: Frax's own newsletter records the publication of the post-quantum article",
+    "publisher": "Frax Finance (news.frax.com)",
+    "date": "2026-12-15",
+    "accessed": "2026-12-22",
+    "url": "https://news.frax.com/p/frax-finance-biweekly-project-update-85a",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1077",
+    "title": "XDC Network's own X account: \"Seven post-quantum signature approaches, now live on eight XDC devnets. From ML-DSA-44 for wallets to Falcon-512 for leaner consensus and SLH-DSA as a hash-based backup, we're testing the trade-offs in the open.\" No devnet endpoint or transaction was confirmed at source",
+    "publisher": "XDC Network (@XDCNetwork)",
+    "date": "2026-12-14",
+    "accessed": "2026-12-22",
+    "url": "https://x.com/XDCNetwork/status/2132510358682362347",
+    "kind": "x"
+  },
+  {
+    "id": "CH-1078",
+    "title": "XDPoSChain branch feat/pq-xmss-phase1 at a398a144, design document pq-consensus-xmss-stark.md (written in Chinese): status Draft pending a Phase 0 benchmark, masternodes to use leanSig (generalized XMSS, hash-based, stateful), and a scope that covers only consensus signatures (block seal, Vote, Timeout, QC/TC) and masternode post-quantum public-key registration, with wallet and transaction signatures stated to be out of its scope. The branch is unmerged, with no pull request",
+    "publisher": "XinFin (XinFinOrg/XDPoSChain, GitHub)",
+    "date": "2026-12-15",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/blob/a398a1444d8713f86eda6b731bbce38ca71b978a/docs/design/pq-consensus-xmss-stark.md",
+    "kind": "code"
+  },
+  {
+    "id": "CH-1079",
+    "title": "October milestones: QANplatform's own report that the consensus-client question is settled and that the post-quantum work stays outside it: \"We concluded the consensus-client decision with our partners and selected Lighthouse by Sigma Prime\", and \"rather than porting our post-quantum logic into Lighthouse's Rust codebase, our research team found a design that delivers the same security guarantees entirely within XLINK, with only minimal patches to the execution client\"",
+    "publisher": "QANplatform",
+    "date": "2026-11-16",
+    "accessed": "2026-12-22",
+    "url": "https://medium.com/qanplatform/october-milestones-audit-submission-landed-xlink-hardening-and-zero-gas-post-quantum-transactions-1705736c9ea0",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1080",
+    "title": "November milestone: QANplatform's own report on \"the new in-process XLINK and XLINK-BLS modules\", \"The new deposit contract with BLS support\", \"A prefilled genesis containing the initial validators and their XLINK-BLS bindings\", and \"Validator BLS public-key validation at node startup: each node checks its validator keys against the enrolled set and refuses to start if any key is not enrolled\"",
+    "publisher": "QANplatform",
+    "date": "2026-12-15",
+    "accessed": "2026-12-22",
+    "url": "https://medium.com/qanplatform/november-milestone-mainnet-codebase-handed-over-for-external-audit-75b36544c2d3",
+    "kind": "official"
   }
 ]
