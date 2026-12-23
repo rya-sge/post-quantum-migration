@@ -331,6 +331,7 @@ Each entry says who decided:
   - [D254 — A conflict under docs/ is resolved by rebuilding, never by hand (2026-12-18)](#d254--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18)
   - [D325 — What a version of this project is, and what earns a changelog entry (2026-12-22)](#d325--what-a-version-of-this-project-is-and-what-earns-a-changelog-entry-2026-12-22)
   - [D339 — What each check can see, written down because three of them were confused in one day (2026-12-23)](#d339--what-each-check-can-see-written-down-because-three-of-them-were-confused-in-one-day-2026-12-23)
+  - [D344 — The changelog's one-line test governs, and its four conditions are instances of it (2026-12-23)](#d344--the-changelogs-one-line-test-governs-and-its-four-conditions-are-instances-of-it-2026-12-23)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -4844,6 +4845,44 @@ had just been violated by someone who knew the project well; and writing only th
 the maintainer considered and declined in favour of all three.
 
 **Decided by:** the maintainer, from three options an assistant proposed.
+
+### D344 — The changelog's one-line test governs, and its four conditions are instances of it (2026-12-23)
+
+**Decision:** `CHANGELOG.md`'s four earning conditions are examples of its one-line test, not a closed list
+that overrides it. Where a change satisfies "would a reader who has already read the page read it
+differently?" but matches none of the four, an entry is written. This reads
+[D325](#d325--what-a-version-of-this-project-is-and-what-earns-a-changelog-entry-2026-12-22) rather than
+replacing it.
+
+**Why it had to be settled:** a cell whose described mechanism had ceased to exist moved no level, no
+published figure and no rule the site states about itself, so on a closed-list reading it earned nothing —
+while being the most material change a row can undergo short of a level move. Two seats had already reached
+the closed-list reading independently the same day, correctly for the cases in front of them, which is how a
+reasonable rule produces an unreasonable answer at its edge.
+
+**The exclusion it turns on is narrower than it looks.** "The wording of a cell that claims the same thing
+in other words" earns nothing — but a cell that named a live proof system and now says that system was
+removed does not claim the same thing. The test is whether the claim changed, not whether the level did.
+
+**It is `Changed` and not `Fixed` here, and the dates are what decide that.** The published row's `as_of`
+was 13 December and upstream removed the mechanism on 14 December, so the site was right when it published
+and the subject moved the next day — D325's definition of `Changed` exactly. A later seat facing the same
+shape must check the publication date rather than assume: had the row been published after the removal, the
+same words would have earned `Fixed` and would have had to state the old claim.
+
+**A pinned citation can hide a retirement, and did.** The row was re-searched on 22 December and still
+restated the mechanism in the present tense, because the citation is pinned at a commit where the document
+still exists and resolves cleanly. Nothing about opening that reference reveals that `main` no longer has
+the file. So a re-search of a row whose sources are pinned has to look at the project's current tree, not
+only at the pins — which is the practical counterpart of
+[D253](#d253--a-dated-absence-may-not-be-republished-without-re-checking-it-2026-12-18) for sources rather
+than absences. That re-statement was never released, so it does not make this entry a `Fixed`.
+
+**Alternatives considered:** adding a fifth earning condition for "a cell whose subject ceased to exist",
+rejected because the one-line test already covers it and a fifth condition invites a sixth; and leaving the
+case unwritten, rejected because the next seat would re-derive the closed-list reading and omit the entry.
+
+**Decided by:** the orchestrator, on an assistant's flag that the two readings disagreed for this change.
 
 ## Workflow and commits
 
