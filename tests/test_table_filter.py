@@ -3,6 +3,7 @@ post-quantum chains in production, privacy chains and other groups, each compute
 
 from __future__ import annotations
 
+import json
 import re
 import tempfile
 import unittest
@@ -13,6 +14,9 @@ from pqsite.render import category
 from tests.test_checks_v2 import built_site
 
 REPO_DIR = Path(__file__).resolve().parent.parent
+# The Blockchains page's own layers, read from the data so that a layer added or removed cannot leave these tests
+# asserting about a column the page no longer shows (D334 added TLS transport as the third).
+CHAIN_LAYERS = tuple(json.loads((REPO_DIR / "data" / "categories" / "chains.json").read_text(encoding="utf-8"))["layers"])
 ROW = re.compile(r'<tr id="row-([a-z0-9-]+)"(?: data-groups="([a-z0-9 -]*)")?>')
 SEGMENT = re.compile(r'<span class="chart-count" data-filter="([a-z0-9-]+)">([\d,]+) ([^<]+)</span>')
 
@@ -109,24 +113,26 @@ class LevelSegmentFilterTest(unittest.TestCase):
     def test_every_layer_and_level_of_the_page_has_a_segment(self):
         self.assertEqual(
             [group for group, _, _ in self.segments],
-            [f"level-{layer}-{level}" for layer in ("accounts", "consensus") for level in sitedata.LEGEND
+            [f"level-{layer}-{level}" for layer in CHAIN_LAYERS for level in sitedata.LEGEND
              if self.members(f"level-{layer}-{level}")],
         )
 
     def test_each_segment_states_the_number_of_rows_its_group_holds(self):
-        # 17 since 2026-12-23: QANplatform, Mantle and Fraxtal became the first `not covered` rows anywhere on
-        # the site (D333, a published plan that excludes the layer), so `level-consensus-not-covered` is a
-        # segment for the first time. It was 16 from 2026-12-22, when Canton's consensus moved testing -> live
-        # on its MainNet activation and made `level-consensus-live` a segment again.
-        self.assertEqual(len(self.segments), 17)
+        # 19 since 2026-12-23: the TLS transport column (D334) is written only where a chain has published
+        # something, and its four cells sit at two levels, so `level-transport-live` and `level-transport-planned`
+        # are segments and the other seven transport levels are not. It was 17 earlier the same day, when
+        # QANplatform, Mantle and Fraxtal became the first `not covered` rows anywhere on the site (D333, a
+        # published plan that excludes the layer), and 16 from 2026-12-22, when Canton's consensus moved
+        # testing -> live on its MainNet activation and made `level-consensus-live` a segment again.
+        self.assertEqual(len(self.segments), 19)
         for group, count, word in self.segments:
             self.assertEqual(int(count.replace(",", "")), len(self.members(group)), group)
-            level = group.rsplit("-", 1)[0].replace("level-accounts-", "").replace("level-consensus-", "")
-            self.assertEqual(word, sitedata.LEGEND[group.split("-", 2)[2]].word, group)
-            self.assertNotEqual(level, "")
+            layer, level = group.removeprefix("level-").split("-", 1)
+            self.assertIn(layer, CHAIN_LAYERS, group)
+            self.assertEqual(word, sitedata.LEGEND[level].word, group)
 
     def test_a_layer_s_segments_account_for_every_row_that_has_a_level_there(self):
-        for layer in ("accounts", "consensus"):
+        for layer in CHAIN_LAYERS:
             in_layer = [group for group, _, _ in self.segments if group.startswith(f"level-{layer}-")]
             counted = set().union(*(self.members(group) for group in in_layer))
             self.assertEqual(len(counted), sum(len(self.members(group)) for group in in_layer), layer)

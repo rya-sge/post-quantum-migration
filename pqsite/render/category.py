@@ -175,6 +175,10 @@ def _layer_level_counts(entries: list[dict], layer: str) -> list[tuple[str, int]
 
 
 OVERVIEW_NOT_COUNTED = "not counted in the level"  # a SECONDARY_LAYERS bar's note (log D163, pq-readability-nav M4)
+# An `optional_layers` bar's note (D334): its cell is written only where a project has published something, so most
+# rows carry no level and the bar counts the ones that do. A "not recorded" segment of 86 would say nothing a reader
+# could use, and the page's legend keys the nine levels alone, which `checks.py` holds a chart to.
+OVERVIEW_ONLY_RECORDED = "only the rows with a cell"
 TOP_CHAINS_SHOWN = 10
 
 
@@ -187,7 +191,8 @@ def overview(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> 
     best-ranked chains with their accounts and consensus levels. The summary line stays its text equivalent (log D148).
 
     The figure names the table its segments filter, so `site.js` can wire the two together (log D241)."""
-    bars = [_layer_bar(rows, layer) for layer in category.get("layers", [])]
+    optional = frozenset(category.get("optional_layers") or ())
+    bars = [_layer_bar(rows, layer, optional=layer in optional) for layer in category.get("layers", [])]
     caption = f"Rows per level in each layer of {category.get('title', '')} — {OVERVIEW_PER_LAYER}"
     chart = charts.stacked_chart(caption, bars, "rows")
     if not chart:
@@ -197,18 +202,24 @@ def overview(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> 
             f'{chart}{_top_chains(rows, _market_rank(category.get("id", ""), site))}</figure>')
 
 
-def _layer_bar(rows: list[dict], layer: str) -> charts.Bar:
+def _layer_bar(rows: list[dict], layer: str, optional: bool = False) -> charts.Bar:
     """One layer's bar: a segment per level present, then the rows with no cell for this layer. Each level's segment
     names its filter group, so the script can make the segment's number a control over the table (log D241); the
-    "not recorded" segment names none, because those rows carry no level to filter on."""
+    "not recorded" segment names none, because those rows carry no level to filter on.
+
+    An optional layer has no such segment (D334). Its cell is written only where a project has published something,
+    so the rows without one are the ordinary case rather than a gap, and the bar counts the rows that carry a level
+    and says so in its note."""
     counts = _layer_level_counts(rows, layer)
     not_recorded = len(rows) - sum(count for _, count in counts)
     segments = [charts.Segment(level, count, LEGEND[level].word, group=level_group(layer, level))
                 for level, count in counts]
-    if not_recorded:
+    if not_recorded and not optional:
         segments.append(charts.Segment("not-recorded", not_recorded, "not recorded"))
-    return charts.Bar(label=_layer_label(layer), segments=segments,
-                      note=OVERVIEW_NOT_COUNTED if layer in SECONDARY_LAYERS else None)
+    notes = [OVERVIEW_NOT_COUNTED] if layer in SECONDARY_LAYERS else []
+    if optional:
+        notes.append(OVERVIEW_ONLY_RECORDED)
+    return charts.Bar(label=_layer_label(layer), segments=segments, note="; ".join(notes) or None)
 
 
 def _top_chains(rows: list[dict], market_rank: MarketRank | None) -> str:

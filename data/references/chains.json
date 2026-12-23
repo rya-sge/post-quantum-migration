@@ -1449,15 +1449,6 @@
     "accessed": "2026-12-12"
   },
   {
-    "id": "CH-0169",
-    "title": "New Aptos CTO sees post-quantum accounts and consensus finished in the first quarter",
-    "publisher": "TheStreet (Jackson Alton Hinkle)",
-    "date": "2026-12-10",
-    "url": "https://www.thestreet.com/crypto/innovation/new-aptos-cto-sees-post-quantum-accounts-and-consensus-finished-in-the-first-quarter",
-    "kind": "media",
-    "accessed": "2026-12-12"
-  },
-  {
     "id": "CH-0170",
     "title": "near-cli-rs v0.32.0 release notes",
     "publisher": "NEAR (near/near-cli-rs, GitHub)",
@@ -4978,10 +4969,10 @@
   },
   {
     "id": "CH-1070",
-    "title": "Filecoin's Plan for Quantum Safety: \"Filecoin commits to being fully quantum safe by the end of 2027\", in three phases — post-quantum accounts and signatures in early 2027, hash-based consensus and storage proofs in late 2027, legacy signature retirement at the end of 2027. Accounts are to \"Introduce new accounts that pair classical and post-quantum signatures (e.g. ML-DSA)\" with aggregation costs evaluated for leanSPHINCS; block signatures are to \"combine BLS with a post-quantum scheme\" and leader election to use \"a hash-based election ticket, currently in prototype\". The full roadmap with target milestones is promised for January 2027",
+    "title": "Filecoin's Plan for Quantum Safety: \"Filecoin commits to being fully quantum safe by the end of 2027\", in three phases — post-quantum accounts and signatures in early 2027, hash-based consensus and storage proofs in late 2027, legacy signature retirement at the end of 2027. Accounts are to \"Introduce new accounts that pair classical and post-quantum signatures (e.g. ML-DSA)\" with aggregation costs evaluated for leanSPHINCS; block signatures are to \"combine BLS with a post-quantum scheme\" and leader election to use \"a hash-based election ticket, currently in prototype\". The full roadmap with target milestones is promised for January 2027. On transport the same post reports work already done: \"Lotus's QUIC and TLS connections already use hybrid post-quantum key exchange\", and its technical table says under Peer-to-peer networking that \"Lotus and Forest already support hybrid ML-KEM key exchange on QUIC and TLS\", while the hybrid Noise handshake is only \"progressing through the libp2p specification process\". The design named for node-to-node communication is hybrid X25519 with ML-KEM-768, and the post says Lotus \"already supports it on QUIC and TLS connections with up-to-date peers, which protects that traffic from anyone who records it now to decrypt later\"",
     "publisher": "Filecoin Foundation",
     "date": "2026-12-11",
-    "accessed": "2026-12-22",
+    "accessed": "2026-12-23",
     "url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
     "kind": "official"
   },
@@ -5073,6 +5064,87 @@
     "date": "2026-12-15",
     "accessed": "2026-12-22",
     "url": "https://medium.com/qanplatform/november-milestone-mainnet-codebase-handed-over-for-external-audit-75b36544c2d3",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1081",
+    "title": "dfinity/ic pull request #12420, \"upgrade rustls to 0.23.48 to prefer post-quantum key exchange\": merged on 17 December 2026 (commit 19cf229). Its description says that \"From 0.23.48 on, rustls' aws-lc-rs provider puts the hybrid post-quantum group X25519MLKEM768 first in its default key exchange groups, regardless of crate features\", and lists node-to-node TLS in ic-crypto, \"which starts from default_provider()\", among the clients affected. It pins that exact version and adds no ML-KEM code of its own. A comment describes a limited rollout, to the DFINITY cloud engine and one canary subnet, as the plan",
+    "publisher": "DFINITY (github.com/dfinity/ic)",
+    "date": "2026-12-17",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/dfinity/ic/pull/12420",
+    "kind": "code"
+  },
+  {
+    "id": "CH-1082",
+    "title": "dfinity/ic pull request #12403, \"prefer hybrid post-quantum key exchange in node TLS\": opened on 3 December 2026 and closed on 7 December 2026 WITHOUT being merged. It would have had node TLS (P2P/QUIC, XNet and the replica's HTTPS endpoint) offer X25519MLKEM768 first through a shared node_crypto_provider(), and states that before it \"every connection between nodes negotiated plain X25519\". Recorded here because it is the change a reader looking for this work finds first, and it is not the change that shipped",
+    "publisher": "DFINITY (github.com/dfinity/ic)",
+    "date": "2026-12-07",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/dfinity/ic/pull/12403",
+    "kind": "code"
+  },
+  {
+    "id": "CH-1083",
+    "title": "BEP-708, \"Post-Quantum Hybrid Key Exchange for the BSC P2P Transport (RLPx v5)\": Status Draft, Created 2026-08-14, still open and unmerged when read. It specifies \"RLPx handshake version 5\", which \"replaces the purely classical, secp256k1-based session key agreement with a hybrid post-quantum key encapsulation: X25519MLKEM768 (X25519 ECDH combined with ML-KEM-768 as standardised in NIST FIPS 203)\", adds kem-group and kem-share fields to the auth and ack messages, and \"Defines a staged mainnet rollout that requires no hard fork, because the RLPx transport is not consensus-critical\". It states that \"Session authentication remains classical (secp256k1) in this BEP\" and defers account and node identity signatures to phase 2 of the BNB Chain post-quantum roadmap. On the asymmetry it is explicit: harvest-now-decrypt-later \"is the only quantum threat that is already accruing damage today\", since \"Every other quantum risk to BSC - forged transaction signatures, forged validator votes, forged BLS aggregates - requires the CRQC to exist at the moment of the attack\"",
+    "publisher": "BNB Chain (github.com/bnb-chain/BEPs)",
+    "date": "2026-08-14",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/bnb-chain/BEPs/pull/708",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1084",
+    "title": "ACP-312, \"ML-DSA Staking Certificates\" (Status Proposed, Track Standards), opened as a draft pull request on the Avalanche Foundation's own ACP repository: \"Avalanche nodes authenticate each other with TLS 1.3 using a staking certificate... The same staking key also signs the node's IPs and the blocks it proposes.\" It \"adds ML-DSA-44, ML-DSA-65, and ML-DSA-87 (FIPS 204) as allowed staking key types\", raises the maximum certificate size from 2 KiB to 8 KiB, and states that it \"does not change the network's other quantum-vulnerable cryptography, such as secp256k1 and BLS signatures. Migrating those is left to future ACPs.\" Of itself: \"A reference implementation is not yet available and must be provided for this ACP to be considered implementable\"",
+    "publisher": "Avalanche Foundation (avalanche-foundation/ACPs, GitHub)",
+    "date": "2026-12-22",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/avalanche-foundation/ACPs/pull/312",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1085",
+    "title": "SKALE Quantum-Resistance Manifesto: four phases, of which \"Phase 4: Quantum-Resistance Across the Entire SKALE Stack / Timing: Q4 2027 – Q1 2028 / Who it's for: Validators and the protocol. / What ships: Post-quantum consensus / Post-quantum bridge / Post-quantum committee key\". It also says SKALE is acting on BN254 before that phase: \"SKALE utilizes BN254 for some network components therefore we are acting now rather than waiting for Stage 4. First, we will add extra layers of protection using keys the network already has and move to a stronger curve.\" Earlier phases cover an ML-DSA precompile and Solidity library (end Q4 2026 to early Q1 2027), a native post-quantum transaction type (Q2 to Q3 2027) and the Programmable Privacy stack (Q3 to Q4 2027)",
+    "publisher": "SKALE Network",
+    "date": "2026-12-07",
+    "accessed": "2026-12-23",
+    "url": "https://www.skale.space/blog/skale-quantum-resistance-manifesto",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1086",
+    "title": "Master Node Manual Setup, Part 2 section 4, \"Creating the certificate for signing blocks\" (the page carries no publication or updated date of its own): the command is cellframe-node-tool cert create <backbone.cert_name> sig_dil, followed by \"It is recommended to use the CRYSTALS-Dilithium signature. sig_dil parameter represents this signature type.\" The certificate is for the Backbone network, and the manual recommends the scheme rather than enforcing it",
+    "publisher": "Cellframe (wiki.cellframe.net)",
+    "date": "",
+    "accessed": "2026-12-22",
+    "url": "https://wiki.cellframe.net/Resources/Manual/Master%20Node%20Manual%20Setup",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1087",
+    "title": "\"Time to focus: Aptos, the secure money chain\", an article on the personal X account of Aptos Labs' chief technology officer, whose own biography reads \"CTO @aptoslabs ... Spicy tweets are my own\". It sets out three problems — securing new accounts, migrating existing accounts and securing consensus — targets \"the consensus protocol upgrade in early Q1\", and stages the consensus work as lattice-based cryptography in consensus, then a hash-based layer checkpointing the committed state, then a signatureless consensus protocol. It names categories of cryptography and no scheme, says all protocol changes would go through Aptos's on-chain governance, and promises a fuller roadmap in January 2027. The post's author, date and account were verified at source; the article body itself is readable only behind a sign-in, so its wording is taken from this project's own transcription",
+    "publisher": "Aptos Labs' chief technology officer (a personal X account, @SashaSpiegelman)",
+    "date": "2026-12-10",
+    "accessed": "2026-12-23",
+    "url": "https://x.com/SashaSpiegelman/status/2131072681869230137",
+    "kind": "x"
+  },
+  {
+    "id": "CH-1088",
+    "title": "\"PQAI on the Internet Computer\", a post on the personal X account of DFINITY's founder, whose biography reads \"Founder @dfinity\": \"Therefore, we are replacing the NNS key, and the subnet keys, with a double signature created by combining a post quantum threshold scheme, and the existing classical encryption threshold scheme (so that both have to be broken, since as I've said before, the new post quantum schemes have not benefited from decades of analysis like classical schemes have, and AI will potentially weaken them too).\" And: \"The new post quantum signatures will be around 10 Kb each (optimization work can bring them down to about 2 Kb but that will take us a while).\" No scheme is named and no date is given",
+    "publisher": "DFINITY's founder (a personal X account, @dominic_w)",
+    "date": "2026-12-18",
+    "accessed": "2026-12-23",
+    "url": "https://x.com/dominic_w/status/2133958882758160823",
+    "kind": "x"
+  },
+  {
+    "id": "CH-1089",
+    "title": "\"The need for an expectation of ECC disabling in new output types\", the dedicated thread on the Tripwire, opened by one of the proposal's authors on 10 Dec 2026 to set out why it was there: \"Tripwire is just there to codify that expectation ... to remove any doubt that P-521 will be disabled in case of a complete break\". Over a hundred replies argue against it, led by wallet developers and Bitcoin Core contributors: that consensus has never been used to stop users building insecure scripts, that the tripwire \"does not bias behavior\" because anyone who fears a break will keep a hash-based path anyway, and that disabling a spend path \"will almost certainly be confiscatory\". On 17 Dec the opening author posted in the same thread: \"We have dropped expected disabling from our latest proposal\" (post 103)",
+    "publisher": "Pieter Wuille (Delving Bitcoin)",
+    "date": "2026-12-10",
+    "accessed": "2026-12-23",
+    "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485",
     "kind": "official"
   }
 ]

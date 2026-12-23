@@ -615,9 +615,12 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None,
 
 # Counts written into a gap's text at build time, so they follow the data (v3 D39): `{chains}` is the number of
 # chain rows, `{accounts_before_consensus}` the chains whose accounts layer is in production, live, partly live or testing
-# while consensus is planned, research, none, not covered or n/a.
+# while consensus is planned, research, none, not covered or n/a; `{transport_shipped}` the chains whose TLS transport
+# layer is in use, which on an optional column means the chains that have shipped a post-quantum key exchange rather
+# than proposed one (D334). A gap that typed either number would go stale as the column fills.
 ACCOUNTS_AHEAD = frozenset({"production", "live", "partly-live", "testing"})
 CONSENSUS_BEHIND = frozenset({"planned", "research", "none", "not-covered", "na"})
+TRANSPORT_IN_USE = frozenset({"production", "live", "partly-live"})
 
 
 def gap_counts(categories: dict) -> dict[str, int]:
@@ -627,7 +630,11 @@ def gap_counts(categories: dict) -> dict[str, int]:
         if (entry.get("layers") or {}).get("accounts", {}).get("level") in ACCOUNTS_AHEAD
         and (entry.get("layers") or {}).get("consensus", {}).get("level") in CONSENSUS_BEHIND
     ]
-    return {"chains": len(chains), "accounts_before_consensus": len(ahead)}
+    shipped = [
+        entry for entry in chains
+        if ((entry.get("layers") or {}).get(TRANSPORT_LAYER) or {}).get("level") in TRANSPORT_IN_USE
+    ]
+    return {"chains": len(chains), "accounts_before_consensus": len(ahead), "transport_shipped": len(shipped)}
 
 
 def _fill_counts(gaps: list, categories: dict) -> list:
@@ -882,13 +889,15 @@ def _check_categories(site: Site) -> list[Problem]:
             problems.append(error(where, "category without layers"))
         if not _is_intro(category.get("intro", "")):
             problems.append(error(where, "intro is neither a string nor a non-empty list of strings"))
+        optional_problems, optional_layers = _check_optional_layers(category, where)
+        problems += optional_problems
         seen_ids: set[str] = set()
         for entry in category.get("entries", []):
             entry_where = f"{where}#{entry.get('id', '?')}"
             if entry.get("id") in seen_ids:
                 problems.append(error(entry_where, "entry id repeated in this category"))
             seen_ids.add(entry.get("id"))
-            problems += _check_entry(entry, layers, entry_where, site)
+            problems += _check_entry(entry, layers, entry_where, site, optional_layers)
             problems += _check_ready(entry, category_id, entry_where)
         problems += _check_see_also(category.get("see_also"), where, site)
         problems += _check_rollup_stages(category, where)
@@ -897,6 +906,40 @@ def _check_categories(site: Site) -> list[Problem]:
             if filter_id not in TABLE_FILTERS:
                 problems.append(error(where, f"filter {filter_id!r} is not one of {', '.join(TABLE_FILTERS)}"))
     return problems
+
+
+# Levels that state an absence, which an optional layer never carries: the cell is written where a project has
+# published something, so "no published plan found" there would be a claim nobody searched for.
+ABSENCE_LEVELS = frozenset({"none", "not-covered", "na"})
+
+
+def _check_optional_layers(category: dict, where: str) -> tuple[list[Problem], frozenset[str]]:
+    """A category's optional `optional_layers`: layers of its own whose cell is written only where a project has
+    published something, so a row without that cell is not a gap and gets no warning.
+
+    The column still exists, and a row with no cell shows "not recorded", which claims nothing. What such a column
+    must never hold is an absence: `none`, `not covered` or `n/a` in a layer nobody researched row by row would be a
+    claim that has to be re-searched to stay true, and it is exactly the claim an empty cell avoids making. So an
+    absence level in an optional layer is an error, and the fix is to leave the cell out.
+    """
+    shown = category.get("optional_layers")
+    if shown is None:
+        return [], frozenset()
+    layers = category.get("layers") or []
+    if not isinstance(shown, list) or not all(isinstance(layer, str) for layer in shown):
+        return [error(where, "optional_layers is not a list of layer names")], frozenset()
+    problems = [error(where, f"optional_layers {layer!r} is not one of the category's layers")
+                for layer in shown if layer not in layers]
+    optional = frozenset(layer for layer in shown if layer in layers)
+    for entry in category.get("entries", []):
+        for layer in optional:
+            level = ((entry.get("layers") or {}).get(layer) or {}).get("level")
+            if level in ABSENCE_LEVELS:
+                problems.append(error(
+                    f"{where}#{entry.get('id', '?')}",
+                    f"layer {layer!r} is optional and holds {level!r}: leave the cell out instead of claiming an absence",
+                ))
+    return problems, optional
 
 
 def _check_extra_columns(category: dict, where: str) -> list[Problem]:
@@ -992,7 +1035,8 @@ def _check_see_also(see_also: object, where: str, site: Site) -> list[Problem]:
     return problems
 
 
-def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list[Problem]:
+def _check_entry(entry: dict, layers: list[str], where: str, site: Site,
+                 optional_layers: frozenset[str] = frozenset()) -> list[Problem]:
     problems = []
     if not entry.get("id") or not entry.get("name"):
         problems.append(error(where, "entry without an id or a name"))
@@ -1010,7 +1054,9 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site) -> list
         problems += _check_cell(cell, f"{where} layer {layer}", site.standards)
         problems += _check_testing_where(cell, f"{where} layer {layer}", where.split("/")[-1].split(".json")[0])
     for layer in layers:
-        if layer not in (entry.get("layers") or {}):
+        # An optional layer is recorded where a project has published something, so a row without its cell is not a
+        # gap and gets no warning: an unfilled cell shows "not recorded", which claims nothing.
+        if layer not in (entry.get("layers") or {}) and layer not in optional_layers:
             problems.append(warning(where, f"no cell for layer {layer!r}"))
     problems += _check_milestone_words(entry.get("milestone"), where, site.standards)
     problems += _check_channels(entry, where)

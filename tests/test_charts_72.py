@@ -283,6 +283,7 @@ class CategoryOverviewTest(unittest.TestCase):
             items = chart_items(overview_html(page_html))
             self.assertEqual([item["label"] for item in items],
                              [category_page._layer_label(layer) for layer in category["layers"]])
+            optional = category.get("optional_layers") or []
             for layer, item in zip(category["layers"], items):
                 with self.subTest(category=category_id, layer=layer):
                     label = html.escape(category_page._layer_label(layer), quote=True)
@@ -292,8 +293,14 @@ class CategoryOverviewTest(unittest.TestCase):
                     for sort in cells:
                         level = LEVEL_BY_SORT.get(sort, "not-recorded")
                         in_table[level] = in_table.get(level, 0) + 1
+                    # An optional layer's bar leaves the rows with no cell out, because for that layer they are the
+                    # ordinary case and not a gap (D334). Every other row it still accounts for, one for one.
+                    if layer in optional:
+                        in_table.pop("not-recorded", None)
+                    else:
+                        self.assertEqual(sum(in_table.values()), len(cells))
                     total, parts = stacked_parts(item["numbers"])
-                    self.assertEqual(total, len(cells))
+                    self.assertEqual(total, sum(in_table.values()))
                     self.assertEqual({words[word]: value for value, word in parts}, in_table)
 
     def test_an_empty_cell_is_counted_as_not_recorded(self):
@@ -305,17 +312,33 @@ class CategoryOverviewTest(unittest.TestCase):
         self.assertIn('class="chart-seg lvl-not-recorded"', figure)
 
     def test_a_secondary_layer_is_labelled_not_counted_in_the_level(self):
-        seen = 0
+        """An optional layer adds a second clause, that the bar counts only the rows with a cell (D334)."""
+        seen, seen_optional = 0, 0
         for category_id in CATEGORY_TITLES:
-            for layer, item in zip(self.site.categories[category_id]["layers"],
+            category = self.site.categories[category_id]
+            optional = category.get("optional_layers") or []
+            for layer, item in zip(category["layers"],
                                    chart_items(overview_html(self.pages[f"{category_id}.html"]))):
                 with self.subTest(category=category_id, layer=layer):
-                    if layer in category_page.SECONDARY_LAYERS:
-                        seen += 1
-                        self.assertEqual(item["note"], "not counted in the level")
-                    else:
-                        self.assertIsNone(item["note"])
+                    clauses = (item["note"] or "").split("; ") if item["note"] else []
+                    wanted = (["not counted in the level"] if layer in category_page.SECONDARY_LAYERS else []) + (
+                        ["only the rows with a cell"] if layer in optional else [])
+                    self.assertEqual(clauses, wanted)
+                    seen += layer in category_page.SECONDARY_LAYERS
+                    seen_optional += layer in optional
         self.assertGreater(seen, 0, "no category has a SECONDARY_LAYERS layer to test")
+        self.assertGreater(seen_optional, 0, "no category has an optional layer to test")
+
+    def test_an_optional_layer_s_bar_has_no_not_recorded_segment(self):
+        """The rows with no cell are left out, not shown as a grey remainder (D334): for an optional layer they are
+        the ordinary case, and the page's legend keys the nine levels alone."""
+        rows = [{"id": "a", "layers": {"keys": {"level": "live"}}}, {"id": "b", "layers": {}},
+                {"id": "c", "layers": {}}, {"id": "d", "layers": {}}]
+        category = {"id": "custody", "title": "T", "layers": ["keys"], "optional_layers": ["keys"]}
+        figure = category_page.overview(category, rows, self.site, PageContext("custody.html"))
+        self.assertEqual(chart_items(figure)[0]["numbers"], "1 row: 1 Live (announced)")
+        self.assertNotIn("not-recorded", figure)
+        self.assertIn("only the rows with a cell", figure)
 
 
 class BlockchainsTopChainsTest(unittest.TestCase):

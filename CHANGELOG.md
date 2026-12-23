@@ -62,6 +62,15 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 
 ## Unreleased
 
+### Added
+
+- Blockchains — a third column, **TLS transport**, the layer the provider pages already carry. It records a post-quantum key exchange on a chain's own connections, and it is written only where a chain has published something: a blank cell means nothing was recorded there, never that nothing was found. It is shown but not counted in a row's summary, because a key exchange protects a connection and not the keys.
+  - Filecoin — live. Lotus's QUIC and TLS connections already use a hybrid key exchange with ML-KEM-768, and Filecoin's own table says Lotus and Forest both do; the hybrid libp2p Noise handshake is not shipped.
+  - Fraxtal — live, on the public endpoints including the Fraxtal RPC, and not on the chain's own peer-to-peer links.
+  - Internet Computer — live, on the links between nodes, through a merged dependency change that puts the hybrid group first in the TLS library's default. Its accounts and consensus cells are unchanged and still have no published plan.
+  - BNB Chain — planned, for BEP-708, a draft for the peer-to-peer transport that is still unmerged.
+- Gaps — a nineteenth gap: transport runs ahead of signatures, and the two defend against different attacks. A key exchange protects traffic recorded today from later decryption and is no defence against a forged signature, so a shipped transport cell is not a step towards post-quantum accounts. The gap counts the shipped cells from the data and says that the column is sparse.
+
 ### Changed
 
 - Blockchains:
@@ -69,6 +78,9 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
   - Sei — consensus, no plan to planned, after SIP-5 was rewritten to cover validator keys and set to Final; the accounts cell now says the proposal is Final rather than a draft, and both cells say the implementation still generates Ed25519 keys only.
   - Hyperliquid — accounts, no plan to testing, on a testnet key that signs beside an address's existing one, with a reference client in Hyperliquid's own GitHub organisation. Consensus keeps no plan: a technical proposal is promised for the first quarter of 2027 and names no scheme.
   - XDC — accounts, no plan to research, after XDC said seven signature approaches run on eight devnets, ML-DSA-44 for wallets among them. No devnet could be reached and the project's own branch puts wallet signatures outside its scope, so the row records the claim and says what was not confirmed.
+  - Avalanche — consensus, no plan to planned. ACP-312, opened as a draft on the Avalanche Foundation's own repository on 22 December 2026, would allow ML-DSA staking keys, and the proposal says that key also signs the blocks a node proposes. It carries no activation date and states that no reference implementation exists.
+  - Aptos — consensus, no level change. The cell previously rested on a news report of the article its chief technology officer published on 10 December; it now gives the staged plan from the article itself and says the article is on a personal account with no Aptos channel carrying it. The plan names categories of cryptography and no scheme. The news report's reference has been removed, because nothing cites it any more and the references page would otherwise promise a citation that is never coming.
+  - Internet Computer — consensus, no level change. The cell now quotes what DFINITY's founder published on 18 December about replacing the governance and subnet keys with a double signature, and says that it names no scheme, carries no date and sits on a personal account.
 - Privacy protocols:
   - RAILGUN — a reported move from BN254 to the BLS12 family is now in the row, with the staker vote not held and no timeline published. Both layers keep no plan: BLS12 curves are pairing-based, so the move changes the curve and not the quantum exposure.
 
@@ -83,8 +95,17 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
   - QANplatform — consensus, no plan to not covered. QAN settled its consensus client by selecting Lighthouse and chose to keep its post-quantum logic outside it, in XLINK; its validators are enrolled and started on BLS keys.
   - Mantle — consensus, no plan to not covered. Mantle's plan stages the multisig that controls contract upgrades and names no key that posts blocks.
   - Fraxtal — consensus, no plan to not covered. Frax's plan names the accounts, the upgrade multisig and the DVN attestations, and not the sequencer or batcher keys.
+- Blockchains — two more rows were wrong about what their own sources say, in opposite directions.
+  - SKALE — consensus, no plan to planned. The row said "no post-quantum plan for SKALE's consensus or node keys was found (searched 2026-12-18)"; SKALE's manifesto of 7 December 2026 puts post-quantum consensus, a post-quantum bridge and a post-quantum committee key in phase 4, timed Q4 2027 to Q1 2028. The row's search read the repositories and not the blog.
+  - Cellframe — consensus, no plan to live. The row said "the validators' signature scheme is not published". It is published: the manual tells a Backbone master node to create its block-signing certificate with sig_dil and says CRYSTALS-Dilithium is recommended. The cell keeps what that does not establish — the scheme is recommended rather than enforced, the chain configuration pins no signature type, classical ECDSA is still in the node's type list, and nobody has read the chain to see which schemes live blocks carry, which is why the level is live and not higher.
 - Blockchains — Pharos, the scheme of each validator key. The row said the documentation names no signature scheme for either key. It does, in the tool the validator pages point to: the domain key is Prime256v1 and the stabilizing key is BLS12381.
 - Blockchains and Gaps — Zcash's ZIP 2005: the site said funds left in the Sprout, Sapling and Orchard pools become "permanently unspendable" once those protocols are switched off. The ZIP is conditional, and the pages now use its words: those funds "would not be" recoverable and "would be inaccessible after their respective protocols are disabled".
+- Blockchains — Hyperliquid's accounts cell carried two level keys in the data, a stale "none" above its "testing". Every parser keeps the last, so no page was wrong; the stale line is gone.
+
+### Build
+
+- A category may declare a layer optional, which is how a column can exist with most of its cells empty. A row with no cell for such a layer is no longer reported as a gap, and an absence level in one — no plan, not covered or not applicable — is refused outright, so an unresearched row stays a blank that claims nothing.
+- The Gaps page can count the chains that have shipped a post-quantum key exchange on their own connections, as it already counts the chains and the chains whose accounts run ahead of their consensus. A gap states no figure of its own.
 
 ## [0.1.0] - 2026-12-22
 

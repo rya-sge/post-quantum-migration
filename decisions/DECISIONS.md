@@ -39,6 +39,7 @@ Each entry says who decided:
   - [D324 — EIP-8425 gets one sentence on the Ethereum row, because the row already poses the question it answers (2026-12-22)](#d324--eip-8425-gets-one-sentence-on-the-ethereum-row-because-the-row-already-poses-the-question-it-answers-2026-12-22)
   - [D326 — A changelog page in the About menu, rendered from the file itself (2026-12-22)](#d326--a-changelog-page-in-the-about-menu-rendered-from-the-file-itself-2026-12-22)
 - [Levels and criteria](#levels-and-criteria)
+  - [D334 — Blockchains gets a TLS transport column, written only where a chain has published something (2026-12-23)](#d334--blockchains-gets-a-tls-transport-column-written-only-where-a-chain-has-published-something-2026-12-23)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
   - [D71 — The first level scale, and a dated "none" (2026-12-09)](#d71--the-first-level-scale-and-a-dated-none-2026-12-09)
   - [D52 — Levels can be hard to tell apart (2026-12-11)](#d52--levels-can-be-hard-to-tell-apart-2026-12-11)
@@ -91,6 +92,7 @@ Each entry says who decided:
   - [D288 — Bittensor's consensus layer moves to production (2026-12-21)](#d288--bittensors-consensus-layer-moves-to-production-2026-12-21)
   - [D289 — A chain read that carries a level is a reference, not a commit message (2026-12-21)](#d289--a-chain-read-that-carries-a-level-is-a-reference-not-a-commit-message-2026-12-21)
   - [D327 — Zcash accounts move to in production on a community measurement (2026-12-22)](#d327--zcash-accounts-move-to-in-production-on-a-community-measurement-2026-12-22)
+  - [D335 — Five consensus cells settled: three move, and two are rewritten without moving (2026-12-23)](#d335--five-consensus-cells-settled-three-move-and-two-are-rewritten-without-moving-2026-12-23)
   - [D333 — A plan that excludes the layer is "not covered", not "no plan" (2026-12-23)](#d333--a-plan-that-excludes-the-layer-is-not-covered-not-no-plan-2026-12-23)
   - [D332 — Six account levels move, and each row says what the level rests on (2026-12-23)](#d332--six-account-levels-move-and-each-row-says-what-the-level-rests-on-2026-12-23)
   - [D328 — Sei consensus moves to planned, and the row says the code lags the specification (2026-12-22)](#d328--sei-consensus-moves-to-planned-and-the-row-says-the-code-lags-the-specification-2026-12-22)
@@ -580,6 +582,107 @@ Each entry says who decided:
 
 ## Levels and criteria
 
+
+### D334 — Blockchains gets a TLS transport column, written only where a chain has published something (2026-12-23)
+
+**Decision:** the Blockchains page gains a third layer, TLS transport, the same layer the six provider pages
+already carry. Its cell is written only where a chain has published something about a post-quantum key
+exchange on its own connections. Every other row leaves it empty, and an empty cell reads "not recorded".
+
+**Why:** real shipped post-quantum cryptography is accumulating at the transport layer while accounts and
+consensus are still planned, and the site had nowhere to put it. Three chains had a shipped hybrid key
+exchange that no column on the page could hold.
+
+**This is not a new layer and not a new legend.** `transport` has existed since
+[D163](#d163--provider-pages-keys-chain-support-and-tls-transport-2026-12-15), labelled "TLS transport",
+shown in the table and never counted in a row's summary. The nine levels carry over unchanged, as was
+settled for the CDN and edge page: the site's nine levels, not a legend of its own.
+
+**The level grades the connection, never the keys.** A hybrid key exchange protects the recorded traffic of
+the link the cell names. It protects no signature, no account and no consensus vote, and it is no defence
+against the forgery every other layer on this site tracks. Every cell says which link it covers, as D163
+requires.
+
+**Hybrid is not what makes a cell partly live.** The legend's "one part still classical" reads like a
+description of a hybrid key exchange, and it is not meant that way: every post-quantum key exchange
+deployed anywhere today is classical plus post-quantum by construction, and D163 has given hybrid transport
+full marks on six pages since 15 December. Reading that clause as "hybrid" would drag down every transport
+cell on the site. `Partly live` here means the project itself says the deployment is limited — some
+endpoints, some subnets, or opt-in.
+
+**Two rules make this column safe, and they are a pair.** A later seat that keeps one without the other
+breaks it.
+
+- **A published proposal earns `planned`**, even unmerged, so that a project's own document is recorded
+  rather than discarded. BNB Chain's BEP-708 is the case: it concerns the peer-to-peer transport, so there
+  is nowhere else in that row for it to live.
+- **`None`, `not covered` and `n/a` are never written in this column.** Ninety rows of "no published plan
+  found" would be ninety absence claims that nobody searched for and that would have to be re-searched to
+  stay true; nine false absence claims had already been corrected on this page this month. An unresearched
+  row is therefore an empty cell, which claims nothing, and the validation rejects an absence level in such
+  a column as an error rather than a warning.
+
+**How the column is declared:** a category may list a layer in `optional_layers`, meaning its cell is
+written where a project has published something and a row without it is not a gap. Without that
+declaration the build warns once per row with no cell: adding this layer bare produced 90 such warnings,
+measured rather than estimated, which is a to-do list nobody would ever clear and a baseline every other
+contributor checks against.
+
+**A column and not a line in the details.** The closest precedent points the other way — the "Old keys"
+answer is a detail line and not a ninth column — but its reason was that 63 of 90 rows would carry the same
+cell, which is sameness and not sparsity. A transport cell differs in every row, it carries a level, and
+the column is the only place three facts can sit side by side in one grammar: a row can now read accounts
+`none`, consensus `none`, TLS transport `live`, which is exactly what the Internet Computer's row has to
+say and what a paragraph in the details would bury.
+
+**Where the protection is someone else's,** a TLS stack's default or a hosted endpoint rather than the
+project's own code, the row carries the level and the cell names whose it is. That is
+[D296](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22),
+which says in terms that it reaches beyond the two pages it came from.
+
+**No published figure changes.** The Gaps page's count of chains whose accounts run ahead of their
+consensus reads the accounts and consensus levels only, so it keeps both its value and its meaning. The
+home page counts blockchains per layer, accounts and consensus named explicitly, and already says a TLS
+transport layer is not counted. The page's own intro, menu line and legend note said two layers and are
+rewritten, and none of them implies the column is complete.
+
+**The Gaps page gains a nineteenth gap,** because the column needs one sentence that stops a reader taking
+three `live` cells for progress towards what the site is about: shipped transport defends recorded traffic
+against harvest-now-decrypt-later, which is real and already accruing damage, and does nothing against a
+forged signature. The gap says that the column is sparse, and takes its two numbers from the data rather
+than from typed digits, so it survives the column growing.
+
+**Applied to four rows:**
+
+- **Filecoin, `live`.** Its plan of 11 December 2026 says Lotus's QUIC and TLS connections already use a
+  hybrid post-quantum key exchange, and its technical table says Lotus and Forest. The row carries that
+  split rather than the table's wording alone, and says that the hybrid Noise handshake is still going
+  through the libp2p specification process and so is not shipped.
+- **Fraxtal, `live`.** Frax's article of 7 December 2026 says every public Frax endpoint, the Fraxtal RPC
+  included, negotiates X25519MLKEM768. The cell says this is the public RPC edge and not the chain's own
+  peer-to-peer links, per D296.
+- **Internet Computer, `live`.** A merged dependency change of 17 December 2026 puts X25519MLKEM768 first
+  in the default provider that node-to-node TLS starts from. No replica release and no subnet activation is
+  cited, and the cell says so. **Its accounts and consensus cells are untouched and stay at `none` with
+  their search date of 14 December**, under the ruling of 23 December on a founder's personal account as a
+  roadmap source.
+- **BNB Chain, `planned`.** BEP-708, a draft specification created on 14 August 2026 for an RLPx handshake
+  version 5 that adds X25519 with ML-KEM-768 to the peer-to-peer transport, still open and unmerged. The
+  cell says unmerged in its own text and not only in its reference.
+
+**An earlier, dedicated pull request for the Internet Computer change was closed unmerged**, and was nearly
+cited here as the evidence that shipped. Only the merged one is cited, and the row names the closed one so
+that the next reader does not reach for it. This is the second time this month that a transport-layer claim
+about this chain was reported more strongly than its sources support.
+
+**Alternatives considered:** a cell on every row, rejected for the absence claims it would manufacture; a
+line in the row's details, rejected above; a layer id of its own, rejected because a reader comparing a
+chain with a custodian would meet two labels for one key exchange.
+
+**Decided by:** the maintainer, who ruled that the transport layer gets its own level where a chain has
+shipped it, and then ruled on the two points that extended those words: that a published proposal earns
+`planned`, and that the gap goes in. The shape of the column, the optional declaration and the ban on
+absence levels are a seat's defaults, accepted before they were applied.
 
 ### D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)
 
@@ -1364,6 +1467,57 @@ site for as long as the provider stays silent.
 
 **Decided by:** the maintainer.
 
+
+### D335 — Five consensus cells settled: three move, and two are rewritten without moving (2026-12-23)
+
+**Decision:** On Chains, the consensus layer moves for three rows and is rewritten at the same level for
+two.
+
+- **Avalanche to `planned`.** ACP-312, a draft opened on the Avalanche Foundation's own repository on
+  22 December 2026 with status Proposed, would allow ML-DSA-44, ML-DSA-65 and ML-DSA-87 staking key
+  types. Its own abstract says that staking key "also signs the node's IPs and the blocks it proposes",
+  so it reaches consensus and not only peer authentication. It carries no activation date, states that
+  no reference implementation exists, and leaves BLS and secp256k1 to future ACPs.
+- **SKALE to `planned`.** SKALE's manifesto of 7 December 2026 puts post-quantum consensus, a
+  post-quantum bridge and a post-quantum committee key in phase 4, timed "Q4 2027 – Q1 2028" and
+  addressed to "Validators and the protocol". No scheme is named for any of the three.
+- **Cellframe to `live`.** The row said the validators' signature scheme is not published. It is: the
+  manual tells a Backbone master node to create its block-signing certificate with `sig_dil`, and says
+  "It is recommended to use the CRYSTALS-Dilithium signature".
+- **Aptos stays `none`** and **the Internet Computer stays `none`**, both rewritten to say what was
+  published and why it is not the organisation speaking, under
+  [D330](#d330--a-company-channel-is-the-organisation-speaking-a-personal-account-needs-corroboration-2026-12-23).
+
+**Why Cellframe is `live` and not higher.** `partly-live` asks for real use, and nobody has established
+which schemes live Backbone blocks actually carry: the explorer is a script-driven application and its
+interface was not reverse-engineered. `live` is the legend's own wording for available by the provider's
+statement or code with no real use found. The cell says so, so a later seat who reads the chain knows
+exactly what would move it.
+
+**The caveats the Cellframe cell keeps**, because `none` to `live` is a four-band move: the scheme is
+recommended and not enforced, the Backbone chain configuration pins no signature type, and the node's own
+type list still holds classical ECDSA beside Dilithium, Falcon and SPHINCS+. The last matters most — a
+reader could otherwise take `live` to mean the classical option is gone.
+
+**Two media claims stay out of these rows.** An "XLS-295" said to add ML-DSA-44 across XRP Ledger
+validator manifests does not exist; XRPLF numbering reaches XLS-0103. And the Falcon-then-SLH-DSA
+ordering an outlet attached to Aptos appears nowhere in the article it was reporting, which names
+categories of cryptography and no scheme at all.
+
+**Two citations were replaced by the primary source.** The Aptos row and the Gaps bullet both described
+the CTO's article through a publication's report of it; both now cite the article. A row that cites an
+outlet's account of a source anyone can read is the weaker citation in every case.
+
+**One source correction carried into a row:** the Cellframe manual page shows no publication or updated
+date of its own, so its reference gives the access date alone and states that the page is undated, rather
+than the front-matter date a research note reported.
+
+**Alternatives considered:** `partly-live` for Cellframe, rejected above; `planned` for Aptos and the
+Internet Computer, rejected under D330; leaving Avalanche at `none` because ACP-312 is only a draft,
+rejected because `planned` is the level for a proposal and the row says the proposal's own status.
+
+**Decided by:** an assistant default that the maintainer accepted, with the Cellframe level and the Aptos
+reading settled by the maintainer after this seat raised them.
 
 ### D333 — A plan that excludes the layer is "not covered", not "no plan" (2026-12-23)
 
@@ -2378,6 +2532,20 @@ stays out of the level.
 - the Internet Computer row stays `none`: DFINITY's founder published "PQAI on the Internet Computer" on
   a personal account on 18 December 2026 and no DFINITY channel carried it. The row says what was
   published and why it is not the organisation speaking.
+
+**A biography clause disclaiming the employer settles the question on its own** (added 2026-12-23). The
+Aptos article is on an account whose own biography reads "CTO @aptoslabs ... Spicy tweets are my own".
+That is the account stating, in its own words, that it does not speak for the company, which is stronger
+evidence than the handle. A seat meeting such a clause may stop there: no level moves on that post until
+a channel the organisation controls carries the same thing.
+
+**Aptos was checked against this rule and failed it** (2026-12-23). aptoslabs.com's sitemap lists 24 pages
+and none contains "quantum"; aptosfoundation.org now redirects to aptosnetwork.com, whose home page and
+news path carry nothing post-quantum; and the AIP repository holds no post-quantum consensus proposal.
+So Aptos and the Internet Computer are in the same evidential position — a staged plan published by a
+named executive on a personal account, with no organisational channel behind it — and both consensus
+cells stay `none`. A rule that let one of them move and not the other would mean nothing a day after it
+was written.
 
 **A row that rests on a company channel says so**, because a reader who looks for a blog post will not
 find one. Where the only source is an X article, the row says that too.

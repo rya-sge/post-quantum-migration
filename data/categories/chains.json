@@ -1,12 +1,19 @@
 {
   "id": "chains",
   "title": "Blockchains",
-  "nav_line": "What each chain has published on its account and consensus signatures.",
-  "intro": "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
-  "as_of": "2026-12-22",
+  "nav_line": "What each chain has published on its account and consensus signatures, and on its connections.",
+  "intro": [
+    "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
+    "A third column, TLS transport, records a post-quantum key exchange on a chain's own connections where one has been published. It is the layer where real deployment has gone furthest, and the one easiest to misread: it protects traffic that somebody records today against decryption later, and does nothing against a forged signature. Most rows are blank there because nobody has searched them, not because nothing was found."
+  ],
+  "as_of": "2026-12-23",
   "layers": [
     "accounts",
-    "consensus"
+    "consensus",
+    "transport"
+  ],
+  "optional_layers": [
+    "transport"
   ],
   "filters": [
     "pq-production",
@@ -15,7 +22,10 @@
     "pow",
     "top10"
   ],
-  "legend_note": "Partly live means the post-quantum signatures run on mainnet, but limited: only some accounts, an optional or experimental feature, or one part of the layer. Testing says where they run instead: on a testnet, on a devnet, or in released software that no network has switched on yet.",
+  "legend_note": [
+    "Partly live means the post-quantum signatures run on mainnet, but limited: only some accounts, an optional or experimental feature, or one part of the layer. Testing says where they run instead: on a testnet, on a devnet, or in released software that no network has switched on yet.",
+    "The TLS transport column grades the connections a chain's own software makes, not its keys, which is why it is never counted in a row's summary. A hybrid key exchange there is still a full post-quantum deployment of that connection: pairing a classical group with a post-quantum one is how every such deployment works today, and it is not what makes a cell partly live. The cell is written only where a chain has published something, so a blank means nothing was recorded there, not that nothing exists."
+  ],
   "entries": [
     {
       "id": "near",
@@ -1467,11 +1477,11 @@
         },
         "consensus": {
           "level": "none",
-          "text": "No published consensus plan found in Aptos sources: none of the 148 AIPs proposes post-quantum consensus, and the three that touch consensus are about JSON web keys, order votes and the consensus observer [[CH-1007]]. The new Aptos Labs CTO told TheStreet he hopes to finish post-quantum accounts and consensus by Q1 (media) [[CH-0169]]. Separately, researchers at the Stellar Development Foundation and Aptos Labs have published and benchmarked a signature-free design that would need no post-quantum signatures on the consensus path, which is research by employees of both and not a plan of either network [[CH-1004]] (searched 2026-12-21)",
-          "short": "No post-quantum consensus AIP among 148; employees' signature-free research exists, and is not a plan",
+          "text": "Aptos Labs' chief technology officer published a staged consensus plan on 10 Dec 2026: lattice-based cryptography in consensus, then a hash-based layer checkpointing the committed state, then a signatureless consensus protocol, with the consensus upgrade targeted for \"early Q1\" and a fuller roadmap promised for January 2027 [[CH-1087]]. It names categories of cryptography and no scheme, and it sits on a personal X account whose own biography says \"Spicy tweets are my own\", with no Aptos Labs or Aptos Foundation channel carrying it, so on this site's rules it is not yet Aptos speaking and the level waits for a channel Aptos controls [[CH-1087]]. Aptos's own sources still hold nothing: none of the 148 AIPs proposes post-quantum consensus [[CH-1007]], and the signature-free design that is the plan's third stage is published research by employees of Aptos Labs and the Stellar Development Foundation rather than a plan of either network [[CH-1004]] (searched 2026-12-23)",
+          "short": "A staged plan on the CTO's personal account, naming no scheme; no AIP and no Aptos channel carries it",
           "refs": [
+            "CH-1087",
             "CH-1007",
-            "CH-0169",
             "CH-1004"
           ]
         }
@@ -3130,12 +3140,21 @@
             "CH-0067",
             "CH-0068"
           ]
+        },
+        "transport": {
+          "level": "planned",
+          "text": "BEP-708, a draft created on 14 Aug 2026 and still open and unmerged, specifies RLPx handshake version 5: it replaces the classical secp256k1 session key agreement of the BSC peer-to-peer transport with X25519MLKEM768, X25519 combined with {{ml-kem|ML-KEM-768}} as standardised in [[std:fips-203]], and says the staged mainnet rollout needs no {{hard-fork|hard fork}} because that transport is not consensus-critical [[CH-1083]]. Session authentication stays classical secp256k1 in the draft, which defers node and account identity signatures to phase 2 of BNB Chain's roadmap [[CH-1083]]. Nothing is published about an implementation in BSC-Geth or Reth-BSC, and the proposal has not moved since the day it was created (searched 2026-12-23)",
+          "short": "BEP-708, a draft of 14 Aug 2026, would add X25519 with ML-KEM-768 to the RLPx handshake; still unmerged",
+          "refs": [
+            "CH-1083"
+          ]
         }
       },
       "schemes": [
         "ml-dsa",
         "slh-dsa",
-        "hash-based-proofs"
+        "hash-based-proofs",
+        "ml-kem"
       ],
       "today": [
         "ecdsa-secp256k1"
@@ -3220,7 +3239,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-23",
       "legacy_keys": {
         "label": "Separate account",
         "text": "“A post-quantum smart account is a new account that funds must be moved into”: BNB Chain warns that an {{ecdsa|ECDSA}} admin key, upgrade path or recovery module would be a back door, and that funds left in ordinary ECDSA accounts stay exposed [[CH-1024]]. Registering post-quantum keys on existing addresses is phase 2, which needs a {{hard-fork|hard fork}} [[CH-0067]]",
@@ -3390,7 +3409,11 @@
           ]
         },
         {
-          "text": "17 Dec: the same group revised the design and renamed it Waystone. The Tripwire and the expected disabling of the elliptic-curve path are dropped after push-back, so backup SHRINCS branches \"will no longer be required, though they will still be possible\"; the authors say this prioritises adoption of secp521r1. There is now one leaf type rather than two, with a prefix byte (from the CHECKSIGMUX proposal) selecting the key type. There is no standalone secp256k1 option, so an address in the new output is safe against a weakened secp256k1. One supported combination is secp521r1 alone, which carries no post-quantum protection, so the proposal covers a classical break of secp256k1 as well as a quantum one. Lattice schemes are still avoided, citing \"the recent breakthrough in lattice-based cryptography\" [[CH-0995]]"
+          "text": "17 Dec: the same group revised the design and renamed it Waystone. The Tripwire and the expected disabling of the elliptic-curve path are dropped after push-back, argued through more than a hundred replies in a thread one of the authors opened for it on 10 Dec [[CH-1089]], so backup SHRINCS branches \"will no longer be required, though they will still be possible\"; the authors say this prioritises adoption of secp521r1. There is now one leaf type rather than two, with a prefix byte (from the CHECKSIGMUX proposal) selecting the key type. There is no standalone secp256k1 option, so an address in the new output is safe against a weakened secp256k1. One supported combination is secp521r1 alone, which carries no post-quantum protection, so the proposal covers a classical break of secp256k1 as well as a quantum one. Lattice schemes are still avoided, citing \"the recent breakthrough in lattice-based cryptography\" [[CH-0995]]",
+          "refs": [
+            "CH-0995",
+            "CH-1089"
+          ]
         }
       ],
       "see_also": [
@@ -3399,7 +3422,7 @@
           "id": "q-proof"
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-23",
       "legacy_keys": {
         "label": "Sunset by rule",
         "text": "[[std:bip-361]], a draft, restricts {{ecdsa|ECDSA}} and {{schnorr|Schnorr}} spends from a flag-day five years after activation by encumbering them with a quantum-safe rescue protocol, and counts it as supply discipline that “abandoned keys that never migrate remain unspendable” [[CH-0074]]. No rescue protocol is believed possible for P2PK outputs, which the BIP leaves to a separate proposal, and the developers' own cryptography-upgrade design takes no stance on freezing [[CH-0074]] [[CH-0071]]",
@@ -4195,10 +4218,12 @@
           "short": "ML-DSA signing for existing Safe smart accounts runs on a dedicated Avalanche testnet, awaiting audit"
         },
         "consensus": {
-          "level": "none",
-          "text": "Post-Quantum Working Group: Avalanche could upgrade its cryptography without redesigning consensus (validator keys BLS12-381 today) [[CH-0096]] [[CH-0097]]. Sirer's article adds that nodes already talk over TLS 1.3 and that Avalanche Warp Messaging's aggregated {{bls|BLS}} signatures will be replaced; Warp carries cross-chain messages, not block consensus, and no consensus scheme or date is named [[CH-0096]] (searched 2026-12-11)",
-          "short": "Could upgrade cryptography without redesigning consensus (BLS12-381 keys today); no consensus scheme or date named",
+          "level": "planned",
+          "text": "A node authenticates itself with a staking certificate, and \"The same staking key also signs the node's IPs and the blocks it proposes\"; that key must be ECDSA P-256 or RSA today [[CH-1084]]. ACP-312, opened as a draft on the Avalanche Foundation's own repository on 22 Dec 2026 with status Proposed, \"adds {{ml-dsa|ML-DSA-44}}, ML-DSA-65, and ML-DSA-87 ([[std:fips-204]]) as allowed staking key types\", which covers block attribution, and says of itself that \"A reference implementation is not yet available\" [[CH-1084]]. It carries no activation date, leaves the validator {{bls|BLS}} keys and secp256k1 to \"future ACPs\", and the C-Chain would still need an ACP and a validator vote [[CH-1084]] [[CH-0999]] (searched 2026-12-23)",
+          "short": "ACP-312, a draft of 22 Dec 2026, would allow {{ml-dsa}} staking keys, which sign proposed blocks; no date, no implementation",
           "refs": [
+            "CH-1084",
+            "CH-0999",
             "CH-0096",
             "CH-0097"
           ]
@@ -4214,8 +4239,9 @@
       ],
       "params": "Not named",
       "milestone": {
-        "text": "No release date; external audit and benchmarking come first, and the C-Chain needs an ACP and a validator vote [[CH-0999]]",
+        "text": "No date: ACP-312 is a draft needing a reference implementation, and the C-Chain needs an ACP and a validator vote [[CH-1084]] [[CH-0999]]",
         "refs": [
+          "CH-1084",
           "CH-0999",
           "CH-0096"
         ]
@@ -4267,7 +4293,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-23",
       "legacy_keys": {
         "label": "Not stated",
         "text": "Quill lets an existing [[std:erc-1271]] {{smart-account|smart account}} authorise with post-quantum signatures on a dedicated testnet L1, which leaves what becomes of that account's {{ecdsa|ECDSA}} owners to the account's own configuration; Ava Labs does not say, and the native P-Chain and X-Chain path has no date [[CH-0999]]",
@@ -4350,7 +4376,6 @@
       },
       "layers": {
         "accounts": {
-          "level": "none",
           "level": "testing",
           "where": "testnet",
           "text": "On the Hyperliquid testnet an address can register an {{slh-dsa|SLH-DSA-SHA2-128s}} public key beside its {{ecdsa}} key, after which every action it signs carries a signature of each; the reference client that sets, uses and clears such a key is published in Hyperliquid's own GitHub organisation [[CH-1069]]. Mainnet signing is unchanged, users and validators sign with secp256k1 ECDSA there, and the technical proposal Hyperliquid promised is still due in Q1 2027 [[CH-0102]] [[CH-0101]]. The code runs ahead of the published documentation: that client links an API-documentation anchor for these keys which the page does not carry (searched 2026-12-22) [[CH-1069]]",
@@ -4658,13 +4683,26 @@
         },
         "consensus": {
           "level": "none",
-          "text": "No published plan; threshold {{bls|BLS}}, chain-key and vetKeys need post-quantum threshold schemes [[CH-0106]] (searched 2026-12-14)",
+          "text": "Threshold {{bls|BLS}}, chain-key and vetKeys all need post-quantum threshold schemes [[CH-0106]]. DFINITY's founder wrote on 18 Dec 2026 that \"we are replacing the NNS key, and the subnet keys, with a double signature created by combining a post quantum threshold scheme, and the existing classical encryption threshold scheme\", and that the new signatures would be about 10 Kb each [[CH-1088]]. That lands on exactly the keys this cell is about, but it names no scheme, carries no date, and sits on a personal X account with no DFINITY blog post, roadmap item or NNS proposal behind it, so on this site's rules it is not yet DFINITY speaking [[CH-1088]]. vetKeys is not addressed (searched 2026-12-23)",
+          "short": "Threshold BLS, chain-key and vetKeys all need post-quantum schemes; the only plan is on a founder's personal account",
           "refs": [
-            "CH-0106"
+            "CH-0106",
+            "CH-1088"
+          ]
+        },
+        "transport": {
+          "level": "live",
+          "text": "A dependency change merged on 17 Dec 2026 moves rustls to 0.23.48, whose default provider puts X25519MLKEM768, X25519 with {{ml-kem|ML-KEM-768}}, first among its key-exchange groups; that pull request names node-to-node TLS in ic-crypto, \"which starts from default_provider()\", among the clients it affects [[CH-1081]]. The protection is therefore the library's default rather than code DFINITY wrote for it, and an earlier pull request written for this purpose alone was closed on 7 Dec without being merged, so it is not the change that shipped [[CH-1082]]. No replica release carrying it is cited and no subnet activation is recorded, a limited rollout to one canary subnet being described there as the plan; this covers the links between nodes and changes nothing about the accounts and consensus cells beside it [[CH-1081]]",
+          "short": "rustls 0.23.48, merged 17 Dec 2026, puts the hybrid group first for node-to-node TLS; no release or subnet cited",
+          "refs": [
+            "CH-1081",
+            "CH-1082"
           ]
         }
       },
-      "schemes": [],
+      "schemes": [
+        "ml-kem"
+      ],
       "today": [
         "eddsa-ed25519",
         "ecdsa-p256",
@@ -4704,7 +4742,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-23"
     },
     {
       "id": "ton",
@@ -5252,9 +5290,11 @@
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "Backbone mainnet runs with external validators [[CH-0132]]; the validators' signature scheme is not published (searched 2026-12-11)",
+          "level": "live",
+          "text": "Backbone mainnet runs with external validators [[CH-0132]], and the certificate they are told to create for signing blocks is a CRYSTALS-Dilithium one: the manual's command is cert create <backbone.cert_name> sig_dil, with \"It is recommended to use the CRYSTALS-Dilithium signature\" [[CH-1086]]. So the documented and default block-signing certificate is post-quantum, which is more than this row said before. It is recommended and not enforced: the Backbone chain configuration pins no signature type, and the node's own type list still holds classical {{ecdsa}} beside Dilithium, {{fn-dsa|Falcon}} and {{slh-dsa|SPHINCS+}}, so the row does not claim that every Backbone validator signs with Dilithium [[CH-1086]] [[CH-0132]]. The level is \"live\" and not higher because no one has established which schemes live Backbone blocks actually carry: the explorer is a script-driven application and its interface was not reverse-engineered, so a reading of the chain is what would move this cell (checked 2026-12-22)",
+          "short": "The documented and default block-signing certificate is CRYSTALS-Dilithium, recommended rather than enforced",
           "refs": [
+            "CH-1086",
             "CH-0132"
           ]
         }
@@ -5325,7 +5365,7 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-16",
+      "as_of": "2026-12-23",
       "legacy_keys": {
         "label": "No classical key",
         "text": "Cellframe has never had a classical account key, and the keys it is retiring are three of its own pre-standard post-quantum schemes: node 6.0 “will completely remove support” for BLISS, Picnic and Tesla wallets, whose holders are told to create a new wallet and transfer their funds [[CH-0131]]",
@@ -6062,11 +6102,20 @@
             "CH-0511",
             "CH-1070"
           ]
+        },
+        "transport": {
+          "level": "live",
+          "text": "The same plan of 11 Dec 2026 reports this part as already done: \"Lotus's QUIC and TLS connections already use hybrid post-quantum key exchange\", X25519 paired with {{ml-kem|ML-KEM-768}}, and its technical table says under peer-to-peer networking that \"Lotus and Forest already support hybrid ML-KEM key exchange on QUIC and TLS\" [[CH-1070]]. It covers the links between nodes, \"with up-to-date peers\", and protects traffic recorded now from being decrypted later; it protects no signature, and the hybrid libp2p Noise handshake is still \"progressing through the libp2p specification process\" and is not shipped [[CH-1070]]. The level rests on Filecoin's own post: no measurement or outside report of the negotiated group was found (searched 2026-12-23)",
+          "short": "Lotus, and Forest in Filecoin's own table, already negotiate hybrid ML-KEM-768 on QUIC and TLS between nodes",
+          "refs": [
+            "CH-1070"
+          ]
         }
       },
       "schemes": [
         "ml-dsa",
-        "hash-based-other"
+        "hash-based-other",
+        "ml-kem"
       ],
       "today": [
         "ecdsa-secp256k1",
@@ -6107,7 +6156,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-23"
     },
     {
       "id": "sei",
@@ -7811,10 +7860,11 @@
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "A SKALE block carries the proposer's {{ecdsa|ECDSA}} signature and a {{bls|BLS}} supermajority threshold signature [[CH-0935]]. The ML-DSA precompiles let a contract check a signature and change nothing in consensus [[CH-0932]]. The skalenetwork repositories, their issues and pull requests and the consensus specification were read; no post-quantum plan for SKALE's consensus or node keys was found (searched 2026-12-18)",
-          "short": "ECDSA proposer signatures and a BLS threshold signature; no post-quantum plan for consensus found",
+          "level": "planned",
+          "text": "A SKALE block carries the proposer's {{ecdsa|ECDSA}} signature and a {{bls|BLS}} supermajority threshold signature [[CH-0935]], and the {{ml-dsa}} precompiles let a contract check a signature while changing nothing in consensus [[CH-0932]]. SKALE's manifesto of 7 Dec 2026 puts \"Post-quantum consensus\", a post-quantum bridge and a post-quantum committee key in its fourth phase, timed \"Q4 2027 – Q1 2028\" and addressed to \"Validators and the protocol\"; it names no scheme for any of the three [[CH-1085]]. The repositories match the other half: skale-consensus has no post-quantum commit and the consensus specification is unchanged since May 2024 (searched 2026-12-23) [[CH-0935]]",
+          "short": "ECDSA proposer signatures and a BLS threshold signature; post-quantum consensus is phase 4, Q4 2027 to Q1 2028",
           "refs": [
+            "CH-1085",
             "CH-0932",
             "CH-0935"
           ]
@@ -7828,8 +7878,10 @@
       ],
       "params": "ML-DSA-44, ML-DSA-65 and ML-DSA-87",
       "milestone": {
-        "text": "No milestone or date published by SKALE for switching the precompiles on (searched 2026-12-18: the skalenetwork organisation's repositories, their issues and pull requests, and the merged feature's own documentation) [[CH-0931]] [[CH-0932]]",
+        "text": "End of Q4 2026 to early Q1 2027: the {{ml-dsa}} precompile, a Solidity library and post-quantum vaults and multisigs, phase 1 of SKALE's manifesto [[CH-1085]]",
+        "date": "2027-01",
         "refs": [
+          "CH-1085",
           "CH-0931",
           "CH-0932"
         ]
@@ -7854,7 +7906,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-23",
       "legacy_keys": {
         "label": "Not stated",
         "text": "The three {{ml-dsa|ML-DSA}} {{precompile|precompiles}} behave like empty accounts until a chain sets their activation timestamp, and no SKALE chain config was found that sets it [[CH-0932]]; nothing is published about what a post-quantum key would mean for an account's existing one",
@@ -8015,10 +8067,19 @@
             "CH-1075",
             "CH-0903"
           ]
+        },
+        "transport": {
+          "level": "live",
+          "text": "Frax's article of 7 Dec 2026 says that every public Frax endpoint, the Fraxtal RPC included, already negotiates X25519MLKEM768, the hybrid group that pairs X25519 with {{ml-kem|ML-KEM-768}} [[CH-1075]]. That is the public endpoint a wallet, an explorer or an indexer connects to, and not the chain's own peer-to-peer links; Frax does not say whose stack terminates it, so the protection may be its host's rather than its node software's [[CH-1075]]. Nothing is published about the OP Stack node software Fraxtal runs, so this cell covers the endpoints alone (searched 2026-12-23)",
+          "short": "Frax says every public endpoint, the Fraxtal RPC included, negotiates the hybrid TLS group; peer-to-peer links are not included",
+          "refs": [
+            "CH-1075"
+          ]
         }
       },
       "schemes": [
-        "hash-based-other"
+        "hash-based-other",
+        "ml-kem"
       ],
       "today": [
         "ecdsa-secp256k1"
@@ -8062,7 +8123,7 @@
           "id": "optimism"
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-23"
     },
     {
       "id": "zklighter",
@@ -8427,13 +8488,13 @@
       ]
     },
     {
-      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-0037]], Stacks (anchored to Bitcoin) [[CH-0089]], Aptos (no consensus plan in Aptos sources; its CTO hopes to finish accounts and consensus by Q1, media) [[CH-0169]], XRP Ledger (validators and consensus being assessed, no scheme or date) [[CH-0027]], Avalanche (no consensus scheme or date) [[CH-0096]]",
+      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-0037]], Stacks (anchored to Bitcoin) [[CH-0089]], Aptos (no consensus AIP; the staged plan is on its chief technology officer's personal account) [[CH-1087]] [[CH-1007]], XRP Ledger (validators and consensus being assessed, no scheme or date) [[CH-0027]]",
       "refs": [
         "CH-0037",
         "CH-0089",
-        "CH-0169",
-        "CH-0027",
-        "CH-0096"
+        "CH-1087",
+        "CH-1007",
+        "CH-0027"
       ]
     },
     {
