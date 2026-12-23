@@ -3596,9 +3596,11 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Post-quantum authorisation for unshielded spending is an open problem statement (MPS-0051), not yet a proposal [[CH-0119]]. No scheme or date (searched 2026-12-11)",
+          "text": "Post-quantum authorisation for unshielded spending is an open problem statement (MPS-0051), not yet a proposal [[CH-0119]]. Midnight's own update of 16 Dec 2026 restates that improvement proposals cover post-quantum signatures, still with no scheme and no date [[CH-1103]] (searched 2026-12-23)",
+          "short": "Post-quantum authorisation for unshielded spending is still a problem statement (MPS-0051); no scheme, no date",
           "refs": [
-            "CH-0119"
+            "CH-0119",
+            "CH-1103"
           ]
         },
         "consensus": {
@@ -3645,9 +3647,15 @@
           "refs": [
             "CH-0204"
           ]
+        },
+        {
+          "text": "The note-encryption half has a scheme and the signature half does not: MIP-0036, a draft merged into Midnight's own proposals repository and last edited 18 Dec 2026, specifies X-Wing (ML-KEM-768 with X25519) for note key establishment and ChaCha20-Poly1305 for the note itself [[CH-1104]]. It covers encryption only, so it moves neither layer of this row",
+          "refs": [
+            "CH-1104"
+          ]
         }
       ],
-      "as_of": "2026-12-10"
+      "as_of": "2026-12-23"
     },
     {
       "id": "optimism",
@@ -4858,12 +4866,16 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "No published post-quantum plan; accounts sign with {{ecdsa}} (secp256k1) as on Ethereum (searched 2026-12-11)",
-          "refs": []
+          "text": "Plume signed the Blockchain Association's joint commitment to develop and publicly communicate post-quantum roadmaps [[CH-1099]] [[CH-1100]], which sets no deadline and names no scheme; no roadmap of its own published (searched 2026-12-23)",
+          "short": "Signed the Blockchain Association's joint commitment, which sets no deadline; no roadmap of its own published",
+          "refs": [
+            "CH-1099",
+            "CH-1100"
+          ]
         },
         "consensus": {
           "level": "none",
-          "text": "No published post-quantum plan; batches settle to Ethereum through Arbitrum Nitro fraud proofs (searched 2026-12-11)",
+          "text": "No published post-quantum plan; batches settle to Ethereum through Arbitrum Nitro fraud proofs (searched 2026-12-23)",
           "refs": []
         }
       },
@@ -4889,11 +4901,23 @@
           ]
         },
         {
-          "text": "Searched on 11 Dec 2026: the 42 pages of Plume's documentation and the post titles of its blog mention no quantum or post-quantum work; as an Arbitrum Nitro chain it inherits Ethereum's and Arbitrum's timelines (see those rows)",
+          "text": "Accounts sign with {{ecdsa}} (secp256k1) as on Ethereum; Plume's own documentation still never names the scheme (checked again 2026-12-23)",
           "refs": []
+        },
+        {
+          "text": "Searched again on 23 Dec 2026: Plume's documentation index lists 49 pages and none of them carries the word \"quantum\", and its blog's newest post is of 14 Dec 2026. The post-quantum statements are on Plume's own X account, not in its docs or blog [[CH-1100]]",
+          "refs": [
+            "CH-1100"
+          ]
+        },
+        {
+          "text": "As an Arbitrum Nitro chain it inherits Ethereum's and Arbitrum's timelines (see those rows). The commitment Plume signed asks signatories to build on {{nist}} standards and publish post-quantum roadmaps; Plume has published none of its own [[CH-1099]]",
+          "refs": [
+            "CH-1099"
+          ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-23"
     },
     {
       "id": "tempo",
@@ -6379,17 +6403,20 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Ronin is now an Ethereum L2 on the OP Stack [[CH-0522]]. No Ronin post-quantum plan for accounts found (searched 2026-12-13)",
+          "text": "Ronin is now an Ethereum L2 on the OP Stack [[CH-0522]]. No Ronin post-quantum plan for accounts found in its documentation, its newsletter or its own X account [[CH-1102]] (searched 2026-12-23)",
+          "short": "An Ethereum L2 on the OP Stack; no Ronin plan for accounts in its docs, newsletter or X account",
           "refs": [
-            "CH-0522"
+            "CH-0522",
+            "CH-1102"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "Ronin's L2 infrastructure is operated by Conduit with the standard op-node and reth [[CH-0522]]. The sequencer and batch-submission keys that this cell is about are the ones OP Labs' roadmap of 16 Dec 2026 moves upstream, targeting 2027 [[CH-0903]], but Ronin's docs do not say whether Ronin is in the Superchain and Ronin has published nothing adopting it. No Ronin plan for its sequencer, its proof system (none is named in its docs) or its upgrade keys was found, and its accounts layer has no plan of its own either (searched 2026-12-22)",
+          "text": "Ronin's L2 infrastructure is operated by Conduit with the standard op-node and reth [[CH-0522]]. The sequencer and batch-submission keys that this cell is about are the ones OP Labs' roadmap of 16 Dec 2026 moves upstream, targeting 2027 [[CH-0903]], but Ronin's docs do not say whether Ronin is in the Superchain and Ronin has published nothing adopting it. No Ronin plan for its sequencer, its proof system (none is named in its docs) or its upgrade keys was found in its documentation, its newsletter or its own X account [[CH-1102]] (searched 2026-12-23)",
           "short": "Operated by Conduit with the standard op-node and reth; Ronin itself has published no plan for these keys",
           "refs": [
-            "CH-0522"
+            "CH-0522",
+            "CH-1102"
           ]
         }
       },
@@ -6398,7 +6425,7 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "No milestone of its own: the dated steps are OP Labs' 2027 protocol target and 2029 wallet migration (searched 2026-12-22) [[CH-0903]]",
+        "text": "No milestone of its own: the dated steps are OP Labs' 2027 protocol target and 2029 wallet migration (searched 2026-12-23) [[CH-0903]]",
         "refs": [
           "CH-0903"
         ]
@@ -6424,21 +6451,26 @@
           ]
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-23"
     },
     {
       "id": "cronos",
       "cmc_id": 3635,
       "name": "Cronos",
       "url": "https://cronos.com",
+      "channels": {
+        "blog": "https://blog.cronos.com/"
+      },
       "kind": "Cosmos SDK chain (native and EVM transactions)",
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Accounts use Ethereum-style secp256k1 keys (EthSecp256k1) [[CH-0525]], and the v1.9 code keeps that keyring [[CH-0833]]. No post-quantum plan found (searched 2026-12-14)",
+          "text": "Accounts use Ethereum-style secp256k1 keys (EthSecp256k1) [[CH-0525]], and the v1.9 code keeps that keyring [[CH-0833]]. Cronos says accounts are \"a separate track\" that follows Ethereum, and that it will adopt [[std:eip-8141]] frame transactions \"as it's finalised\"; no scheme and no date of its own [[CH-1101]] (searched 2026-12-23)",
+          "short": "Accounts keep the EthSecp256k1 keyring; Cronos says they follow Ethereum, with no scheme or date of its own",
           "refs": [
             "CH-0525",
-            "CH-0833"
+            "CH-0833",
+            "CH-1101"
           ]
         },
         "consensus": {
@@ -6459,7 +6491,7 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "v1.9 upgrade: release and height not yet set (searched 2026-12-14) [[CH-0830]]",
+        "text": "v1.9 upgrade: release and height not yet set (searched 2026-12-23) [[CH-0830]]",
         "refs": [
           "CH-0830"
         ]
@@ -6479,9 +6511,15 @@
           "refs": [
             "CH-0832"
           ]
+        },
+        {
+          "text": "Cronos Labs' own announcement of 25 Nov 2026 gives the order: testnet first with ml_dsa_65 enabled beside Ed25519 and a subset of testnet validator keys rotated, then measurement of block size, gossip and finality, then mainnet. \"At the v1.9 upgrade, every mainnet validator keeps its Ed25519 key\", and whether mainnet keys move at all depends on the testnet results [[CH-1101]]",
+          "refs": [
+            "CH-1101"
+          ]
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-23",
       "params": "ML-DSA-65 (validator keys, after governance)"
     },
     {
@@ -7007,17 +7045,21 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "An EVM chain with a Reth-based execution client: contracts and calls behave as on Ethereum mainnet [[CH-0613]], so accounts are Ethereum-style secp256k1 {{ecdsa}} accounts (the docs do not name the scheme). No Plasma post-quantum plan for accounts found (searched 2026-12-13)",
-          "short": "An EVM chain, so accounts are Ethereum-style secp256k1 ECDSA (not named in the docs); no plan found",
+          "text": "An EVM chain with a Reth-based execution client: contracts and calls behave as on Ethereum mainnet [[CH-0613]], so accounts are Ethereum-style secp256k1 {{ecdsa}} accounts (the docs name secp256k1 only for a node's peer identity, not for accounts) [[CH-1098]]. No Plasma post-quantum plan for accounts found (searched 2026-12-23)",
+          "short": "An EVM chain, so accounts are Ethereum-style secp256k1 ECDSA (named only for peer identity); no plan found",
           "refs": [
-            "CH-0613"
+            "CH-0613",
+            "CH-1098"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "PlasmaBFT, a pipelined Fast HotStuff; quorum certificates carry aggregated {{validator}} signatures, whose scheme the docs do not name [[CH-0612]]. No post-quantum plan found (searched 2026-12-13)",
+          "text": "PlasmaBFT, a pipelined Fast HotStuff; quorum certificates carry aggregated {{validator}} signatures [[CH-0612]]. The node-operator docs name the scheme: a validator needs a \"BLS keypair for cryptographic operations and vote aggregation\" [[CH-1097]] and holds BLS12-381 public keys [[CH-1098]]. No post-quantum plan found (searched 2026-12-23)",
+          "short": "PlasmaBFT quorum certificates aggregate BLS12-381 validator signatures; no post-quantum plan found",
           "refs": [
-            "CH-0612"
+            "CH-0612",
+            "CH-1097",
+            "CH-1098"
           ]
         }
       },
@@ -7026,7 +7068,7 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-13)",
+        "text": "No published milestone found (searched 2026-12-23)",
         "refs": []
       },
       "details": [
@@ -7041,9 +7083,17 @@
           "refs": [
             "CH-0613"
           ]
+        },
+        {
+          "text": "Searched again on 23 Dec 2026: Plasma's own published documentation index carries no occurrence of \"quantum\", and the consensus page still says the proof-of-stake and committee design is \"under active development\" and \"subject to change\" [[CH-0612]]. The validator signature scheme is named in the node-operator pages, which the earlier search did not reach [[CH-1097]] [[CH-1098]]",
+          "refs": [
+            "CH-0612",
+            "CH-1097",
+            "CH-1098"
+          ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-23"
     },
     {
       "id": "stable",

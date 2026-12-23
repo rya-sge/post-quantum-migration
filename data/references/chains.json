@@ -5209,5 +5209,74 @@
     "accessed": "2026-12-23",
     "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/wips/wip-1008.md?plain=1#L2-L17",
     "kind": "official"
+  },
+  {
+    "id": "CH-1097",
+    "title": "Plasma node operators, \"Node types\", the validator's Technical Requirements table: \"Cryptography | BLS keypair for cryptographic operations and vote aggregation\". The page is undated and says external validator participation is \"Not yet available\"",
+    "publisher": "Plasma (docs.plasma.org), undated page",
+    "accessed": "2026-12-23",
+    "url": "https://docs.plasma.org/docs/node-operators/setup-and-configuration/node-types",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1098",
+    "title": "Plasma node operators, \"Non-validator node setup\", the network directory layout: \"shared/ # Validator keys & identities (read-only) | keys/ # BLS12-381 validator public keys\". The same page says the setup \"creates secp256k1 keys for your node's network identity\", which is the peer identity and not an account key. The page is undated",
+    "publisher": "Plasma (docs.plasma.org), undated page",
+    "accessed": "2026-12-23",
+    "url": "https://docs.plasma.org/docs/node-operators/setup-and-configuration/non-validator-node-setup",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1099",
+    "title": "\"A Joint Industry Commitment to Post-Quantum Security\": 83 signatory organisations pledge to build on NIST standards and publish post-quantum roadmaps. The signatory list names \"Plume (Kimber Labs)\". The letter sets no deadline and names no scheme",
+    "publisher": "Blockchain Association",
+    "date": "2026-12-09",
+    "accessed": "2026-12-23",
+    "url": "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1100",
+    "title": "Plume's own post announcing that it signed the commitment: \"Plume has joined @BlockchainAssn and 80+ exchanges, custodians, networks, and investors in a public commitment to post-quantum security. Real-world assets can remain onchain for years, and the cryptography securing them must be just as durable.\" No scheme, no date and no roadmap of Plume's own",
+    "publisher": "Plume, on its own X account (@plumenetwork)",
+    "date": "2026-12-09",
+    "accessed": "2026-12-23",
+    "url": "https://x.com/plumenetwork/status/2130746098818187282",
+    "kind": "x"
+  },
+  {
+    "id": "CH-1101",
+    "title": "\"What's coming on Cronos Network: v1.9\", Cronos Labs' own announcement: \"Post-quantum signatures at the consensus layer, with ML-DSA validator keys inherited from the Cosmos SDK and CometBFT\". It gives the rollout order — testnet first with ml_dsa_65 enabled alongside Ed25519 and a subset of testnet validator keys rotated, then measurement, then mainnet, where \"At the v1.9 upgrade, every mainnet validator keeps its Ed25519 key. Whether and when mainnet validator keys move to ML-DSA-65 will depend on the testnet results\". On accounts: \"User accounts are a separate track. Cronos Network accounts are Ethereum accounts ... Ethereum's direction is to let each account choose its signature scheme, with native account abstraction (EIP-8141, frame transactions) as the first step. We'll track that work and adopt it as it's finalised.\" No date is given for either track",
+    "publisher": "Cronos Labs (Cronos Newsletter)",
+    "date": "2026-11-25",
+    "accessed": "2026-12-23",
+    "url": "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1102",
+    "title": "Ronin's Newsletter, the archive of every post: the newest is of 17 November 2026 and the newsletter carries no post on quantum or post-quantum cryptography, on Ronin's sequencer or proof system, or on joining the Superchain. The archive index is undated",
+    "publisher": "Ronin Network (blog.roninchain.com), undated index",
+    "accessed": "2026-12-23",
+    "url": "https://blog.roninchain.com/archive?sort=new",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1103",
+    "title": "\"State of the Network - December 2026\", under \"Midnight's path to post quantum security\": \"As on most major blockchains, transaction signatures, ZK proofs and note encryption on Midnight currently rely on established cryptography\", and \"Improvement proposals cover post quantum encryption, signatures and migration, and Nightstream, a proof system designed with quantum attackers in mind, is in public development under the Linux Foundation Decentralized Trust.\" No scheme and no date for signatures",
+    "publisher": "Midnight Foundation (Midnight blog)",
+    "date": "2026-12-16",
+    "accessed": "2026-12-23",
+    "url": "https://midnight.network/blog/state-of-the-network-december-2026",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1104",
+    "title": "MIP-0036 \"Post-Quantum Note Encryption for Zswap\" (status Draft, created 26 Nov 2026, implementing MPS-0050), merged into Midnight's proposals repository and last edited on 18 Dec 2026: it \"replaces the key-establishment step with X-Wing, a standard hybrid key encapsulation mechanism (KEM) that combines ML-KEM-768 with X25519\", with the note itself sealed under ChaCha20-Poly1305 (RFC 8439) keyed by the X-Wing shared secret. It covers note encryption only, not spending authorization",
+    "publisher": "Midnight (midnightntwrk/midnight-improvement-proposals, GitHub)",
+    "date": "2026-12-18",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/c94429950bed41d1eb6f3978e514de80ab903667/mips/mip-0036-post-quantum-note-encryption-zswap.md",
+    "kind": "code"
   }
 ]
