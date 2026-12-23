@@ -87,9 +87,14 @@ class CronosConsensusTest(unittest.TestCase, LeftoverData):
         for ref_id in ("CH-0830", "CH-0831"):
             self.assertEqual(self.chain_refs[ref_id]["kind"], "code", ref_id)
 
-    def test_accounts_stay_none_and_schemes_name_ml_dsa(self):
-        # plan #71 D17: the consensus plan does not move the accounts layer
-        self.assertEqual(self.cronos["layers"]["accounts"]["level"], "none")
+    def test_accounts_are_planned_on_cronos_own_deferral_and_schemes_name_ml_dsa(self):
+        # plan #71 D17: the consensus plan does not move the accounts layer, and it still does not. D349/D351:
+        # the accounts layer moved on its own evidence instead -- Cronos's newsletter of 25 Nov 2026 commits to
+        # adopting EIP-8141, a named upstream mechanism, which is what separates it from Litecoin's deferral to
+        # an undecided Bitcoin. The cell must stay free of ML-DSA, which is the consensus track only.
+        self.assertEqual(self.cronos["layers"]["accounts"]["level"], "planned")
+        self.assertIn("CH-1101", self.cronos["layers"]["accounts"]["refs"])
+        self.assertNotIn("ML-DSA", self.cronos["layers"]["accounts"]["text"])
         self.assertEqual(self.cronos["schemes"], ["ml-dsa"])
         self.assertEqual(self.cronos["today"], ["ecdsa-secp256k1"])
 

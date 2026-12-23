@@ -6434,11 +6434,12 @@
         },
         "consensus": {
           "level": "none",
-          "text": "Ronin's L2 infrastructure is operated by Conduit with the standard op-node and reth [[CH-0522]]. The sequencer and batch-submission keys that this cell is about are the ones OP Labs' roadmap of 16 Dec 2026 moves upstream, targeting 2027 [[CH-0903]], but Ronin's docs do not say whether Ronin is in the Superchain and Ronin has published nothing adopting it. No Ronin plan for its sequencer, its proof system (none is named in its docs) or its upgrade keys was found in its documentation, its newsletter or its own X account [[CH-1102]] (searched 2026-12-23)",
+          "text": "Ronin's L2 infrastructure is operated by Conduit with the standard op-node and reth [[CH-0522]]. The sequencer and batch-submission keys that this cell is about are the ones OP Labs' roadmap of 16 Dec 2026 moves upstream, targeting 2027 [[CH-0903]], but no Ronin page states whether Ronin joins the Superchain, either way: the one place Ronin discusses it places the chain beside it without claiming membership [[CH-1107]], and Ronin has published nothing adopting that roadmap. No Ronin plan for its sequencer, its proof system (none is named in its docs) or its upgrade keys was found in its documentation, its newsletter or its own X account [[CH-1102]] (searched 2026-12-23)",
           "short": "Operated by Conduit with the standard op-node and reth; Ronin itself has published no plan for these keys",
           "refs": [
             "CH-0522",
-            "CH-1102"
+            "CH-1102",
+            "CH-1107"
           ]
         }
       },
@@ -6466,10 +6467,11 @@
           ]
         },
         {
-          "text": "Accounts are Ethereum-style {{eoa|EOAs}} signing with {{ecdsa}} on secp256k1. OP Labs' roadmap of 16 Dec 2026 targets 2027 for the protocol and says the changes arrive \"through standard OP Stack upgrades\" [[CH-0903]], but Ronin's docs do not say whether Ronin is part of the Superchain and Ronin has published nothing adopting that roadmap [[CH-0522]]",
+          "text": "Accounts are Ethereum-style {{eoa|EOAs}} signing with {{ecdsa}} on secp256k1. OP Labs' roadmap of 16 Dec 2026 targets 2027 for the protocol and says the changes arrive \"through standard OP Stack upgrades\" [[CH-0903]], but Ronin has published nothing adopting that roadmap [[CH-0522]]. No Ronin page states whether Ronin joins the Superchain: its own announcement of the move placed the chain beside the Superchain rather than inside it, and nothing since says otherwise [[CH-1107]]",
           "refs": [
             "CH-0903",
-            "CH-0522"
+            "CH-0522",
+            "CH-1107"
           ]
         }
       ],
@@ -6486,9 +6488,9 @@
       "kind": "Cosmos SDK chain (native and EVM transactions)",
       "layers": {
         "accounts": {
-          "level": "none",
-          "text": "Accounts use Ethereum-style secp256k1 keys (EthSecp256k1) [[CH-0525]], and the v1.9 code keeps that keyring [[CH-0833]]. Cronos says accounts are \"a separate track\" that follows Ethereum, and that it will adopt [[std:eip-8141]] frame transactions \"as it's finalised\"; no scheme and no date of its own [[CH-1101]] (searched 2026-12-23)",
-          "short": "Accounts keep the EthSecp256k1 keyring; Cronos says they follow Ethereum, with no scheme or date of its own",
+          "level": "planned",
+          "text": "Accounts use Ethereum-style secp256k1 keys (EthSecp256k1) [[CH-0525]], and the v1.9 code keeps that keyring [[CH-0833]]. Cronos says accounts are \"a separate track\" that follows Ethereum, and that it will adopt [[std:eip-8141]] frame transactions \"as it's finalised\" [[CH-1101]]. The commitment is to adopt Ethereum's mechanism, not a scheme of Cronos's own, and it carries no date (searched 2026-12-23)",
+          "short": "Committed to adopting Ethereum's frame transactions, not a scheme of its own, with no date; EthSecp256k1 today",
           "refs": [
             "CH-0525",
             "CH-0833",

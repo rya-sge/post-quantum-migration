@@ -101,6 +101,7 @@ Each entry says who decided:
   - [D346 — A chain's own consensus drafts go in the cell even when every one of them is classical (2026-12-23)](#d346--a-chains-own-consensus-drafts-go-in-the-cell-even-when-every-one-of-them-is-classical-2026-12-23)
   - [D349 — A deferral to an undecided upstream is not a plan (2026-12-23)](#d349--a-deferral-to-an-undecided-upstream-is-not-a-plan-2026-12-23)
   - [D350 — Litecoin's accounts stay none, and the gaps say what its plan is (2026-12-23)](#d350--litecoins-accounts-stay-none-and-the-gaps-say-what-its-plan-is-2026-12-23)
+  - [D351 — Cronos's accounts move to planned, on Cronos's own evidence (2026-12-23)](#d351--cronoss-accounts-move-to-planned-on-cronoss-own-evidence-2026-12-23)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -1802,6 +1803,20 @@ chain at `planned` on a document that names nothing a reader could check; and a 
 
 **Decided by:** the maintainer, on the Litecoin case, on 2026-12-23.
 
+**The rule's test is whether the mechanism is named, not whether it is final — settled within the hour, on
+Cronos.** The re-search that produced this entry also found Cronos's newsletter of 25 Nov 2026 committing to
+adopt EIP-8141 "as it's finalised", and the seat kept Cronos's accounts at `none` while **Fraxtal sat at
+`planned` on near-identical words**: "We will adopt EIP-8141 and its companion EIPs … as soon as they're
+ready". Same EIP, same conditional, no date and no scheme of their own in either. The site was grading one
+body of evidence two ways on two rows.
+
+So the conditional is not what decides it. **Cronos's accounts moved to `planned`** ([D351](#d351--cronoss-accounts-move-to-planned-on-cronoss-own-evidence-2026-12-23)),
+Fraxtal was not touched, and Litecoin stays `none` because it names no mechanism at all rather than because
+its adoption is conditional. A rule whose first application exposed an inconsistency on an untouched row is
+a rule worth having written down.
+
+**Decided by:** the maintainer, on 2026-12-23, on the Cronos/Fraxtal reconciliation.
+
 ### D350 — Litecoin's accounts stay `none`, and the gaps say what its plan is (2026-12-23)
 
 **Decision:** Litecoin's accounts cell stays at `none` after the plan of 21 Dec 2026, and both gap sentences
@@ -1830,6 +1845,32 @@ it after reading [D56](#d56--how-levels-are-assigned-2026-12-11) and [D74](#d74-
 benchmark.
 
 **Decided by:** the maintainer, on 2026-12-23.
+
+### D351 — Cronos's accounts move to `planned`, on Cronos's own evidence (2026-12-23)
+
+**Decision:** the Cronos accounts layer moves from `none` to `planned`. The cell says that the plan is to
+adopt Ethereum's mechanism rather than a scheme of Cronos's own, and that it carries no date. The consensus
+layer is unchanged, and Fraxtal is unchanged.
+
+**Why:** Cronos Labs' newsletter of 25 Nov 2026 says accounts are a separate track that follows Ethereum,
+and commits to adopting [[std:eip-8141]] frame transactions as the EIP is finalised. Fraxtal already sat at
+`planned` on near-identical words about the same EIP, so leaving Cronos at `none` graded one body of
+evidence two ways on two rows.
+
+**What the new rule actually tests**, settled here:
+[D349](#d349--a-deferral-to-an-undecided-upstream-is-not-a-plan-2026-12-23) asks whether the upstream
+**mechanism is named**, not whether it is final. Cronos and Fraxtal both name EIP-8141. Litecoin names no
+mechanism at all — "Waystone, Tripwire, or any other proposal" — so it stays `none` under the same rule.
+
+**What the cell must keep saying:** that the commitment is to Ethereum's mechanism and not to one of
+Cronos's own, and that no date is given. A reader who takes `planned` to mean Cronos is building a scheme
+would be misled, and the clause is what makes the level honest.
+
+**Alternatives considered:** moving Fraxtal down to `none` instead, rejected because a commitment to a
+published, named EIP is exactly what [D56](#d56--how-levels-are-assigned-2026-12-11) calls a concrete
+element; and leaving both as they were, rejected because the inconsistency was the finding.
+
+**Decided by:** the maintainer, on 2026-12-23, within the hour of D349 being written.
 
 
 ## Sources and citations
