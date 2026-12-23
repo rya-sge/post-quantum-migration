@@ -162,6 +162,8 @@ Each entry says who decided:
   - [D336 — A claim sourced only to its authors' summary of the objections cites the objections too (2026-12-23)](#d336--a-claim-sourced-only-to-its-authors-summary-of-the-objections-cites-the-objections-too-2026-12-23)
   - [D337 — Four supplementary standards enter the registry without a page naming them (2026-12-23)](#d337--four-supplementary-standards-enter-the-registry-without-a-page-naming-them-2026-12-23)
   - [D340 — Stored RFCs are the text version, except where a figure would be lost (2026-12-23)](#d340--stored-rfcs-are-the-text-version-except-where-a-figure-would-be-lost-2026-12-23)
+  - [D341 — A source retired upstream is kept, and the cell is rewritten in the past tense around it (2026-12-23)](#d341--a-source-retired-upstream-is-kept-and-the-cell-is-rewritten-in-the-past-tense-around-it-2026-12-23)
+  - [D342 — SP 800-57 Part 1 Rev. 5 and SP 800-230 enter the registry, each verified at its CSRC page (2026-12-23)](#d342--sp-800-57-part-1-rev-5-and-sp-800-230-enter-the-registry-each-verified-at-its-csrc-page-2026-12-23)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -2708,6 +2710,84 @@ rejected as storing each document twice to solve a problem a grep identifies.
 
 **Decided by:** the maintainer, who raised the figure-rendering risk against an assistant's recommendation
 of the text version, and settled on the per-document check.
+
+### D341 — A source retired upstream is kept, and the cell is rewritten in the past tense around it (2026-12-23)
+
+**Decision:** World Chain's consensus cell no longer describes its proof system in the present tense.
+Upstream removed that system from the source distribution on 14 December 2026, so the cell now says the
+dispute games are OP's permissioned games, type 1, says the system of its own was retired on that date, and
+describes the retired mechanism as retired, naming the commit it is pinned at. `CH-0606` stays in the
+reference file and stays cited.
+
+**Why:** the document the cell rested on, `docs/proof/signing-boundaries.md`, now returns 404 at upstream's
+`main`. A seat found the 404 and correctly declined to guess a successor. The pinned citation still
+resolves, so nothing on the page was broken — but a cell written in the present tense about code that no
+longer exists tells a reader something false, however well it is cited.
+
+**What upstream actually did, established before anything was written:** pull request 1283, merged
+14 December 2026, removed the whole `docs/proof/` directory together with the Nitro enclave, the on-chain
+`NitroProofVerifier`, the SP1 lanes and the proposer, challenger and defender services. The release notes
+for v2.12.0-rc.1 record it as "Removes WIP-1006 from the distribution. The withdrawal helper uses OP
+permissioned games (type 1). Existing contracts and respected game types are unchanged." The proposal
+itself is now headed "Historical proposal" in the specs.
+
+**Upstream pins the same commit we do.** The historical note points readers at the archived implementation
+at commit `edd0e697`, which is the commit `CH-0606` was already pinned to. The project's own archive and
+this site's citation are the same bytes, which is the strongest form the evidence can take.
+
+**A retired source is evidence, not a dead link.** `CH-0606`, `CH-0640` and `CH-0641` all cite code that
+upstream has deleted, and all three stay: a row once rested on them, and a pinned commit is what makes that
+checkable years later. The cell carries the tense; the reference carries the record.
+
+**No level moved.** Accounts and consensus were `none` before and are `none` after, under
+[D338](#d338--an-upstream-roadmap-is-not-a-chains-own-plan-ruled-once-for-every-op-stack-row-2026-12-23):
+the OP Stack roadmap is not World Chain's plan, and World Chain has published nothing of its own on either
+layer. The accounts and consensus search dates move to 23 December because the search was re-run, which is
+[D253](#d253--a-dated-absence-may-not-be-republished-without-re-checking-it-2026-12-18)'s requirement.
+
+**Alternatives considered:** softening the cell to "as of 8 December 2026" and reporting the replacement as
+unknown, which was the instruction had the successor not been found — not needed, because the release notes
+say in terms what replaced it; and deleting `CH-0606`, rejected for the reason above.
+
+**Decided by:** an assistant, applying the orchestrator's instruction for the case where upstream retired
+the mechanism.
+
+### D342 — SP 800-57 Part 1 Rev. 5 and SP 800-230 enter the registry, each verified at its CSRC page (2026-12-23)
+
+**Decision:** `data/standards.json` gains `sp-800-57pt1r5` and `sp-800-230`, continuing
+[D337](#d337--four-supplementary-standards-enter-the-registry-without-a-page-naming-them-2026-12-23).
+Neither is named in prose anywhere on the site, so neither needed a `[[std:…]]` marker.
+
+**Why:** both are cited by references the site already carries — `AL-0083` cites SP 800-57 Part 1 Rev. 5
+for its comparable-security-strengths table, and `TL-0104` cites the SP 800-230 draft release — and neither
+was in the registry. The maintainer asked for both.
+
+**What each one is, read from its own CSRC publication page:** SP 800-57 Part 1 Rev. 5,
+"Recommendation for Key Management: Part 1 – General", published May 2020; SP 800-230,
+"Additional SLH-DSA Parameter Sets for Limited Signature Use Cases", published 13 April 2026. Titles were
+copied verbatim from the issuer, as [D237](#d237--a-standards-number-may-carry-the-documents-own-title-quoted-2026-12-18)
+requires.
+
+**The id carries the edition, because the cited edition is a revision.** SP 800-57 is a three-part series,
+and only Part 1 Rev. 5 is cited; `sp-800-52r2` is the precedent for folding the revision into the id rather
+than claiming the series. A bare `sp-800-57` would have named three documents and verified none.
+
+**SP 800-230 is only an initial public draft** — comments closed 12 June 2026 and its document history shows
+no other edition — and the registry has no field that can say so. Its URL is the `/ipd` landing page, which
+says "Draft" on its face. Prose citing it must say "draft" in the sentence, as the existing
+`Draft [[std:eip-8141]]` form already does.
+
+**The URL is the CSRC landing page, not the PDF.** The instruction asked for the `nvlpubs.nist.gov` href,
+but all nine NIST entries already in the registry point at `csrc.nist.gov/pubs/…`, and the landing page is
+also what carries the edition, the date and the document history a later reader needs. Consistency with the
+file won.
+
+**Alternatives considered:** naming the first entry `sp-800-57` for the series, rejected above; and putting
+"(initial public draft)" into SP 800-230's title, rejected because the title field holds the document's own
+title and nothing else.
+
+**Decided by:** the maintainer asked for both standards; an assistant chose the ids, the URLs and the
+edition, as recorded above.
 
 ## Data and categories
 

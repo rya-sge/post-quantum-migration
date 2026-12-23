@@ -5146,5 +5146,23 @@
     "accessed": "2026-12-23",
     "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485",
     "kind": "official"
+  },
+  {
+    "id": "CH-1090",
+    "title": "World Chain v2.12.0-rc.1 changes, \"Dispute games\" row: \"Removes WIP-1006 from the distribution. The withdrawal helper uses OP permissioned games (type 1). Existing contracts and respected game types are unchanged. Keep historical workers until all existing games, withdrawals and bonds settle.\"",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-17",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/docs/changes-v2.12.0-rc.1.md?plain=1#L94",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1091",
+    "title": "WIP-1006 \"Proof System Architecture\", marked historical: \"The World Chain v2.12.0-rc.1 candidate retires this implementation from the source distribution. See the archived implementation and release procedure for existing games\", linking the proof documentation pinned at commit edd0e697",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-17",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/wips/wip-1006.md?plain=1#L12",
+    "kind": "official"
   }
 ]

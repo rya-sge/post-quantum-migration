@@ -6778,7 +6778,7 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "World Chain is built on the OP Stack [[CH-0604]]. OP Labs' post-quantum roadmap for OP Stack chains, rewritten on 16 Dec 2026, now targets 2027 for the protocol: \"Sequencer block signing and batch submission move to hash-based signatures\", leanSPHINCS is named, finishing wallet migration is targeted for 2029, and the changes reach chain operators \"through standard OP Stack upgrades\", all \"subject to governance approval\" [[CH-0903]]. An upstream roadmap is not this chain's own plan, and World Chain has published nothing adopting it or anything of its own on accounts. Its repository does carry post-quantum work, and it is not about an account signature: releases can be signed with {{ml-dsa|ML-DSA-65}} over the release checksums, which protects the download and not anything an address signs [[CH-0605]]. World Chain's consensus layer has no plan of its own either (searched 2026-12-22)",
+          "text": "World Chain is built on the OP Stack [[CH-0604]]. OP Labs' post-quantum roadmap for OP Stack chains, rewritten on 16 Dec 2026, now targets 2027 for the protocol: \"Sequencer block signing and batch submission move to hash-based signatures\", leanSPHINCS is named, finishing wallet migration is targeted for 2029, and the changes reach chain operators \"through standard OP Stack upgrades\", all \"subject to governance approval\" [[CH-0903]]. An upstream roadmap is not this chain's own plan, and World Chain has published nothing adopting it or anything of its own on accounts. Its repository does carry post-quantum work, and it is not about an account signature: releases can be signed with {{ml-dsa|ML-DSA-65}} over the release checksums, which protects the download and not anything an address signs [[CH-0605]]. World Chain's consensus layer has no plan of its own either (searched 2026-12-23)",
           "short": "An OP Stack chain inside OP Labs' 2027 protocol target; its own post-quantum work signs releases, not accounts",
           "refs": [
             "CH-0604",
@@ -6788,12 +6788,14 @@
         },
         "consensus": {
           "level": "none",
-          "text": "World Chain's proof code has its Nitro enclave sign results with an ephemeral secp256k1 key that the on-chain NitroProofVerifier recovers, beside proposer, challenger and defender wallets on L1 [[CH-0606]]. OP Labs' roadmap of 16 Dec 2026 moves sequencer block signing and batch submission to hash-based signatures upstream, targeting 2027 [[CH-0903]], and World Chain has published nothing adopting it. The only post-quantum work in its repository signs releases rather than blocks or proofs [[CH-0605]], and its accounts layer has no plan of its own either (searched 2026-12-22)",
-          "short": "A Nitro enclave signs with an ephemeral secp256k1 key; World Chain's own work is not on these keys",
+          "text": "World Chain's dispute games are OP's permissioned games, type 1, and the proof system of its own that WIP-1006 described was removed from the distribution on 14 Dec 2026, existing contracts and respected game types unchanged [[CH-1090]] [[CH-1091]]. That retired code, pinned at commit edd0e697, had a Nitro enclave sign proof results with an ephemeral secp256k1 key that an on-chain NitroProofVerifier recovered, beside proposer, challenger and defender wallets on L1 [[CH-0606]]. OP Labs' roadmap of 16 Dec 2026 moves sequencer block signing and batch submission to hash-based signatures upstream, targeting 2027 [[CH-0903]], World Chain has published nothing adopting it, and the only post-quantum work in its repository signs releases rather than blocks or proofs [[CH-0605]] (searched 2026-12-23)",
+          "short": "Its own proof system was retired on 14 Dec 2026; the dispute games are OP's permissioned type 1, all elliptic-curve",
           "refs": [
             "CH-0606",
             "CH-0605",
-            "CH-0903"
+            "CH-0903",
+            "CH-1090",
+            "CH-1091"
           ]
         }
       },
@@ -6821,13 +6823,14 @@
           ]
         },
         {
-          "text": "Proofs: the on-chain NitroProofVerifier recovers the enclave's secp256k1 result signer; the SP1 guests commit their outputs without a service wallet [[CH-0606]]",
+          "text": "Proofs, until 14 Dec 2026: the on-chain NitroProofVerifier recovered the enclave's secp256k1 result signer and the SP1 guests committed their outputs without a service wallet [[CH-0606]]. Upstream now marks that proposal historical and points back at the same pinned commit [[CH-1091]]",
           "refs": [
-            "CH-0606"
+            "CH-0606",
+            "CH-1091"
           ]
         },
         {
-          "text": "The enclave's AWS Nitro attestation is checked on chain with {{ecdsa|ECDSA}} over P-384 [[CH-0640]] [[CH-0641]], and its proof results are signed with an ephemeral secp256k1 key [[CH-0606]]; both are elliptic-curve, so not post-quantum",
+          "text": "In that retired system the enclave's AWS Nitro attestation was checked on chain with {{ecdsa|ECDSA}} over P-384 [[CH-0640]] [[CH-0641]] and its proof results signed with an ephemeral secp256k1 key [[CH-0606]]; both are elliptic-curve, so neither was post-quantum",
           "refs": [
             "CH-0640",
             "CH-0641",
@@ -6841,7 +6844,7 @@
           "id": "optimism"
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-23"
     },
     {
       "id": "scroll",

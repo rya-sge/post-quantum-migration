@@ -541,5 +541,19 @@
     "title": "Ascon-Based Lightweight Cryptography Standards for Constrained Devices: Authenticated Encryption, Hash, and Extendable Output Functions",
     "url": "https://csrc.nist.gov/pubs/sp/800/232/final",
     "body": "NIST"
+  },
+  {
+    "id": "sp-800-57pt1r5",
+    "name": "SP 800-57 Part 1 Rev. 5",
+    "title": "Recommendation for Key Management: Part 1 – General",
+    "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+    "body": "NIST"
+  },
+  {
+    "id": "sp-800-230",
+    "name": "SP 800-230",
+    "title": "Additional SLH-DSA Parameter Sets for Limited Signature Use Cases",
+    "url": "https://csrc.nist.gov/pubs/sp/800/230/ipd",
+    "body": "NIST"
   }
 ]
