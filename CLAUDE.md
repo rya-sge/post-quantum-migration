@@ -80,6 +80,19 @@ Added 2026-12-23. Each of these was earned the same day: a design passed `--chec
 commit landed red because targeted suites were green; and of four failures in one run, two were real and two
 were writes in flight.
 
+**A pinned citation hides a retirement, so re-searching a row means reading the project's current tree.** A
+reference pinned to a commit resolves cleanly for ever, and nothing about opening it shows that the project
+has since deleted the file, the module or the mechanism it describes. Checking the pins is therefore not a
+check that the row is still true.
+
+So a re-search reads the project's own current head — its README, its specification index, its proposals and
+its release notes — and not only the sources the row already cites. This is the counterpart for sources of
+the rule that an absence check reads the project's own blog and account, not just its repository.
+
+Added 2026-12-23, after a row was re-searched on 22 December and restated as current a proof system the
+project had deleted on 14 December. The citation was pinned to a commit where the document still existed, so
+the re-search found nothing wrong, and the published site named a deleted enclave and verifier for nine days.
+
 ## Decisions: record every important one
 
 Every important decision or choice made for this project goes into `decisions/DECISIONS.md`, in the same change that applies it. This covers decisions taken by the maintainer, choices made in a review, and defaults proposed by an assistant and accepted.
