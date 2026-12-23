@@ -3864,7 +3864,7 @@
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "ML-DSA primary candidate for block authorization, SLH-DSA also intended for Clarity verification and transaction signing; Lamport one-time signature in the mainnet vault test",
+      "params": "ML-DSA primary candidate for block authorization, SLH-DSA also intended for Clarity verification and transaction signing; LMS (NIST SP 800-208) in the post-quantum vault on testnet, and a Lamport one-time signature in the earlier mainnet sBTC test",
       "milestone": {
         "text": "31 Mar 2027 (target): one network upgrade with post-quantum block authorization, Clarity verification and transaction signing [[CH-1051]]",
         "date": "2027-03-31",
@@ -3912,13 +3912,25 @@
           ]
         },
         {
+          "text": "The vault was deployed to testnet on 16 Dec 2026, and a create, deposit and withdraw cycle has run end to end through a Leather build [[CH-1111]]. It needs two keys, the holder's normal wallet key to pay the fee and an LMS key to authorise the action, and each LMS signature commits to one amount and recipient [[CH-1111]]. It is an application-level contract, not a protocol change: it \"uses functions Stacks already supports\", needed no network upgrade, and protects only the assets a holder places in it, while the rest of the account works as it does today [[CH-1111]]",
+          "refs": [
+            "CH-1111"
+          ]
+        },
+        {
+          "text": "Anyone can inspect the vault contract on testnet, but hands-on testing is staged: Leather support is a development build and testers are asked to request early access, with wider asset support, released wallet support and hardware-wallet signing listed as still to come before the audited mainnet version [[CH-1111]]",
+          "refs": [
+            "CH-1111"
+          ]
+        },
+        {
           "text": "Stacks Labs says Falcon/{{fn-dsa|FN-DSA}} is smaller and it expects to move to it once standardised, without holding the upgrade for it, and that the account model is built to add or swap a scheme later [[CH-1051]]",
           "refs": [
             "CH-1051"
           ]
         }
       ],
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-23",
       "see_also": [
         {
           "category": "bitcoin-layers",
@@ -6080,11 +6092,13 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Two draft proposals in the ECIP process, neither merged nor dated: ECIP-1122 adds an {{ml-dsa|ML-DSA}} verification {{precompile|precompile}} [[CH-0508]]; a second draft adopts [[std:eip-8141]] frame transactions so accounts can move to a post-quantum signature path [[CH-0509]]",
-          "short": "Two unmerged, undated draft proposals: an ML-DSA precompile (ECIP-1122) and EIP-8141 frame transactions",
+          "text": "Three ECIPs merged as drafts on 19 Dec 2026 [[CH-0509]]: ECIP-1133 adopts [[std:eip-8141]] frame transactions in a fork named Stinger, whose two protocol verifiers are {{ecdsa|secp256k1}} and hash-based leanSPHINCS, so an account can change scheme without a new transaction format [[CH-1108]]. ECIP-1132 (fork Wasp) prepares existing addresses with [[std:eip-7702]] account code [[CH-1109]]; ECIP-1131 fixes the base fee at zero, which [[std:eip-8141]] requires [[CH-1110]]. No client implements either fork on Ethereum Classic and no activation is scheduled [[CH-1108]]",
+          "short": "Three ECIPs merged as drafts on 19 Dec 2026: EIP-8141 frame transactions verified by leanSPHINCS, not implemented on Ethereum Classic",
           "refs": [
-            "CH-0508",
-            "CH-0509"
+            "CH-0509",
+            "CH-1108",
+            "CH-1109",
+            "CH-1110"
           ]
         },
         "consensus": {
@@ -6094,17 +6108,27 @@
         }
       },
       "schemes": [
+        "hash-based-other",
         "ml-dsa"
       ],
       "today": [
         "ecdsa-secp256k1"
       ],
-      "params": "ML-DSA (ECIP-1122 draft)",
+      "params": "leanSPHINCS (hash-based), one of EIP-8141's two protocol verifiers in ECIP-1133; ML-DSA only as a possible later precompile, for which ECIP-1133 points to EIP-8355 rather than the older ECIP-1122 draft",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-13)",
-        "refs": []
+        "text": "First half of 2027: the merging pull request names post-quantum work the highest priority, but no activation date is scheduled [[CH-0509]]",
+        "date": "2027",
+        "refs": [
+          "CH-0509"
+        ]
       },
       "details": [
+        {
+          "text": "Keys that never move: an existing {{ecdsa}} account keeps its address and key, and moving to a post-quantum scheme is opt-in per account, either as a new frame account whose code verifies leanSPHINCS or by keeping the address and taking account code through [[std:eip-7702]] [[CH-1108]]. That code can then disable the address's ECDSA key through [[std:eip-7851]], so a broken key can no longer send transactions or sign delegations for it; signatures that contracts check with ecrecover are not covered until [[std:eip-8151]] or a similar change is adopted, and a protocol-wide disablement of ECDSA is not proposed [[CH-1108]]",
+          "refs": [
+            "CH-1108"
+          ]
+        },
         {
           "text": "Today: accounts sign with {{ecdsa}} as on Ethereum; ECIP-1035 defines an account private key as a standard elliptic-curve key on secp256k1 [[CH-0533]]",
           "refs": [
@@ -6112,19 +6136,32 @@
           ]
         },
         {
-          "text": "ECIP-1122 was opened as a draft pull request on 26 Jan 2026 with draft client changes; no review is recorded [[CH-0508]]",
-          "refs": [
-            "CH-0508"
-          ]
-        },
-        {
-          "text": "Pull request #592 (3 Dec 2026) proposes two ECIPs: a zero base fee fork, then [[std:eip-8141]] frame transactions timed with Ethereum's Hegotá fork; changes were requested on 10 Dec 2026 [[CH-0509]]",
+          "text": "Pull request #592, opened 3 Dec 2026 and merged 19 Dec 2026, added ECIP-1131, ECIP-1132 and ECIP-1133 to the specifications directory, all three with status Draft [[CH-0509]]. Its description states \"PQAI is the highest priority for ETC in H1 of 2027\" and names no fork block [[CH-0509]]",
           "refs": [
             "CH-0509"
           ]
+        },
+        {
+          "text": "ECIP-1133 sets out the order: Stinger needs Fork 1 (Wasp) and the zero base fee ECIP first, and two timings are under discussion, either Ethereum's Hegotá schedule or after frame transactions have run on Ethereum mainnet without incident for an agreed period [[CH-1108]]. Before activation on Mordor, the testnet, two clients should pass the execution-spec fixtures filled with Ethereum Classic parameters and agree on a shared devnet [[CH-1108]]",
+          "refs": [
+            "CH-1108"
+          ]
+        },
+        {
+          "text": "A leanSPHINCS transfer is estimated at about 519,000 gas, so a block at the current gas limit holds about 15 of them; a higher gas limit raises that in proportion [[CH-1108]]",
+          "refs": [
+            "CH-1108"
+          ]
+        },
+        {
+          "text": "ECIP-1122, an earlier draft adding an {{ml-dsa|ML-DSA}} verification {{precompile|precompile}}, was opened as a draft pull request on 26 Jan 2026 and is still unmerged, with no review recorded [[CH-0508]]. It is not part of the three merged drafts, and ECIP-1133 routes a future ML-DSA precompile to a later Ethereum proposal instead [[CH-1108]]",
+          "refs": [
+            "CH-0508",
+            "CH-1108"
+          ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-23"
     },
     {
       "id": "filecoin",

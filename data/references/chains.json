@@ -2053,12 +2053,12 @@
   },
   {
     "id": "CH-0509",
-    "title": "ECIP drafts (pull request #592): A post-quantum path for ETC",
+    "title": "ECIP drafts (pull request #592): A post-quantum path for ETC — opened 3 Dec 2026 and merged on 19 Dec 2026, adding ECIP-1131, ECIP-1132 and ECIP-1133 to the specifications directory as drafts. Its description names the three and states: \"PQAI is the highest priority for ETC in H1 of 2027\"",
     "publisher": "ethereumclassic/ECIPs (GitHub)",
     "date": "2026-12-03",
     "url": "https://github.com/ethereumclassic/ECIPs/pull/592",
     "kind": "official",
-    "accessed": "2026-12-13"
+    "accessed": "2026-12-23"
   },
   {
     "id": "CH-0510",
@@ -5305,5 +5305,41 @@
     "accessed": "2026-12-23",
     "url": "https://x.com/Ronin_Network/status/1965220561208168525",
     "kind": "x"
+  },
+  {
+    "id": "CH-1108",
+    "title": "ECIP-1133 \"Fork 2 (Stinger) Frame Transactions and Protocol Upgrades\" (status Draft, created 5 Dec 2026, merged into the specifications directory on 19 Dec 2026): enables EIP-8141 frame transactions in a fork named Stinger, and \"EIP-8141 defines two protocol verifiers: secp256k1 and the post-quantum leanSPHINCS scheme\". On existing accounts: \"A secp256k1 account keeps its address and key. Moving to a post-quantum scheme is opt-in, per account\", through EIP-7702 account code that \"can then disable the address's ECDSA key\", while \"Signatures that contracts check with ecrecover are not covered until EIP-8151 or a similar change is adopted\" and \"A protocol-wide disablement of ECDSA is not proposed\". On ML-DSA: \"Further signature-scheme precompiles: when added, they should take Ethereum's interface and address; for ML-DSA, EIP-8355\". On implementation: \"No client implements this fork on Ethereum Classic\", and fukuii's leanSPHINCS verifier serves Ethereum's Hegota devnets while its Ethereum Classic Fork 2 has \"no activation scheduled\"",
+    "publisher": "Ethereum Classic Improvement Proposals (GitHub)",
+    "date": "2026-12-05",
+    "url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1109",
+    "title": "ECIP-1132 \"Fork 1 (Wasp) EVM and Protocol Upgrades\" (status Draft, created 9 Dec 2026, merged into the specifications directory on 19 Dec 2026): a fork named Wasp enabling the EIP-1559 transaction format with the base fee fixed at zero, plus EIP-7702, EIP-6780, EIP-5656 and EIP-1153, which \"prepares existing addresses for post-quantum account code\". EIP-7702 \"is also the path by which an existing address can later use post-quantum account code, and, with EIP-7851 in the following fork, retire its ECDSA key\"",
+    "publisher": "Ethereum Classic Improvement Proposals (GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1132.md",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1110",
+    "title": "ECIP-1131 \"Zero Base Fee\" (status Draft, created 3 Dec 2026, merged into the specifications directory on 19 Dec 2026): activates EIP-1559 on Ethereum Classic with the header field baseFeePerGas fixed at the constant zero in every block. Its motivation names the post-quantum route: \"EIP-8141 (Frame transaction), the proposed route to post-quantum account protection, requires EIP-1559 and reads the base fee from the header\"",
+    "publisher": "Ethereum Classic Improvement Proposals (GitHub)",
+    "date": "2026-12-03",
+    "url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1131.md",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1111",
+    "title": "The Stacks Post-Quantum Vault Is Live on Testnet: \"Core contributors deployed the vault contract to testnet on December 16, 2026\", and the full cycle of creating a vault, depositing STX and withdrawing it has run end to end through a Leather wallet build. The second key \"uses LMS, a signature scheme standardized by NIST in SP 800-208 that is built only from hash functions\", and \"LMS keys are built as a tree of one-time keys\" that the vault rotates for the holder. On scope: the vault \"applies that protection to the assets a holder keeps inside it, while the rest of the account works as it does today\", and it \"uses functions Stacks already supports, which means it needed no network upgrade to deploy and does not depend on the new post-quantum verification functions coming in March\". On access: the contract \"is open for anyone to inspect on testnet today, and hands-on testing is opening in stages as Leather support moves from development builds into a public release\", with testers asked to \"request early access\"; the audited mainnet version is targeted for February 2027",
+    "publisher": "Stacks Labs",
+    "date": "2026-12-21",
+    "url": "https://www.stacks.co/blog/stacks-post-quantum-vault-testnet",
+    "kind": "official",
+    "accessed": "2026-12-23"
   }
 ]
