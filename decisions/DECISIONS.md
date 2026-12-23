@@ -102,6 +102,7 @@ Each entry says who decided:
   - [D349 — A deferral to an undecided upstream is not a plan (2026-12-23)](#d349--a-deferral-to-an-undecided-upstream-is-not-a-plan-2026-12-23)
   - [D350 — Litecoin's accounts stay none, and the gaps say what its plan is (2026-12-23)](#d350--litecoins-accounts-stay-none-and-the-gaps-say-what-its-plan-is-2026-12-23)
   - [D351 — Cronos's accounts move to planned, on Cronos's own evidence (2026-12-23)](#d351--cronoss-accounts-move-to-planned-on-cronoss-own-evidence-2026-12-23)
+  - [D352 — The Testing where vocabulary stays at three values, and edgenet is why (2026-12-23)](#d352--the-testing-where-vocabulary-stays-at-three-values-and-edgenet-is-why-2026-12-23)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -1087,7 +1088,7 @@ disagreement while settling EJBCA's level; decided by the maintainer.
 - **What would move it, so the next person does not redo this.** Any one of: the typed signer reaching Solana's standing devnet or testnet, which would make the tag true; the feature shipping in an Agave release behind a flag, which would be "released, not enabled"; or SIMD-0759 reaching Accepted with a feature key. The first of those is the likeliest and would settle it on its own.
 - **The timeline did not move again.** The announcement names no date and does not revisit the February 2027 target that [D222](#d222--a-page-dated-by-the-build-says-so-instead-of-promising-dates-that-are-still-ahead-2026-12-18) governs the wording of. A second move in two days was looked for and not found, which is worth recording as a negative result.
 - **What was not read:** the post is the first of a thread, and the rest of it could not be read without signing in to X, which this site does not do. The verdict rests on the first post and on the cluster's own page, both of which are cited.
-- **Decided by:** the assistant, as a verdict on new evidence against the maintainer's own test in D171. Because D171 was the maintainer's decision and the case for moving is strong, this one is **awaiting the maintainer's confirmation** rather than settled.
+- **Decided by:** the assistant, as a verdict on new evidence against the maintainer's own test in D171. Because D171 was the maintainer's decision and the case for moving is strong, this one was recorded as awaiting the maintainer's confirmation rather than settled. **Confirmed by the maintainer on 2026-12-23**, after the case was made again twice in one morning and the cluster's own `info.json` was read through a browser: `status: running`, `ttl: 7d` from 2026-12-17T19:50Z, so it expires 2026-12-24T19:50Z. The seven-day claim in the row is therefore verified rather than assumed, and the entry's second reason now rests on evidence rather than on the tag alone ([D352](#d352--the-testing-where-vocabulary-stays-at-three-values-and-edgenet-is-why-2026-12-23)).
 
 ### D251 — Avalanche accounts move to testing after Quill, and a searched-absence claim is withdrawn (2026-12-18)
 
@@ -1101,7 +1102,7 @@ disagreement while settling EJBCA's level; decided by the maintainer.
 - **The ACP absence was re-checked at the source, not assumed.** The index holds 36 entries and none is post-quantum, read on 18 December; Ava Labs' own page agrees, in saying the C-Chain route will go through an ACP. An absence claim that stays in a row should be re-read when the row is, which is why it carries a fresh date.
 - **What the page claims but does not let anyone check, recorded in the row.** It asserts a Lean proof that a Verifier never accepts an unauthorised signature nor locks an account out, and links no proof artefact and no repository. It names no endpoint, chain id or explorer for the testnet L1. So the level rests on Ava Labs' own statement that the thing is running and open to trials, which is what a `testing` level normally rests on, but a reader should be able to see that it is a statement rather than something checked here.
 - **Alternatives considered:** leaving Accounts at `planned` because the work is on a purpose-built L1 rather than Fuji, refused because the tag is still truthful and `polygon-pos` sets the precedent; moving to `live`, refused because the legend wants it available now on the thing being levelled, and a testnet L1 is not that; adding Quill as a detail and touching nothing else, refused because it would leave a false sentence in the row.
-- **Decided by:** the assistant, on the project's own publication handed over by the maintainer. The level move is **awaiting the maintainer's confirmation**, as a level change on a row that had been settled.
+- **Decided by:** the assistant, on the project's own publication handed over by the maintainer. The level move was recorded as awaiting the maintainer's confirmation, as a level change on a row that had been settled. **Confirmed by the maintainer on 2026-12-23**, together with D246. The pair was confirmed as written precisely because they disagree: the same test applied to Avalanche's open testnet and to Solana's expiring fork cluster reaches opposite answers, which is what this entry claims and what the confirmation endorses.
 
 ### D255 — Sui stays live after the ecosystem recap, because capability is not use (2026-12-18)
 
@@ -1871,6 +1872,16 @@ published, named EIP is exactly what [D56](#d56--how-levels-are-assigned-2026-12
 element; and leaving both as they were, rejected because the inconsistency was the finding.
 
 **Decided by:** the maintainer, on 2026-12-23, within the hour of D349 being written.
+
+### D352 — The Testing `where` vocabulary stays at three values, and edgenet is why (2026-12-23)
+
+- **Decision:** `TESTING_WHERE` keeps its three values — `testnet`, `devnet`, `released-off`. No fourth value is added for a one-off public test cluster, and Solana's Accounts cell stays `planned`. [D246](#d246--solana-stays-planned-after-edgenet-and-the-tag-is-the-reason-2026-12-18) and [D251](#d251--avalanche-accounts-move-to-testing-after-quill-and-a-searched-absence-claim-is-withdrawn-2026-12-18) are confirmed as written.
+- **Why:** D246 had already decided this on 18 December, by the same reasoning, and named three triggers that would move the level: the typed signer reaching Solana's standing devnet or testnet, the feature shipping in an Agave release behind a flag, or SIMD-0759 reaching Accepted with a feature key. **None has fired.** Adding a tag so that the level could move would be changing the rule in order to move the level.
+- **The evidence that settles it, rather than the vocabulary.** The cluster's own `info.json`, read through a browser on 23 December, gives `status: running`, `ttl: 7d`, `created_at: 2026-12-17T19:50Z` — so it expires on **2026-12-24T19:50Z**. A `testing` level raised on 23 December would have been unwound inside thirty hours, which is what D246 warned against. The row's seven-day claim is confirmed, not stale.
+- **Why a `curl` check could not see it:** the page renders client-side and the lifetime lives in the linked JSON. This is the same shape as the `x_none` finding of the same day — an absence read from a JavaScript-rendered page records a failed render, not an absence.
+- **A test couples the vocabulary to a row.** `tests/test_levels_split.py` asserts that every `TESTING_WHERE` value appears in the built chains page, so a fourth value turns the suite red until some row carries it. The vocabulary change and the first row to use it are necessarily one commit, which is why the two could not be separated.
+- **Alternatives considered:** adding `test-cluster`, shown as "test cluster" — the operator's own noun, from the cluster's own heading and Anza's announcement, so a tag that quotes the project rather than inventing a category. Rejected for now, not as a bad name: if a trigger fires, this is where to start. Also considered and rejected: widening `devnet`, which would conflate a project's standing devnet with a one-off fork cluster, the distinction a reader most needs.
+- **Decided by:** the maintainer, on 2026-12-23. The question was put twice: once without D246 in front of them, which was an error by the assistant, and again with it, which produced this answer.
 
 
 ## Sources and citations
