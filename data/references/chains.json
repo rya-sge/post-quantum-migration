@@ -5164,5 +5164,32 @@
     "accessed": "2026-12-23",
     "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/wips/wip-1006.md?plain=1#L12",
     "kind": "official"
+  },
+  {
+    "id": "CH-1092",
+    "title": "\"Protected World Chain signing\": \"The signer connection uses the AWS-LC provider with TLS 1.3 and mutual certificate authentication. It prefers X25519MLKEM768 when supported by the peer and permits classical key exchange. Session resumption and early data are disabled. The signature formats and authorization checks are unchanged.\" The same section says the KMS TEE Signer is targeted \"for both transports\", JSON-RPC being the default and binary transport opt-in, and the roles table lists what the link carries: Flashblock authorization and publication signing on Ed25519, and PBH `eth_signTransaction`",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-17",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/docs/signer-integration.md?plain=1#L3-L17",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1093",
+    "title": "\"Protected World Chain signing\", configuration: \"Local signing retains the existing flags. An enabled builder requires an explicit local key or remote configuration. Nodes without either hold no PBH signer and fail explicitly if asked to sign a nullifier transaction. There is no embedded default PBH private key or fallback after a remote failure.\"",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-17",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/docs/signer-integration.md?plain=1#L26-L29",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1094",
+    "title": "World Chain v2.12.0-rc.1 changes, \"Binary signing and hybrid TLS\" row: \"Targets kms-tee-signer v0.2.1. TLS 1.3 prefers X25519MLKEM768 and allows X25519. The binary transport preserves exact signing bytes and is opt-in. JSON-RPC remains the default.\"",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-17",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/docs/changes-v2.12.0-rc.1.md?plain=1#L88",
+    "kind": "official"
   }
 ]

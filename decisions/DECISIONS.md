@@ -97,6 +97,7 @@ Each entry says who decided:
   - [D333 — A plan that excludes the layer is "not covered", not "no plan" (2026-12-23)](#d333--a-plan-that-excludes-the-layer-is-not-covered-not-no-plan-2026-12-23)
   - [D332 — Six account levels move, and each row says what the level rests on (2026-12-23)](#d332--six-account-levels-move-and-each-row-says-what-the-level-rests-on-2026-12-23)
   - [D328 — Sei consensus moves to planned, and the row says the code lags the specification (2026-12-22)](#d328--sei-consensus-moves-to-planned-and-the-row-says-the-code-lags-the-specification-2026-12-22)
+  - [D343 — World Chain is the first partly-live transport cell, and it is the optionality that limits it (2026-12-23)](#d343--world-chain-is-the-first-partly-live-transport-cell-and-it-is-the-optionality-that-limits-it-2026-12-23)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -1679,6 +1680,64 @@ could run; leaving `none`, rejected because the cell's "No post-quantum plan for
 consensus found" was false from 16 December.
 
 **Decided by:** the maintainer.
+
+### D343 — World Chain is the first `partly-live` transport cell, and it is the optionality that limits it (2026-12-23)
+
+**Decision:** World Chain's TLS transport cell is written at `partly-live`, citing `CH-1092`, `CH-1093` and
+`CH-1094`. It is the fifth cell in the column [D334](#d334--blockchains-gets-a-tls-transport-column-written-only-where-a-chain-has-published-something-2026-12-23)
+created, the first below `live`, and the first where a chain's post-quantum transport is optional rather
+than on by default.
+
+**What World Chain published:** `docs/signer-integration.md` says "The signer connection uses the AWS-LC
+provider with TLS 1.3 and mutual certificate authentication. It prefers X25519MLKEM768 when supported by
+the peer and permits classical key exchange." The release notes for v2.12.0-rc.1 say the same at release
+level. The connection is the node's link to its remote KMS TEE signer, and the document targets that signer
+"for both transports", so the preference is not confined to the opt-in binary transport.
+
+**Why `partly-live` and not `live`: remote signing is itself optional.** "Local signing retains the existing
+flags", and a builder "requires an explicit local key or remote configuration" — so a node configured to
+sign locally opens no such connection and gets none of this. That is a deployment the project's own
+documentation describes as limited, which is D334's test for `partly live`, and it is materially weaker
+than a dependency default that puts the hybrid group first for every node.
+
+**No part of the level rests on the hybrid-ness, and no later seat may make it.** "Permits classical key
+exchange" is what every hybrid group does, and on this site hybrid earns full marks:
+[D163](#d163--provider-pages-keys-chain-support-and-tls-transport-2026-12-15) has given hybrid transport
+`live` on six provider pages since 15 December, and the three cells that landed earlier today are all
+`live` on exactly that evidence. Reading the classical fallback as partial here would quietly contradict
+four existing cells. The optionality is the whole of the reason.
+
+**The cell says what it does not protect.** The link carries Flashblock authorization and publication
+signing on Ed25519 and PBH transaction signing: the recorded traffic is protected and the signatures
+travelling over it are not. A reader meeting a transport badge on a row whose accounts and consensus are
+both `none` has to be able to see that nothing about the keys changed, so the cell says so in terms.
+
+**Whose the preference is, the source does not say.** The document names the AWS-LC provider but never says
+whether the group order is that provider's default or World Chain's own configuration, so the cell names the
+provider and claims no authorship.
+[D296](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
+asks for whose the protection is, and here the honest answer is that it is not established.
+
+**This restores a claim, and the removal that preceded it was right.** The same fact had stood in the
+consensus cell as "a post-quantum key exchange on the connection to its signer", resting on a README line
+about the OP Stack that does not mention it, and a seat removed it this morning for that reason. An
+unsourced true claim is indistinguishable from an unsourced false one until somebody opens the reference,
+so the removal was correct on the evidence then available. It returns in a better column with the two
+documents that state it.
+
+**A published figure moves.** `transport_shipped` on the Gaps page counts `production`, `live` and
+`partly-live`, so it goes from three to four, verified on the built page rather than predicted. The
+Blockchains chart's transport bar goes from four rows to five and now draws a `Partly live` band, which the
+legend already keys. No other figure moves: `transport` is in `SECONDARY_LAYERS`, so the home page's
+most-advanced-level count skips it, and accounts and consensus are untouched at `none`.
+
+**Alternatives considered:** `live`, rejected because a default World Chain deployment may have no
+post-quantum transport at all; leaving the cell out, rejected because the column exists to be filled where
+a chain has published something and World Chain has; and putting the fact back in the consensus cell, rejected
+because a key exchange protects a connection and not a consensus key, which is D334's reason for the column.
+
+**Decided by:** the maintainer's ruling behind D334, applied by an assistant; the orchestrator confirmed
+that filling a cell in an existing optional column is not a scope change needing a fresh question.
 
 
 ## Sources and citations

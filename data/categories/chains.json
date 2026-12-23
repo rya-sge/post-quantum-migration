@@ -6797,6 +6797,16 @@
             "CH-1090",
             "CH-1091"
           ]
+        },
+        "transport": {
+          "level": "partly-live",
+          "text": "World Chain's connection to its remote KMS TEE signer runs TLS 1.3 through the AWS-LC provider with mutual certificate authentication and \"prefers X25519MLKEM768 when supported by the peer\", X25519 paired with {{ml-kem|ML-KEM-768}}, on both of its transports [[CH-1092]] [[CH-1094]]. Remote signing is itself optional, and that is what limits this: \"local signing retains the existing flags\", so a node configured to sign locally opens no such connection and gets none of it [[CH-1093]]. The link carries Flashblock authorization and publication signing on {{eddsa|Ed25519}} and PBH transaction signing, so the recorded traffic is protected and the signatures travelling over it are not; the accounts and consensus cells beside it are unchanged [[CH-1092]]",
+          "short": "The link to its remote signer prefers the hybrid group; remote signing is optional, and no signature gains by it",
+          "refs": [
+            "CH-1092",
+            "CH-1093",
+            "CH-1094"
+          ]
         }
       },
       "schemes": [],

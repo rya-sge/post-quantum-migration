@@ -68,6 +68,7 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
   - Filecoin — live. Lotus's QUIC and TLS connections already use a hybrid key exchange with ML-KEM-768, and Filecoin's own table says Lotus and Forest both do; the hybrid libp2p Noise handshake is not shipped.
   - Fraxtal — live, on the public endpoints including the Fraxtal RPC, and not on the chain's own peer-to-peer links.
   - Internet Computer — live, on the links between nodes, through a merged dependency change that puts the hybrid group first in the TLS library's default. Its accounts and consensus cells are unchanged and still have no published plan.
+  - World Chain — partly live, on its connection to its own remote signer, which prefers the hybrid group on both transports; it is partly live because remote signing is optional, and a node that signs locally opens no such connection. It protects the traffic on that link and none of the signatures travelling over it, and the fact returns here from the consensus cell, where it had rested on a reference that did not mention it.
   - BNB Chain — planned, for BEP-708, a draft for the peer-to-peer transport that is still unmerged.
 - Gaps — a nineteenth gap: transport runs ahead of signatures, and the two defend against different attacks. A key exchange protects traffic recorded today from later decryption and is no defence against a forged signature, so a shipped transport cell is not a step towards post-quantum accounts. The gap counts the shipped cells from the data and says that the column is sparse.
 

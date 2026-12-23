@@ -118,13 +118,16 @@ class LevelSegmentFilterTest(unittest.TestCase):
         )
 
     def test_each_segment_states_the_number_of_rows_its_group_holds(self):
-        # 19 since 2026-12-23: the TLS transport column (D334) is written only where a chain has published
-        # something, and its four cells sit at two levels, so `level-transport-live` and `level-transport-planned`
-        # are segments and the other seven transport levels are not. It was 17 earlier the same day, when
-        # QANplatform, Mantle and Fraxtal became the first `not covered` rows anywhere on the site (D333, a
-        # published plan that excludes the layer), and 16 from 2026-12-22, when Canton's consensus moved
-        # testing -> live on its MainNet activation and made `level-consensus-live` a segment again.
-        self.assertEqual(len(self.segments), 19)
+        # 20 since 2026-12-23, when World Chain became the first `partly-live` transport cell (D343: its link to
+        # its own remote signer prefers the hybrid group, but remote signing is optional), adding
+        # `level-transport-partly-live` to the two segments the column already had. It was 19 earlier the same
+        # day: the TLS transport column (D334) is written only where a chain has published something, and its
+        # first four cells sat at two levels, so `level-transport-live` and `level-transport-planned` were
+        # segments and the other seven transport levels were not. It was 17 earlier still, when QANplatform,
+        # Mantle and Fraxtal became the first `not covered` rows anywhere on the site (D333, a published plan
+        # that excludes the layer), and 16 from 2026-12-22, when Canton's consensus moved testing -> live on its
+        # MainNet activation and made `level-consensus-live` a segment again.
+        self.assertEqual(len(self.segments), 20)
         for group, count, word in self.segments:
             self.assertEqual(int(count.replace(",", "")), len(self.members(group)), group)
             layer, level = group.removeprefix("level-").split("-", 1)
