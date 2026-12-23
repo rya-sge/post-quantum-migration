@@ -168,6 +168,7 @@ Each entry says who decided:
   - [D342 — SP 800-57 Part 1 Rev. 5 and SP 800-230 enter the registry, each verified at its CSRC page (2026-12-23)](#d342--sp-800-57-part-1-rev-5-and-sp-800-230-enter-the-registry-each-verified-at-its-csrc-page-2026-12-23)
   - [D345 — An author is named; a person whose post is the evidence is described by role (2026-12-23)](#d345--an-author-is-named-a-person-whose-post-is-the-evidence-is-described-by-role-2026-12-23)
   - [D347 — A retired source says so in its own title, for these three references only (2026-12-23)](#d347--a-retired-source-says-so-in-its-own-title-for-these-three-references-only-2026-12-23)
+  - [D348 — An AI-authored research note is cited only where it is the primary source for itself (2026-12-23)](#d348--an-ai-authored-research-note-is-cited-only-where-it-is-the-primary-source-for-itself-2026-12-23)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -2976,6 +2977,51 @@ rejected because the pin still resolves and the description is still accurate fo
 site-wide annotation rule, declined by the maintainer.
 
 **Decided by:** the maintainer.
+
+### D348 — An AI-authored research note is cited only where it is the primary source for itself (2026-12-23)
+
+**The source:** Anthropic, *crypto-notes*, 223 cryptography research notes, first published 22 December 2026,
+https://github.com/anthropics/crypto-notes (accessed 2026-12-23).
+
+**Decision:** A row may cite a note from a collection of AI-authored cryptography research notes only where
+the note is the primary source for itself. A note that reviews somebody else's design is commentary, and the
+row cites the design. A note that presents its own design may be cited for that design, as any project's own
+publication would be.
+
+**Why:** the site's source rule has always been the primary source over the aggregator, and its test is
+whether a source speaks about its own system or about somebody else's. **That test does not change because
+the author is an AI** — it is the same test applied to a new kind of author. One note in this collection
+reviews a Bitcoin output-type proposal the Bitcoin row already cites from the proposal's own thread, so that
+row keeps citing the thread. Another presents a threshold signature protocol of its own, and for that
+protocol it is primary.
+
+**What the collection says about itself**, which is why the question arose: the notes are published as rough,
+unpolished working ideas, "as is" without warranty of any kind, with corrections not accepted. Almost every
+note is bylined to an AI and names no human author. The collection claims no review, and it also claims no
+absence of review — a different AI-authored source states that nothing in it has been checked by a human, and
+importing that wording here would misrepresent this one.
+
+**Two limits a citation must respect even where one is allowed.** The notes grade their own claims, and the
+most relevant one states that no theorem in it concerns code: every proof is about a design, never about an
+implementation, so a row citing a proved claim must not let it read as a claim about software. The same note
+gives its own ceiling, that the step from an idealised function to a real hash or cipher is the main limit,
+and says its own signing programs are not constant-time and do not clear secrets. **A citation that omits a
+source's own stated limit overstates it.**
+
+**The companion ruling, recorded here so the two sit together:** a topic skill may cite such a note while
+naming which grade the note gives that claim, while the cryptography reviewer's standing list of sources
+stays clear of it. A standing list lends authority before any claim is read; a graded citation does not.
+
+**Nothing on the site cites such a note as of this entry.** All of the collection's notes were checked
+against the tracker and none moves a level, a row or a figure. The rule is written before it is needed.
+
+**Alternatives considered:** never citing one, which is the existing treatment of another AI-authored
+research source and was the assistant's recommendation, rejected by the maintainer as too broad for a source
+that grades its own claims; citing one wherever nothing else states a fact, rejected because that is the
+aggregator case the source rule already excludes; and leaving the rule unwritten until a note first matters.
+
+**Decided by:** the maintainer, who asked what such a note actually is before ruling, and ruled on the
+distinction rather than on the author.
 
 ## Data and categories
 
