@@ -98,6 +98,7 @@ Each entry says who decided:
   - [D332 — Six account levels move, and each row says what the level rests on (2026-12-23)](#d332--six-account-levels-move-and-each-row-says-what-the-level-rests-on-2026-12-23)
   - [D328 — Sei consensus moves to planned, and the row says the code lags the specification (2026-12-22)](#d328--sei-consensus-moves-to-planned-and-the-row-says-the-code-lags-the-specification-2026-12-22)
   - [D343 — World Chain is the first partly-live transport cell, and it is the optionality that limits it (2026-12-23)](#d343--world-chain-is-the-first-partly-live-transport-cell-and-it-is-the-optionality-that-limits-it-2026-12-23)
+  - [D346 — A chain's own consensus drafts go in the cell even when every one of them is classical (2026-12-23)](#d346--a-chains-own-consensus-drafts-go-in-the-cell-even-when-every-one-of-them-is-classical-2026-12-23)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -165,6 +166,8 @@ Each entry says who decided:
   - [D340 — Stored RFCs are the text version, except where a figure would be lost (2026-12-23)](#d340--stored-rfcs-are-the-text-version-except-where-a-figure-would-be-lost-2026-12-23)
   - [D341 — A source retired upstream is kept, and the cell is rewritten in the past tense around it (2026-12-23)](#d341--a-source-retired-upstream-is-kept-and-the-cell-is-rewritten-in-the-past-tense-around-it-2026-12-23)
   - [D342 — SP 800-57 Part 1 Rev. 5 and SP 800-230 enter the registry, each verified at its CSRC page (2026-12-23)](#d342--sp-800-57-part-1-rev-5-and-sp-800-230-enter-the-registry-each-verified-at-its-csrc-page-2026-12-23)
+  - [D345 — An author is named; a person whose post is the evidence is described by role (2026-12-23)](#d345--an-author-is-named-a-person-whose-post-is-the-evidence-is-described-by-role-2026-12-23)
+  - [D347 — A retired source says so in its own title, for these three references only (2026-12-23)](#d347--a-retired-source-says-so-in-its-own-title-for-these-three-references-only-2026-12-23)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -1740,6 +1743,38 @@ because a key exchange protects a connection and not a consensus key, which is D
 **Decided by:** the maintainer's ruling behind D334, applied by an assistant; the orchestrator confirmed
 that filling a cell in an existing optional column is not a scope change needing a fresh question.
 
+### D346 — A chain's own consensus drafts go in the cell even when every one of them is classical (2026-12-23)
+
+**Decision:** World Chain's consensus cell names its own two drafts — WIP-1005 and WIP-1008 — and says in
+the same sentence that neither is post-quantum. The level stays `none`.
+
+**Why:** a cell that reports only what an upstream roadmap covers reads as though the chain is doing nothing
+about consensus, when World Chain is actively designing it and has not chosen post-quantum. The absence of a
+post-quantum plan is a different fact from the absence of a plan, and the row could not tell them apart.
+
+**This is the complement of [D338](#d338--an-upstream-roadmap-is-not-a-chains-own-plan-ruled-once-for-every-op-stack-row-2026-12-23), not an exception to it.**
+D338 keeps an upstream roadmap out of a chain's row. This keeps the chain's own drafts in. Read together:
+the row records what the project itself published, whether or not it is post-quantum, and does not record
+what its upstream published on its behalf.
+
+**The risk the maintainer accepted, and how the wording handles it.** Naming consensus design activity next
+to a `none` badge can read as progress toward something it is no progress toward. So the sentence leads with
+"none of that design is post-quantum", says both are drafts of World Chain's own, says both are classical,
+and ends on a checkable fact rather than a judgement: **neither document contains the word quantum.** That
+was measured — zero occurrences in each — not inferred from reading them.
+
+**What the two drafts are:** WIP-1005 (Draft, 20 May 2026) records that the chain runs a permissioned
+Cannon-based fault-proof system, `game-type=1`, with `op-proposer` posting output roots every 20 minutes, and
+evaluates ZKP and TEE replacements. WIP-1008 (Draft, 13 Jul 2026) would add a WLD-staked validator overlay
+whose validators sign BLS attestations over the unsafe chain. BLS is pairing-based and classical, so the
+overlay would add a signature a quantum computer forges, not one it cannot.
+
+**Alternatives considered:** leaving them out, which the orchestrator recommended and the maintainer
+overruled, on the ground above; and putting them in the details rather than the cell, rejected because a
+reader who stops at the cell is exactly the reader who would misread `none` as inactivity.
+
+**Decided by:** the maintainer, against the orchestrator's recommendation.
+
 
 ## Sources and citations
 
@@ -2848,6 +2883,71 @@ title and nothing else.
 
 **Decided by:** the maintainer asked for both standards; an assistant chose the ids, the URLs and the
 edition, as recorded above.
+
+### D345 — An author is named; a person whose post is the evidence is described by role (2026-12-23)
+
+**Decision:** a person cited as the **author** of a public technical document is named in the reference. A
+person whose post is being used as **evidence** of a fact about a project is described by role instead —
+"DFINITY's founder", "Aptos Labs' chief technology officer" — and not named.
+
+**Why both halves exist.** Naming the author of a document is citation, which is what a bibliography does
+everywhere, and removing the name would make the site worse at crediting work. Describing by role the person
+whose post is the evidence stops the site turning an individual into the subject of a claim about their
+employer. Neither extreme was chosen because each half protects something the other does not.
+
+**The rule ratifies the file rather than changing it.** Three seats wrote person-carrying references on
+different days with no written rule, and all three landed inside it: `CH-1089` names the author of a
+standards-discussion thread published under his own name, while `CH-1087` and `CH-1088` describe by role the
+authors of personal posts used as evidence about Aptos and the Internet Computer. Nothing was edited to
+comply.
+
+**A handle is a locator, not a name.** `CH-1087` and `CH-1088` carry the account handle beside the role,
+because the handle is in the URL and is what lets a reader find the post at all. That is not the same act as
+naming the person, and the rule does not reach it.
+
+**Checked across every reference file, not assumed.** Four further references name a person, and all four
+are author citations: `CU-0107` and `HW-0066`/`HW-0067` are company blog posts bylined by their own chief
+technology officer, and `AL-0053` is an academic paper carrying its three authors. No reference anywhere
+names a person whose post is being used as evidence. The sweep was a check and produced no edits.
+
+**One case sits outside this rule and is left to the maintainer.** A detail line of the Bitcoin row names
+nine Bitcoin Core developers in **site prose**, not in a reference, as the signatories of a public statement
+of priority. The rule above governs references; the stricter standing rule for site text is a separate
+question, and that row belongs to another seat.
+
+**Alternatives considered:** naming in both cases, rejected because it makes a private person the subject of
+a claim about a company; describing by role in both cases, rejected because it strips authors of credit and
+breaks the one thing a citation is for.
+
+**Decided by:** the maintainer, settling a question an assistant raised and had declined to decide.
+
+### D347 — A retired source says so in its own title, for these three references only (2026-12-23)
+
+**Decision:** `CH-0606`, `CH-0640` and `CH-0641` each carry, after their existing description, that upstream
+deleted the file with the WIP-1006 proof system in pull request 1283 on 14 December 2026 and that the
+citation is pinned at commit `edd0e697`, where it remains. The descriptive text is kept: it accurately
+describes what that commit contains, which is the point of a pin.
+
+**Why:** the References page lists a reference out of its row's context. The cells carry the past tense, so
+a reader who arrives through the row is told; a reader who arrives through the References page reads three
+titles describing a live mechanism and has no way to know the code is gone.
+
+**This refines [D341](#d341--a-source-retired-upstream-is-kept-and-the-cell-is-rewritten-in-the-past-tense-around-it-2026-12-23).**
+That entry said "the cell carries the tense; the reference carries the record", on the view that annotating
+one title meant annotating three and was churn. The maintainer went further: the record should say that it
+is a record. All three are still kept, which D341's reason still governs.
+
+**Three references, not a rule.** The maintainer chose these three specifically and declined to make it
+site-wide, so no other reference's title was touched and no sweep was run. A general rule would mean
+re-checking every pinned citation against its project's current head on a schedule nobody has agreed, which
+is a larger commitment than this page needs.
+
+**Alternatives considered:** deleting the three, rejected under D341 because a retired source a row once
+rested on is evidence of what was true then; replacing the descriptive text with the retirement note,
+rejected because the pin still resolves and the description is still accurate for what it points at; and a
+site-wide annotation rule, declined by the maintainer.
+
+**Decided by:** the maintainer.
 
 ## Data and categories
 

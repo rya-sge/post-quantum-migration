@@ -2368,7 +2368,7 @@
   },
   {
     "id": "CH-0606",
-    "title": "Proof signing boundaries: the Nitro proof-result key is an ephemeral secp256k1 key; proposer, challenger and defender L1 wallets; backends to be checked per network",
+    "title": "Proof signing boundaries: the Nitro proof-result key is an ephemeral secp256k1 key; proposer, challenger and defender L1 wallets; backends to be checked per network. Retired: upstream deleted this document with the whole WIP-1006 proof system in pull request 1283 on 14 Dec 2026, and the citation is pinned at commit edd0e697, where it remains",
     "publisher": "World (worldcoin/world-chain, GitHub)",
     "date": "2026-12-08",
     "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/docs/proof/signing-boundaries.md#L3-L31",
@@ -2674,7 +2674,7 @@
   },
   {
     "id": "CH-0640",
-    "title": "Nitro enclave proof crate: P-384 hints for on-chain hinted ECDSA384 verification",
+    "title": "Nitro enclave proof crate: P-384 hints for on-chain hinted ECDSA384 verification. Retired: upstream deleted this file with the whole WIP-1006 proof system in pull request 1283 on 14 Dec 2026, and the citation is pinned at commit edd0e697, where it remains",
     "publisher": "World Chain (worldcoin/world-chain, GitHub)",
     "date": "",
     "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/proofs/measured/nitro-enclave/src/lib.rs#L46-L48",
@@ -2683,7 +2683,7 @@
   },
   {
     "id": "CH-0641",
-    "title": "Proof signing boundaries: P-384 attestation verification and the enclave's proof-result signing key",
+    "title": "Proof signing boundaries: P-384 attestation verification and the enclave's proof-result signing key. Retired: upstream deleted this document with the whole WIP-1006 proof system in pull request 1283 on 14 Dec 2026, and the citation is pinned at commit edd0e697, where it remains",
     "publisher": "World Chain (worldcoin/world-chain, GitHub)",
     "date": "",
     "url": "https://github.com/worldcoin/world-chain/blob/edd0e69795073162276865689f408c22c794ddfb/docs/proof/signing-boundaries.md#L50",
@@ -5190,6 +5190,24 @@
     "date": "2026-12-17",
     "accessed": "2026-12-23",
     "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/docs/changes-v2.12.0-rc.1.md?plain=1#L88",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1095",
+    "title": "WIP-1005 \"Proof System Upgrade\", World Chain's own draft (status Draft, created 20 May 2026): \"World Chain currently runs a permissioned Cannon-based fault proof system (`game-type=1`) with `op-proposer` posting output roots every 20 minutes. This WIP evaluates different proof system options to upgrade the fault proof mechanism using ZKP or TEE technologies that are compatible with OP Stack dispute games.\" The document does not contain the word quantum",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-17",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/wips/wip-1005.md?plain=1#L2-L16",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1096",
+    "title": "WIP-1008 \"Staked Subblocks and Unsafe-Head BFT\", World Chain's own draft (status Draft, created 13 Jul 2026): a WLD-staked validator overlay over the unsafe chain in which \"every active validator verifies each new unsafe block and signs a BLS attestation over it. When attestations representing >= 2/3 of active stake are aggregated, the block obtains an attestation certificate.\" The document does not contain the word quantum",
+    "publisher": "World (worldcoin/world-chain, GitHub)",
+    "date": "2026-12-17",
+    "accessed": "2026-12-23",
+    "url": "https://github.com/worldcoin/world-chain/blob/b7c43103462226f90243cf7a82bdd9d1daface47/wips/wip-1008.md?plain=1#L2-L17",
     "kind": "official"
   }
 ]

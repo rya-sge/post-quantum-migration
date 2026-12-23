@@ -6788,14 +6788,16 @@
         },
         "consensus": {
           "level": "none",
-          "text": "World Chain's dispute games are OP's permissioned games, type 1, and the proof system of its own that WIP-1006 described was removed from the distribution on 14 Dec 2026, existing contracts and respected game types unchanged [[CH-1090]] [[CH-1091]]. That retired code, pinned at commit edd0e697, had a Nitro enclave sign proof results with an ephemeral secp256k1 key that an on-chain NitroProofVerifier recovered, beside proposer, challenger and defender wallets on L1 [[CH-0606]]. OP Labs' roadmap of 16 Dec 2026 moves sequencer block signing and batch submission to hash-based signatures upstream, targeting 2027 [[CH-0903]], World Chain has published nothing adopting it, and the only post-quantum work in its repository signs releases rather than blocks or proofs [[CH-0605]] (searched 2026-12-23)",
-          "short": "Its own proof system was retired on 14 Dec 2026; the dispute games are OP's permissioned type 1, all elliptic-curve",
+          "text": "World Chain's dispute games are OP's permissioned games, type 1, and the proof system of its own that WIP-1006 described was removed from the distribution on 14 Dec 2026, existing contracts and respected game types unchanged [[CH-1090]] [[CH-1091]]. That retired code, pinned at commit edd0e697, had a Nitro enclave sign proof results with an ephemeral secp256k1 key that an on-chain NitroProofVerifier recovered, beside proposer, challenger and defender wallets on L1 [[CH-0606]]. World Chain is designing its consensus, and none of that design is post-quantum: WIP-1005 of 20 May 2026 records a permissioned Cannon fault-proof system with op-proposer posting output roots [[CH-1095]], and WIP-1008 of 13 Jul 2026 would add a WLD-staked overlay signing {{bls|BLS}} attestations over the unsafe chain [[CH-1096]]; both are drafts of its own, both classical, and neither contains the word quantum. OP Labs' roadmap of 16 Dec 2026 moves sequencer block signing and batch submission to hash-based signatures upstream, targeting 2027 [[CH-0903]], World Chain has published nothing adopting it, and the only post-quantum work in its repository signs releases rather than blocks or proofs [[CH-0605]] (searched 2026-12-23)",
+          "short": "Its own proof system was retired on 14 Dec 2026; the dispute games and both its consensus drafts are classical",
           "refs": [
             "CH-0606",
             "CH-0605",
             "CH-0903",
             "CH-1090",
-            "CH-1091"
+            "CH-1091",
+            "CH-1095",
+            "CH-1096"
           ]
         },
         "transport": {
