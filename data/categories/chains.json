@@ -24,7 +24,8 @@
   ],
   "legend_note": [
     "Partly live means the post-quantum signatures run on mainnet, but limited: only some accounts, an optional or experimental feature, or one part of the layer. Testing says where they run instead: on a testnet, on a devnet, or in released software that no network has switched on yet.",
-    "The TLS transport column grades the connections a chain's own software makes, not its keys, which is why it is never counted in a row's summary. A hybrid key exchange there is still a full post-quantum deployment of that connection: pairing a classical group with a post-quantum one is how every such deployment works today, and it is not what makes a cell partly live. The cell is written only where a chain has published something, so a blank means nothing was recorded there, not that nothing exists."
+    "The TLS transport column grades the connections a chain's own software makes, not its keys, which is why it is never counted in a row's summary. A hybrid key exchange there is still a full post-quantum deployment of that connection: pairing a classical group with a post-quantum one is how every such deployment works today, and it is not what makes a cell partly live.",
+    "The transport cell is written only where a chain has published something, so a blank means nothing was recorded there, not that nothing exists."
   ],
   "entries": [
     {
@@ -1808,9 +1809,10 @@
           ]
         },
         {
-          "text": "Key-management tooling: the Cosmos SDK v0.55 notes say the new cosmos/kms remote signer supports {{ml-dsa|ML-DSA}} signing with AWS KMS and PKCS#11 {{hsm}} backends [[CH-0029]], and the source bears it out — ML-DSA-65 is registered on both backends and accepted by configuration validation [[CH-1058]]. The repository's own status table says the file backend alone, but it was last changed three days before ML-DSA reached the other two, so it is stale rather than a contradiction [[CH-1058]]. The signer carries no gRPC scheme for ML-DSA-65, so it is consensus signing only.",
+          "text": "Key-management tooling: the Cosmos SDK v0.55 notes say the new cosmos/kms remote signer supports {{ml-dsa|ML-DSA}} signing with AWS KMS and PKCS#11 {{hsm}} backends [[CH-0029]], and the source bears it out — ML-DSA-65 is registered on both backends and accepted by configuration validation [[CH-1058]]. The repository's own status table says the file backend alone [[CH-1057]], but it was last changed three days before ML-DSA reached the other two, so it is stale rather than a contradiction [[CH-1058]]. The signer carries no gRPC scheme for ML-DSA-65, so it is consensus signing only.",
           "refs": [
             "CH-0029",
+            "CH-1057",
             "CH-1058"
           ]
         },
@@ -5618,18 +5620,18 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Planned by OP Labs for the whole Superchain: its roadmap deprecates {{ecdsa}} {{eoa|EOAs}} across OP Mainnet and the Superchain by Jan 2036, subject to governance [[CH-0085]]; Ink is an OP Chain in the Superchain [[CH-0280]] [[CH-0281]]. No Ink or Kraken post-quantum plan for Ink accounts found (searched 2026-12-12)",
-          "short": "OP Labs plans to deprecate ECDSA EOAs across the Superchain by Jan 2036; no Ink plan found",
+          "text": "Ink is an OP Chain in the Superchain [[CH-0280]] [[CH-0281]]. OP Labs' post-quantum roadmap for OP Stack chains, rewritten on 16 Dec 2026, now targets 2027 for the protocol: \"Sequencer block signing and batch submission move to hash-based signatures\", leanSPHINCS is named, finishing wallet migration is targeted for 2029, and the changes reach chain operators \"through standard OP Stack upgrades\", all \"subject to governance approval\" [[CH-0903]]. An upstream roadmap is not this chain's own plan: the whole inkonchain/docs repository was read, and no Ink or Kraken statement on post-quantum accounts was found, nor any statement adopting that roadmap. Ink's consensus layer has no plan of its own either (searched 2026-12-22)",
+          "short": "An OP Chain inside OP Labs' 2027 protocol target; Ink itself has published nothing on accounts",
           "refs": [
             "CH-0280",
             "CH-0281",
-            "CH-0085"
+            "CH-0903"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "Ink's sequencer streams pre-confirmations that carry the sequencer's trust assumption, not the protocol's [[CH-0282]]; its L1 contracts on Ethereum include DisputeGameFactory and DelayedWETHPermissionedGame [[CH-0283]]. No Ink post-quantum plan for its sequencer or proofs found (searched 2026-12-12)",
-          "short": "Sequencer pre-confirmations and L1 dispute contracts; no Ink post-quantum plan for its sequencer or proofs found",
+          "text": "Ink's sequencer streams pre-confirmations that carry the sequencer's trust assumption, not the protocol's [[CH-0282]]; its L1 contracts on Ethereum include DisputeGameFactory and DelayedWETHPermissionedGame [[CH-0283]]. These are the keys this cell is about, and they are the ones OP Labs' roadmap of 16 Dec 2026 moves to hash-based signatures upstream, targeting 2027 [[CH-0903]]. Ink has published no plan of its own for its sequencer or proofs, and nothing adopting the upstream one; its accounts layer has no plan of its own either (searched 2026-12-22)",
+          "short": "Sequencer pre-confirmations and L1 dispute contracts; Ink itself has published no plan for these keys",
           "refs": [
             "CH-0282",
             "CH-0283"
@@ -5641,8 +5643,10 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-12)",
-        "refs": []
+        "text": "No milestone of its own: the dated steps are OP Labs' 2027 protocol target and 2029 wallet migration (searched 2026-12-22) [[CH-0903]]",
+        "refs": [
+          "CH-0903"
+        ]
       },
       "details": [
         {
@@ -5652,9 +5656,10 @@
           ]
         },
         {
-          "text": "OP Labs' post-quantum roadmap plans to deprecate {{ecdsa}} externally-owned accounts across OP Mainnet and the Superchain by January 2036, subject to governance [[CH-0085]]; Ink's docs say Ink is an OP Chain in the Superchain [[CH-0281]]",
+          "text": "OP Labs set a ten-year timeline in January 2026, deprecating {{ecdsa}} externally-owned accounts across OP Mainnet and participating OP Stack chains by January 2036 and naming no scheme [[CH-0085]]; the December 2026 post supersedes that timeline and widens the scope, and Ink's docs say Ink is an OP Chain in the Superchain [[CH-0903]] [[CH-0281]]",
           "refs": [
             "CH-0085",
+            "CH-0903",
             "CH-0281"
           ]
         },
@@ -5675,7 +5680,7 @@
           "id": "op-stack"
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-22"
     },
     {
       "id": "lightning",
@@ -6381,8 +6386,8 @@
         },
         "consensus": {
           "level": "none",
-          "text": "Ronin's L2 infrastructure is operated by Conduit with the standard op-node and reth [[CH-0522]]. No Ronin post-quantum plan for its sequencer, proof system (none named in its docs) or upgrade keys found (searched 2026-12-13)",
-          "short": "Operated by Conduit with the standard op-node and reth; no Ronin post-quantum plan for sequencer, proofs or keys",
+          "text": "Ronin's L2 infrastructure is operated by Conduit with the standard op-node and reth [[CH-0522]]. The sequencer and batch-submission keys that this cell is about are the ones OP Labs' roadmap of 16 Dec 2026 moves upstream, targeting 2027 [[CH-0903]], but Ronin's docs do not say whether Ronin is in the Superchain and Ronin has published nothing adopting it. No Ronin plan for its sequencer, its proof system (none is named in its docs) or its upgrade keys was found, and its accounts layer has no plan of its own either (searched 2026-12-22)",
+          "short": "Operated by Conduit with the standard op-node and reth; Ronin itself has published no plan for these keys",
           "refs": [
             "CH-0522"
           ]
@@ -6393,8 +6398,10 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-13)",
-        "refs": []
+        "text": "No milestone of its own: the dated steps are OP Labs' 2027 protocol target and 2029 wallet migration (searched 2026-12-22) [[CH-0903]]",
+        "refs": [
+          "CH-0903"
+        ]
       },
       "see_also": [
         {
@@ -6410,14 +6417,14 @@
           ]
         },
         {
-          "text": "Accounts are Ethereum-style {{eoa|EOAs}} signing with {{ecdsa}} on secp256k1; OP Labs' roadmap plans to retire such EOAs across OP Mainnet and its Superchain [[CH-0085]], and Ronin's docs do not say whether Ronin is part of the Superchain [[CH-0522]]",
+          "text": "Accounts are Ethereum-style {{eoa|EOAs}} signing with {{ecdsa}} on secp256k1. OP Labs' roadmap of 16 Dec 2026 targets 2027 for the protocol and says the changes arrive \"through standard OP Stack upgrades\" [[CH-0903]], but Ronin's docs do not say whether Ronin is part of the Superchain and Ronin has published nothing adopting that roadmap [[CH-0522]]",
           "refs": [
-            "CH-0085",
+            "CH-0903",
             "CH-0522"
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-22"
     },
     {
       "id": "cronos",
@@ -6771,19 +6778,22 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "World Chain is built on the OP Stack [[CH-0604]]; OP Labs' roadmap deprecates {{ecdsa}} {{eoa|EOAs}} across OP Mainnet and the Superchain by Jan 2036 [[CH-0085]]. No World Chain post-quantum plan for accounts found (searched 2026-12-13)",
-          "short": "An OP Stack chain; OP Labs plans to deprecate ECDSA EOAs by Jan 2036; no World Chain plan found",
+          "text": "World Chain is built on the OP Stack [[CH-0604]]. OP Labs' post-quantum roadmap for OP Stack chains, rewritten on 16 Dec 2026, now targets 2027 for the protocol: \"Sequencer block signing and batch submission move to hash-based signatures\", leanSPHINCS is named, finishing wallet migration is targeted for 2029, and the changes reach chain operators \"through standard OP Stack upgrades\", all \"subject to governance approval\" [[CH-0903]]. An upstream roadmap is not this chain's own plan, and World Chain has published nothing adopting it or anything of its own on accounts. Its repository does carry post-quantum work, and it is not about an account signature: releases can be signed with {{ml-dsa|ML-DSA-65}} over the release checksums, which protects the download and not anything an address signs [[CH-0605]]. World Chain's consensus layer has no plan of its own either (searched 2026-12-22)",
+          "short": "An OP Stack chain inside OP Labs' 2027 protocol target; its own post-quantum work signs releases, not accounts",
           "refs": [
             "CH-0604",
-            "CH-0085"
+            "CH-0605",
+            "CH-0903"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "World Chain's proof code has its Nitro enclave sign results with an ephemeral secp256k1 key that the on-chain NitroProofVerifier recovers, and proposer, challenger and defender wallets on L1 [[CH-0606]]; the same document says to check separately which signing backend runs on each network. No post-quantum plan for these keys found (searched 2026-12-13)",
-          "short": "Its Nitro enclave signs with an ephemeral secp256k1 key; proposer, challenger and defender wallets on L1; no plan found",
+          "text": "World Chain's proof code has its Nitro enclave sign results with an ephemeral secp256k1 key that the on-chain NitroProofVerifier recovers, beside proposer, challenger and defender wallets on L1 [[CH-0606]]. OP Labs' roadmap of 16 Dec 2026 moves sequencer block signing and batch submission to hash-based signatures upstream, targeting 2027 [[CH-0903]], and World Chain has published nothing adopting it. The only post-quantum work in its repository signs releases rather than blocks or proofs [[CH-0605]], and its accounts layer has no plan of its own either (searched 2026-12-22)",
+          "short": "A Nitro enclave signs with an ephemeral secp256k1 key; World Chain's own work is not on these keys",
           "refs": [
-            "CH-0606"
+            "CH-0606",
+            "CH-0605",
+            "CH-0903"
           ]
         }
       },
@@ -6792,8 +6802,10 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-13)",
-        "refs": []
+        "text": "No milestone of its own: the dated steps are OP Labs' 2027 protocol target and 2029 wallet migration (searched 2026-12-22) [[CH-0903]]",
+        "refs": [
+          "CH-0903"
+        ]
       },
       "details": [
         {
@@ -6829,7 +6841,7 @@
           "id": "optimism"
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-22"
     },
     {
       "id": "scroll",
@@ -6908,17 +6920,17 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "Planned by OP Labs for the whole Superchain: its roadmap deprecates {{ecdsa}} {{eoa|EOAs}} across OP Mainnet and the Superchain by Jan 2036, subject to governance [[CH-0085]]; Unichain is an OP Stack L2 in the Superchain [[CH-0609]]. No Uniswap post-quantum plan for Unichain accounts found (searched 2026-12-13)",
-          "short": "OP Labs plans to deprecate ECDSA EOAs across the Superchain by Jan 2036; no Uniswap plan found",
+          "text": "Unichain is an OP Stack L2 in the Superchain, where accounts are Ethereum-style {{eoa|EOAs}} signing with {{ecdsa}} on secp256k1 [[CH-0609]]. OP Labs' post-quantum roadmap for OP Stack chains, rewritten on 16 Dec 2026, now targets 2027 for the protocol: \"Sequencer block signing and batch submission move to hash-based signatures\", leanSPHINCS is named, finishing wallet migration is targeted for 2029, and the changes reach chain operators \"through standard OP Stack upgrades\", all \"subject to governance approval\" [[CH-0903]]. An upstream roadmap is not this chain's own plan: the whole Uniswap/docs repository was read, and no Uniswap statement on post-quantum accounts for Unichain was found, nor any adopting that roadmap. Unichain's consensus layer has no plan of its own either (searched 2026-12-22)",
+          "short": "An OP Stack L2 inside OP Labs' 2027 protocol target; Uniswap itself has published nothing on accounts",
           "refs": [
             "CH-0609",
-            "CH-0085"
+            "CH-0903"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "Unichain is a Stage 1 rollup with permissionless fault proofs [[CH-0609]]; its L1 contracts include DisputeGameFactory, ProxyAdmin and SuperchainConfig [[CH-0610]]. No post-quantum plan for its sequencer, proofs or upgrade keys found (searched 2026-12-13)",
-          "short": "A Stage 1 rollup with permissionless fault proofs; no post-quantum plan for sequencer, proofs or upgrade keys",
+          "text": "Unichain is a Stage 1 rollup with permissionless fault proofs [[CH-0609]]; its L1 contracts include DisputeGameFactory, ProxyAdmin and SuperchainConfig [[CH-0610]]. Its sequencer and batch-submission keys are what OP Labs' roadmap of 16 Dec 2026 moves to hash-based signatures upstream, targeting 2027 [[CH-0903]]. Unichain has published no plan of its own for those keys, its proofs or its upgrade keys, and nothing adopting the upstream one; its accounts layer has no plan of its own either (searched 2026-12-22)",
+          "short": "A Stage 1 rollup with permissionless fault proofs; Unichain itself has published no plan for these keys",
           "refs": [
             "CH-0609",
             "CH-0610"
@@ -6930,8 +6942,10 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-13)",
-        "refs": []
+        "text": "No milestone of its own: the dated steps are OP Labs' 2027 protocol target and 2029 wallet migration (searched 2026-12-22) [[CH-0903]]",
+        "refs": [
+          "CH-0903"
+        ]
       },
       "details": [
         {
@@ -6947,8 +6961,9 @@
           ]
         },
         {
-          "text": "The OP Labs roadmap would reach Unichain only through Superchain upgrades [[CH-0085]]; Unichain's docs list its L1 contracts on Ethereum but name no proof or key upgrade [[CH-0610]]",
+          "text": "The OP Labs roadmap reaches Unichain through OP Stack upgrades rather than by Unichain adopting it, and its December 2026 version says those changes arrive that way for chain operators [[CH-0903]] [[CH-0085]]; Unichain's docs list its L1 contracts on Ethereum but name no proof or key upgrade [[CH-0610]]",
           "refs": [
+            "CH-0903",
             "CH-0085",
             "CH-0610"
           ]
@@ -6964,7 +6979,7 @@
           "id": "op-stack"
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-22"
     },
     {
       "id": "plasma",
@@ -7878,7 +7893,7 @@
       ],
       "params": "ML-DSA-44, ML-DSA-65 and ML-DSA-87",
       "milestone": {
-        "text": "End of Q4 2026 to early Q1 2027: the {{ml-dsa}} precompile, a Solidity library and post-quantum vaults and multisigs, phase 1 of SKALE's manifesto [[CH-1085]]",
+        "text": "By early Q1 2027: the {{ml-dsa}} precompile, a Solidity library, and post-quantum vaults and multisigs (phase 1 of four) [[CH-1085]]",
         "date": "2027-01",
         "refs": [
           "CH-1085",
@@ -8060,7 +8075,7 @@
         },
         "consensus": {
           "level": "not-covered",
-          "text": "Blocks are posted to a batch inbox on Ethereum and the chain follows the OP Stack's fork schedule [[CH-0941]]; the sequencer and batcher sign as Ethereum addresses. Frax has a published post-quantum plan and these keys are not in it: its article of 7 Dec 2026 names the accounts, the upgrade multisig and the Frax DVN attestations, and not the keys that post blocks [[CH-1075]]. OP Labs' roadmap of 16 Dec 2026 does cover sequencer block signing for \"participating\" OP Stack chains, but an upstream roadmap is not this chain's own plan and Fraxtal has published nothing adopting it [[CH-0903]]",
+          "text": "Blocks are posted to a batch inbox on Ethereum and the chain follows the OP Stack's fork schedule [[CH-0941]]; the sequencer and batcher sign as Ethereum addresses. Frax has a published post-quantum plan and these keys are not in it: its article of 7 Dec 2026 names the accounts, the upgrade multisig and the Frax DVN attestations, and not the keys that post blocks [[CH-1075]]. OP Labs' roadmap of 16 Dec 2026 does cover these keys — \"Sequencer block signing and batch submission move to hash-based signatures\" — and says the changes reach chain operators \"through standard OP Stack upgrades\", but an upstream roadmap is not this chain's own plan and Fraxtal has published nothing adopting it [[CH-0903]]",
           "short": "An OP Stack sequencer and batcher signing as Ethereum addresses; Frax's plan names other keys, not these",
           "refs": [
             "CH-0941",
@@ -8488,13 +8503,14 @@
       ]
     },
     {
-      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-0037]], Stacks (anchored to Bitcoin) [[CH-0089]], Aptos (no consensus AIP; the staged plan is on its chief technology officer's personal account) [[CH-1087]] [[CH-1007]], XRP Ledger (validators and consensus being assessed, no scheme or date) [[CH-0027]]",
+      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-0037]], Stacks (anchored to Bitcoin) [[CH-0089]], Aptos (no consensus AIP; the staged plan is on its chief technology officer's personal account) [[CH-1087]] [[CH-1007]], XRP Ledger (validators and consensus being assessed, no scheme or date) [[CH-0027]], Avalanche (ACP-312 names the schemes and is a draft with no activation date and no reference implementation) [[CH-1084]]",
       "refs": [
         "CH-0037",
         "CH-0089",
         "CH-1087",
         "CH-1007",
-        "CH-0027"
+        "CH-0027",
+        "CH-1084"
       ]
     },
     {

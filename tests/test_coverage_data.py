@@ -25,7 +25,7 @@ from .test_data import EXPECTED_ENTRY_COUNTS, category_files, read_json, referen
 # The coverage figures of the plan (US2-US4): chains, custody and MPC wallets, Bitcoin layers, and the gaps page.
 COVERAGE_COUNTS = {"chains": 90, "custody": 20, "mpc-wallets": 10, "bitcoin-layers": 6}
 CUSTODY_AND_MPC = 30
-GAPS = 18  # plan #74: the EIP-7932 / EIP-8052 algorithm-type conflict (D322)
+GAPS = 19  # D334: transport runs ahead of signatures, and the two defend against different attacks
 
 # A GitHub file or folder link: github.com/<owner>/<repo>/(blob|tree)/<ref>/...
 GITHUB_LINK = re.compile(r"^https://github\.com/[^/]+/[^/]+/(?:blob|tree)/([^/?#]+)")

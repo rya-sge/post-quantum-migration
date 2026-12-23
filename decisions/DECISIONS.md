@@ -92,6 +92,7 @@ Each entry says who decided:
   - [D288 — Bittensor's consensus layer moves to production (2026-12-21)](#d288--bittensors-consensus-layer-moves-to-production-2026-12-21)
   - [D289 — A chain read that carries a level is a reference, not a commit message (2026-12-21)](#d289--a-chain-read-that-carries-a-level-is-a-reference-not-a-commit-message-2026-12-21)
   - [D327 — Zcash accounts move to in production on a community measurement (2026-12-22)](#d327--zcash-accounts-move-to-in-production-on-a-community-measurement-2026-12-22)
+  - [D338 — An upstream roadmap is not a chain's own plan, ruled once for every OP Stack row (2026-12-23)](#d338--an-upstream-roadmap-is-not-a-chains-own-plan-ruled-once-for-every-op-stack-row-2026-12-23)
   - [D335 — Five consensus cells settled: three move, and two are rewritten without moving (2026-12-23)](#d335--five-consensus-cells-settled-three-move-and-two-are-rewritten-without-moving-2026-12-23)
   - [D333 — A plan that excludes the layer is "not covered", not "no plan" (2026-12-23)](#d333--a-plan-that-excludes-the-layer-is-not-covered-not-no-plan-2026-12-23)
   - [D332 — Six account levels move, and each row says what the level rests on (2026-12-23)](#d332--six-account-levels-move-and-each-row-says-what-the-level-rests-on-2026-12-23)
@@ -158,6 +159,8 @@ Each entry says who decided:
   - [D329 — A curve change between pairing-based families is not a post-quantum plan (2026-12-22)](#d329--a-curve-change-between-pairing-based-families-is-not-a-post-quantum-plan-2026-12-22)
   - [D330 — A company channel is the organisation speaking; a personal account needs corroboration (2026-12-23)](#d330--a-company-channel-is-the-organisation-speaking-a-personal-account-needs-corroboration-2026-12-23)
   - [D331 — An absence check reads the project's own blog and its own X account before it reports nothing (2026-12-23)](#d331--an-absence-check-reads-the-projects-own-blog-and-its-own-x-account-before-it-reports-nothing-2026-12-23)
+  - [D336 — A claim sourced only to its authors' summary of the objections cites the objections too (2026-12-23)](#d336--a-claim-sourced-only-to-its-authors-summary-of-the-objections-cites-the-objections-too-2026-12-23)
+  - [D337 — Four supplementary standards enter the registry without a page naming them (2026-12-23)](#d337--four-supplementary-standards-enter-the-registry-without-a-page-naming-them-2026-12-23)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -1468,6 +1471,47 @@ site for as long as the provider stays silent.
 **Decided by:** the maintainer.
 
 
+### D338 — An upstream roadmap is not a chain's own plan, ruled once for every OP Stack row (2026-12-23)
+
+**Decision:** Where a chain inherits a post-quantum roadmap from the stack it is built on, and has published
+nothing adopting it, both layers stay `none` and the cell says three things: that the upstream roadmap
+exists, what it covers, and that this chain has published nothing adopting it. Applied together to Ink,
+Unichain, World Chain and Ronin.
+
+**`not covered` is not the level for this**, though
+[D333](#d333--a-plan-that-excludes-the-layer-is-not-covered-not-no-plan-2026-12-23) was offered for it. That
+level is for a published plan that *excludes* the layer, and OP Labs' December 2026 post excludes nothing —
+it covers sequencer block signing, batch submission and native post-quantum accounts, and says the changes
+reach chain operators "through standard OP Stack upgrades". So these rows do not face a plan that leaves
+their keys out; they face a plan that covers their keys and that they have never mentioned. `none` is what
+that is.
+
+**Fraxtal's consensus cell stays `not covered`**, on different evidence: Frax has its own published plan and
+it names the accounts, the upgrade multisig and the DVN attestations rather than the keys that post blocks.
+That is the distinction the level was defined to carry, and the two cases sitting side by side is how a
+reader can see it.
+
+**What the rows now cite.** Ink, Unichain and World Chain cited the January 2026 post and its January 2036
+date, which the December post supersedes. All three now cite the December post for the 2027 protocol target,
+the 2029 wallet-migration target and leanSPHINCS. Ronin cited the January post with no date of its own and
+now cites the December one too.
+
+**A note about the two sources, because they are easy to confuse.** `CH-0085` and `CH-0903` are **distinct
+pages at distinct paths**, not two versions of one page, and three readers conflated them on 2026-12-23 in
+three different ways: one checked the January URL, found January 2036, and concluded the December post did
+not exist; one carried January's "participating OP Stack chains" qualifier onto the December post, which
+does not contain it; and only reading both settled it. Upstream's own scope widened between them, from a
+hardfork across OP Mainnet and participating chains to changes arriving through standard OP Stack upgrades.
+
+**Alternatives considered:** `planned` on the strength of the upstream roadmap, rejected because it would
+credit a chain with a commitment it has not made and would make the column say the same thing about a chain
+that has published a plan and one that has published nothing; `not covered`, rejected above; leaving the
+superseded citations in place and only re-dating the searches, rejected because the rows would keep telling
+readers January 2036 when upstream now says 2027.
+
+**Decided by:** the maintainer, applied to all four rows at once at the maintainer's request rather than
+row by row.
+
 ### D335 — Five consensus cells settled: three move, and two are rewritten without moving (2026-12-23)
 
 **Decision:** On Chains, the consensus layer moves for three rows and is rewritten at the same level for
@@ -2579,6 +2623,59 @@ must cover; whether it becomes a repository-wide instruction is the maintainer's
 [D330](#d330--a-company-channel-is-the-organisation-speaking-a-personal-account-needs-corroboration-2026-12-23);
 re-dating the rows without saying they were wrong, rejected because a reader who saw the old sentence
 deserves to learn that it was wrong and not merely old.
+
+**Decided by:** the maintainer.
+
+### D336 — A claim sourced only to its authors' summary of the objections cites the objections too (2026-12-23)
+
+**Decision:** the Bitcoin row's sentence that the Tripwire and the expected disabling of the
+elliptic-curve path were dropped after push-back now cites the thread where that push-back was argued
+(`CH-1089`, Delving Bitcoin 3485), beside the Waystone post that announced the drop (`CH-0995`). The same
+citation was added to the `bitcoin-pq-output-proposals` diagram, which carried the same sentence.
+
+**Why:** the sentence was not unsourced. `CH-0995` is the authors' own post and says "We received a lot of
+push-back on this approach" in their own words. But that was the only source for it, so a reader had the
+authors' summary of the objections and nothing to check it against.
+
+**What the thread holds:** it was opened on 10 December 2026 by one of the proposal's authors to set out
+why the Tripwire existed, ran to 109 posts of objections from wallet developers and Bitcoin Core
+contributors, and on 17 December the same author posted in it: "We have dropped expected disabling from
+our latest proposal, see Waystone". The push-back and the drop are therefore both recorded in one primary
+thread.
+
+**The row's account of the Tripwire was not expanded.** Two further sources were read and deliberately
+left uncited: Delving Bitcoin 3288, "Separate leaf types for ECC and PQC scripts" (6 December 2026), and
+the Tripwire BIP draft posted to the bitcoindev list on 5 December 2026. Both are background on how the
+Tripwire was designed, and citing either would mean adding row text about a mechanism that has been
+dropped.
+
+**Alternatives considered:** citing a single post of the thread rather than the thread, rejected because
+the objections are spread over it and no one post carries them; adding the two background sources as
+well, rejected for the reason above.
+
+**Decided by:** an assistant default the maintainer accepted.
+
+### D337 — Four supplementary standards enter the registry without a page naming them (2026-12-23)
+
+**Decision:** `data/standards.json` gains `rfc-9802`, `rfc-9881`, `rfc-9909` and
+`sp-800-232`. Each was verified at the RFC Editor or at NIST, never from the note that named it.
+None is cited by a page today, and none needs row text written to justify it.
+
+**Why:** the registry is the site's list of standards a page may link to, so an entry that no page cites
+yet costs nothing and saves the next seat a lookup. The maintainer asked for these four after a survey of
+cryptography standards named them and the registry turned out not to carry them.
+
+**What each one is:** RFC 9802 (June 2025) covers HSS and XMSS in X.509, beside the
+`rfc-8391` and `rfc-8554` entries the registry already has; RFC 9881 (October 2025) and
+RFC 9909 (December 2025) cover ML-DSA and SLH-DSA in X.509; SP 800-232 (August 2025) is NIST's
+Ascon-based lightweight cryptography standard.
+
+**SP 800-232 is the odd one and stays odd.** The site has no Ascon content at all, and Ascon is not a
+post-quantum signature scheme, so nothing on the site is expected to cite it. It was added on the
+maintainer's instruction and no row text was written anywhere to give it a home.
+
+**Alternatives considered:** adding only the three X.509 RFCs, which the tracker's subject matter
+reaches, and leaving SP 800-232 out — rejected by the maintainer, who asked for all four.
 
 **Decided by:** the maintainer.
 

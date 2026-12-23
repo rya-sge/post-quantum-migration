@@ -192,7 +192,7 @@
    "The design published on 7 December 2026, revised and renamed Waystone on 17 December, proposes a new output type that commits to the root of a Merkle tree of scripts, like [[std:bip-360]]'s Pay-to-Merkle-Root, which has no key-path spend [[CH-0071]] [[CH-0995]].",
    "There is one leaf type, not two. A prefix byte, taken from the CHECKSIGMUX proposal, selects the key type: SHRINCS, a hash-based scheme, or secp521r1, or a combination of them [[CH-0995]].",
    "There is no standalone secp256k1 option, so an address in the new output is safe against a weakened secp256k1. One supported combination is secp521r1 alone, which is not post-quantum [[CH-0995]].",
-   "A backup SHRINCS branch is possible but not required. The 7 December design had a Tripwire enshrining the expected disabling of the elliptic-curve path; both were dropped after push-back, which the authors say prioritises adoption of secp521r1 [[CH-0071]] [[CH-0995]].",
+   "A backup SHRINCS branch is possible but not required. The 7 December design had a Tripwire enshrining the expected disabling of the elliptic-curve path; both were dropped after push-back, argued in a thread one of the authors opened for it, and the authors say the change prioritises adoption of secp521r1 [[CH-0071]] [[CH-1089]] [[CH-0995]].",
    "Separately, the draft [[std:bip-361]], by other authors (the design takes no stance on freezing), would act once a post-quantum output type exists. It would first forbid sending coins to quantum-vulnerable outputs (Phase A, 160,000 blocks, about three years, after [[std:bip-361]]'s activation), then two years later encumber ECDSA and Schnorr spends with a quantum-safe rescue protocol (Phase B) [[CH-0074]]."
   ],
   "placements": [

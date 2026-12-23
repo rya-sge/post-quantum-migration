@@ -79,10 +79,14 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
   - Hyperliquid — accounts, no plan to testing, on a testnet key that signs beside an address's existing one, with a reference client in Hyperliquid's own GitHub organisation. Consensus keeps no plan: a technical proposal is promised for the first quarter of 2027 and names no scheme.
   - XDC — accounts, no plan to research, after XDC said seven signature approaches run on eight devnets, ML-DSA-44 for wallets among them. No devnet could be reached and the project's own branch puts wallet signatures outside its scope, so the row records the claim and says what was not confirmed.
   - Avalanche — consensus, no plan to planned. ACP-312, opened as a draft on the Avalanche Foundation's own repository on 22 December 2026, would allow ML-DSA staking keys, and the proposal says that key also signs the blocks a node proposes. It carries no activation date and states that no reference implementation exists.
-  - Aptos — consensus, no level change. The cell previously rested on a news report of the article its chief technology officer published on 10 December; it now gives the staged plan from the article itself and says the article is on a personal account with no Aptos channel carrying it. The plan names categories of cryptography and no scheme. The news report's reference has been removed, because nothing cites it any more and the references page would otherwise promise a citation that is never coming.
+  - Ink, Unichain, World Chain and Ronin — no level change on either layer, and the deadline they quote has moved by nine years. Three of them said OP Labs would deprecate ECDSA accounts across the Superchain by January 2036; OP Labs rewrote that roadmap on 16 December 2026, and the rows now give its 2027 protocol target, its 2029 wallet-migration target and the scheme it names. All four stay at no plan, because an upstream roadmap is not a chain's own plan and none of these four has published anything adopting it.
   - Internet Computer — consensus, no level change. The cell now quotes what DFINITY's founder published on 18 December about replacing the governance and subnet keys with a double signature, and says that it names no scheme, carries no date and sits on a personal account.
 - Privacy protocols:
   - RAILGUN — a reported move from BN254 to the BLS12 family is now in the row, with the staker vote not held and no timeline published. Both layers keep no plan: BLS12 curves are pairing-based, so the move changes the curve and not the quantum exposure.
+
+### Removed
+
+- References — the news report that the Aptos consensus cell once rested on. That cell was never wrong: it attributed the hope to the chief technology officer and marked it as media. But the row now cites the article the report was reporting, which anyone can read, so nothing cites the report and the references page would otherwise tell readers a citation is coming that never is.
 
 ### Fixed
 

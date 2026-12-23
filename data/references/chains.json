@@ -2172,7 +2172,7 @@
     "id": "CH-0522",
     "title": "Set up a node",
     "publisher": "Ronin documentation",
-    "date": "",
+    "date": "2026-05-12",
     "url": "https://docs.roninchain.com/developers/nodes",
     "kind": "official",
     "accessed": "2026-12-13"
@@ -5123,7 +5123,7 @@
   {
     "id": "CH-1087",
     "title": "\"Time to focus: Aptos, the secure money chain\", an article on the personal X account of Aptos Labs' chief technology officer, whose own biography reads \"CTO @aptoslabs ... Spicy tweets are my own\". It sets out three problems — securing new accounts, migrating existing accounts and securing consensus — targets \"the consensus protocol upgrade in early Q1\", and stages the consensus work as lattice-based cryptography in consensus, then a hash-based layer checkpointing the committed state, then a signatureless consensus protocol. It names categories of cryptography and no scheme, says all protocol changes would go through Aptos's on-chain governance, and promises a fuller roadmap in January 2027. The post's author, date and account were verified at source; the article body itself is readable only behind a sign-in, so its wording is taken from this project's own transcription",
-    "publisher": "Aptos Labs' chief technology officer (a personal X account, @SashaSpiegelman)",
+    "publisher": "Aptos Labs' chief technology officer, on a personal X account (@SashaSpiegelman)",
     "date": "2026-12-10",
     "accessed": "2026-12-23",
     "url": "https://x.com/SashaSpiegelman/status/2131072681869230137",
@@ -5132,7 +5132,7 @@
   {
     "id": "CH-1088",
     "title": "\"PQAI on the Internet Computer\", a post on the personal X account of DFINITY's founder, whose biography reads \"Founder @dfinity\": \"Therefore, we are replacing the NNS key, and the subnet keys, with a double signature created by combining a post quantum threshold scheme, and the existing classical encryption threshold scheme (so that both have to be broken, since as I've said before, the new post quantum schemes have not benefited from decades of analysis like classical schemes have, and AI will potentially weaken them too).\" And: \"The new post quantum signatures will be around 10 Kb each (optimization work can bring them down to about 2 Kb but that will take us a while).\" No scheme is named and no date is given",
-    "publisher": "DFINITY's founder (a personal X account, @dominic_w)",
+    "publisher": "DFINITY's founder, on a personal X account (@dominic_w)",
     "date": "2026-12-18",
     "accessed": "2026-12-23",
     "url": "https://x.com/dominic_w/status/2133958882758160823",

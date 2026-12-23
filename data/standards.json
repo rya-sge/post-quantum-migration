@@ -513,5 +513,33 @@
     "title": "AA Transaction Type",
     "url": "https://eips.ethereum.org/EIPS/eip-8430",
     "body": "Ethereum"
+  },
+  {
+    "id": "rfc-9802",
+    "name": "RFC 9802",
+    "title": "Use of the HSS and XMSS Hash-Based Signature Algorithms in Internet X.509 Public Key Infrastructure",
+    "url": "https://www.rfc-editor.org/rfc/rfc9802",
+    "body": "IETF"
+  },
+  {
+    "id": "rfc-9881",
+    "name": "RFC 9881",
+    "title": "Internet X.509 Public Key Infrastructure -- Algorithm Identifiers for the Module-Lattice-Based Digital Signature Algorithm (ML-DSA)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9881",
+    "body": "IETF"
+  },
+  {
+    "id": "rfc-9909",
+    "name": "RFC 9909",
+    "title": "Internet X.509 Public Key Infrastructure -- Algorithm Identifiers for the Stateless Hash-Based Digital Signature Algorithm (SLH-DSA)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9909",
+    "body": "IETF"
+  },
+  {
+    "id": "sp-800-232",
+    "name": "SP 800-232",
+    "title": "Ascon-Based Lightweight Cryptography Standards for Constrained Devices: Authenticated Encryption, Hash, and Extendable Output Functions",
+    "url": "https://csrc.nist.gov/pubs/sp/800/232/final",
+    "body": "NIST"
   }
 ]
