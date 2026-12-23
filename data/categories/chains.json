@@ -2553,7 +2553,7 @@
           ]
         },
         {
-          "text": "A later upgrade, a placeholder named J*: post-quantum accounts become the default and ECDSA is retired; how existing accounts retire their ECDSA key is still open, with SETSELFDELEGATE ([[std:eip-7851|title]]) as the current candidate and [[std:eip-8151]] restricting ecRecover; no fork or date is set, and the EF marks it as in research [[CH-0851]]",
+          "text": "A later upgrade, a placeholder named J*: post-quantum accounts become the default and ECDSA is retired; how existing accounts retire their ECDSA key is still open, with SETSELFDELEGATE ([[std:eip-7851|title]]) as the current candidate and [[std:eip-8151]] restricting ecRecover; no fork or date is set, and the EF marks it as in research [[CH-0851]]. A draft specifies that retirement: [[std:eip-8425]] would have clients reject transactions carrying protocol-validated secp256k1 signatures, remove the ecRecover precompile, and let an owner who missed migration set an ECDSA-disabled delegation at the same address with a hash-based zero-knowledge proof of the wallet seed; it was rewritten onto [[std:eip-7851]] on 11 Dec 2026, says that whether and when to activate it \"remains a separate decision\", and no fork has adopted it [[CH-1062]]",
           "layer": "accounts",
           "level": "planned",
           "date": "",
@@ -2724,7 +2724,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "legacy_keys": {
         "label": "Revoked",
         "text": "[[std:eip-7851]], a draft that All Core Devs Execution #251 scheduled into Hegotá, lets a delegated account write an ECDSA-disabled delegation after which “the original ECDSA key can no longer authorize transactions”, and states as its invariant that once that authority is disabled “it can never be restored” [[CH-1048]] [[CH-1031]]. It reaches only an account that has already delegated to wallet code under [[std:eip-7702]]; for accounts whose keys never move, the Foundation calls freezing a community governance question with no choice made [[CH-0852]]",

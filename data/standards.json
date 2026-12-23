@@ -492,5 +492,12 @@
     "title": "Precompile for Falcon support",
     "url": "https://eips.ethereum.org/EIPS/eip-8052",
     "body": "Ethereum"
+  },
+  {
+    "id": "eip-8425",
+    "name": "EIP-8425",
+    "title": "secp256k1 Retirement and Account Recovery",
+    "url": "https://eips.ethereum.org/EIPS/eip-8425",
+    "body": "Ethereum"
   }
 ]
