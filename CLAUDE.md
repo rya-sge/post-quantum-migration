@@ -46,6 +46,40 @@ reformatted the file, and the fix is to restore the indentation rather than to c
 
 Added 2026-12-22, after a one-sentence edit to `data/bitcoin-exposure.json` reformatted all of it.
 
+**Scan for duplicate JSON keys before committing.** Load every file under `data/` with `json.loads` and an
+`object_pairs_hook` that rejects a repeated key. Python keeps the last of a duplicate pair, so no page is
+wrong and no check complains — but a parser that errors on duplicates, or takes the first, reads the file
+differently from the site.
+
+This is the same failure mode as the indent: a scripted edit that leaves the file parseable and wrong. It
+happens when a replacement starts at one key and inserts another above it, leaving the old one in place.
+
+Added 2026-12-23, after a stale `"level": "none"` above a `"level": "testing"` reached a commit. It happened
+twice that day and was caught once.
+
+## Verifying a change: what each check can and cannot see
+
+Three checks run on this repository and none of them subsumes another. Running the wrong one and reporting
+its result is how a defect lands.
+
+- **`build.py --check` validates the data, not the rendered output.** A change can pass it with zero errors
+  and still fail the build. It cannot see a chart that draws a level the page's legend does not key, and it
+  cannot see a sentence that refers to another sentence someone removed.
+- **So build a change that alters what a page renders, and read the page.** A new level, a chart segment, a
+  legend, a column, a badge, or a rewritten cell: build to a scratch directory and read the rendered row.
+  Every sentence can be valid on its own and the paragraph still nonsense.
+- **Targeted suites passing is not the suite passing.** The tests that catch a structural change are often
+  in files the change never touches — a hardcoded count, or a check that reads the built pages. Report the
+  full suite green **before** staging, not while staging.
+- **A suite run that overlaps a landing is unreliable in both directions.** `unittest` reads each module's
+  data at `setUpClass`, so a module that loaded before an edit tests the old file. Such a run can go green
+  on stale data as easily as red, and **a failure list from one cannot be partitioned by who owns the test**.
+  Re-run before attributing a failure to anyone.
+
+Added 2026-12-23. Each of these was earned the same day: a design passed `--check` and failed the build; a
+commit landed red because targeted suites were green; and of four failures in one run, two were real and two
+were writes in flight.
+
 ## Decisions: record every important one
 
 Every important decision or choice made for this project goes into `decisions/DECISIONS.md`, in the same change that applies it. This covers decisions taken by the maintainer, choices made in a review, and defaults proposed by an assistant and accepted.

@@ -161,6 +161,7 @@ Each entry says who decided:
   - [D331 — An absence check reads the project's own blog and its own X account before it reports nothing (2026-12-23)](#d331--an-absence-check-reads-the-projects-own-blog-and-its-own-x-account-before-it-reports-nothing-2026-12-23)
   - [D336 — A claim sourced only to its authors' summary of the objections cites the objections too (2026-12-23)](#d336--a-claim-sourced-only-to-its-authors-summary-of-the-objections-cites-the-objections-too-2026-12-23)
   - [D337 — Four supplementary standards enter the registry without a page naming them (2026-12-23)](#d337--four-supplementary-standards-enter-the-registry-without-a-page-naming-them-2026-12-23)
+  - [D340 — Stored RFCs are the text version, except where a figure would be lost (2026-12-23)](#d340--stored-rfcs-are-the-text-version-except-where-a-figure-would-be-lost-2026-12-23)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -326,6 +327,7 @@ Each entry says who decided:
   - [D232 — Browser acceptance tests live in the repository, as tests/pw/ (2026-12-18)](#d232--browser-acceptance-tests-live-in-the-repository-as-testspw-2026-12-18)
   - [D254 — A conflict under docs/ is resolved by rebuilding, never by hand (2026-12-18)](#d254--a-conflict-under-docs-is-resolved-by-rebuilding-never-by-hand-2026-12-18)
   - [D325 — What a version of this project is, and what earns a changelog entry (2026-12-22)](#d325--what-a-version-of-this-project-is-and-what-earns-a-changelog-entry-2026-12-22)
+  - [D339 — What each check can see, written down because three of them were confused in one day (2026-12-23)](#d339--what-each-check-can-see-written-down-because-three-of-them-were-confused-in-one-day-2026-12-23)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -2679,6 +2681,34 @@ reaches, and leaving SP 800-232 out — rejected by the maintainer, who asked fo
 
 **Decided by:** the maintainer.
 
+### D340 — Stored RFCs are the text version, except where a figure would be lost (2026-12-23)
+
+**Decision:** An RFC stored in the local document library is the `.txt` version. The PDF is stored instead,
+or as well, only for a post-2019 RFC whose text version shows that a figure was dropped.
+
+**Why:** the RFC Editor's PDFs embed their own XML source, so each one raises an `/EmbeddedFile` finding in
+the safety review — a known and explained finding, but one that would be recorded dozens of times and say
+nothing. The text version avoids it, is smaller and is searchable.
+
+**The exception exists because the format changed in 2019.** Before it, the `.txt` *was* the canonical
+document and every figure in it is ASCII art by construction, so nothing can be lost; storing a PDF of such
+an RFC would be storing a rendering and calling it the original. After it, RFCs are XML-canonical and authors
+may draw a figure as SVG; the convention is to supply an ASCII alternative for the text rendering, but where
+none was supplied the text carries a placeholder instead of the figure.
+
+**So the check is per document and cheap:** the dropped figure leaves a detectable marker in the text. Of the
+candidates assessed on 2026-12-23, thirty were pre-2019 and twenty-seven post-2019.
+
+**NIST publications are unaffected** and stay PDFs. The embedded-XML finding belongs to the RFC Editor's
+toolchain; NIST PDFs carry genuine figures and no embedded source.
+
+**Alternatives considered:** the text version for every RFC, which the maintainer first chose and then
+revised on learning that half the candidates could lose a figure; and both formats for all post-2019 RFCs,
+rejected as storing each document twice to solve a problem a grep identifies.
+
+**Decided by:** the maintainer, who raised the figure-rendering risk against an assistant's recommendation
+of the text version, and settled on the per-document check.
+
 ## Data and categories
 
 
@@ -4644,6 +4674,37 @@ names the exception. Fixing the bare citations is not urgent and is not required
 - **Alternatives considered:** MAJOR left undefined and versions kept at `0.x` with no criterion, rejected because this project does have an interface to break, namely its addresses and its scale; numbering by release cadence instead of content, so that a weekly cut is a MINOR and a correction a PATCH, left to the maintainer as an open point.
 - **Two points left to the maintainer**, neither decided here: whether a seat must write its changelog line in the same change as the data, as a rule in `CLAUDE.md` beside the decision-log rule — without it the entries will not be written; and whether a level entry should carry its reference id, or rely on the row it names, which is written in the same change and already cites its sources.
 - **Decided by:** an assistant default, proposed for the maintainer's approval, on their request for a changelog starting at 0.1.0 and for future changes to be shown in it.
+
+### D339 — What each check can see, written down because three of them were confused in one day (2026-12-23)
+
+**Decision:** `CLAUDE.md` now states what the three checks on this repository can and cannot see, and which
+one a given change needs. A change that alters what a page renders is verified by building it and reading the
+page. The full suite reports green before staging, not while staging. And every file under `data/` is scanned
+for duplicate JSON keys before a commit.
+
+**Why:** each rule was earned the same day, by a defect that the check being relied on could not see.
+
+- **`build.py --check` validates data, not rendered output.** A transport column passed it with zero errors
+  and failed the build: the overview chart drew the level `not-recorded`, which that page's legend does not
+  key. The seat that designed it had reported that no renderer change was needed.
+- **Reading the diff is not reading the page.** Three cells opened "OP Labs replaced that roadmap on
+  16 Dec 2026" after the sentence introducing the January roadmap had been removed, so "that roadmap"
+  referred to nothing. Valid JSON, valid data, every sentence fine alone, and nonsense to a reader.
+- **Targeted suites are not the suite.** A commit landed red because its targeted modules were green. The two
+  tests that caught it were a hardcoded gap count and a check that reads the built pages — neither in a file
+  the change touched.
+- **A run that overlaps a landing is unreliable in both directions.** Of four failures in one such run, two
+  were real and two were writes in flight. A later run went green on stale data in a tree where a real
+  failure existed. So a failure list from such a run cannot be partitioned by who owns the test.
+- **A duplicate JSON key is parseable and wrong.** A stale `"level": "none"` above a `"level": "testing"`
+  reached a commit; Python keeps the last, so no page was wrong, but a parser taking the first would read
+  that chain as having no plan. It happened twice that day and was caught once.
+
+**Alternatives considered:** leaving all three as practice rather than written rules, rejected because each
+had just been violated by someone who knew the project well; and writing only the build-and-read rule, which
+the maintainer considered and declined in favour of all three.
+
+**Decided by:** the maintainer, from three options an assistant proposed.
 
 ## Workflow and commits
 
