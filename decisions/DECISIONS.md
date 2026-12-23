@@ -99,6 +99,8 @@ Each entry says who decided:
   - [D328 — Sei consensus moves to planned, and the row says the code lags the specification (2026-12-22)](#d328--sei-consensus-moves-to-planned-and-the-row-says-the-code-lags-the-specification-2026-12-22)
   - [D343 — World Chain is the first partly-live transport cell, and it is the optionality that limits it (2026-12-23)](#d343--world-chain-is-the-first-partly-live-transport-cell-and-it-is-the-optionality-that-limits-it-2026-12-23)
   - [D346 — A chain's own consensus drafts go in the cell even when every one of them is classical (2026-12-23)](#d346--a-chains-own-consensus-drafts-go-in-the-cell-even-when-every-one-of-them-is-classical-2026-12-23)
+  - [D349 — A deferral to an undecided upstream is not a plan (2026-12-23)](#d349--a-deferral-to-an-undecided-upstream-is-not-a-plan-2026-12-23)
+  - [D350 — Litecoin's accounts stay none, and the gaps say what its plan is (2026-12-23)](#d350--litecoins-accounts-stay-none-and-the-gaps-say-what-its-plan-is-2026-12-23)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -1775,6 +1777,59 @@ overruled, on the ground above; and putting them in the details rather than the 
 reader who stops at the cell is exactly the reader who would misread `none` as inactivity.
 
 **Decided by:** the maintainer, against the orchestrator's recommendation.
+
+### D349 — A deferral to an undecided upstream is not a plan (2026-12-23)
+
+**Decision:** a chain that commits to adopt a **named** upstream mechanism has a plan and may reach
+`planned`. A chain that commits to adopt whatever another chain eventually decides has a **dependency**, not
+a plan, and stays at `none` while the upstream is undecided.
+
+**Why:** [D56](#d56--how-levels-are-assigned-2026-12-11) puts `none` at "intent with no
+scheme, component or date". A promise to follow an undecided upstream names none of the three, because there
+is nothing yet to name. Reading it as `planned` would grade a chain on another project's future decision.
+
+**The two rows the rule separates, both re-searched the same day:**
+
+- **Fraxtal** is `planned`: Frax's article of 7 Dec 2026 commits to adopting [[std:eip-8141]] and its
+  companion EIPs, a mechanism that exists and is named.
+- **Litecoin** stays `none`: its plan of 21 Dec 2026 says Litecoin "will follow Bitcoin's lead" and will
+  adopt whatever "gains consensus on the Bitcoin network", naming Waystone and Tripwire only as examples of
+  proposals it would follow. Bitcoin has settled on neither.
+
+**Alternatives considered:** treating any published commitment as `planned`, rejected because it would put a
+chain at `planned` on a document that names nothing a reader could check; and a new level between `none` and
+`planned`, rejected as a tenth level for one distinction the cell text can carry in a clause.
+
+**Decided by:** the maintainer, on the Litecoin case, on 2026-12-23.
+
+### D350 — Litecoin's accounts stay `none`, and the gaps say what its plan is (2026-12-23)
+
+**Decision:** Litecoin's accounts cell stays at `none` after the plan of 21 Dec 2026, and both gap sentences
+that called Litecoin planless are reworded to say that a plan exists and names no scheme or date.
+
+**Why:** the accounts layer asks whether account signatures are moving to post-quantum, and neither half of
+the plan moves them. Ordinary spends defer to Bitcoin, which [D349](#d349--a-deferral-to-an-undecided-upstream-is-not-a-plan-2026-12-23)
+settles. The MWEB half is a **supply-integrity fallback, not a migration**: because the maths that hides
+MWEB amounts also proves no coins were created from nothing, a secp256k1 break would allow undetected
+counterfeiting, and exit-only mode answers that by letting coins leave MWEB to ordinary addresses with
+amounts revealed — still signed with ECDSA. Switch commitments predate the plan and cover coins already
+there.
+
+**The level stayed, so the prose had to move.** "No published post-quantum plan at all: Litecoin …" on the
+Blockchains page and "Litecoin has published no post-quantum plan" on the Custody page both became false on
+21 December while the level stayed right. A level that does not move is not evidence that the prose around
+it still holds.
+
+**The search date was not left stale.** A re-search that disproves an absence must not re-date the absence,
+but the cell no longer asserts one: it states the plan and what the plan omits, and 2026-12-23 dates that
+claim truthfully. The validator requires a `none` cell to end with a search date, so leaving it off was not
+available either.
+
+**Alternatives considered:** `planned`, recommended first by the seat that found the plan and withdrawn by
+it after reading [D56](#d56--how-levels-are-assigned-2026-12-11) and [D74](#d74--a-component-must-be-named-more-narrowly-than-the-product-2026-12-11); and `research`, rejected because the plan is neither a proof of concept nor a
+benchmark.
+
+**Decided by:** the maintainer, on 2026-12-23.
 
 
 ## Sources and citations

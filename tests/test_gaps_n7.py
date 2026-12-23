@@ -76,7 +76,9 @@ class GapsN7Test(unittest.TestCase):
 
     def test_finma_gap_names_chains_with_no_dated_milestone(self):
         # Log D157: Polkadot now has a dated target (2027-03), so the gap no longer names it; Dogecoin's accounts
-        # are at research (a draft proposal), and the gap says so apart from Litecoin, which has no plan.
+        # are at research (a draft proposal), and the gap says so. Litecoin published a plan on 21 Dec 2026 that
+        # names no scheme and no date, so the gap says that and not "has published no post-quantum plan": its
+        # accounts stay at none because a deferral to an undecided upstream is not a plan.
         text = gap(read("categories/custody.json")["gaps"], "FINMA")
         undated, rest = text.split("no mainnet activation date", 1)[1].split(";", 1)
         for chain_id, name in (("cardano", "Cardano"), ("avalanche", "Avalanche"), ("tezos", "Tezos")):
@@ -88,9 +90,9 @@ class GapsN7Test(unittest.TestCase):
         with self.subTest(chain="polkadot"):
             self.assertIn("date", self.chains["polkadot"]["milestone"])
             self.assertNotIn("Polkadot", text)
-        self.assertIn("Litecoin has published no post-quantum plan", rest)
+        self.assertIn("Litecoin's plan of 21 Dec 2026 names no scheme and no date", rest)
         self.assertEqual(self.chains["litecoin"]["layers"]["accounts"]["level"], "none")
-        self.assertIn("Dogecoin only a draft proposal", rest)
+        self.assertIn("Dogecoin has only a draft proposal", rest)
         self.assertEqual(self.chains["dogecoin"]["layers"]["accounts"]["level"], "research")
 
     def test_privacy_hndl_gap_leaves_out_aztec(self):

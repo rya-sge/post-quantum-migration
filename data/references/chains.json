@@ -5278,5 +5278,23 @@
     "accessed": "2026-12-23",
     "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/c94429950bed41d1eb6f3978e514de80ab903667/mips/mip-0036-post-quantum-note-encryption-zswap.md",
     "kind": "code"
+  },
+  {
+    "id": "CH-1105",
+    "title": "\"Post-Quantum Plan for Litecoin\", written by Litecoin's MWEB lead developer David Burkett (revision of 21 Dec 2026, the document's only revision). For ordinary spends it defers to Bitcoin: Litecoin \"will follow Bitcoin's lead\" and intends to adopt whatever approach \"gains consensus on the Bitcoin network\", naming Waystone and Tripwire only as examples. For MWEB it describes switch commitments, in MWEB since its launch, and an exit-only mode under which MWEB coins can only be pegged out to an ordinary Litecoin address with the amount revealed, so the network can check that no coins were counterfeited. The enforcing code \"will be released soon but left inactive\", to be activated by a miner-signalling period and a soft fork only \"if there is credible evidence of a threat to secp256k1\". The document names no post-quantum signature scheme and gives no date",
+    "publisher": "David Burkett (public gist)",
+    "date": "2026-12-21",
+    "accessed": "2026-12-23",
+    "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de/507482be78965c9f5849154655b89155436bdd04",
+    "kind": "official"
+  },
+  {
+    "id": "CH-1106",
+    "title": "Litecoin's own verified account sharing the plan, 22 minutes after the document was created: \"Litecoin's post-quantum plan per the developers is now live on github.\" The post carries a link card to the document. Read at source: the account is verified, the post's timestamp is 2026-12-21T14:33:09Z and the document was created at 14:11Z the same day",
+    "publisher": "Litecoin, on its own X account (@litecoin)",
+    "date": "2026-12-21",
+    "accessed": "2026-12-23",
+    "url": "https://x.com/litecoin/status/2135020756623110165",
+    "kind": "x"
   }
 ]

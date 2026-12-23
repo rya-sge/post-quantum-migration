@@ -4562,8 +4562,12 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "No published plan (searched 2026-12-09)",
-          "refs": []
+          "text": "A plan was published on 21 Dec 2026 and shared the same day by Litecoin's own account [[CH-1105]] [[CH-1106]], but it moves no account signature: ordinary spends are to follow whatever approach Bitcoin settles on, and MWEB gets an exit-only fallback, so no post-quantum scheme, component or date is named (searched 2026-12-23)",
+          "short": "A plan was published on 21 Dec 2026, naming no post-quantum scheme, component or date of Litecoin's own",
+          "refs": [
+            "CH-1105",
+            "CH-1106"
+          ]
         },
         "consensus": {
           "level": "na",
@@ -4581,8 +4585,26 @@
       },
       "details": [
         {
-          "text": "No published or funded post-quantum effort; {{ecdsa}} (secp256k1) as in Bitcoin, with the same exposure categories (P2PK-style outputs, reused addresses)",
+          "text": "{{ecdsa}} (secp256k1) as in Bitcoin, with the same exposure categories (P2PK-style outputs, reused addresses). No post-quantum signature work of Litecoin's own is published or funded",
           "refs": []
+        },
+        {
+          "text": "The plan of 21 Dec 2026 has two halves. For ordinary spends Litecoin \"will follow Bitcoin's lead\" and will adopt whatever approach gains consensus on the Bitcoin network, naming Waystone and Tripwire only as examples [[CH-1105]]",
+          "refs": [
+            "CH-1105"
+          ]
+        },
+        {
+          "text": "The MWEB half is a supply-integrity fallback, not a migration: because the maths that hides MWEB amounts also proves no coins were created from nothing, a secp256k1 break would allow undetected counterfeiting. Exit-only mode answers that by letting coins leave MWEB to ordinary addresses with amounts revealed, still signed with {{ecdsa}} [[CH-1105]]",
+          "refs": [
+            "CH-1105"
+          ]
+        },
+        {
+          "text": "Switch commitments have been in MWEB since its launch and cover coins already held there; what is unbuilt is the code enforcing exit-only mode, to be \"released soon but left inactive\" and activated by miner signalling and a soft fork only on credible evidence of a threat to secp256k1 [[CH-1105]]",
+          "refs": [
+            "CH-1105"
+          ]
         },
         {
           "text": "Litecoin Core's src/pubkey.h sizes public keys for secp256k1, verifies DER-encoded signatures and notes that CheckECDSASignature() calls its key validity check [[CH-0154]]",
@@ -4591,7 +4613,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-23"
     },
     {
       "id": "dogecoin",
@@ -8559,8 +8581,9 @@
   ],
   "gaps": [
     {
-      "text": "No published post-quantum plan at all: Litecoin, Internet Computer (ICP) and ZKsync Era (accounts); Monero and Dogecoin have research only (each row gives its search date) [[CH-0106]] [[CH-0100]] [[CH-0091]] [[CH-0829]]",
+      "text": "No post-quantum scheme, component or date published: Litecoin, whose plan of 21 Dec 2026 defers to whatever Bitcoin settles on [[CH-1105]], and Internet Computer (ICP) and ZKsync Era (accounts), which have published nothing at all; Monero and Dogecoin have research only (each row gives its search date) [[CH-0106]] [[CH-0100]] [[CH-0091]] [[CH-0829]]",
       "refs": [
+        "CH-1105",
         "CH-0106",
         "CH-0100",
         "CH-0091",
