@@ -62,6 +62,13 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 
 ## Unreleased
 
+## [0.2.2] - 2026-12-23
+
+### Fixed
+
+- Blockchains, Solana — SIMD-0759 entered the proposals directory on 17 December 2026, not 18. The commit that added the file is dated 17 December at 16:24 UTC. The proposal's status, its unassigned feature key and everything else the row says about it are unchanged.
+- Blockchains, Bitcoin — the accounts summary said the Waystone output's prefix byte selects "secp256k1, P-521 or SHRINCS keys and hybrids of them", which listed a standalone secp256k1 option the design does not offer. The row's own details say there is none, and that this is what makes an address in the new output safe against a weakened secp256k1; the diagram caption and the diagram description say the same. The summary now reads "a prefix byte selecting the key type, with no standalone secp256k1 option", and the supported combinations stay in the details, where one of them is secp521r1 alone.
+
 ## [0.2.1] - 2026-12-23
 
 ### Changed

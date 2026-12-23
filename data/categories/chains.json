@@ -1120,7 +1120,7 @@
           ]
         },
         {
-          "text": "[[std:simd-0759]] (status Idea; the proposal was merged into the proposals directory on 18 Dec 2026 and still has no feature key assigned [[CH-0998]]): on mainnet even a wallet that checks post-quantum signatures in a program needs an Ed25519 fee payer. A quantum attacker could drain or brick that fee payer and grief its buffers, leaving the wallet's assets safe but frozen [[CH-0862]]",
+          "text": "[[std:simd-0759]] (status Idea; the proposal was merged into the proposals directory on 17 Dec 2026 and still has no feature key assigned [[CH-0998]]): on mainnet even a wallet that checks post-quantum signatures in a program needs an Ed25519 fee payer. A quantum attacker could drain or brick that fee payer and grief its buffers, leaving the wallet's assets safe but frozen [[CH-0862]]",
           "refs": [
             "CH-0862",
             "CH-0998"
@@ -1180,9 +1180,9 @@
           ]
         },
         {
-          "text": "Seed-derived Ed25519 keys keep a fallback proof of ownership (Ed25519-PoKoS) [[CH-0017]]",
+          "text": "Seed-derived Ed25519 keys keep a fallback proof of ownership (Ed25519-PoKoS) [[CH-0016]]",
           "refs": [
-            "CH-0017"
+            "CH-0016"
           ]
         },
         {
@@ -1204,7 +1204,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "legacy_keys": {
         "label": "Classical key still signs",
         "text": "The PQ Key Registry records a commitment to post-quantum keys “authorized by its current signature”, and Anza's own steps put the change last, “switch, only if needed”, after the chain stops accepting {{eddsa|Ed25519}} [[CH-0017]]. Until then the Ed25519 key signs every transaction, and it can replace or remove the commitment “at any time” [[CH-0017]]",
@@ -3264,7 +3264,7 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Design first published 7 Dec, revised and renamed Waystone on 17 Dec (P2MR-like output, one leaf type, a prefix byte selecting secp256k1, P-521 or SHRINCS keys and hybrids of them) [[CH-0071]] [[CH-0995]]; the SHRINCS BIP ([[std:bip-363]]) submitted 10 Dec and numbered on 15 Dec (draft, pull request open) [[CH-0140]]; a smaller competing design, Hashcover (P2MR and a SHRINCS opcode only), posted 11 Dec [[CH-0822]]; Waystone has no BIP of its own, no code and no activation date published",
+          "text": "Design first published 7 Dec, revised and renamed Waystone on 17 Dec (P2MR-like output, one leaf type, a prefix byte selecting the key type, with no standalone secp256k1 option) [[CH-0071]] [[CH-0995]]; the SHRINCS BIP ([[std:bip-363]]) submitted 10 Dec and numbered on 15 Dec (draft, pull request open) [[CH-0140]]; a smaller competing design, Hashcover (P2MR and a SHRINCS opcode only), posted 11 Dec [[CH-0822]]; Waystone has no BIP of its own, no code and no activation date published",
           "short": "Waystone (17 Dec) revises the 7 Dec design: one leaf type, no forced SHRINCS path, no activation date",
           "refs": [
             "CH-0071",

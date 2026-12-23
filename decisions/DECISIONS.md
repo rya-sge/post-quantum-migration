@@ -342,6 +342,7 @@ Each entry says who decided:
   - [D339 — What each check can see, written down because three of them were confused in one day (2026-12-23)](#d339--what-each-check-can-see-written-down-because-three-of-them-were-confused-in-one-day-2026-12-23)
   - [D344 — The changelog's one-line test governs, and its four conditions are instances of it (2026-12-23)](#d344--the-changelogs-one-line-test-governs-and-its-four-conditions-are-instances-of-it-2026-12-23)
   - [D354 — A superseded figure on a published page earns a patch release, not a wait (2026-12-23)](#d354--a-superseded-figure-on-a-published-page-earns-a-patch-release-not-a-wait-2026-12-23)
+  - [D355 — A row's summary is not a source, and a row that contradicts itself is fixed at once (2026-12-23)](#d355--a-rows-summary-is-not-a-source-and-a-row-that-contradicts-itself-is-fixed-at-once-2026-12-23)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -5228,6 +5229,37 @@ changelog entries as `Fixed`. The assistant had checked the figures against the 
 against its history, and put that framing to the maintainer in the question that settled the release. The
 EIP's git history shows every figure was accurate when written and revised on 20 December, so the entry and
 the changelog now read `Changed`.*
+
+### D355 — A row's summary is not a source, and a row that contradicts itself is fixed at once (2026-12-23)
+
+**Decision:** the Bitcoin accounts summary is corrected to agree with the row's own details, and the correction ships as `0.2.2` rather than waiting for `0.3.0`.
+
+Two rules follow from it.
+
+- **When a row's summary and its details disagree, the details govern.** The summary is the compressed form; the details carry the sources. So the summary is rewritten to match, and the details are not trimmed to match the summary.
+- **A row's summary field is not a source for anything written from the row.** Work built on a row — a draft, a brief, a slide, a post — quotes the details and the references, and treats the summary as a pointer to them.
+
+**What was wrong:** the summary said the Waystone output's prefix byte selects "secp256k1, P-521 or SHRINCS keys and hybrids of them", which offers a standalone secp256k1 option the design does not have.
+
+Three passages in the same row say the opposite: the details entry for the 17 December revision, the diagram caption and the diagram description. The details also say why it matters, which is that having no standalone secp256k1 is what makes an address in the new output safe against a weakened secp256k1.
+
+So the summary did not merely differ from the details. It removed the property that makes the design worth describing.
+
+**Why this earns a patch, under D344's one-line test:** a reader who had read the row would read it differently, because the row told them the new output can be secured by the curve it is meant to replace.
+
+**How it was found, and what no check could see:** it surfaced while a carousel was being built from the row, when the figures were recomputed from the data instead of copied from the page.
+
+Nothing in `build.py --check` compares a row's summary against its own details, and no test reads the two together, so a row that contradicts itself passes every check the project has. Both statements reached the built page, about 17,000 characters apart, with the summary as the row's opening line — so a reader met the unsupported claim first and the correction only after scrolling the whole row.
+
+**The propagation is the reason for the second rule.** The summary was copied into the brief for a draft written from this row, and from there into the draft, where it was caught only because the writer checked the claim at its source and refused it.
+
+A reader of that draft also reported stopping longest on the sentence that carried it. A claim that contradicts the row it came from reads as confused prose, so the symptom appears as a writing problem and the cause sits in the data.
+
+**Alternatives considered:** correcting the summary and holding it for `0.3.0`, rejected by the maintainer because a self-contradicting row would stay published meanwhile; re-reading the Waystone thread before changing anything, rejected because the row's own details and both diagram fields already agree against the summary, and the correction does not depend on which wording the thread uses; and treating it as an ordinary wording fix with no entry, rejected because it changes what the row claims.
+
+**Status:** the source has not been re-read. The finding is that the row disagrees with itself and that three of its four passages agree; confirming the design against the Waystone thread is queued for `0.3.0`.
+
+**Decided by:** the maintainer, in interview mode, choosing the patch release and asking that the propagation be recorded.
 
 ## Workflow and commits
 
