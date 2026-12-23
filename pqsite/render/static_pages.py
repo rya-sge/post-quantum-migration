@@ -45,9 +45,16 @@ OTHER_TRACKERS = (
     (
         "https://pqtracker.xyz/",
         "PQ Tracker",
-        "post-quantum upgrade progress on 73 blockchains, with eight layers per chain \u2014 accounts, consensus, "
-        "old keys, apps, data, proofs, bridges and network \u2014 graded on nine levels, plus a next milestone "
+        "post-quantum upgrade progress across blockchains, with eight layers per chain \u2014 accounts, consensus, "
+        "old keys, apps, data, proofs, bridges and network \u2014 each graded, plus a next milestone "
         "and the value each chain secures.",
+    ),
+    (
+        "https://qrindex.org/",
+        "Blockchain Quantum Readiness Index",
+        "a static index of blockchain quantum-readiness reports generated through a repeatable multi-model "
+        "evaluation pipeline, scoring 126 projects from 0 to 100 over five readiness stages; the site says it "
+        "is still being reviewed and refined, and that its reports may include incomplete or incorrect coverage.",
     ),
 )
 # The licences of the repository (pq-readability-nav#D2); the page names them, never links the repository (log D42).

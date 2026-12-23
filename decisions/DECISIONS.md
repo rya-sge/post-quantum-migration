@@ -118,6 +118,7 @@ Each entry says who decided:
   - [D54 — Schemes and parameters follow each row's sources (2026-12-11)](#d54--schemes-and-parameters-follow-each-rows-sources-2026-12-11)
   - [D57 — Other trackers listed, not used as sources (2026-12-11)](#d57--other-trackers-listed-not-used-as-sources-2026-12-11)
   - [D187 — Alchemy's post-quantum readiness page joins the other trackers (2026-12-15)](#d187--alchemys-post-quantum-readiness-page-joins-the-other-trackers-2026-12-15)
+  - [D353 — A fifth tracker joins the list, and no entry carries a third party's count (2026-12-23)](#d353--a-fifth-tracker-joins-the-list-and-no-entry-carries-a-third-partys-count-2026-12-23)
   - [D59 — The current classical scheme is cited (2026-12-11)](#d59--the-current-classical-scheme-is-cited-2026-12-11)
   - [D63 — Rows from the project's own sources, not aggregators (2026-12-12)](#d63--rows-from-the-projects-own-sources-not-aggregators-2026-12-12)
   - [D120 — Code references point to a commit, with lines (2026-12-13)](#d120--code-references-point-to-a-commit-with-lines-2026-12-13)
@@ -2008,6 +2009,16 @@ the field two things at once — the same objection D282 raised against giving o
   - As for the others (D57), it is not a source: no row or status cites it, and the test that keeps tracker hosts out of the references covers it.
 - **Decided by:** the maintainer ("Add also https://www.alchemy.com/quantum-readiness in the list of other tracking website").
 - **Why:** not recorded beyond D57's reason, readers seeing other trackers.
+
+### D353 — A fifth tracker joins the list, and no entry carries a third party's count (2026-12-23)
+
+- **Decision:** the About page's "Other trackers" list adds the Blockchain Quantum Readiness Index (qrindex.org), with one line drawn from the site's own description. In the same change, the PQ Tracker entry's chain count is **removed** rather than updated, and no tracker entry carries a count of someone else's coverage.
+- **Why the count goes rather than changes:** the entry said "73 blockchains"; PQ Tracker's own site now says 84, having gained 11 in about a fortnight. Replacing the figure would fix the page today and break it again within weeks, which is how it broke this time. The other three entries carry no figures at all, so dropping it also makes the list consistent.
+- **A second unverified figure went with it.** The entry also claimed PQ Tracker grades on "nine levels", which is a claim about another site's scale and was never checked, unlike "eight layers per chain", which was. Removing one unsourced figure while leaving its neighbour would have been arbitrary. The entry now says the layers are "each graded" without asserting how many bands. The nine levels named elsewhere on the page are this site's own scale and are unaffected.
+- **The qrindex entry carries the site's own caveats**, because they are unusually strong for a tracker: it says it is still being reviewed and refined, that its reports may include incomplete or incorrect coverage, its methodology is marked a draft, and its reports are described as AI-assisted. Its line names the multi-model evaluation pipeline, the 126 projects and the five readiness stages, and then those caveats.
+- **No operator is named anywhere on qrindex.org**, which is recorded here because it is the kind of thing a later reader would want to know and will not find on the site. As for every entry since [D57](#d57--other-trackers-listed-not-used-as-sources-2026-12-11), it is not a source: no row or status cites it, and the test that keeps tracker hosts out of the references covers it.
+- **Alternatives considered:** updating the count to 84, rejected for the staleness reason above; dating the count ("84 as of 23 Dec 2026"), rejected because it adds maintenance to a figure that serves the reader no better than its absence.
+- **Decided by:** the maintainer, on 2026-12-23 ("Add also https://qrindex.org/ in the list of alternative quantum readiness website"), and for the count, choosing to drop it over updating or dating it. The stale figure was found by the seat reviewing an external improvement document, which had flagged it correctly.
 
 ### D59 — The current classical scheme is cited (2026-12-11)
 
