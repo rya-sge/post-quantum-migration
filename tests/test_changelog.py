@@ -86,9 +86,13 @@ class ChangelogPageTest(unittest.TestCase):
         self.assertTrue(headings, "no release heading on the page")
         words = [TAG.sub("", inner) for _, inner in headings]
         # Newest first: the unreleased entries sit above the numbered releases, and the section only shows while
-        # it holds entries. So the first heading is "Since the last version" whenever `## Unreleased` has any.
-        if len(words) > 1:
+        # it holds entries. So "Since the last version" is the first heading whenever `## Unreleased` has any, and
+        # when a release has just closed and the section is empty again, the newest release takes that place.
+        # Keyed on the heading itself, not on the count: with two numbered releases above an empty section there
+        # are two headings and no unreleased one, which is what closing 0.2.0 on 2026-12-23 first produced.
+        if "Since the last version" in words:
             self.assertEqual(words[0], "Since the last version", words)
+            self.assertEqual(words.count("Since the last version"), 1, words)
         self.assertTrue(any("0.1.0" in heading for heading in words), words)
         for iso, shown in TIME_TAG.findall(self.html):
             self.assertRegex(iso, r"^\d{4}-\d{2}-\d{2}$")
