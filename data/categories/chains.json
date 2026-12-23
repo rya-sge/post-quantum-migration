@@ -4557,7 +4557,7 @@
       "name": "Litecoin",
       "url": "https://litecoin.org",
       "channels": {
-        "x_none": "2026-12-18"
+        "x": "@litecoin"
       },
       "layers": {
         "accounts": {
