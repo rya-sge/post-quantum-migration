@@ -7,7 +7,7 @@ Everything above that - what earns an entry, the versioning rule, the change typ
 maintains the file; the page states in its own words what a reader needs.
 
 Only a small, fixed slice of Markdown is accepted, and anything else is an error naming the line: a release
-heading `## [0.1.0] - 2026-12-22`, a change-type heading `### Added`, one-line paragraphs, and bullets one level
+heading `## [v0.1.0] - 2026-12-22`, a change-type heading `### Added`, one-line paragraphs, and bullets one level
 deep. Links are refused in a release body, so no half-rendered `[text](url)` can reach a page. A ValueError here
 fails the build; `tests/test_changelog.py` parses the repository's own file, so the suite catches a malformed
 entry before a build ever runs.
@@ -33,7 +33,9 @@ UNRELEASED_ID = "since-the-last-version"
 UNRELEASED_NOTE = (
     "These changes are already on the site. They are numbered at the next version."
 )
-RELEASE_HEADING = re.compile(r"^## \[(?P<version>\d+\.\d+\.\d+)\] - (?P<date>\d{4}-\d{2}-\d{2})$")
+# `v` before the number, in the file and on the page (D379). The group keeps the bare semver, because that is what
+# the Versioning rules reason about and what the anchor has always been built from; the `v` is how it is shown.
+RELEASE_HEADING = re.compile(r"^## \[v(?P<version>\d+\.\d+\.\d+)\] - (?P<date>\d{4}-\d{2}-\d{2})$")
 TYPE_HEADING = re.compile(r"^### (?P<heading>[A-Z][A-Za-z ]*)$")
 BULLET = re.compile(r"^(?P<indent> *)- (?P<text>\S.*)$")
 BULLET_INDENT = 2  # a sub-bullet is indented by exactly this much, and nothing is nested deeper
@@ -94,11 +96,11 @@ def read_releases(path: Path | None = None) -> list[Release]:
         release_heading = RELEASE_HEADING.match(line)
         if release_heading:
             version, date = release_heading.group("version"), release_heading.group("date")
-            releases.append(Release(version, date, f"v{version.replace('.', '-')}", version))
+            releases.append(Release(version, date, f"v{version.replace('.', '-')}", f"v{version}"))
             blocks = []
             continue
         if line.startswith("## "):
-            raise ChangelogError(f"{where}: not a release heading '## [x.y.z] - YYYY-MM-DD': {line!r}")
+            raise ChangelogError(f"{where}: not a release heading '## [vx.y.z] - YYYY-MM-DD': {line!r}")
         type_heading = TYPE_HEADING.match(line)
         if type_heading:
             blocks = []

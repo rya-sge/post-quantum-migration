@@ -510,15 +510,26 @@ def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | N
 
 
 def _name_cell(entry: dict, site: Site, ctx: PageContext, filter_text: str = "", show_details: bool = True) -> str:
-    """The row heading: name, kind, details link; it also carries the words the "Filter rows" box matches (#D43).
+    """The row heading: the name, which opens the row's details, then its kind; it also carries the words the
+    "Filter rows" box matches (#D43).
 
-    The details link is left out when the row has no details section to lead to (#D286)."""
+    **The name is the details link** (#D378): clicking a row's name moves to its section on the same page, where the
+    project's own website is cited beside its other channels. It used to leave the site for that website, which took
+    a reader off the tracker at the one click they make most. The link keeps the `to-details` class it had when it
+    was a separate word, because the class is what names what the link does, and the word itself is gone: a second
+    link to the same anchor would have been another tab stop on every one of 338 rows.
+
+    A row with no details section to lead to gets its name as plain text (#D286), which is why the predicate still
+    decides this cell."""
     name_text = entry.get("name", entry.get("id", ""))
-    name = external_link(entry.get("url", ""), esc(name_text))
+    if show_details:
+        name = (f'<a class="to-details" href="#e-{esc(entry.get("id", ""))}">{esc(name_text)}'
+                f'<span class="visually-hidden">: details</span></a>')
+    else:
+        name = esc(name_text)
     kind = f'<br><span class="kind-of">{esc(entry["kind"])}</span>' if entry.get("kind") else ""
-    details = f' <a class="to-details" href="#e-{esc(entry.get("id", ""))}">details</a>' if show_details else ""
     words = f' data-filter-text="{esc(filter_text)}"' if filter_text else ""
-    return f'<th scope="row" data-sort="{esc(name_text.casefold())}"{words}>{name}{kind}{details}{_row_see_also(entry, site, ctx)}</th>'
+    return f'<th scope="row" data-sort="{esc(name_text.casefold())}"{words}>{name}{kind}{_row_see_also(entry, site, ctx)}</th>'
 
 
 def _row_link(category_id: str, row_id: str, site: Site, ctx: PageContext) -> str:
@@ -788,8 +799,14 @@ def has_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | N
     """Whether the row's details section would carry anything a reader clicked "details" for (#D286).
 
     Content is a layer's full text, an "Old keys" answer, an upgrade path, a "Ready for users" checklist, a detail,
-    a node-upgrades link, a figure, or the row's channels. The heading, the as-of line and the back-link are not: a
-    row with nothing else gets neither the section nor the link, so no "details" link is a dead end.
+    a node-upgrades link, a figure, or the row's channels — which now include the project's own website (#D378).
+    The heading, the as-of line and the back-link are not: a row with nothing else gets neither the section nor the
+    link, so no "details" link is a dead end.
+
+    **A website counts for the reason D286 gave for counting a channel:** it appears nowhere else on the site now
+    that the row's name leads to the section instead of leading off it, so a reader who clicks the name and gets
+    the project's own address has been told something. The five rows D286 left without a section regain one for
+    exactly that.
 
     **This reads the data and renders nothing, on purpose.** Rendering a cell is not free of side effects: a
     reference marker takes the next number on the page from `ctx.cite`, and a term's popover takes the next id, both
@@ -808,6 +825,7 @@ def has_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | N
         or entry.get("ready")
         or entry.get("details")
         or upgrade_count
+        or entry.get("url")
         or channels.get("x")
         or channels.get("blog")
         or figures
@@ -836,9 +854,15 @@ def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] 
 
 
 def _channels(entry: dict) -> str:
-    """The row's own X account and blog, as text links (N5 "verified only, per row"; #D46: no logos)."""
+    """The row's own website, X account and blog, as text links (N5 "verified only, per row"; #D46: no logos).
+
+    The website is the row's `url`, and it is cited here rather than on the row's name (#D378). It is not a
+    reference and carries no dates: like the X account and the blog, it supports no statement the row makes — it
+    says where the project is, and the sources that carry the claims are the numbered markers in the cells."""
     channels = entry.get("channels") or {}
     links = []
+    if entry.get("url"):
+        links.append(external_link(entry["url"], "Website"))
     if channels.get("x"):
         handle = channels["x"]
         links.append("X " + external_link(X_PROFILE + handle.removeprefix("@"), esc(handle)))
