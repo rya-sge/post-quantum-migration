@@ -17,8 +17,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from ..sitedata import (
-    CATEGORY_SECTIONS, CATEGORY_TITLES, FIG_MARKER, LEGEND, LEVEL_BANDS, MENU_PAGES_IN_SECTIONS, REF_MARKER, STD_MARKER,
-    TERM_MARKER, Site, asks_for_title, plain_join, section_of,
+    CATEGORY_SECTIONS, CATEGORY_TITLES, CHAIN_PAGES, FIG_MARKER, LEGEND, LEVEL_BANDS, MENU_PAGES_IN_SECTIONS,
+    REF_MARKER, STD_MARKER, TERM_MARKER, Site, asks_for_title, plain_join, section_of,
 )
 from .level_textures import texture_key_defs, texture_key_swatch
 
@@ -404,7 +404,9 @@ PAGES_WITH_CONTENTS = frozenset({
     # D258: nine sections, and a reader who came for the address table should not scroll the rules and the figures
     # to reach it.
     "bitcoin-exposure.html",
-})
+# D381: a dedicated chain page gathers everything the site holds about one chain, so it is long by design and a
+# reader who came for the upgrade path should not scroll the schemes to find it.
+}) | frozenset(CHAIN_PAGES.values())
 LEAST_SECTIONS_FOR_CONTENTS = 3  # two headings are not a contents list
 # A heading, with the `<section id>` wrapping it when it has one: that id is the anchor the reader already has.
 CONTENTS_HEADING = re.compile(

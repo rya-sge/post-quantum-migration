@@ -10,8 +10,8 @@ from typing import Callable
 
 from ..sitedata import Site
 from . import (
-    algorithms, bitcoin_exposure, category, changelog, gaps, guidance, home, learn, node_upgrades, quantum,
-    references, search, static_pages, terms, timeline,
+    algorithms, bitcoin_exposure, category, chain_pages, changelog, gaps, guidance, home, learn, node_upgrades,
+    quantum, references, search, static_pages, terms, timeline,
 )
 
 PAGES: dict[str, Callable[[Site], dict[str, str]]] = {
@@ -23,6 +23,7 @@ PAGES: dict[str, Callable[[Site], dict[str, str]]] = {
     "quantum": quantum.render,  # pq-roadmap-site-v3#D34
     "node-upgrades": node_upgrades.render,  # pq-plan73#D12
     "bitcoin-exposure": bitcoin_exposure.render,  # D258
+    "chain-pages": chain_pages.render,  # D381: one dedicated page per chain of CHAIN_PAGES
     "algorithms": algorithms.render,
     "terms": terms.render,
     "gaps": gaps.render,

@@ -5832,5 +5832,68 @@
     "url": "https://github.com/ethereum/ERCs/pull/2413",
     "kind": "official",
     "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1186",
+    "title": "Hashstone: Hashcover + P-521",
+    "publisher": "Delving Bitcoin (James O'Beirne, for the Hashstone authors)",
+    "date": "2026-12-19",
+    "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1187",
+    "title": "Tapscript leaf version 0xc2: SHRINCS and P-521 keys (bitcoin-hashstone/bips pull request 4, open, opened 22 Dec 2026; the proposal's own repository, not bitcoin/bips)",
+    "publisher": "bitcoin-hashstone/bips (GitHub)",
+    "date": "2026-12-22",
+    "url": "https://github.com/bitcoin-hashstone/bips/pull/4",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1188",
+    "title": "CHECKSIG Multiplexer - Multiple signature schemes via a public key flag byte (leaf-version-0xc2.mediawiki, status Draft, version 0.0.1, BIP number \"?\"). The author line at this commit reads conduition, Ethan Heilman, Mikhail Kudinov and notmike, none of them among the ten authors of the Waystone design; the Waystone post of 17 Dec 2026 links this draft, pinned to commit 81bcdb2, for its flag byte. It specifies the mechanism and no flag value for any post-quantum scheme: \"No signature scheme flags are defined in this BIP\", and at this commit all 256 values are reserved, the only assignment anywhere in the repository being flag byte 0x02 for BIP-340 Schnorr. Not submitted to bitcoin/bips: the repository holds only this draft, the companion flag-byte draft and a README, with no reference code, and the companion draft gives its integration test vectors as \"[TBD] pending parent BIP finalization\". Pinned to commit ae38afd, the head of the default branch",
+    "publisher": "pqc-workgroup/CHECKSIGMUX (GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/pqc-workgroup/CHECKSIGMUX/blob/ae38afd09410/leaf-version-0xc2.mediawiki",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1189",
+    "title": "Pull requests on the Hashstone authors' own fork of Bitcoin Core, both opened 22 Dec 2026 by jamesob and both open: #6 \"(1/n) crypto: SHRINCS and P-521 verification\" (12 commits, 347 changed files, about 184,000 added lines, most of them a vendored secp521r1 subtree) and #7 \"(2/n) hashstone: P2MR and tapleaf 0xc2 with SHRINCS and P-521\" (13 commits, 50 changed files, about 3,250 added lines), which is based on #6's branch rather than on master. Neither has been proposed to bitcoin/bitcoin",
+    "publisher": "bitcoin-hashstone/bitcoin (GitHub)",
+    "date": "2026-12-22",
+    "url": "https://github.com/bitcoin-hashstone/bitcoin/pulls",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1190",
+    "title": "waystone-regtest-replay, a reader's repository posted to the Waystone thread on 18 Dec 2026, described by its own author as \"Synthetic Waystone P2MR wallet recovery replay. Regtest only; not a wallet release\". It is not the work of the Waystone authors, and it signs nothing: its author says \"the replay verifies the saved PSBTs and block proofs without signing or mining\"",
+    "publisher": "bruce-104 (GitHub)",
+    "date": "2026-12-18",
+    "url": "https://github.com/bruce-104/waystone-regtest-replay",
+    "kind": "third-party",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1191",
+    "title": "Stonehedge: secp256k1 on Waystone with spend-time-optional Tripwire. A draft that adds a standalone secp256k1 key type to Waystone: a spend is either an ordinary secp256k1 signature by the outer key, or an inner override key revealing the relation K_0 = K_1 + G*SHA256(K_1) followed by a signature by that inner key. The first variant is valid only before the tripwire triggers, the second is always valid by the consensus rules but nonstandard until it does. The author calls it \"a quick draft of a proposal\" for comments, is none of the ten Waystone authors, and writes of \"the Hashstone and Waystone camps\" from outside both. Sixteen posts to 22 Dec 2026, with substantial objections to any consensus tripwire. No BIP, no repository and no reference code",
+    "publisher": "shafemtol (Delving Bitcoin)",
+    "date": "2026-12-20",
+    "url": "https://delvingbitcoin.org/t/stonehedge-secp256k1-on-waystone-with-spend-time-optional-tripwire/3838",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1192",
+    "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone? Hashstone with a per-leaf opt-in tripwire, so that a trigger for a curve disables only the leaves that opted in. The author states its status himself - \"This is a rough sketch, not a spec\" - and credits the parts to other posters rather than claiming them. Three posts to 23 Dec 2026. No BIP, no repository and no reference code: the author spent 80 transactions through every combination of five leaf kinds on the Hashstone signet, and says of the rule itself that \"SHRINCSnet has no such rule\", so \"nothing here shows a leaf being closed\"",
+    "publisher": "Miguel Medeiros (Delving Bitcoin)",
+    "date": "2026-12-22",
+    "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
+    "kind": "official",
+    "accessed": "2026-12-24"
   }
 ]

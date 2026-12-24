@@ -22,7 +22,7 @@ from unittest import mock
 from pqsite import sitedata
 from pqsite.render import PAGES
 from pqsite.render.base import STATUS_NAV
-from pqsite.sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND, MENU_PAGES_IN_SECTIONS
+from pqsite.sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, CHAIN_PAGES, LEGEND, MENU_PAGES_IN_SECTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 # Fixed by the plan (§3 Navigation, pq-readability-nav#D6): the sections holding the categories. The sixth section,
@@ -34,7 +34,12 @@ NOT_RECORDED_WORD = "not recorded"
 # Pages the header lists in a section beside its categories, each after the category it follows (pq-plan73#D48):
 # today Node upgrades, third in Networks (the person, 2026-12-16: Blockchains, Bitcoin layers, Node upgrades). Such
 # a page carries the same breadcrumb as a category page and never the "In this section" line.
-MENU_PAGE_PATHS = frozenset(menu_page.page_path for menu_page in MENU_PAGES_IN_SECTIONS)
+#
+# The dedicated chain pages carry the same breadcrumb for the same reason (D381, D383): each one sits in the
+# Networks section, under the Blockchains row it is built from, and a reader who followed the link from that row
+# needs the trail back. They are not in the menu — ten chain links would double the Networks column — so they are
+# named here beside the menu pages rather than read from `MENU_PAGES_IN_SECTIONS`.
+MENU_PAGE_PATHS = frozenset(menu_page.page_path for menu_page in MENU_PAGES_IN_SECTIONS) | frozenset(CHAIN_PAGES.values())
 
 LINK = re.compile(r'<a href="([^"]+)"([^>]*)>(.*?)</a>', re.S)
 BREADCRUMB = re.compile(r'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>(.*?)</ol></nav>', re.S)

@@ -6,8 +6,8 @@ import calendar
 import unicodedata
 
 from ..sitedata import (
-    TABLE_FILTERS, CATEGORY_TITLES, EXTRA_COLUMNS, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER, TESTING_WHERE, USE_PURPOSES,
-    USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site, diagram_placements,
+    TABLE_FILTERS, CATEGORY_TITLES, CHAIN_PAGES, EXTRA_COLUMNS, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER,
+    TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site, diagram_placements,
 )
 from . import charts
 from .base import (
@@ -144,6 +144,12 @@ def _ordered_entries(entries: list[dict], market_rank: MarketRank | None) -> lis
 
 def _layer_label(layer: str) -> str:
     return LAYER_LABELS.get(layer, layer.replace("-", " ").capitalize())
+
+
+# The names the dedicated chain pages render a row's blocks by (D381). They are this module's own functions under
+# public names, not copies: a page that described one upgrade path, one "Old keys" answer or one layer label
+# differently from the table it came from would be the drift those pages exist to avoid.
+layer_label = _layer_label
 
 
 def _sortable_heading(label: str) -> str:
@@ -289,9 +295,11 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     # Only a chains row links its node and client releases (pq-plan73#D48), and that line can be the only thing in a
     # row's details, so the details link has to know about it too (#D286).
     upgrade_counts = site.node_upgrade_counts() if category_id == RANK_CHAINS else {}
+    # The chains whose row leads to a page of its own (D381), which is one more thing a row's details can hold.
+    with_a_page = set(CHAIN_PAGES) if category_id == RANK_CHAINS else set()
     rows = "\n".join(
         _status_row(entry, layers, show_today, market_rank, site, ctx, show_stage, groups[entry.get("id", "")],
-                    shown_columns, upgrade_counts, today_heading)
+                    shown_columns, upgrade_counts, today_heading, entry.get("id", "") in with_a_page)
         for entry in entries
     )
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
@@ -434,6 +442,7 @@ def _status_row(
     entry: dict, layers: list[str], show_today: bool, market_rank: MarketRank | None, site: Site, ctx: PageContext,
     show_stage: bool = False, groups: list[str] | None = None, shown_columns: list[str] | None = None,
     upgrade_counts: dict[str, int] | None = None, today_heading: str = TODAY_HEADING_DEFAULT,
+    chain_page: bool = False,
 ) -> str:
     shown_columns = shown_columns or []
     cells = []
@@ -445,7 +454,8 @@ def _status_row(
     cells.append(_name_cell(entry, site, ctx,
                             filter_text=_row_filter_text(entry, layers, market_rank, site, shown_columns),
                             show_details=has_details(entry, site, ctx, layers,
-                                                     (upgrade_counts or {}).get(entry.get("id", ""), 0))))
+                                                     (upgrade_counts or {}).get(entry.get("id", ""), 0),
+                                                     chain_page=chain_page)))
     cells += _extra_cells(COLUMNS_AFTER_NAME, shown_columns, entry, site, ctx)
     entry_id = entry.get("id", "")
     cells += [
@@ -702,10 +712,14 @@ def _upgrade_path(entry: dict, site: Site, ctx: PageContext) -> str:
         items.append(f'<li>{status_badge(step.get("level", ""))} <span class="when">{esc(_path_date(step.get("date", "")))}</span>: '
                      f'{text_with_refs(step, site, ctx)}{layer_name}</li>')
     old_keys = entry.get("old_keys") or {}
+    # Also rendered by the dedicated chain pages, under the public name `upgrade_path_item` below (D381).
     return (f'<li class="upgrade-path" id="e-{esc(entry_id)}-path"><strong>Upgrade path</strong> '
             f'(as published by {esc(entry.get("name", entry_id))}{published}):'
             f'<ol>{"".join(items)}</ol>'
             f'<p>Keys that never move: {text_with_refs(old_keys, site, ctx)}</p></li>')
+
+
+upgrade_path_item = _upgrade_path  # read by render/chain_pages.py (D381)
 
 
 def _see_also(see_also: dict | None, site: Site, ctx: PageContext) -> str:
@@ -728,7 +742,8 @@ def _details(category_id: str, category: dict, site: Site, ctx: PageContext) -> 
     # A row with nothing to show renders no section at all (#D286), so the empty strings are dropped here.
     sections = [
         section for entry in category.get("entries", [])
-        if (section := _entry_details(entry, site, ctx, layers, _node_upgrades_line(entry, upgrade_counts, ctx)))
+        if (section := _entry_details(entry, site, ctx, layers, _node_upgrades_line(entry, upgrade_counts, ctx),
+                                     _chain_page_line(entry, category_id, ctx)))
     ]
     return "<h2>Details</h2>\n" + "\n".join(sections) if sections else ""
 
@@ -759,6 +774,21 @@ def _node_upgrades_line(entry: dict, upgrade_counts: dict[str, int], ctx: PageCo
     return f'<li><a href="{href}">Node upgrades: {count}</a></li>'
 
 
+def _chain_page_line(entry: dict, category_id: str, ctx: PageContext) -> str:
+    """The first item of a row's details where that chain has a page of its own (D381): the link the maintainer asked
+    for, "a link toward this page in the corresponding details of the blockchain".
+
+    First in the list, because it is the one item that leads somewhere the details cannot take a reader, and a reader
+    who clicked the row's name is looking for more than the table held. It is not a reference and carries no dates:
+    the page it leads to is built from this very row, so it supports no claim this row does not already cite."""
+    page_path = CHAIN_PAGES.get(entry.get("id", "")) if category_id == RANK_CHAINS else None
+    if not page_path:
+        return ""
+    name = esc(entry.get("name", entry.get("id", "")))
+    return (f'<li class="chain-page-link"><a href="{esc(ctx.link(page_path))}">{name} in detail: the proposals, the '
+            f"schemes and the figures on one page</a></li>")
+
+
 def _old_keys_line(entry: dict, site: Site, ctx: PageContext) -> str:
     """"Old keys" in a row's details: what the migration the chain offers does to an account's classical key, as the
     label and then the project's own answer. The question is PQ Tracker's, credited on the About page; it is a line in
@@ -776,13 +806,17 @@ def _old_keys_line(entry: dict, site: Site, ctx: PageContext) -> str:
             f'{text_with_refs(cell, site, ctx)}</li>')
 
 
+old_keys_item = _old_keys_line  # read by render/chain_pages.py (D381)
+
+
 def _details_items(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None,
-                   node_upgrades_line: str = "") -> str:
-    """The list items of a row's details, in the order the section shows them: first the full text of each layer the
-    table shows as a short line (#D2), in the page's layer order (the row's own when not given), then its "Old keys"
-    answer where it has one, then its upgrade path (pq-provider-split-paths#D15), then its "Ready for users"
-    checklist (pq-readability-nav#D17), then the details, then `node_upgrades_line` where the row has node or client
-    releases (pq-plan73#D48)."""
+                   node_upgrades_line: str = "", chain_page_line: str = "") -> str:
+    """The list items of a row's details, in the order the section shows them: first `chain_page_line`, the link to
+    this chain's own page where it has one (D381), then the full text of each layer the table shows as a short line
+    (#D2), in the page's layer order (the row's own when not given), then its "Old keys" answer where it has one,
+    then its upgrade path (pq-provider-split-paths#D15), then its "Ready for users" checklist
+    (pq-readability-nav#D17), then the details, then `node_upgrades_line` where the row has node or client releases
+    (pq-plan73#D48)."""
     entry_id = entry.get("id", "")
     cells = entry.get("layers") or {}
     layers = list(cells) if layers is None else layers
@@ -790,16 +824,17 @@ def _details_items(entry: dict, site: Site, ctx: PageContext, layers: list[str] 
         f'<li id="e-{esc(entry_id)}-{esc(layer)}"><strong>{esc(_layer_label(layer))}:</strong> {text_with_refs(cells[layer], site, ctx)}</li>'
         for layer in layers if (cells.get(layer) or {}).get("short")
     )
-    return full_texts + _old_keys_line(entry, site, ctx) + _upgrade_path(entry, site, ctx) + ready_block(entry, site, ctx) + "".join(
+    return chain_page_line + full_texts + _old_keys_line(entry, site, ctx) + _upgrade_path(entry, site, ctx) + ready_block(entry, site, ctx) + "".join(
         f"<li>{text_with_refs(detail, site, ctx)}</li>" for detail in entry.get("details", [])) + node_upgrades_line
 
 
 def has_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None,
-                upgrade_count: int = 0) -> bool:
+                upgrade_count: int = 0, chain_page: bool = False) -> bool:
     """Whether the row's details section would carry anything a reader clicked "details" for (#D286).
 
     Content is a layer's full text, an "Old keys" answer, an upgrade path, a "Ready for users" checklist, a detail,
-    a node-upgrades link, a figure, or the row's channels — which now include the project's own website (#D378).
+    a node-upgrades link, a link to the chain's own page (D381), a figure, or the row's channels — which now include
+    the project's own website (#D378).
     The heading, the as-of line and the back-link are not: a row with nothing else gets neither the section nor the
     link, so no "details" link is a dead end.
 
@@ -825,6 +860,7 @@ def has_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | N
         or entry.get("ready")
         or entry.get("details")
         or upgrade_count
+        or chain_page
         or entry.get("url")
         or channels.get("x")
         or channels.get("blog")
@@ -833,12 +869,12 @@ def has_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | N
 
 
 def _entry_details(entry: dict, site: Site, ctx: PageContext, layers: list[str] | None = None,
-                   node_upgrades_line: str = "") -> str:
+                   node_upgrades_line: str = "", chain_page_line: str = "") -> str:
     """The row's details: the items `_details_items` lists, then its figures, then a link back to the row (#D10),
     under the row's name, its as-of line and its channels. A row whose section would carry nothing but that heading,
     that as-of line and that back-link gets no section at all (#D286); `has_details` is the same test."""
     entry_id = entry.get("id", "")
-    items = _details_items(entry, site, ctx, layers, node_upgrades_line)
+    items = _details_items(entry, site, ctx, layers, node_upgrades_line, chain_page_line)
     channels = _channels(entry)
     figures = figures_at(ctx.path, f"entry:{entry_id}", site, ctx)
     if not (items or channels or figures):

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from pqsite import sitedata
 from pqsite.checks import svg_problems
-from pqsite.render import algorithms, category, learn
+from pqsite.render import algorithms, category, chain_pages, learn
 
 ROOT = Path(__file__).resolve().parents[1]
 SVG_DIR = ROOT / "static" / "diagrams"
@@ -75,7 +75,9 @@ class DiagramPagesTest(unittest.TestCase):
     def setUpClass(cls):
         cls.site = load_site()
         cls.pages = {}
-        for render_group in (algorithms.render, category.render, learn.render):
+        # The dedicated chain pages take the `intro` slot as a category page does (D381), so a diagram
+        # may be placed on one and this test has to be able to find it.
+        for render_group in (algorithms.render, category.render, chain_pages.render, learn.render):
             cls.pages.update(render_group(cls.site))
 
     def test_twelve_diagrams(self):

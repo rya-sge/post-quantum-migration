@@ -92,6 +92,94 @@ MENU_PAGES_IN_SECTIONS: tuple[MenuPageInSection, ...] = (
 )
 
 
+# --- the dedicated chain pages (D381) --------------------------------------------------------
+#
+# A chain whose row has more material than a row can hold gets a page of its own: the Blockchains row keeps its
+# summary and gains one link, and the page carries the depth. The map is here and not in the data because the page
+# only exists where a renderer writes one, and a data file naming a page nobody builds would be a dead link.
+#
+# **The page states no fact of its own.** Every level, date, size, count and proposal statement on it is rendered
+# from the row in `data/categories/chains.json`, from `data/algorithms.json` and from `data/bitcoin-exposure.json`,
+# through the helpers the category and algorithm pages already use. What the page adds is its own prose and its own
+# order, and `data/chain-pages/<id>.json` holds nothing else (D382).
+CHAIN_PAGES: dict[str, str] = {
+    "bitcoin": "chains/bitcoin.html",
+}
+# The sections the renderer draws, in page order, with the heading each one carries. Every section's lead is written
+# in the chain's prose file, and a section the file does not cover is an error: the page is written on purpose.
+#
+# **One shape for a chain that has shipped and a chain that has not.** A section is drawn only where the row holds
+# what it draws (`chain_page_sections` below), so a chain running post-quantum signatures since its genesis has no
+# upgrade-path section rather than an empty one, and a chain with nothing shipped has no "Ready for users" section
+# rather than four empty criteria. The headings are therefore worded for both: "the signature schemes, and whether
+# they are standardised" is the same question whether a scheme is in use or proposed, and it is where a row that
+# grades `production` on a scheme nobody has standardised says so.
+CHAIN_PAGE_SECTIONS: tuple[tuple[str, str], ...] = (
+    ("standing", "Where this chain stands today"),
+    ("ready", "Ready for users"),
+    ("design", "The design, in one diagram"),
+    ("published", "What has been published"),
+    ("schemes", "The signature schemes, and whether they are standardised"),
+    ("path", "The published upgrade path"),
+    ("oldkeys", "What becomes of the classical keys"),
+    ("exposure", "Keys already readable on the chain"),
+    ("standards", "The documents this page names"),
+    ("elsewhere", "This chain elsewhere on the site"),
+)
+# A prose block of a chain page's file carries **no digit** outside a `[[std:…]]` marker (D382). A figure, a date, a
+# version, a byte size or a parameter set written here would be a copy of something the row already states, and a
+# copy is what goes stale while nobody re-reads the deep page. A standard marker is exempt because the number a
+# reader sees in it comes from `standards.json`, not from the author's keyboard.
+CHAIN_PAGE_DIGIT = re.compile(r"\d")
+# The one chain the exposed-keys dataset is about (D258), so the one chain page that draws its headline figures.
+EXPOSURE_CHAIN = "bitcoin"
+
+
+def chain_row(site: Site, chain_id: str) -> dict:
+    """A row of `categories/chains.json` by id, or {} when the category or the row is absent."""
+    rows = (site.categories.get("chains") or {}).get("entries", [])
+    return next((row for row in rows if isinstance(row, dict) and row.get("id") == chain_id), {})
+
+
+def chain_page_standards(site: Site, row: dict) -> list[str]:
+    """The standards the row's own texts name, in the order they first appear: the ids of every `[[std:…]]` marker
+    anywhere in the row that `standards.json` knows.
+
+    This is the whole of the page's standards section: it names no document the row does not already cite, and a
+    document the row stops naming leaves the page by itself.
+    """
+    named: list[str] = []
+    for kind, found in _walk(row):
+        for std_id in (STD_MARKER.findall(found) if kind != "ref" else []):
+            if std_id in site.standards and std_id not in named:
+                named.append(std_id)
+    return named
+
+
+def chain_page_sections(site: Site, chain_id: str) -> tuple[tuple[str, str], ...]:
+    """The sections this chain's page draws, decided by the data the chain has (D381).
+
+    One function for the renderer and the validator alike: the renderer draws exactly these, and the prose file must
+    hold a lead for exactly these. A section whose derived content the chain has not got is drawn on no page, so no
+    lead is written for it and none is asked for; a lead for a section the chain cannot fill is prose a reader never
+    sees, and is an error.
+    """
+    row = chain_row(site, chain_id)
+    has = {
+        "standing": bool(row.get("layers")),
+        "ready": bool(row.get("ready")),
+        "design": bool(diagram_placements(site, CHAIN_PAGES.get(chain_id, ""), "intro")),
+        "published": bool(row.get("details")),
+        "schemes": bool(row.get("schemes") or row.get("today")),
+        "path": bool(row.get("path")),
+        "oldkeys": bool((row.get("legacy_keys") or {}).get("text")),
+        "exposure": bool(chain_id == EXPOSURE_CHAIN and site.bitcoin_exposure),
+        "standards": bool(chain_page_standards(site, row)),
+        "elsewhere": bool(row),
+    }
+    return tuple((section_id, heading) for section_id, heading in CHAIN_PAGE_SECTIONS if has[section_id])
+
+
 def section_of(category: str) -> tuple[str, str]:
     """The (section id, section title) a category is listed under; KeyError for a category in no section."""
     for section_id, title, categories in CATEGORY_SECTIONS:
@@ -490,6 +578,8 @@ class Site:
     node_upgrades: dict[str, list] = field(default_factory=dict)
     # data/bitcoin-exposure.json, the Bitcoin exposed-keys page's own data (D258); {} when the file is absent
     bitcoin_exposure: dict = field(default_factory=dict)
+    # data/chain-pages/<id>.json by chains row id (D381): the dedicated pages' own prose, and nothing else
+    chain_pages: dict[str, dict] = field(default_factory=dict)
     load_problems: list[Problem] = field(default_factory=list, repr=False)
 
     def validate(self) -> list[Problem]:
@@ -508,6 +598,7 @@ class Site:
         problems += _check_quantum(self)
         problems += _check_node_upgrades(self)
         problems += _check_bitcoin_exposure(self)
+        problems += _check_chain_pages(self)
         problems += _check_bitcoin_price(self)
         problems += _check_market_rank_age(self)
         problems += _check_assumptions(self)
@@ -608,6 +699,7 @@ def load(data_dir: Path, content_dir: Path, rank_file: Path | None = None,
         node_upgrades=_load_node_upgrades(reader),
         bitcoin_exposure=reader.read("bitcoin-exposure.json", dict, missing_is=None) or {},
         bitcoin_price=bitcoin_price,
+        chain_pages=_load_chain_pages(reader),
     )
     site.load_problems = reader.problems + lesson_problems + rank_problems + price_problems
     return site
@@ -749,6 +841,26 @@ def _load_node_upgrades(reader: _JsonReader) -> dict[str, list]:
         if entries is not None:
             by_group[group] = entries
     return by_group
+
+
+def _load_chain_pages(reader: _JsonReader) -> dict[str, dict]:
+    """Each `data/chain-pages/<id>.json` of CHAIN_PAGES (D381); a file named for no such page is an error, because a
+    prose file nobody renders is prose nobody reads."""
+    folder = reader.data_dir / "chain-pages"
+    found = sorted(path.stem for path in folder.glob("*.json")) if folder.is_dir() else []
+    for stem in found:
+        if stem not in CHAIN_PAGES:
+            reader.problems.append(error(f"chain-pages/{stem}.json", f"no dedicated page for the chain {stem!r}; the "
+                                                                     f"pages are {', '.join(CHAIN_PAGES)}"))
+    by_chain = {}
+    for chain_id in CHAIN_PAGES:
+        # Silent when the file is absent, as the other page datasets are: a fixture data folder holds none of them
+        # and must still load without errors. The missing file is reported by `_check_chain_pages`, which can see
+        # whether the chain has a row at all and so whether the page will really be built.
+        content = reader.read(f"chain-pages/{chain_id}.json", dict, missing_is=None)
+        if content is not None:
+            by_chain[chain_id] = content
+    return by_chain
 
 
 def _by_id(items: list, relative: str, problems: list[Problem]) -> dict[str, dict]:
@@ -1542,6 +1654,10 @@ def _cited_places(site: Site) -> Iterator[tuple[str, object]]:
     for group in BITCOIN_EXPOSURE_CITING:
         for index, item in enumerate(site.bitcoin_exposure.get(group) or []):
             yield f"bitcoin-exposure.json#{group}[{index}]", item
+    # A dedicated chain page's prose cites no reference (D382, checked in `_check_chain_pages`), but it may name a
+    # standard and may mark a term, and both ids have to resolve like every other.
+    for chain_id, content in site.chain_pages.items():
+        yield f"chain-pages/{chain_id}.json", content
 
 
 def _walk(value: object) -> Iterator[tuple[str, object]]:
@@ -2146,6 +2262,81 @@ def _check_bitcoin_exposure(site: Site) -> list[Problem]:
     return problems
 
 
+def _check_chain_pages(site: Site) -> list[Problem]:
+    """`data/chain-pages/<id>.json`: a dedicated chain page's own prose, and the guard that keeps it prose (D381, D382).
+
+    Three ordinary checks: the id matches the file and names a row of `chains.json`, there is a title, and every
+    section of `CHAIN_PAGE_SECTIONS` has a prose lead.
+
+    One that is the point of the file. **A lead may not cite, and may not carry a digit outside a `[[std:…]]`
+    marker.** On this site every factual claim cites its source, so a block that cannot cite cannot carry one; and a
+    figure, date, version or parameter set typed here would be a second copy of something the row already states.
+    The deep page is the copy nobody re-reads, so the shape of the data refuses one rather than leaving it to a
+    reviewer to notice. Where such a claim is genuinely needed, it belongs in the row, which cites.
+    """
+    problems: list[Problem] = []
+    for chain_id in CHAIN_PAGES:
+        # A page whose chain has a row is really built, so its prose file has to be there; with no row the page
+        # renders a notice and says nothing, which is the state a fixture data folder is in.
+        if chain_id not in site.chain_pages and chain_row(site, chain_id):
+            problems.append(error(f"chain-pages/{chain_id}.json", "file missing; the page is built and in the "
+                                                                  "sitemap, and would carry no prose at all"))
+    for chain_id, content in site.chain_pages.items():
+        where = f"chain-pages/{chain_id}.json"
+        if content.get("id") != chain_id:
+            problems.append(error(where, f"id {content.get('id')!r} does not match the file name"))
+        rows = (site.categories.get("chains") or {}).get("entries", [])
+        if site.categories.get("chains") and not any(row.get("id") == chain_id for row in rows):
+            problems.append(error(where, f"{chain_id!r} is not a row of categories/chains.json"))
+        if not (isinstance(content.get("title"), str) and content["title"].strip()):
+            problems.append(error(where, "title missing; it is the page's <h1> and its tab title"))
+        problems += [error(where, f"key {key!r} is not id, title, lead or sections")
+                     for key in content if key not in ("id", "title", "lead", "sections")]
+        sections = content.get("sections")
+        if not isinstance(sections, dict):
+            problems.append(error(where, "sections is not an object of section id to prose"))
+            sections = {}
+        drawn = dict(chain_page_sections(site, chain_id))
+        for key in sections:
+            if key in drawn:
+                continue
+            if key in dict(CHAIN_PAGE_SECTIONS):
+                problems.append(error(where, f"a lead for the {key!r} section, which this chain's data does not fill, "
+                                             "so the page draws no such section and nobody reads this prose"))
+            else:
+                problems.append(error(where, f"section {key!r} is not one of "
+                                             f"{', '.join(name for name, _ in CHAIN_PAGE_SECTIONS)}"))
+        for section_id in drawn:
+            if section_id not in sections:
+                problems.append(error(where, f"no lead for the {section_id!r} section; every section the page draws "
+                                             "is introduced in its own words"))
+        for name, block in [("lead", content.get("lead"))] + sorted(sections.items()):
+            block_where = f"{where}#{name}"
+            if not is_prose(block):
+                problems.append(error(block_where, "not a prose field (a paragraph, or paragraphs and bullet lists)"))
+                continue
+            problems += _check_chain_page_prose(block, block_where)
+    return problems
+
+
+def _check_chain_page_prose(block: str | list, where: str) -> list[Problem]:
+    """One prose block of a chain page: no reference, and no digit outside a standard marker (D382)."""
+    joined = plain_join(block)
+    problems = []
+    cited = REF_MARKER.findall(joined)
+    if cited:
+        problems.append(error(where, f"cites {', '.join(sorted(set(cited)))}: a lead on a dedicated chain page frames "
+                                     "the blocks the page renders from the row and states no claim of its own, so it "
+                                     "has nothing to cite. Put the claim in the row, which cites"))
+    without_standards = STD_MARKER.sub("", joined)
+    if CHAIN_PAGE_DIGIT.search(without_standards):
+        digits = "".join(sorted(set(CHAIN_PAGE_DIGIT.findall(without_standards))))
+        problems.append(error(where, f"carries the digit(s) {digits}: a figure, date, version, byte size or parameter "
+                                     "set written into this file is a copy of something the row states, and the copy "
+                                     "is what goes stale. Let the rendered blocks carry the number"))
+    return problems
+
+
 def _check_bitcoin_exposure_rows(group: str, rows: list, fields: tuple[str, ...]) -> list[Problem]:
     """Every row of one group: its fields, and — where the row carries an address — that it names no owner."""
     problems = []
@@ -2459,7 +2650,9 @@ def _check_placement(diagram_id: str, place: dict, site: Site, lesson_markers: d
         algo_id = page.removeprefix("algorithms/").removesuffix(".html")
         ok = page.startswith("algorithms/") and algo_id in site.algorithms
     elif slot == "intro":
-        ok = page.removesuffix(".html") in site.categories
+        # A category page's intro, or a dedicated chain page's one diagram slot (D381): that page has one picture
+        # and it stands at the top, so it needs no slot name of its own.
+        ok = page.removesuffix(".html") in site.categories or page in CHAIN_PAGES.values()
     elif slot.startswith("entry:"):
         entries = (site.categories.get(page.removesuffix(".html")) or {}).get("entries", [])
         ok = any(entry.get("id") == slot.removeprefix("entry:") for entry in entries)

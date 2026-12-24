@@ -1,0 +1,45 @@
+{
+  "id": "bitcoin",
+  "title": "Bitcoin: the post-quantum work in detail",
+  "lead": [
+    "This page gathers everything the tracker holds about Bitcoin's post-quantum work in one place. The Blockchains table keeps the summary; the depth is here.",
+    "Nothing on this page is written on this page. Every level, date, size, count and quoted proposal below is rendered from Bitcoin's row on the Blockchains page and from the pages that row links, so a correction to the row corrects this page in the same build.",
+    "What the page adds is order: the graded cells in full, the design in one picture, the published record, the schemes and their standing as standards, the proposed steps, what becomes of the old keys, and the keys already readable on the chain."
+  ],
+  "sections": {
+    "standing": [
+      "The graded columns of the Blockchains table describe what a user's account can sign with, what the consensus rule relies on and, where a chain has published one, how its nodes protect the traffic between them.",
+      "Every cell this chain carries is below in full, with the level it holds and the sources behind it. The table shows a short line where a cell runs long; nothing is shortened here."
+    ],
+    "design": [
+      "The diagram below is drawn from the sources this row cites. Under it a text description says the same thing in words, for a reader who cannot see the image or who would rather read it."
+    ],
+    "published": [
+      "What follows is the record the tracker keeps for this chain, in the order the row records it: statements by its developers, the proposals themselves, and the arguments about them. Each item carries its own sources.",
+      "Read it as a record of what was said and when. It is not a ranking of what matters, and an item near the end is not thereby the most important."
+    ],
+    "schemes": [
+      "A level says how far a chain has carried its migration. It does not say whether the scheme behind that level has been standardised, and those are different questions: a scheme can be in daily use and standardised by nobody.",
+      "Each scheme the row names is below with its own standing, the sizes its sources publish, and the research published about its security."
+    ],
+    "path": [
+      "An upgrade path is the project's own ordered steps, as the project published them, and never this site's forecast.",
+      "Each step carries the level it would reach, the date the project gave it and the sources that describe it. A step the project left undated shows no date rather than a guess."
+    ],
+    "oldkeys": [
+      "A migration that offers a new key either says what becomes of the old one or declines to say.",
+      "The label below is unranked on purpose. It measures what stays exposed after migrating rather than progress towards post-quantum, and ranking it would make a reversible rotation look worse than a revocation."
+    ],
+    "exposure": [
+      "Which coins a quantum attacker could reach first is a question about which public keys are already written on the chain, and a page of this site answers it address by address.",
+      "Its headline figures are below, with the day the chain was read. That page publishes addresses and balances and names nobody."
+    ],
+    "standards": [
+      "The documents below are the ones this chain's row names in its own text. The list is built from those mentions, so it holds no document the row does not cite, and it loses one when the row stops naming it.",
+      "Where a document publishes a title of its own, that title is shown beside it."
+    ],
+    "elsewhere": [
+      "This chain appears on other pages of the tracker, each answering a narrower question. The counts beside the links are the counts those pages themselves show."
+    ]
+  }
+}

@@ -872,3 +872,14 @@ details.timeline-period > summary > h2, details.ref-section > summary > h2 { dis
 details.timeline-period > summary > .muted { font-size: 0.9rem; }
 .dates-to-watch { padding-left: 1.2rem; }
 .dates-to-watch li { margin: 0.4rem 0; }
+
+/* D381, D383: a dedicated chain page. Its sections carry the blocks the category page renders in a row's details,
+   so the markup is the same and only the spacing changes: the graded cells are a list, one item per layer, with
+   the layer's own heading inside the item, so no bullet is drawn beside a heading. */
+.chain-standing { padding-left: 0; list-style: none; }
+.chain-standing > li { margin: 1.5rem 0; }
+.chain-standing > li h3 { margin-bottom: 0.2rem; }
+.chain-standing > li > p { margin: 0.3rem 0; }
+.chain-details, .chain-ready { padding-left: 1.6rem; }
+.chain-details > li, .chain-ready > li { margin: 0.5rem 0; }
+.chain-page-link { font-weight: 600; }

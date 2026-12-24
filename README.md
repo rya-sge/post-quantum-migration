@@ -25,6 +25,7 @@ only, no other dependency) into `docs/`, which GitHub Pages serves.
 | Terms (the "?" help) | `data/terms.json` |
 | Lessons | `content/learn/<nn>-<slug>.html` |
 | Diagrams: caption, description, placements | `data/diagrams.json` (SVG in `static/diagrams/`, PlantUML source in `diagrams/`) |
+| A dedicated chain page's own prose | `data/chain-pages/<chain>.json` (see below) |
 
 The twenty-one categories are `bitcoin-layers`, `bridges`, `cdn`, `chains`,
 `custody`, `enclaves`, `exchanges`, `hardware-wallets`, `hsm-kms`,
@@ -115,6 +116,39 @@ steps, kept in the order the project gives them.
 The path renders as a numbered "Upgrade path" block in the row's details,
 linked from the milestone cell. `build.py --check` rejects a malformed path,
 a path on another page, and `old_keys` without a path.
+
+### A dedicated chain page (blockchains only)
+
+A chain listed in `CHAIN_PAGES` (`pqsite/sitedata.py`) gets a page of its own
+at `chains/<chain>.html`, which gathers everything the site holds about it.
+The Blockchains row keeps its summary and gains one link, the first item of
+its details (D381, D382, D383).
+
+**The page states no fact of its own.** Every level, date, byte size, count
+and quoted proposal on it is rendered from the chain's row, from the
+`algorithms.json` entries that row names, from `data/bitcoin-exposure.json`
+and from `data/standards.json`. A correction to the row corrects the page in
+the same build, and there is no second copy of any figure.
+
+So `data/chain-pages/<chain>.json` holds the page's **prose only**:
+`{"id", "title", "lead", "sections"}`, where `sections` is one prose lead per
+section the page draws. The loader refuses two things in a lead, and both
+refusals are the point:
+
+- **a reference**, inline or in a `refs` key. Every factual claim on this site
+  cites its source, so a block that may hold none cannot carry one. A claim
+  the page needs belongs in the row, which cites.
+- **a digit**, outside a `[[std:…]]` marker. A figure, date, version, byte
+  size or parameter set typed here would be a copy of something the row
+  states. The number inside a standard marker comes from `standards.json`.
+
+Which sections a page draws is decided from the row by
+`sitedata.chain_page_sections`, so one page shape fits a chain that has
+shipped and a chain that is migrating: a section whose data the chain has not
+got is absent, heading and lead included, and a lead written for such a
+section is a build error rather than prose nobody reads. Adding a chain is
+therefore: one entry in `CHAIN_PAGES`, one prose file, and a rebuild so the
+sitemap gains the URL.
 
 ### Keys and transport (provider pages)
 

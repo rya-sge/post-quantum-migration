@@ -39,6 +39,7 @@ Each entry says who decided:
   - [D324 — EIP-8425 gets one sentence on the Ethereum row, because the row already poses the question it answers (2026-12-22)](#d324--eip-8425-gets-one-sentence-on-the-ethereum-row-because-the-row-already-poses-the-question-it-answers-2026-12-22)
   - [D326 — A changelog page in the About menu, rendered from the file itself (2026-12-22)](#d326--a-changelog-page-in-the-about-menu-rendered-from-the-file-itself-2026-12-22)
   - [D357 — What the Oracles category covers, now that one of its rows signs nothing (2026-12-23)](#d357--what-the-oracles-category-covers-now-that-one-of-its-rows-signs-nothing-2026-12-23)
+  - [D381 — A chain with more material than a row can hold gets a page of its own, and one page shape serves every such chain (2026-12-24)](#d381--a-chain-with-more-material-than-a-row-can-hold-gets-a-page-of-its-own-and-one-page-shape-serves-every-such-chain-2026-12-24)
 - [Levels and criteria](#levels-and-criteria)
   - [D334 — Blockchains gets a TLS transport column, written only where a chain has published something (2026-12-23)](#d334--blockchains-gets-a-tls-transport-column-written-only-where-a-chain-has-published-something-2026-12-23)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
@@ -112,6 +113,7 @@ Each entry says who decided:
   - [D369 — IoTeX keeps transport live, and the row says the anti-downgrade switch ships off (2026-12-24)](#d369--iotex-keeps-transport-live-and-the-row-says-the-anti-downgrade-switch-ships-off-2026-12-24)
   - [D370 — A bit-count for a proof system says whether it is classical or quantum (2026-12-24)](#d370--a-bit-count-for-a-proof-system-says-whether-it-is-classical-or-quantum-2026-12-24)
   - [D373 — A draft transport proposal with no released client grades planned (2026-12-24)](#d373--a-draft-transport-proposal-with-no-released-client-grades-planned-2026-12-24)
+  - [D380 — The Bitcoin row follows Hashcover to Hashstone, and the Accounts level does not move (2026-12-24)](#d380--the-bitcoin-row-follows-hashcover-to-hashstone-and-the-accounts-level-does-not-move-2026-12-24)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -189,6 +191,10 @@ Each entry says who decided:
   - [D374 — A project's own benchmark figures are published, with the cluster and the missing report named (2026-12-24)](#d374--a-projects-own-benchmark-figures-are-published-with-the-cluster-and-the-missing-report-named-2026-12-24)
   - [D375 — Two published Solana facts corrected, and the row now says that a merge is not an acceptance (2026-12-24)](#d375--two-published-solana-facts-corrected-and-the-row-now-says-that-a-merge-is-not-an-acceptance-2026-12-24)
   - [D377 — NIST's 2030 and 2035 dates say whom they bind, on the five pages where a reader could read them onto a chain (2026-12-24)](#d377--nists-2030-and-2035-dates-say-whom-they-bind-on-the-five-pages-where-a-reader-could-read-them-onto-a-chain-2026-12-24)
+  - [D382 — A dedicated chain page derives every figure and may state none (2026-12-24)](#d382--a-dedicated-chain-page-derives-every-figure-and-may-state-none-2026-12-24)
+  - [D384 — The Bitcoin row states the two designs' BIP and implementation status symmetrically (2026-12-24)](#d384--the-bitcoin-row-states-the-two-designs-bip-and-implementation-status-symmetrically-2026-12-24)
+  - [D385 — Both proposals' draft specifications are stored, and one of them cannot be a submodule (2026-12-24)](#d385--both-proposals-draft-specifications-are-stored-and-one-of-them-cannot-be-a-submodule-2026-12-24)
+  - [D386 — Stonehedge and Freestone are real, published, and smaller than the two designs (2026-12-24)](#d386--stonehedge-and-freestone-are-real-published-and-smaller-than-the-two-designs-2026-12-24)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -338,6 +344,7 @@ Each entry says who decided:
   - [D304 — A power of two is written 2^n, not as a superscript (2026-12-22)](#d304--a-power-of-two-is-written-2n-not-as-a-superscript-2026-12-22)
   - [D321 — A busy month of the Timeline is grouped by day, not by topic, and this is not a calendar (2026-12-22)](#d321--a-busy-month-of-the-timeline-is-grouped-by-day-not-by-topic-and-this-is-not-a-calendar-2026-12-22)
   - [D378 — A row's name opens its details, and the project's website is cited there (2026-12-24)](#d378--a-rows-name-opens-its-details-and-the-projects-website-is-cited-there-2026-12-24)
+  - [D383 — A dedicated chain page lives under chains/, and the row's details are how a reader reaches it (2026-12-24)](#d383--a-dedicated-chain-page-lives-under-chains-and-the-rows-details-are-how-a-reader-reaches-it-2026-12-24)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -639,6 +646,31 @@ Each entry says who decided:
 **Alternatives considered:** leaving the introduction unchanged, rejected because two of eleven rows would then contradict the page's own first sentence; excluding UMA under the messaging-layer paragraph, rejected because UMA does source facts from off the chain, which is the thing that paragraph excludes.
 
 **Decided by:** a seat applying the oracles post-quantum review, as an assistant default. The scope of the six rows was the maintainer's; the wording that makes them coherent with the introduction is the seat's and is open to being overruled.
+
+### D381 — A chain with more material than a row can hold gets a page of its own, and one page shape serves every such chain (2026-12-24)
+
+**Decision:** the site gains a dedicated page per chain listed in `sitedata.CHAIN_PAGES`, starting with Bitcoin at `chains/bitcoin.html`. The Blockchains row keeps its summary and its levels and gains one link; the page carries the depth.
+
+Nine more pages are to follow in the same release: Ethereum, Algorand, Aptos, Canton, and the four chains that shipped post-quantum signatures rather than planning them — Abelian, QRL, Zcash and Nervos. Bitcoin was built first to prove the shape before the rest are written on it.
+
+**One template, different content.** The maintainer chose explicitly that a chain which has shipped and a chain which is migrating use the same renderer and the same page shape, with sections filled from whatever that chain's row holds. `sitedata.chain_page_sections` therefore decides from the row which sections a page draws, and a section whose data the chain has not got is absent — heading and lead included — rather than rendered empty.
+
+So Bitcoin, whose accounts are `planned`, has no "Ready for users" section, and Abelian, which has run post-quantum signatures since its genesis, will have no upgrade-path section. Neither page shows an empty slot where the other page has content.
+
+**The sections, in page order:** where the chain stands (its graded cells in full, with its parameters and next milestone), ready for users, the design in one diagram, what has been published, the signature schemes and whether they are standardised, the published upgrade path, what becomes of the classical keys, keys already readable on the chain, the documents the page names, and the chain elsewhere on the site.
+
+**"The signature schemes, and whether they are standardised" is worded for both kinds of chain, and deliberately.** A level says how far a chain has carried its migration and says nothing about whether the scheme behind it has been standardised. That gap is the strongest argument for these pages: a row can read `production` on a scheme nobody has standardised. The section shows each scheme's own `standard` and `status` fields from `algorithms.json` before anything else about it, so the answer is in front of a reader who came for the badge.
+
+**The section lists the published security research for the post-quantum schemes only.** For a scheme nobody has standardised, what is known about its security is the question the reader arrived with, and no standards body's review stands in for it. For the classical schemes the research answers a question the whole site already presumes the answer to, and on Bitcoin's page the two qubit-estimate papers would have been the longest thing on it; the scheme's own page carries them, and the section links there.
+
+**Alternatives considered:**
+
+- a section list shaped around a migrating chain, rejected because it reads as a list of empty slots on a chain that has shipped, which is what the maintainer's "same template, different content" ruling forbids;
+- a dedicated standards-conformance section on every page, considered by the maintainer and rejected in favour of the plainer option above;
+- a page per chain under `data/` rather than in code, rejected in [D382](#d382--a-dedicated-chain-page-derives-every-figure-and-may-state-none-2026-12-24);
+- one renderer per chain, rejected because ten modules would hold one page shape in ten places.
+
+**Decided by:** the maintainer asked for the pages, chose the nine chains and ruled that one template serves them all. The section set, their order and the wording of the schemes heading are a seat's, built on that ruling.
 
 ## Levels and criteria
 
@@ -2170,6 +2202,45 @@ connections, and Sei now has.
 **Decided by:** the maintainer, on 2026-12-24, on a seat's recommendation, choosing a rule that names both
 rows over a level argued row by row.
 
+### D380 — The Bitcoin row follows Hashcover to Hashstone, and the Accounts level does not move (2026-12-24)
+
+**Decision:** the Bitcoin `accounts` cell now records **Hashstone**, the 19 December revision of Hashcover,
+and the row gains a dated detail for it. The 11 December Hashcover detail stays unchanged as history, the
+same treatment [D247](#d247--the-bitcoin-row-follows-the-proposal-to-waystone-and-keeps-the-superseded-design-as-dated-history-2026-12-18)
+gave the 7 December design when Waystone replaced it.
+
+**What the revision is:** Hashstone is "Hashcover with the addition of P-521", an addition its authors say
+came after significant community demand for additional ECC options. It adds secp521r1 Schnorr verification
+to Hashcover's P2MR and SHRINCS opcode, and it keeps standalone secp256k1 usable in P2MR — the mirror of
+Waystone's requirement that every key include secp521r1, SHRINCS or a hybrid.
+
+**Why the row had to change:** the published cell said the competing design had "no P-521", which its own
+authors had reversed five days before the row was last touched, and the word Hashstone appeared nowhere in
+the data. This is the failure the repository already paid for on 22 December: a re-search that reads only
+the sources a row cites cannot see a rename.
+
+**The Accounts level stays `planned`.** The legend defines `planned` as "on a roadmap or in a proposal", and
+the Levels section's rule is that a published proposal earns `planned` even unmerged. Hashstone is a rival
+draft at the same maturity as Waystone: no numbered BIP, no activation date, and the level reflects
+Bitcoin's own position rather than which of two proposals is ahead.
+
+**Why not `testing`:** Hashstone's authors run a signet with its own explorer and promise binaries for three
+implementations "soon", and `testing` is "usable on a public testnet or devnet, in a pilot, or in released
+software not yet switched on". A test network run by the proponents of one unmerged proposal is not the
+network the row grades, and [D373](#d373--a-draft-transport-proposal-with-no-released-client-grades-planned-2026-12-24)
+settled the same question for a proposal whose code has no release.
+
+**Two claims in the fact-check that the sources did not support**, and that the row therefore does not make:
+
+- **Not the same philosophy bullets.** Hashcover had five, Hashstone has four: the bullet asking that other
+  schemes be left out "without very clear rationale" is gone, and the last one was widened from a hash-based
+  scheme to "a hash-based signature scheme or a larger ECC system".
+- **Not the same authors.** The two sites' signatory lists differ by nine names in all — four from the
+  Hashcover list are absent and five names are new — so the row says "the Hashcover authors", which the
+  shared thread author and the site's own framing support, and claims no identity of the sets.
+
+**Decided by:** an assistant, from the primary sources, and accepted.
+
 ## Sources and citations
 
 
@@ -3542,6 +3613,105 @@ distinction rather than on the author.
 **Not changed, and reported instead:** the algorithm pages attach the deprecation only to NIST's named curves, while IR 8547 Table 2 lists ECDSA and EdDSA as families without restricting the curve, and SP 800-186 appendix H.2 allows secp256k1 "to be used for blockchain-related applications". That makes the site's reach over secp256k1 and Ed25519 narrower than NIST's own, in the direction that cannot mislead a reader toward a deadline, and widening it would be a scope change nobody asked for.
 
 **Decided by:** a seat, on 2026-12-24, on the maintainer's request for a check of whether the published site leaves the impression that Bitcoin must stop using ECDSA in 2030; the brief's own framing that secp256k1 sits outside NIST's approved curves was checked at source and is wrong, which is why no page now says it.
+
+### D382 — A dedicated chain page derives every figure and may state none (2026-12-24)
+
+**Decision:** a dedicated chain page ([D381](#d381--a-chain-with-more-material-than-a-row-can-hold-gets-a-page-of-its-own-and-one-page-shape-serves-every-such-chain-2026-12-24)) states no fact of its own. Every level, date, byte size, count, proposal statement and source on it is rendered from the data the rest of the site is built from: the chain's row of `data/categories/chains.json`, `data/algorithms.json`, `data/bitcoin-exposure.json`, `data/standards.json` and `data/diagrams.json`, through the helpers the category and algorithm pages already use.
+
+The page's own prose lives in `data/chain-pages/<id>.json`: one lead per section, and nothing else.
+
+**Why.** When the same fact lives in a row and again on a deep page, the two drift, and the deep page is the one nobody re-checks. This repository has paid for that twice: a reference pinned to a commit hid a retirement, and the published site named a deleted proof system for nine days. A second copy of a figure is the failure, so the design is that there is no second copy.
+
+**The guard is that a lead cannot cite.** On this site every factual claim cites its source, so a block that may hold no reference cannot carry a claim. The loader therefore refuses a `[[REF]]` marker and a `refs` key anywhere in a chain page's prose file.
+
+**It also refuses a digit outside a `[[std:…]]` marker.** A figure, a date, a version, a byte size or a parameter set typed into a lead is a copy of something the row already states, and a digit is a cheap and exact proxy for all five. A standard marker is exempt because the number a reader sees in it comes from `standards.json` and not from the author's keyboard.
+
+**What to do when a lead needs a claim.** Put it in the row, which cites. A claim the page genuinely needs and no row carries is a data gap, to be raised rather than written into prose; a claim in a block that cannot cite is precisely the drift this rule exists to prevent.
+
+**One function decides the sections for the renderer and the validator alike**, `sitedata.chain_page_sections`, so a lead is required for exactly the sections a chain's page draws. A lead for a section the chain's data cannot fill is an error, not prose nobody reads.
+
+**What this does not promise.** The rule stops a figure being restated; it does not stop a lead framing something badly, and general background in the site's own expository voice — the kind the lessons carry — is still allowed. What it does guarantee is that no number, date or level on a dedicated chain page can be wrong while the row is right.
+
+**Alternatives considered:**
+
+- prose in the renderer, as `render/bitcoin_exposure.py` holds its page's prose, rejected because ten chains would put a data file inside a Python module, and because prose reviewed as code is prose nobody reviews;
+- prose as an HTML fragment under `content/`, as the lessons are, rejected because a free-form fragment cannot interleave the derived blocks without a new marker form, and a new marker form would touch every page's validation;
+- a structured `proposals` list on the row for the page to tabulate, rejected outright: it would hold the same statements as the row's `details` in a second place, which is the drift this entry exists to prevent;
+- banning digits in the prose by convention rather than in the loader, rejected because the convention would hold exactly as long as the person writing the tenth page remembered it.
+
+**Decided by:** a seat, as the answer to the question its brief put as the one that decides whether these pages work. The maintainer asked for the pages; the citation rule and the digit rule are the seat's, and the run orchestrator accepted them as stronger than what was asked for.
+
+### D384 — The Bitcoin row states the two designs' BIP and implementation status symmetrically (2026-12-24)
+
+**Decision:** the Bitcoin `accounts` cell no longer says that Waystone "has no BIP of its own, no code and no activation date published" while naming only Hashstone's repository. It now says that **neither** design has a BIP in the BIPs repository and **neither** has published an activation date, names where each one's draft lives, and says which of the two carries reference code. A dated `details` bullet carries the implementation status for 22 December.
+
+**Why the old sentence had to go:** it was true and asymmetric. A reader could infer that Hashstone was ahead on BIPs because only its drafts were placed, when in fact Waystone has no BIP either and depends on an unsubmitted draft of its own kind.
+
+**What the symmetry turned out to be**, after the sources were read rather than assumed:
+
+- The flag-byte **mechanism** Waystone uses is specified in the **CHECKSIGMUX** draft, whose author line names `conduition`, Ethan Heilman, Mikhail Kudinov and `notmike` — **none of the ten Waystone authors**, who are named in the 7 December post as "Andrew, Cory, Greg, Jonas, Matt, Michael, Murch, Pieter, Tim and I [AntoineP]". So it is a third group's draft that the 17 December Waystone post links, not Waystone's own repository. The row says dependency and nothing about the relationship between the two groups. **It says "mechanism" on purpose:** a cryptographic review of the draft established that it defines no flag value for any post-quantum scheme — "No signature scheme flags are defined in this BIP", every one of the 256 values reserved at the cited commit, and the repository's only assignment is flag byte `0x02` for BIP-340 Schnorr, a classical scheme. A reader sent to look for "the flag byte Waystone uses" would have found an empty table.
+- Hashstone's drafts sit in a fork of the BIPs repository and **do** carry reference code and test vectors.
+- On implementation the asymmetry therefore runs **toward Hashstone**, the reverse of what the old sentence risked implying. A sentence that evened out the BIP status while hiding that would have replaced one misleading impression with another, so the row names both.
+
+**The `details` bullet for 22 December** records that the Hashstone authors opened a Bitcoin Core implementation on their own fork of Core — two open pull requests, SHRINCS and P-521 verification (347 files, **most of them a vendored secp521r1 subtree**, named so that a reader who clicks does not read 347 as enormous) and the P2MR and leaf-version-`0xc2` consensus rules (50 files, about 3,250 lines) — and that neither is in Bitcoin Core itself.
+
+**The absence half was checked by reading, not only by searching.** The claim is that **the Waystone authors** had published no implementation of their own as of 24 December 2026, with the date inside the sentence so it cannot be read as timeless. What was read, all on 24 December: the Waystone thread end to end (9 pages, 175 posts, 17–24 December, its last post the same day), in which the authors mention no branch, patch, pull request, signet or timeline; the 7 December design thread, whose only statement about code remains an intention to produce "BIP drafts (with code)". What was searched: GitHub for a `waystone` repository (none), `bitcoin/bips` for a Waystone, CHECKSIGMUX or `0xc2` pull request (none; only SHRINCS #2407), 100 branches each of the two authors' own forks of Bitcoin Core (no matching branch), and the CHECKSIGMUX repository itself (three documents, no code, test vectors "[TBD] pending parent BIP finalization").
+
+**The absence is scoped to the authors because a reader's code exists.** A repository posted to the thread on 18 December holds a synthetic Waystone regtest replay, which its own description calls "not a wallet release" and which signs nothing. A flat "Waystone has no implementation published" would have been false to anyone who read the thread, so the bullet names that fixture without inflating it, and without naming the pseudonymous individual behind it — the reference carries the URL.
+
+**The Accounts level does not move.** It stays `planned`, for the reason [D380](#d380--the-bitcoin-row-follows-hashcover-to-hashstone-and-the-accounts-level-does-not-move-2026-12-24) gave for the proponents' signet: an unmerged pull request on a third party's fork of Bitcoin Core is not Bitcoin Core, and a reader's regtest fixture is further from it still.
+
+**Not claimed here, and why:** the Waystone thread links a third proposal, Stonehedge, and posts on page 8 assert unattributed prototypes, a pull request number and a review site. None of it went into the row on this pass, because a proposal linked in passing is not established by that link, and a poster who names no author for a prototype has given nothing to check. Stonehedge was looked up at source later the same day and does have a published draft of its own, which [D386](#d386--stonehedge-and-freestone-are-real-published-and-smaller-than-the-two-designs-2026-12-24) adds to the row.
+
+**Decided by:** the maintainer asked for the symmetric restatement; the wording, the reference-code clause and the implementation bullet are a seat's, and the run orchestrator accepted them after verifying the authorship finding independently.
+
+*Correction, 2026-12-24:* this entry first said that Stonehedge "and something called Freestone are discussed in the thread by two posters". Freestone is named nowhere in the Waystone thread's 180 posts, and it builds on Hashstone, not Waystone; both Stonehedge links in that thread are its own author's, not two posters'. The paragraph above is rewritten to what the sources say.
+
+### D385 — Both proposals' draft specifications are stored, and one of them cannot be a submodule (2026-12-24)
+
+**Decision:** the two draft repositories the Bitcoin row now cites are stored locally, through the `add-resources` workflow, so a later re-search reads the drafts rather than only the forum posts about them.
+
+**Where they went and in what form:**
+
+- The CHECKSIGMUX draft is stored as **a tracked file copy, not a submodule**. Upstream is a **SHA-256 git repository**, and git refuses it: "cannot add a submodule of a different hash algorithm". There is no gitlink that can hold a 32-byte commit id in a SHA-1 tree, so the three documents are tracked directly, pinned to the reviewed commit, with the update path written down (clone to a scratch folder, review, copy over) because there is no `.git` to pull.
+- The Hashstone drafts are stored as a **partial, sparse** submodule holding only the two draft files, their test vectors and reference code. Upstream is a fork of the BIPs repository, so everything else would duplicate the canonical copy already stored — and a second copy of every BIP invites a later reader to cite a fork's drifting copy as the BIP. The pin is the commit, not the branch, because a pull-request head can be force-pushed.
+
+**Safety review, which the maintainer's request did not waive:** both passed with 0 FAIL. The two warnings on the Hashstone drafts are the transaction hex in a BIP test-vector file and a differential test harness that runs a verifier the reader builds themselves, whose path is an argument; it downloads nothing. Neither repository ships any agent or MCP configuration, and neither contains text addressed to an AI.
+
+**Why it is worth the storage at all:** the site's own rule is that a re-search reads the project's current tree, and both designs' specifications live outside the BIPs repository where nobody would think to look. The resources' README states, in its first screen, that every document in them is an unsubmitted draft with `BIP: ?`, so that a later reader cites them as drafts and reads numbered BIPs from the canonical copy.
+
+**Decided by:** the maintainer asked for both repositories to be stored; the forms, the sparse patterns and the file-copy fallback are a seat's.
+
+### D386 — Stonehedge and Freestone are real, published, and smaller than the two designs (2026-12-24)
+
+**Decision:** the Bitcoin row gains one dated `details` bullet for **Stonehedge** and **Freestone**, each with its own reference. The accounts cell is not touched and the Accounts level does not move.
+
+**Why they earn a bullet and not a clause in the cell.** Both turned out to be published rather than conversational, which is what [D384](#d384--the-bitcoin-row-states-the-two-designs-bip-and-implementation-status-symmetrically-2026-12-24) could not establish from a link in a thread. Neither is a camp: one author each, no BIP, no repository and no reference code, so putting them in the cell beside the two designs' BIP and implementation status would manufacture a third and fourth camp out of two forum posts.
+
+**What each one is, read at source on 24 December 2026:**
+
+- **Stonehedge** has its own thread, opened 20 December, with a Specification section. It adds a standalone secp256k1 key type to Waystone whose spend is either an ordinary secp256k1 signature by the outer key, or an inner override key proving a stated relation to the outer key, followed by a signature by that inner key. The first variant is valid only before the tripwire triggers; the second is always valid by the consensus rules but nonstandard until it does, so a trigger need not freeze the coins.
+- **Freestone** has its own thread, opened 22 December. It is Hashstone with an opt-in tripwire on each leaf, so that a trigger for a curve disables only the leaves that opted in.
+
+**Each author's own statement of status is what the row quotes**, because it is both the most accurate and the most conservative wording available: "a quick draft of a proposal" for Stonehedge, "a rough sketch, not a spec" for Freestone. Neither needs a hedge written by this site on top of its author's own.
+
+**"Extension" is Stonehedge's own framing, not a reader's gloss:** its post says "This proposal adds standalone secp256k1 as a key type to Waystone". Freestone, by contrast, builds on **Hashstone**, so the two are not variations on one theme.
+
+**Authorship was checked, not inferred from who linked them.** Stonehedge's author is none of the ten Waystone authors and writes of "the Hashstone and Waystone camps" from outside both. Freestone's author asks the Hashstone authors whether his idea belongs on their proposal, and tested it on their signet as a user of it. So the row says that each came from one person outside both groups of authors, which is the load-bearing fact.
+
+**The Accounts level does not move**, for [D380](#d380--the-bitcoin-row-follows-hashcover-to-hashstone-and-the-accounts-level-does-not-move-2026-12-24)'s reason a fortiori. If an unmerged pull request on a third party's fork of Bitcoin Core does not move it, a forum draft with no code cannot.
+
+**Absence checks that came back empty**, all on 24 December: `bitcoin/bips` at its current head carries no Stonehedge or Freestone BIP and no pull request for either; GitHub has no repository under either name; and no publication outside the forum covers them. Freestone's author did spend 80 transactions through every combination of five leaf kinds on the Hashstone signet, and says himself that the signet has no tripwire rule, so "nothing here shows a leaf being closed" — the row therefore claims no implementation for either.
+
+**Naming:** the row names neither author. Freestone's author posts under his own name and could be named; Stonehedge's is a pseudonymous handle and may not be. Naming one and not the other would make a rule about pseudonymity look like a judgement about the proposals, so both references carry the author as a citation identifier and the row's prose carries neither.
+
+**Alternatives considered:**
+
+- a clause in the accounts cell, rejected as above;
+- two bullets, one each, rejected because the bullet's first sentence is what both have in common and splitting it would state it twice;
+- nothing at all, which is what D384 chose on the evidence it had, rejected because the evidence is now a published draft with a specification rather than a mention in passing.
+
+**Decided by:** the maintainer asked for Stonehedge to be presented on the site; the weight, the wording and the naming are a seat's, and the run orchestrator accepted them.
 
 ## Data and categories
 
@@ -5490,6 +5660,27 @@ you click it show the details, the blockchain website is then put in details alo
 mechanism, the channels placement and the refusal to make the website a reference are assistant defaults under
 that instruction.
 
+### D383 — A dedicated chain page lives under `chains/`, and the row's details are how a reader reaches it (2026-12-24)
+
+**Decision:** a dedicated chain page ([D381](#d381--a-chain-with-more-material-than-a-row-can-hold-gets-a-page-of-its-own-and-one-page-shape-serves-every-such-chain-2026-12-24)) is served at `chains/<row id>.html`. It is reached from one link, the first item of that chain's details section on the Blockchains page, and from the sitemap.
+
+**Why a folder.** Ten such pages at the top level would crowd the site root, and the repository already puts a per-item page in a folder of its own: `learn/` and `algorithms/`. `chains/bitcoin.html` beside `chains.html` reads as the Bitcoin page of the Blockchains section, which is what it is. There is no `chains/index.html`: the Blockchains page is the index, and the breadcrumb and the page's own first line both lead back to the row.
+
+**Why the row's details and not the Categories menu.** The maintainer's words were "a link toward this page could be put in the corresponding details of the blockchain". Ten chain links in the Networks column would double it, and a reader looking for Bitcoin's depth is already on the Bitcoin row. The link is the first item of the details, before the layer texts, because it is the one item that leads somewhere the details cannot take a reader.
+
+**The link is not a reference and carries no dates.** The page it leads to is built from that very row, so it supports no claim the row does not already cite.
+
+**The page carries an "On this page" fold**, as the long pages do (pq-plan73#D82): it gathers nine or ten sections, and a reader who came for the upgrade path should not scroll the schemes to find it.
+
+**It is deliberately not a separate item on the Search page.** The chain already has one search item, which leads to its row, and the row leads here; two items for one chain would compete with each other for the same words.
+
+**The page's markup is the category page's markup.** A section that shows the row's graded cells, its details or its "Ready for users" checklist renders the same blocks the row's details render, in the same tags, so a cell is a list item here as it is there rather than recast as a paragraph. The stylesheet gains six rules, all spacing: the list of graded cells drops its bullets, because each item carries the layer's own heading.
+
+**Accessibility, as built:** axe-core 4.14.1 on `chains/bitcoin.html` at 390 px and 1280 px, in light and dark, found no violation. Two needs-review rules came back, both the site's existing patterns and both already triaged on 2026-12-15: `color-contrast` on the level badges' `aria-hidden` shape characters, and `label-content-name-mismatch` on the glossary "?" buttons. No request left `file://`. The page adds no script, and the one diagram is the `<img>` of an SVG the site already ships.
+
+**Alternatives considered:** `bitcoin.html` at the top level, rejected for the crowding above and because a chain id could one day collide with a category's; a page in the Categories menu's Networks column, rejected above; a link on the row's name instead of in its details, rejected because [D378](#d378--a-rows-name-opens-its-details-and-the-projects-website-is-cited-there-2026-12-24) gave the name to the details section and a reader clicking a name should land in one place on every page.
+
+**Decided by:** the maintainer asked for the link in the row's details. The URL shape, the fold, the search choice and the menu exclusion are a seat's defaults.
 
 ## Privacy and security of the site
 

@@ -184,7 +184,7 @@
  },
  {
   "id": "bitcoin-pq-output-proposals",
-  "title": "Bitcoin: the main post-quantum proposals",
+  "title": "Bitcoin: the Waystone output and the BIP 361 sunset",
   "width": 285,
   "height": 835,
   "caption": "The design as revised on 17 December 2026 and renamed Waystone: a P2MR-like output with one leaf type, a prefix byte selecting the key type, no standalone secp256k1, and no required SHRINCS branch; the separate [[std:bip-361]] sunset is shown beside it [[CH-0071]] [[CH-0995]] [[CH-0074]].",
@@ -203,6 +203,10 @@
    {
     "page": "algorithms/shrincs.html",
     "slot": "summary"
+   },
+   {
+    "page": "chains/bitcoin.html",
+    "slot": "intro"
    }
   ]
  },
