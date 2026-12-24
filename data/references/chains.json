@@ -4321,12 +4321,12 @@
   },
   {
     "id": "CH-0997",
-    "title": "pq edgenet test cluster: status page giving the RPC and gossip entrypoints, the genesis hash, a seven-day time to live and the Agave build each node runs",
+    "title": "pq edgenet test cluster: status page giving the RPC and gossip entrypoints, the genesis hash, the eight nodes and the Agave build each one runs; the cluster shown was created on 23 Dec 2026",
     "publisher": "Solana",
-    "date": "2026-12-17",
+    "date": "2026-12-23",
     "url": "https://edgenet.solana.com",
     "kind": "official",
-    "accessed": "2026-12-18"
+    "accessed": "2026-12-24"
   },
   {
     "id": "CH-0998",
@@ -4528,12 +4528,12 @@
   },
   {
     "id": "CH-1021",
-    "title": "SIMD-0772: Post-Quantum Consensus Safety (pull request #772, proposal status Draft)",
+    "title": "SIMD-0772: Post-Quantum Consensus Safety (pull request #772, opened 16 Dec 2026 and merged at 16:07 UTC on 23 Dec 2026 as commit 22a89cb)",
     "publisher": "solana-foundation/solana-improvement-documents (GitHub); Charlie Li, Ashwin Sekar",
-    "date": "2026-12-16",
+    "date": "2026-12-23",
     "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
     "kind": "official",
-    "accessed": "2026-12-21"
+    "accessed": "2026-12-24"
   },
   {
     "id": "CH-1022",
@@ -5350,5 +5350,487 @@
     "url": "https://pq.ethereum.org/updates/",
     "kind": "official",
     "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1113",
+    "title": "ArcBlock Main Chain Opens the Post-Quantum Era with Live ML-DSA-65, SLH-DSA, and On-Chain Account Migration: \"On December 5, 2026, the ArcBlock Main Chain (xenon-2020-01-15) officially entered the dual-track Post-Quantum Cryptography (PQC) era on node release v1.33.12.\" It lists the chain's first ML-DSA-65 transfer (3,309 B signature), its first SLH-DSA-SHA2-128s transfer (7,856 B), a cross-algorithm transfer, and the first Ed25519 to ML-DSA-65 AccountMigrateTx. The next milestone is the wallet upgrade: \"Once the updated wallet release ships, everyday users will be able to create native post-quantum accounts\". The page states that its English and Chinese versions are authoritative and other languages are machine-translated",
+    "publisher": "ArcBlock",
+    "date": "2026-12-05",
+    "url": "https://www.arcblock.io/en/articles/arcblock-main-chain-opens-post-quantum-era/",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1114",
+    "title": "ArcBlock Announces Activation of Post-Quantum Cryptography in Q1 2027: \"we are accelerating our roadmap to activate post-quantum signature algorithms in Q1 2027 and extend post-quantum protection to all accounts on the ArcBlock Chain.\" January 2027 is to enable and test the signatures on Testnet and release wallet updates letting users create post-quantum accounts on Testnet and Mainnet; Q1 2027 is full Mainnet rollout with opt-in AccountMigrateTx migration. It also states what is not yet post-quantum: \"Today's everyday wallet transactions still use compact Ed25519, secp256k1, and hardware-backed P-256 Passkeys\"",
+    "publisher": "ArcBlock",
+    "date": "2026-12-03",
+    "url": "https://www.arcblock.io/en/articles/arcblock-announces-post-quantum-q1-2027",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1115",
+    "title": "ArcBlock's Post-Quantum Signature Architecture: A Dual-Track ML-DSA-65 + SLH-DSA Design, the engineering article behind the chain's two schemes, published \"ahead of rollout\"",
+    "publisher": "ArcBlock Engineering",
+    "date": "2026-12-04",
+    "url": "https://www.arcblock.io/en/articles/why-arcblock-chose-ml-dsa-65-and-slh-dsa-dual-track/",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1116",
+    "title": "Post-Quantum Blockchains Need More Than New Ciphers: How Accounts Actually Make the Move, ArcBlock's engineering account of its migration mechanism: the did:abt: multi-algorithm key headers, AccountMigrateTx with mandatory from and to dual-signature verification, nextKeyCommitment pre-rotation, and the enlarged transaction size limit that a multi-kilobyte signature needs",
+    "publisher": "ArcBlock",
+    "date": "2026-11-09",
+    "url": "https://www.arcblock.io/en/articles/post-quantum-account-migration",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1117",
+    "title": "Manage accounts, in ArcBlock's Node.js blockchain SDK guide: account migration moves control to \"a different address controlled by a new key pair\" and the chain records the migration relationship. The page carries its own dated correction: \"Source correction (September 29, 2026): ... The earlier wording incorrectly said the address would stay unchanged.\" The guide itself is undated",
+    "publisher": "ArcBlock, documentation, undated page",
+    "url": "https://new.arcblock.io/en/docs/blockchain-sdk-nodejs/how-to-guides-manage-accounts-8cbd10/",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1118",
+    "title": "Making IoTeX a Quantum-Safe Layer 1: the Roadmap, which sets the target as \"full PQAI Layer-1 infrastructure live on Mainnet by March 2027\" and names four steps. Step 0, \"Base Hardening (Zero-Fork - Shipping Now)\", upgrades go-p2p and go-libp2p to v0.52 \"with Go TLS 1.3 X25519MLKEM768 hybrid transport and DisableNoise anti-downgrade\", adds EIP-4844 blob admission guards and releases standalone SLH-DSA signing tooling in ioctl. Step 1 is IIP-65 Asset Shelter, step 2 is IIP-66 PQAI Consensus with ECDSA and XMSS dual-signing across 36 delegates, step 3 is IIP-64 PQAI Accounts with PQVerifier (0x64000B), PQKeyRegistry (0x64000C) and type 0x05 transactions",
+    "publisher": "IoTeX",
+    "date": "2026-12-04",
+    "url": "https://iotex.io/blog/making-iotex-quantum-safe-layer-1-roadmap/",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1119",
+    "title": "IoTeX's full-stack post-quantum inventory, which states what is implemented and what is switched on: \"IoTeX has implemented a pure-Go verifier for NIST-standardized SLH-DSA and ML-DSA signatures alongside offline CLI tooling (ioctl pqkey), plus a native EVM post-quantum verifier supporting nine specified parameter sets. None of these on-chain rules are active on Mainnet yet.\" Consensus signatures today \"rely on secp256k1 (ECDSA)\" across 36 delegates with 24 active block producers, and the BN254 and BLS12-381 precompiles are listed as a dependency to inventory \"ahead of any approved retirement\"",
+    "publisher": "IoTeX",
+    "date": "2026-12-18",
+    "url": "https://iotex.io/blog/iotex-full-stack-post-quantum-inventory/",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1120",
+    "title": "IIP-63, IoTeX's post-quantum security charter, at the commit read. Status: Draft. It is the charter the other proposals sit under, and it states that calendar targets bind nothing: \"Calendar targets (such as IoTeX's target of shipping core post-quantum readiness in early 2027) are informative planning goals, not binding consensus schedules. No Mainnet upgrade activates until its technical and security gates are met\"",
+    "publisher": "IoTeX (iotexproject/iips)",
+    "url": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-63.md",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1121",
+    "title": "IIP-64, IoTeX's post-quantum accounts proposal, at the commit read. Status: Draft. It specifies the native PQVerifier precompile at 0x64000B, the PQKeyRegistry at 0x64000C and type 0x05 post-quantum transactions, keeping users' existing 0x addresses",
+    "publisher": "IoTeX (iotexproject/iips)",
+    "url": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-64.md",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1122",
+    "title": "IIP-65, IoTeX's Asset Shelter proposal for staked IOTX, at the commit read. Status: Draft. It proposes an optional 1-of-1 SLH-DSA guard on eligible staking buckets, with an optional expiring 2-of-2 institutional co-signer",
+    "publisher": "IoTeX (iotexproject/iips)",
+    "url": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-65.md",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1123",
+    "title": "IIP-66, IoTeX's post-quantum consensus proposal, at the commit read. Status: Draft. It stages the move of all 36 consensus delegates through candidate guards (QConGuardHeight), strict ECDSA and XMSS dual-signing (QConDualHeight) and finally post-quantum-only signing (QConPureHeight), with an EmergencyElectionFreeze",
+    "publisher": "IoTeX (iotexproject/iips)",
+    "url": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-66.md",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1124",
+    "title": "iotex-core pull request 5104, \"feat(p2p): upgrade go-libp2p to v0.52.0 and add disableNoise\", merged to master on 15 December 2026. This is the transport half of the roadmap's Step 0. It is merged and in no release: the newest release, v2.5.3, is of 7 December 2026",
+    "publisher": "IoTeX (iotexproject/iotex-core)",
+    "date": "2026-12-15",
+    "url": "https://github.com/iotexproject/iotex-core/pull/5104",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1125",
+    "title": "iotex-core pull request 5111, which adds the IIP-64 PQVerifier precompile at 0x64000B behind a ToBeEnabled fork gate, merged to master on 17 December 2026 and in no release",
+    "publisher": "IoTeX (iotexproject/iotex-core)",
+    "date": "2026-12-17",
+    "url": "https://github.com/iotexproject/iotex-core/pull/5111",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1126",
+    "title": "iotex-core release v2.5.3, the newest release of the node, published 7 December 2026. It predates both the transport change and the PQVerifier precompile, so no release of the node carries either",
+    "publisher": "IoTeX (iotexproject/iotex-core)",
+    "date": "2026-12-07",
+    "url": "https://github.com/iotexproject/iotex-core/releases/tag/v2.5.3",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1127",
+    "title": "THORChain's next moves: v3.22.0 by Dec 11, an aggregator relaunch and a post-quantum push, the project's recap of its weekly development call",
+    "publisher": "THORChain (blog.thorchain.org)",
+    "date": "2026-12-10",
+    "url": "https://blog.thorchain.org/thorchains-next-moves-v322-by-dec-11-an-aggregator-relaunch-and-a-post-quantum-push",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1128",
+    "title": "Soda Labs on THORChain's real crypto risk and its post-quantum path, THORChain's recap of a podcast episode. It records the limit that shapes the plan: THORChain's vaults are threshold-signed by roughly 19 nodes, while \"the largest post-quantum TSS he has seen handles only about five or six parties\", and it states that THORChain \"cannot adopt ML-DSA for Bitcoin unless Bitcoin does\", while Cosmos offers ML-DSA for the chain's own accounts and validators",
+    "publisher": "THORChain (blog.thorchain.org)",
+    "date": "2026-12-10",
+    "url": "https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1129",
+    "title": "THORNode release v3.22.0, released 12 December 2026, which raised the consensus version from 20 to 22 at upgrade height 29048000 after approval with 69.47% of the vote",
+    "publisher": "THORChain (gitlab.com/thorchain/thornode)",
+    "date": "2026-12-12",
+    "url": "https://gitlab.com/thorchain/thornode/-/releases/v3.22.0",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1130",
+    "title": "THORNode merge request 5443, which upgrades go-libp2p from v0.11.0 to v0.52.0 on the Bifrost and TSS peer-to-peer layer, opened 3 December 2026 and merged to the develop branch on 21 December 2026. Its own description states the effect: it \"changes transport security to TLS 1.3 only (Noise is no longer offered)\", and with Go 1.26 that \"enables hybrid post-quantum key exchange (X25519MLKEM768)\", which THORChain infers from libp2p leaving the curve preferences unset rather than from a measured handshake. The stated motive is harvest-now-decrypt-later defence for recorded peer traffic. It is merged after release v3.22.0 of 12 December 2026, so no release carries it yet",
+    "publisher": "THORChain (gitlab.com/thorchain/thornode)",
+    "date": "2026-12-03",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5443",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1131",
+    "title": "THORNode merge request 5448, \"ML-DSA-65 validator updates and in-place consensus key rotation\", one of the seven opened on 3 December 2026 and still open and unmerged when read",
+    "publisher": "THORChain (gitlab.com/thorchain/thornode)",
+    "date": "2026-12-03",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5448",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1132",
+    "title": "THORNode merge request 5449, \"opt-in ML-DSA-65 accounts and atomic PQ migration\", one of the seven opened on 3 December 2026 and still open and unmerged when read",
+    "publisher": "THORChain (gitlab.com/thorchain/thornode)",
+    "date": "2026-12-03",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1133",
+    "title": "Conflux's post-quantum migration roadmap, published as an article on its own X account: a dedicated post-quantum testnet whose launch date \"will be announced separately\" is to compare ML-DSA-44 as the baseline, Falcon-512 and SLH-DSA-SHA2-128s; ERC-4337 post-quantum smart contract wallets on eSpace are to \"complete testing and security audits by mid-2027\" and then reach mainnet users without a hard fork; the native account system and the migration of PoS consensus to post-quantum signatures are expected \"within 2028\" through several hard forks; and the overall migration target is 2029. Changes to mainnet rules go through the Conflux Improvement Proposal process",
+    "publisher": "Conflux Network (@Conflux_Network)",
+    "date": "2026-12-09",
+    "url": "https://x.com/Conflux_Network/status/2130603422613372983",
+    "kind": "x",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1134",
+    "title": "cfx_pq_signature, the experimental post-quantum signature crate on Conflux's pq-signatures-poc branch, at the commit read. It implements ML-DSA-44 (1312-byte public key, 2420-byte signature), FN-DSA-512 (897 and 666 bytes), SLH-DSA-SHA2-128s (32 and 7856 bytes) and LMS of RFC 8554. The branch head had not moved from this commit when it was read, and the file does not exist on the repository's default branch",
+    "publisher": "Conflux Network (Conflux-Chain/conflux-rust)",
+    "url": "https://github.com/Conflux-Chain/conflux-rust/blob/8d264dc6795fa26c43df087deb1524df1a21d153/crates/cfx_pq_signature/src/lib.rs",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1135",
+    "title": "The node configuration on Conflux's pq-signatures-poc branch, at the commit read, where post_quantum_signatures_transition_height sets the height at which the prototype's rules would apply. Neither this setting nor any other mention of post-quantum cryptography exists in the same file on the repository's default branch",
+    "publisher": "Conflux Network (Conflux-Chain/conflux-rust)",
+    "url": "https://github.com/Conflux-Chain/conflux-rust/blob/8d264dc6795fa26c43df087deb1524df1a21d153/crates/config/src/configuration.rs#L217-L218",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1136",
+    "title": "HashKey Group Launches Phased Post-Quantum Security Initiative, HashKey Group's announcement of 21 December 2026, distributed over a paid newswire; no copy of it was found on hashkey.com, whose pages are served by a script and could not be read. It names no algorithm, no date and no milestone: it speaks of \"benchmarking against international Post-Quantum Cryptography (PQC) standards\" and of \"evaluating how new algorithms integrate\". HSK Chain appears in one sentence: \"Leveraging HSK Chain and its institutional service suite, HashKey Group is exploring quantum-resistant digital signatures and migration frameworks\". No proof of concept, prototype, benchmark or paper is cited",
+    "publisher": "HashKey Group, over EIN Presswire",
+    "date": "2026-12-21",
+    "url": "https://www.einpresswire.com/article/964008327/hashkey-group-launches-phased-post-quantum-security-initiative-to-safeguard-digital-assets-and-financial-infrastructure",
+    "kind": "media",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1137",
+    "title": "HSK Chain's cryptography documentation, at the commit read, which describes the chain's classical signature scheme and says nothing about post-quantum cryptography. The file was last changed on 30 April 2025, almost twenty months before the group's announcement",
+    "publisher": "HashKey (HSKChain/documentation)",
+    "url": "https://github.com/HSKChain/documentation/blob/09e193c67179eadf9a6f497aa07251cc6106ebf9/contents/docs/Knowledge/cryptography/index.mdx#L93-L102",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1138",
+    "title": "HSK Chain's entry in the Superchain Registry, at the commit read, which records chain 177 as an OP Stack chain with governed_by_optimism = false and Ethereum data availability",
+    "publisher": "Optimism (ethereum-optimism/superchain-registry)",
+    "url": "https://github.com/ethereum-optimism/superchain-registry/blob/f03068f75ce200dd39c6f77639015cc6fc413d34/superchain/configs/mainnet/hashkeychain.toml#L5-L6",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1139",
+    "title": "Decred releases v1.7, the project's own announcement, which says Decred \"has added post-quantum secure mixing to Stakeshuffle, its opt-in privacy system\", giving \"robust protection for privacy of mixed coins against quantum computers\". The claim is about the privacy of the mix and not about the signatures that spend coins",
+    "publisher": "Decred",
+    "date": "2022-01-24",
+    "url": "https://decred.org/news/2022-01-24-decred-releases-1.7/",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1140",
+    "title": "The key agreement of Decred's mixing package, at the commit read, which imports github.com/companyzero/sntrup4591761, an implementation of the Streamlined NTRU Prime 4591^761 key-encapsulation mechanism. It is used to agree the keys that encrypt the mix, and signs nothing",
+    "publisher": "Decred (decred/dcrd)",
+    "url": "https://github.com/decred/dcrd/blob/fb1f4b708dc40e67070aef3dcc0008c31491e8a3/mixing/keyagreement.go#L22-L28",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1141",
+    "title": "The signature types of Decred's consensus, at the commit read, which are exactly three and all classical: ECDSA on secp256k1, Ed25519 and Schnorr on secp256k1. The file was last changed in 2018",
+    "publisher": "Decred (decred/dcrd)",
+    "url": "https://github.com/decred/dcrd/blob/fb1f4b708dc40e67070aef3dcc0008c31491e8a3/dcrec/common.go#L12-L22",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1142",
+    "title": "Notes on Post-Quantum Arweave #1, published by Arweave's founder on his personal X account: Arweave \"has no dependency on elliptical curve cryptography\", RSA-4096 has been the key standard since launch in 2018, and ECC, optional since early 2025, carried 0.134% of transactions over five days. On what comes next: \"fully post-quantum signature support is clearly needed in the near future\", and the core engineering crew favour \"adopting hash-based signatures for wallets, rather than the newer approaches that depend on the mathematical properties of certain lattice manipulation problems\", through \"the coming PQC hard-fork\". It names no scheme and no date, says the team is tracking BIP360 and the SHRINCS design work for a possible common standard, and closes \"More as the design and implementation progresses\"",
+    "publisher": "Arweave's founder, on a personal X account (@samecwilliams)",
+    "date": "2026-12-12",
+    "url": "https://x.com/samecwilliams/status/2131803607347744980",
+    "kind": "x",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1143",
+    "title": "The Arweave Ecosystem account's repost of that post. The account carries 106,600 followers and describes itself in its own pinned post as \"a community aggregator of posts from across the Arweave ecosystem\", so it is the nearest thing to an organisational channel that carried the plan",
+    "publisher": "Arweave Ecosystem (@ArweaveEco)",
+    "date": "2026-12-12",
+    "url": "https://x.com/ArweaveEco/status/2131803607347744980",
+    "kind": "x",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1144",
+    "title": "Arweave's key constants, at the commit read, which set RSA with a 4096-bit private key as the default key type and also define an Ed25519 signature type",
+    "publisher": "Arweave (ArweaveTeam/arweave)",
+    "url": "https://github.com/ArweaveTeam/arweave/blob/933a8a99a12f4c1dfaab4a33ad02d002e2be1a0c/apps/arweave_lib/include/arweave_lib_constants_base.hrl#L37-L47",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1145",
+    "title": "The Forward Research blog, which the Arweave Ecosystem account names as \"the home for updates from the Arweave foundation on protocol upgrades, new products, and theory\". It held four posts when read, the newest of 25 August 2026, and none of them mentions quantum or post-quantum cryptography. arweave.org itself has no blog or news page. The index is undated",
+    "publisher": "Forward Research (fwd.arweave.net), undated index",
+    "url": "https://fwd.arweave.net/#/blog",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1146",
+    "title": "The staking certificate code of Kite's Avalanche node fork, at the commit read, which generates the validator's TLS key with ECDSA on the NIST P-256 curve",
+    "publisher": "Kite AI (gokite-ai/avalanchego)",
+    "url": "https://github.com/gokite-ai/avalanchego/blob/89327256f71b9b5c6f96c61b9c7ceb95cff40217/staking/tls.go#L99",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1147",
+    "title": "Kite's developer documentation, read in full at its current head: 126 files, not one of which is about cryptography, and no mention of quantum or post-quantum cryptography anywhere. gokite.ai/blog returns 404 and docs.gokite.ai carries nothing on the subject either. The documentation is undated and its repository was last changed on 4 June 2026",
+    "publisher": "Kite AI (gokite-ai/developer-docs), undated",
+    "url": "https://github.com/gokite-ai/developer-docs",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1148",
+    "title": "MegaETH's blog and news index, read in full: no mention of quantum or post-quantum cryptography in any post. The index is undated; the newest post was of 22 December 2026 when read. The project's foundation renamed itself MEGA on 10 November 2026",
+    "publisher": "MegaETH (megaeth.com), undated index",
+    "url": "https://www.megaeth.com/blog-news",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1149",
+    "title": "MegaETH's documentation repository, read at its current head: 137 files, none about cryptography and none mentioning quantum or post-quantum cryptography. The repository was last changed on 9 December 2026 and the documentation is undated",
+    "publisher": "MegaETH (megaeth-labs/documentation), undated",
+    "url": "https://github.com/megaeth-labs/documentation",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1150",
+    "title": "Manta Pacific's documentation on the OP Stack, which describes the chain as an OP Stack rollup settling on Ethereum. The documentation repository, read at its current head, holds 361 files and mentions quantum or post-quantum cryptography in none of them. The pages are undated and the repository was last changed on 10 August 2026",
+    "publisher": "Manta Network (docs.manta.network), undated",
+    "url": "https://docs.manta.network/docs/concepts/OPStack",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1151",
+    "title": "manta.network, the project's own site, which has no working blog or news index: /blog, /blog/ and /news all return 404, and the only post reachable from the home page is about an offline AI assistant. The site is undated",
+    "publisher": "Manta Network (manta.network), undated",
+    "url": "https://manta.network/",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1152",
+    "title": "Katana's own security overview, at the commit read, which states what the chain runs: \"Katana utilizes a minimally customized version of the OP Stack, augmented with Succinct's SP1 prover.\" The page says nothing about quantum or post-quantum cryptography, and neither does any other file of the documentation, read at its current head",
+    "publisher": "Katana (katana-network/katana-docs)",
+    "url": "https://github.com/katana-network/katana-docs/blob/0b2e239c2e8a33bf0a16c28c86f35f344e2d0890/docs/katana/additional-resources/security-overview.md",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1153",
+    "title": "Katana's blog index, read in full: no mention of quantum or post-quantum cryptography in any post. The index is undated; the newest post was of 22 December 2026 when read",
+    "publisher": "Katana (katana.network), undated index",
+    "url": "https://katana.network/blog",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "CH-1154",
+    "title": "Post-Quantum Proofs Are Live on Mainnet",
+    "publisher": "Matter Labs (Prividium newsroom)",
+    "date": "2026-12-23",
+    "url": "https://prividium.com/newsroom/post-quantum-proofs-live-mainnet",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1155",
+    "title": "Accelerating post-quantum readiness on the XRP Ledger",
+    "publisher": "Ripple and the XRP Ledger Foundation (xrpl.org blog)",
+    "date": "2026-12-23",
+    "url": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1156",
+    "title": "Post-quantum readiness on the XRP Ledger is accelerating (on X)",
+    "publisher": "XRP (@XRP)",
+    "date": "2026-12-23",
+    "url": "https://x.com/XRP/status/2135768382704124123",
+    "kind": "x",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1170",
+    "title": "Sei Labs ran full post-quantum ML-DSA-44 at Sei mainnet scale on Axion (thread, on X)",
+    "publisher": "Sei (@SeiNetwork)",
+    "date": "2026-12-23",
+    "url": "https://x.com/SeiNetwork/status/2135800240603300011",
+    "kind": "x",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1171",
+    "title": "SIP-9: Post-Quantum P2P Transport for Sei Giga (Draft)",
+    "publisher": "Sei Improvement Proposals (GitHub)",
+    "date": "2026-12-24",
+    "url": "https://github.com/sei-protocol/sips/blob/6f71b73324e5e38d64b2f6364465d29e48306aac/sips/sip-9.md",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1172",
+    "title": "SIP-8: Same-Sender Post-Quantum Transaction Batching (Draft)",
+    "publisher": "Sei Improvement Proposals (GitHub)",
+    "date": "2026-12-23",
+    "url": "https://github.com/sei-protocol/sips/blob/cd5dfb9c0be0e9eca41b35ddce6eb918eee0ef9a/sips/sip-8.md",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1173",
+    "title": "Axion: a high-performance, post-quantum implementation of Sei Giga (README)",
+    "publisher": "Sei Labs (sei-protocol/axion, GitHub)",
+    "date": "2026-12-24",
+    "url": "https://github.com/sei-protocol/axion/blob/7f49d0c30f2c0110e5cdc3e753986fd01e61ee04/README.md",
+    "kind": "code",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1174",
+    "title": "Inside Starknet L1: Four design principles to keep your money safe",
+    "publisher": "Starknet",
+    "date": "2026-12-01",
+    "url": "https://www.starknet.io/L1/blog/starknet-l1-design-principles/",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1175",
+    "title": "Inside Starknet L1: Consensus and Finality",
+    "publisher": "Starknet",
+    "date": "2026-12-22",
+    "url": "https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1176",
+    "title": "Inside Starknet L1: Consensus and Finality (article, on X)",
+    "publisher": "Starknet (@Starknet)",
+    "date": "2026-12-22",
+    "url": "https://x.com/Starknet/status/2135371788347650428",
+    "kind": "x",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1177",
+    "title": "[crypto] Add ML-DSA-44 (FIPS 204) to aptos-crypto via mldsa-native (pull request 21234, merged)",
+    "publisher": "Aptos Labs (aptos-labs/aptos-core, GitHub)",
+    "date": "2026-12-15",
+    "url": "https://github.com/aptos-labs/aptos-core/pull/21234",
+    "kind": "code",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1178",
+    "title": "Aptos devnet, mainnet and testnet feature flags (0x1::features::Features): flag 133 ML_DSA_44_SIGNATURE enabled on devnet only",
+    "publisher": "Aptos fullnode REST API (api.devnet.aptoslabs.com, api.mainnet.aptoslabs.com, api.testnet.aptoslabs.com)",
+    "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "kind": "code",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1179",
+    "title": "SIMD-0772: Post-Quantum Consensus Safety, the merged file on main, with status Draft and three feature entries each the literal <feature-key> placeholder",
+    "publisher": "solana-foundation/solana-improvement-documents (GitHub); Charlie Li, Ashwin Sekar",
+    "date": "2026-12-23",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/22a89cbdb526db9f08ec05e5cc3f813ade5e5568/proposals/0772-post-quantum-consensus-safety.md",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1180",
+    "title": "pq edgenet test cluster, machine-readable status (info.json): created 2026-12-23T15:30:47Z, ttl 14d, status running, eight nodes, and the extra feature TxV2Dev111... \"Enable V2 transactions with typed signatures\"",
+    "publisher": "Solana",
+    "date": "2026-12-23",
+    "url": "https://edgenet.solana.com/info.json",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1185",
+    "title": "Add ERC: Private Policy Keystore (pull request 2413, open, Draft, placeholder number 9999)",
+    "publisher": "Nicolas Consigny and Vitalik Buterin (ethereum/ERCs, GitHub)",
+    "date": "2026-12-22",
+    "url": "https://github.com/ethereum/ERCs/pull/2413",
+    "kind": "official",
+    "accessed": "2026-12-24"
   }
 ]

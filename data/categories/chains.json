@@ -6,7 +6,7 @@
     "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
     "A third column, TLS transport, records a post-quantum key exchange on a chain's own connections where one has been published. It is the layer where real deployment has gone furthest, and the one easiest to misread: it protects traffic that somebody records today against decryption later, and does nothing against a forged signature. Most rows are blank there because nobody has searched them, not because nothing was found."
   ],
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "layers": [
     "accounts",
     "consensus",
@@ -1031,13 +1031,14 @@
           ]
         },
         {
-          "text": "[[std:simd-0772]], post-quantum consensus safety: an opt-in finality signal on top of Alpenglow, targeted for Feb 2027 [[CH-1020]]. Validators register {{ml-dsa|ML-DSA-44}} keys on their vote accounts and sign finalisation votes after replaying a block Alpenglow has finalised; the signers must hold at least 60 per cent of admitted stake in both that epoch and the next [[CH-1021]]. The proposal covers finality safety only and states that it guarantees neither liveness nor that the scheduled leader produced the block; it is still Draft, with its three feature keys unassigned [[CH-1021]].",
+          "text": "[[std:simd-0772]], post-quantum consensus safety: an opt-in finality signal on top of Alpenglow, targeted for Feb 2027 [[CH-1020]]. Validators register {{ml-dsa|ML-DSA-44}} keys on their vote accounts and sign finalisation votes after replaying a block Alpenglow has finalised; the signers must hold at least 60 per cent of admitted stake in both that epoch and the next [[CH-1021]]. The proposal covers finality safety only and states that it guarantees neither liveness nor that the scheduled leader produced the block; it was merged into the proposals directory on 23 Dec 2026 but is still Draft, with its three feature keys unassigned, and a merge is not an acceptance [[CH-1021]] [[CH-1179]].",
           "layer": "consensus",
           "level": "planned",
           "date": "2027-02",
           "refs": [
             "CH-1020",
-            "CH-1021"
+            "CH-1021",
+            "CH-1179"
           ]
         },
         {
@@ -1098,15 +1099,26 @@
           ]
         },
         {
-          "text": "[[std:simd-0772]] as filed (pull request opened 16 Dec 2026, proposal status Draft, three feature keys unassigned): an opt-in post-quantum finality signal layered on Alpenglow, not a replacement for its cryptography [[CH-1021]]. Validators attach an {{ml-dsa|ML-DSA-44}} public key to the vote account and broadcast finalisation votes for blocks Alpenglow has already directly finalised, and the signers must hold at least 60 per cent of admitted stake in both the block's epoch and the next [[CH-1021]]. The proposal says it addresses finality safety only: it guarantees neither liveness nor that the scheduled leader produced the post-quantum finalised block, and it names those as work for a later proposal [[CH-1021]]. If an epoch lacks a direct post-quantum proof, verifiers stop reporting post-quantum finality for the epochs after it [[CH-1021]].",
+          "text": "[[std:simd-0772]] as it stands (pull request #772 opened 16 Dec 2026 and merged on 23 Dec 2026; the file is on main with status Draft and three feature entries, each the literal placeholder <feature-key>): an opt-in post-quantum finality signal layered on Alpenglow, not a replacement for its cryptography [[CH-1021]] [[CH-1179]]. Validators attach an {{ml-dsa|ML-DSA-44}} public key to the vote account and broadcast finalisation votes for blocks Alpenglow has already directly finalised, and the signers must hold at least 60 per cent of admitted stake in both the block's epoch and the next [[CH-1179]]. The proposal says it addresses finality safety only: it guarantees neither liveness nor that the scheduled leader produced the post-quantum finalised block, and it names those as work for a later proposal [[CH-1179]]. If an epoch lacks a direct post-quantum proof, verifiers stop reporting post-quantum finality for the epochs after it [[CH-1179]].",
           "refs": [
-            "CH-1021"
+            "CH-1021",
+            "CH-1179"
           ]
         },
         {
-          "text": "Update of 18 Dec 2026 (on X): Anza says post-quantum transactions are live on edgenet, a new public test cluster running Agave, where a v2 transaction signed by an {{ml-dsa|ML-DSA-44}} key needs no Ed25519 fee payer [[CH-0996]]. That is the native signer of [[std:simd-0759]] rather than signing checked by an application program, and it delivers the public cluster Solana Developers promised on 16 Dec [[CH-0905]]. The cluster's own page gives it a seven-day time to live from 17 Dec, its own genesis hash, and nodes running a developer's fork of Agave rather than a release, so the feature is on neither mainnet, devnet nor testnet [[CH-0997]]",
+          "text": "A merge is not an acceptance, and none of the three proposals behind Solana's dates is accepted: [[std:simd-0742]] (merged 30 Nov 2026, status Draft), [[std:simd-0759]] (merged 17 Dec 2026, status Idea) and [[std:simd-0772]] (merged 23 Dec 2026, status Draft) are all in the proposals directory on main, and not one carries a feature key, the gate that would switch it on for a cluster [[CH-0863]] [[CH-0998]] [[CH-1179]]. The first two still carry the template sentence, which says the key is filled in \"once accepted\"; the third carries the literal <feature-key> three times instead [[CH-0998]] [[CH-1179]]",
+          "refs": [
+            "CH-0863",
+            "CH-0998",
+            "CH-1179"
+          ]
+        },
+        {
+          "text": "Update of 18 Dec 2026 (on X): Anza announced post-quantum transactions on edgenet, a public test cluster running Agave, where a v2 transaction signed by an {{ml-dsa|ML-DSA-44}} key needs no Ed25519 fee payer [[CH-0996]]. The cluster's own status file activates the feature TxV2Dev111..., \"Enable V2 transactions with typed signatures\", at genesis, and [[std:simd-0759]] lets a typed signer be the fee payer, so that is the cluster's configuration and not only Anza's word [[CH-1180]] [[CH-0862]]. That signer is native to the protocol rather than signing checked by an application program, and the cluster is the public one Solana Developers promised on 16 Dec [[CH-0905]]. The cluster was recreated on 23 Dec 2026 with a new genesis hash and a fourteen-day time to live, which runs to about 6 Jan 2027; its eight nodes all run one developer's fork of Agave rather than a release, so the feature is on neither mainnet, devnet nor testnet [[CH-0997]] [[CH-1180]]",
           "refs": [
             "CH-0996",
+            "CH-1180",
+            "CH-0862",
             "CH-0905",
             "CH-0997"
           ]
@@ -1148,9 +1160,10 @@
           ]
         },
         {
-          "text": "Anza's technical update (3 Dec): a private prototype cluster where every signature is post-quantum (votes with Ax, hash-based and {{xmss}}-like; transactions, blocks and gossip with Falcon-512; validator links with ML-{{kem}}) reached consensus and sustained about 18,400 transfers/s on 8 validators (simple workload, not a mainnet projection) [[CH-0017]]",
+          "text": "Anza's technical update (3 Dec): a private prototype cluster where every signature is post-quantum (votes with Ax, hash-based and {{xmss}}-like; transactions, blocks and gossip with Falcon-512; validator links with ML-{{kem}}) reached consensus and sustained about 18,400 transfers/s on 8 validators (simple workload, not a mainnet projection) [[CH-0017]]. Those 8 validators are Anza's own private cluster, not the public edgenet cluster, which also runs eight nodes: the two are different clusters that happen to be the same size [[CH-0017]] [[CH-0997]]",
           "refs": [
-            "CH-0017"
+            "CH-0017",
+            "CH-0997"
           ]
         },
         {
@@ -1204,7 +1217,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "legacy_keys": {
         "label": "Classical key still signs",
         "text": "The PQ Key Registry records a commitment to post-quantum keys “authorized by its current signature”, and Anza's own steps put the change last, “switch, only if needed”, after the chain stops accepting {{eddsa|Ed25519}} [[CH-0017]]. Until then the Ed25519 key signs every transaction, and it can replace or remove the commitment “at any time” [[CH-0017]]",
@@ -1555,13 +1568,20 @@
           ]
         },
         {
-          "text": "A second post-quantum scheme sits in the code and on no network: aptos-core's features.move defines ML_DSA_44_SIGNATURE as flag 133, added on 17 Dec 2026 with the commit that put {{ml-dsa|ML-DSA-44}} into single_key [[CH-1033]]. That flag reads disabled on mainnet, testnet and devnet on 21 Dec 2026 [[CH-1032]] [[CH-1038]] [[CH-1039]], and no AIP proposes it: the 148 AIPs are unchanged since 8 Dec 2026 [[CH-1007]]",
+          "text": "A second post-quantum scheme is now switched on for devnet and no other network: aptos-core's features.move defines ML_DSA_44_SIGNATURE as flag 133, added on 17 Dec 2026 with the commit that put {{ml-dsa|ML-DSA-44}} into single_key [[CH-1033]]. On 24 Dec 2026 that flag reads enabled on devnet and disabled on mainnet and testnet [[CH-1178]], where on 21 Dec it read disabled on all three [[CH-1032]] [[CH-1038]] [[CH-1039]], and no AIP proposes it: the 148 AIPs are unchanged since 8 Dec 2026 [[CH-1007]]",
           "refs": [
             "CH-1033",
+            "CH-1178",
             "CH-1032",
             "CH-1038",
             "CH-1039",
             "CH-1007"
+          ]
+        },
+        {
+          "text": "Where that code comes from: the pull request merged into aptos-core on 15 Dec 2026 adds {{ml-dsa|ML-DSA-44}} to aptos-crypto on top of mldsa-native v2.1.0, vendored unmodified in a separate Aptos repository and pinned by commit, with portable C only and no assembly or runtime CPU dispatch, so every validator runs the same implementation. Keys are the raw 1,312-byte public key and 2,420-byte signature of [[std:fips-204]], signing is randomised, and the context is empty [[CH-1177]]",
+          "refs": [
+            "CH-1177"
           ]
         },
         {
@@ -1609,7 +1629,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-24",
       "legacy_keys": {
         "label": "Replaced",
         "text": "An account adopts the scheme in place, and a rotation replaces the authentication key outright, so the classical key it replaces can no longer authorise a transaction — but the same call can rotate back to a classical key [[CH-0299]]. Nothing is forced and no deadline is published: Aptos says accounts opt in at the same address and that the existing signature schemes keep working [[CH-1036]]",
@@ -1631,17 +1651,19 @@
         "accounts": {
           "level": "testing",
           "where": "testnet",
-          "text": "Post-quantum signatures on a test network; key rotation keeps the address; one-time-key contingency [[CH-0026]] [[CH-0027]]",
+          "text": "Four post-quantum signature algorithms tested on AlphaNet, {{ml-dsa}} among them, and a hybrid prototype on Devnet; key rotation keeps the address; one-time-key contingency [[CH-0026]] [[CH-0027]] [[CH-1155]]",
           "refs": [
             "CH-0026",
-            "CH-0027"
+            "CH-0027",
+            "CH-1155"
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "Validators, consensus and the P2P layer are being assessed [[CH-0027]]. No scheme or date named (searched 2026-12-11)",
+          "level": "planned",
+          "text": "Ripple and the XRPL Foundation say they are building post-quantum signatures for validators, \"which protect consensus and the connection between servers\", with signatures targeted to be ready for a validator vote by the end of Q1 2027 [[CH-1155]]. No scheme named for the validator signatures, and no formal proposal in XRPL Standards yet (searched 2026-12-24)",
+          "short": "Validator signatures are being built, targeted for a validator vote by the end of Q1 2027.",
           "refs": [
-            "CH-0027"
+            "CH-1155"
           ]
         }
       },
@@ -1652,12 +1674,12 @@
         "ecdsa-secp256k1",
         "eddsa-ed25519"
       ],
-      "params": "ML-DSA (tested on AlphaNet); one-time-key contingency (scheme not named)",
+      "params": "Four PQ algorithms tested on AlphaNet, ML-DSA among them; one-time-key contingency (scheme not named)",
       "milestone": {
-        "text": "2027 priority; detailed plan by end-2026 [[CH-0028]]",
-        "date": "2027",
+        "text": "End of Q1 2027: post-quantum signatures for accounts and validators proposed for a validator vote, with the mainnet transition to follow through 2027 [[CH-1155]]",
+        "date": "2027-03",
         "refs": [
-          "CH-0028"
+          "CH-1155"
         ]
       },
       "details": [
@@ -1698,6 +1720,32 @@
           ]
         },
         {
+          "text": "On 23 Dec 2026 Ripple and the XRPL Foundation set the target on xrpl.org: post-quantum signatures ready for a validator vote by the end of Q1 2027, with the full mainnet transition through 2027, replacing the 2028 target of the April roadmap [[CH-1155]]. The same day the @XRP account posted the announcement, calling it \"a community effort\" [[CH-1156]]",
+          "refs": [
+            "CH-1155",
+            "CH-1156"
+          ]
+        },
+        {
+          "text": "The detailed plan has slipped: the December announcement promised it by year-end [[CH-0028]], and the 23 Dec post says the technical roadmap is now expected in January 2027 [[CH-1155]]",
+          "refs": [
+            "CH-0028",
+            "CH-1155"
+          ]
+        },
+        {
+          "text": "Both layers are named: post-quantum signatures are being built \"for accounts, which protect funds, and for validators, which protect consensus and the connection between servers\". A migration toolkit is promised for deriving post-quantum keys, with guidance on dormant accounts and ones with lost keys, and holders need take no action today [[CH-1155]]",
+          "refs": [
+            "CH-1155"
+          ]
+        },
+        {
+          "text": "The XRPL Foundation tested four post-quantum signature algorithms on AlphaNet, an experimental network, {{ml-dsa}} among them; across six transitions AlphaNet kept processing ledgers without a network reset. Project Eleven, with Ripple, built the hybrid proof of concept and measured its performance on Devnet [[CH-1155]]",
+          "refs": [
+            "CH-1155"
+          ]
+        },
+        {
           "text": "Address model: the address is a hash of the public key, so a key is exposed at its first signed transaction",
           "refs": []
         },
@@ -1708,7 +1756,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-24",
       "legacy_keys": {
         "label": "Retirement announced",
         "text": "No post-quantum signature runs on Mainnet, and the mechanism Ripple names is the native regular key pair, after which “you can use either the master key pair or the regular key to authorize transactions”: “you cannot change or remove the master key pair, but you can disable it”, and a regular key can re-enable it [[CH-0201]]. Phase 1 of Ripple's roadmap is a Q-Day recovery in which the network stops accepting classical signatures [[CH-0026]]",
@@ -1945,9 +1993,11 @@
         },
         "consensus": {
           "level": "planned",
-          "text": "Proposed hash-based Starknet L1: testnet about mid-January 2027, mainnet Q1 2027 (binding vote pending) [[CH-0039]]",
+          "text": "Proposed hash-based Starknet L1: testnet about mid-January 2027, mainnet Q1 2027 (binding vote pending) [[CH-0039]]. Starknet set that chain's consensus design on 22 Dec 2026: proof-of-work, merged-mined with Bitcoin, so it has no validator set and no consensus signature to replace, with a finality rule whose safety property Starknet says it proved in Lean [[CH-1175]]. A non-binding governance poll on the direction opened the same day, the binding vote and the whitepaper are still to come, and Starknet's own disclaimer calls the design a proposal subject to further development and approvals [[CH-1175]]",
+          "short": "A proposed hash-based L1, whose consensus would be proof-of-work merged-mined with Bitcoin rather than post-quantum validator signatures.",
           "refs": [
-            "CH-0039"
+            "CH-0039",
+            "CH-1175"
           ]
         }
       },
@@ -2020,9 +2070,28 @@
             "CH-0634",
             "CH-0635"
           ]
+        },
+        {
+          "text": "Update 22 Dec 2026: the second post of Starknet's \"Inside Starknet L1\" series settles how the proposed chain would agree on its history, and the answer is not a signature. Consensus would be proof-of-work merged-mined with Bitcoin, so one hash attempt counts for both chains, miners are paid Starknet L1 block rewards in STRK on top of Bitcoin's, and the chain has no validator set, no slashing and no voting rounds [[CH-1175]]. The @Starknet account carried the post the same day as an article [[CH-1176]]",
+          "refs": [
+            "CH-1175",
+            "CH-1176"
+          ]
+        },
+        {
+          "text": "Finality in that design: about an hour after a node first sees a block it opens a window of a few minutes, and marks the block final if no chain with more work arrives, after which it never builds on a chain that leaves the block out. Starknet says it used Lean to prove that no two connected honest nodes finalise competing blocks at the same height, and states the trade-off itself: an attacker with enough hashrate can pause finality but cannot undo a finalised block, because the design puts safety ahead of liveness. The finalised consensus design is promised in a whitepaper that has not been published [[CH-1175]]",
+          "refs": [
+            "CH-1175"
+          ]
+        },
+        {
+          "text": "The first post of the same series (1 Dec 2026) gives the design principles: the base layer would rely \"exclusively on hash-based cryptography for its signatures, hashing and proofs\", launch with several hash-based signature schemes, and encourage each signer in an account to hold two public keys with different internal hash functions, so that a scheme the protocol treats as weakened stops being accepted without accounts or assets migrating. It would hold and move STRK at launch with a small fixed set of actions, support user-set delays on outgoing transfers and optional guardians, and leave applications on Starknet L2, which L1 would check with {{stark}} proofs once native settlement is in place [[CH-1174]]",
+          "refs": [
+            "CH-1174"
+          ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-24",
       "legacy_keys": {
         "label": "Separate account",
         "text": "A post-quantum account is a new account contract a user deploys through Starknet's {{account-abstraction|account abstraction}}, experimental and not audited for production custody; migration tools for existing contracts are phase 2 of the roadmap, and no mechanism is described [[CH-0038]]",
@@ -2716,6 +2785,12 @@
         {
           "text": "A leanSPHINCS key is specified for a limited number of signing requests, 130,687 in its standard profile and 33,981,680 for an automated key, and neither the verifier nor the protocol counts them, so a high-volume signer must move to a new key before the limit [[std:eip-8141]]",
           "refs": []
+        },
+        {
+          "text": "A draft picks the same signature without adding to the plan: [[std:draft-erc-private-policy-keystore|title]], opened on 22 Dec 2026 by Nicolas Consigny with Vitalik Buterin as co-author, is a privacy proposal that keeps an authorisation policy in a storage slot and reads it in zero knowledge, and its post-quantum content is one paragraph of its Security Considerations: everything it describes is \"fully hash-based\", and \"we recommend using leanSPHINCS for keys by default\" [[CH-1185]]. So it corroborates the leanSPHINCS default rather than proposing anything post-quantum. It is open and unmerged, status Draft, and carries the placeholder number 9999 until an editor assigns one, with its test cases and its reference implementation both marked TBD (read 24 Dec 2026) [[CH-1185]]",
+          "refs": [
+            "CH-1185"
+          ]
         },
         {
           "text": "The same call also declined [[std:eip-8298]] (SETCODEFROM) and a separate custom sweep threshold for validators, and scheduled an opcode reservation [[CH-0991]]",
@@ -3661,6 +3736,7 @@
     },
     {
       "id": "optimism",
+      "cmc_id": 11840,
       "name": "Optimism / Superchain",
       "url": "https://optimism.io",
       "channels": {
@@ -4067,6 +4143,7 @@
     },
     {
       "id": "arbitrum",
+      "cmc_id": 11841,
       "name": "Arbitrum",
       "url": "https://arbitrum.io",
       "channels": {
@@ -4328,6 +4405,7 @@
     },
     {
       "id": "zksync-era",
+      "cmc_id": 24091,
       "name": "ZKsync Era",
       "url": "https://zksync.io",
       "channels": {
@@ -4344,9 +4422,11 @@
         },
         "consensus": {
           "level": "partly-live",
-          "text": "Airbender prover described as post-quantum by Matter Labs; settlement and sequencer depend on Ethereum, no plan [[CH-0100]]",
+          "text": "Proofs only: Matter Labs says a hash-based proof is now checked on every batch beside the {{bn254}} one [[CH-1154]]. A prover is not a block signer, and the sequencer and settlement still depend on Ethereum, with no plan published [[CH-0100]]",
+          "short": "Proofs only: a prover is not a block signer, and sequencing and settlement still depend on Ethereum.",
           "refs": [
-            "CH-0100"
+            "CH-0100",
+            "CH-1154"
           ]
         }
       },
@@ -4372,6 +4452,12 @@
           ]
         },
         {
+          "text": "On 23 Dec 2026 Matter Labs said ZKsync Era and its own Prividium chain verify a second, entirely hash-based proof on every batch they settle, beside the existing {{bn254}} proof, which is not retired; both must accept a batch, and retirement waits on an external audit and a formal-verification assessment expected in Q1 2027 [[CH-1154]]. Transaction signatures are untouched and follow Ethereum's roadmap [[CH-1154]]. The Rollup proofs page grades the proof system itself",
+          "refs": [
+            "CH-1154"
+          ]
+        },
+        {
           "text": "Accounts: ZKsync has native account abstraction, so a {{smart-account|smart account}} could verify {{ml-dsa}}, {{fn-dsa|Falcon}} or {{slh-dsa}} signatures without a protocol change, but no audited post-quantum account has been published; default accounts use {{ecdsa}} (secp256k1)",
           "refs": []
         },
@@ -4388,7 +4474,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-24"
     },
     {
       "id": "hyperliquid",
@@ -6280,6 +6366,15 @@
             "CH-0515",
             "CH-1068"
           ]
+        },
+        "transport": {
+          "level": "planned",
+          "text": "SIP-9, a draft created on 23 Dec 2026, would carry the traffic of Sei Giga over three mutually authenticated TLS 1.3 connections, one each for consensus messages, lane proposals and block retrieval, replacing Tendermint's SecretConnection on that listener [[CH-1171]]. Alone among the transport cells on this page it is post-quantum only rather than hybrid: the handshake offers the MLKEM1024 group and nothing else, with [[std:fips-203]] encapsulation keys of 1,568 bytes, and the server must reject a classical or hybrid alternative; peers authenticate with raw public keys signed under ML-DSA-87 by default, or ML-DSA-65 where a network chooses it [[CH-1171]]. Code for it is merged in Axion, Sei's second client, which has no release and runs no network, while Sei's running client keeps the classical SecretConnection [[CH-1173]]",
+          "short": "Draft SIP-9 would put Giga's peer links on TLS 1.3 with ML-KEM-1024; no released client carries it",
+          "refs": [
+            "CH-1171",
+            "CH-1173"
+          ]
         }
       },
       "schemes": [
@@ -6326,9 +6421,36 @@
           "refs": [
             "CH-0532"
           ]
+        },
+        {
+          "text": "On 23 Dec 2026 Sei said on X that Sei Labs had run ML-DSA-44 \"at current Sei mainnet scale\" on Axion, a second Sei client written in Rust, with every layer post-quantum from genesis: ML-DSA-44 for consensus and for EVM accounts, and peer links on TLS 1.3 with ML-KEM-1024 and ML-DSA-87 [[CH-1170]]. This was a private 40-validator benchmark cluster across five regions, not a public network, and Sei has published no benchmark report: its own thread lists publishing one, open-sourcing Axion and benchmarking token and order-book workloads as the next steps [[CH-1170]]",
+          "refs": [
+            "CH-1170"
+          ]
+        },
+        {
+          "text": "The figures Sei Labs reported from that private benchmark cluster of 23 Dec 2026, which no report yet documents and which describe no running network: about 80,000 transactions per second unbatched, peaking at 81.7k, at 102,236 gas per transaction; and about 265,000 per second (264k to 268k) with 16 transactions under one signature, at about 27,100 gas per transaction. The cluster was 40 validators in Frankfurt, Ireland, London, Paris and Ohio, each under 84 GiB of RAM, and each unbatched transaction carried the 2,420-byte ML-DSA-44 signature, about 37 times an {{ecdsa}} signature [[CH-1170]]",
+          "refs": [
+            "CH-1170"
+          ]
+        },
+        {
+          "text": "Two further drafts came with that benchmark, both created on 23 Dec 2026: SIP-8 would let one 2,420-byte ML-DSA-44 signature authorise 2 to 16 transactions from the same sender, each keeping its own nonce, fees and receipt, with a first enabled height left unset [[CH-1172]]; SIP-9 is the transport proposal in the TLS column [[CH-1171]]. Axion's own batching, which its announcement calls native to the client and separate from SIP-5, is what the throughput figures used [[CH-1170]] [[CH-1173]]",
+          "refs": [
+            "CH-1172",
+            "CH-1171",
+            "CH-1170",
+            "CH-1173"
+          ]
+        },
+        {
+          "text": "What Axion is: Sei's second, independent client for the EVM-only Giga protocol, in Rust, public on GitHub with no release. Its own README puts post-quantum account authorisation (SIP-5), same-sender batching (SIP-8) and post-quantum committee keys behind a build flag, lists post-quantum TLS transport as optional in both builds, and marks the other client, the one Sei runs today, as classical [[CH-1173]]",
+          "refs": [
+            "CH-1173"
+          ]
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-24"
     },
     {
       "id": "sonic",
@@ -6783,6 +6905,7 @@
     },
     {
       "id": "mantle",
+      "cmc_id": 27075,
       "name": "Mantle",
       "url": "https://www.mantle.xyz",
       "channels": {
@@ -6870,6 +6993,7 @@
     },
     {
       "id": "world-chain",
+      "cmc_id": 13502,
       "name": "World Chain",
       "url": "https://world.org",
       "channels": {
@@ -7027,6 +7151,7 @@
     },
     {
       "id": "unichain",
+      "cmc_id": 7083,
       "name": "Unichain",
       "url": "https://www.unichain.org",
       "channels": {
@@ -7753,6 +7878,7 @@
     },
     {
       "id": "nervos",
+      "cmc_id": 4948,
       "name": "Nervos (CKB)",
       "url": "https://www.nervos.org",
       "kind": "L1 (cell model, proof of work)",
@@ -8137,6 +8263,7 @@
     },
     {
       "id": "gnosis-chain",
+      "cmc_id": 1659,
       "name": "Gnosis Chain",
       "url": "https://docs.gnosischain.com",
       "kind": "L1 (Ethereum-compatible)",
@@ -8270,6 +8397,7 @@
     },
     {
       "id": "zklighter",
+      "cmc_id": 39125,
       "name": "zkLighter (Lighter)",
       "url": "https://docs.lighter.xyz",
       "kind": "L2 (zk rollup)",
@@ -8504,6 +8632,7 @@
     },
     {
       "id": "pi-network",
+      "cmc_id": 35697,
       "name": "Pi Network",
       "url": "https://minepi.com",
       "kind": "L1 (Stellar Consensus Protocol)",
@@ -8618,6 +8747,744 @@
         }
       ],
       "as_of": "2026-12-18"
+    },
+    {
+      "id": "arcblock",
+      "name": "ArcBlock",
+      "url": "https://www.arcblock.io",
+      "kind": "Layer 1",
+      "layers": {
+        "accounts": {
+          "level": "live",
+          "text": "ArcBlock's main chain (xenon-2020-01-15) has carried {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA-SHA2-128s}} accounts since node release v1.33.12 on 5 Dec 2026, and ArcBlock published the chain's first transfer under each scheme and its first {{eddsa|Ed25519}} to ML-DSA-65 account migration [[CH-1113]]. Those transactions are ArcBlock's own and no use by anyone else is cited, which is what separates live from in production here [[CH-1113]]. The wallet is the declared next milestone: until the ArcWallet update ships, \"everyday wallet transactions still use compact Ed25519, secp256k1, and hardware-backed P-256 Passkeys\" [[CH-1114]]",
+          "short": "ML-DSA-65 and SLH-DSA accounts on mainnet since 5 Dec 2026; the wallet update has not shipped",
+          "refs": [
+            "CH-1113",
+            "CH-1114"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "No ArcBlock plan for the keys that produce and finalise blocks was found. Its mainnet announcement and its dual-track design article are about account signatures and the account migration transaction, and name no validator or consensus key [[CH-1113]] [[CH-1115]]; the Q1 2027 roadmap is about accounts as well, and ArcBlock's own article index carries no post on consensus signing [[CH-1114]] (searched 2026-12-23)",
+          "short": "Its post-quantum articles cover account signatures only; no plan found for block-producing keys",
+          "refs": [
+            "CH-1113",
+            "CH-1114",
+            "CH-1115"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519",
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
+      "params": "ML-DSA-65 of FIPS 204 and SLH-DSA-SHA2-128s of FIPS 205, with 3,309-byte and 7,856-byte signatures",
+      "milestone": {
+        "text": "January 2027: wallet updates letting users create post-quantum accounts on testnet and mainnet, then full mainnet rollout with opt-in migration in Q1 2027 [[CH-1114]]",
+        "date": "2027-01",
+        "refs": [
+          "CH-1114"
+        ]
+      },
+      "legacy_keys": {
+        "label": "Revoked",
+        "text": "Migrating is an opt-in AccountMigrateTx that the chain verifies with signatures from both the old and the new key, after which \"their old key retires immediately\" [[CH-1114]] [[CH-1116]]. The new account has a different address, and ArcBlock's own documentation corrected an earlier claim that the address would stay unchanged; what continues is the old address, which keeps routing transfers to the new one through migratedTo [[CH-1117]] [[CH-1114]]",
+        "refs": [
+          "CH-1114",
+          "CH-1116",
+          "CH-1117"
+        ]
+      },
+      "details": [
+        {
+          "text": "What ArcBlock says is live today is the protocol layer and the tooling around it: the mainnet and testnet nodes at v1.33.12 and the block explorer, which shows post-quantum badges, signature inspection and an account's key evolution history [[CH-1113]]",
+          "refs": [
+            "CH-1113"
+          ]
+        },
+        {
+          "text": "The groundwork was a chain upgrade of November 2026, which ArcBlock describes as adding 16 to 32 KB of wire headroom for larger signatures, multi-algorithm key headers, nextKeyCommitment pre-rotation and the mandatory dual-signature migration transaction [[CH-1114]] [[CH-1116]]",
+          "refs": [
+            "CH-1114",
+            "CH-1116"
+          ]
+        },
+        {
+          "text": "The chain code itself is not public: the repository the design article points to for the node returns 404, so what this row cites for the chain is ArcBlock's own published statements rather than its source [[CH-1115]]",
+          "refs": [
+            "CH-1115"
+          ]
+        },
+        {
+          "text": "ArcBlock's pages state that their English and Chinese versions are authoritative and that other languages are machine-translated, so this row is built from the English pages [[CH-1113]]",
+          "refs": [
+            "CH-1113"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "iotex",
+      "name": "IoTeX",
+      "url": "https://iotex.io",
+      "kind": "Layer 1",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "IIP-64 would add a native post-quantum verifier precompile at 0x64000B, a key registry at 0x64000C and type 0x05 post-quantum transactions, authenticating accounts with {{slh-dsa|SLH-DSA}} or {{ml-dsa|ML-DSA}} while users keep their existing 0x addresses [[CH-1121]] [[CH-1118]]. The proposal is a draft, the precompile was merged to master on 17 Dec 2026 behind a fork gate that is not set, and the newest node release predates it [[CH-1125]] [[CH-1126]]. IoTeX states the position plainly: \"None of these on-chain rules are active on Mainnet yet\" [[CH-1119]]",
+          "short": "IIP-64 would add a post-quantum verifier and key registry; only the verifier is merged, gated off, unreleased",
+          "refs": [
+            "CH-1118",
+            "CH-1119",
+            "CH-1121",
+            "CH-1125",
+            "CH-1126"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "IIP-66 would move all 36 consensus delegates, of which 24 produce blocks in a given epoch, through candidate guards, then strict {{ecdsa|ECDSA}} and {{xmss|XMSS}} dual-signing, then post-quantum-only signing, each stage behind its own activation height [[CH-1123]] [[CH-1118]]. The proposal is a draft and nothing of it is active: consensus signatures \"rely on secp256k1 (ECDSA)\" today [[CH-1119]]",
+          "short": "IIP-66 would stage 36 delegates through ECDSA and XMSS dual-signing to post-quantum-only; still a draft",
+          "refs": [
+            "CH-1118",
+            "CH-1119",
+            "CH-1123"
+          ]
+        },
+        "transport": {
+          "level": "live",
+          "text": "The roadmap's first step, which IoTeX marks \"Shipping Now\" and needs no fork, upgrades go-p2p and go-libp2p to v0.52 \"with Go TLS 1.3 X25519MLKEM768 hybrid transport and DisableNoise anti-downgrade\" [[CH-1118]]. That change, merged to master on 15 Dec 2026, pairs X25519 with {{ml-kem|ML-KEM-768}} and adds a disableNoise setting that stops the node offering the classical handshake, so that a peer or on-path attacker cannot steer the negotiation down to it. The setting ships off: a node still offers the classical handshake unless its operator turns it on, and once turned on, peers that speak only the classical handshake can no longer connect [[CH-1124]]. It is in no release: the newest node release, v2.5.3, is of 7 Dec 2026, so an operator running a release does not have it yet [[CH-1126]]",
+          "short": "The TLS path gains a hybrid group; the classical handshake is still offered; merged 15 Dec 2026, unreleased",
+          "refs": [
+            "CH-1118",
+            "CH-1124",
+            "CH-1126"
+          ]
+        }
+      },
+      "schemes": [
+        "slh-dsa",
+        "ml-dsa",
+        "xmss",
+        "ml-kem"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "bn254",
+        "bls12-381"
+      ],
+      "params": "SLH-DSA or ML-DSA for accounts and staking guards, XMSS for consensus dual-signing, and ML-KEM-768 inside the hybrid transport group",
+      "milestone": {
+        "text": "March 2027 is the target for \"full PQAI Layer-1 infrastructure live on Mainnet\"; its charter calls that a planning goal, not a binding schedule [[CH-1118]] [[CH-1120]]",
+        "date": "2027-03",
+        "refs": [
+          "CH-1118",
+          "CH-1120"
+        ]
+      },
+      "details": [
+        {
+          "text": "Between the roadmap and the chain sits a gate IoTeX is explicit about: every mainnet milestone ships only after an independent audit, a soak on the Canary testnet of chain 4690, and delegate-readiness verification [[CH-1118]]",
+          "refs": [
+            "CH-1118"
+          ]
+        },
+        {
+          "text": "IIP-65, the first hard fork of the plan, would guard staked IOTX rather than accounts: an optional 1-of-1 SLH-DSA guard on eligible staking buckets, with an optional expiring 2-of-2 institutional co-signer [[CH-1122]] [[CH-1118]]",
+          "refs": [
+            "CH-1118",
+            "CH-1122"
+          ]
+        },
+        {
+          "text": "What exists as code rather than as a rule: a pure-Go verifier for SLH-DSA and ML-DSA, offline signing tooling in ioctl, and an EVM verifier covering nine parameter sets [[CH-1119]]",
+          "refs": [
+            "CH-1119"
+          ]
+        },
+        {
+          "text": "IoTeX also proposes retiring the BN254 and BLS12-381 pairing precompiles, and tells developers to inventory any reliance on them \"ahead of any approved retirement\"; the retirement is not approved and the sunset code is gated off [[CH-1119]]",
+          "refs": [
+            "CH-1119"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "thorchain",
+      "cmc_id": 4157,
+      "name": "THORChain",
+      "url": "https://thorchain.org",
+      "kind": "Cosmos SDK chain (cross-chain liquidity)",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "THORChain's own transactions are signed with secp256k1, as on Cosmos [[BR-0022]]. An open merge request on its own repository would add opt-in {{ml-dsa|ML-DSA-65}} accounts and an atomic migration for existing ones [[CH-1132]], and the project's recap of its development call records the same push [[CH-1127]] [[CH-1128]]. Nothing is merged and no date is published",
+          "short": "An open merge request would add opt-in ML-DSA-65 accounts and a migration; nothing merged, no date",
+          "refs": [
+            "BR-0022",
+            "CH-1127",
+            "CH-1128",
+            "CH-1132"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "Validator consensus keys are built as {{eddsa|Ed25519}} keys today [[BR-0021]]. A second open merge request would move validator signing to {{ml-dsa|ML-DSA-65}} and add in-place rotation of the consensus key [[CH-1131]]; it is unmerged, and the release that shipped on 12 Dec 2026 raised the consensus version without carrying it [[CH-1129]]",
+          "short": "An open merge request would move validator signing to ML-DSA-65; unmerged and in no release",
+          "refs": [
+            "BR-0021",
+            "CH-1129",
+            "CH-1131"
+          ]
+        },
+        "transport": {
+          "level": "live",
+          "text": "A merge request merged on 21 Dec 2026 moves the node's peer-to-peer layer to TLS 1.3 only, dropping the classical Noise handshake rather than keeping it as a fallback, which lets the handshake negotiate X25519MLKEM768, the hybrid group pairing X25519 with {{ml-kem|ML-KEM-768}} [[CH-1130]]. It protects the key exchange and not peer authentication, which still uses the node's classical key [[CH-1130]]. It landed after release v3.22.0 of 12 Dec 2026, so no release of the node carries it yet [[CH-1129]] [[CH-1130]]",
+          "short": "Peer links move to TLS 1.3 only with a hybrid group; merged 21 Dec 2026, in no release",
+          "refs": [
+            "CH-1129",
+            "CH-1130"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519"
+      ],
+      "params": "ML-DSA-65 for accounts and validator keys; ML-KEM-768 inside the hybrid transport group",
+      "milestone": {
+        "text": "No date published: the account and validator changes are open merge requests, with no activation height or release announced for either (searched 2026-12-23) [[CH-1131]] [[CH-1132]]",
+        "refs": [
+          "CH-1131",
+          "CH-1132"
+        ]
+      },
+      "details": [
+        {
+          "text": "The hardest part of THORChain's exposure is the one these changes do not reach. Its vaults are threshold-signed by roughly 19 nodes, and the project records that \"the largest post-quantum TSS he has seen handles only about five or six parties\" [[CH-1128]]",
+          "refs": [
+            "CH-1128"
+          ]
+        },
+        {
+          "text": "The vault keys are also not THORChain's alone to change: the project states that it \"cannot adopt ML-DSA for Bitcoin unless Bitcoin does\", because those keys sign on the chains it holds assets on [[CH-1128]]",
+          "refs": [
+            "CH-1128"
+          ]
+        },
+        {
+          "text": "That dependency is why this row grades the chain's own accounts and validators and not the vaults: no column here asks about threshold signing on another chain's curve [[CH-1128]]",
+          "refs": [
+            "CH-1128"
+          ]
+        },
+        {
+          "text": "The vaults themselves are graded on the Bridges page, where THORChain already has a row for its threshold-signature vault committee; this row is the chain underneath it [[CH-1128]]",
+          "refs": [
+            "CH-1128"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "bridges",
+          "id": "thorchain"
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "conflux",
+      "cmc_id": 7334,
+      "name": "Conflux",
+      "url": "https://confluxnetwork.org",
+      "channels": {
+        "x": "@Conflux_Network"
+      },
+      "kind": "Layer 1",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Conflux's accounts are externally owned accounts whose authorisation rules consensus sets, signing with {{ecdsa}} on secp256k1 and keeping compatibility with the EVM ecosystem [[CH-1133]]. Conflux published a staged migration on 9 Dec 2026: ERC-4337 post-quantum smart contract wallets on its eSpace are to \"complete testing and security audits by mid-2027\" and then reach mainnet users without a hard fork, with a new native account system allowing key rotation and a change of scheme expected within 2028 [[CH-1133]]. A dedicated testnet is to compare {{ml-dsa|ML-DSA-44}}, {{fn-dsa|Falcon-512}} and {{slh-dsa|SLH-DSA-SHA2-128s}}, and its launch date has not been announced [[CH-1133]]. An experimental crate on a prototype branch already implements all three, and the file does not exist on the repository's default branch [[CH-1134]] [[CH-1135]]",
+          "short": "Post-quantum ERC-4337 wallets targeted for mid-2027 and a native account system for 2028; schemes not chosen",
+          "refs": [
+            "CH-1133",
+            "CH-1134",
+            "CH-1135"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "The same roadmap says the migration of proof-of-stake consensus to post-quantum signatures is to be introduced through several mainnet hard forks and is \"expected to be implemented within 2028\" [[CH-1133]]. No scheme is chosen for it and no activation height is published; any change goes through the Conflux Improvement Proposal process first [[CH-1133]]",
+          "short": "Proof-of-stake consensus signatures are to move within 2028, through hard forks; no scheme chosen",
+          "refs": [
+            "CH-1133"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "fn-dsa",
+        "slh-dsa",
+        "lms"
+      ],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "ML-DSA-44 as the baseline, Falcon-512 and SLH-DSA-SHA2-128s alongside it; the prototype crate also implements LMS",
+      "milestone": {
+        "text": "Mid-2027 for post-quantum smart contract wallets to complete testing and audits and then reach mainnet users, with 2029 as the overall migration target [[CH-1133]]",
+        "date": "2027-06",
+        "refs": [
+          "CH-1133"
+        ]
+      },
+      "details": [
+        {
+          "text": "Conflux gives its own reason for not picking one scheme: it is \"evaluating multiple signature schemes rather than committing to a single algorithm\", because AI-assisted cryptanalysis may weaken classical curves while some lattice assumptions face new research challenges [[CH-1133]]",
+          "refs": [
+            "CH-1133"
+          ]
+        },
+        {
+          "text": "The wallet step is first because it needs no consensus change: authorisation is verified on-chain by the wallet contract, so Conflux need not wait for Ethereum's own migration [[CH-1133]]",
+          "refs": [
+            "CH-1133"
+          ]
+        },
+        {
+          "text": "The prototype crate implements all three of those schemes and {{lms-hss|LMS}} of [[std:rfc-8554]] as well, none of which the roadmap commits to [[CH-1134]]. The branch had not moved in the sixteen days before this row was written, and its configuration carries a transition height that exists nowhere on the default branch [[CH-1134]] [[CH-1135]]",
+          "refs": [
+            "CH-1134",
+            "CH-1135"
+          ]
+        },
+        {
+          "text": "Native account upgrades on eSpace, the chain's Ethereum-compatible space, are to follow Ethereum's post-quantum schedule rather than Conflux's own [[CH-1133]]",
+          "refs": [
+            "CH-1133"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "hsk-chain",
+      "name": "HSK Chain",
+      "url": "https://hsk.xyz",
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "HashKey Group announced a phased post-quantum initiative on 21 Dec 2026, in which HSK Chain appears in one sentence: the group is \"exploring quantum-resistant digital signatures and migration frameworks\" [[CH-1136]]. The announcement names no algorithm, no date and no milestone, and cites no proof of concept, prototype, benchmark or paper, so there is no concrete element to carry a level [[CH-1136]]. The chain's own cryptography documentation describes its classical scheme and was last changed in April 2025 [[CH-1137]] (searched 2026-12-23)",
+          "short": "A group announcement says it is exploring post-quantum signatures; no algorithm, date or prototype",
+          "refs": [
+            "CH-1136",
+            "CH-1137"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "HSK Chain is an OP Stack chain, registered as chain 177 with Ethereum data availability and governed_by_optimism set to false, so its accounts and its sequencer sign as Ethereum addresses with {{ecdsa}} on secp256k1 [[CH-1138]]. The sequencer and batch-submission keys this cell is about are the ones OP Labs' roadmap of 16 Dec 2026 moves upstream, targeting 2027 [[CH-0903]], but an upstream roadmap is not this chain's own plan and HSK Chain has published nothing adopting it [[CH-1136]] [[CH-1137]] (searched 2026-12-23)",
+          "short": "An OP Stack chain inside OP Labs' 2027 target; HSK Chain itself has published no plan for these keys",
+          "refs": [
+            "CH-0903",
+            "CH-1136",
+            "CH-1137",
+            "CH-1138"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No milestone of its own: the dated steps are OP Labs' 2027 protocol target and 2029 wallet migration (searched 2026-12-23) [[CH-0903]] [[CH-1136]]",
+        "refs": [
+          "CH-0903",
+          "CH-1136"
+        ]
+      },
+      "details": [
+        {
+          "text": "The announcement was distributed over a paid newswire and no copy of it was found on hashkey.com, whose pages are served by a script that returned no readable text [[CH-1136]]",
+          "refs": [
+            "CH-1136"
+          ]
+        },
+        {
+          "text": "Most of what the announcement describes is custody work rather than chain work: testing protocols for address management, key rotation and secure asset migration, and an audit of the group's current cryptographic implementations [[CH-1136]]",
+          "refs": [
+            "CH-1136"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "decred",
+      "cmc_id": 1168,
+      "name": "Decred",
+      "url": "https://decred.org",
+      "kind": "Layer 1",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Decred announced in January 2022 that it \"has added post-quantum secure mixing to Stakeshuffle, its opt-in privacy system\", giving \"robust protection for privacy of mixed coins against quantum computers\" [[CH-1139]]. That protects the privacy of a mix and not the signatures that spend coins: the key agreement it rests on is a key-encapsulation mechanism, which signs nothing [[CH-1140]]. The consensus signature types are still exactly three and all classical: {{ecdsa}} on secp256k1, {{eddsa|Ed25519}} and {{schnorr|Schnorr}} on secp256k1 [[CH-1141]] (searched 2026-12-23)",
+          "short": "Its post-quantum work protects the privacy of coin mixing, not spending; account signatures are classical",
+          "refs": [
+            "CH-1139",
+            "CH-1140",
+            "CH-1141"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "No Decred plan for the keys that secure blocks was found. Decred's proof-of-work and its ticket voting both sign with the same three classical types the node defines, and the file that defines them was last changed in 2018 [[CH-1141]]; the one post-quantum change the project has announced is about mixing [[CH-1139]] (searched 2026-12-23)",
+          "short": "Proof of work and ticket voting use the same three classical signature types; no plan found",
+          "refs": [
+            "CH-1139",
+            "CH-1141"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519",
+        "schnorr-secp256k1"
+      ],
+      "milestone": {
+        "text": "No milestone published: the mixing change shipped in 2022 and nothing since names a scheme or a date for signatures (searched 2026-12-23) [[CH-1139]]",
+        "refs": [
+          "CH-1139"
+        ]
+      },
+      "details": [
+        {
+          "text": "The mechanism is worth naming because it is unusual: Decred's mixing uses Streamlined NTRU Prime 4591^761 to agree the keys that encrypt a mix, and that library is still imported at the current head [[CH-1140]]",
+          "refs": [
+            "CH-1140"
+          ]
+        },
+        {
+          "text": "Nothing in it touches an account. A quantum adversary that broke secp256k1 could spend mixed and unmixed coins alike; what the mixing resists is a later attempt to link the coins [[CH-1139]] [[CH-1140]]",
+          "refs": [
+            "CH-1139",
+            "CH-1140"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "arweave",
+      "cmc_id": 5632,
+      "name": "Arweave",
+      "url": "https://arweave.org",
+      "channels": {
+        "x": "@ArweaveTeam"
+      },
+      "kind": "Layer 1 (permanent storage)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Arweave's founder published a direction on 12 Dec 2026: \"fully post-quantum signature support is clearly needed in the near future\", and the core engineering crew favour hash-based signatures for wallets over lattice ones, through \"the coming PQC hard-fork\" [[CH-1142]]. It names no scheme and no date, and it was published on a personal account; the nearest thing to an organisational channel that carried it describes itself as a community aggregator, and the Arweave foundation's own blog holds nothing on the subject [[CH-1143]] [[CH-1145]]. So the row records what was published and that it is not yet the organisation speaking (searched 2026-12-23)",
+          "short": "Its founder published a direction towards hash-based wallet signatures, with no scheme, no date and no organisational channel",
+          "refs": [
+            "CH-1142",
+            "CH-1143",
+            "CH-1145"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "No Arweave plan for the keys that secure blocks was found. The founder's post is about wallet signatures, and neither it nor the foundation's blog says anything about mining or block signing [[CH-1142]] [[CH-1145]] (searched 2026-12-23)",
+          "short": "The published direction is about wallet signatures; nothing found on block signing",
+          "refs": [
+            "CH-1142",
+            "CH-1145"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "rsa",
+        "eddsa-ed25519"
+      ],
+      "params": "No post-quantum scheme chosen; hash-based signatures are the stated preference",
+      "milestone": {
+        "text": "No date published: the founder's post says \"More as the design and implementation progresses\" (searched 2026-12-23) [[CH-1142]]",
+        "refs": [
+          "CH-1142"
+        ]
+      },
+      "details": [
+        {
+          "text": "Arweave's starting position is unusual among the chains here: its default key type is RSA with a 4096-bit key, not an elliptic curve, though the same file defines an {{eddsa|Ed25519}} type too [[CH-1144]]. The founder's post says elliptic-curve signing has been optional since early 2025 and carried 0.134% of transactions over five days [[CH-1142]]",
+          "refs": [
+            "CH-1142",
+            "CH-1144"
+          ]
+        },
+        {
+          "text": "The reason given for preferring hash-based signatures is that every Arweave address is already derived with SHA2-256, so signing with hashes alone would remove a cryptographic assumption rather than add one [[CH-1142]]",
+          "refs": [
+            "CH-1142"
+          ]
+        },
+        {
+          "text": "The post says the team is tracking [[std:bip-360]] and the SHRINCS design work in the Bitcoin community, to see whether a common standard is possible; tracking another project's work is not itself a plan [[CH-1142]]",
+          "refs": [
+            "CH-1142"
+          ]
+        },
+        {
+          "text": "Anyone who finds the 12 December post will also see it reposted by a large Arweave ecosystem account, so it is worth saying plainly why that does not move the accounts level: a repost passes someone else's words along without adopting them, and the question a level answers is whether Arweave itself has committed to the direction. What is missing is small and specific — Arweave saying the same thing on a channel it runs [[CH-1142]] [[CH-1143]]",
+          "refs": [
+            "CH-1142",
+            "CH-1143"
+          ]
+        },
+        {
+          "text": "Finding this took two stops the obvious ones do not reach: arweave.org has no blog or news page at all, and the handle in the project's own repository is dormant and points readers to a separate ecosystem account [[CH-1143]] [[CH-1145]]",
+          "refs": [
+            "CH-1143",
+            "CH-1145"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "kite",
+      "cmc_id": 38828,
+      "name": "Kite",
+      "url": "https://gokite.ai",
+      "channels": {
+        "x": "@GoKiteAI"
+      },
+      "kind": "Avalanche L1",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "No Kite post-quantum plan for accounts was found in its developer documentation, which holds no page on cryptography at all, on its documentation site, or on its own X account [[CH-1147]]. Its blog path returns 404, so the documentation and the account are the stops that exist (searched 2026-12-23)",
+          "short": "No plan found in its developer documentation, its documentation site or its own X account",
+          "refs": [
+            "CH-1147"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Kite runs a fork of the Avalanche node, whose validators present TLS staking certificates keyed with {{ecdsa|ECDSA}} on {{p-256|P-256}} [[CH-1146]]. Avalanche's own ACP-312 would allow {{ml-dsa}} staking keys, but an upstream proposal is not this chain's plan and Kite has published nothing adopting it [[CH-1147]] (searched 2026-12-23)",
+          "short": "An Avalanche node fork with P-256 staking certificates; Kite itself has published no plan for these keys",
+          "refs": [
+            "CH-1146",
+            "CH-1147"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-p256",
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No milestone published (searched 2026-12-23) [[CH-1147]]",
+        "refs": [
+          "CH-1147"
+        ]
+      },
+      "details": [
+        {
+          "text": "The documentation repository was last changed on 4 June 2026 and none of its 126 files mentions quantum or post-quantum cryptography [[CH-1147]]",
+          "refs": [
+            "CH-1147"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23",
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "avalanche"
+        }
+      ]
+    },
+    {
+      "id": "megaeth",
+      "name": "MegaETH",
+      "url": "https://www.megaeth.com",
+      "channels": {
+        "x": "@megaeth"
+      },
+      "kind": "L2",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "No MegaETH post-quantum plan for accounts was found in its blog and news index, in its documentation repository, which holds no page on cryptography, or on its own X account [[CH-1148]] [[CH-1149]] (searched 2026-12-23)",
+          "short": "No plan found in its blog and news index, its documentation or its own X account",
+          "refs": [
+            "CH-1148",
+            "CH-1149"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "No MegaETH plan for its sequencer or its proof system was found. Its accounts and its sequencer sign as Ethereum addresses with {{ecdsa}} on secp256k1, and its documentation describes the chain's own stack rather than a shared one, so no upstream roadmap covers these keys on its behalf, and MegaETH has published nothing of its own [[CH-1148]] [[CH-1149]] (searched 2026-12-23)",
+          "short": "Its own stack, so no upstream roadmap covers these keys; MegaETH has published nothing of its own",
+          "refs": [
+            "CH-1148",
+            "CH-1149"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No milestone published (searched 2026-12-23) [[CH-1148]]",
+        "refs": [
+          "CH-1148"
+        ]
+      },
+      "details": [
+        {
+          "text": "The project's foundation renamed itself MEGA on 10 November 2026, by its own post; the chain is still MegaETH [[CH-1148]]",
+          "refs": [
+            "CH-1148"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "manta-pacific",
+      "name": "Manta Pacific",
+      "url": "https://manta.network",
+      "channels": {
+        "x": "@MantaNetwork"
+      },
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "No Manta post-quantum plan for accounts was found in its documentation, which mentions the subject in none of its 361 files, or on its own X account [[CH-1150]]. The site has no working blog or news index: three such paths return 404 [[CH-1151]] (searched 2026-12-23)",
+          "short": "No plan found in its documentation or on its own X account; its site has no working news index",
+          "refs": [
+            "CH-1150",
+            "CH-1151"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Manta Pacific is an OP Stack rollup settling on Ethereum, so its accounts and its sequencer sign as Ethereum addresses with {{ecdsa}} on secp256k1 [[CH-1150]]. The sequencer and batch-submission keys this cell is about are the ones OP Labs' roadmap of 16 Dec 2026 moves upstream, targeting 2027 [[CH-0903]], but an upstream roadmap is not this chain's own plan and Manta has published nothing adopting it [[CH-1150]] [[CH-1151]] (searched 2026-12-23)",
+          "short": "An OP Stack rollup inside OP Labs' 2027 target; Manta itself has published no plan for these keys",
+          "refs": [
+            "CH-0903",
+            "CH-1150",
+            "CH-1151"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No milestone of its own: the only dated steps are OP Labs' 2027 protocol target and 2029 wallet migration (searched 2026-12-23) [[CH-0903]]",
+        "refs": [
+          "CH-0903"
+        ]
+      },
+      "details": [
+        {
+          "text": "The documentation repository was last changed on 10 August 2026, and the node repository on 27 March 2026, so neither is a channel a recent announcement would reach first [[CH-1150]]",
+          "refs": [
+            "CH-1150"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23",
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "optimism"
+        }
+      ]
+    },
+    {
+      "id": "katana",
+      "name": "Katana",
+      "url": "https://katana.network",
+      "channels": {
+        "x": "@katana"
+      },
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "No Katana post-quantum plan for accounts was found in its blog index, in its documentation, which mentions the subject nowhere, or on its own X account [[CH-1152]] [[CH-1153]] (searched 2026-12-23)",
+          "short": "No plan found in its blog index, its documentation or its own X account",
+          "refs": [
+            "CH-1152",
+            "CH-1153"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Katana's own security overview states what it runs: \"a minimally customized version of the OP Stack, augmented with Succinct's SP1 prover\", so its accounts and its sequencer sign as Ethereum addresses with {{ecdsa}} on secp256k1 [[CH-1152]]. OP Labs' roadmap of 16 Dec 2026 moves the sequencer and batch-submission keys this cell is about, targeting 2027 [[CH-0903]], but an upstream roadmap is not this chain's own plan and Katana has published nothing adopting it, for those keys or for its prover [[CH-1152]] [[CH-1153]] (searched 2026-12-23)",
+          "short": "An OP Stack chain proved by SP1; Katana itself has published no plan for these keys or its prover",
+          "refs": [
+            "CH-0903",
+            "CH-1152",
+            "CH-1153"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No milestone of its own: the only dated steps are OP Labs' 2027 protocol target and 2029 wallet migration (searched 2026-12-23) [[CH-0903]]",
+        "refs": [
+          "CH-0903"
+        ]
+      },
+      "details": [
+        {
+          "text": "What Katana's prover rests on is tracked on the SP1 row rather than restated here, so one change upstream moves one cell [[CH-1152]]",
+          "refs": [
+            "CH-1152"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23",
+      "see_also": [
+        {
+          "category": "rollup-proofs",
+          "id": "sp1"
+        },
+        {
+          "category": "chains",
+          "id": "optimism"
+        }
+      ]
     }
   ],
   "gaps": [
@@ -8632,14 +9499,14 @@
       ]
     },
     {
-      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-0037]], Stacks (anchored to Bitcoin) [[CH-0089]], Aptos (no consensus AIP; the staged plan is on its chief technology officer's personal account) [[CH-1087]] [[CH-1007]], XRP Ledger (validators and consensus being assessed, no scheme or date) [[CH-0027]], Avalanche (ACP-312 names the schemes and is a draft with no activation date and no reference implementation) [[CH-1084]]",
+      "text": "Consensus without a plan or a date while accounts move: Stellar (an SCP upgrade announced, no design or date) [[CH-0037]], Stacks (anchored to Bitcoin) [[CH-0089]], Aptos (no consensus AIP; the staged plan is on its chief technology officer's personal account) [[CH-1087]] [[CH-1007]], Avalanche (ACP-312 names the schemes and is a draft with no activation date and no reference implementation) [[CH-1084]]. The XRP Ledger left this list on 23 Dec 2026, when Ripple and the XRPL Foundation gave validator signatures a date [[CH-1155]]",
       "refs": [
         "CH-0037",
         "CH-0089",
         "CH-1087",
         "CH-1007",
-        "CH-0027",
-        "CH-1084"
+        "CH-1084",
+        "CH-1155"
       ]
     },
     {

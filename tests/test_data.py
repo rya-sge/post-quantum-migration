@@ -20,9 +20,9 @@ DATA_DIR = REPO_ROOT / "data"
 CONTENT_DIR = REPO_ROOT / "content"
 
 EXPECTED_ENTRY_COUNTS = {
-    "chains": 90,  # Canton back on Blockchains (the person, 12 Dec); N7: Celestia, Injective, Linea, Ink; D117: Lightning, Liquid, Rootstock; seat2: eleven L1 rows; plan pq-tracker-coverage seat3: 10 rows; D234: twelve priority chains
+    "chains": 101,  # Canton back on Blockchains (the person, 12 Dec); N7: Celestia, Injective, Linea, Ink; D117: Lightning, Liquid, Rootstock; seat2: eleven L1 rows; plan pq-tracker-coverage seat3: 10 rows; D234: twelve priority chains; the eleven of the missing-chains research (23 Dec)
     "permissioned-ledgers": 3,  # Hyperledger Fabric, from the permissioned-ledgers review (the maintainer, 22 Dec)
-    "oracles": 5,  # API3 in; LayerZero and Wormhole out as messaging, not data providers (22 Dec)
+    "oracles": 11,  # API3 in; LayerZero and Wormhole out as messaging, not data providers (22 Dec); DIA, UMA, Tellor, SEDA, Stork and Flare FTSO from the oracles post-quantum review (23 Dec)
     "bridges": 23,  # D56: WBTC and cbBTC moved to wrapped-assets
     "hardware-wallets": 16,
     "stablecoins": 7,

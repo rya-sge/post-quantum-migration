@@ -84,12 +84,15 @@ class NoEmptyDetailsTest(unittest.TestCase):
                 with self.subTest(page=path, row=match.group(1)):
                     self.assertIn(match.group(1), links, f"{path}: details section no row links to")
 
-    def test_the_rows_that_lost_their_section_still_have_their_row(self):
-        """The rows with nothing to detail keep their table row, which is where their status is read.
+    def test_the_rows_that_had_lost_their_section_carry_their_website(self):
+        """The six rows D286 left without a section have all gained content, and the last five gained it the same
+        way: the project's own website moved into the details when the row's name became the details link (D369).
 
-        Five, not the six this list began with: `rollup-proofs/risc-zero` gained details on 22 December from its
-        own per-component table, so it has something to read and draws a section again. A row leaves this list by
-        gaining content, which is the outcome the fix was for, not a failure of it.
+        `rollup-proofs/risc-zero` left this list on 22 December, by gaining a per-component table of its own.
+        These five leave it carrying one link each, which is thin — and is the same thin that D286 judged worth a
+        click for the fifteen rows whose section holds only an X account: the link is published nowhere else, and
+        a reader who clicks the name is told where the project is. What would be a defect is a section with
+        nothing in it, and `test_no_details_section_is_content_free` is what still forbids that.
         """
         for page, row_id in (
             ("exchanges.html", "htx"), ("exchanges.html", "bitstamp"), ("exchanges.html", "poloniex"),
@@ -97,7 +100,30 @@ class NoEmptyDetailsTest(unittest.TestCase):
         ):
             with self.subTest(page=page, row=row_id):
                 self.assertIn(f'<tr id="row-{row_id}"', self.pages[page])
-                self.assertNotIn(f'<section class="entry" id="e-{row_id}">', self.pages[page])
+                section = self.pages[page].split(f'<section class="entry" id="e-{row_id}">', 1)[1]
+                self.assertIn('class="channels">Channels: <a href="http', section.split("</section>", 1)[0])
+
+    def test_a_rows_name_is_the_link_to_its_details(self):
+        """D369: the name opens the details; it no longer leaves the site for the project's own website."""
+        named = 0
+        for path, page_html in self.pages.items():
+            for row_id in {match.group(1) for match in ENTRY_SECTION.finditer(page_html)}:
+                with self.subTest(page=path, row=row_id):
+                    self.assertRegex(
+                        page_html,
+                        rf'<tr id="row-{re.escape(row_id)}"[^>]*><(?:td[^>]*>.*?</td><)?'
+                        rf'th scope="row"[^>]*><a class="to-details" href="#e-{re.escape(row_id)}">',
+                        f"{path}: row {row_id} does not open its details from its name",
+                    )
+                named += 1
+        self.assertGreater(named, 300, "the rows were not found: the check would pass vacuously")
+
+    def test_no_table_row_links_off_the_site_from_its_name(self):
+        """The one click a reader makes most keeps them on the tracker (D369)."""
+        for path, page_html in self.pages.items():
+            for row in re.findall(r'<tr id="row-[^"]*"[^>]*><th scope="row"[^>]*>(.*?)</th>', page_html):
+                with self.subTest(page=path, row=row[:40]):
+                    self.assertNotIn('target="_blank"', row)
 
 
 class HasDetailsTest(unittest.TestCase):
@@ -122,6 +148,10 @@ class HasDetailsTest(unittest.TestCase):
     def test_channels_alone_are_details(self):
         self.assertTrue(self.has({"channels": {"x": "@zcash"}}))
         self.assertTrue(self.has({"channels": {"blog": "https://example.org/blog"}}))
+
+    def test_a_website_alone_is_details(self):
+        """D369: `url` is a channel now, and it is the one channel almost every row has."""
+        self.assertTrue(self.has({"url": "https://example.org/"}))
 
     def test_a_channels_field_that_renders_nothing_is_not_details(self):
         """`x_none` records that the row was looked for and has no account; it puts no link on the page."""

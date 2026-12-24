@@ -606,9 +606,10 @@
       "layers": {
         "status": {
           "level": "research",
-          "text": "Unmerged work only: seven open merge requests, the \"THORChain Post-Quantum Migration\" stack (opened 3 Dec 2026, not merged), propose {{ml-dsa|ML-DSA-65}} {{validator|validator}} consensus keys, opt-in ML-DSA-65 accounts with a migration of RUNE, bonds, LP positions and THORNames, and observation quorums in ABCI++ vote extensions, signed with the validators' consensus keys (ML-DSA-65 once rotated) [[BR-0024]] [[BR-0025]] [[BR-0026]] [[BR-0027]]. Every proposed feature is off by default: each sits behind a Mimir key that defaults to 0 [[BR-0026]] [[BR-0027]]. It is also opt-in: consensus would be post-quantum only once validators holding more than two-thirds of the voting power have rotated their keys, and accounts that do not migrate stay classical [[BR-0025]] [[BR-0026]]. None of the seven names a post-quantum scheme for the Asgard vaults that sign on external chains, today GG20 threshold ECDSA and EdDSA [[BR-0019]]. No ADR and no official statement found (searched 2026-12-12)",
-          "short": "Unmerged, opt-in proposals opened 3 Dec 2026: ML-DSA-65 validator keys and accounts, off by default; no scheme for Asgard vaults.",
+          "text": "One merged change and six open merge requests. The \"THORChain Post-Quantum Migration\" stack (opened 3 Dec 2026) had its peer-to-peer transport change merged on 21 Dec 2026, moving Bifrost and TSS traffic to TLS 1.3 only and so dropping the classical Noise handshake rather than keeping it as a fallback [[BR-0029]]. The six still open propose {{ml-dsa|ML-DSA-65}} {{validator|validator}} consensus keys, opt-in ML-DSA-65 accounts with a migration of RUNE, bonds, LP positions and THORNames, and observation quorums in ABCI++ vote extensions, signed with the validators' consensus keys (ML-DSA-65 once rotated) [[BR-0024]] [[BR-0025]] [[BR-0026]] [[BR-0027]]. Every proposed feature is off by default: each sits behind a Mimir key that defaults to 0 [[BR-0026]] [[BR-0027]]. It is also opt-in: consensus would be post-quantum only once validators holding more than two-thirds of the voting power have rotated their keys, and accounts that do not migrate stay classical [[BR-0025]] [[BR-0026]]. None of the seven names a post-quantum scheme for the Asgard vaults that sign on external chains, today GG20 threshold ECDSA and EdDSA [[BR-0019]]. No ADR and no official statement found (searched 2026-12-12)",
+          "short": "Transport merged 21 Dec 2026; six merge requests open; ML-DSA-65 keys and accounts off by default; no Asgard vault scheme.",
           "refs": [
+            "BR-0029",
             "BR-0024",
             "BR-0025",
             "BR-0026",
@@ -662,7 +663,7 @@
           ]
         },
         {
-          "text": "The merge-request stack (opened 3 Dec 2026): MR 1 prefers TLS 1.3 with X25519MLKEM768 for Bifrost/TSS P2P traffic (key exchange only: peer authentication stays secp256k1, and the classical Noise handshake remains the fallback); MR 3 adds data fields for extra post-quantum node and vault keys, but no protocol generates or uses a post-quantum vault key, and the external chains could not verify one; MR 4 upgrades to Cosmos SDK v0.55.1 and CometBFT v0.40.0 for native ML-DSA-65; MR 5 adds ML-DSA-65 validator keys and in-place consensus-key rotation with proof of possession; MR 6 adds opt-in ML-DSA-65 accounts and MsgMigrateAccountPQ, authorised by the account's classical key, so it must be used before that key can be forged; MR 7 adds ABCI++ vote-extension quorums and ML-DSA-65 verification for CosmWasm [[BR-0029]] [[BR-0024]] [[BR-0025]] [[BR-0026]] [[BR-0027]].",
+          "text": "The merge-request stack (opened 3 Dec 2026): MR 1, merged on 21 Dec 2026, moves Bifrost/TSS P2P traffic to TLS 1.3 only with X25519MLKEM768 (key exchange only: peer authentication stays secp256k1, and the classical Noise handshake is no longer offered rather than kept as a fallback); MR 3 adds data fields for extra post-quantum node and vault keys, but no protocol generates or uses a post-quantum vault key, and the external chains could not verify one; MR 4 upgrades to Cosmos SDK v0.55.1 and CometBFT v0.40.0 for native ML-DSA-65; MR 5 adds ML-DSA-65 validator keys and in-place consensus-key rotation with proof of possession; MR 6 adds opt-in ML-DSA-65 accounts and MsgMigrateAccountPQ, authorised by the account's classical key, so it must be used before that key can be forged; MR 7 adds ABCI++ vote-extension quorums and ML-DSA-65 verification for CosmWasm [[BR-0029]] [[BR-0024]] [[BR-0025]] [[BR-0026]] [[BR-0027]].",
           "refs": [
             "BR-0029",
             "BR-0024",
@@ -679,7 +680,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-24"
     },
     {
       "id": "hyperlane",

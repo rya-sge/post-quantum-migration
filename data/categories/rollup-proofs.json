@@ -8,7 +8,7 @@
     "Most zk provers are hash-based inside but end in a small {{snark}} over the {{bn254}} curve to save gas, and on 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical attackers [[RP-0001]].",
     "Optimistic rollups rely mostly on hash functions, but their signatures and blob checks are not post-quantum yet."
   ],
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-24",
   "layers": [
     "proof-generation",
     "ethereum-verifier"
@@ -118,14 +118,18 @@
           ]
         },
         "ethereum-verifier": {
-          "level": "planned",
-          "text": "The final FRI proof is wrapped into an FFLONK/PLONK proof over {{bn254}}, so what the L1 verifier checks is a pairing over a classical curve [[RP-0006]] [[RP-0007]]. ZKsync's answer is Airbender Prime, a second and fully hash-based proof to be required on every batch, built and proposed and available to chains that upgrade; it is to run on its own only after an external audit and an assessment of its formal verification [[RP-0008]] [[RP-0009]].",
-          "short": "Ethereum checks an FFLONK/PLONK proof over {{bn254}}; the hash-based Airbender Prime is proposed as a second proof.",
+          "level": "live",
+          "text": "Matter Labs said on 23 Dec 2026 that ZKsync Era and its own Prividium chain now check a second, hash-based proof on every batch they settle, a quarter ahead of plan [[RP-0063]] [[RP-0064]]. The {{bn254}} FFLONK/PLONK proof is not retired: both must accept a batch, which the contract enforces by verifying every required proof against the one public-input array the executor computes, with no calldata flag that can drop the hash-based one [[RP-0065]] [[RP-0066]] [[RP-0068]]. So breaking BN254 alone no longer settles an invalid batch. That holds for soundness, and it assumes the governance keys hold: no chain-admin call can drop a proof, but a protocol upgrade can replace the verifier, and those keys are classical {{ecdsa}} [[RP-0065]] [[RP-0070]]. Retirement waits on an external audit and a formal-verification assessment, expected Q1 2027 [[RP-0063]].",
+          "short": "A hash-based proof is now required on every batch beside the {{bn254}} one, which is not retired.",
           "refs": [
             "RP-0006",
             "RP-0007",
-            "RP-0008",
-            "RP-0009"
+            "RP-0063",
+            "RP-0064",
+            "RP-0065",
+            "RP-0066",
+            "RP-0068",
+            "RP-0070"
           ]
         }
       },
@@ -136,22 +140,70 @@
         "bn254"
       ],
       "milestone": {
-        "text": "By the end of 2026: Airbender Prime, a second, fully hash-based proof required on every batch, built and proposed, available to chains that upgrade [[RP-0008]] [[RP-0009]]",
-        "date": "2026-12",
+        "text": "Q1 2027: the external audit and formal-verification assessment, after which the {{bn254}} proof is to be retired on Prividium chains [[RP-0063]]",
+        "date": "2027-03",
         "refs": [
-          "RP-0008",
-          "RP-0009"
+          "RP-0063"
         ]
       },
       "details": [
         {
-          "text": "Airbender Prime is to run on its own only after an external audit and an assessment of its formal verification [[RP-0008]].",
+          "text": "Airbender Prime is to run on its own only after an external audit and an assessment of its formal verification [[RP-0008]] [[RP-0009]], which Matter Labs now expects in Q1 2027, together with a production track record, before the existing proof is retired on Prividium chains [[RP-0063]].",
           "refs": [
-            "RP-0008"
+            "RP-0008",
+            "RP-0009",
+            "RP-0063"
+          ]
+        },
+        {
+          "text": "The second proof is Airbender v3, a GKR + WHIR prover over BabyBear released on 16 Dec 2026, with no elliptic curves, no pairings and no trusted setup [[RP-0063]] [[RP-0067]].",
+          "refs": [
+            "RP-0063",
+            "RP-0067"
+          ]
+        },
+        {
+          "text": "The \"100 bits of provable security\" Matter Labs quotes is a classical figure, not a quantum one, by its calculator's own account. The Ethereum Foundation's soundcalc says it estimates the security of the interactive proof before the Fiat-Shamir step, and that the correspondence \"holds for classical adversaries, but is different for quantum adversaries in the quantum random oracle model\", with the quantum case listed as future work [[RP-0068]]. Matter Labs names no soundness regime, and no soundcalc report has been published for the Airbender Prime parameters, so neither the regime nor the figure can be checked against the calculator it cites, and no quantum figure has been published at all [[RP-0068]].",
+          "refs": [
+            "RP-0068"
+          ]
+        },
+        {
+          "text": "A bit-count for a proof system is not the same claim as a bit-count for a signature. {{ml-dsa}}'s level has the quantum attacker inside its definition; a FRI or WHIR figure is classical soundness, and the post-quantum number is a different and unpublished one. Hash-based proofs compiled with Fiat-Shamir are better called plausibly post-quantum: the general argument exists, and no analysis with concrete constants has been published for these parameters [[RP-0068]].",
+          "refs": [
+            "RP-0068"
+          ]
+        },
+        {
+          "text": "Two costs of requiring both proofs. Settlement is now only as available as the weaker proof, so a bug in the unaudited one that rejects valid batches would stop batches settling; and a compromised FFLONK trusted setup no longer threatens soundness, which is a gain the announcement does not claim [[RP-0063]] [[RP-0065]].",
+          "refs": [
+            "RP-0063",
+            "RP-0065"
+          ]
+        },
+        {
+          "text": "Which proofs are optional is a question the contract answers, not the naming. Of the three lanes only ZiSK is verified behind a condition; the {{bn254}} proof and the hash-based one are each verified unconditionally, so a batch must pass both [[RP-0065]]. Matter Labs' documentation says the same: \"Airbender and Airbender v3 are mandatory in both modes\", and the sub-verifiers are immutable so that no single key can point a lane at a contract that accepts everything [[RP-0065]] [[RP-0066]].",
+          "refs": [
+            "RP-0065",
+            "RP-0066"
+          ]
+        },
+        {
+          "text": "What the announcement is not: transaction signatures are untouched and follow Ethereum's own post-quantum roadmap, and each chain operator decides when to upgrade, so a ZKsync or Prividium chain that has not upgraded still settles on the {{bn254}} proof alone [[RP-0063]]. Nor does a proof protect confidentiality. Prividium is the private-chain product, and a proof that a ledger update is correct does nothing against traffic recorded today and decrypted later [[RP-0063]].",
+          "refs": [
+            "RP-0063"
+          ]
+        },
+        {
+          "text": "What the code shows and does not (checked 24 Dec 2026): the two-proof verifier and its documentation are published on a branch whose last commit is 7 Dec 2026, before the staging and mainnet dates the announcement gives, and the repository's main line still wraps a single {{bn254}} PLONK verifier [[RP-0065]] [[RP-0066]] [[RP-0069]]. So the mechanism is readable in Matter Labs' own code, while the mainnet deployment rests on the announcement.",
+          "refs": [
+            "RP-0065",
+            "RP-0066",
+            "RP-0069"
           ]
         }
       ],
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-24",
       "rollup_stage": {
         "stage": 0,
         "label": "Full training wheels",
@@ -980,10 +1032,12 @@
       ]
     },
     {
-      "text": "Watch for second, hash-based proofs required alongside the {{bn254}} one (ZKsync Airbender Prime, Aztec Oxide) as the near-term mitigation [[RP-0008]] [[RP-0024]].",
+      "text": "The near-term mitigation is a second, hash-based proof required alongside the {{bn254}} one, and ZKsync is the first to say it is running: Matter Labs reported on 23 Dec 2026 that ZKsync Era and its own Prividium chain check both on every batch, so BN254 alone no longer settles one [[RP-0063]] [[RP-0064]]. Aztec Oxide is the other to watch [[RP-0008]] [[RP-0024]].",
       "refs": [
         "RP-0008",
-        "RP-0024"
+        "RP-0024",
+        "RP-0063",
+        "RP-0064"
       ]
     },
     {

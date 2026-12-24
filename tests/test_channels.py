@@ -96,11 +96,36 @@ class ChannelsValidatorTest(unittest.TestCase):
 
 
 class ChannelsRenderTest(unittest.TestCase):
-    def details(self, channels: dict | None) -> str:
+    def details(self, channels: dict | None, url: str = "") -> str:
         entry = {"id": "t", "name": "T", "as_of": "2026-12-12"}
+        if url:
+            entry["url"] = url
         if channels is not None:
             entry["channels"] = channels
         return category._entry_details(entry, None, PageContext("chains.html"))
+
+    def test_the_website_leads_the_channels(self):
+        """D369: the row's `url` is cited here, because the name no longer leaves the site for it."""
+        html = self.details({"x": "@zcash"}, url="https://example.org/")
+        self.assertIn('Channels: <a href="https://example.org/" target="_blank" rel="noopener noreferrer">Website', html)
+        self.assertIn("Website", html.split("Channels:", 1)[1].split(" · ", 1)[0])
+
+    def test_a_website_alone_is_a_channels_line(self):
+        self.assertIn("Channels: <a", self.details(None, url="https://example.org/"))
+
+    def test_every_real_row_with_a_website_cites_it(self):
+        site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=ROOT / "no-rank-file.json")
+        pages = category.render(site)
+        checked = 0
+        for path in sorted(CATEGORIES.glob("*.json")):
+            for entry in json.loads(path.read_text(encoding="utf-8"))["entries"]:
+                if not entry.get("url"):
+                    continue
+                section = pages[f"{path.stem}.html"].split(f'id="e-{entry["id"]}"', 1)[1].split("</section>", 1)[0]
+                with self.subTest(row=f"{path.stem}/{entry['id']}"):
+                    self.assertIn(f'href="{entry["url"]}"', section)
+                checked += 1
+        self.assertGreater(checked, 300, "the rows were not found: the check would pass vacuously")
 
     def test_shows_both_links_in_new_tabs(self):
         html = self.details({"x": "@zcash", "blog": "https://example.org/blog"})

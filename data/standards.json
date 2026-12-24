@@ -455,14 +455,14 @@
     "id": "simd-0759",
     "name": "SIMD-0759",
     "title": "Typed Transaction Signers",
-    "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md",
     "body": "Solana"
   },
   {
     "id": "simd-0772",
     "name": "SIMD-0772",
     "title": "Post-Quantum Consensus Safety",
-    "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0772-post-quantum-consensus-safety.md",
     "body": "Solana"
   },
   {
@@ -555,5 +555,12 @@
     "title": "Additional SLH-DSA Parameter Sets for Limited Signature Use Cases",
     "url": "https://csrc.nist.gov/pubs/sp/800/230/ipd",
     "body": "NIST"
+  },
+  {
+    "id": "draft-erc-private-policy-keystore",
+    "name": "ERC draft, pull request 2413",
+    "title": "Private Policy Keystore",
+    "url": "https://github.com/ethereum/ERCs/pull/2413",
+    "body": "Ethereum"
   }
 ]

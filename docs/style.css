@@ -469,7 +469,9 @@ table.status-table tbody tr > th, table.status-table tbody tr > td { border-top-
    (pq-readability-hw-staking#D11, D150). Above it the box stops scrolling sideways and the heading can stick (D244). */
 thead th { background: var(--panel); }
 tbody th { font-weight: 600; min-width: 9rem; }
-.to-details { font-size: 0.8rem; font-weight: 400; }
+/* The row's name is the link to its details (D369). It inherits the heading cell's own size and weight, so it
+   reads as the name it is; the 0.8rem rule here was for the small separate "details" word that link replaced. */
+.to-details { font-size: inherit; font-weight: inherit; }
 
 /* Status: a shape and a word beside the colour, never colour alone. */
 .status {

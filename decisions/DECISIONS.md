@@ -38,6 +38,7 @@ Each entry says who decided:
   - [D322 — The cross-category gaps gain the EIP-7932 and EIP-8052 algorithm-type conflict (2026-12-22)](#d322--the-cross-category-gaps-gain-the-eip-7932-and-eip-8052-algorithm-type-conflict-2026-12-22)
   - [D324 — EIP-8425 gets one sentence on the Ethereum row, because the row already poses the question it answers (2026-12-22)](#d324--eip-8425-gets-one-sentence-on-the-ethereum-row-because-the-row-already-poses-the-question-it-answers-2026-12-22)
   - [D326 — A changelog page in the About menu, rendered from the file itself (2026-12-22)](#d326--a-changelog-page-in-the-about-menu-rendered-from-the-file-itself-2026-12-22)
+  - [D357 — What the Oracles category covers, now that one of its rows signs nothing (2026-12-23)](#d357--what-the-oracles-category-covers-now-that-one-of-its-rows-signs-nothing-2026-12-23)
 - [Levels and criteria](#levels-and-criteria)
   - [D334 — Blockchains gets a TLS transport column, written only where a chain has published something (2026-12-23)](#d334--blockchains-gets-a-tls-transport-column-written-only-where-a-chain-has-published-something-2026-12-23)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
@@ -103,6 +104,14 @@ Each entry says who decided:
   - [D350 — Litecoin's accounts stay none, and the gaps say what its plan is (2026-12-23)](#d350--litecoins-accounts-stay-none-and-the-gaps-say-what-its-plan-is-2026-12-23)
   - [D351 — Cronos's accounts move to planned, on Cronos's own evidence (2026-12-23)](#d351--cronoss-accounts-move-to-planned-on-cronoss-own-evidence-2026-12-23)
   - [D352 — The Testing where vocabulary stays at three values, and edgenet is why (2026-12-23)](#d352--the-testing-where-vocabulary-stays-at-three-values-and-edgenet-is-why-2026-12-23)
+  - [D363 — Transport is live for IoTeX and THORChain on a change that is merged and in no release (2026-12-23)](#d363--transport-is-live-for-iotex-and-thorchain-on-a-change-that-is-merged-and-in-no-release-2026-12-23)
+  - [D365 — Arweave's accounts stay none, although its founder published a direction (2026-12-23)](#d365--arweaves-accounts-stay-none-although-its-founder-published-a-direction-2026-12-23)
+  - [D367 — The Bridges THORChain row said the opposite of its own source, and research still stands (2026-12-24)](#d367--the-bridges-thorchain-row-said-the-opposite-of-its-own-source-and-research-still-stands-2026-12-24)
+  - [D366 — A classical proof still required beside a hash-based one grades live, not partly-live (2026-12-24)](#d366--a-classical-proof-still-required-beside-a-hash-based-one-grades-live-not-partly-live-2026-12-24)
+  - [D368 — XRP Ledger consensus moves to planned, on the project's own site rather than the X post (2026-12-24)](#d368--xrp-ledger-consensus-moves-to-planned-on-the-projects-own-site-rather-than-the-x-post-2026-12-24)
+  - [D369 — IoTeX keeps transport live, and the row says the anti-downgrade switch ships off (2026-12-24)](#d369--iotex-keeps-transport-live-and-the-row-says-the-anti-downgrade-switch-ships-off-2026-12-24)
+  - [D370 — A bit-count for a proof system says whether it is classical or quantum (2026-12-24)](#d370--a-bit-count-for-a-proof-system-says-whether-it-is-classical-or-quantum-2026-12-24)
+  - [D373 — A draft transport proposal with no released client grades planned (2026-12-24)](#d373--a-draft-transport-proposal-with-no-released-client-grades-planned-2026-12-24)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -174,6 +183,12 @@ Each entry says who decided:
   - [D345 — An author is named; a person whose post is the evidence is described by role (2026-12-23)](#d345--an-author-is-named-a-person-whose-post-is-the-evidence-is-described-by-role-2026-12-23)
   - [D347 — A retired source says so in its own title, for these three references only (2026-12-23)](#d347--a-retired-source-says-so-in-its-own-title-for-these-three-references-only-2026-12-23)
   - [D348 — An AI-authored research note is cited only where it is the primary source for itself (2026-12-23)](#d348--an-ai-authored-research-note-is-cited-only-where-it-is-the-primary-source-for-itself-2026-12-23)
+  - [D359 — When a project's documentation and its own contract disagree, the row says both (2026-12-23)](#d359--when-a-projects-documentation-and-its-own-contract-disagree-the-row-says-both-2026-12-23)
+  - [D360 — The oracle draft's claims that did not reach the data, and why (2026-12-23)](#d360--the-oracle-drafts-claims-that-did-not-reach-the-data-and-why-2026-12-23)
+  - [D364 — Three scheme claims resting on a competing tracker alone are not written (2026-12-23)](#d364--three-scheme-claims-resting-on-a-competing-tracker-alone-are-not-written-2026-12-23)
+  - [D374 — A project's own benchmark figures are published, with the cluster and the missing report named (2026-12-24)](#d374--a-projects-own-benchmark-figures-are-published-with-the-cluster-and-the-missing-report-named-2026-12-24)
+  - [D375 — Two published Solana facts corrected, and the row now says that a merge is not an acceptance (2026-12-24)](#d375--two-published-solana-facts-corrected-and-the-row-now-says-that-a-merge-is-not-an-acceptance-2026-12-24)
+  - [D377 — NIST's 2030 and 2035 dates say whom they bind, on the five pages where a reader could read them onto a chain (2026-12-24)](#d377--nists-2030-and-2035-dates-say-whom-they-bind-on-the-five-pages-where-a-reader-could-read-them-onto-a-chain-2026-12-24)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -255,6 +270,12 @@ Each entry says who decided:
   - [D313 — Stablecoin issuers shows "Signatures today" from one sourced row (2026-12-22)](#d313--stablecoin-issuers-shows-signatures-today-from-one-sourced-row-2026-12-22)
   - [D314 — The Paxos row names the four tokens its own text names (2026-12-22)](#d314--the-paxos-row-names-the-four-tokens-its-own-text-names-2026-12-22)
   - [D315 — A USDC permit that cannot expire is a gap; an EIP-3009 authorisation is guidance (2026-12-22)](#d315--a-usdc-permit-that-cannot-expire-is-a-gap-an-eip-3009-authorisation-is-guidance-2026-12-22)
+  - [D356 — Six oracles join the page, five of them with no plan (2026-12-23)](#d356--six-oracles-join-the-page-five-of-them-with-no-plan-2026-12-23)
+  - [D358 — Flare FTSO gets a row of its own, because it grades different keys from Flare's chain row (2026-12-23)](#d358--flare-ftso-gets-a-row-of-its-own-because-it-grades-different-keys-from-flares-chain-row-2026-12-23)
+  - [D362 — Eleven chains join the Blockchains page, five of them because an absence check finally had somewhere to look (2026-12-23)](#d362--eleven-chains-join-the-blockchains-page-five-of-them-because-an-absence-check-finally-had-somewhere-to-look-2026-12-23)
+  - [D372 — HashKey's custody business is deliberately not graded, although its announcement is already cited (2026-12-24)](#d372--hashkeys-custody-business-is-deliberately-not-graded-although-its-announcement-is-already-cited-2026-12-24)
+  - [D371 — The Rank column filled to 66 rows, and what a blank rank means (2026-12-24)](#d371--the-rank-column-filled-to-66-rows-and-what-a-blank-rank-means-2026-12-24)
+  - [D376 — [alloc] init's Bitcoin work is deliberately not a row, and what would change that (2026-12-24)](#d376--alloc-inits-bitcoin-work-is-deliberately-not-a-row-and-what-would-change-that-2026-12-24)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -343,6 +364,7 @@ Each entry says who decided:
   - [D344 — The changelog's one-line test governs, and its four conditions are instances of it (2026-12-23)](#d344--the-changelogs-one-line-test-governs-and-its-four-conditions-are-instances-of-it-2026-12-23)
   - [D354 — A superseded figure on a published page earns a patch release, not a wait (2026-12-23)](#d354--a-superseded-figure-on-a-published-page-earns-a-patch-release-not-a-wait-2026-12-23)
   - [D355 — A row's summary is not a source, and a row that contradicts itself is fixed at once (2026-12-23)](#d355--a-rows-summary-is-not-a-source-and-a-row-that-contradicts-itself-is-fixed-at-once-2026-12-23)
+  - [D361 — A row's params takes no glossary marker, and no check can see the braces (2026-12-23)](#d361--a-rows-params-takes-no-glossary-marker-and-no-check-can-see-the-braces-2026-12-23)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -599,6 +621,22 @@ Each entry says who decided:
 - **Where it sits:** beside About, because it is about the site itself, and ahead of Terms of use and Privacy policy, which the footer also links and which a reader looks for as a pair at the end of the list. The footer is unchanged.
 - **Alternatives considered:** a page built from a `data/changelog.json`, rejected because the file is what a contributor edits; a link to the repository's own file, rejected because [D42](#d42--the-footer-links-the-authors-github-profile-2026-12-11) keeps the repository out of the pages; showing only the data entries and hiding the `Build` and `Documentation` ones, rejected because the type order already puts the data first, and hiding content on a site whose premise is to check the source is the wrong instinct.
 - **Decided by:** an assistant default, accepted in advance by the maintainer's request for "a changelog page in About menu".
+
+### D357 — What the Oracles category covers, now that one of its rows signs nothing (2026-12-23)
+
+**Decision:** the Oracles category covers projects that bring a fact from off the chain onto it, however the fact is authorised. The opening paragraph no longer says that an oracle *is* a signer network; it says that most of the rows graded here are one, and a second paragraph names the two that are not.
+
+**UMA is one of them.** It checks no signature on its data: an answer stands because it is bonded, and a disputed one is settled by a token-holder vote. Its row therefore grades no oracle signature of UMA's own, and says so — what a forger would need is the Ethereum account keys of enough voters during a dispute, or of a proposer.
+
+**Flare's FTSO is the other.** It is enshrined in a chain rather than sold as a service, which is why its row and Flare's row on Blockchains grade different keys ([D358](#d358--flare-ftso-gets-a-row-of-its-own-because-it-grades-different-keys-from-flares-chain-row-2026-12-23)).
+
+**The exclusion of LayerZero and Wormhole still holds, on its other limb.** That paragraph used to rest partly on "neither sources facts from off the chain and signs them", and UMA does not sign either, so the sentence would have read as contradicting the new row. It now rests on the two reasons that are true of all eleven rows: each of those two relays state that is already on another chain, and the quorums that attest it are graded on Bridges.
+
+**Why not leave UMA out instead:** a reader looking up an oracle they use is better served by a row that says plainly where the exposure sits than by silence, and "this category does not grade bonds and votes" would be a statement about the page rather than about UMA.
+
+**Alternatives considered:** leaving the introduction unchanged, rejected because two of eleven rows would then contradict the page's own first sentence; excluding UMA under the messaging-layer paragraph, rejected because UMA does source facts from off the chain, which is the thing that paragraph excludes.
+
+**Decided by:** a seat applying the oracles post-quantum review, as an assistant default. The scope of the six rows was the maintainer's; the wording that makes them coherent with the introduction is the seat's and is open to being overruled.
 
 ## Levels and criteria
 
@@ -1887,6 +1925,249 @@ element; and leaving both as they were, rejected because the inconsistency was t
 - **Decided by:** the maintainer, on 2026-12-23. The question was put twice: once without D246 in front of them, which was an error by the assistant, and again with it, which produced this answer.
 
 
+### D363 — Transport is `live` for IoTeX and THORChain on a change that is merged and in no release (2026-12-23)
+
+**Decision:** both transport cells are `live`, and each says in its own text that the change is merged upstream and carried by no release, so an operator running a release does not have it.
+
+**Why `live` and not `testing`:** the precedent is the Internet Computer's transport cell, which is already `live` on a merged, unreleased, unactivated dependency change and says so. Reading the same facts differently for these two would make the column mean one thing on one row and another thing elsewhere.
+
+**What each change actually does.** IoTeX upgraded go-libp2p to v0.52 with TLS 1.3 and the X25519MLKEM768 hybrid group, and added a DisableNoise anti-downgrade; it was merged on 15 December 2026 and the newest node release is of 7 December. THORChain moved its peer layer to TLS 1.3 only, dropping the classical Noise handshake rather than keeping it as a fallback; it was merged on 21 December 2026 and its newest release is of 12 December.
+
+**This moves a published figure.** `transport_shipped` counts the rows whose transport is in use, so two rows joining it changes a number on the Gaps page, which is why the choice is recorded here rather than left as a cell edit.
+
+**Both cells state what the hybrid group does not cover:** it protects the key exchange and not peer authentication, which still uses each node's classical key.
+
+**One claim was not carried across from another row.** The Bridges row said THORChain's classical Noise handshake "remains the fallback". The merge request's own description says the opposite — it "changes transport security to TLS 1.3 only (Noise is no longer offered)" — so the chain row follows the primary source, and the Bridges row needs the same correction.
+
+**What neither cell claims:** that a hybrid handshake was observed. Both projects infer the group from the library's defaults, and the THORChain cell says so.
+
+**Alternatives considered:** `testing` for both, rejected against the Internet Computer precedent; `partly-live` for THORChain because of the reported Noise fallback, rejected once the merge request showed Noise is removed; and waiting for a release, rejected because the column records what the code does, with the release gap stated.
+
+**Decided by:** a seat, as an assistant default, on the maintainer's go for the eleven rows.
+
+### D365 — Arweave's accounts stay `none`, although its founder published a direction (2026-12-23)
+
+**Decision:** the cell is `none`, and its text says what was published and why it is not yet the organisation speaking.
+
+**What was published.** On 12 December 2026 Arweave's founder posted "Notes on Post-Quantum Arweave #1": Arweave depends on no elliptic curve, RSA-4096 has been its key standard since 2018, and "fully post-quantum signature support is clearly needed in the near future". The core engineering crew favour hash-based signatures for wallets over lattice ones, through "the coming PQC hard-fork", with no scheme chosen and no date.
+
+**Why it does not carry a level.** D330 says a post on an organisation's own channel counts whatever the medium, and that a personal account needs corroboration from a channel the organisation controls. This was a personal account; the Arweave foundation's own blog carries nothing on the subject; and the account that reposted it describes itself as a community aggregator of ecosystem posts.
+
+**So this is the Internet Computer and Aptos position exactly**, where a staged plan from a named person on a personal account left both cells at `none`, and the row said what was published.
+
+**The question this raised is now answered** (2026-12-24). Whether a repost by an ecosystem account corroborates a personal account was open when this entry was written, and D330 did not address reposts at all. The maintainer ruled that a repost, quote or like does not corroborate whoever owns the account, and the clause was added to D330 rather than recorded here. So `none` is no longer the reading that avoids a ruling: it is the ruling.
+
+**What would move this cell**, for whoever re-searches it: Arweave stating the substance of the 12 December post on a channel the foundation controls. The post itself already names a component, wallet signatures through a hard fork, which is narrower than the product under D74 and enough for `planned` under D56 — so the only thing missing is the organisation saying it.
+
+**This row is why the re-search was worth its cost.** The research proposed Arweave as "no post-quantum work found". Two stops the ordinary ones miss were the reason: arweave.org has no blog or news page at all, and the handle in the project's own repository is dormant and points readers to a separate account.
+
+**Alternatives considered:** `planned`, rejected as resting on an unsettled reading of D330; and `research`, rejected because nothing built, benchmarked or prototyped is reported, only engineering discussion.
+
+**Decided by:** a seat, as an assistant default, with the D330 question referred to the maintainer, **who confirmed the cell on 2026-12-24** and settled the question with a clause in D330.
+
+### D367 — The Bridges THORChain row said the opposite of its own source, and `research` still stands (2026-12-24)
+
+**Decision:** three statements in the Bridges THORChain row are corrected, and the `status` level stays `research`.
+
+The row said "Unmerged work only: seven open merge requests ... (opened 3 Dec 2026, not merged)" and that
+"the classical Noise handshake remains the fallback". Merge request !5443 was merged on 21 December 2026, and
+its own description says the change makes transport security "TLS 1.3 only (Noise is no longer offered)".
+
+Corrected: the layer's summary line, the layer's text, and the detail describing MR 1. The reference BR-0029
+also called !5443 open in its title, so that is corrected too, and its access date moved to 2026-12-24.
+
+**Why:** the row stated the negation of what its cited source says, and it had done so on the published site
+since the merge. The category also contradicted the Blockchains row, which graded the same merge request
+`live` on transport under D363.
+
+**Why the level does not move:** the Bridges category grades the bridge. The merged work is Bifrost and TSS
+peer-to-peer transport, not the Asgard vault signing, and no proposal names a post-quantum scheme for the
+vaults that sign on external chains. `research` was the level before this correction and nothing in the
+merged change bears on the criterion that set it, so keeping it needs no new ruling.
+
+**How it was found:** a seat re-searching chains for another task read the merge request at its source and
+reported that the row's second clause contradicted it. The error survived because the row was written on
+14 December, before the merge, and a pinned citation keeps resolving after the thing it describes has moved.
+
+**Alternatives considered:** moving the level, rejected as a maintainer question rather than a correction,
+and referred as one; and correcting only the Noise clause, rejected because "unmerged work only" was the
+phrase carrying the level's justification and was false by the same fact.
+
+**Decided by:** an assistant for the corrections, as the conservative reading. **The maintainer confirmed on 2026-12-24 that `research` stands**, on the ground that the criterion setting the level is the vault signing and nothing merged touches it, and that the merged transport work is already graded separately as `live` on the Blockchains row under D363, so the merge is not unrecorded.
+
+### D366 — A classical proof still required beside a hash-based one grades `live`, not `partly-live` (2026-12-24)
+
+**Decision:** on the Rollup proofs verifier layer, a verifier that requires **both** a hash-based proof and a
+classical one on every batch grades `live`. The surviving classical proof does not make the layer
+`partly-live`. ZKsync's `ethereum-verifier` moves from `planned` to `live` on this rule.
+
+**Why:** `partly-live` means "one part still classical", and that wording was written for a layer where the
+classical part is a single point of failure. Here it is not. Both proofs must accept a batch, so an adversary
+who forges the BN254 proof — the Ethereum Foundation's 6 December warning says to treat it as breakable even
+classically — still cannot settle an invalid batch, because the hash-based proof would reject it. The
+classical proof is redundant for soundness rather than load-bearing, which is the opposite of what
+`partly-live` describes.
+
+**What the row must still say, and does:** that the BN254 proof is not retired, that retirement waits on an
+external audit and a formal-verification assessment, and that transaction signatures are untouched. `live`
+grades the verifier layer, not the chain.
+
+**Why not `production`:** that needs use beyond the provider's own announcement. The mechanism is readable in
+Matter Labs' own contract and protocol documentation, but on a branch whose last commit of 7 December 2026
+predates the staging and mainnet dates announced, while the repository's main line still wraps a single BN254
+verifier. So the deployment rests on the announcement.
+
+**Alternatives considered:** `partly-live`, rejected for the reason above, and because it would read as a
+weaker result than `planned`-to-`live` while the security property actually improved; `production`, rejected
+for want of evidence beyond Matter Labs' statement; and leaving `planned`, rejected because the milestone it
+pointed at is the one Matter Labs now reports delivered.
+
+**The rule depends on the composition being an AND, so that was read before the level moved.** In Matter
+Labs' verifier the required proofs are each verified in turn and any failure reverts, all against the one
+public-input array the executor computes and passes down, so "both accepted" cannot mean two proofs of two
+different statements. The mode tag in the proof selects only whether the optional third lane is included;
+it cannot drop the hash-based one.
+
+**A contract named like the feature implements the opposite, and a later seat should not mistake it.** The
+same repository holds `EraDualVerifier.sol`, which is an **or**-selector: it reads a type tag and routes to
+either the FFLONK or the PLONK verifier. It predates this work, is about an older migration between two
+classical provers, and is not in this path. Had the level been graded from that contract, the row would have
+said the reverse of what is true, because an **or** makes soundness the weaker of the two proofs rather than
+the stronger.
+
+**What the conjunction does not cover, and the row says so:** the lane set itself is replaceable by a
+protocol upgrade — there is no chain-admin setter, but a diamond cut restricted to the chain type manager can
+install a verifier without the hash-based lane. Those keys are classical, so the property is post-quantum
+soundness of settlement *conditional on the upgrade keys*. Requiring both proofs also makes settlement only
+as available as the weaker proof, which is a liveness cost for a soundness gain.
+
+**This rule is a precedent** for the other rows the category watches for the same pattern, Aztec Oxide among
+them.
+
+**Decided by:** a seat, as an assistant default, referred to the maintainer because it sets that precedent.
+The composition, the governance bound and the classical nature of the quoted bit-count come from a
+cryptography review; the bit-count rule itself became D370.
+
+### D368 — XRP Ledger consensus moves to `planned`, on the project's own site rather than the X post (2026-12-24)
+
+**Decision:** the XRP Ledger consensus cell moves from `none` to `planned`. The row cites the xrpl.org blog
+post of 23 December 2026, not the X post that led to it.
+
+**Why the level moves:** `planned` needs a commitment naming at least one concrete element, with a component
+named more narrowly than the product. Ripple and the XRPL Foundation name validator signatures, "which
+protect consensus and the connection between servers", and give a date: ready for a validator vote by the end
+of Q1 2027. The cell was `none` on the ground that validators and consensus were "being assessed" with no
+scheme or date; the date now exists. No scheme is named for the validator signatures, and no formal proposal
+has reached XRPL Standards, so `planned` and not higher.
+
+**Why the source is the blog:** the X post came from the `@XRP` account, which writes of Ripple and the XRPL
+Foundation in the third person, and no page on either organisation's own site was found naming that handle as
+theirs. Under D330 a level moves on a channel the organisation controls, and xrpl.org is one, so the question
+of who runs `@XRP` does not need answering for this row. The X post is cited only as the post that carried the
+announcement, and nothing rests on it.
+
+**A commitment that slipped is recorded, not quietly replaced:** the row previously carried "detailed plan by
+end-2026", and the 23 December post puts the technical roadmap in January 2027. Both are in the row.
+
+**Alternatives considered:** moving accounts above `testing`, rejected because the four algorithms were tested
+on AlphaNet, an experimental network, and the hybrid prototype on Devnet; and treating `@XRP` as a company
+channel under D330, rejected as an unestablished premise the row does not need.
+
+**Decided by:** a seat, as an assistant default.
+
+### D369 — IoTeX keeps transport `live`, and the row says the anti-downgrade switch ships off (2026-12-24)
+
+**Decision:** IoTeX's transport layer stays `live`, and the row states that the setting which refuses the
+classical handshake defaults to off.
+
+The row had said the merged change "refuses the older handshake rather than falling back to it". That is
+wrong as a description of a node running defaults. The merged pull request **adds** a `disableNoise`
+setting, and the node's source sets it to `false`, so by default a node offers the classical handshake
+beside the post-quantum one. The row now says the setting ships off and what turning it on costs: peers
+that speak only the classical handshake can no longer connect.
+
+**Why `live` still holds:** the hybrid group is merged, works when enabled, and is a node-local setting
+needing no fork. `live` on this site means shipped, not universally enforced.
+
+**Why this is worth recording beside D363:** two chains now hold transport `live` on different footings.
+THORChain's merged change is unconditional, making transport TLS 1.3 only with the classical handshake no
+longer offered at all. IoTeX's is operator-gated. A later transport row should know which pattern it
+matches rather than reading D363 as one rule.
+
+**Also corrected in the same change:** the accounts summary said "the code is merged" where only the
+verifier precompile is. The key registry has no code at the reviewed commit, so the line now says only the
+verifier is merged.
+
+**How it was found:** a cryptographic audit of the stored IoTeX repositories, verified independently
+against the node's own source at commit `343fe785` before anything was changed — the switch's default, the
+absence of any key-registry code in the full tree rather than the sparse checkout, and the absence of the
+XMSS package that IIP-66 cites its own benchmarks from.
+
+**Alternatives considered:** `partly-live`, rejected because that level has meant a testnet or part of a
+layer rather than a default setting; and `planned`, rejected because the code is merged and works.
+
+**Decided by:** the maintainer, on 2026-12-24, choosing to keep `live` with the condition stated.
+
+### D370 — A bit-count for a proof system says whether it is classical or quantum (2026-12-24)
+
+**Decision:** wherever the site gives a security level in bits for a **proof system**, it says whether the
+figure is classical or quantum, and against which soundness regime. A bare bit-count for a proof system is
+not published.
+
+**Why:** the two kinds of figure are not comparable, and putting them in adjacent cells makes the site
+itself the source of the confusion it exists to track. For a signature scheme such as ML-DSA, the NIST
+category has the quantum adversary built into its definition. For a hash-based proof system, a figure from
+the Ethereum Foundation's `soundcalc` is the round-by-round soundness of the **interactive** proof against
+a **classical** adversary, before the Fiat-Shamir compilation that makes it non-interactive — the tool's
+own documentation says the correspondence "holds for classical adversaries, but is different for quantum
+adversaries in the quantum random oracle model", and that quantum compilation may come later.
+
+So "128-bit ML-DSA" and "100-bit hash-based proof" in two cells of one table invite a reader to compare
+numbers that measure different things against different adversaries.
+
+**What a row must give:** the figure, whether it is classical or quantum, the regime it was computed in
+(unique decoding or Johnson bound, never the conjectured regime), and the source that computed it. Where no
+quantum figure has been published, the row says so rather than letting the classical one stand in for it.
+
+**Scope:** every proof-system row, present and future, not only the one that raised it.
+
+**Alternatives considered:** handling it in the row that raised it, rejected because the next row would
+re-argue it; and publishing no bit-counts for proof systems, rejected because readers look for the figure
+and the site already gives one for signature schemes.
+
+**Decided by:** the maintainer, on 2026-12-24, choosing a binding rule over a single-row fix.
+
+### D373 — A draft transport proposal with no released client grades `planned` (2026-12-24)
+
+**Decision:** a TLS transport cell is `planned` where the only post-quantum transport a project has
+published is a proposal, even when code for it is already merged, unless that code is in software a running
+network's own nodes execute. `live` on this column is reserved for the latter.
+
+**Why:** the five `live` transport cells all rest on the software a live network runs — Filecoin's Lotus,
+the Internet Computer's replica, Fraxtal's endpoints, IoTeX's and THORChain's nodes — and the column's own
+note says it grades the connections a chain's own software makes. A proposal plus an unreleased client makes
+no connection on any network, so grading it `live` would make the word mean two different things in one
+column.
+
+**Why not `testing`:** the legend defines `testing` as "usable on a public testnet or devnet, in a pilot, or
+in released software not yet switched on". A client with no release is none of those, and stretching the
+word for one row would loosen it for every row that uses it.
+
+**The two rows it governs today.** BNB Chain holds `planned` on draft BEP-708, which no node runs. Sei
+joins at `planned` on draft SIP-9, whose code is merged in Axion, Sei's second client: public, with no
+release, running no network, while the client Sei runs keeps its classical handshake. Both are the same
+situation and now take the same level by rule rather than by argument.
+
+**What would move Sei's cell:** a release of that client, or the code reaching the client a Sei network
+runs.
+
+**Alternatives considered:** `testing`, rejected above; and leaving the cell blank, rejected because the
+category's note says a transport cell is written wherever a chain has published something about its own
+connections, and Sei now has.
+
+**Decided by:** the maintainer, on 2026-12-24, on a seat's recommendation, choosing a rule that names both
+rows over a level argued row by row.
+
 ## Sources and citations
 
 
@@ -2811,6 +3092,22 @@ named executive on a personal account, with no organisational channel behind it 
 cells stay `none`. A rule that let one of them move and not the other would mean nothing a day after it
 was written.
 
+**A repost, a quote or a like does not corroborate, whoever owns the account** (added 2026-12-24).
+Corroboration means the organisation stating the substance on a channel it controls. Amplification is not
+a statement: it carries someone else's words without adopting them, and so it leaves untouched the very
+question this rule exists to answer.
+
+That question is whether the organisation is speaking. A reader cannot tell from a founder's post whether
+the founder speaks for the company, and a repost of that post does not resolve it — not from an ecosystem
+account, not from a company account, not from any account. What resolves it is the organisation saying the
+thing itself.
+
+**Designation is not control.** The gap was found while re-searching Arweave on 23 December 2026 (D365):
+@ArweaveTeam, the handle in Arweave's own repository README, is dormant and its biography points readers to
+@ArweaveEco, which carried two reposts of the founder's posts. A project pointing at an account does not
+make that account the project's voice, and most projects have several accounts of unclear standing, so this
+distinction is the part worth having written down.
+
 **A row that rests on a company channel says so**, because a reader who looks for a blog post will not
 find one. Where the only source is an X article, the row says that too.
 
@@ -3142,6 +3439,107 @@ aggregator case the source rule already excludes; and leaving the rule unwritten
 
 **Decided by:** the maintainer, who asked what such a note actually is before ruling, and ruled on the
 distinction rather than on the author.
+
+### D359 — When a project's documentation and its own contract disagree, the row says both (2026-12-23)
+
+**Decision:** Stork's row records that Stork's documentation names EIP-712 for its signatures while its EVM verifier applies the Ethereum signed-message prefix instead, with no domain separator in the file. Both are cited, and the row says which is which.
+
+**Why:** the rule that a row is built from the project's own material does not say which of two of its own statements wins when they disagree. Writing only the documentation would misdescribe the deployed contract; writing only the code would hide that the project describes its own system differently, which is a thing a reader integrating against it should know.
+
+**It changes nothing about the level.** Either way the scheme is ECDSA over secp256k1, so the post-quantum exposure is identical, and the row says that too, so the disagreement is not read as a security finding.
+
+**Alternatives considered:** citing the code alone as the stronger source, rejected because the documentation is the statement most readers will meet first; citing the documentation alone, rejected because the site's own convention is to report what the verifier does; and leaving the conflict out, rejected because the row would then be unverifiable against whichever source a reader opened.
+
+**Decided by:** a seat applying the oracles post-quantum review, as an assistant default. The draft claimed EIP-712 from the documentation and had not read the verifier.
+
+### D360 — The oracle draft's claims that did not reach the data, and why (2026-12-23)
+
+**Decision:** six claims in the draft behind the new oracle rows were not written to the data, each for a stated reason.
+
+- **A real name for the author of the UMA forum post.** The draft named a person; the post carries a forum handle only, and the draft itself said the author's current role could not be confirmed. The row and the reference name the handle.
+- **"A bond of 5 million UMA, a 10-day wait, and a 2-of-4 multisig" on UMA's emergency path.** These are contract settings the draft read on-chain and the review did not re-read. The row states the shape — a bonded proposal, a waiting time, one named executor — which the contract source supports on its own.
+- **"21 days" for Tellor's stale validator set.** The unbonding period is a constructor argument, not a constant in the source. The row says the set must have gone stale, without a number.
+- **"97 registered providers; the top 25 exceed half the weight" for Flare.** A live figure that changes, read from the chain and not reproduced. The row gives Flare's own "about 100 data providers" instead.
+- **"The repository DIA's documentation links for that code is not public."** The repository is indeed not public, but none of the DIA pages read carries a link to it, so the sentence attributes something to the documentation that was not found there. The row says only that the Cardano contract is the signer check available in public source.
+- **The draft's comparison with another readiness tracker.** Another tracker is never a source here, so its agreement is not evidence and its disagreement is not a finding.
+
+**Why:** each of these would have put a figure on the page that the cited source does not carry. A level and a row are read as checked claims, so a number read once and not reproducible is worse than no number.
+
+**Alternatives considered:** carrying each claim with a hedge such as "reportedly", rejected because the site has no such register and a hedge on a figure still publishes the figure.
+
+**Decided by:** a seat applying the oracles post-quantum review, as an assistant default.
+
+### D364 — Three scheme claims resting on a competing tracker alone are not written (2026-12-23)
+
+**Decision:** three claims proposed for the new chain rows are left out entirely, because the only source offered for each was a competing tracker's page: Kite's signature schemes, MegaETH's use of BN254, and Katana's use of PLONK over BN254.
+
+**Why:** D63 says a row's level, scheme or parameter is never built on an aggregator, and D317 says a competing tracker may be cited for its own author's plans and never for its assessments. A scheme is a parameter, so all three fall squarely inside the rule.
+
+**The rule has no test to catch this one.** The tracker-host tests work from the list of trackers on the About page, and that page does not name this one, so a citation to it would have landed without a single check complaining. The data is only as good as the rule was applied by hand.
+
+**One of the three was also unnecessary.** Katana's prover is SP1, which the Rollup proof systems page already grades, and the `sp1` row already carries the BN254 fact from Succinct's own post. Restating it on the chain row would have put the same claim in two places, to be corrected twice.
+
+**What replaced the third:** Katana's own security overview states that it runs "a minimally customized version of the OP Stack, augmented with Succinct's SP1 prover", so the link to SP1 comes from Katana and needs neither that tracker nor L2BEAT.
+
+**The tracker was read and is not cited.** It was useful for deciding where to look, which is reading rather than citing, and the absence checks it would have corroborated were redone from the projects' own channels instead.
+
+**Alternatives considered:** citing it as one attributed detail, which D63 permits; rejected because what it was offered for was the scheme itself, which is the one thing the exception does not cover.
+
+**Decided by:** a seat reviewing the research, as an assistant default, accepted by the maintainer with the go for the rows.
+
+### D374 — A project's own benchmark figures are published, with the cluster and the missing report named (2026-12-24)
+
+**Decision:** the throughput figures Sei Labs published on 23 December 2026 go into the Sei row's details, as the thread gives them, with three things in the same sentence that carries them: who measured them, the date, and that the cluster was private and no report documents it.
+
+**Why publish them:** the row already carried the cost side of Sei's own arithmetic — 2,420 signature bytes, about 484 MB per second at 200,000 transactions per second — so leaving the throughput out would have presented half of one project's figures as the whole of them.
+
+**Why the conditions are not a trailing clause:** "265k TPS post-quantum" is the kind of figure a reader quotes without its sentence. Putting the attribution, the date and the private cluster at the front means a reader has to ignore the sentence to misuse the number, rather than merely stop reading it early.
+
+**What the row does not do:** it does not round the figures into tidier ones, and it does not let them move a level. Accounts and consensus stay `planned`, because a benchmark cluster sits below `planned` on this site's scale and nothing ran on a public network.
+
+**Alternatives considered:** one sentence with no numbers, rejected because the figures are the announcement and a reader looking for them would go to the thread unguided; and waiting for the benchmark report, rejected because the row can say the report is missing, which is itself worth publishing.
+
+**Decided by:** the maintainer, on 2026-12-24, on a seat's recommendation.
+
+### D375 — Two published Solana facts corrected, and the row now says that a merge is not an acceptance (2026-12-24)
+
+**Decision:** the Solana row's SIMD-0772 detail no longer describes an open pull request. The proposal was merged at 16:07 UTC on 23 December 2026 as commit `22a89cb`, the file sits on `main` with status Draft and three feature entries each the literal `<feature-key>`, and the row says so. A new detail states that none of the three proposals behind Solana's dates is accepted, because a feature key is what acceptance assigns.
+
+**Decision:** the edgenet detail no longer gives a seven-day time to live from 17 December. The cluster was recreated on 23 December 2026 with a new genesis hash, and its machine-readable status gives `ttl` 14d, so it runs to about 6 January 2027.
+
+**Why:** both facts were live on the site, and both were wrong in the direction that flatters the project — an open proposal reads as less settled than a merged one, but a merged proposal reads as accepted, and a cluster whose lifetime has quietly been extended reads as more permanent than a test cluster is. The row has to carry the merge and the Draft status in the same breath, or the correction creates a worse misreading than the error it fixes.
+
+**Why the fee-payer claim is now stated, not attributed:** the row hedged "Anza says" where the evidence is the cluster's own configuration. Its status file activates `TxV2Dev111...`, "Enable V2 transactions with typed signatures", at genesis, and SIMD-0759 specifies that a typed signer can be the fee payer. Two independent sources beyond the announcement is enough to state it.
+
+**Why the two eights are separated:** Anza's private prototype ran 8 validators and the public edgenet cluster runs eight nodes. They are different clusters of the same size, and the prototype detail now says so, because a reader who met both numbers in one row would reasonably read the public cluster as the benchmarked one.
+
+**What did not change:** the Accounts and Consensus levels stay `planned`. A proposal merged as a Draft with no feature key changes nothing about what runs, so the merge is not a level event.
+
+**Alternatives considered:** dropping "pull request" and leaving the rest, rejected because "merged" without "Draft, no feature key" is the misreading the brief warned about; and pinning the SIMD citation to the merge commit alone, rejected because the merge date itself needs the pull request page to show it, so the row cites both — the pull request for the merge, the pinned file for the status.
+
+**Decided by:** a seat, on 2026-12-24, on the team lead's brief; the brief's own statement that all three proposals carry the literal `<feature-key>` was corrected at source — only SIMD-0772 does, while SIMD-0742 and SIMD-0759 carry the template sentence "(fill in with feature key and github tracking issues once accepted)".
+
+### D377 — NIST's 2030 and 2035 dates say whom they bind, on the five pages where a reader could read them onto a chain (2026-12-24)
+
+**Decision:** where the site repeats NIST IR 8547's deprecation and disallowance dates, the sentence names what the status governs: NIST's own standards and guidelines, which bind US federal systems and the products validated against them. Five places were changed, all wording, no figure and no level.
+
+- `data/assumptions.json`, the note under the assumptions table — the sentence that had no authority framing at all.
+- `data/guidance.json`, the NIST row's `deadlines` — it gave bare dates in a column where every other authority's row says whether it binds and whom.
+- `data/terms.json`, the CRQC entry — a deadline appended to the definition of a quantum computer.
+- `data/quantum.json`, the "What the deadlines say" note — the sentence had no subject ("are deprecated after 2030").
+- `content/learn/01-the-threat.html` — a scope clause in the NIST bullet, and one short paragraph after the three agency bullets saying that none of these dates binds a blockchain.
+
+**Why:** the dates were accurate everywhere and scope-free in these five places, and a reader without the federal context carries them onto Bitcoin and Ethereum — then meets the same site saying those migrations have no dates at all, with nothing in between to retract the first reading. A deadline a reader could quote is a published figure, and whom it binds is part of the figure.
+
+**What IR 8547 actually claims:** section 4.1.1 says NIST will "deprecate all quantum-vulnerable digital signature algorithms after 2030 and disallow their use **under NIST standards and guidelines** after 2035", and adds that "organizations may continue using these algorithms and parameter sets as they migrate"; section 4.1.2 says the same for key establishment. Section 4.1 defers the status terms to SP 800-131A, which covers "the use of cryptography by Federal Government agencies to protect controlled unclassified information". Section 1.2 names a broad audience — federal agencies, technology providers, standards organizations and CMVP laboratories — and section 1.1 calls the report "a blueprint for critical infrastructure owners and operators and other organizations", so the limit is on what the status governs, not on who may read it.
+
+**What was left alone, and why each carries its own scope:** `data/standards-timeline.json` already said "disallowed under NIST standards and guidelines after 2035" and already explained what deprecated means — it is the wording the other five were brought to. The NIST glossary entry's subject is NIST itself. The three timeline entries each sit on a dated NIST or White House event. The `data/gaps.json` entry is about a FIPS 140-3 approved mode, which is the scope. The three algorithm pages that carry the dates — ECDSA (P-256), ECDSA (P-384) and RSA — are NIST's own algorithms and say "NIST plans to", while the two curves blockchains actually sign with, secp256k1 and Ed25519, carry no NIST date at all.
+
+**Alternatives considered:** saying the guideline binds US federal agencies and stopping there, rejected because IR 8547 invites adoption well beyond them and the sentence would have been a second inaccuracy; adding a dedicated page or an About-page rule about standards scope, rejected as heavier than the problem, which is five sentences; and changing nothing on the ground that every sentence is true, rejected because a reader finishing the page with a false belief is the test that found this, and truth of each sentence is not that test.
+
+**Not changed, and reported instead:** the algorithm pages attach the deprecation only to NIST's named curves, while IR 8547 Table 2 lists ECDSA and EdDSA as families without restricting the curve, and SP 800-186 appendix H.2 allows secp256k1 "to be used for blockchain-related applications". That makes the site's reach over secp256k1 and Ed25519 narrower than NIST's own, in the direction that cannot mislead a reader toward a deadline, and widening it would be a scope change nobody asked for.
+
+**Decided by:** a seat, on 2026-12-24, on the maintainer's request for a check of whether the published site leaves the impression that Bitcoin must stop using ECDSA in 2030; the brief's own framing that secp256k1 sits outside NIST's approved curves was checked at source and is wrong, which is why no page now says it.
 
 ## Data and categories
 
@@ -4123,6 +4521,124 @@ review conflates the two.
 **Decided by:** a seat applying the page review's assessment, from the contract source (ST-0013). The
 split is the assessment's; the review had both halves as one bullet and as reader advice.
 
+
+### D356 — Six oracles join the page, five of them with no plan (2026-12-23)
+
+**Decision:** the Oracles page gains DIA, UMA, Tellor, SEDA, Stork and Flare FTSO, taking it from five rows to eleven. Flare FTSO is `planned`; the other five are `none`, searched 2026-12-23.
+
+**Why Flare FTSO is the only `planned` one:** Flare's post of 14 December 2026 names the schemes (ML-DSA and SLH-DSA precompiles), a date (Q2 2027) and the component (the FTSO, among the data protocols the Flare Systems Protocol supports), which is what the Planned criterion asks for.
+
+**Why the other five are `none`:** no post-quantum statement was found from any of them, searched across each project's documentation, website, blog and GitHub organisation, and across each site's own sitemap — DIA's 5,281 pages, Tellor's 191, Stork's 43, SEDA's and UMA's. UMA's governance forum and improvement proposals were searched too.
+
+**UMA's forum draft does not move its level.** A forum member posted a "bunker mode" voting proposal on 8 October 2026, calling it a rough first draft; it hides public keys behind fresh addresses rather than adding a post-quantum signature, names no scheme and no date, is not a UMA improvement proposal, and had no reply on 23 December 2026.
+
+**What each `none` row adds beyond the level:** the signature scheme in use, cited to the project's own code, and how many keys authorise a price. A new gap says that three of the new rows rest on a single key — DIA's authorized signer on Cardano, SEDA Fast's one stored signer, and Stork's one signing address on Base — because a level says whether a plan exists and not how many keys an attacker would need.
+
+**The first gap was rewritten.** It said three of five oracles have no plan; it now says eight of eleven, and names the scheme each one still rests on.
+
+**Alternatives considered:** adding a signers-needed column, as the draft proposed, which would change what every row on the page shows and is left to the maintainer; splitting SEDA into two rows for SEDA Fast and SEDA Core, rejected because both are one project's services and one row can name both.
+
+**Decided by:** the maintainer, who approved the six rows; the levels and the wording are a seat's, from each project's own sources.
+
+### D358 — Flare FTSO gets a row of its own, because it grades different keys from Flare's chain row (2026-12-23)
+
+**Decision:** Flare appears in two categories. The Blockchains row grades Flare's user account keys and its validators' consensus keys; the Oracles row grades the FTSO data providers' signing keys. Each row says which keys it grades, and the Oracles row links to the chain row.
+
+**Why that is not a duplicate:** the three key sets are distinct and migrate on different paths. Flare's own plan treats them as three components, and only the data-provider component is what an integrator reading an oracle page needs.
+
+**The chain row's milestone already named the FTSO**, because it describes the whole plan. That is a description of the plan, not a grade of the FTSO's signatures, which had no row until now.
+
+**One thing the oracle row adds that the plan does not cover:** the fast feeds also check a provider-selection proof computed on BN254, the curve the Ethereum Foundation said on 6 December 2026 to treat as insecure even against classical attackers. The row states that breaking BN254 alone would not forge a price, because the provider's ECDSA signature is still required, and that what it could weaken is the fairness of the selection.
+
+**BN254 is in the row's "signatures today".** The contract that checks the proof is registered and deployed on Flare mainnet, so this is a curve in use and not a demonstration — unlike Chainlink's BN254 verifier, which the Chainlink row leaves out of `today` because only its library's own demo contracts use it.
+
+**Alternatives considered:** folding the FTSO into Flare's chain row as a third layer, rejected because a layer added to the Blockchains page applies to all ninety rows; leaving the FTSO out because Flare is already tracked, rejected because the keys it grades are graded nowhere else.
+
+**Decided by:** a seat applying the oracles post-quantum review, as an assistant default, on the maintainer's approval of the six rows.
+
+### D362 — Eleven chains join the Blockchains page, five of them because an absence check finally had somewhere to look (2026-12-23)
+
+**Decision:** ArcBlock, IoTeX, THORChain, Conflux, HSK Chain, Decred, Arweave, Kite, MegaETH, Manta Pacific and Katana get rows, taking the page from ninety to a hundred and one.
+
+**Six carry published work:** ArcBlock's accounts are live, IoTeX's, THORChain's and Conflux's accounts and consensus are planned, and HSK Chain's and Decred's are none because what each has published does not reach a level.
+
+**Five were proposed as "no post-quantum work found" and were re-searched first**, under D331. Four of them survived that as absences and one did not: Arweave's founder had published a direction eleven days earlier, on a channel the research never opened (D365).
+
+**Decred's one post-quantum change is real and is about something else.** It protects the privacy of coin mixing with a key-encapsulation mechanism, which signs nothing, so the accounts cell says what the change does rather than crediting it to signatures.
+
+**HSK Chain stays at none rather than research** because its announcement names no algorithm, no date and no milestone, and cites no proof of concept, prototype, benchmark or paper. Under D56 there is no concrete element to carry a level, and under D61 there is nothing to call research.
+
+**ArcBlock is live, not in production.** The chain carries ML-DSA-65 and SLH-DSA-SHA2-128s accounts and ArcBlock published the first transfer under each, but those transactions are ArcBlock's own. D81 asks for real use by users, and D76's Algorand contrast asks for a wallet: ArcBlock's own announcement names the wallet upgrade as the next milestone.
+
+**Five rows grade a sequencer that an upstream roadmap covers**, and D338 governs all five: HSK Chain, Manta Pacific and Katana are OP Stack chains inside OP Labs' 2027 target, and each cell says the roadmap exists, what it covers, and that the chain has published nothing adopting it. Kite is the same shape against Avalanche's ACP-312. MegaETH runs its own stack, so no upstream roadmap covers its keys at all.
+
+**THORChain now has two rows and they grade different keys.** The Bridges row grades the Asgard vault committee's threshold signatures; this row grades the chain's own accounts, validators and transport. The chain row links to the bridge row and says which keys each covers.
+
+**What was deliberately left out:** a Decred row on the Privacy protocols page, because the mixing mechanism's scheme has no entry in `data/algorithms.json` and adding one is a maintainer's call; and a `ready` block on ArcBlock, which its accounts level allows, because the custody criterion would have to assert a search nobody made.
+
+**Alternatives considered:** publishing all eleven as the research proposed, rejected because five rested on an absence check that had not read the projects' own channels; and holding the six cleared rows until the five were settled, rejected because the six do not depend on them.
+
+**Decided by:** the maintainer, who asked for the eleven to be added in v0.3.0, with the levels and the omissions as an assistant default.
+
+### D372 — HashKey's custody business is deliberately not graded, although its announcement is already cited (2026-12-24)
+
+**Decision:** HashKey Group's announcement of 21 December 2026 supports one row, the HSK Chain row on the Blockchains page, and no row anywhere else. The group's custody business gets no row on the Custody page.
+
+**Why:** most of what the announcement describes is custody work rather than chain work — testing protocols for address management, key rotation and secure asset migration, and an audit of the group's current cryptographic implementations. That is the material a Custody row would be built from, and nobody has researched its sourcing. Grading an entity on evidence that has not been checked is worse than leaving it out, because a published level says a search was made.
+
+**What the chain row says, and why that is all it says:** a plan exists that names nothing. The announcement gives no algorithm, no date and no milestone, and cites no proof of concept, prototype, benchmark or paper, so under D56 there is no concrete element to carry a level and under D61 there is nothing to call research. The row stays `none` on both layers and the custody sentence appears as a detail, describing the announcement rather than grading the business.
+
+**This is an absence of work, not a finding.** No conclusion about HashKey's custody should be read out of the omission, and the research is deliberately not opened now.
+
+**Alternatives considered:** a Custody row at `none`, rejected because `none` is itself a graded claim that rests on a search; and dropping the custody sentence from the chain row, rejected because it is the most accurate description of what the announcement is about.
+
+**Decided by:** the maintainer, on 2026-12-24, confirming a seat's recommendation.
+
+### D371 — The Rank column filled to 66 rows, and what a blank rank means (2026-12-24)
+
+**Decision:** fifteen Blockchains rows gain a market identifier, so the Rank column carries a figure on 66 of its 101 rows instead of 51. The rows are Arbitrum, Optimism / Superchain, Mantle, ZKsync Era, World Chain, Gnosis Chain, Unichain, Pi Network, Conflux, THORChain, Arweave, Decred, Nervos (CKB), Kite and zkLighter.
+
+**[D118](#d118--coverage-from-the-second-review-24-chains-six-custodians-the-admin-keys-gap-2026-12-13) is reaffirmed, not superseded:** a chain carries an identifier only when its own asset is inside that day's top 200, which is the ranked listing the rank file is built from. The column therefore stops at 66 of 101 rows by design, and a half-empty column is not incomplete work.
+
+**So a blank cell on the 35 remaining rows means one of two things,** and both are honest: the chain publishes no asset of its own, as Base, the Lightning Network and the Liquid Network do not, or it publishes one that sits below the top 200, as Celo, Berachain, Ronin, Linea, Scroll, MegaETH, Katana, Manta Pacific and HSK Chain do.
+
+**Each identifier was matched to the asset the chain's own project publishes,** read from the project's documentation, never to an asset that merely shares a name or a ticker. Where a chain charges gas in another asset but publishes a protocol token of its own — World Chain with WLD, Gnosis Chain with GNO, ZKsync Era with ZK — the row takes that token, as Polygon PoS and Starknet already did.
+
+**An identifier the rank file does not rank still stops the build, under [D5](#d5--market-cap-order-from-coinmarketcap-the-rank-only-2026-12-10).** That is what catches a mistyped or wrong identifier, so it is kept deliberately: the page is never published with a figure that belongs to another asset, and never with a blank that hides a mistake.
+
+**The Stable row is blank pending confirmation.** Stable's own documentation names STABLE as the governance token of its mainnet, and the market lists a "Stable" at rank 99; a second and unrelated asset, the USDFI protocol's governance token, trades under the same ticker on the same host chain.
+
+**It could not be settled from the listing alone.** The field that would disambiguate the two is the listing's own website field, which is reachable only by reading a page whose terms forbid automated reading, so the row carries no identifier until a source that may be read legitimately settles it.
+
+**The rule, stated in general: a token published by the sponsoring protocol counts as the chain's asset for the Rank column.** It governs three rows — Unichain with UNI, World Chain with WLD and Gnosis Chain with GNO — and it does not require the token to be the chain's gas asset, or to be published by the chain rather than by the protocol that launched it.
+
+**Unichain settled it.** Unichain and World Chain are both `L2 (OP Stack)` in `kind`, so one carrying its sponsor's token while the other stayed blank rested on no principle; Uniswap's own whitepaper puts UNI at the centre of Unichain's validation network, so the row takes it.
+
+**Alternative considered for this rule:** removing WLD and GNO instead, which would have taken the column from 65 rows to 63. The maintainer chose consistency and the fuller column.
+
+**Why:** the Rank column exists to show that market standing says nothing about how far a chain has moved its signatures, and a half-empty column cannot make that point. A wrong identifier would be worse than a blank, because the page would then state another asset's rank as this chain's with no warning.
+
+**Alternatives considered:** letting an identifier with no rank render as a blank instead of failing the build, rejected because a wrong identifier would then be invisible rather than loud, which is the one failure this column cannot afford. Anyone meeting a half-empty column will have that idea, and this is the entry that answers it.
+
+**Also considered and offered as separate work:** reading further down the ranking than the top 200, which needs the rank tooling to fetch more than one page; it was not taken, so the tooling is unchanged.
+
+**Decided by:** the maintainer, on 2026-12-24, who reaffirmed the top-200 rule, kept the build error, ruled that a sponsoring protocol's token counts as the chain's asset, and held the Stable row blank until it can be confirmed. The per-row matches are an assistant default built to that.
+
+### D376 — [alloc] init's Bitcoin work is deliberately not a row, and what would change that (2026-12-24)
+
+**Decision:** the site carries no row for [alloc] init, for Bitcoin PIPEs, or for Shielded Bitcoin, and the omission is recorded rather than left silent.
+
+**What it is:** [alloc] init is a cryptography research company whose own site says it "develops cryptographic protocols for Bitcoin" and that it is building Shielded Bitcoin, a non-custodial privacy metaprotocol on Bitcoin L1 resting on a primitive it calls Bitcoin PIPEs. It speaks for itself and not for Bitcoin, so nothing it publishes can move the Bitcoin row.
+
+**What was published:** EPOQUE, a paper of 22 December 2026 on witness encryption from generalised affine determinant programs, announced in a thread on the company's own account. Its abstract calls the primitive "plausibly post-quantum secure" and outlines a post-quantum instantiation with a hash-based SNARK; the figure it reports is a ciphertext of about 0.80 TB for the benchmark statement it uses.
+
+**The rule it rests on:** a row grades a project and its published plans, not a cryptographic primitive. There is no testnet, no release and no network to grade, and every one of the 18 `research` cells on the site belongs to an operating project or product rather than to a research house.
+
+**Why not a Bitcoin layers row at `research`:** the six rows on that page are shipped or shipping protocols, so a paper-stage metaprotocol beside them would make the page's rows mean two different things.
+
+**Revisit when there is a testnet.** That is the condition, and it is written here so that the next person who meets the paper finds this entry instead of re-making the decision.
+
+**Decided by:** the maintainer, on 2026-12-24, on a seat's recommendation, choosing to record the omission rather than drop the source silently.
 
 ## Design, accessibility and theme
 
@@ -5260,6 +5776,20 @@ A reader of that draft also reported stopping longest on the sentence that carri
 **Status:** the source has not been re-read. The finding is that the row disagrees with itself and that three of its four passages agree; confirming the design against the Waystone thread is queued for `0.3.0`.
 
 **Decided by:** the maintainer, in interview mode, choosing the patch release and asking that the propagation be recorded.
+
+### D361 — A row's `params` takes no glossary marker, and no check can see the braces (2026-12-23)
+
+**Decision:** `params` is plain text. A `{{term}}` marker written there is not expanded, and it reaches the published page as literal braces.
+
+**Why it is recorded rather than fixed:** no row on the site had ever put a marker in `params`, so the field's plain-text nature was a convention nobody had written down. Six new oracle rows put markers there and `build.py --check` reported zero errors on all six.
+
+**What caught it was reading the built page**, which is the rule this repository already has for a change that alters what a page renders. Nothing else would have: the data is valid, the markers resolve to real glossary terms, and every sentence reads correctly in the source.
+
+**The fix was to strip the markers**, not to teach the field to expand them. The other columns that do expand markers are prose; `params` is a dense parameter line, and six tooltips in one cell would be noise.
+
+**Alternatives considered:** making the renderer expand markers in `params`, which would change a column on every category page and is a design change, not a defect fix; making `--check` reject a marker in a field that does not expand it, which is worth doing and is left to the maintainer as a separate change.
+
+**Decided by:** a seat that introduced the defect and found it by reading the page, as an assistant default.
 
 ## Workflow and commits
 

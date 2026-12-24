@@ -556,5 +556,76 @@
     "url": "https://github.com/taikoxyz/taiko-mono/issues/22510",
     "kind": "code",
     "accessed": "2026-12-22"
+  },
+  {
+    "id": "RP-0063",
+    "title": "Post-Quantum Proofs Are Live on Mainnet",
+    "publisher": "Matter Labs (Prividium newsroom)",
+    "date": "2026-12-23",
+    "url": "https://prividium.com/newsroom/post-quantum-proofs-live-mainnet",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "RP-0064",
+    "title": "Post-quantum proofs are live on mainnet (on X)",
+    "publisher": "ZKsync (@zksync)",
+    "date": "2026-12-23",
+    "url": "https://x.com/zksync/status/2135730612216434953",
+    "kind": "x",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "RP-0065",
+    "title": "MultiProofVerifier.sol: every required sub-proof must verify, and Airbender v3 has no ProofSystem bit a chain admin can clear",
+    "publisher": "Matter Labs (GitHub, branch alo/v34-airbender-v3-multiproof)",
+    "date": "2026-12-07",
+    "url": "https://github.com/matter-labs/era-contracts/blob/6c223d4533b05ddf123a4c5ad3890b7e5981823b/l1-contracts/contracts/state-transition/verifiers/MultiProofVerifier.sol",
+    "kind": "code",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "RP-0066",
+    "title": "Multi-proof verification: \"Airbender and Airbender v3 are mandatory in both modes\"",
+    "publisher": "Matter Labs (GitHub, branch alo/v34-airbender-v3-multiproof)",
+    "date": "2026-12-07",
+    "url": "https://github.com/matter-labs/era-contracts/blob/6c223d4533b05ddf123a4c5ad3890b7e5981823b/protocol-docs/multi-proof-verification.md",
+    "kind": "code",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "RP-0067",
+    "title": "zksync-airbender v0.7.0: GKR + WHIR over BabyBear, soundness modes ethproofs-soundcalc (100-bit) and pessimistic-conjecture",
+    "publisher": "Matter Labs (GitHub release)",
+    "date": "2026-12-16",
+    "url": "https://github.com/matter-labs/zksync-airbender/releases/tag/v0.7.0",
+    "kind": "code",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "RP-0068",
+    "title": "soundcalc, README: the tool estimates the interactive proof's round-by-round soundness, and \"this correspondence holds for classical adversaries, but is different for quantum adversaries in the quantum random oracle model\". Undated; no report published for the Airbender Prime parameters when read",
+    "publisher": "Ethereum Foundation (GitHub), undated",
+    "url": "https://github.com/ethereum/soundcalc",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "RP-0069",
+    "title": "Executor.sol: _verifyProof makes one verifier call on the public inputs it computed and reverts unless it returns true, so a multi-proof verifier's own checks are what a batch must pass",
+    "publisher": "Matter Labs (GitHub, branch alo/v34-airbender-v3-multiproof)",
+    "date": "2026-12-07",
+    "url": "https://github.com/matter-labs/era-contracts/blob/6c223d4533b05ddf123a4c5ad3890b7e5981823b/l1-contracts/contracts/state-transition/chain-deps/facets/Executor.sol",
+    "kind": "code",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "RP-0070",
+    "title": "BaseZkSyncUpgrade.sol: _setVerifier is the only place the chain's verifier address is written, and it runs inside an upgrade, so replacing the set of proofs a batch must pass takes a protocol upgrade rather than a chain-admin call",
+    "publisher": "Matter Labs (GitHub, branch alo/v34-airbender-v3-multiproof)",
+    "date": "2026-12-07",
+    "url": "https://github.com/matter-labs/era-contracts/blob/6c223d4533b05ddf123a4c5ad3890b7e5981823b/l1-contracts/contracts/upgrades/BaseZkSyncUpgrade.sol",
+    "kind": "code",
+    "accessed": "2026-12-24"
   }
 ]

@@ -93,7 +93,11 @@ class ChangelogPageTest(unittest.TestCase):
         if "Since the last version" in words:
             self.assertEqual(words[0], "Since the last version", words)
             self.assertEqual(words.count("Since the last version"), 1, words)
-        self.assertTrue(any("0.1.0" in heading for heading in words), words)
+        # Every version a reader meets carries a leading `v` (D370); the bare number never appears as a heading.
+        self.assertTrue(any("v0.1.0" in heading for heading in words), words)
+        for heading in words:
+            if heading != "Since the last version":
+                self.assertRegex(heading, r"^v\d+\.\d+\.\d+ ", heading)
         for iso, shown in TIME_TAG.findall(self.html):
             self.assertRegex(iso, r"^\d{4}-\d{2}-\d{2}$")
             self.assertEqual(shown, human_date(iso))
@@ -144,7 +148,7 @@ class MalformedChangelogTest(unittest.TestCase):
         self.assertIn(says, str(raised.exception))
 
     def test_a_body_with_no_unreleased_heading_is_refused(self):
-        path = write_changelog("## [0.1.0] - 2026-12-22\n\n### Added\n\n- A row.\n")
+        path = write_changelog("## [v0.1.0] - 2026-12-22\n\n### Added\n\n- A row.\n")
         with self.assertRaises(ChangelogError) as raised:
             read_releases(path)
         self.assertIn("no '## Unreleased' heading", str(raised.exception))
@@ -153,10 +157,14 @@ class MalformedChangelogTest(unittest.TestCase):
         self.refuse("## Unreleased\n\n## Next up\n", "line 7: not a release heading")
 
     def test_a_release_without_a_date_is_refused(self):
-        self.refuse("## Unreleased\n\n## [0.2.0]\n", "not a release heading")
+        self.refuse("## Unreleased\n\n## [v0.2.0]\n", "not a release heading")
+
+    def test_a_release_heading_without_the_v_is_refused(self):
+        """One form only (D370), so the file cannot drift into two ways of writing the same release."""
+        self.refuse("## Unreleased\n\n## [0.2.0] - 2026-12-23\n", "not a release heading")
 
     def test_text_before_a_change_type_heading_is_refused(self):
-        self.refuse("## Unreleased\n\n## [0.1.0] - 2026-12-22\n\nA loose line.\n",
+        self.refuse("## Unreleased\n\n## [v0.1.0] - 2026-12-22\n\nA loose line.\n",
                     "text before any '### <change type>' heading")
 
     def test_a_link_in_an_entry_is_refused(self):

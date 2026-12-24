@@ -214,5 +214,257 @@
     "accessed": "2026-12-22",
     "url": "https://docs.layerzero.network/v2/developers/evm/lzread/overview",
     "kind": "official"
+  },
+  {
+    "id": "OR-0032",
+    "title": "Guardian (Validation Layer): the Attestor reads a price, signs it and submits it to the OracleIntentRegistry; the page is undated",
+    "publisher": "DIA documentation",
+    "date": "",
+    "url": "https://www.diadata.org/docs/dia-stack/architecture/core-components/guardian",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0033",
+    "title": "oracle_logic.ak, has_valid_signature: a price update needs an authorized signer key and passes Aiken's secp256k1 ECDSA verifier",
+    "publisher": "DIA (diadata-org/dia-cardano-oracle, GitHub)",
+    "date": "2026-08-25",
+    "url": "https://github.com/diadata-org/dia-cardano-oracle/blob/e3344f6938b97e5bf0457551ac19a90ae4200531/contracts/aiken/lib/dia_cardano_oracle/oracle_logic.ak#L135-L149",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0034",
+    "title": "Security notes, known exclusions: misuse of any authorized DIA signer key \"allows an attacker to sign arbitrary intents that the protocol will accept until the key is rotated\"",
+    "publisher": "DIA (diadata-org/dia-cardano-oracle, GitHub)",
+    "date": "2026-08-25",
+    "url": "https://github.com/diadata-org/dia-cardano-oracle/blob/e3344f6938b97e5bf0457551ac19a90ae4200531/docs/security/security-notes.md#L61-L66",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0035",
+    "title": "keysigner README: \"Shared ECDSA signing abstraction for DIA services\", with the key in memory or on a PKCS#11 HSM token",
+    "publisher": "DIA (diadata-org/keysigner, GitHub)",
+    "date": "2026-10-09",
+    "url": "https://github.com/diadata-org/keysigner/blob/76fcad5ba29b40315d3bebdd5da966a959ada29e/README.md#L1-L14",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0036",
+    "title": "Spectra (Cross-chain Messaging Layer): \"a custom instance of Hyperlane\", messages checked through an Interchain Security Module that the page does not identify; the page is undated",
+    "publisher": "DIA documentation",
+    "date": "",
+    "url": "https://www.diadata.org/docs/dia-stack/architecture/core-components/spectra",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0037",
+    "title": "Distributed Randomness Beacon: DIA republishes drand's randomness, produced from a threshold of partial signatures; the page is undated",
+    "publisher": "DIA documentation",
+    "date": "",
+    "url": "https://www.diadata.org/docs/dia-stack/architecture/data-sources/randomness",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0038",
+    "title": "How does UMA's oracle work: bonded proposals, a challenge period, and disputes escalated to a token-holder vote; the page is undated",
+    "publisher": "UMA documentation",
+    "date": "",
+    "url": "https://docs.uma.xyz/protocol-overview/how-does-umas-oracle-work",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0039",
+    "title": "VotingV2.commitVote and revealVote: a vote is committed as a hash and revealed by the voter's own account or its named delegate",
+    "publisher": "UMA (UMAprotocol/protocol, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/UMAprotocol/protocol/blob/7e3bf5f39f09148e99a41280e78a6b14938c1a29/packages/core/contracts/data-verification-mechanism/implementation/VotingV2.sol#L435-L482",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0040",
+    "title": "EmergencyProposer: a bonded emergency proposal, executable only by the named executor and only after the waiting time",
+    "publisher": "UMA (UMAprotocol/protocol, GitHub)",
+    "date": "2026-12-08",
+    "url": "https://github.com/UMAprotocol/protocol/blob/7e3bf5f39f09148e99a41280e78a6b14938c1a29/packages/core/contracts/data-verification-mechanism/implementation/EmergencyProposer.sol#L129-L201",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0041",
+    "title": "Proposal for Bunker Mode (Quantum-Safe) UMA Voting: a \"rough first draft\" by the forum member pemulis, no reply as of 23 Dec 2026",
+    "publisher": "UMA governance forum (Discourse)",
+    "date": "2026-10-08",
+    "url": "https://discourse.uma.xyz/t/proposal-for-bunker-mode-quantum-safe-uma-voting/2298",
+    "kind": "third-party",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0042",
+    "title": "TellorDataBridge._checkValidatorSignatures and _verifySig: validator signatures are recovered until the signers' cumulative power reaches the threshold",
+    "publisher": "Tellor (tellor-io/layer, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/tellor-io/layer/blob/22444814a99c01f809c6e518f1b7d549d582025b/evm/contracts/bridge/TellorDataBridge.sol#L242-L310",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0043",
+    "title": "Bridge keeper, SetBridgeValidatorParams: the power threshold is two thirds of total validator power",
+    "publisher": "Tellor (tellor-io/layer, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/tellor-io/layer/blob/22444814a99c01f809c6e518f1b7d549d582025b/x/bridge/keeper/keeper.go#L276-L281",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0044",
+    "title": "VoteExtensionSigner: SignCheckpoint and SignOracleAttestation each \"return a 64-byte secp256k1 signature\"",
+    "publisher": "Tellor (tellor-io/layer, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/tellor-io/layer/blob/22444814a99c01f809c6e518f1b7d549d582025b/app/vote_extension_signer.go#L13-L21",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0045",
+    "title": "Validator set of the Tellor Layer mainnet at block 25794359 (23 Dec 2026): 18 validators, every consensus key tendermint/PubKeyEd25519, the four largest holding 67.6% of the voting power",
+    "publisher": "Read from Tellor's public RPC node",
+    "date": "2026-12-23",
+    "url": "https://mainnet.tellorlayer.com/rpc/validators?per_page=100",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0046",
+    "title": "TellorDataBridge.guardianResetValidatorSet: a guardian address can replace a validator set that has gone stale",
+    "publisher": "Tellor (tellor-io/layer, GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/tellor-io/layer/blob/22444814a99c01f809c6e518f1b7d549d582025b/evm/contracts/bridge/TellorDataBridge.sol#L109-L131",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0047",
+    "title": "FastVerifier.verify: a SEDA Fast result is valid when its secp256k1 signature recovers to the one stored signer address",
+    "publisher": "SEDA (sedaprotocol/seda-evm-fast-verification, GitHub)",
+    "date": "2025-12-29",
+    "url": "https://github.com/sedaprotocol/seda-evm-fast-verification/blob/bb22eb6c36c621339de3422eeca499835f344316/src/FastVerifier.sol#L42-L53",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0048",
+    "title": "Secp256k1ProverV1._validateConsensus: validator signatures are recovered with ECDSA until the voting power reaches CONSENSUS_PERCENTAGE, set at 66,666,666 of 100,000,000",
+    "publisher": "SEDA (sedaprotocol/seda-evm-contracts, GitHub)",
+    "date": "2025-12-16",
+    "url": "https://github.com/sedaprotocol/seda-evm-contracts/blob/5bc181b9f1371b9679487227a53a9ffee6c0824e/contracts/provers/Secp256k1ProverV1.sol#L232-L282",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0049",
+    "title": "SEDA Keys: validators register a key to sign batches, which \"currently consist of a single secp256k1 key\", and may be asked for another \"when we roll out a new proving scheme\"; the page is undated",
+    "publisher": "SEDA documentation",
+    "date": "",
+    "url": "https://docs.seda.xyz/home/for-chain-operators/seda-chain-guide-and-requirements/seda-keys",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0050",
+    "title": "Validator set of the SEDA chain at block 10267224 (23 Dec 2026): 37 validators, every consensus key tendermint/PubKeyEd25519, the six largest holding 70.1% of the voting power",
+    "publisher": "Read from SEDA's public RPC node",
+    "date": "2026-12-23",
+    "url": "https://rpc.seda.xyz/validators?per_page=100",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0051",
+    "title": "How It Works: Stork uses \"secp256k1 keypairs with ECDSA asymmetric signatures\" and \"an implementation of the EIP-712 signing spec\"; publishers and aggregators each sign their updates; the page is undated",
+    "publisher": "Stork documentation",
+    "date": "",
+    "url": "https://docs.stork.network/introduction/how-it-works",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0052",
+    "title": "Stork.sol._isValidStorkSigner: an update is accepted if any address on the signing list signed it, with the canonical key as a fallback; publisher signatures are not checked",
+    "publisher": "Stork (Stork-Oracle/stork-external, GitHub)",
+    "date": "2026-09-16",
+    "url": "https://github.com/Stork-Oracle/stork-external/blob/b68dfcc298d6d3f15dbb281d98c51ea19089fbc3/chains/evm/contracts/stork/contracts/Stork.sol#L27-L45",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0053",
+    "title": "StorkVerify.verifyStorkSignatureV1: the update hash is wrapped with the Ethereum signed-message prefix and recovered, with no EIP-712 domain separator in the file",
+    "publisher": "Stork (Stork-Oracle/stork-external, GitHub)",
+    "date": "2026-09-16",
+    "url": "https://github.com/Stork-Oracle/stork-external/blob/b68dfcc298d6d3f15dbb281d98c51ea19089fbc3/chains/evm/contracts/stork/contracts/StorkVerify.sol#L112-L137",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0054",
+    "title": "Stork oracle 0x647D…6fD6 on Base, read by eth_call on 23 Dec 2026: getSigningAddresses() returns one address, 0x0bb5…d053, and storkPublicKey() returns the same address",
+    "publisher": "Read by eth_call on Base's public RPC and on PublicNode's Base RPC; address page on BaseScan",
+    "date": "2026-12-23",
+    "url": "https://basescan.org/address/0x647DFd812BC1e116c6992CB2bC353b2112176fD6",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0055",
+    "title": "FTSOv2 overview: an oracle enshrined in Flare, with block-latency feeds every ≈1.1 seconds anchored to Scaling feeds that update every 90 seconds; the page is undated",
+    "publisher": "Flare Developer Hub",
+    "date": "",
+    "url": "https://dev.flare.network/ftso/overview",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0056",
+    "title": "Weights and signing: a Merkle root is confirmed once signatures surpass a \"50%+ voting weight threshold\", and \"signature verification is done through standard ECDSA signatures\"; the page is undated",
+    "publisher": "Flare Developer Hub",
+    "date": "",
+    "url": "https://dev.flare.network/network/fsp/weights-and-signing",
+    "kind": "official",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0057",
+    "title": "FastUpdater.submitUpdates: an update is accepted only after ECDSA.recover identifies the provider and verifySortitionCredential passes; the contract is registered on Flare mainnet at 0xdbF7…4dd1 (read 23 Dec 2026)",
+    "publisher": "Flare (flare-foundation/flare-smart-contracts-v2, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/flare-foundation/flare-smart-contracts-v2/blob/877c21efb466fe0b5c3f037353aee63dd27fa535/contracts/fastUpdates/implementation/FastUpdater.sol#L281-L320",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0058",
+    "title": "Sortition.sol.verifySortitionProof: the selection proof is checked with point addition and scalar multiplication on the Bn256 curve",
+    "publisher": "Flare (flare-foundation/flare-smart-contracts-v2, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/flare-foundation/flare-smart-contracts-v2/blob/877c21efb466fe0b5c3f037353aee63dd27fa535/contracts/fastUpdates/lib/Sortition.sol#L29-L52",
+    "kind": "code",
+    "accessed": "2026-12-23"
+  },
+  {
+    "id": "OR-0059",
+    "title": "Bn256.sol: the curve Flare's sortition uses is alt_bn128, that is BN254 — the field prime 21888242871839275222246405745257275088696311157297823662689037894645226208583 and the 0x06 and 0x07 precompiles",
+    "publisher": "Flare (flare-foundation/flare-smart-contracts-v2, GitHub)",
+    "date": "2026-12-09",
+    "url": "https://github.com/flare-foundation/flare-smart-contracts-v2/blob/877c21efb466fe0b5c3f037353aee63dd27fa535/contracts/fastUpdates/lib/Bn256.sol#L15-L137",
+    "kind": "code",
+    "accessed": "2026-12-23"
   }
 ]

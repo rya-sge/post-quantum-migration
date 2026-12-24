@@ -136,12 +136,15 @@ class StatusBadgeTest(unittest.TestCase):
 
 
 class TodayCellTest(RenderCase):
+    # The row's name links its details section, not the project's website (D369), so a row is found by its id.
+    def row(self, entry_id: str) -> str:
+        return re.search(rf'<tr id="row-{entry_id}"[^>]*>.*?</tr>', self.chains_page()).group(0)
+
     def test_empty_today_reads_not_stated(self):
-        row = re.search(r'<tr id="row-[^"]*"[^>]*><th scope="row"[^>]*><a href="https://beta.example/".*?</tr>', self.chains_page()).group(0)
-        self.assertIn('<span class="muted">not stated</span>', row)
+        self.assertIn('<span class="muted">not stated</span>', self.row("beta"))
 
     def test_filled_today_links_the_algorithm(self):
-        row = re.search(r'<tr id="row-[^"]*"[^>]*><th scope="row"[^>]*><a href="https://alpha.example/".*?</tr>', self.chains_page()).group(0)
+        row = self.row("alpha")
         self.assertIn('href="algorithms/ecdsa-secp256k1.html"', row)
         self.assertNotIn("not stated", row)
 

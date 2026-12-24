@@ -244,7 +244,7 @@
   },
   {
     "id": "BR-0029",
-    "title": "!5443 feat(bifrost/p2p): upgrade go-libp2p to v0.52 and prefer TLS 1.3 (X25519MLKEM768) (MR 1/7, open); !5445 crypto-agile SigningAlgo, PubKeySet, Vault, and PubKeyManager (MR 3/7, open)",
+    "title": "!5443 feat(bifrost/p2p): upgrade go-libp2p to v0.52 and prefer TLS 1.3 (X25519MLKEM768) (MR 1/7, merged 21 Dec 2026); !5445 crypto-agile SigningAlgo, PubKeySet, Vault, and PubKeyManager (MR 3/7, open)",
     "publisher": "THORChain thornode (GitLab merge requests, Son of Odin)",
     "date": "2026-12-03",
     "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5443",

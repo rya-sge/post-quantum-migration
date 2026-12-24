@@ -42,6 +42,8 @@ A level moving from planned to testing is the most interesting thing that happen
 
 While the version is `0.x`, the scale and the page set are still settling, so a change the MAJOR rule describes may arrive in a MINOR release. The first `1.0.0` is the promise that it will not.
 
+A version is written with a leading `v` wherever a reader meets it, here and on the changelog page: a release heading is `## [v0.3.0] - 2026-12-24`, and the build refuses one without the `v`. The number inside is the plain semantic version these rules reason about.
+
 ## Change types
 
 Each bullet names its subject first, which is the category, the page or the row it is about.
@@ -62,14 +64,81 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 
 ## Unreleased
 
-## [0.2.2] - 2026-12-23
+### Added
+
+- Blockchains, Sei — a TLS transport cell, `planned`. Draft SIP-9, created on 23 December 2026, would carry Sei Giga's peer traffic over three mutually authenticated TLS 1.3 connections, and it is the only transport proposal on the page that is post-quantum only rather than hybrid: the handshake offers the ML-KEM-1024 group and nothing else, and the server must reject a classical or hybrid alternative. The level follows BNB Chain's, the page's other draft transport proposal; `testing` was rejected because that level covers released software not yet switched on, and the client carrying the code has no release.
+
+### Changed
+
+- Blockchains, Sei — the row carries the throughput Sei Labs published on 23 December 2026, beside the cost figures it already carried. About eighty thousand post-quantum transactions per second unbatched, peaking at 81.7 thousand, and about two hundred and sixty-five thousand with sixteen transactions under one signature, on a private cluster of forty validators across five regions. No benchmark report has been published, and the row says so.
+- Blockchains, Starknet — the consensus cell says what the proposed Starknet L1's consensus would be, and the answer is not a signature: proof-of-work merged-mined with Bitcoin, with no validator set and no consensus signature to replace, and a finality rule whose safety property Starknet says it proved in Lean. The cell previously named the proposed chain and its dates without saying how it would reach agreement. The level stays `planned`: the binding vote and the whitepaper are both still to come.
+- Blockchains, Aptos — the ML-DSA-44 feature flag is switched on for devnet, where the row said it was switched on nowhere. The flag read enabled on devnet and disabled on mainnet and testnet on 24 December 2026, against disabled on all three on 21 December. The accounts level is unchanged at `live`, which it holds for SLH-DSA on mainnet.
+- Every category table — a row's name opens that row's details on the same page. It used to leave the site for the project's own website, which took a reader off the tracker at the click they make most; that website is now cited in the details, beside the project's X account and blog, so no link is lost. Five rows that had nothing to detail draw a section again, carrying their website: HTX, Bitstamp, Poloniex, OCI Vault and Privacy Cash.
+
+### Fixed
+
+- Blockchains, Solana — SIMD-0772 is no longer described as an open pull request. It was merged into the proposals directory at 16:07 UTC on 23 December 2026, and the file on `main` is still Draft with three feature entries, each the literal `<feature-key>`; the row said "pull request opened 16 Dec 2026". A new detail says that none of the three proposals behind Solana's February 2027 dates is accepted, because a feature key is what acceptance assigns, so a merge is not an acceptance. The accounts and consensus levels stay `planned`.
+- Blockchains, Solana — the edgenet test cluster's lifetime. The row said the cluster's own page gave it a seven-day time to live from 17 December; the cluster was recreated on 23 December 2026 with a new genesis hash and a fourteen-day time to live, which runs to about 6 January 2027. The row now states, rather than attributes to Anza, that a v2 transaction signed by an ML-DSA-44 key needs no Ed25519 fee payer there, because the cluster's own status file enables typed v2 signatures at genesis. It also separates Anza's private eight-validator prototype from edgenet's eight public nodes, which are different clusters of the same size.
+- Assumptions, Guidance, Glossary, Quantum computers and the lesson "The threat" — NIST's 2030 and 2035 dates now say whom they bind. Five places gave the deprecation and disallowance dates with no scope, and the pages said only "NIST deprecates ECDSA, EdDSA and RSA after 2030 and disallows them after 2035"; a reader could carry that onto Bitcoin or Ethereum, whose rows on the same site give no date at all. The dates are unchanged: each sentence now adds that the status governs NIST's own standards and guidelines, which bind US federal systems and the products validated against them, and the lesson says after its three agency bullets that none of these dates binds a blockchain.
+
+## [v0.3.0] - 2026-12-24
+
+### Added
+
+- Blockchains — eleven rows, taking the page from ninety chains to a hundred and one: ArcBlock, IoTeX, THORChain, Conflux, HSK Chain, Decred, Arweave, Kite, MegaETH, Manta Pacific and Katana.
+  - ArcBlock, accounts — `live`. The main chain has carried ML-DSA-65 and SLH-DSA-SHA2-128s accounts since node release v1.33.12 on 5 December 2026, and ArcBlock published the first transfer under each scheme and the first Ed25519 to ML-DSA-65 account migration. Those transactions are its own and no use by anyone else is cited, which is what separates live from in production; its wallet update has not shipped.
+  - IoTeX, accounts and consensus — `planned`. IIP-64 would add a post-quantum verifier precompile, a key registry and a new transaction type for accounts, and IIP-66 would stage all 36 consensus delegates through ECDSA and XMSS dual-signing to post-quantum-only signing. Both are drafts, the precompile is merged behind a fork gate that is not set, and IoTeX states that none of these rules are active on mainnet.
+  - IoTeX, TLS transport — `live`. The node's peer links move to go-libp2p v0.52 with TLS 1.3, the X25519MLKEM768 hybrid group and an anti-downgrade guard that ships off, so a node still offers the classical handshake unless its operator turns it on, merged on 15 December 2026 and carried by no release.
+  - THORChain, accounts and consensus — `planned`. Open merge requests on its own repository would add opt-in ML-DSA-65 accounts with a migration, and move validator signing to ML-DSA-65 with in-place key rotation. Nothing is merged and no date is published.
+  - THORChain, TLS transport — `live`. The peer layer moves to TLS 1.3 only, dropping the classical Noise handshake rather than keeping it as a fallback, which lets the handshake negotiate X25519MLKEM768; merged on 21 December 2026 and carried by no release.
+  - Conflux, accounts and consensus — `planned`. Its roadmap of 9 December 2026 targets post-quantum ERC-4337 wallets on eSpace by mid-2027, a native account system and the migration of proof-of-stake consensus within 2028, and 2029 for the whole migration. A dedicated testnet is to compare ML-DSA-44, Falcon-512 and SLH-DSA-SHA2-128s, and its launch date has not been announced.
+  - HSK Chain, accounts and consensus — `none`. HashKey Group's announcement of 21 December 2026 says it is exploring quantum-resistant signatures, and names no algorithm, no date and no milestone, and cites no proof of concept.
+  - Decred, accounts and consensus — `none`. Its one post-quantum change, announced in January 2022, protects the privacy of coin mixing with a key-encapsulation mechanism, which signs nothing; the consensus signature types are still three and all classical.
+  - Arweave, accounts and consensus — `none`. Its founder published a direction towards hash-based wallet signatures on 12 December 2026, on a personal account, with no scheme and no date; the foundation's own blog carries nothing on the subject.
+  - Kite, MegaETH, Manta Pacific and Katana, accounts and consensus — `none`. Each row names the stops the search made: the project's own documentation or blog index and its own X account, read on 23 December 2026.
+- Blockchains, ArcBlock — an "Old keys" answer of **Revoked**: migrating is an opt-in transaction the chain verifies with both the old and the new key, after which the old key retires immediately. The new account has a different address, and what continues is the old address, which keeps routing transfers to the new one.
+- Oracles — six rows, taking the page from five oracles to eleven: DIA, UMA, Tellor, SEDA, Stork and Flare FTSO.
+  - Flare FTSO, status — `planned`. Flare's post of 14 December 2026 moves its data providers' signatures to post-quantum schemes by Q2 2027, starting with ML-DSA and SLH-DSA verification precompiles, with both signature kinds accepted for a transition period.
+  - DIA, status — `none`, searched 23 December 2026.
+  - UMA, status — `none`, searched 23 December 2026.
+  - Tellor, status — `none`, searched 23 December 2026.
+  - SEDA, status — `none`, searched 23 December 2026.
+  - Stork, status — `none`, searched 23 December 2026.
+- Oracles — a new gap: three of the new rows rest on a single key, DIA's authorized signer on Cardano, SEDA Fast's one stored signer and Stork's one signing address on Base. A level says whether a plan exists, not how many keys an attacker would need.
+- Oracles, Flare FTSO — the row names a classical dependency Flare's plan does not mention: the fast feeds check a provider-selection proof on BN254, the curve the Ethereum Foundation said on 6 December 2026 to treat as insecure even against classical attackers. Breaking it alone would not forge a price, because the provider's ECDSA signature is still required; what it could weaken is the fairness of the selection.
+- Blockchains, Rank — fifteen more rows carry a market-cap rank, so the column shows a figure on 66 of its 101 rows instead of 51: Arbitrum, Optimism / Superchain, Mantle, ZKsync Era, World Chain, Gnosis Chain, Unichain, Pi Network, Conflux, THORChain, Arweave, Decred, Nervos (CKB), Kite and zkLighter. The ranks are as of 24 December 2026, and the table's order follows them, so fifteen rows also move up the page.
+- Blockchains, Rank — a row may now take the token of the protocol that launched the chain, even when the chain charges gas in another asset: Unichain takes UNI, World Chain WLD and Gnosis Chain GNO, as Polygon PoS and Starknet already did.
+- Blockchains, Rank — the thirty-five rows that stay unranked are of two kinds: the chain publishes no asset of its own, as Base, the Lightning Network and the Liquid Network do not, or it publishes one that sits below the market's top 200, as MegaETH, Katana, Manta Pacific, HSK Chain, Celo and Berachain do. The cell reads `unranked` in both cases and does not say which.
+
+### Changed
+
+- Gaps, "Transport runs ahead of signatures" — the figure moves from four of ninety chains to six of a hundred and one, and the paragraph that names the cells the gap was written from now names IoTeX and THORChain alongside Filecoin, Fraxtal, the Internet Computer and World Chain.
+- Gaps, "Accounts move before consensus" — the figure moves from twenty-one of ninety chains to twenty-two of a hundred and one, because ArcBlock has live accounts and no published consensus plan.
+- Blockchains, THORChain — the chain now has a row of its own, so the Cross-chain bridges row is no longer the only place it appears. The bridge row grades the Asgard vault committee's threshold signatures; the chain row grades THORChain's own accounts, validators and transport, and each links to the other.
+- Oracles — the page no longer defines an oracle as a signer network. It says that most of the rows graded here are one, and names the two that are not: UMA, which checks no signature on its data and rests on bonds and a token-holder vote, and Flare's FTSO, which is enshrined in its own chain. The line that describes the category in every page's menu follows: it read "Oracle networks, whose quorums sign the data chains accept" and now reads "Oracle networks, and what authorises the data chains accept from them".
+- Oracles — the first gap said three of five oracles have no published post-quantum plan. It now says eight of eleven, and names the scheme each one still rests on.
+- Oracles — the paragraph that leaves cross-chain messaging layers out now gives the two reasons that hold for every row on the page: LayerZero and Wormhole each relay state that is already on another chain, and the quorums that attest it are graded on Bridges.
+- Flare appears in two categories. The Blockchains row grades its account and consensus keys; the Oracles row grades the FTSO data providers' signing keys, and each row says which keys it grades.
+- Cross-chain bridges, THORChain — the row said the work was unmerged and that the classical Noise handshake remained the fallback. One of the seven merge requests was merged on 21 December 2026, and it makes transport TLS 1.3 only, so Noise is no longer offered. Both statements are corrected, and the row now agrees with the Blockchains row, which grades the same change. The level stays `research`: the merged change is peer-to-peer transport, and no proposal names a scheme for the Asgard vaults that sign on external chains.
+- Rollup proofs, ZKsync (Airbender) — the Ethereum verifier moves from `planned` to `live`. Matter Labs said on 23 December 2026 that ZKsync Era and its own Prividium chain now check a second, entirely hash-based proof on every batch they settle. The BN254 proof is not retired and both proofs must accept a batch, so what changed is that breaking BN254 alone no longer settles an invalid one. Retirement waits on an external audit and a formal-verification assessment, expected in the first quarter of 2027.
+- Rollup proofs — the category stated that a second hash-based proof alongside the BN254 one was the near-term mitigation to watch for. It now says ZKsync is the first to report it running, and leaves Aztec Oxide as the one still to watch.
+- Rollup proofs, ZKsync (Airbender) — the row names what the announcement does not cover: transaction signatures are untouched and follow Ethereum's own roadmap, each chain operator chooses when to upgrade, and a proof of correctness does nothing for the confidentiality of a private chain's traffic. It also says that the two-proof verifier is published on a branch whose last commit predates the announced dates, while the repository's main line still wraps a single BN254 verifier.
+- Rollup proofs, ZKsync (Airbender) — the row states the limit of the result. Requiring both proofs protects soundness, and it holds only while the keys that can replace the verifier hold, which are classical ECDSA: no chain administrator can drop the hash-based proof, but a protocol upgrade can. Requiring both also makes settlement only as available as the weaker proof, and an external audit and formal verification assessment are still to come.
+- Rollup proofs, ZKsync (Airbender) — the "100 bits of provable security" Matter Labs quotes is now reported as a classical figure rather than a post-quantum one, on the authority of the Ethereum Foundation's own calculator, which says it measures the interactive proof before the Fiat-Shamir step and that the correspondence differs for quantum adversaries. No soundness regime is named and no report has been published for these parameters, so the figure cannot be checked against the calculator it cites, and no quantum figure has been published.
+- Blockchains, XRP Ledger — consensus moves from `none` to `planned`. Ripple and the XRP Ledger Foundation published a target on 23 December 2026 for post-quantum signatures covering validators, which protect consensus and the connection between servers, ready for a validator vote by the end of the first quarter of 2027. The cell was `none` because validators and consensus were being assessed with no scheme or date; a date now exists, and no scheme for the validator signatures does.
+- Blockchains, XRP Ledger — the milestone moves from "2027 priority; detailed plan by end-2026" to the end of the first quarter of 2027 for a validator vote, with the mainnet transition through 2027. The row also records that the detailed plan slipped: it was promised by the end of 2026 and is now expected in January 2027.
+- Blockchains, XRP Ledger — the accounts cell says what was tested rather than that something was. Four post-quantum signature algorithms ran on AlphaNet, ML-DSA among them, across six transitions with no network reset, and the hybrid prototype ran on Devnet. The level stays `testing`: both are experimental networks.
+- Blockchains, "Consensus without a plan or a date while accounts move" — the XRP Ledger leaves this list, which now names Stellar, Stacks, Aptos and Avalanche.
+- Blockchains, ZKsync Era — the consensus cell said the Airbender prover is described as post-quantum. It now says a hash-based proof is checked on every batch beside the BN254 one, and states in words that a prover is not a block signer. The level stays `partly-live`: sequencing and settlement still depend on Ethereum with no plan published.
+
+## [v0.2.2] - 2026-12-23
 
 ### Fixed
 
 - Blockchains, Solana — SIMD-0759 entered the proposals directory on 17 December 2026, not 18. The commit that added the file is dated 17 December at 16:24 UTC. The proposal's status, its unassigned feature key and everything else the row says about it are unchanged.
 - Blockchains, Bitcoin — the accounts summary said the Waystone output's prefix byte selects "secp256k1, P-521 or SHRINCS keys and hybrids of them", which listed a standalone secp256k1 option the design does not offer. The row's own details say there is none, and that this is what makes an address in the new output safe against a weakened secp256k1; the diagram caption and the diagram description say the same. The summary now reads "a prefix byte selecting the key type, with no standalone secp256k1 option", and the supported combinations stay in the details, where one of them is secp521r1 alone.
 
-## [0.2.1] - 2026-12-23
+## [v0.2.1] - 2026-12-23
 
 ### Changed
 
@@ -79,7 +148,7 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
   - Permissioned ledgers, Hyperledger Besu — the post-quantum registration requests carry 40-byte leanXMSS keys.
   - The validator registration diagram — a validator's withdrawal address commits 80 bytes of post-quantum material, a 40-byte leanXMSS public key and 40 bytes intended for VRF data.
 
-## [0.2.0] - 2026-12-23
+## [v0.2.0] - 2026-12-23
 
 ### Added
 
@@ -144,7 +213,7 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 - A category may declare a layer optional, which is how a column can exist with most of its cells empty. A row with no cell for such a layer is no longer reported as a gap, and an absence level in one — no plan, not covered or not applicable — is refused outright, so an unresearched row stays a blank that claims nothing.
 - The Gaps page can count the chains that have shipped a post-quantum key exchange on their own connections, as it already counts the chains and the chains whose accounts run ahead of their consensus. A gap states no figure of its own.
 
-## [0.1.0] - 2026-12-22
+## [v0.1.0] - 2026-12-22
 
 ### Summary
 
