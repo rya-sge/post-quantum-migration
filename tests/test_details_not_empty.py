@@ -86,7 +86,7 @@ class NoEmptyDetailsTest(unittest.TestCase):
 
     def test_the_rows_that_had_lost_their_section_carry_their_website(self):
         """The six rows D286 left without a section have all gained content, and the last five gained it the same
-        way: the project's own website moved into the details when the row's name became the details link (D369).
+        way: the project's own website moved into the details when the row's name became the details link (D378).
 
         `rollup-proofs/risc-zero` left this list on 22 December, by gaining a per-component table of its own.
         These five leave it carrying one link each, which is thin — and is the same thin that D286 judged worth a
@@ -104,7 +104,7 @@ class NoEmptyDetailsTest(unittest.TestCase):
                 self.assertIn('class="channels">Channels: <a href="http', section.split("</section>", 1)[0])
 
     def test_a_rows_name_is_the_link_to_its_details(self):
-        """D369: the name opens the details; it no longer leaves the site for the project's own website."""
+        """D378: the name opens the details; it no longer leaves the site for the project's own website."""
         named = 0
         for path, page_html in self.pages.items():
             for row_id in {match.group(1) for match in ENTRY_SECTION.finditer(page_html)}:
@@ -119,7 +119,7 @@ class NoEmptyDetailsTest(unittest.TestCase):
         self.assertGreater(named, 300, "the rows were not found: the check would pass vacuously")
 
     def test_no_table_row_links_off_the_site_from_its_name(self):
-        """The one click a reader makes most keeps them on the tracker (D369)."""
+        """The one click a reader makes most keeps them on the tracker (D378)."""
         for path, page_html in self.pages.items():
             for row in re.findall(r'<tr id="row-[^"]*"[^>]*><th scope="row"[^>]*>(.*?)</th>', page_html):
                 with self.subTest(page=path, row=row[:40]):
@@ -150,7 +150,7 @@ class HasDetailsTest(unittest.TestCase):
         self.assertTrue(self.has({"channels": {"blog": "https://example.org/blog"}}))
 
     def test_a_website_alone_is_details(self):
-        """D369: `url` is a channel now, and it is the one channel almost every row has."""
+        """D378: `url` is a channel now, and it is the one channel almost every row has."""
         self.assertTrue(self.has({"url": "https://example.org/"}))
 
     def test_a_channels_field_that_renders_nothing_is_not_details(self):

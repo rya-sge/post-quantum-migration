@@ -93,7 +93,7 @@ class ChangelogPageTest(unittest.TestCase):
         if "Since the last version" in words:
             self.assertEqual(words[0], "Since the last version", words)
             self.assertEqual(words.count("Since the last version"), 1, words)
-        # Every version a reader meets carries a leading `v` (D370); the bare number never appears as a heading.
+        # Every version a reader meets carries a leading `v` (D379); the bare number never appears as a heading.
         self.assertTrue(any("v0.1.0" in heading for heading in words), words)
         for heading in words:
             if heading != "Since the last version":
@@ -160,7 +160,7 @@ class MalformedChangelogTest(unittest.TestCase):
         self.refuse("## Unreleased\n\n## [v0.2.0]\n", "not a release heading")
 
     def test_a_release_heading_without_the_v_is_refused(self):
-        """One form only (D370), so the file cannot drift into two ways of writing the same release."""
+        """One form only (D379), so the file cannot drift into two ways of writing the same release."""
         self.refuse("## Unreleased\n\n## [0.2.0] - 2026-12-23\n", "not a release heading")
 
     def test_text_before_a_change_type_heading_is_refused(self):

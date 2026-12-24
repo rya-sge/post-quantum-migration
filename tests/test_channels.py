@@ -105,7 +105,7 @@ class ChannelsRenderTest(unittest.TestCase):
         return category._entry_details(entry, None, PageContext("chains.html"))
 
     def test_the_website_leads_the_channels(self):
-        """D369: the row's `url` is cited here, because the name no longer leaves the site for it."""
+        """D378: the row's `url` is cited here, because the name no longer leaves the site for it."""
         html = self.details({"x": "@zcash"}, url="https://example.org/")
         self.assertIn('Channels: <a href="https://example.org/" target="_blank" rel="noopener noreferrer">Website', html)
         self.assertIn("Website", html.split("Channels:", 1)[1].split(" · ", 1)[0])

@@ -337,6 +337,7 @@ Each entry says who decided:
   - [D290 — The imminent-dates band widens to three months rather than vanishing (2026-12-22)](#d290--the-imminent-dates-band-widens-to-three-months-rather-than-vanishing-2026-12-22)
   - [D304 — A power of two is written 2^n, not as a superscript (2026-12-22)](#d304--a-power-of-two-is-written-2n-not-as-a-superscript-2026-12-22)
   - [D321 — A busy month of the Timeline is grouped by day, not by topic, and this is not a calendar (2026-12-22)](#d321--a-busy-month-of-the-timeline-is-grouped-by-day-not-by-topic-and-this-is-not-a-calendar-2026-12-22)
+  - [D378 — A row's name opens its details, and the project's website is cited there (2026-12-24)](#d378--a-rows-name-opens-its-details-and-the-projects-website-is-cited-there-2026-12-24)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -365,6 +366,7 @@ Each entry says who decided:
   - [D354 — A superseded figure on a published page earns a patch release, not a wait (2026-12-23)](#d354--a-superseded-figure-on-a-published-page-earns-a-patch-release-not-a-wait-2026-12-23)
   - [D355 — A row's summary is not a source, and a row that contradicts itself is fixed at once (2026-12-23)](#d355--a-rows-summary-is-not-a-source-and-a-row-that-contradicts-itself-is-fixed-at-once-2026-12-23)
   - [D361 — A row's params takes no glossary marker, and no check can see the braces (2026-12-23)](#d361--a-rows-params-takes-no-glossary-marker-and-no-check-can-see-the-braces-2026-12-23)
+  - [D379 — A version is written v0.3.0, in the file and on the page (2026-12-24)](#d379--a-version-is-written-v030-in-the-file-and-on-the-page-2026-12-24)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -5419,6 +5421,75 @@ repository, so the supersession is recorded here. The threshold #D16 set is
 kept and still decides which months are busy; only the grouping inside such a
 month changes.
 
+### D378 — A row's name opens its details, and the project's website is cited there (2026-12-24)
+
+**Decision:** the name in a category table links to the row's own details section on the same page. The project's
+own website, the row's `url`, moves into that section's "Channels" line, before the X account and the blog. The
+separate small "details" word beside the name is gone: the name is that link now.
+
+**Why:** the name was a link off the site. It is the largest, most obvious target in the row and the one a reader
+clicks first, and clicking it left the tracker for the project's marketing page — which says nothing about what
+the row grades. The thing a reader actually wants from a row, its sources and its full cell texts, sat behind a
+0.8 rem word beside it.
+
+**Nothing is lost.** The website is still one click away, now as a named link among the project's own channels,
+which is where a reader looking for the project rather than for its post-quantum status will find it.
+
+**No earlier decision set the old behaviour.** It was in the first commit of the site engine and was never
+recorded, so this supersedes nothing. [D286](#d286--a-details-link-appears-only-where-there-is-something-to-read-2026-12-21)
+is extended, not reversed: its predicate still decides whether the section and the link exist, and `url` is now
+one of the things that counts as content, for the reason D286 gave for counting an X account — it is published
+nowhere else on the site. Five rows that had no section draw one again, carrying their website: HTX, Bitstamp,
+Poloniex, OCI Vault and Privacy Cash. [D6](#d6--links-to-other-sites-open-in-a-new-tab-2026-12-10) still holds for
+the website link itself, which opens in a new tab with its "↗".
+
+**The website is a channel, not a reference, so it carries no dates.** The project's homepage supports no
+statement the row makes: the claims are carried by the numbered markers in the cells, each with its publication
+and access dates. Citing 336 homepages as references would have put 336 dated sources on the References page that
+no cell cites, and given every row an access date nobody will refresh.
+
+**The mechanism is the section the site already has, not a `<details>` element in the cell.** The details are a
+`<section class="entry" id="e-<row>">` under the page's "Details" heading: static HTML, no script, no change to
+the content security policy, and it already holds a heading, an as-of line, a channels paragraph, a list, figures
+and a back-link. An in-cell `<details>` fold was weighed and refused on three counts: it expands in the document
+flow, which is why the header's section panels stopped being folds
+([D207](#d207--the-headers-section-panels-are-popovers-not-folds-2026-12-17): opening one moved `<main>` down by
+105 to 258 px); it would put a disclosure inside a sortable, filterable table cell, where its open state survives
+neither a sort nor a filter; and it cannot carry what this section is about to be asked to carry.
+
+**What it is about to be asked to carry, which is why the mechanism matters.** The maintainer intends the details
+to become a summary layer: a short summary, the sources, and a link out to a dedicated page for the few chains
+that earn one, Bitcoin and Ethereum first. The section takes all three with no rebuilding — another list item for
+the link, a paragraph for the summary. A fold inside a table cell would not have.
+
+**The risk worth naming for those pages:** a deep page that restates a row's facts will drift from the row, and
+this repository has been bitten by exactly that. A deep page should render from the same `data/categories` entry
+the row renders from, with its own prose only where it adds something the row does not claim.
+
+**Measured:** 338 rows on 21 category pages take the new name cell; 336 of them gain a website line in their
+details, the two without a `url` being Gram Wallet and FBTC. axe-core 4.14.1 reports 0 violations on the
+Blockchains, Exchanges, HSM/KMS and Changelog pages at 390 and 1,280 px in light and dark, and the two
+needs-review rules come back with the same element counts as the same scan of the published pages, so the change
+introduces none. Reference markers were checked for the renumbering hazard D286 names: all 662 markers on the
+Blockchains page keep their numbers.
+
+**Alternatives considered:**
+
+- **Keeping both links**, the name to the details and the small word beside it (refused: two links to one anchor,
+  and 338 extra tab stops across the site for no information).
+- **Citing the website as a dated reference** in `data/references` (refused above).
+- **Making the section's heading focusable with `tabindex="-1"`** so keyboard focus follows the jump rather than
+  only the scroll (not refused, and not done here: it changes the markup every test that reads a details section
+  matches on, in six places across five files, and other seats are writing to this worktree today. It is the
+  right next change to this mechanism and is recommended to the maintainer as its own).
+- **A visible cue beside the name** saying where the link goes (refused: the absence of the "↗" is already the
+  site's cue that a link stays on the page, and the hidden ": details" tells a screen reader).
+
+**Decided by:** the maintainer ("when you click on the blockchain hypertext in the table … I would like that when
+you click it show the details, the blockchain website is then put in details alongside the other sources"). The
+mechanism, the channels placement and the refusal to make the website a reference are assistant defaults under
+that instruction.
+
 
 ## Privacy and security of the site
 
@@ -5790,6 +5861,36 @@ A reader of that draft also reported stopping longest on the sentence that carri
 **Alternatives considered:** making the renderer expand markers in `params`, which would change a column on every category page and is a design change, not a defect fix; making `--check` reject a marker in a field that does not expand it, which is worth doing and is left to the maintainer as a separate change.
 
 **Decided by:** a seat that introduced the defect and found it by reading the page, as an assistant default.
+
+### D379 — A version is written `v0.3.0`, in the file and on the page (2026-12-24)
+
+**Decision:** every version a reader meets carries a leading `v`. A release heading in `CHANGELOG.md` is
+`## [v0.3.0] - 2026-12-24`, and the changelog page renders "v0.3.0 — 24 December 2026". The build refuses a
+heading without the `v`, so the file cannot drift into two ways of writing the same release.
+
+**Why in the heading and not only in the rendered output:** `CHANGELOG.md` is itself read, on GitHub, by anyone
+who opens the repository. Putting the `v` only in the renderer would have given the same release two spellings,
+one per surface, which is the drift this project keeps finding in other forms.
+
+**Keep a Changelog is intact.** Its own examples write `## [1.1.1] - 2023-03-05`, so the `v` is a departure from
+the example and not from the format: the heading keeps the `## [version] - date` shape the specification
+describes, and the bracket is still a bracket. Nothing else in the file was reformatted.
+
+**The parser keeps the bare number.** `RELEASE_HEADING` captures `0.3.0` out of `[v0.3.0]`, so `release.version`
+is still the semantic version the Versioning rules reason about and the anchor is still `v0-3-0`, which it already
+was. The `v` is presentation, and the one place it is added is the heading a reader sees.
+
+**It earns no changelog entry.** The file's own test is whether a reader who has already read the page would read
+it differently, and "v0.1.0" says exactly what "0.1.0" said. The Versioning section of the file gained a sentence
+stating the convention, so the next seat writing a release heading knows the form.
+
+**Alternatives considered:** the `v` in the rendered page only, with `CHANGELOG.md` left as it was (refused
+above); accepting both forms in the parser so old headings keep working (refused: five headings is a one-line
+change, and a parser that accepts two spellings guarantees both will appear); and a `v` on the Versioning rules'
+own `0.x` and `1.0.0`, which name the scheme rather than a release of this site and are left alone.
+
+**Decided by:** the maintainer ("I would like to add a v before the version (v0.1.0, v0.2.0)"). Where the `v`
+lives, the refusal of the bare form and the no-entry judgement are assistant defaults under that instruction.
 
 ## Workflow and commits
 

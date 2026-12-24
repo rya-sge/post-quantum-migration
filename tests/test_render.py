@@ -136,7 +136,7 @@ class StatusBadgeTest(unittest.TestCase):
 
 
 class TodayCellTest(RenderCase):
-    # The row's name links its details section, not the project's website (D369), so a row is found by its id.
+    # The row's name links its details section, not the project's website (D378), so a row is found by its id.
     def row(self, entry_id: str) -> str:
         return re.search(rf'<tr id="row-{entry_id}"[^>]*>.*?</tr>', self.chains_page()).group(0)
 
