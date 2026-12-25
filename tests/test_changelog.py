@@ -59,6 +59,24 @@ class RealChangelogTest(unittest.TestCase):
     def test_the_newest_release_date_is_the_pages_lastmod(self):
         self.assertEqual(changelog.newest_release_date(), max(r.date for r in self.releases if r.date))
 
+    def test_every_numbered_release_names_the_commit_it_shipped_at(self):
+        """D408: a release carries the commit it shipped at, and every one of them now does, v0.1.0 included."""
+        for release in self.releases:
+            if release.version:
+                self.assertRegex(release.commit, r"^[0-9a-f]{7,40}$", f"v{release.version} names no commit")
+
+    def test_the_first_version_says_its_hash_is_a_state_and_not_a_cut(self):
+        """D411: `8a9cc5a` is the last commit of 22 December, not a commit that released v0.1.0, and the other
+        hashes are release commits. A line that read like theirs would claim v0.1.0 was cut as a release."""
+        first = self.by_version["0.1.0"]
+        self.assertTrue(first.commit_note, "v0.1.0's commit line carries no clause distinguishing it")
+        self.assertNotIn("<a ", first.commit_note)
+
+    def test_the_unreleased_section_carries_no_commit(self):
+        """D409: its commit does not exist yet, and a head that moved with every landing would be wrong within
+        the hour."""
+        self.assertEqual(self.releases[0].commit, "")
+
     def test_every_change_type_is_one_the_file_declares(self):
         """A type nobody declared is a typo or an invention; either way a reader meets a heading the conventions
         do not explain."""
@@ -105,6 +123,24 @@ class ChangelogPageTest(unittest.TestCase):
     def test_each_release_is_linkable_by_its_version(self):
         anchors = [anchor for level, anchor, _ in HEADING.findall(self.html) if level == "2"]
         self.assertIn("v0-1-0", anchors, anchors)
+
+    def test_the_commit_line_sits_between_the_release_heading_and_its_first_change_type(self):
+        """D408: the release's commit is stated before its entries, as plain text and not a link (D410)."""
+        newest = max((r for r in read_releases() if r.version), key=lambda release: release.date)
+        line = f'<p class="release-commit">Commit: <code>{newest.commit}</code></p>'
+        self.assertIn(line, self.html)
+        after_heading = self.html.split(f'id="{newest.anchor}"', 1)[1]
+        self.assertLess(after_heading.index(line), after_heading.index("<h3>"), "the commit follows a change type")
+        self.assertNotIn("/commit/", self.html)
+
+    def test_the_first_versions_commit_line_carries_its_clause(self):
+        """D411: that v0.1.0's hash is a state and not a cut has to reach the page. The page renders nothing above
+        `## Unreleased`, so a note in the file's own preamble would be invisible to every reader of the site."""
+        first = next(release for release in read_releases() if release.version == "0.1.0")
+        self.assertIn(
+            f'<p class="release-commit">Commit: <code>{first.commit}</code> &mdash; {first.commit_note}</p>',
+            self.html,
+        )
 
     def test_the_change_types_are_h3_under_their_release(self):
         self.assertIn("<h3>Added</h3>", self.html)
@@ -166,6 +202,32 @@ class MalformedChangelogTest(unittest.TestCase):
     def test_text_before_a_change_type_heading_is_refused(self):
         self.refuse("## Unreleased\n\n## [v0.1.0] - 2026-12-22\n\nA loose line.\n",
                     "text before any '### <change type>' heading")
+
+    def test_a_commit_under_the_unreleased_section_is_refused(self):
+        """D409: the unreleased entries have no commit of their own."""
+        self.refuse("## Unreleased\n\nCommit: 946aeaa\n\n### Added\n\n- A row.\n", "carries no commit")
+
+    def test_a_commit_after_a_change_type_heading_is_refused(self):
+        self.refuse("## Unreleased\n\n## [v0.1.0] - 2026-12-22\n\n### Added\n\n- A row.\n\nCommit: 946aeaa\n",
+                    "between the release heading and its first")
+
+    def test_a_second_commit_on_one_release_is_refused(self):
+        self.refuse("## Unreleased\n\n## [v0.1.0] - 2026-12-22\n\nCommit: 946aeaa\n\nCommit: 19e4084\n\n### Added\n"
+                    "\n- A row.\n", "already carries the commit 946aeaa")
+
+    def test_a_commit_that_is_not_a_hash_is_refused(self):
+        self.refuse("## Unreleased\n\n## [v0.1.0] - 2026-12-22\n\nCommit: 946AEAA\n\n### Added\n\n- A row.\n",
+                    "7 to 40 lower-case hex digits")
+
+    def test_a_commit_clause_behind_a_hyphen_is_refused(self):
+        """One separator only, the em dash the entries themselves use, so the clause cannot drift into two forms."""
+        self.refuse("## Unreleased\n\n## [v0.1.0] - 2026-12-22\n\nCommit: 946aeaa - a state.\n\n### Added\n"
+                    "\n- A row.\n", "an em dash before any note")
+
+    def test_a_link_in_a_commit_clause_is_refused(self):
+        """The clause is read as a release body line is (D411), so no half-rendered link can reach the page."""
+        self.refuse("## Unreleased\n\n## [v0.1.0] - 2026-12-22\n\nCommit: 946aeaa \u2014 see [it](https://e.org).\n"
+                    "\n### Added\n\n- A row.\n", "carries no link or bracket")
 
     def test_a_link_in_an_entry_is_refused(self):
         self.refuse("## Unreleased\n\n### Added\n\n- A row, see [the source](https://example.org).\n",

@@ -883,3 +883,8 @@ details.timeline-period > summary > .muted { font-size: 0.9rem; }
 .chain-details, .chain-ready { padding-left: 1.6rem; }
 .chain-details > li, .chain-ready > li { margin: 0.5rem 0; }
 .chain-page-link { font-weight: 600; }
+
+/* D408: the commit a release shipped at, on the changelog page. It sits under the release heading and above the
+   first change type, and it is metadata about the release rather than an entry in it, so it reads smaller and
+   muted: a reader scanning the entries should not mistake the line for one of them. */
+.release-commit { margin: 0.2rem 0 0.9rem; font-size: 0.9rem; color: var(--muted); }
