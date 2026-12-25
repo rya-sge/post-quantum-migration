@@ -370,7 +370,7 @@ Each entry says who decided:
   - [D397 — A category page puts its rows before its figures (2026-12-25)](#d397--a-category-page-puts-its-rows-before-its-figures-2026-12-25)
   - [D398 — A category page shows its rows as a list beside one row's details (2026-12-25)](#d398--a-category-page-shows-its-rows-as-a-list-beside-one-rows-details-2026-12-25)
   - [D399 — Refused: a page's sources fold behind a click (2026-12-25)](#d399--refused-a-pages-sources-fold-behind-a-click-2026-12-25)
-  - [D400 — Archivo, served by the site, on headings only (2026-12-25)](#d400--archivo-served-by-the-site-on-headings-only-2026-12-25)
+  - [D400 — The site serves its own subset of Archivo, renamed, on headings only (2026-12-25)](#d400--the-site-serves-its-own-subset-of-archivo-renamed-on-headings-only-2026-12-25)
   - [D401 — The squares' palette, and the edge on a pale fill (2026-12-25)](#d401--the-squares-palette-and-the-edge-on-a-pale-fill-2026-12-25)
   - [D402 — The status wall is one tab stop per line (2026-12-25)](#d402--the-status-wall-is-one-tab-stop-per-line-2026-12-25)
   - [D403 — Refused: a "Show only" button per level per layer on every category page (2026-12-25)](#d403--refused-a-show-only-button-per-level-per-layer-on-every-category-page-2026-12-25)
@@ -6227,9 +6227,9 @@ Three conditions ship with it, and none of them is a follow-up: the switch says 
 
 **Decided by:** the maintainer, on 25 December 2026.
 
-### D400 — Archivo, served by the site, on headings only (2026-12-25)
+### D400 — The site serves its own subset of Archivo, renamed, on headings only (2026-12-25)
 
-**Decision:** Archivo variable is served by the site from `static/fonts/` and applied to headings only. The body stack stays `system-ui, …`, and `templates/base.html` preloads the latin subset between `theme.js` and the stylesheet.
+**Decision:** a subset of Archivo variable, renamed "PQ Tracker Sans" for the licence reason below, is served by the site from `static/fonts/` and applied to headings only. The body stack stays `system-ui, …`, and `templates/base.html` preloads the latin subset between `theme.js` and the stylesheet.
 
 **Why headings only, and why that is measured rather than a taste.** With the typeface in the running text, axe reported `target-size` failures on reference links — 54 of them, at serious impact. `line-height: 1.75` left 54, padding on `.ref a` made it 86, and moving the typeface to headings cleared it to 0.
 
@@ -6239,16 +6239,22 @@ Three conditions ship with it, and none of them is a follow-up: the switch says 
 
 **The notice travels inside the binaries too.** Name record 0 of both files carries the copyright line and record 14 the licence URL. Record 13, the licence text itself, is absent from both, which is what `OFL.txt` is there for.
 
-**One licence question is open and has not been settled.** The files are glyph subsets, which the OFL counts as a Modified Version, and their internal family name is "Archivo SemiBold" — from the variable axis default of 600, not from a static cut. "Archivo" is a Reserved Font Name, and clause 3 of the OFL bars a Modified Version from carrying one, so the subsets should arguably be renamed before they ship.
+**The subsets are renamed, because the Reserved Font Name is a licence term and not a style choice.** The files served are glyph subsets, which the OFL counts as a Modified Version, and "Archivo" is a Reserved Font Name that clause 3 bars a Modified Version from carrying. Their internal family name was "Archivo SemiBold" — from the variable axis default of 600, not from a static cut — and is now **"PQ Tracker Sans"**, which the stylesheet declares and the served files are named for.
 
-This was found during the licence check and reported rather than changed, because renaming a font family is a change to what is served and the maintainer asked for the terms to be checked, not rewritten. **It needs a ruling before this design ships.**
+**What changed and what deliberately did not.** Name records 1, 3, 4, 6 and the nine instance PostScript names were rewritten; record 0's copyright line and record 14's licence URL were not, because the OFL requires the notice to travel with the font. Record 10 was added and says the font is a glyph subset of Archivo by Omnibus-Type renamed under clause 3, so the derivation is legible from inside the binary. `OFL.txt` still ships beside both files.
+
+**The glyphs are untouched, which is why the measurements above still stand.** Only the name table was rewritten, so the coverage (230 and 262 characters), the glyph order (302 and 305), the `wght` axis at 100–900 and all nine named instances are identical to the files the `target-size` figures were measured on. Renaming through a name-table rewrite rather than a fresh subset of the upstream variable font was the deliberate choice: regenerating would have had to reproduce the subsetter's exact unicode ranges, and a one-glyph difference would have silently invalidated those figures for no gain.
+
+**The common practice was put to the maintainer and declined.** Google Fonts and Fontsource both serve subsets under the original family name, so shipping as-is with the reasoning recorded was a real option and is what nearly every site does. The maintainer chose the rename, so that the design ships unambiguously inside clause 3 rather than inside a widespread reading of it.
+
+**It is now held by a test.** `tests/test_local_font.py` reads every font file the stylesheet serves and fails if any name record outside 0, 10 and 14 carries "Archivo", or if the family is not "PQ Tracker Sans". Checked against the original binary, which the test rejects on thirteen records.
 
 **Alternatives considered:**
 
 - a web font host, refused by the site's own rules before taste came into it: the CSP names `'self'` only and the site makes no third-party request;
 - no custom typeface, which is what the site does today and what a refusal would have returned it to.
 
-**Decided by:** the maintainer, on 25 December 2026, having asked for the licence terms to be verified. The Reserved Font Name point is a seat's finding and is unruled.
+**Decided by:** the maintainer, on 25 December 2026, having asked for the licence terms to be verified. The Reserved Font Name point was a seat's finding, reported rather than acted on, and the rename is the maintainer's ruling on it the same day. The new name is a seat's choice under that ruling.
 
 **Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
 
