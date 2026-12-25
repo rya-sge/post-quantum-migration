@@ -708,6 +708,10 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 .upgrade-path ol { margin: 0.3rem 0; padding-left: 1.6rem; }
 .upgrade-path ol li { margin: 0.3rem 0; overflow-wrap: anywhere; }
 .upgrade-path p { margin: 0.3rem 0; }
+/* The bullets of a "Keys that never move" answer split into a lead sentence and parallel items (#D428), laid out
+   as the "Ready for users" list below rather than as the numbered steps above: these are not ordered. */
+.upgrade-path ul { margin: 0.3rem 0; padding-left: 1.6rem; }
+.upgrade-path ul li { margin: 0.3rem 0; overflow-wrap: anywhere; }
 /* T8: the "Ready for users" checklist in a chain row's details, and its "n of m" link in the accounts cell
    (pq-readability-nav#D17): plain text beside the level badge, never styled as one. */
 .ready-badge { font-size: 0.9rem; white-space: nowrap; }

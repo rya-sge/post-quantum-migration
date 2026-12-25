@@ -1253,7 +1253,10 @@ def _check_path(entry: dict, layers: list[str], where: str) -> list[Problem]:
         if not (isinstance(step.get("refs"), list) and step["refs"]):
             problems.append(error(step_where, "step must cite at least one reference"))
     old_keys = entry.get("old_keys")
-    if not (isinstance(old_keys, dict) and isinstance(old_keys.get("text"), str) and old_keys["text"].strip()):
+    # `text` is a prose field (#D428): one string, or blocks of paragraphs and bulleted lists, as every other prose
+    # field on the site. It renders as one paragraph with a label, so a cell carrying parallel ideas ran past D60's
+    # 60 words with no way to split; six of the ten did. `is_prose` is what the other prose fields are checked by.
+    if not (isinstance(old_keys, dict) and is_prose(old_keys.get("text"))):
         problems.append(error(where, f"path without old_keys {{text, refs}}: say what happens to keys that never move, or {OLD_KEYS_NOT_STATED!r}"))
     elif not old_keys.get("refs"):
         # Every old_keys cites, "Not stated" included (D15 amended, 2026-12-21). The old rule refused a

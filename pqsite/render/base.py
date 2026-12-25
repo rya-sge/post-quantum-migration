@@ -194,21 +194,32 @@ def text_with_refs(item: dict, site: Site, ctx: PageContext) -> str:
 
 
 def prose(
-    value: str | list, site: Site, ctx: PageContext, refs: list[str] | tuple[str, ...] = (), css: str = "", first_css: str = ""
+    value: str | list, site: Site, ctx: PageContext, refs: list[str] | tuple[str, ...] = (), css: str = "",
+    first_css: str = "", prefix: str = ""
 ) -> str:
     """A prose field as HTML (pq-roadmap-site-v2#D60): a string is one paragraph; a list holds blocks, each a string
     (a paragraph) or a list of strings (a bulleted list). Each of `refs` not already cited inline is added after the
-    last block's text, where a one-paragraph field put it. `css` goes on every block, `first_css` on the first one."""
+    last block's text, where a one-paragraph field put it. `css` goes on every block, `first_css` on the first one.
+
+    `prefix` is ready-made HTML that opens the field, for one that reads as a label and then its answer, such as the
+    upgrade path's "Keys that never move: " (#D428). It joins the first paragraph rather than standing on its own, so
+    that a field split into blocks still opens with the same sentence a one-paragraph field did, and so that the label
+    never renders as a paragraph with nothing after it. A field whose first block is a bulleted list has no sentence
+    to open, so there the prefix does take a paragraph of its own."""
     blocks = [value] if isinstance(value, str) else list(value or [])
     inline = set(REF_MARKER.findall(plain_join(value)))
     trailing = "".join(ref_marker(ref_id, site, ctx) for ref_id in refs if ref_id not in inline)
     parts = []
+    if prefix and blocks and not isinstance(blocks[0], str):
+        parts.append(f"<p>{prefix}</p>")
+        prefix = ""
     for position, block in enumerate(blocks):
         tail = trailing if position == len(blocks) - 1 else ""
         classes = " ".join(name for name in (css, first_css if position == 0 else "") if name)
         if isinstance(block, str):
             attribute = f' class="{esc(classes)}"' if classes else ""
-            parts.append(f"<p{attribute}>{text(block, site, ctx)}{tail}</p>")
+            opener = prefix if position == 0 else ""
+            parts.append(f"<p{attribute}>{opener}{text(block, site, ctx)}{tail}</p>")
         else:
             items = [text(item, site, ctx) for item in block]
             if items and tail:

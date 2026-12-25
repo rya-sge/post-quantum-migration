@@ -5934,10 +5934,19 @@
   },
   {
     "id": "CH-1202",
-    "title": "consensus-specs, Izar fork, `upgrade_validators_to_izar`: \"A validator with BLS withdrawal credentials cannot hold a PQ registration and receives no execution address at the upgrade. Since withdrawal credentials can no longer be changed after the upgrade, its balance remains locked. To avoid this, the validator must switch to execution withdrawal credentials with a nonzero execution address before the upgrade.\" This puts a deadline on a lock that EIP-8530 states without one. Izar is a development specification and its activation date is open; the file was last changed on 24 Dec 2026 and is pinned here to commit 3a25c7c, the head of the default branch on 25 Dec 2026",
+    "title": "consensus-specs, Izar fork, `upgrade_validators_to_izar`: \"A validator with BLS withdrawal credentials cannot hold a PQ registration and receives no execution address at the upgrade. Since withdrawal credentials can no longer be changed after the upgrade, its balance remains locked. To avoid this, the validator must switch to execution withdrawal credentials with a nonzero execution address before the upgrade.\" This puts a deadline on a lock that EIP-8530 states without one. The same file's `initiate_legacy_validator_exits` adds that an exit begun before the upgrade does not shorten the wait: \"If a non-slashed legacy validator has already initiated an exit, the upgrade brings any later exit forward to the upgrade epoch without releasing exit churn already consumed. The same withdrawal delay applies unless the validator was already withdrawable before the upgrade. A later withdrawal date is preserved.\" The function skips a validator whose withdrawable epoch already precedes the upgrade, and otherwise raises a nearer withdrawal date to the upgrade epoch plus the delay. Izar is a development specification and its activation date is open; the file was last changed on 24 Dec 2026 and is pinned here to commit 3a25c7c, the head of the default branch on 25 Dec 2026",
     "publisher": "ethereum/consensus-specs (GitHub)",
     "date": "2026-12-24",
     "url": "https://github.com/ethereum/consensus-specs/blob/3a25c7cafbea4f9a574a1b4b5e97e5f6289ecd33/specs/izar/fork.md",
+    "kind": "code",
+    "accessed": "2026-12-25"
+  },
+  {
+    "id": "CH-1203",
+    "title": "consensus-specs, mainnet configuration: \"UNREGISTERED_VALIDATOR_WITHDRAWABILITY_DELAY: 16384\", under the Izar heading, with the file's own comment \"2**14 (= 16,384) epochs\". `initiate_legacy_validator_exits` sets an exited unregistered validator's withdrawable epoch to the upgrade epoch plus that delay, so this is the figure behind EIP-8530's \"long delay\". At 32 slots an epoch and the file's SLOT_DURATION_MS of 12000 it is about 73 days; the same file carries SLOT_DURATION_MS_EIP8198 of 10000 as a proposal, so the day figure follows today's slot timing and not a fixed rule. Pinned to commit 3a25c7c, the head of the default branch on 25 Dec 2026",
+    "publisher": "ethereum/consensus-specs (GitHub)",
+    "date": "2026-12-25",
+    "url": "https://github.com/ethereum/consensus-specs/blob/3a25c7cafbea4f9a574a1b4b5e97e5f6289ecd33/configs/mainnet.yaml",
     "kind": "code",
     "accessed": "2026-12-25"
   }
