@@ -104,6 +104,14 @@ MENU_PAGES_IN_SECTIONS: tuple[MenuPageInSection, ...] = (
 # order, and `data/chain-pages/<id>.json` holds nothing else (D382).
 CHAIN_PAGES: dict[str, str] = {
     "bitcoin": "chains/bitcoin.html",
+    "abelian": "chains/abelian.html",
+    "qrl": "chains/qrl.html",
+    "zcash": "chains/zcash.html",
+    "nervos": "chains/nervos.html",
+    "ethereum": "chains/ethereum.html",
+    "algorand": "chains/algorand.html",
+    "aptos": "chains/aptos.html",
+    "canton": "chains/canton.html",
 }
 # The sections the renderer draws, in page order, with the heading each one carries. Every section's lead is written
 # in the chain's prose file, and a section the file does not cover is an error: the page is written on purpose.

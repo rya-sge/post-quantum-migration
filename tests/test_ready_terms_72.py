@@ -179,13 +179,20 @@ class ReadyRenderTest(unittest.TestCase):
                 self.assertIn(f'href="#e-{row_id}-ready"', cell)
 
     def test_no_other_page_or_row_shows_a_block_or_badge(self):
+        """The badge belongs to the table alone, because it is what folds a row's checklist into its Accounts cell.
+
+        The block itself is also drawn on the dedicated page of the chain it belongs to (D381, D391), from the same
+        helper, so the one checklist is never described in two ways. Exactly one there and nowhere else: a chain with
+        no `ready` in its row gets no block on its own page either."""
         self.assertEqual(self.page.count('class="ready-check"'), len(READY_ROWS))
         self.assertEqual(self.page.count('class="ready-badge"'), len(READY_ROWS))
+        own_page = {path for chain_id, path in sitedata.CHAIN_PAGES.items() if chain_id in self.ready_rows}
         for path, page_html in PAGES.items():
-            if path != "chains.html":
-                with self.subTest(page=path):
-                    self.assertNotIn('class="ready-check"', page_html)
-                    self.assertNotIn('class="ready-badge"', page_html)
+            if path == "chains.html":
+                continue
+            with self.subTest(page=path):
+                self.assertNotIn('class="ready-badge"', page_html)
+                self.assertEqual(page_html.count('class="ready-check"'), 1 if path in own_page else 0)
 
     def test_n_of_m_counts_yes_over_criteria_that_apply(self):
         for row_id, ready in self.ready_rows.items():

@@ -40,6 +40,8 @@ Each entry says who decided:
   - [D326 — A changelog page in the About menu, rendered from the file itself (2026-12-22)](#d326--a-changelog-page-in-the-about-menu-rendered-from-the-file-itself-2026-12-22)
   - [D357 — What the Oracles category covers, now that one of its rows signs nothing (2026-12-23)](#d357--what-the-oracles-category-covers-now-that-one-of-its-rows-signs-nothing-2026-12-23)
   - [D381 — A chain with more material than a row can hold gets a page of its own, and one page shape serves every such chain (2026-12-24)](#d381--a-chain-with-more-material-than-a-row-can-hold-gets-a-page-of-its-own-and-one-page-shape-serves-every-such-chain-2026-12-24)
+  - [D390 — The four migrating chains' pages carry no diagram for now (2026-12-25)](#d390--the-four-migrating-chains-pages-carry-no-diagram-for-now-2026-12-25)
+  - [D392 — Abelian, QRL, Zcash and Nervos get their pages, and the row decides each one's sections (2026-12-25)](#d392--abelian-qrl-zcash-and-nervos-get-their-pages-and-the-row-decides-each-ones-sections-2026-12-25)
 - [Levels and criteria](#levels-and-criteria)
   - [D334 — Blockchains gets a TLS transport column, written only where a chain has published something (2026-12-23)](#d334--blockchains-gets-a-tls-transport-column-written-only-where-a-chain-has-published-something-2026-12-23)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
@@ -196,6 +198,8 @@ Each entry says who decided:
   - [D385 — Both proposals' draft specifications are stored, and one of them cannot be a submodule (2026-12-24)](#d385--both-proposals-draft-specifications-are-stored-and-one-of-them-cannot-be-a-submodule-2026-12-24)
   - [D386 — Stonehedge and Freestone are real, published, and smaller than the two designs (2026-12-24)](#d386--stonehedge-and-freestone-are-real-published-and-smaller-than-the-two-designs-2026-12-24)
   - [D387 — The leaf-version 0xc2 collision: two encodings, and a numbered BIP that already holds it (2026-12-25)](#d387--the-leaf-version-0xc2-collision-two-encodings-and-a-numbered-bip-that-already-holds-it-2026-12-25)
+  - [D389 — A chain page's prose frames the question its section asks, and never says where the chain stands (2026-12-25)](#d389--a-chain-pages-prose-frames-the-question-its-section-asks-and-never-says-where-the-chain-stands-2026-12-25)
+  - [D393 — A repository path that cites code is not the naming of a private individual (2026-12-25)](#d393--a-repository-path-that-cites-code-is-not-the-naming-of-a-private-individual-2026-12-25)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -347,6 +351,7 @@ Each entry says who decided:
   - [D321 — A busy month of the Timeline is grouped by day, not by topic, and this is not a calendar (2026-12-22)](#d321--a-busy-month-of-the-timeline-is-grouped-by-day-not-by-topic-and-this-is-not-a-calendar-2026-12-22)
   - [D378 — A row's name opens its details, and the project's website is cited there (2026-12-24)](#d378--a-rows-name-opens-its-details-and-the-projects-website-is-cited-there-2026-12-24)
   - [D383 — A dedicated chain page lives under chains/, and the row's details are how a reader reaches it (2026-12-24)](#d383--a-dedicated-chain-page-lives-under-chains-and-the-rows-details-are-how-a-reader-reaches-it-2026-12-24)
+  - [D391 — The "Ready for users" checklist is drawn on a chain's own page as well, and the badge is not (2026-12-25)](#d391--the-ready-for-users-checklist-is-drawn-on-a-chains-own-page-as-well-and-the-badge-is-not-2026-12-25)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -673,6 +678,45 @@ So Bitcoin, whose accounts are `planned`, has no "Ready for users" section, and 
 - one renderer per chain, rejected because ten modules would hold one page shape in ten places.
 
 **Decided by:** the maintainer asked for the pages, chose the nine chains and ruled that one template serves them all. The section set, their order and the wording of the schemes heading are a seat's, built on that ruling.
+
+### D390 — The four migrating chains' pages carry no diagram for now (2026-12-25)
+
+**Decision:** the Ethereum, Algorand, Aptos and Canton pages draw no "The design, in one diagram" section. No diagram is placed at their `intro` slot in `data/diagrams.json`, so [`chain_page_sections`](#d381--a-chain-with-more-material-than-a-row-can-hold-gets-a-page-of-its-own-and-one-page-shape-serves-every-such-chain-2026-12-24) omits the section, and none was drawn with the pages.
+
+**Why.** A diagram on a chain page is a claim about that chain's design, drawn from the row's sources, and four of them are a piece of work with their own sourcing rather than a detail of writing the pages. Nothing a reader needs is lost: the graded cells, the published record, the steps and the schemes all render in full, and Bitcoin's page keeps its diagram because one already existed.
+
+**Nothing has to change when a diagram is drawn later.** Placing one at a page's `intro` slot makes the section appear by itself; the only edit then is the lead that section requires, which the prose file is checked for.
+
+**Alternatives considered:**
+
+- one generic migration diagram reused on all four, rejected because a diagram true of every chain says nothing about one;
+- holding the four pages back until their diagrams exist, rejected because the sections that carry each chain's own record are ready now and the row already links the page.
+
+**Decided by:** the seat that wrote the four pages, as a default for the maintainer to accept or refuse.
+
+### D392 — Abelian, QRL, Zcash and Nervos get their pages, and the row decides each one's sections (2026-12-25)
+
+**Decision:** the four chains [D381](#d381--a-chain-with-more-material-than-a-row-can-hold-gets-a-page-of-its-own-and-one-page-shape-serves-every-such-chain-2026-12-24) names beside Bitcoin now have pages of their own, at `chains/abelian.html`, `chains/qrl.html`, `chains/zcash.html` and `chains/nervos.html`, with their prose in `data/chain-pages/<id>.json`. No row was edited: the link in a row's details is rendered from `CHAIN_PAGES`, so adding the page adds the link.
+
+**The sections each page draws, and why.** `chain_page_sections` reads the row, so the answer is the row's and not the author's:
+
+- **Abelian and QRL:** where the chain stands, ready for users, what has been published, the signature schemes, what becomes of the classical keys, the chain elsewhere.
+- **Zcash:** the same without "Ready for users", because its row carries no `ready` block.
+- **Nervos:** the same as Abelian's, plus "The documents this page names", because its row is the only one of the four whose text names a standard.
+
+**None of the four draws the upgrade-path section, and that is a finding worth recording.** It would be natural to say that the two chains post-quantum since their genesis have no path to publish while the two migrating ones do. The data says otherwise: no row of the four holds a `path` field, so Zcash and Nervos draw no such section either. A page may not state a path the row does not hold ([D382](#d382--a-dedicated-chain-page-derives-every-figure-and-may-state-none-2026-12-24)), and giving a row a `path` changes what the Blockchains page claims, which belongs to whoever re-searches that row.
+
+**All four draw "What becomes of the classical keys", the two native chains included.** A chain that never had a classical account key answers the question by not having one, and its row records that answer under the unranked label "No classical key". The section is drawn from `legacy_keys.text`, which all four carry.
+
+**No diagram, for the reason [D390](#d390--the-four-migrating-chains-pages-carry-no-diagram-for-now-2026-12-25) gives for the other four.** Nothing is placed at these pages' `intro` slot, so the design section is absent and appears by itself if a diagram is ever drawn.
+
+**Alternatives considered:**
+
+- adding a `path` to the Zcash and Nervos rows so their pages could show one, rejected above: it is a change to the row's claims, not to this page;
+- leaving the "classical keys" section off Abelian and QRL on the grounds that they have none, rejected because "there was never one" is an answer to that question and the row already gives it;
+- one lead reused across the four pages, rejected because a lead that fits every chain tells a reader nothing about the one they opened.
+
+**Decided by:** the seat that wrote the four pages, as a default for the maintainer to accept or refuse. The choice of the four chains is the maintainer's, in D381.
 
 ## Levels and criteria
 
@@ -3743,6 +3787,40 @@ The page's own prose lives in `data/chain-pages/<id>.json`: one lead per section
 
 **Decided by:** the maintainer, who approved both halves and the `bip-441` standards entry after the check came back; the seat stopped before writing rather than build on the brief, and the run orchestrator confirmed BIP 441 independently.
 
+### D389 — A chain page's prose frames the question its section asks, and never says where the chain stands (2026-12-25)
+
+**Decision:** a lead in `data/chain-pages/<id>.json` says what the section below it answers and how to read it. It does not say where the chain stands. "Accounts are live while consensus is still classical" is forbidden on a chain page even though it carries no digit and no reference, and so is any other sentence that would have to be rewritten when the row's level, date or scheme changes.
+
+**Why.** [D382](#d382--a-dedicated-chain-page-derives-every-figure-and-may-state-none-2026-12-24) refuses a reference and a digit, which stops a figure being copied into a lead; it does not stop a state being copied in words. A sentence describing where the chain stands is the same failure in prose: a claim in a block that cannot cite, on the page nobody re-reads when the row moves on.
+
+**The loader cannot catch it,** because no pattern separates "accounts are live" from a legitimate frame. So the rule is written here and applied when the prose is written and reviewed, rather than left to a check that cannot exist.
+
+**How it reads in practice.** The four migrating chains' pages frame conditionally rather than factually. "Where a scheme is one an account chooses, the cell grades what the network supports, not how many accounts have taken it up" stays true at every level the Aptos row could hold, and it still tells a reader something about Aptos. Where a chain's situation is worth naming, the page names the kind of situation and lets the rendered blocks say its current value.
+
+**A lead also survives a list that is nearly empty.** The Ethereum page's "this chain elsewhere" section renders one link today and more when the data grows, so its lead promises neither a plural nor a count that may not be there.
+
+**Alternatives considered:**
+
+- leads that describe the chain as it is, rejected: they read better on the day they are written and are wrong on the day the row changes, which is the drift D382 exists to prevent;
+- one shared lead text for every chain, rejected because a page that frames nothing specific to its chain adds no order, and order is the only thing these pages add;
+- a loader check, not attempted, for the reason above.
+
+**Decided by:** the seat that wrote the Ethereum, Algorand, Aptos and Canton pages, as a default for the maintainer to accept or refuse.
+
+### D393 — A repository path that cites code is not the naming of a private individual (2026-12-25)
+
+**Decision:** a published surface may carry a code repository's real path, `<owner>/<repo>`, even where the owner element is an individual's account rather than an organisation's. The Solana carousel keeps `apfitzge/agave at 4a6dd2f` on a card face. The rule against naming a private individual is unchanged everywhere else, and a pseudonymous forum handle remains a private individual.
+
+**Why.** A repository path is the identifier of the code, not a description of a person. A reader who wants to check which software eight nodes were running can only find that fork by its real path, and a pinned commit beside a renamed owner is a citation that no longer resolves. Removing the owner would keep the claim and discard the means of checking it, which inverts what the citation is for.
+
+**What was established first.** Every one of the 198 repository owners the site cites across `data/references/` is an organisation or a project, so this is the first individual account to appear on a published surface. It was ruled rather than assumed for that reason.
+
+**The boundary.** This covers a path that cites code. It does not license naming an individual in a row, a decision entry or a card face as a person, and it does not reach a handle that appears as an author, a commenter or a forum participant. The test is whether the string identifies a repository or identifies a person.
+
+**Alternatives considered:** reducing the card to "one engineer's fork of Agave at 4a6dd2f", which the surrounding text already says in words. Refused by the maintainer: it keeps the commit pin but leaves the fork unfindable. Dropping the citation entirely was refused for the same reason and more strongly, since it removes the pin as well.
+
+**Decided by:** the maintainer, overruling an assistant recommendation to reduce the path.
+
 ## Data and categories
 
 
@@ -5739,6 +5817,24 @@ that instruction.
 **Alternatives considered:** `bitcoin.html` at the top level, rejected for the crowding above and because a chain id could one day collide with a category's; a page in the Categories menu's Networks column, rejected above; a link on the row's name instead of in its details, rejected because [D378](#d378--a-rows-name-opens-its-details-and-the-projects-website-is-cited-there-2026-12-24) gave the name to the details section and a reader clicking a name should land in one place on every page.
 
 **Decided by:** the maintainer asked for the link in the row's details. The URL shape, the fold, the search choice and the menu exclusion are a seat's defaults.
+
+### D391 — The "Ready for users" checklist is drawn on a chain's own page as well, and the badge is not (2026-12-25)
+
+**Decision:** a chain's dedicated page draws the "Ready for users" checklist from `ready_block`, the same helper the Blockchains page uses, where that chain's row has a `ready` block. The "n of m" badge stays on the Blockchains table alone. `tests/test_ready_terms_72.py`, `ReadyRenderTest.test_no_other_page_or_row_shows_a_block_or_badge`, now says exactly that: no page but `chains.html` carries a badge at all, and every other page carries one checklist where it is the dedicated page of a chain whose row has `ready`, and none otherwise.
+
+**Why: the test was behind [D381](#d381--a-chain-with-more-material-than-a-row-can-hold-gets-a-page-of-its-own-and-one-page-shape-serves-every-such-chain-2026-12-24), and this brings it level.** The assertion was right for the site it was written for, where the checklist lived on one page. D381 put "Ready for users" in a chain page's section list and the renderer draws it through the category page's own helper, so one checklist is never described in two ways; the assertion was not revisited then. Bitcoin's row has no `ready` block, so the first chain page never exercised it, and it failed the moment a page for a chain that has one was built.
+
+**The badge is different, and stays where it was.** It exists to fold a row's checklist into its Accounts cell on a table that has no room for the list. A page with the list in full has nothing to fold, so a badge there would be a second link to a block a reader is already looking at.
+
+**The test is derived, not enumerated.** It reads the allowed pages from `sitedata.CHAIN_PAGES`, so a chain page added later needs no edit here, and a block rendered on a page that has no business drawing one still fails.
+
+**Alternatives considered:**
+
+- leaving the checklist off the chain pages, rejected because "can a holder use this today" is what a reader of a deep page about a shipped chain came to ask, and D381 listed the section;
+- keeping the assertion and weakening it to the badge alone, rejected because it would stop catching a checklist rendered on an unrelated page;
+- naming the allowed pages in the test, rejected because it would need an edit for every chain page added.
+
+**Decided by:** a seat, as a consequence of D381, as a default for the maintainer to accept or refuse.
 
 ## Privacy and security of the site
 

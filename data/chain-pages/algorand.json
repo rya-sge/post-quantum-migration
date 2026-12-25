@@ -1,0 +1,43 @@
+{
+  "id": "algorand",
+  "title": "Algorand: the post-quantum work in detail",
+  "lead": [
+    "This page gathers everything the tracker holds about Algorand's post-quantum work in one place: its accounts, its consensus, and the steps it has published for both. The Blockchains table keeps the summary; the depth is here.",
+    "Nothing on this page is written on this page. Every level, date, size, count and quoted proposal below is rendered from Algorand's row on the Blockchains page and from the pages that row links, so a correction to the row corrects this page in the same build.",
+    "What the page adds is order: the graded cells in full, what a holder can find on mainnet today, the published record, the schemes and their standing as standards, the published steps, what becomes of the old keys, and the documents the row names."
+  ],
+  "sections": {
+    "standing": [
+      "The graded columns of the Blockchains table describe what an account can sign with and what the consensus rule relies on. A chain can be far along on one of them and early on the other, which is why they are graded apart.",
+      "Every cell this row carries is below in full, with the level it holds and the sources behind it. The table shows a short line where a cell runs long; nothing is shortened here."
+    ],
+    "ready": [
+      "A level says what the protocol supports. Whether a person holding coins can use it is a different question, and it has an answer of its own.",
+      "The checklist below asks that question of the things a holder actually touches: a wallet, an explorer, a way to move an existing account, and somewhere to keep the coins. Each criterion carries its own cited sentence and the day it was checked."
+    ],
+    "published": [
+      "What follows is the record the tracker keeps for this chain, in the order the row records it: what its developers published, what its releases turned on, and the arguments about them. Each item carries its own sources.",
+      "Read it as a record of what was said and when. It is not a ranking of what matters, and an item near the end is not thereby the most important."
+    ],
+    "schemes": [
+      "A scheme can carry real transactions long before a standards body publishes it, and a level says nothing about which of the two has happened. The standing of the scheme itself is the question this section answers.",
+      "Each scheme the row names is below, the post-quantum ones and what accounts sign with today, each with its standing as a standard, the sizes its sources publish, and the research published about its security."
+    ],
+    "path": [
+      "An upgrade path is the project's own ordered steps, as the project published them, and never this site's forecast.",
+      "Each step carries the level it would reach, the date the project gave it and the sources that describe it. A date that moved is the project's to move, and a step the project left undated shows no date rather than a guess.",
+      "The block closes with what the plan says of keys that never move, which the next section takes up for an account that does migrate."
+    ],
+    "oldkeys": [
+      "A migration that offers a new key either says what becomes of the old one or declines to say.",
+      "The label below is unranked on purpose: it measures what stays exposed after migrating, not progress towards post-quantum. Ranking it would make a rotation that can be undone look worse than one that cannot, and whether it can be undone is in the project's own words beside it."
+    ],
+    "standards": [
+      "The documents below are the ones this chain's row names in its own text. The list is built from those mentions, so it holds no document the row does not cite, and it loses one when the row stops naming it.",
+      "Where a document publishes a title of its own, that title is shown beside it."
+    ],
+    "elsewhere": [
+      "Algorand appears on other pages of the tracker, each answering a narrower question than this one. A count beside a link is the count that page itself shows."
+    ]
+  }
+}

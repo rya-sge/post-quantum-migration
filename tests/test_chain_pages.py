@@ -219,17 +219,23 @@ class ChainPageTest(unittest.TestCase):
         self.assertIn("does not fill", messages)
 
     def test_a_prose_file_for_no_page_is_an_error(self):
-        """Prose nobody renders is prose nobody reads, so a file named for a chain with no page fails the build."""
+        """Prose nobody renders is prose nobody reads, so a file named for a chain with no page fails the build.
+
+        The chain it names is read from the data rather than written here: as pages are added, a hardcoded name
+        becomes a chain that has a page, and the fixture then describes no real condition, so the test breaks for a
+        reason that has nothing to do with the rule it guards."""
+        rows = (self.site.categories.get("chains") or {}).get("entries", [])
+        no_page = next(row["id"] for row in rows if row.get("id") not in sitedata.CHAIN_PAGES)
         with tempfile.TemporaryDirectory() as folder:
             data = Path(folder)
             (data / "chain-pages").mkdir()
-            (data / "chain-pages" / "ethereum.json").write_text("{}", encoding="utf-8")
+            (data / "chain-pages" / f"{no_page}.json").write_text("{}", encoding="utf-8")
             for chain_id in sitedata.CHAIN_PAGES:
                 (data / "chain-pages" / f"{chain_id}.json").write_text("{}", encoding="utf-8")
             reader = sitedata._JsonReader(data)
             sitedata._load_chain_pages(reader)
         messages = " ".join(problem.message for problem in reader.problems)
-        self.assertIn("no dedicated page for the chain 'ethereum'", messages)
+        self.assertIn(f"no dedicated page for the chain {no_page!r}", messages)
 
     def test_a_missing_prose_file_is_an_error_when_the_chain_has_a_row(self):
         """The page is built and in the sitemap, so a missing file would publish a page with no prose at all.

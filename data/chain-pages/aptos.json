@@ -1,0 +1,34 @@
+{
+  "id": "aptos",
+  "title": "Aptos: the post-quantum work in detail",
+  "lead": [
+    "This page gathers everything the tracker holds about Aptos's post-quantum work in one place. The Blockchains table keeps the summary; the depth is here.",
+    "Nothing on this page is written on this page. Every level, date, size, count and quoted proposal below is rendered from Aptos's row on the Blockchains page and from the pages that row links, so a correction to the row corrects this page in the same build.",
+    "What the page adds is order: the graded cells in full, the published record, the schemes and their standing as standards, what becomes of the old keys, and the documents the row names."
+  ],
+  "sections": {
+    "standing": [
+      "The graded columns of the Blockchains table describe what an account can sign with and what the consensus rule relies on. Where a scheme is one an account chooses, the cell grades what the network supports, not how many accounts have taken it up.",
+      "Every cell this row carries is below in full, with the level it holds and the sources behind it. The table shows a short line where a cell runs long; nothing is shortened here."
+    ],
+    "published": [
+      "What follows is the record the tracker keeps for this chain, in the order the row records it: the governance proposals, what its developers have said about the work ahead, and the arguments about both. Each item carries its own sources.",
+      "Read it as a record of what was said and when. It is not a ranking of what matters, and an item near the end is not thereby the most important."
+    ],
+    "schemes": [
+      "A level says how far a chain has carried its migration. It does not say whether the scheme behind that level has been standardised, and those are different questions.",
+      "Each scheme the row names is below, the post-quantum ones and what accounts sign with today, each with its own standing, the sizes its sources publish, and the research published about its security. A chain whose accounts may sign with several classical schemes at once shows each of them here."
+    ],
+    "oldkeys": [
+      "A migration that offers a new key either says what becomes of the old one or declines to say. Where the move is one an account chooses, the answer describes the account that takes it, not every account on the chain.",
+      "The label below is unranked on purpose. It measures what stays exposed after migrating rather than progress towards post-quantum, and ranking it would make a reversible rotation look worse than a revocation."
+    ],
+    "standards": [
+      "The documents below are the ones this chain's row names in its own text. The list is built from those mentions, so it holds no document the row does not cite, and it loses one when the row stops naming it.",
+      "A document named here may be a published standard, a chain's own improvement proposal or a protocol specification. The table says who published each one and the title it gives itself."
+    ],
+    "elsewhere": [
+      "Aptos appears on other pages of the tracker, each answering a narrower question than this one. A count beside a link is the count that page itself shows."
+    ]
+  }
+}

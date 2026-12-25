@@ -1,0 +1,35 @@
+{
+  "id": "canton",
+  "title": "Canton Network: the post-quantum work in detail",
+  "lead": [
+    "This page gathers everything the tracker holds about Canton Network's post-quantum work in one place. The Blockchains table keeps the summary; the depth is here.",
+    "Nothing on this page is written on this page. Every level, date, size, count and quoted proposal below is rendered from Canton's row on the Blockchains page and from the pages that row links, so a correction to the row corrects this page in the same build.",
+    "What the page adds is order: the graded cells in full, the published record, the schemes and their standing as standards, the published steps, and what becomes of the old keys."
+  ],
+  "sections": {
+    "standing": [
+      "The graded columns of the Blockchains table describe what an account's key can sign with and what the consensus rule relies on. On a network whose nodes are run by different operators, a cell grades the rule the network sets and the software it ships, not the state of every operator.",
+      "Every cell this row carries is below in full, with the level it holds and the sources behind it. The table shows a short line where a cell runs long; nothing is shortened here."
+    ],
+    "published": [
+      "What follows is the record the tracker keeps for this chain, in the order the row records it: the releases, what the organisations behind the network have published, and the arguments about them. Each item carries its own sources.",
+      "Read it as a record of what was said and when. It is not a ranking of what matters, and an item near the end is not thereby the most important."
+    ],
+    "schemes": [
+      "A scheme a standards body has published is not thereby in use, and a scheme in use is not thereby standardised. The level the row grades answers the first question; this section answers the second.",
+      "Each scheme the row names is below, the post-quantum ones and what nodes and parties sign with today, each with its own standing, the sizes its sources publish, and the research published about its security."
+    ],
+    "path": [
+      "An upgrade path is the project's own ordered steps, as the project published them, and never this site's forecast.",
+      "Each step carries the level it would reach, the date the project gave it and the sources that describe it. A step the project left undated shows no date rather than a guess.",
+      "The block closes with what the plan says of keys that never move, which the next section takes up for the keys that do."
+    ],
+    "oldkeys": [
+      "A migration that offers a new key either says what becomes of the old one or declines to say. Where a project has not said, the tracker records that rather than inferring an answer from what the project did say.",
+      "The label below is unranked on purpose. It measures what stays exposed after migrating rather than progress towards post-quantum, and ranking it would make a reversible rotation look worse than a revocation."
+    ],
+    "elsewhere": [
+      "Canton Network appears on other pages of the tracker, each answering a narrower question than this one. A count beside a link is the count that page itself shows."
+    ]
+  }
+}
