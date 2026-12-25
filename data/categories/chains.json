@@ -2719,6 +2719,15 @@
           ]
         },
         {
+          "text": "Which validators may register changed twice in a week: [[std:eip-8483]] required compounding (0x02) credentials on 7 Dec 2026 and allowed 0x01 again on 14 Dec [[CH-0142]] [[CH-1201]]. The consensus layer is what applies the rule, and it gates registration on having an execution withdrawal address rather than a compounding one, and refuses a validator that has begun an exit; it accepted 0x01 before the draft did [[CH-1200]] [[CH-1201]]. The fee is unsettled in the other direction: All Core Devs Consensus #194 chose a zero registration fee on 22 Dec, and the draft still sets 0.0005 ETH and marks the value provisional [[CH-1112]] [[CH-0142]]",
+          "refs": [
+            "CH-0142",
+            "CH-1200",
+            "CH-1201",
+            "CH-1112"
+          ]
+        },
+        {
           "text": "pq-orbit (Ethlabs: Caspar Schwarz-Schilling, Francesco and Barnabé, 10 Dec 2026): validators sign with leanXMSS, about 2.2 KB against 96 bytes for BLS, without aggregation, so only a capped set of attesters votes each epoch: the largest validators every epoch, the others in rotation; every validator still proposes [[CH-0161]]. The published [[std:eip-8558]] (Draft, created 11 Dec 2026, by Francesco D'Amato and Terence) replaces that post's preliminary 8,000 to 16,000 with CORE_SIZE 6,144 and ORBIT_SIZE 2,048, and states that it removes the dependency on proof aggregation rather than waiting for it [[CH-1008]]. The seat counts are not settled: orb-devnet-0 did not run the EIP's figures but the pq-orbit consensus-specs branch, at 7,168 core and 1,024 sampled seats [[CH-1009]]",
           "refs": [
             "CH-0161",

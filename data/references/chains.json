@@ -5913,5 +5913,23 @@
     "url": "https://github.com/bitcoin/bips/blob/79c931ea252c/bip-0441.mediawiki",
     "kind": "official",
     "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1200",
+    "title": "consensus-specs, Heze beacon chain: `process_validator_pq_registration_request` gates a post-quantum key registration on `has_execution_withdrawal_credential`, which Electra defines as a 0x01 or 0x02 prefix, requires the request's source address to equal the last 20 bytes of the validator's withdrawal credentials, and records nothing if the validator's `exit_epoch` is not `FAR_FUTURE_EPOCH`, so a validator that has begun an exit can no longer register. EIP-8483 defers the credential check to this repository, which makes this, and not the EIP, the document that decides which validators may register. Pinned to commit 3a25c7c, the head of the default branch on 25 Dec 2026",
+    "publisher": "ethereum/consensus-specs (GitHub)",
+    "date": "2026-12-25",
+    "url": "https://github.com/ethereum/consensus-specs/blob/3a25c7cafbea4f9a574a1b4b5e97e5f6289ecd33/specs/heze/beacon-chain.md",
+    "kind": "code",
+    "accessed": "2026-12-25"
+  },
+  {
+    "id": "CH-1201",
+    "title": "Ethereum post-quantum updates, entry of 14 Dec 2026, \"The key registration draft adds validator fields\": \"The new EIP-8483 draft allows validators with 0x01 or 0x02 withdrawal credentials to register. It also adds a consolidation target and a custom sweep threshold for a later fork to use.\" The tracker's own verification log records on 13 Dec 2026 that \"The EIP draft is 0x02-only. The Heze spec also accepts 0x01\", so the consensus layer admitted 0x01 before the proposal did",
+    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "date": "2026-12-14",
+    "url": "https://pq.ethereum.org/updates/",
+    "kind": "official",
+    "accessed": "2026-12-25"
   }
 ]
