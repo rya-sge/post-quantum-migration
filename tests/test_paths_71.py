@@ -107,12 +107,14 @@ class PathDataTest(unittest.TestCase):
 
     def test_bitcoin_old_keys_name_p2pk(self):
         # plan #71 P3 (R6, S3): Bitcoin's keys that never move name the P2PK outputs left to a separate proposal.
-        self.assertIn("P2PK", self.rows["bitcoin"]["old_keys"]["text"])
+        # Read through `plain_join` since #D428: the cell is a prose field and Bitcoin's is split into blocks, so
+        # the phrase is in one of them rather than in a single string. What is asserted is unchanged.
+        self.assertIn("P2PK", sitedata.plain_join(self.rows["bitcoin"]["old_keys"]["text"]))
 
     def test_canton_old_keys_name_the_namespace_root_key(self):
         # plan #71 P3 (C25, S2): Canton's namespace root key cannot be rotated, from CH-0821.
         old_keys = self.rows["canton"]["old_keys"]
-        self.assertIn("namespace root key", old_keys["text"])
+        self.assertIn("namespace root key", sitedata.plain_join(old_keys["text"]))
         self.assertIn("CH-0821", old_keys["refs"])
 
     def test_ethereum_step_one_names_eip_8151(self):
@@ -143,10 +145,15 @@ class PathRenderTest(unittest.TestCase):
         cls.tmp.cleanup()
 
     def block(self, row_id: str) -> str:
-        """The row's `<li class="upgrade-path">` block, up to the end of its "Keys that never move" paragraph."""
+        """The row's `<li class="upgrade-path">` block, up to the end of its "Keys that never move" answer.
+
+        The answer is a prose field (#D428), so it closes either with its single paragraph or with the bulleted list
+        a split cell ends on. Taking the first of the two is what keeps this helper honest: ending only on `</p></li>`
+        would run a split row's block into the next row's."""
         start = self.page.index(f'<li class="upgrade-path" id="e-{row_id}-path">')
-        end = self.page.index("</p></li>", self.page.index("<p>Keys that never move:", start))
-        return self.page[start:end]
+        answer = self.page.index("<p>Keys that never move:", start)
+        ends = [self.page.find(closer, answer) for closer in ("</p></li>", "</ul></li>")]
+        return self.page[start:min(position for position in ends if position != -1)]
 
     def steps(self, row_id: str) -> list[str]:
         block = self.block(row_id)
@@ -233,6 +240,31 @@ class PathRenderTest(unittest.TestCase):
                     self.assertFalse(closing.startswith(OLD_KEYS_NOT_STATED), closing[:120])
         self.assertIn("P2PK", self.block("bitcoin").split("<p>Keys that never move: ", 1)[1])
         self.assertIn("namespace root key", self.block("canton").split("<p>Keys that never move: ", 1)[1])
+
+    def test_a_split_answer_is_a_lead_sentence_and_bullets(self):
+        """#D428: an `old_keys` carrying parallel ideas is a prose field, so it renders as D60 asks.
+
+        The label still opens the lead sentence, so a split row and a one-paragraph row begin identically; what
+        follows the lead is a `prose-list`, one item per idea. Before this the whole answer was one `<p>`, and
+        three of the ten cells sat within a word or two of the 80-word ceiling with no way to divide them."""
+        for row_id in ("ethereum", "bitcoin", "solana", "arc", "sui", "canton"):
+            with self.subTest(row=row_id):
+                blocks = self.rows[row_id]["old_keys"]["text"]
+                self.assertIsInstance(blocks, list, "this row's answer is split")
+                self.assertIsInstance(blocks[0], str, "the lead is a paragraph, so the label opens a sentence")
+                shown = self.block(row_id)
+                lead, _, bullets = shown.partition("</p>")
+                self.assertIn("<p>Keys that never move: ", lead)
+                self.assertIn('<ul class="prose-list">', bullets)
+                self.assertEqual(bullets.count("<li>"), sum(len(block) for block in blocks if isinstance(block, list)))
+
+    def test_an_unsplit_answer_is_still_one_paragraph(self):
+        # #D428 changes nothing for a row that needs no split: a string `text` renders as the single paragraph it
+        # always did, with no list after it. NEAR, Algorand and Flare answer "Not stated"; Meteor answers in prose.
+        for row_id in ("near", "algorand", "flare"):
+            with self.subTest(row=row_id):
+                self.assertIsInstance(self.rows[row_id]["old_keys"]["text"], str)
+                self.assertNotIn('<ul class="prose-list">', self.block(row_id))
 
 
 class PathCheckTest(unittest.TestCase):

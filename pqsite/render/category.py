@@ -712,11 +712,16 @@ def _upgrade_path(entry: dict, site: Site, ctx: PageContext) -> str:
         items.append(f'<li>{status_badge(step.get("level", ""))} <span class="when">{esc(_path_date(step.get("date", "")))}</span>: '
                      f'{text_with_refs(step, site, ctx)}{layer_name}</li>')
     old_keys = entry.get("old_keys") or {}
+    # `old_keys` is a prose field (#D428): a string stays the single paragraph it has always been, and a list becomes
+    # a lead sentence and bullets, which is what D60 asks of a paragraph carrying parallel items. The label still
+    # opens that first sentence, so the block reads and renders as it did for a row that needs no split.
+    closing = prose(old_keys.get("text", ""), site, ctx, refs=old_keys.get("refs", []),
+                    prefix="Keys that never move: ")
     # Also rendered by the dedicated chain pages, under the public name `upgrade_path_item` below (D381).
     return (f'<li class="upgrade-path" id="e-{esc(entry_id)}-path"><strong>Upgrade path</strong> '
             f'(as published by {esc(entry.get("name", entry_id))}{published}):'
             f'<ol>{"".join(items)}</ol>'
-            f'<p>Keys that never move: {text_with_refs(old_keys, site, ctx)}</p></li>')
+            f'{closing}</li>')
 
 
 upgrade_path_item = _upgrade_path  # read by render/chain_pages.py (D381)
