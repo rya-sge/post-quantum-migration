@@ -7,10 +7,10 @@ Everything above that - what earns an entry, the versioning rule, the change typ
 maintains the file; the page states in its own words what a reader needs.
 
 Only a small, fixed slice of Markdown is accepted, and anything else is an error naming the line: a release
-heading `## [v0.1.0] - 2026-12-22`, a change-type heading `### Added`, one-line paragraphs, and bullets one level
-deep. Links are refused in a release body, so no half-rendered `[text](url)` can reach a page. A ValueError here
-fails the build; `tests/test_changelog.py` parses the repository's own file, so the suite catches a malformed
-entry before a build ever runs.
+heading `## [v0.1.0] - 2026-12-22`, the `Commit: <hash>` line that may follow it (D408), a change-type heading
+`### Added`, one-line paragraphs, and bullets one level deep. Links are refused in a release body, so no
+half-rendered `[text](url)` can reach a page. A ValueError here fails the build; `tests/test_changelog.py` parses
+the repository's own file, so the suite catches a malformed entry before a build ever runs.
 """
 
 from __future__ import annotations
@@ -36,6 +36,17 @@ UNRELEASED_NOTE = (
 # `v` before the number, in the file and on the page (D379). The group keeps the bare semver, because that is what
 # the Versioning rules reason about and what the anchor has always been built from; the `v` is how it is shown.
 RELEASE_HEADING = re.compile(r"^## \[v(?P<version>\d+\.\d+\.\d+)\] - (?P<date>\d{4}-\d{2}-\d{2})$")
+# The commit a release shipped at, written between the release heading and its first change type (D408). Short
+# form, as the repository's own logs write it, and a hash is read as plain text: `git show <hash>` is the thing a
+# reader does with it, not a click (D410).
+#
+# An em-dash clause may follow the hash, and v0.1.0 is why it exists (D411): four of the five hashes are release
+# commits, and that one is the state its release records, because nothing cut it. Five identical lines would have
+# claimed otherwise, and a note in the file's preamble alone would never reach the page, which renders from
+# `## Unreleased` down.
+COMMIT_LINE = re.compile(r"^Commit: (?P<commit>[0-9a-f]{7,40})(?: \u2014 (?P<note>\S.*))?$")
+COMMIT_LABEL = "Commit:"
+COMMIT_DASH = "&mdash;"
 TYPE_HEADING = re.compile(r"^### (?P<heading>[A-Z][A-Za-z ]*)$")
 BULLET = re.compile(r"^(?P<indent> *)- (?P<text>\S.*)$")
 BULLET_INDENT = 2  # a sub-bullet is indented by exactly this much, and nothing is nested deeper
@@ -73,6 +84,8 @@ class Release:
         self.date = date
         self.anchor = anchor
         self.title = title
+        self.commit = ""  # the commit it shipped at, empty where none is written (D408, D409)
+        self.commit_note = ""  # the clause after the hash, where that commit is not a release commit (D411)
         self.sections: list[tuple[str, list]] = []  # (change type, its blocks)
 
 
@@ -108,10 +121,38 @@ def read_releases(path: Path | None = None) -> list[Release]:
             continue
         if not line.strip():
             continue
+        commit_line = COMMIT_LINE.match(line)
+        if commit_line:
+            _set_commit(releases[-1], commit_line.group("commit"), commit_line.group("note"), where)
+            continue
         if not releases[-1].sections:
+            if line.startswith(COMMIT_LABEL):
+                raise ChangelogError(
+                    f"{where}: a commit reads '{COMMIT_LABEL} <hash>' or '{COMMIT_LABEL} <hash> \u2014 <note>', "
+                    f"with 7 to 40 lower-case hex digits and an em dash before any note: {line!r}"
+                )
             raise ChangelogError(f"{where}: text before any '### <change type>' heading: {line!r}")
         _read_body_line(line, blocks, where)
     return releases
+
+
+def _set_commit(release: Release, commit: str, note: str | None, where: str) -> None:
+    """The commit a release shipped at: one line, under a numbered release, above its first change type (D408).
+
+    The unreleased section is refused one because its commit does not exist yet, and a head that moved with every
+    landing would be wrong within the hour (D409). The note, where there is one, says why that hash is not the
+    commit that cut the release (D411); it is read as a release body line is, so it carries no link.
+    """
+    if not release.version:
+        raise ChangelogError(f"{where}: the '{UNRELEASED_HEADING}' section carries no commit, because it has none yet")
+    if release.sections:
+        raise ChangelogError(
+            f"{where}: a commit is written between the release heading and its first '### <change type>' heading"
+        )
+    if release.commit:
+        raise ChangelogError(f"{where}: v{release.version} already carries the commit {release.commit}")
+    release.commit = commit
+    release.commit_note = _inline(note, where) if note else ""
 
 
 def _read_body_line(line: str, blocks: list, where: str) -> None:
@@ -187,7 +228,7 @@ themselves mean.</p>"""
 
 
 def _release(release: Release) -> str:
-    """One release: its number and date as a heading, then one `<h3>` per change type."""
+    """One release: its number and date as a heading, the commit it shipped at, then one `<h3>` per change type."""
     if release.date:
         heading = f"{esc(release.title)} &mdash; {time_tag(release.date)}"
         note = ""
@@ -197,7 +238,19 @@ def _release(release: Release) -> str:
     sections = "\n".join(
         f"<h3>{esc(change_type)}</h3>\n{_blocks(blocks)}" for change_type, blocks in release.sections
     )
-    return f'<h2 id="{esc(release.anchor)}">{heading}</h2>\n{note}{sections}'
+    return f'<h2 id="{esc(release.anchor)}">{heading}</h2>\n{note}{_commit(release)}{sections}'
+
+
+def _commit(release: Release) -> str:
+    """The release's commit, as the file writes it: the label, the hash as code, and no link (D410).
+
+    A release whose hash is not the commit that cut it says so here, in the clause the file wrote after the hash
+    (D411), because this line is the only place a reader of the page meets either one.
+    """
+    if not release.commit:
+        return ""
+    note = f" {COMMIT_DASH} {release.commit_note}" if release.commit_note else ""
+    return f'<p class="release-commit">{COMMIT_LABEL} <code>{esc(release.commit)}</code>{note}</p>\n'
 
 
 def _blocks(blocks: list) -> str:
