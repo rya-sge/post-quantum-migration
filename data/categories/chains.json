@@ -2620,7 +2620,7 @@
           ]
         },
         {
-          "text": "Hegotá: validators register hash-based leanXMSS keys alongside their {{bls}} keys ([[std:eip-8483]], scheduled for Hegotá on 10 Dec); registering activates nothing on its own [[CH-0851]] [[CH-0142]] [[CH-0141]]. The request comes from the validator's withdrawal address, and only validators with compounding (0x02) credentials can register, so a stake whose withdrawal address is an {{ecdsa}} account still depends on that key [[CH-0142]].",
+          "text": "Hegotá: validators register hash-based leanXMSS keys alongside their {{bls}} keys ([[std:eip-8483]], scheduled for Hegotá on 10 Dec); registering activates nothing on its own [[CH-0851]] [[CH-0142]] [[CH-0141]]. The request comes from the execution address in the validator's withdrawal credentials, so validators with 0x01 or compounding 0x02 credentials can register and the consensus layer ignores requests for 0x00 (BLS) validators. Both prefixes carry an execution address, so a stake whose withdrawal address is an {{ecdsa}} account still depends on that key [[CH-0142]].",
           "layer": "consensus",
           "level": "planned",
           "date": "2027-Q1",
@@ -2829,7 +2829,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-25",
       "legacy_keys": {
         "label": "Revoked",
         "text": "[[std:eip-7851]], a draft that All Core Devs Execution #251 scheduled into Hegotá, lets a delegated account write an ECDSA-disabled delegation after which “the original ECDSA key can no longer authorize transactions”, and states as its invariant that once that authority is disabled “it can never be restored” [[CH-1048]] [[CH-1031]]. It reaches only an account that has already delegated to wallet code under [[std:eip-7702]]; for accounts whose keys never move, the Foundation calls freezing a community governance question with no choice made [[CH-0852]]",

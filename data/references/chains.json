@@ -1252,12 +1252,12 @@
   },
   {
     "id": "CH-0142",
-    "title": "EIP-8483: Post-Quantum Material Registration (Draft, last changed 2026-12-10)",
-    "publisher": "Ethereum (Potuz, Traglia, Hagopian)",
+    "title": "EIP-8483: Post-Quantum Material Registration (Draft, created 2026-11-02): the page carries no revision date of its own, and the repository's latest change to it is 2026-12-18. \"Validators with 0x01 or 0x02 (compounding) withdrawal credentials can register. The consensus layer ignores requests for validators with 0x00 (BLS) credentials.\" A 7 Dec 2026 revision had required compounding credentials and a 14 Dec 2026 revision allowed 0x01 again, which is why a citation pinned before that date reads as current",
+    "publisher": "Ethereum Improvement Proposals (Potuz, Justin Traglia, Ignacio Hagopian, Toni Wahrstätter)",
     "date": "2026-11-02",
     "url": "https://eips.ethereum.org/EIPS/eip-8483",
     "kind": "official",
-    "accessed": "2026-12-11"
+    "accessed": "2026-12-25"
   },
   {
     "id": "CH-0143",
