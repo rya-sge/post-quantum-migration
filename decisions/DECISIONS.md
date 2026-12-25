@@ -1637,7 +1637,7 @@ such reads correctly, so the convention existed and one cell missed it.
 
 **What it also fixed:** the level. On the cited record the cell could only be
 `live`, whose legend reads "no real use found yet" — a claim about our own
-searching. With the read cited, [D62](#d62--production-needs-a-named-user-or-a-checkable-key-2026-12-11)'s checkable post-quantum key on mainnet is met.
+searching. With the read cited, [D62](#d62--in-production-versus-live-announced-2026-12-12)'s checkable post-quantum key on mainnet is met.
 See [D288](#d288--bittensors-consensus-layer-moves-to-production-2026-12-21).
 
 **Alternatives considered:** treating a decision entry as the citation, refused
@@ -4202,7 +4202,7 @@ and LayerZero's V1 interfaces.
 - **Decision:** RGB is a fifth row on the Bitcoin layers page: user funds `none` with the day it was searched, peg `na`.
 - The page's test no longer requires every row to have a row on the Blockchains page. It requires that a chains link, where a row has one, resolves both ways, and asserts that the four chain-backed rows still carry theirs.
 - **Why `none` for user funds:** RGB's own consensus names no signature scheme and adds no further quantum-vulnerable cryptography of its own — its two security assumptions are a collision-resistant hash function and a secure seal protocol. What moves state is the ordinary Bitcoin signature over the sealed output, because a transition is valid only once a witness closes the seals its inputs name, and on Bitcoin that witness is the spending transaction. So the row neither inherits Bitcoin's answer nor differs from it: **RGB has no answer of its own to inherit**, which is the finding rather than a gap in the research.
-- **Why `na` for the peg:** there is no peg. Assets bind to outputs their owner already holds — no federation, no signer set, no BTC held for the layer. Lightning reaches `na` by a different route (see [D117](#d117--bitcoin-layers-become-their-own-category-2026-12-13)).
+- **Why `na` for the peg:** there is no peg. Assets bind to outputs their owner already holds — no federation, no signer set, no BTC held for the layer. Lightning reaches `na` by a different route (see [D117](#d117--a-bitcoin-layers-page-2026-12-13)).
 - **Why the test changed:** RGB cannot have a Blockchains row. It has no accounts and no consensus of its own, because state lives with the counterparties and Bitcoin carries only a commitment, and accounts and consensus are what that page records. **The old invariant held because the first four rows happened all to be chains, not because being a chain was ever required of a Bitcoin layer.** A layer is defined by what it settles on, not by having a chain.
 - **On the hash function:** it is fixed by the consensus version rather than configured per contract. The standard names it in prose among the things a contract's codex fixes, but the formal codex carries a field order and no hash or seal field, and the appendix that would specify commitments is an empty heading. Changing it is therefore a consensus change, and the roadmap states no consensus-breaking version is planned. **An earlier draft called it a codex parameter; that was wrong and the citation was corrected with it.**
 - **Alternatives considered:** `not-covered` for user funds, refused because the protocol does make a statement about its cryptography, just not the one a signature column expects; grading from the implementation's tagged SHA-256, kept to a row detail citing the code rather than asserted as the standard's claim; dropping the chains-link test, refused because it still catches a broken link on the four rows that have one.
@@ -4211,7 +4211,7 @@ and LayerZero's V1 interfaces.
 ### D261 — CDN and edge becomes a category, with a country column and a customer-action column (2026-12-19)
 
 - **Decision:** a new CDN and edge (transport) category, with four layers in the order a request travels them — visitor to edge, inside the network, edge to origin, post-quantum authentication. It uses the site's nine levels, not a legend of its own.
-- Two columns beside the layers hold facts about the company rather than a status: **Customer action** (default, opt-in or not available) and **Country (headquarters)**. Neither carries a status badge, so neither can be read as a level (see [D92](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-12)).
+- Two columns beside the layers hold facts about the company rather than a status: **Customer action** (default, opt-in or not available) and **Country (headquarters)**. Neither carries a status badge, so neither can be read as a level (see [D92](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)).
 - The category sits in a sixth navigation section, Transport and edge, of which it is the only member.
 - A provider with nothing published earns a row with a dated absence; a provider whose own domain no longer resolves does not.
 - **Why:** many exchanges, custody vendors and wallets serve their sites and APIs through a CDN, and their post-quantum TLS comes from that provider by default rather than from their own migration work. The page makes that visible, and its scope statement makes it un-misreadable: a status here protects connections against harvest-now-decrypt-later and never changes a custody, wallet or exchange status.
