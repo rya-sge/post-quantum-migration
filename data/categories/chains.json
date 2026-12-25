@@ -2662,9 +2662,10 @@
         }
       ],
       "old_keys": {
-        "text": "Validators that have not registered a post-quantum key are exited at the switch and can withdraw only after a long delay; those still on 0x00 withdrawal credentials have no withdrawal address, so their funds stay locked in the protocol, in draft [[std:eip-8530]] [[CH-0138]]. For accounts whose ECDSA keys never move, the EF calls it a community governance question, with two natural options, doing nothing or freezing vulnerable coins, and no choice made [[CH-0852]].",
+        "text": "Unregistered validators are exited at the switch and withdraw only after a long delay; those on 0x00 credentials have no withdrawal address, so their funds lock, in draft [[std:eip-8530]] [[CH-0138]]. The Izar draft freezes credentials at the upgrade, so a 0x00 validator must switch before it, on a date still open [[CH-1202]]. For accounts whose {{ecdsa}} keys never move, the EF calls it a governance question: do nothing, or freeze vulnerable coins, neither chosen [[CH-0852]].",
         "refs": [
           "CH-0138",
+          "CH-1202",
           "CH-0852"
         ]
       },

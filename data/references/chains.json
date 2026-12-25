@@ -5931,5 +5931,14 @@
     "url": "https://pq.ethereum.org/updates/",
     "kind": "official",
     "accessed": "2026-12-25"
+  },
+  {
+    "id": "CH-1202",
+    "title": "consensus-specs, Izar fork, `upgrade_validators_to_izar`: \"A validator with BLS withdrawal credentials cannot hold a PQ registration and receives no execution address at the upgrade. Since withdrawal credentials can no longer be changed after the upgrade, its balance remains locked. To avoid this, the validator must switch to execution withdrawal credentials with a nonzero execution address before the upgrade.\" This puts a deadline on a lock that EIP-8530 states without one. Izar is a development specification and its activation date is open; the file was last changed on 24 Dec 2026 and is pinned here to commit 3a25c7c, the head of the default branch on 25 Dec 2026",
+    "publisher": "ethereum/consensus-specs (GitHub)",
+    "date": "2026-12-24",
+    "url": "https://github.com/ethereum/consensus-specs/blob/3a25c7cafbea4f9a574a1b4b5e97e5f6289ecd33/specs/izar/fork.md",
+    "kind": "code",
+    "accessed": "2026-12-25"
   }
 ]
