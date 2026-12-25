@@ -147,8 +147,8 @@
  {
   "id": "ethereum-validator-key-registration",
   "title": "Ethereum: validator post-quantum key registration (EIP-8483) and the switch at the fork (EIP-8530)",
-  "width": 355,
-  "height": 850,
+  "width": 524,
+  "height": 839,
   "caption": "Why the registration goes through the withdrawal address and not through BLS, and what the fork does to validators that registered and to those that did not. Both EIPs are drafts [[CH-0142]] [[CH-0138]].",
   "description": [
    "Before the fork, a validator's withdrawal address sends the registration contract of [[std:eip-8483]] its BLS public key, 80 bytes of post-quantum material (a 40-byte leanXMSS public key and 40 bytes intended for VRF data), a proof of possession (a leanXMSS signature) and a fee [[CH-0142]].",
@@ -173,11 +173,13 @@
   "title": "Ethereum: leanXMSS signatures aggregated by STARK proofs (EIP-8530)",
   "width": 256,
   "height": 793,
-  "caption": "What replaces BLS aggregation in [[std:eip-8530]] (draft): each validator signs with a hash-based one-time leaf, aggregators prove the signatures with a STARK, and the block carries one proof [[CH-0138]].",
+  "caption": "What would replace BLS aggregation in [[std:eip-8530]] (draft): each validator signs with a hash-based one-time leaf, aggregators prove the signatures with a STARK, and the block carries one proof [[CH-0138]]. This is the design PQ Orbit was chosen over on 22 December 2026, so read it as the aggregated alternative and not as the plan [[CH-1112]].",
   "description": [
    "After [[std:eip-8530]], the attesters of a committee each sign their attestation with leanXMSS, at the one-time leaf fixed by the attestation's target epoch. An aggregation committee of four validators per attestation committee publishes the aggregate with a STARK proof of the signatures behind it [[CH-0138]].",
    "The proposer merges the aggregates' proofs, or reuses one, into a single proof, so the block carries its attestations and one STARK proof and no aggregate signature. Sync committees are removed, because their signatures in every block would cost too much [[CH-0138]].",
-   "Signing two messages at the same leaf lets anyone forge at that leaf, so running one key on several machines, or restoring it without its slashing-protection history, is more dangerous than with BLS [[CH-0138]]."
+   "Signing two messages at the same leaf lets anyone forge at that leaf, so running one key on several machines, or restoring it without its slashing-protection history, is more dangerous than with BLS [[CH-0138]].",
+   "What the diagram does not show is that Ethereum has since taken the other road. Ethlabs' pq-orbit proposal is now [[std:eip-8558]] (Draft, created 11 December 2026), which drops proof aggregation altogether and caps an epoch's attesters at 6,144 core seats plus 2,048 sampled ones [[CH-1008]] [[CH-0161]].",
+   "On 22 December 2026 All Core Devs Consensus #194 made PQ Orbit the lead change for Izar, over the aggregated design drawn here, and left its final parameters and the Izar activation date open [[CH-1112]]. The figure stays because the aggregated design is what that choice was made against, and both remain drafts."
   ],
   "placements": [
    {
@@ -217,8 +219,8 @@
  {
   "id": "solana-pq-key-registry",
   "title": "Solana: the PQ Key Registry (same address)",
-  "width": 312,
-  "height": 658,
+  "width": 303,
+  "height": 689,
   "caption": "Derive post-quantum keys, register a commitment now, and switch only if Ed25519 is broken; the address does not change [[CH-0017]].",
   "description": [
    "Today a Solana wallet signs with its Ed25519 key. First, the wallet derives post-quantum keys from the seed phrase it already has, possibly for several schemes such as Falcon-512, ML-DSA-44 and SLH-DSA-128s; an attack on Ed25519's curve does not reveal them [[CH-0016]] [[CH-0017]].",

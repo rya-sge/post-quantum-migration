@@ -1,36 +1,28 @@
 @startuml solana-pq-key-registry
 ' Solana's PQ Key Registry, restated from Anza, "Solana's post-quantum path in the AI era"
 ' (3 Dec 2026; CH-017, section "The PQ Key Registry") and Solana, "Solana is going post-quantum" (CH-016).
-' Note: inside an activity label a semicolon ends the step, so the labels use commas.
+' Rectangles, not activity steps: an activity step takes a fill from the role palette but keeps
+' one grey border for every box, so the role would be carried by colour alone. PlantUML applies
+' no border colour to an activity step, which is why the shape changed and the wording did not.
+' A label line that opens ** without closing it becomes a Creole bullet, so each bold phrase
+' opens and closes on one line.
 !include _style.iuml
-skinparam ActivityFontSize 14
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 30
 
-:**Today**: the wallet signs
-with its Ed25519 key;<<#FBE3D3>>
-:**1. Derive** post-quantum keys
-from the seed phrase the wallet
-already has, possibly for several
-schemes (e.g. Falcon-512,
-ML-DSA-44, SLH-DSA-128s).
-An attack on Ed25519's curve
-does not reveal them;<<#D8F1E9>>
-:**2. Register** in a new native
-program a 32-byte Merkle root
-committing to those keys, signed
-with the current Ed25519 key.
-Refundable deposit about 0.0014 SOL,
-replaceable or removable;<<#D8F1E9>>
-:**Only if Ed25519 is broken**:
-the chain stops accepting it
-(worst case after a coordinated
-halt), and validators look up
-the registered keys. Otherwise
-no switch is needed: the
-registry was a safeguard and
-the planned transition goes
-ahead;
-:**3. Switch**: the wallet signs
-with a registered post-quantum
-key. **Same address**, funds
-stay where they are;<<#D8F1E9>>
+rectangle "**Today**: the wallet signs\nwith its Ed25519 key" as today <<risk>>
+
+rectangle "**1. Derive** post-quantum keys\nfrom the seed phrase the wallet\nalready has, possibly for several\nschemes (e.g. Falcon-512,\nML-DSA-44, SLH-DSA-128s).\nAn attack on Ed25519's curve\ndoes not reveal them" as derive <<pq>>
+
+rectangle "**2. Register** in a new native\nprogram a 32-byte Merkle root\ncommitting to those keys, signed\nwith the current Ed25519 key.\nRefundable deposit about 0.0014 SOL,\nreplaceable or removable" as register <<pq>>
+
+rectangle "**Only if Ed25519 is broken**:\nthe chain stops accepting it\n(worst case after a coordinated\nhalt), and validators look up\nthe registered keys. Otherwise\nno switch is needed: the\nregistry was a safeguard and\nthe planned transition goes\nahead" as broken <<neutral>>
+
+rectangle "**3. Switch**: the wallet signs\nwith a registered post-quantum\nkey. **Same address**, funds\nstay where they are" as switch <<pq>>
+
+today -down-> derive
+derive -down-> register
+register -down-> broken
+broken -down-> switch
 @enduml
