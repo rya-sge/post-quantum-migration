@@ -2634,7 +2634,16 @@
       },
       "path": [
         {
-          "text": "Hegotá: frame transactions ([[std:eip-8141]]) let an account sign with the hash-based leanSPHINCS; the EF favours Hegotá on mainnet in Q1 2027, and its final scope is decided at All Core Devs on 17 Dec [[CH-0851]] [[CH-0054]] [[CH-0141]]. An existing address keeps its {{ecdsa}} key: the EF says frames alone do not make an account quantum-safe, and leaves retiring the key to a later upgrade (step 5) [[CH-0852]] [[CH-0851]]. The 11 Dec draft lets an account turn off ECDSA transactions, but signatures that contracts check with ecRecover, such as token permits, stay valid unless [[std:eip-8151|title]] (draft) is also adopted [[std:eip-8141]].",
+          "text": "Glamsterdam, named Gloas on the consensus layer, is the fork before Hegotá and carries no post-quantum change of its own; it is on this path as the date the post-quantum work waits behind, not as a step of it. The mainnet configuration schedules it at epoch 505,600, which the file's own comment dates 26 January 2027, while Heze and Izar, the forks that carry the post-quantum work, are still unscheduled [[CH-1203]].",
+          "layer": "other",
+          "level": "not-covered",
+          "date": "2027-01",
+          "refs": [
+            "CH-1203"
+          ]
+        },
+        {
+          "text": "Hegotá: frame transactions ([[std:eip-8141]]) let an account sign with the hash-based leanSPHINCS; the EF favours Hegotá on mainnet in Q1 2027, and its final scope is decided at All Core Devs on 17 Dec [[CH-0851]] [[CH-0054]] [[CH-0141]]. An existing address keeps its {{ecdsa}} key: the EF says frames alone do not make an account quantum-safe, and leaves retiring the key to a later upgrade (step 6) [[CH-0852]] [[CH-0851]]. The 11 Dec draft lets an account turn off ECDSA transactions, but signatures that contracts check with ecRecover, such as token permits, stay valid unless [[std:eip-8151|title]] (draft) is also adopted [[std:eip-8141]].",
           "layer": "accounts",
           "level": "planned",
           "date": "2027-Q1",
