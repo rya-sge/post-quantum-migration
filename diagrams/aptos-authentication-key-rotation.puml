@@ -1,0 +1,32 @@
+@startuml aptos-authentication-key-rotation
+' How an Aptos account adopts a post-quantum scheme in place. Restated from Aptos's account
+' documentation (CH-0299), AIP-137 (CH-0023, CH-0298), Aptos's own statements about the
+' mainnet switch (CH-1036), the feature-flag reads (CH-1032, CH-1033, CH-1178), governance
+' proposal 208 (CH-1035) and the account model (CH-0200).
+' Rectangles, not activity steps, so each box carries the role palette's border as well as its
+' fill: colour alone never says which box is which (colour-blind-safe-figures, rule 3).
+' A label line that opens ** without closing it becomes a Creole bullet, so each bold phrase
+' opens and closes on one line.
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 30
+
+rectangle "**Aptos keeps two things apart**: the\naddress, derived from the account's\nfirst authentication key and fixed\nafterwards, and the authentication key,\nwhich says what may sign for the\naccount today" as model <<neutral>>
+
+rectangle "**Today**: the authentication key is an\nEd25519, secp256k1 or P-256 key. The\naddress is a hash of the public key, so\nthe key is exposed at the first signed\ntransaction" as today <<risk>>
+
+rectangle "**Rotate in place** by calling\n0x1::account::rotate_authentication_key_call,\nthe private entry function AIP-137 names\nfor the purpose. The address and the\nassets stay" as rotate <<pq>>
+
+rectangle "**What the account can rotate to**:\nSLH-DSA-SHA2-128s, switched on for\nmainnet by governance proposal 208 on\n21 Dec 2026 (feature flag 107), at 7,856\nbytes a signature. ML-DSA-44 (flag 133)\nreads enabled on devnet only, and no AIP\nproposes it" as schemes <<pq>>
+
+rectangle "**The old key** loses authority, and can\nget it back. A rotation replaces the\nauthentication key outright, so the key\nit replaces can no longer authorise a\ntransaction, but the same call can\nrotate back to a classical key. Nothing\nis forced and no deadline is published" as oldkey <<neutral>>
+
+rectangle "**A MultiKey account** is only as\npost-quantum as its threshold. SLH-DSA\ncan authenticate a SingleKey account on\nits own, or sit in a K-of-N MultiKey\naccount beside classical keys, which\nresists a quantum attacker only if its\nthreshold cannot be met without the\nSLH-DSA signature" as multikey <<risk>>
+
+model -down-> today
+today -down-> rotate
+rotate -down-> schemes
+schemes -[hidden]down-> oldkey
+oldkey -[hidden]down-> multikey
+@enduml

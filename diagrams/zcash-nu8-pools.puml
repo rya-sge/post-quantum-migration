@@ -1,0 +1,34 @@
+@startuml zcash-nu8-pools
+' Which part of Zcash the post-quantum work reaches after NU8. Restated from ZIP 280 and the
+' NU8 activation (CH-0163, CH-0165, CH-0906, CH-0914), ZIP 274 (CH-0164, CH-1064), the
+' Ironwood pool and ZIP 2005 (CH-0050, CH-0052), the community measurement of 19 Dec 2026
+' (CH-1063) and what signs today (CH-0202, CH-0203).
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 30
+
+rectangle "**Transparent addresses** today sign\nwith ECDSA on secp256k1" as t <<risk>>
+
+rectangle "**Post-quantum transparent addresses**,\nadded by NU8 at Mainnet height\n3,685,000, which the chain passed on\n17 Dec 2026. They are secured by the\nhash-based Bonsai scheme and have\ntheir own key and address derivation,\nso funds move to a new address" as pq <<pq>>
+
+t -down-> pq : "NU8"
+
+rectangle "**In use, by a community scan**: 325\nversion 7 transactions on Mainnet since\nactivation, 121 of them spending\npost-quantum inputs and 288 creating\npost-quantum outputs, read on 19 Dec\n2026 by a forum member and not by the\nElectric Coin Company or the Zcash\nFoundation" as use <<neutral>>
+pq -down-> use
+
+rectangle "**Sapling** takes no new value after\nNU8, though ZEC already in it can\nstill be moved out. It keeps its\nRedJubjub spend authorization\nsignatures" as sapling <<risk>>
+
+rectangle "**Orchard** keeps its RedPallas spend\nauthorization signatures. Only\ntransparent addresses are covered:\nNU8 prepares a post-quantum shielded\npool rather than delivering one" as orchard <<risk>>
+
+use -[hidden]down-> sapling
+sapling -[hidden]right-> orchard
+
+rectangle "**Ironwood** (NU6.3, block 3,428,143,\n28 Jul 2026) holds quantum-recoverable\nnotes: if discrete-log cryptography\nfails, funds in it can be recovered\ninto a future post-quantum protocol.\nA safety net, not post-quantum\nsecurity, and older Sprout, Sapling\nand Orchard funds have to move into it\nto benefit" as iron <<neutral>>
+
+sapling -down-> iron
+orchard -down-> iron
+
+rectangle "**The scheme is still draft**: ZIP 273\nand ZIP 274 are both drafts, and ZIP\n274 says an external audit of the\nscheme is in progress and that\ndeployment depends on its outcome" as draft <<risk>>
+iron -[hidden]down-> draft
+@enduml

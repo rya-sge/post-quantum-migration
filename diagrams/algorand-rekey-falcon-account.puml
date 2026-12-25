@@ -1,0 +1,28 @@
+@startuml algorand-rekey-falcon-account
+' Algorand's rekey path to a Falcon-1024 account, and what undoes it. Restated from Algorand's
+' developer documentation on post-quantum accounts (CH-1040), its rekeying documentation
+' (CH-1041), Pera Wallet's Quantum Accounts (SW-0009, CH-0874) and the chain's row.
+' Rectangles, not activity steps, so each box carries the role palette's border as well as its
+' fill: colour alone never says which box is which (colour-blind-safe-figures, rule 3).
+' A label line that opens ** without closing it becomes a Creole bullet, so each bold phrase
+' opens and closes on one line.
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 30
+
+rectangle "**Today**: the account signs with its\nEd25519 key, and the address encodes\nthat public key, so the key is exposed\nfrom the moment the account exists" as today <<risk>>
+
+rectangle "**Rekey** the account to a Falcon-1024\nQuantum Account, which Algorand's docs\nname as the migration path. The\naddress, the assets and the history\nstay, and from that point on only the\nFalcon key can authorize its\ntransactions" as rekey <<pq>>
+
+rectangle "**The switch is not permanent**.\nRekeying back to the account's own\naddress removes the authorized address,\nand a close-out on any transaction from\na rekeyed account reverts signing\nauthority to the original Ed25519 key" as revert <<neutral>>
+
+rectangle "**A multisig account** loses its signer\nset. It can be rekeyed to a\npost-quantum address, which protects\nthe funds, but the signer set no longer\napplies and a single Falcon key then\ncontrols the account" as multisig <<risk>>
+
+rectangle "**Algorand's own caution**: it calls\nmigration a forward-looking capability\nrather than a step to take today,\nbecause every later transaction must be\nFalcon-signed, and wallets, dApps and\ntooling may not support it or may assume\nthe 1,000 µAlgo minimum fee rather than\nthe 3,000 µAlgo a Falcon signature costs" as caution <<neutral>>
+
+today -down-> rekey
+rekey -down-> revert
+revert -[hidden]down-> multisig
+multisig -[hidden]down-> caution
+@enduml

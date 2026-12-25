@@ -29,7 +29,7 @@ def load_site():
 class DiagramFilesTest(unittest.TestCase):
     def test_every_svg_is_self_contained(self):
         svgs = sorted(SVG_DIR.glob("*.svg"))
-        self.assertEqual(len(svgs), 14)
+        self.assertEqual(len(svgs), 21)
         for path in svgs:
             with self.subTest(svg=path.name):
                 content = path.read_text(encoding="utf-8")
@@ -80,8 +80,8 @@ class DiagramPagesTest(unittest.TestCase):
         for render_group in (algorithms.render, category.render, chain_pages.render, learn.render):
             cls.pages.update(render_group(cls.site))
 
-    def test_twelve_diagrams(self):
-        self.assertEqual(len(self.site.diagrams), 12)
+    def test_nineteen_diagrams(self):
+        self.assertEqual(len(self.site.diagrams), 19)
 
     def test_every_diagram_is_on_its_pages_with_caption_and_description(self):
         for diagram_id, diagram in self.site.diagrams.items():

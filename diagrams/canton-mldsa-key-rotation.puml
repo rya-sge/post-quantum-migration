@@ -1,0 +1,31 @@
+@startuml canton-mldsa-key-rotation
+' What moves to ML-DSA-65 on Canton and what does not. Restated from Digital Asset's release
+' notes (CH-0821), the Canton Foundation's activation plan (CH-0820), Canton Network's
+' statement that the MainNet date was reached (CH-1054), its post-quantum page (CH-1055) and
+' Digital Asset's forum position (CH-0046).
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 30
+
+rectangle "**ML-DSA-65 on MainNet**: generally\navailable since Canton 3.7.7 (8 Dec\n2026), and the Global Synchronizer\nreached its MainNet date on 19 Dec\n2026. New synchronizers add it to\ntheir supported schemes by default,\nso nodes must support it" as live <<pq>>
+
+rectangle "**Node and party signing keys move**,\nby rotation. Setting ML-DSA-65 as a\nnode's default changes only the keys\nit generates afterwards, so Digital\nAsset says to set it before the node\nis initialized" as rot <<pq>>
+
+rectangle "**Signing itself stays opt-in**:\nML-DSA-65 is not the default signing\nscheme, and a party opts in by moving\nits assets to a compatible wallet" as optin <<neutral>>
+
+rectangle "**The namespace root key** does not\nmove. It is the key that authorises\nkey changes, and it cannot be rotated\nto ML-DSA-65" as root <<risk>>
+
+rectangle "**Transaction-view encryption** does\nnot move either, and stays classical,\nwhich matters for harvest now, decrypt\nlater, given Canton's privacy model" as enc <<risk>>
+
+rectangle "**Where the private key can live**: AWS\nand GCP KMS hold ML-DSA-65 keys for a\nnode whose crypto provider is the KMS,\nits root namespace key excepted.\nA node using an encrypted private key\nstore cannot hold them at all, because\nthe KMS encrypts at most 4,096 bytes\nand the keys are larger" as store <<risk>>
+
+rectangle "**Planned**: switching existing wallets\nand validators in Q1 2027, then\nML-DSA-87 and SLH-DSA-SHA2-128s for\nsigning, X-Wing and ML-KEM-1024 for\nencryption, and AES-256, with full\nMainNet algorithm support by July 2027" as plan <<neutral>>
+
+live -down-> rot
+rot -down-> optin
+optin -[hidden]down-> root
+root -[hidden]down-> enc
+enc -[hidden]down-> store
+store -[hidden]down-> plan
+@enduml

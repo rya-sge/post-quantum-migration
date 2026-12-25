@@ -1,0 +1,26 @@
+@startuml abelian-spend-authorisation
+' What authorises an Abelian spend today, and what its Blanc Fork would add. Restated from
+' Abelian's own description of its ring signature (CH-0129, CH-0295), the amount encryption
+' (CH-0296), the PQRingCT and PQRingCTX repositories (CH-0292, CH-0293, CH-0294, CH-0297),
+' the node's genesis date (CH-0128) and Abelian's roadmap page (CH-0901).
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 30
+
+rectangle "**Post-quantum since genesis**, 17 Apr\n2022: no Abelian account has ever had\na classical key. Today's node requires\nboth PQRingCT and PQRingCTX, which was\ncreated from PQRingCT v0.11.11 in Nov\n2023" as gen <<pq>>
+
+rectangle "**A spend from a full-privacy address**\nis authorised by a lattice-based\nlinkable ring signature. It is\nAbelian's own scheme, not a NIST\nstandard" as ring <<pq>>
+
+rectangle "**A coin at a pseudonym address** is\nspent with a plain lattice signature,\nand the spend shows which coin it is,\nits public key and its amount" as pseud <<pq>>
+
+gen -down-> ring
+gen -down-> pseud
+
+rectangle "**Amounts** are encrypted with Kyber768\n(round 3) through the liboqs library,\nnot with the standard ML-KEM" as amt <<neutral>>
+ring -down-> amt
+pseud -down-> amt
+
+rectangle "**On the roadmap, not shipped**: the\nBlanc Fork, which Abelian's own site\nplaces under the year label 2027\n(TBC). A wallet would choose among\nAbelian's lattice suite, Falcon or\nSPHINCS+, or be protected by two at\nonce. The page gives no activation\nheight and names no release" as blanc <<neutral>>
+amt -[hidden]down-> blanc
+@enduml

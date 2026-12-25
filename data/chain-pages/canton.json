@@ -4,12 +4,16 @@
   "lead": [
     "This page gathers everything the tracker holds about Canton Network's post-quantum work in one place. The Blockchains table keeps the summary; the depth is here.",
     "Nothing on this page is written on this page. Every level, date, size, count and quoted proposal below is rendered from Canton's row on the Blockchains page and from the pages that row links, so a correction to the row corrects this page in the same build.",
-    "What the page adds is order: the graded cells in full, the published record, the schemes and their standing as standards, the published steps, and what becomes of the old keys."
+    "What the page adds is order: the graded cells in full, the design in one picture, the published record, the schemes and their standing as standards, the published steps, and what becomes of the old keys."
   ],
   "sections": {
     "standing": [
       "The graded columns of the Blockchains table describe what an account's key can sign with and what the consensus rule relies on. On a network whose nodes are run by different operators, a cell grades the rule the network sets and the software it ships, not the state of every operator.",
       "Every cell this row carries is below in full, with the level it holds and the sources behind it. The table shows a short line where a cell runs long; nothing is shortened here."
+    ],
+    "design": [
+      "The diagram below sorts Canton's cryptography into the keys that rotate to the post-quantum scheme and the parts that stay where they are.",
+      "Under it a text description says the same thing in words, for a reader who cannot see the image or who would rather read it."
     ],
     "published": [
       "What follows is the record the tracker keeps for this chain, in the order the row records it: the releases, what the organisations behind the network have published, and the arguments about them. Each item carries its own sources.",

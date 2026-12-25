@@ -1,0 +1,23 @@
+@startuml qrl-two-networks
+' QRL's two networks and the signature scheme of each. Restated from QRL's own description of
+' the chain (CH-0009), Project Zond and QRL 2.0 (CH-0010), the mainnet node's signature check
+' (CH-0173) and the QRL block explorer (CH-0878).
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 30
+
+rectangle "**QRL 1.0, mainnet since June 2018**:\nproof-of-work, and every transaction\nsigned with XMSS. The mainnet node\nchecks every transaction's XMSS\nsignature and rejects an invalid one" as one <<pq>>
+
+rectangle "**No classical key, ever**: QRL has\nnever had a classical account key, so\nthere is nothing to migrate and no old\nkey left exposed" as noclassical <<pq>>
+one -down-> noclassical
+
+rectangle "**XMSS is stateful**: a key must never\nreuse its one-time indices, which is\nan operational constraint for anyone\nholding keys. The QRL explorer shows\nan account's tree height and the\nsignatures it has left" as state <<risk>>
+noclassical -down-> state
+
+rectangle "**QRL 2.0, Project Zond**:\nproof-of-stake and EVM-compatible,\nsigning with ML-DSA-87 for\ntransactions and for validators, which\nis stateless. Testnet V2 has run since\nQ1 2026" as two <<pq>>
+state -down-> two : "the answer QRL 2.0 gives"
+
+rectangle "**Mainnet comes after the audits**:\nQRL 2.0 reaches it only once the\nexternal audits complete, and QRL\npublishes no date for that" as mainnet <<neutral>>
+two -down-> mainnet
+@enduml

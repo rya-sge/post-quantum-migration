@@ -4,7 +4,7 @@
   "lead": [
     "This page gathers everything the tracker holds about Nervos CKB's post-quantum work in one place. The Blockchains table keeps the summary; the depth is here.",
     "Nothing on this page is written on this page. Every level, date, size, count and quoted document below is rendered from the Nervos row on the Blockchains page and from the pages that row links, so a correction to the row corrects this page in the same build.",
-    "What the page adds is order: the graded cells in full, whether a holder can use the scheme today, the published record, the schemes and their standing as standards, what becomes of the classical keys, the documents the row names, and where else the tracker names this chain."
+    "What the page adds is order: the graded cells in full, whether a holder can use the scheme today, the design in one picture, the published record, the schemes and their standing as standards, what becomes of the classical keys, the documents the row names, and where else the tracker names this chain."
   ],
   "sections": {
     "standing": [
@@ -14,6 +14,10 @@
     "ready": [
       "A level says how far the protocol has come. Whether a holder can use it is a different question, and the checklist below asks it of the things a holder needs: a wallet, an explorer that names the scheme, a way to move existing funds, and somewhere to custody or trade the coin.",
       "Each answer carries its own sources, or the day the search was made and what was read where nothing was found. A criterion left unsettled says so, and says where it is worth looking again."
+    ],
+    "design": [
+      "On CKB a signature scheme arrives as a script rather than as a consensus rule, and the diagram below follows that script from its deployment to the addresses that use it, and to the keys that control it.",
+      "Under it a text description says the same thing in words, for a reader who cannot see the image or who would rather read it."
     ],
     "published": [
       "What follows is the record the tracker keeps for this chain, in the order the row records it: how a new scheme reaches a chain of this shape, what the deployment consists of, who can change it, and what the audits cover and leave out. Each item carries its own sources.",

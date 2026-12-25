@@ -42,6 +42,8 @@ Each entry says who decided:
   - [D381 — A chain with more material than a row can hold gets a page of its own, and one page shape serves every such chain (2026-12-24)](#d381--a-chain-with-more-material-than-a-row-can-hold-gets-a-page-of-its-own-and-one-page-shape-serves-every-such-chain-2026-12-24)
   - [D390 — The four migrating chains' pages carry no diagram for now (2026-12-25)](#d390--the-four-migrating-chains-pages-carry-no-diagram-for-now-2026-12-25)
   - [D392 — Abelian, QRL, Zcash and Nervos get their pages, and the row decides each one's sections (2026-12-25)](#d392--abelian-qrl-zcash-and-nervos-get-their-pages-and-the-row-decides-each-ones-sections-2026-12-25)
+  - [D404 — Every chain page draws a diagram, and each one is that chain's own (2026-12-25)](#d404--every-chain-page-draws-a-diagram-and-each-one-is-that-chains-own-2026-12-25)
+  - [D405 — Ethereum's page takes the registration diagram, not the aggregation one (2026-12-25)](#d405--ethereums-page-takes-the-registration-diagram-not-the-aggregation-one-2026-12-25)
 - [Levels and criteria](#levels-and-criteria)
   - [D334 — Blockchains gets a TLS transport column, written only where a chain has published something (2026-12-23)](#d334--blockchains-gets-a-tls-transport-column-written-only-where-a-chain-has-published-something-2026-12-23)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
@@ -352,12 +354,14 @@ Each entry says who decided:
   - [D378 — A row's name opens its details, and the project's website is cited there (2026-12-24)](#d378--a-rows-name-opens-its-details-and-the-projects-website-is-cited-there-2026-12-24)
   - [D383 — A dedicated chain page lives under chains/, and the row's details are how a reader reaches it (2026-12-24)](#d383--a-dedicated-chain-page-lives-under-chains-and-the-rows-details-are-how-a-reader-reaches-it-2026-12-24)
   - [D391 — The "Ready for users" checklist is drawn on a chain's own page as well, and the badge is not (2026-12-25)](#d391--the-ready-for-users-checklist-is-drawn-on-a-chains-own-page-as-well-and-the-badge-is-not-2026-12-25)
+  - [D406 — A chain diagram's boxes carry the role palette's border, not its fill alone (2026-12-25)](#d406--a-chain-diagrams-boxes-carry-the-role-palettes-border-not-its-fill-alone-2026-12-25)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
   - [D2 — One small local script (2026-12-10)](#d2--one-small-local-script-2026-12-10)
   - [D40 — No new request from new pages (2026-12-11)](#d40--no-new-request-from-new-pages-2026-12-11)
 - [Build, tests and publishing](#build-tests-and-publishing)
+  - [D407 — The diagram source folder holds .puml only (2026-12-25)](#d407--the-diagram-source-folder-holds-puml-only-2026-12-25)
   - [D308 — What the quantum chart admits: error-corrected, or distance 4 (2026-12-22)](#d308--what-the-quantum-chart-admits-error-corrected-or-distance-4-2026-12-22)
   - [D309 — A decision reference says which log it means (2026-12-22)](#d309--a-decision-reference-says-which-log-it-means-2026-12-22)
   - [D97 — A Python standard-library generator, docs/ committed (2026-12-09)](#d97--a-python-standard-library-generator-docs-committed-2026-12-09)
@@ -708,7 +712,7 @@ So Bitcoin, whose accounts are `planned`, has no "Ready for users" section, and 
 
 **All four draw "What becomes of the classical keys", the two native chains included.** A chain that never had a classical account key answers the question by not having one, and its row records that answer under the unranked label "No classical key". The section is drawn from `legacy_keys.text`, which all four carry.
 
-**No diagram, for the reason [D390](#d390--the-four-migrating-chains-pages-carry-no-diagram-for-now-2026-12-25) gives for the other four.** Nothing is placed at these pages' `intro` slot, so the design section is absent and appears by itself if a diagram is ever drawn.
+**No diagram, for the reason [D390](#d390--the-four-migrating-chains-pages-carry-no-diagram-for-now-2026-12-25) gives for the other four.** Nothing is placed at these pages' `intro` slot, so the design section is absent and appears by itself if a diagram is ever drawn. This paragraph is superseded by [D404](#d404--every-chain-page-draws-a-diagram-and-each-one-is-that-chains-own-2026-12-25): all four now draw one.
 
 **Alternatives considered:**
 
@@ -717,6 +721,50 @@ So Bitcoin, whose accounts are `planned`, has no "Ready for users" section, and 
 - one lead reused across the four pages, rejected because a lead that fits every chain tells a reader nothing about the one they opened.
 
 **Decided by:** the seat that wrote the four pages, as a default for the maintainer to accept or refuse. The choice of the four chains is the maintainer's, in D381.
+
+**Status:** its no-diagram paragraph is superseded by [D404](#d404--every-chain-page-draws-a-diagram-and-each-one-is-that-chains-own-2026-12-25).
+
+### D404 — Every chain page draws a diagram, and each one is that chain's own (2026-12-25)
+
+**Decision:** all nine dedicated chain pages now draw "The design, in one diagram". Seven diagrams were written for the seven chains that had none, and Ethereum's page takes a diagram that already existed. Each page's prose file gains the `design` lead the section requires, and the third paragraph of each lead names the section in its list.
+
+**Why: a diagram that is true of one chain is the thing a deep page can carry and a table cannot.** [D390](#d390--the-four-migrating-chains-pages-carry-no-diagram-for-now-2026-12-25) left the section off because four diagrams were a piece of work with their own sourcing, and that work is what this change is. Each diagram restates only what the chain's row or the references it cites already say, so a diagram is as correctable as the row behind it.
+
+**What each one draws, in one line.** Algorand: the rekey to a Falcon-1024 account, and the rekey-back and close-out that return authority to the Ed25519 key. Aptos: the authentication key rotating while the address does not. Canton: which keys move to ML-DSA-65 and which parts do not. Zcash: which pool NU8's post-quantum addresses reach. Nervos: the opt-in SPHINCS+ lock script and the classical multisig that can replace or freeze it. Abelian: what authorises a spend at each address type, beside the Blanc Fork's roadmap entry. QRL: the XMSS mainnet and the ML-DSA-87 testnet side by side.
+
+**A title claims no more than the diagram draws**, the rule the Bitcoin diagram was renamed under. "Nervos: an opt-in SPHINCS+ lock script, behind a classical 3-of-5 gate" names the two things in the picture; it does not say Nervos is migrating.
+
+**The counts in `tests/test_diagrams.py` move with the data**, from twelve diagrams to nineteen and from fourteen SVG files to twenty-one. Nothing else in the tests changed.
+
+**Alternatives considered:**
+
+- drawing nothing for QRL, whose row is the thinnest of the seven, rejected because the row holds two networks with different consensus and different signature schemes, and a reader who sees `production` on accounts and `not applicable` on consensus is owed the picture that explains both;
+- putting the chains' upgrade paths in the diagrams, rejected because a page may not state a path its row does not hold ([D382](#d382--a-dedicated-chain-page-derives-every-figure-and-may-state-none-2026-12-24)), and five of the eight rows hold none;
+- one diagram per chain family (native, migrating), rejected for the reason D390 gave for a generic one.
+
+**Decided by:** a seat, as a default for the maintainer to accept or refuse. The maintainer asked for more diagrams on the chain pages, naming Ethereum and asking for the same across the others.
+
+**Status:** supersedes the no-diagram paragraph of [D390](#d390--the-four-migrating-chains-pages-carry-no-diagram-for-now-2026-12-25) and of [D392](#d392--abelian-qrl-zcash-and-nervos-get-their-pages-and-the-row-decides-each-ones-sections-2026-12-25).
+
+### D405 — Ethereum's page takes the registration diagram, not the aggregation one (2026-12-25)
+
+**Decision:** of the two Ethereum diagrams the site already had, `ethereum-validator-key-registration` is placed at `chains/ethereum.html`. `ethereum-xmss-stark-aggregation` stays where it was, on the Blockchains page beside the row, and is placed nowhere else.
+
+**Why: one of the two draws a design the project has since demoted.** The aggregation diagram draws EIP-8530's leanXMSS-with-STARK-proofs aggregation, and on 22 December 2026 All Core Devs Consensus #194 made PQ Orbit (EIP-8558), which removes the dependency on proof aggregation, the lead change for Izar. Drawing the demoted design under the heading "The design, in one diagram" would say the opposite of what the row says four sections below it.
+
+**The registration diagram also fits the page better.** It covers a step scheduled for Hegotá and the switch at the fork, including what becomes of a validator that did not register, which is the same question the page's "What becomes of the classical keys" section answers for accounts.
+
+**A chain page has one diagram slot, so there is no second place to put the other one.** `_design` reads the `intro` slot alone, so placing both would stack them in one section rather than give each its own.
+
+**A finding this raised, not settled here:** the aggregation diagram's own caption and description do not mention PQ Orbit, so on the Blockchains page it depends on the row's text beside it for that context. Whether to revise it is a question about an existing figure, and is left to the maintainer.
+
+**Alternatives considered:**
+
+- placing both, rejected above;
+- placing the aggregation diagram alone, rejected because it draws one mechanism of a superseded design;
+- drawing a new Ethereum diagram of the migration as a whole, rejected for now because the row's two layers are carried by different proposals on different schedules, and one picture of both would either leave out the registration detail or repeat it.
+
+**Decided by:** a seat, as a default for the maintainer to accept or refuse.
 
 ## Levels and criteria
 
@@ -5836,6 +5884,25 @@ that instruction.
 
 **Decided by:** a seat, as a consequence of D381, as a default for the maintainer to accept or refuse.
 
+### D406 — A chain diagram's boxes carry the role palette's border, not its fill alone (2026-12-25)
+
+**Decision:** the seven chain diagrams added in [D404](#d404--every-chain-page-draws-a-diagram-and-each-one-is-that-chains-own-2026-12-25) are built from the `pq`, `risk` and `neutral` rectangle stereotypes of `diagrams/_style.iuml`, so every box carries a border colour **and** a border style: bluish green thick, vermillion solid, dark grey dashed. None uses PlantUML's activity steps, whose boxes take a fill from the palette but keep one grey border for all of them.
+
+**Why: the pale fills are indistinguishable for a red-green reader, measured.** Between the three fills the CIE76 delta E falls to 3.3 — post-quantum against neutral, under deuteranopia — and to 7.9 between the risk fill and the post-quantum one under protanopia; below about 10 two colours look the same. Between the three border colours the worst pair is 21.8. The border is what a colour-blind reader can read, so the border has to carry the category.
+
+**Two diagrams were redrawn for this.** Algorand's and Aptos's were first written as activity steps, following the Solana diagram already on the site, and were converted to rectangles once the check was run. Each box's lead phrase still names its own meaning in words, which is the second cue the rule asks for on top of the border.
+
+**Checked on the rendered figures, not only on the hex codes.** All seven were simulated (Machado, Oliveira and Fernandes 2009) and the four views of each — normal, deuteranopia, protanopia and greyscale — were looked at. In every simulated view the thick, solid and dashed borders stay apart, and the bold lead phrase of each box says in words what its colour says.
+
+**Not done here:** `solana-pq-key-registry` and `harvest-vs-forgery`, the two older activity-step diagrams, keep one grey border for every box and rely on their labels alone. Redrawing them is a change to figures this work did not touch, so it is left to the maintainer.
+
+**Alternatives considered:**
+
+- keeping the activity style for consistency with the two older diagrams, rejected because a reader who learns the border language on one page should not lose it on the next, and the accessible style is the one worth spreading;
+- darkening the fills so they separate, rejected because black text on them would fall below the contrast the site's figures hold — at least 17:1 on each of the three today — and the palette's own rule is to keep fills pale and let the border do the work.
+
+**Decided by:** a seat, as a default for the maintainer to accept or refuse.
+
 ## Privacy and security of the site
 
 ### D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)
@@ -5870,6 +5937,16 @@ that instruction.
 
 ## Build, tests and publishing
 
+
+### D407 — The diagram source folder holds `.puml` only (2026-12-25)
+
+**Decision:** `diagrams/bitcoin-pq-output-proposals.svg` is removed. `diagrams/` holds the PlantUML sources and `_style.iuml`; the rendered SVGs live in `static/diagrams/`, which the build copies into the site.
+
+**Why: it was a second copy of a file nothing read.** It was byte-identical to `static/diagrams/bitcoin-pq-output-proposals.svg`, which is the one the pages load. `build.py` copies `static/` and never `diagrams/`, and `tests/test_diagrams.py` checks the source folder for each diagram's `.puml` and never for an SVG, so the file was served to nobody and checked by nothing — and would have gone stale the first time the diagram was redrawn.
+
+**How it got there, and how not to repeat it.** `plantuml -tsvg <id>.puml` writes beside its source unless `-o` names another folder. The README's own recipe already says to render, add the font fallback and copy to `static/diagrams/`; rendering to a scratch folder with `-o` leaves nothing behind.
+
+**Decided by:** a seat, as a default for the maintainer to accept or refuse. The file was moved to the Trash, not deleted.
 
 ### D308 — What the quantum chart admits: error-corrected, or distance 4 (2026-12-22)
 

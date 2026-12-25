@@ -1,0 +1,31 @@
+@startuml nervos-sphincs-lock-script
+' Nervos CKB's opt-in SPHINCS+ lock script and the classical multisig that controls it.
+' Restated from Nervos's own documentation (CH-0919), the lock script repository (CH-0920,
+' CH-0958), the multisig that locks the deployed code cell (CH-0921), Quantum Purse
+' (CH-0922) and the default lock script (CH-0923).
+' Note: a label line that opens ** without closing it becomes a Creole bullet, so each
+' bold phrase opens and closes on one line.
+!include _style.iuml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 30
+
+rectangle "**Lock scripts, not consensus rules**:\nCKB puts cryptography in a script, so\na new scheme is deployed as a script\nand adopted address by address. The\ndocs give the path as deploy, adopt,\nmigrate, and the network does not fork" as model <<neutral>>
+
+rectangle "**The SPHINCS+ lock script**, which\nNervos's docs give as live on CKB\nmainnet, deployed on 13 January 2026.\nIt supports all 12 FIPS 205 parameter\nsets, with public keys of 32 to 64\nbytes and signatures of 7,856 to\n49,856 bytes" as script <<pq>>
+
+rectangle "**A classical 3-of-5 multisig**, on\nsecp256k1 keys, locks the deployed\ncode cell. Its five named community\nmembers can therefore replace or\nfreeze the script every one of its\nusers depends on" as gate <<risk>>
+
+rectangle "**A large signature** sits in the\nwitness, not in the lock, and inputs\nsharing one lock script are verified\ntogether, so moving 100 cells can need\nno more signature data than moving one" as witness <<pq>>
+
+rectangle "**A user adopts it address by address**:\ncreate an address referencing the\nscript's code hash, and transfer assets\nto it. Old addresses keep working.\nQuantum Purse, the community wallet\nNervos's docs name, creates them" as adopt <<pq>>
+
+rectangle "**The default lock script stays**:\nSECP256K1/blake160, in the genesis\nblock. Its address commits to a\n20-byte hash of the public key, which\nshields the real public key till the\nfirst spend" as fallback <<risk>>
+
+model -down-> script
+gate -[#D55E00]up-> script : "can replace or freeze"
+script -down-> witness
+witness -down-> adopt
+adopt -[hidden]down-> gate
+gate -[hidden]down-> fallback
+@enduml
