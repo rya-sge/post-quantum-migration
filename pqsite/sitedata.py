@@ -7,6 +7,7 @@ The data contract is the plan's §3.6 (pq-roadmap-site#D17).
 from __future__ import annotations
 
 import calendar
+import html
 import json
 import re
 from dataclasses import dataclass, field
@@ -470,6 +471,21 @@ def asks_for_title(marker: str) -> bool:
 DIAGRAM_DIR = Path(__file__).resolve().parents[1] / "static" / "diagrams"
 DIAGRAM_SLOTS = ("summary", "intro", "marker")  # plus "entry:<entry id>" on a category page
 SVG_SIZE = re.compile(r'<svg\b[^>]*\bviewBox="0 0 (\d+) (\d+)"')
+# A figure states every fact twice: once in the drawing and once in the text description beside it. Until D424
+# nothing compared the two, because the drawing is an image -- `--check` read the data and not the picture, and a
+# search of `data/` for a wrong figure found nothing, since the number was rendered into the SVG.
+SVG_TEXT_NODE = re.compile(r"<text\b[^>]*>(.*?)</text>", re.DOTALL)
+# A magnitude a drawing states: a number standing as its own word. Every number welded into an identifier is
+# excluded by construction, with no list to maintain -- ML-DSA-44, secp256k1, 0x02, v0.11.11, P-256, 3-of-5,
+# SHA2-256, X25519 and NU6.3 all have a letter, a dot or a hyphen against the digits.
+DRAWN_NUMBER = re.compile(r"(?<![A-Za-z0-9.\-#x])(\d[\d,]*(?:\.\d+)?)(?![A-Za-z0-9.\-])")
+# The same read in prose, and read permissively: a number inside a hyphenated adjective counts, so a description
+# saying "a 40-byte public key" satisfies a drawing saying "40 B".
+STATED_NUMBER = re.compile(r"(?<![A-Za-z0-9.])(\d[\d,]*(?:\.\d+)?)")
+# Under this, a number is a small cardinal that prose writes as a word -- "four validators", "two years later".
+# Pinning those would be nearly free and so nearly meaningless: see D424 on why the number-word mapping was
+# rejected after 2 of its 5 pins turned out to be coincidence.
+SMALLEST_DRAWN_MAGNITUDE = 13
 STANDARD_ID = re.compile(
     r"^(fips-\d+(-\d+)?|sp-800-\d+[a-z0-9]*|ir-\d+|rfc-\d+|draft-[a-z0-9-]+|eip-\d+|erc-\d+|bip-\d+"
     r"|simd-\d{4}|cip-\d+|cps-\d{4}|tip-\d+|nep-\d+|cap-\d{4}|aip-\d+"
@@ -2617,6 +2633,48 @@ def svg_size(path: Path) -> tuple[int, int] | None:
     return (int(match.group(1)), int(match.group(2))) if match else None
 
 
+def svg_text_nodes(path: Path) -> list[str]:
+    """Everything a drawing says, one entry per `<text>` element, in document order."""
+    source = path.read_text(encoding="utf-8", errors="replace")
+    return [html.unescape(node) for node in SVG_TEXT_NODE.findall(source)]
+
+
+def _number_split_across_nodes(nodes: list[str]) -> tuple[str, str] | None:
+    """A number broken across two adjacent text nodes, which would leave the figure check reading two fragments
+    instead of the number and so silently blind. PlantUML emits one `<text>` per line of a label and has never
+    split one here, so this fails loudly rather than letting the check quietly stop working (D424)."""
+    for first, second in zip(nodes, nodes[1:]):
+        if first and second and first[-1].isdigit() and second[0].isdigit():
+            return first[-12:], second[:12]
+    return None
+
+
+def _drawn_magnitudes(nodes: list[str]) -> dict[str, str]:
+    """The magnitudes a drawing states: {the number, separators stripped: the phrase it sits in}.
+
+    Stripping a thousands separator changes no fact, and nothing else is normalised. In particular **a unit is
+    never normalised**: a rule that maps "B" to "bytes" is the same rule that can map bytes to bits, and so could
+    normalise two different facts into agreement. The check therefore compares how many, and never of what -- a
+    drawing reading "80 bits" against a description reading "80 bytes" passes it (D424)."""
+    text = " ".join(nodes)
+    found: dict[str, str] = {}
+    for match in DRAWN_NUMBER.finditer(text):
+        token = match.group(1).replace(",", "")
+        if float(token) < SMALLEST_DRAWN_MAGNITUDE:
+            continue
+        phrase = " ".join(text[max(0, match.start() - 30):match.end() + 20].split())
+        found.setdefault(token, phrase)
+    return found
+
+
+def _stated_numbers(prose: str, standards: dict[str, dict]) -> set[str]:
+    """Every number a figure's caption and description state, with `[[std:…]]` resolved to the document's own name
+    so a drawing naming "FIPS 203" is satisfied by a description citing `[[std:fips-203]]`."""
+    shown = STD_MARKER.sub(lambda match: f" {standards.get(match.group(1), {}).get('name') or match.group(1)} ", prose)
+    shown = ANY_MARKER.sub(" ", shown)
+    return {match.group(1).replace(",", "") for match in STATED_NUMBER.finditer(shown)}
+
+
 def _check_diagrams(site: Site) -> list[Problem]:
     """Each diagram: a title, a caption and a prose description, an SVG whose size matches the data (and its
     portrait variant, if any), and at least one placement on a page that exists; a lesson's `[[fig:id]]`
@@ -2630,6 +2688,7 @@ def _check_diagrams(site: Site) -> list[Problem]:
                 problems.append(error(where, f"{key} missing"))
         if not is_prose(diagram.get("description")):
             problems.append(error(where, "description missing or not prose (paragraphs and bulleted lists)"))
+        stated = _stated_numbers(plain_join([diagram.get("caption") or "", diagram.get("description") or ""]), site.standards)
         variants = [("", diagram)] + ([("-portrait", diagram["portrait"])] if isinstance(diagram.get("portrait"), dict) else [])
         for suffix, size in variants:
             path = DIAGRAM_DIR / f"{diagram_id}{suffix}.svg"
@@ -2638,6 +2697,17 @@ def _check_diagrams(site: Site) -> list[Problem]:
                 continue
             if svg_size(path) != (size.get("width"), size.get("height")):
                 problems.append(error(where, f"{path.name} is {svg_size(path)}, the data says {size.get('width')} x {size.get('height')}"))
+            # Every magnitude the drawing states, its description states too. A portrait variant is read as well:
+            # it is a third place the same fact is written (D424).
+            nodes = svg_text_nodes(path)
+            split = _number_split_across_nodes(nodes)
+            if split:
+                problems.append(error(where, f"{path.name}: a number is split across two text nodes "
+                                             f"({split[0]!r} then {split[1]!r}), so the figure check cannot read it"))
+            for number, phrase in sorted(_drawn_magnitudes(nodes).items(), key=lambda item: float(item[0])):
+                if number not in stated:
+                    problems.append(error(where, f"{path.name} draws {number}, which its caption and description do "
+                                                 f'not state: "{phrase}"'))
         placements = diagram.get("placements") or []
         if not placements:
             problems.append(error(where, "no placement: the diagram is on no page"))

@@ -24,8 +24,8 @@
   "height": 930,
   "caption": "Each leaf is a one-time key, the signer must remember which leaves are used, and the root of the tree is the public key [[AL-0010]] [[AL-0013]].",
   "description": [
-   "XMSS and LMS put many one-time signing keys at the leaves of a Merkle tree whose root is the public key. Each one-time key may sign only one message: using one twice makes forging a signature on a new message feasible [[AL-0010]] [[AL-0013]].",
-   "So the private key keeps the index of the next unused key and updates it with every signature, and LMS requires that index to be incremented before the signature is released [[AL-0013]].",
+   "XMSS and LMS put many one-time signing keys at the leaves of a Merkle tree whose root is the public key. Each one-time key may sign only one message: using one twice makes forging a signature on a new message feasible ([[std:rfc-8391]] §1.1, [[std:rfc-8554]] §1.1) [[AL-0010]] [[AL-0013]].",
+   "So the private key keeps the index of the next unused key and updates it with every signature, and LMS requires that index to be incremented before the signature is released ([[std:rfc-8554]] §2) [[AL-0013]].",
    "A signature is the leaf index (idx in XMSS, q in LMS), the one-time signature and the authentication path, the sibling nodes that let the verifier recompute the root and compare it with the public key. XMSS adds a randomizer r, LMS type codes [[AL-0010]] [[AL-0013]].",
    "In the example, key 0 is used and its leaf node is in the authentication path, key 1 signs now, and the node above keys 2 and 3 completes the path.",
    "NIST [[std:sp-800-208]] specifies profiles of XMSS, LMS and their multi-tree variants, approves some of their parameter sets, and requires key and signature generation in hardware cryptographic modules that do not allow secret keying material to be exported, even in encrypted form [[AL-0011]]."
@@ -85,8 +85,8 @@
   "height": 625,
   "caption": "How TLS 1.3's X25519MLKEM768 group combines an ML-KEM-768 exchange and an X25519 exchange into one 64-byte shared secret [[AL-0038]].",
   "description": [
-   "The client creates an ML-KEM-768 key pair and an ephemeral X25519 share. In one key share it sends the ML-KEM-768 encapsulation key (1,184 bytes) followed by the X25519 share (32 bytes) [[AL-0038]].",
-   "The server checks the encapsulation key: [[std:fips-203]] §7.2 defines the check, and [[std:rfc-10024]] §4.2 requires it, with an abort (illegal_parameter) on failure [[AL-0001]] [[AL-0038]]. It encapsulates to the key, computes the X25519 secret, and replies with the ML-KEM ciphertext (1,088 bytes) followed by its own X25519 share (32 bytes).",
+   "The client creates an ML-KEM-768 key pair and an ephemeral X25519 share. In one key share it sends the ML-KEM-768 encapsulation key (1,184 bytes) followed by the X25519 share (32 bytes), 1,216 bytes in all [[AL-0038]].",
+   "The server checks the encapsulation key: [[std:fips-203]] §7.2 defines the check, and [[std:rfc-10024]] §4.2 requires it, with an abort (illegal_parameter) on failure [[AL-0001]] [[AL-0038]]. It encapsulates to the key, computes the X25519 secret, and replies with the ML-KEM ciphertext (1,088 bytes) followed by its own X25519 share (32 bytes), 1,120 bytes in all.",
    "The client decapsulates and computes the X25519 secret too. Both sides concatenate the ML-KEM secret and the X25519 secret into a 64-byte shared secret, which feeds TLS 1.3's HKDF-based key derivation [[AL-0038]]."
   ],
   "placements": [
@@ -365,7 +365,7 @@
   "height": 541,
   "caption": "Two address types, each with its own lattice-based signature, and amounts encrypted with Kyber768 through liboqs; the Blanc Fork's choice of Falcon or SPHINCS+ sits on the roadmap under the year label 2027 (TBC) [[CH-0295]] [[CH-0296]] [[CH-0901]].",
   "description": [
-   "Abelian has signed with its own lattice-based signatures since its genesis block of 17 April 2022, so it has never had a classical account key [[CH-0128]] [[CH-0295]]. Today's node requires both PQRingCT and PQRingCTX, which says it was created from PQRingCT v0.11.11 [[CH-0292]] [[CH-0293]] [[CH-0294]] [[CH-0297]].",
+   "Abelian has signed with its own lattice-based signatures since its genesis block of 17 April 2022, so it has never had a classical account key [[CH-0128]] [[CH-0295]]. Today's node requires both PQRingCT and PQRingCTX, which says it was created from PQRingCT v0.11.11 in Nov 2023 [[CH-0292]] [[CH-0293]] [[CH-0294]] [[CH-0297]].",
    "A spend from a full-privacy address is authorised by a lattice-based linkable ring signature. It is Abelian's own scheme, not a NIST standard [[CH-0129]] [[CH-0295]].",
    "Not every spend is a ring spend: a coin at a pseudonym address is spent with a plain lattice signature, and the spend shows which coin it is, its public key and its amount [[CH-0295]].",
    "Amounts are encrypted with Kyber768 (round 3) through the liboqs library, not with the standard ML-KEM [[CH-0296]].",
