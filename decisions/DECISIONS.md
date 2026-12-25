@@ -364,6 +364,22 @@ Each entry says who decided:
   - [D391 — The "Ready for users" checklist is drawn on a chain's own page as well, and the badge is not (2026-12-25)](#d391--the-ready-for-users-checklist-is-drawn-on-a-chains-own-page-as-well-and-the-badge-is-not-2026-12-25)
   - [D406 — A chain diagram's boxes carry the role palette's border, not its fill alone (2026-12-25)](#d406--a-chain-diagrams-boxes-carry-the-role-palettes-border-not-its-fill-alone-2026-12-25)
   - [D416 — The last two figures that carried their role in the fill are redrawn, and one named figure never had the defect (2026-12-25)](#d416--the-last-two-figures-that-carried-their-role-in-the-fill-are-redrawn-and-one-named-figure-never-had-the-defect-2026-12-25)
+  - [D394 — The home page's stacked chart becomes a wall of one square per entry (2026-12-25)](#d394--the-home-pages-stacked-chart-becomes-a-wall-of-one-square-per-entry-2026-12-25)
+  - [D395 — The "No plan" band splits into two home totals (2026-12-25)](#d395--the-no-plan-band-splits-into-two-home-totals-2026-12-25)
+  - [D396 — Refused: the search field leaves the header for the home page (2026-12-25)](#d396--refused-the-search-field-leaves-the-header-for-the-home-page-2026-12-25)
+  - [D397 — A category page puts its rows before its figures (2026-12-25)](#d397--a-category-page-puts-its-rows-before-its-figures-2026-12-25)
+  - [D398 — A category page shows its rows as a list beside one row's details (2026-12-25)](#d398--a-category-page-shows-its-rows-as-a-list-beside-one-rows-details-2026-12-25)
+  - [D399 — Refused: a page's sources fold behind a click (2026-12-25)](#d399--refused-a-pages-sources-fold-behind-a-click-2026-12-25)
+  - [D400 — Archivo, served by the site, on headings only (2026-12-25)](#d400--archivo-served-by-the-site-on-headings-only-2026-12-25)
+  - [D401 — The squares' palette, and the edge on a pale fill (2026-12-25)](#d401--the-squares-palette-and-the-edge-on-a-pale-fill-2026-12-25)
+  - [D402 — The status wall is one tab stop per line (2026-12-25)](#d402--the-status-wall-is-one-tab-stop-per-line-2026-12-25)
+  - [D403 — Refused: a "Show only" button per level per layer on every category page (2026-12-25)](#d403--refused-a-show-only-button-per-level-per-layer-on-every-category-page-2026-12-25)
+  - [D412 — The home counts table names its rowgroups instead of heading them (2026-12-25)](#d412--the-home-counts-table-names-its-rowgroups-instead-of-heading-them-2026-12-25)
+  - [D413 — The switch says how many columns the full table adds (2026-12-25)](#d413--the-switch-says-how-many-columns-the-full-table-adds-2026-12-25)
+  - [D414 — The filter hint says a match can sit in a folded column (2026-12-25)](#d414--the-filter-hint-says-a-match-can-sit-in-a-folded-column-2026-12-25)
+  - [D415 — The chosen view lives in the address and nowhere else (2026-12-25)](#d415--the-chosen-view-lives-in-the-address-and-nowhere-else-2026-12-25)
+  - [D423 — Refused: the home <h1> asks the question instead of naming the site (2026-12-25)](#d423--refused-the-home-h1-asks-the-question-instead-of-naming-the-site-2026-12-25)
+  - [D432 — Every extra column is marked folded where it is built (2026-12-25)](#d432--every-extra-column-is-marked-folded-where-it-is-built-2026-12-25)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -5510,6 +5526,7 @@ decided by the maintainer.
 - **The key stays in the open:** on a page that draws bars, the build also fails when the swatches sit inside a closed `<details>`, a popover or an element marked hidden. A key a reader must open first is in the markup and not on the page, which is the one shape that satisfies a check and still leaves the textures naming nothing. What a stylesheet hides is not claimed: a check on the built HTML cannot see it.
 - **A texture counts as a key only beside its level's word:** a swatch standing alone names nothing, so the build counts it only when the level's word is in the element that holds it. This is what tells the key from a control that wears the same texture, such as a filter chip. It is a local test, not a search of the page, because a word anywhere on a page says nothing about a texture elsewhere on it.
 - **Decided by:** the gap was reported by the maintainer on 17 December; the placement is plan #74's D-74-3, an assistant default, awaiting the maintainer's confirmation. The two rules above were asked for by the orchestrator of plan #74, against a legend rework that may fold the block away or turn the repeated level counts into filter chips.
+- **Status: the scope narrows in v0.5.0, and the rule does not.** [D394](#d394--the-home-pages-stacked-chart-becomes-a-wall-of-one-square-per-entry-2026-12-25) removes the home page's chart, so the pages that draw a textured bar stop including it. Every rule and build check above stands unchanged for the pages that still draw one. Not yet applied to the site.
 
 ### D211 — The home page carries the legend (2026-12-17)
 
@@ -5517,6 +5534,7 @@ decided by the maintainer.
 - **Why:** of the 20 pages that draw a level, the home page was the only one with no legend at all, and its chart is the one that shows all nine. Under [D210](#d210--the-legend-is-the-key-to-the-charts-each-level-carries-its-texture-2026-12-17) the key lives in the legend, so the page cannot key its chart without one.
 - **Alternatives considered:** a key of its own above the home chart, which is the second vocabulary D210 rejects; the texture inside every status badge, which would put it in the nine columns of every table on the site.
 - **Decided by:** plan #74's D-74-2, where the maintainer scoped the home page to cheap fixes and named the chart legend among them; the placement above the chart is an assistant default, awaiting the maintainer's confirmation.
+- **Status: the mechanism changes in v0.5.0.** [D394](#d394--the-home-pages-stacked-chart-becomes-a-wall-of-one-square-per-entry-2026-12-25) replaces the home page's chart with a wall of squares, so there is no chart for a legend to sit above. The page still carries a key to all nine levels, as the "What each level means" list, which is what this decision asked for. Not yet applied to the site.
 
 ### D212 — The phone menu is a drawer, one item a row, every row 44 px (2026-12-17)
 
@@ -6097,6 +6115,265 @@ that instruction.
 **Checked:** both were simulated for deuteranopia, protanopia and greyscale and the four views of each were looked at. The thick, solid and dashed borders stay apart in every view.
 
 **Decided by:** the team lead, ruling that an established finding must be applied to the figures already published. The correction about `harvest-vs-forgery` is the seat's, against its own earlier report.
+
+### D394 — The home page's stacked chart becomes a wall of one square per entry (2026-12-25)
+
+**Decision:** the home page's stacked bar chart is replaced by a wall of 439 squares, one per entry per row drawn, each linking to its row. Five totals sit above it and a "What each level means" list below it gives all nine levels their shape and their word. The chart does not return beside the wall, and a test asserts it does not, because the two would state the same counts twice.
+
+**Why: the chart compressed 439 entries into four colour bands, and the compression misstated a figure.** A reader adding up the "No plan" band read **197** of the 439 squares as projects that had published nothing, when 176 were and 21 were the site's own abstentions. The split that repairs this is [D395](#d395--the-no-plan-band-splits-into-two-home-totals-2026-12-25); the error was 21 squares and the figure misread was 197.
+
+**The wall also gives a reader something the chart could not: their own project.** A bar says how many rows are at a level and a square says which row, so a reader looking for one chain reaches it from the figure rather than scrolling the table to find it.
+
+**The key changed shape with the figure, and both rules behind it still hold.** [D210](#d210--the-legend-is-the-key-to-the-charts-each-level-carries-its-texture-2026-12-17) makes the legend the key to a chart by giving each level a texture, and a wall of squares has no texture to key; the rule is met the other way, in that every level the wall draws is named **and shaped** in "What each level means". [D211](#d211--the-home-page-carries-the-legend-2026-12-17) asks the home page to carry the legend, and that list is what carries it.
+
+Each square is 22 px with its level's shape at 13 px inside it, so colour is nowhere the only channel on this page either.
+
+**Alternatives considered:**
+
+- keeping the chart and adding the wall below it, rejected because two figures stating the same counts invite a reader to look for a difference between them;
+- keeping the chart and splitting only its bands, which is [D395](#d395--the-no-plan-band-splits-into-two-home-totals-2026-12-25) alone, rejected because it repairs the arithmetic and leaves a reader still unable to find a project in the figure.
+
+**Decided by:** the maintainer, on 25 December 2026.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D395 — The "No plan" band splits into two home totals (2026-12-25)
+
+**Decision:** the legend's four colour bands become five totals on the home page. The "No plan" band splits into "No plan found" (`none`) and "Not covered or n/a" (`not-covered`, `na`).
+
+**Why:** `none` is a statement about a project — no plan was found. `not-covered` and `na` are statements about this site — a layer it does not grade, or one that does not apply. Under one band a reader adding it up reads every square in the band as a project that has published nothing.
+
+**The numbers, with their scope.** The band holds **197** of the wall's 439 squares, and **21** of those are the site's own abstentions: 3 `not-covered` and 18 `na`. So a reader counting the old band read 197 projects as having no plan when 176 did; the error was 21 squares, and the figure misread was 197.
+
+That scope is the wall and the counts table below it: **one square per entry per row drawn**, a row being a category or one of its layers. Counting instead every layer of every entry in `data/categories/` — layers no home row draws included — gives a larger set, and no figure on the home page reports it. Two correct counts over different sets, not a disagreement.
+
+**One thing not to re-open:** the home page carries 448 `tile` spans and the wall's note says 439. Both are right. The nine extra are the level swatches inside the five total buttons; the wall itself draws exactly 439, which matches a recount from `data/categories/*.json` made without the renderer.
+
+**Decided by:** the maintainer, on 25 December 2026, who called it the strongest argument in the redesign: a published figure misstating itself rather than a presentation choice.
+
+An earlier draft of this reasoning said a reader "would have read 21 of them as projects without a plan". That understated the defect by an order of magnitude while appearing to quantify it, since 21 is the size of the error and not the size of the figure misread. Corrected 2026-12-25.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D396 — Refused: the search field leaves the header for the home page (2026-12-25)
+
+**Decision:** refused. The search field stays in the header on every page, where it already was. The proposal moved it out of the header and into the body of the home page.
+
+**Why the maintainer refused it:** searching from page nine would then need a trip home first. A field in the header is reachable from wherever a reader has got to, and that is most of what it is for.
+
+**This decision originally bundled two changes, and the bundle is the part worth remembering.** It carried the search field leaving the header together with the home `<h1>` becoming a question. Both were refused, but **separately and for different reasons** — the field for the reason above, the heading because a page should say what site it is ([D423](#d423--refused-the-home-h1-asks-the-question-instead-of-naming-the-site-2026-12-25)).
+
+Had they stayed bundled, a refusal reasoned entirely about a search field would have decided a heading too. The split is why the heading got its own hearing, and a later reader should not conclude that the bundling made no difference.
+
+**Applied, not only recorded.** The draft's `header_field` switch and its `search_field(ctx, popover)` split are gone: `page()` is back to its tracked signature and the field is built by a private helper with the popover always on, so the refusal leaves the code smaller than the proposal would have.
+
+**Decided by:** the maintainer, on 25 December 2026.
+
+### D397 — A category page puts its rows before its figures (2026-12-25)
+
+**Decision:** a category page puts its status table first. "Reading this table", the legend, the legend note, the level summary and the overview chart all follow the rows. The order *within* "Reading this table" is unchanged: legend, summary, overview.
+
+**Why:** a reader arrives at a category page for its rows. The legend and the chart are reference material consulted once a row has raised a question, so putting them above the rows makes every reader scroll past an answer to a question they have not asked yet.
+
+#### Scope: the top-chains list is navigation, not a figure
+
+**The Blockchains page's "ten best-ranked chains" list stays above the table.** Its items link to `#row-x` and do nothing else, so it is navigation rather than a figure, and this decision does not reach it. A list whose only purpose is to take a reader to a row is of no use once they have scrolled past the rows.
+
+**How it surfaced:** the list was nested inside the overview `<figure>`, so applying this decision carried it below the table with the chart. Nothing here intended that, and it became visible only once the rule was applied and a test pinning the old order failed. The figure is now split and `top_chains_figure` is its own section.
+
+**Decided by:** the maintainer, on 25 December 2026, for the decision and for the scope note.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D398 — A category page shows its rows as a list beside one row's details (2026-12-25)
+
+**Decision:** on a category page of 40 rows or more, the rows become a narrow list of name and status and the row a reader picks opens in a panel beside them, holding every column the list is not showing. "Full table" puts the whole table back. Every other category page opens as the whole table, and the switch is on both, so either view is one press away.
+
+Three conditions ship with it, and none of them is a follow-up: the switch says how many columns the full table adds, per page ([D413](#d413--the-switch-says-how-many-columns-the-full-table-adds-2026-12-25)); the choice is in the address and nowhere else ([D415](#d415--the-chosen-view-lives-in-the-address-and-nowhere-else-2026-12-25)); and the filter hint says a row can match on a word in a column the list is holding ([D414](#d414--the-filter-hint-says-a-match-can-sit-in-a-folded-column-2026-12-25)).
+
+**Why:** Blockchains is eight columns wide, and on a phone the card layout turns one row into a screen and a half. The list puts seventeen rows on a desktop screen against four, and the panel is where the detail goes instead of being cut.
+
+**The three conditions are what keeps the fold honest:** a reader is told what is behind the switch, can share the view they are looking at, and is not shown a filter result that looks wrong.
+
+#### Scope: the 40-row threshold
+
+**The maintainer accepted this on pages of 40 rows or more, which is Blockchains alone, one page of twenty-one.** `LIST_FIRST_ROWS = 40`. The threshold is recorded here as this decision's scope rather than as an entry of its own, because it is the scope the decision was accepted with and not a second decision.
+
+**Why 40:** the list is for pages where scrolling is the problem, and only one page has that problem. Blockchains has 101 rows and the next page has 23, so any threshold between 24 and 101 gives the same split; 40 has nothing near it on either side.
+
+**Rendered height says the same.** Blockchains is 276,086 px of full table on a phone and the next page is 43,917 px, and 40 rows is roughly 75,000 to 110,000 px — about twice the longest page that is not Blockchains.
+
+**Why rows and not height:** the renderer has the row count at build time and cannot know the rendered height, so a height key would need a build-time proxy, which is the row count again. Height also moves with every prose edit, so a page's default would flip silently when someone lengthened a cell, with no test to notice.
+
+**Alternatives considered:**
+
+- list-first everywhere, which the maintainer refused: on `bridges`, `oracles`, `smart-wallets`, `software-wallets` and `stablecoins` the list hides 3 of 5 columns, and those pages have a few dozen rows and never had the length problem the default is for;
+- table-first everywhere, which leaves the page a reader scrolls most at 276,086 px on a phone;
+- dropping the panel altogether, which is the largest single piece of the new JavaScript at 8,187 B of 19,470 B, with 6,803 B of CSS behind it.
+
+**Decided by:** the maintainer, on 25 December 2026, over a draft that had offered the list as the second view and on every page. They were told the threshold makes the list the default on one page in twenty-one and confirmed that is what they want.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D399 — Refused: a page's sources fold behind a click (2026-12-25)
+
+**Decision:** refused. A page's references stay open, as a plain `<ol>` under a "References" heading. The proposal folded them into a closed `<details>`.
+
+**Why the maintainer refused it:** on a site whose argument is that its figures are traceable, the evidence does not go behind a click. The source list is also what tells this tracker apart from the aggregators it will not copy from, so it is the last thing to hide.
+
+**This changes no source policy.** Which sources count, how they are cited, and the two dates each carries are all untouched; the proposal was about presentation alone, and so is the refusal.
+
+**What the refusal removed.** The three `.ref-fold` rules left the stylesheet as dead code, including a `@media print` rule for `::details-content`, and the `hashchange` listener the proposal added to open a fold around a linked reference went with them, since nothing links into a fold any more.
+
+**Decided by:** the maintainer, on 25 December 2026.
+
+### D400 — Archivo, served by the site, on headings only (2026-12-25)
+
+**Decision:** Archivo variable is served by the site from `static/fonts/` and applied to headings only. The body stack stays `system-ui, …`, and `templates/base.html` preloads the latin subset between `theme.js` and the stylesheet.
+
+**Why headings only, and why that is measured rather than a taste.** With the typeface in the running text, axe reported `target-size` failures on reference links — 54 of them, at serious impact. `line-height: 1.75` left 54, padding on `.ref a` made it 86, and moving the typeface to headings cleared it to 0.
+
+**A note on how the question was put.** The draft already applied Archivo to headings only, for the reason above, when the maintainer was asked whether to keep the typeface at all, and the question offered headings-only as though it were a change. Their answer and the draft agree; the record says so rather than implying a second decision was taken.
+
+**The licence was checked because the maintainer asked for it to be.** Archivo is by Omnibus-Type, font version 2.001 read from the files' own name table, under the SIL Open Font License 1.1, Copyright 2020 The Archivo Project Authors. `OFL.txt` sits at `static/fonts/OFL.txt` and reaches the build because `build.py` copies `static/` with `shutil.copytree(..., dirs_exist_ok=True)` and filters nothing, so it is served beside the two woff2 files.
+
+**The notice travels inside the binaries too.** Name record 0 of both files carries the copyright line and record 14 the licence URL. Record 13, the licence text itself, is absent from both, which is what `OFL.txt` is there for.
+
+**One licence question is open and has not been settled.** The files are glyph subsets, which the OFL counts as a Modified Version, and their internal family name is "Archivo SemiBold" — from the variable axis default of 600, not from a static cut. "Archivo" is a Reserved Font Name, and clause 3 of the OFL bars a Modified Version from carrying one, so the subsets should arguably be renamed before they ship.
+
+This was found during the licence check and reported rather than changed, because renaming a font family is a change to what is served and the maintainer asked for the terms to be checked, not rewritten. **It needs a ruling before this design ships.**
+
+**Alternatives considered:**
+
+- a web font host, refused by the site's own rules before taste came into it: the CSP names `'self'` only and the site makes no third-party request;
+- no custom typeface, which is what the site does today and what a refusal would have returned it to.
+
+**Decided by:** the maintainer, on 25 December 2026, having asked for the licence terms to be verified. The Reserved Font Name point is a seat's finding and is unruled.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D401 — The squares' palette, and the edge on a pale fill (2026-12-25)
+
+**Decision:** the research fill changes from `#cfcaf7` to `#bfb4f8`, and the four pale fills carry `box-shadow: inset 0 0 0 1px currentColor`.
+
+**Why: two measured failures in the palette the preview shipped.** Research against "no plan found" fell to **9.1** CIE76 delta E under tritanopia — a FAIL under the project's threshold of 10, where two colours look the same — and reads 16.1 at the new value. Separately, each pale fill's own edge against the page fell to between **1.25:1** (light, "no plan found") and **1.61:1** (dark, research), against the 3:1 that WCAG 1.4.11 asks of a graphical object; the inset ring, in the fill's own letter colour, reads 6.24:1 to 11.31:1.
+
+**Why this took no ruling.** It repairs a defect the preview shipped rather than changing anything the site claims, and fixing a defect is not a decision about the site's content. It is recorded because the measurements are the reason, and a later reader changing a fill needs to know the constraint exists.
+
+**The same failure mode was found independently the same day**, in the chain diagrams, where three roles were separated by fill alone. Colour carried meaning with no second channel in both places, which suggests the palette is easier to extend than the rule about it is to remember.
+
+**Decided by:** a seat, as a defect repair; the maintainer was told it was one and did not need to rule.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D402 — The status wall is one tab stop per line (2026-12-25)
+
+**Decision:** the status wall is one tab stop per line. `oneStopPerLine` keeps one square of each row in the tab order and moves within the row on Left and Right, with Home and End going to its ends. The squares carry no `tabindex` in the markup.
+
+**Why: the preview's wall had no keyboard access at all.** All 439 squares carried `tabindex="-1"`, which takes an element out of the tab order while leaving it focusable from script, and the preview shipped no script to focus them. So its `:focus-visible` rule styled a state that could not occur, and a keyboard reader could not reach a single square.
+
+**Why one stop per line rather than 439 stops.** A wall is a grid, and tabbing through 439 of anything to pass a figure is its own barrier; the roving pattern is what a grid is expected to do.
+
+**Why this took no ruling.** Like [D401](#d401--the-squares-palette-and-the-edge-on-a-pale-fill-2026-12-25), it repairs a defect the preview shipped. Neither changes what the site says about any project.
+
+**Decided by:** a seat, as a defect repair; the maintainer was told it was one and did not need to rule.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D403 — Refused: a "Show only" button per level per layer on every category page (2026-12-25)
+
+**Decision:** refused as proposed. The "Show only" buttons — one per level per layer, filtering the table — render on the Blockchains page alone, of twenty-one category pages. The proposal put them on every category page.
+
+**Why the maintainer refused it:** on a page of four to twenty rows the buttons take more room than the rows they filter. Blockchains has 101 rows and the next page has 23, so it is the only page where filtering saves a reader anything.
+
+**Applied as a condition on the bar, not as a second code path:** `_filter_bar` renders its level groups only where the category asks for filters, so the twenty other pages keep the text filter and lose the buttons.
+
+**Decided by:** the maintainer, on 25 December 2026.
+
+### D412 — The home counts table names its rowgroups instead of heading them (2026-12-25)
+
+**Decision:** in the home page's counts table, a section band is a `<td colspan>` carrying a `counts-<section>` id, and the `<tbody>` it opens carries `aria-labelledby` pointing at it. It was a `<th scope="rowgroup" colspan>` under an `s-<section>` id.
+
+**Why: two defects, one of them on the live site.** First, axe reports `th-has-data-cells` on the whole table, because a header cell spanning every column heads no data cell — the markup claimed something it did not do. Second, the status wall ([D394](#d394--the-home-pages-stacked-chart-becomes-a-wall-of-one-square-per-entry-2026-12-25)) gives its six sections the same `s-` ids, so the home page served each of those ids twice, and `aria-labelledby` turned that latent duplicate into a reported one.
+
+A breadcrumb's `index.html#s-networks` now lands on the wall, which is above the fold rather than inside the closed counts fold.
+
+**It was fixed at the markup rather than hidden.** The finding had disappeared earlier only because the counts table moved into a closed `<details>`, which the maintainer rejected as concealment; the rule is now absent with the fold open or closed. Four markup shapes were measured against axe, and changing `scope` to `colgroup` does not clear it. `scope="rowgroup"` is in any case widely ignored by screen readers, so naming the rowgroup loses nothing and gains a name that is read.
+
+**Cost:** `tests/test_table_cards_73.py` asks every `<td>` of a card table to carry a `data-label`, and the band names its group rather than holding a value under a column. The test's row pattern threw the `<tr>`'s own attributes away, so the exception it already contained for a `.section-row` had never fired; the pattern now captures them and the exception works. On a phone the band renders as before, since the label comes from `[data-label]::before`, which a cell without one does not get.
+
+**Decided by:** the maintainer asked for the repair; the shape is an assistant default they have yet to see.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D413 — The switch says how many columns the full table adds (2026-12-25)
+
+**Decision:** the second button reads "Full table: N more columns", with N counted from that page's own folded headings. It is two on six pages, three on thirteen, and four on two — `cdn` and `rollup-proofs`.
+
+**Why:** a reader cannot choose between two views when one of them is unnamed, and a generic label would be wrong on nearly every page, since the number is not the same twice running.
+
+**A correction to the figures.** An earlier draft of this entry said three on fourteen pages and four on `rollup-proofs` alone. That count was taken before [D432](#d432--every-extra-column-is-marked-folded-where-it-is-built-2026-12-25) repaired `cdn`, whose fourth folded column was hidden by the stylesheet while its heading went unmarked; recounted from the built pages, the split is 6 / 13 / 2. Corrected 2026-12-25.
+
+**Decided by:** the maintainer, on 25 December 2026.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D414 — The filter hint says a match can sit in a folded column (2026-12-25)
+
+**Decision:** the "Filter rows" hint reads: "Shows the rows whose text in the table holds every word typed, including the columns the list keeps in the panel. In the list a row can therefore match on a word that is not on screen until you open that row. The full texts are on the Search page."
+
+**Why:** the filter matches `data-filter-text`, which is built from the whole row. Typing "ed25519" on Blockchains returns 26 rows whose matching words are in the panel, so without the sentence the result reads as a bug.
+
+**Decided by:** the maintainer, on 25 December 2026.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D415 — The chosen view lives in the address and nowhere else (2026-12-25)
+
+**Decision:** `#full-table` on a category page opens the whole table, at load and on `hashchange`. Pressing a switch button writes or clears the fragment with `history.replaceState`. Nothing is stored: no `localStorage`, no `sessionStorage`, no cookie.
+
+**Why:** a view a reader cannot reload into or send to someone is a view they have to find again every time. The address is the one place this site already keeps a choice (`#show-privacy`, `#q=…`), the fragment is never sent in a request, and the site keeps no browser state.
+
+**`replaceState` rather than assigning the hash**, so the choice adds no step to the Back button and fires no `hashchange` for the row-address handler to answer. The load-time check and the `hashchange` branch both exist because a shared link opened in an already-loaded tab is a hashchange and not a load.
+
+**Known limit:** a reader in the full table who then clicks a row replaces the fragment with that row's own address. The view stays as it is, and what they can share from then on is the row rather than the view; carrying both would need a second fragment, which a URL does not have.
+
+**Alternatives considered:** `localStorage`, refused outright, and rightly: the site keeps no browser state.
+
+**Decided by:** the maintainer, on 25 December 2026, with the storage ban restated as not negotiable.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
+### D423 — Refused: the home `<h1>` asks the question instead of naming the site (2026-12-25)
+
+**Decision:** refused. The home page's `<h1>` keeps the site's name, "Post-quantum migration tracker". The proposal made it read "Who has published a post-quantum plan, and who has not", with the tab title staying the site name.
+
+**Why the maintainer refused it:** a first-time visitor needs to be told they are in the right place, and the name is what a shared link's preview shows. The question costs nothing in the lead paragraph beneath it, where it already fits.
+
+**Why this has an entry of its own:** [D396](#d396--refused-the-search-field-leaves-the-header-for-the-home-page-2026-12-25) bundled two changes, the search field leaving the header and this heading. Both were refused in the end, but **separately and for different reasons** — the field because searching from page nine would have needed a trip home first, the heading because a page should say what site it is.
+
+The split is why this one got its own hearing instead of riding in on the other's refusal, and a later reader should not conclude that bundling made no difference. It did: without the split, a refusal reasoned entirely about a search field would have decided a heading too.
+
+**Checked that nothing else moved with it:** the lead paragraph, the meta description, the `<title>` and the header's `aria-label` were all untouched by the proposal, so the refusal restores the heading and nothing beside it.
+
+**Decided by:** the maintainer, on 25 December 2026.
+
+### D432 — Every extra column is marked folded where it is built (2026-12-25)
+
+**Decision:** `_in_panel` is applied inside `_extra_heading_list`, so every extra column's heading carries the class by construction. It was applied by the caller, and only one of the two callers did it.
+
+**Why:** the list view hides a folded column's cells by `data-label` and its heading by `in-panel`, so the two have to name the same set. `COLUMNS_AFTER_NAME` did not pass through `_in_panel` while `COLUMNS_AFTER_LAYERS`, two lines below it, did — and the `cdn` page rendered a "Country (headquarters)" header over a column with no cells under it.
+
+**Marking the heading where it is built means a new extra column cannot repeat the defect.** It also corrected a count: `cdn` folds four columns, not three, which [D413](#d413--the-switch-says-how-many-columns-the-full-table-adds-2026-12-25) now records.
+
+**Alternatives considered:** dropping `Country (headquarters)` from the stylesheet's hide list, which would have kept the column in the list. Rejected, because the stylesheet names all seven folded columns deliberately, so leaving one out would make the design inconsistent with its own intent on one page.
+
+**Decided by:** a seat found it; the team lead chose which side to repair it on.
+
+**Note on the number:** this entry was drafted as D416, which another seat had already used the same day. It is D432 and nothing else changed.
+
+**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+
 
 ## Privacy and security of the site
 
