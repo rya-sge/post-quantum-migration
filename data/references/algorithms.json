@@ -1053,5 +1053,41 @@
     "url": "https://github.com/kzoacn/math",
     "kind": "paper",
     "accessed": "2026-12-16"
+  },
+  {
+    "id": "AL-0117",
+    "title": "PQRingCTX: TransferTxMLPVerify, where a ring input is verified with the linkable ring signature and a pseudonym input with a plain signature (mlptransaction.go, commit a5290eb)",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/mlptransaction.go#L898-L958",
+    "kind": "code",
+    "accessed": "2026-12-25"
+  },
+  {
+    "id": "AL-0118",
+    "title": "PQRingCTX: the public parameters, with the ring degree 256 and the modulus 8,522,826,353 for address keys and signatures, and the key-encapsulation mechanism set to liboqs \"Kyber768\" (param.go, commit a5290eb)",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/param.go#L568-L651",
+    "kind": "code",
+    "accessed": "2026-12-25"
+  },
+  {
+    "id": "AL-0119",
+    "title": "PQRingCTX: elrSignatureMLPSign and simpleSignatureSign, with the serialized sizes of each signature (mlpsignature.go, commit a5290eb)",
+    "publisher": "Abelian Foundation",
+    "date": "",
+    "url": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/mlpsignature.go",
+    "kind": "code",
+    "accessed": "2026-12-25"
+  },
+  {
+    "id": "AL-0120",
+    "title": "Abelian home page: the chain's post-quantum signatures described as lattice-based, drawn from the pqringct and pqringctx constructions, with hardness resting on Module-SIS and Module-LWE (page carries no date of its own)",
+    "publisher": "Abelian",
+    "date": "",
+    "url": "https://pqabelian.io/en",
+    "kind": "official",
+    "accessed": "2026-12-25"
   }
 ]

@@ -313,6 +313,13 @@
     "body": "Bitcoin"
   },
   {
+    "id": "bip-441",
+    "name": "BIP-441",
+    "title": "Restoration of disabled script (Tapleaf 0xC2)",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0441.mediawiki",
+    "body": "Bitcoin"
+  },
+  {
     "id": "cip-0197",
     "name": "CIP-0197",
     "title": "Post-Quantum ZK Signatures for HD Wallets",

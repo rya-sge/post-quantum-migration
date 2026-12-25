@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FAMILY_WORDS = {
     "hash-based-other": ["hash-based", "xmss-like", "sphincs", "wots", "lamport", "bonsai",
                          "quantumroot", "leansphincs", "leanxmss", "shrincs"],
+    # D388: the catch-all for a chain's own lattice signatures, as hash-based-other is for hash-based ones.
+    "lattice-other": ["lattice", "pqringct", "pqringctx"],
     "ecdsa-secp256k1": ["ecdsa", "secp256k1"],
     "ecdsa-p256": ["p-256", "p256", "secp256r1"],
     "ecdsa-stark-curve": ["stark curve", "stark-curve"],

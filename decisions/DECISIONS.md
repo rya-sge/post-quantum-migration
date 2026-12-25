@@ -195,6 +195,7 @@ Each entry says who decided:
   - [D384 — The Bitcoin row states the two designs' BIP and implementation status symmetrically (2026-12-24)](#d384--the-bitcoin-row-states-the-two-designs-bip-and-implementation-status-symmetrically-2026-12-24)
   - [D385 — Both proposals' draft specifications are stored, and one of them cannot be a submodule (2026-12-24)](#d385--both-proposals-draft-specifications-are-stored-and-one-of-them-cannot-be-a-submodule-2026-12-24)
   - [D386 — Stonehedge and Freestone are real, published, and smaller than the two designs (2026-12-24)](#d386--stonehedge-and-freestone-are-real-published-and-smaller-than-the-two-designs-2026-12-24)
+  - [D387 — The leaf-version 0xc2 collision: two encodings, and a numbered BIP that already holds it (2026-12-25)](#d387--the-leaf-version-0xc2-collision-two-encodings-and-a-numbered-bip-that-already-holds-it-2026-12-25)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -282,6 +283,7 @@ Each entry says who decided:
   - [D372 — HashKey's custody business is deliberately not graded, although its announcement is already cited (2026-12-24)](#d372--hashkeys-custody-business-is-deliberately-not-graded-although-its-announcement-is-already-cited-2026-12-24)
   - [D371 — The Rank column filled to 66 rows, and what a blank rank means (2026-12-24)](#d371--the-rank-column-filled-to-66-rows-and-what-a-blank-rank-means-2026-12-24)
   - [D376 — [alloc] init's Bitcoin work is deliberately not a row, and what would change that (2026-12-24)](#d376--alloc-inits-bitcoin-work-is-deliberately-not-a-row-and-what-would-change-that-2026-12-24)
+  - [D388 — lattice-other, so that a chain graded production can name the scheme it signs with (2026-12-25)](#d388--lattice-other-so-that-a-chain-graded-production-can-name-the-scheme-it-signs-with-2026-12-25)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -3713,6 +3715,34 @@ The page's own prose lives in `data/chain-pages/<id>.json`: one lead per section
 
 **Decided by:** the maintainer asked for Stonehedge to be presented on the site; the weight, the wording and the naming are a seat's, and the run orchestrator accepted them.
 
+### D387 — The leaf-version 0xc2 collision: two encodings, and a numbered BIP that already holds it (2026-12-25)
+
+**Decision:** a dated `details` bullet in the Bitcoin row records that two drafts specify tapscript leaf version `0xc2` with different public-key encodings, and that BIP 441, a numbered BIP assigned on 25 March 2026, already uses that tapleaf version for an unrelated proposal. `data/standards.json` gains a `bip-441` entry so the row's marker resolves.
+
+**The bullet states the collision and not its consequence.** A cryptographic review inferred that a node following one design could read another design's well-formed outputs as anyone-can-spend. That inference may well be right, but **no source states it**, and the maintainer declined twice to publish reasoning the site would be asserting on its own authority. A later seat must not add it as an improvement: the bar is a source, not plausibility.
+
+**What the check overturned, and this is the point of the entry.** The work was commissioned as "three designs claim the same leaf version with incompatible key-encoding rules", on the strength of the Hashstone draft's own sentence that "libbitcoin's PANIC and CHECKSIGMUX, which also define leaf version 0xc2, put a flag byte before every key instead". Reading the three documents at source found two encodings, not three:
+
+- **PANIC never held a third encoding.** Its version 0.4.0 of 20 December 2026 adopted CHECKSIGMUX's flag byte and named CHECKSIGMUX as the assigner of the leaf version, adding only the two flag values CHECKSIGMUX leaves undefined. So on 22 December there were two mechanisms across three documents, with PANIC on CHECKSIGMUX's side.
+- **And by 23 December PANIC was not a claimant at all.** The commit "Unify the PANIC proposal with Hashstone" replaced the flag byte with selection by public key size. Version 0.5.0 does not define `0xc2`: it points at the Hashstone draft as the assigner and says "This document adds nothing to either and changes nothing in either". Its rationale now gives the flag byte as a cost.
+- **So the Hashstone draft's sentence was true when written and stale a day later.** It is still the text at that draft's head of 22 December. The bullet therefore brackets the quotation so it applies to CHECKSIGMUX, then says separately that the same sentence names PANIC and what PANIC did on the 23rd — a reader must not conclude that PANIC uses a flag byte, nor that the Hashstone authors wrote something false.
+
+**The durable fact came from the formality.** The brief asked, as a box to tick, whether any numbered BIP assigns leaf version `0xc2`. One does: BIP 441, "Restoration of disabled script (Tapleaf 0xC2)", status Draft, `Assigned: 2026-03-25`, which re-enables fifteen opcodes removed in v0.3.1 and has nothing to do with post-quantum signatures. It outranks every document above — numbered, in the BIPs repository, and nine months older.
+
+**The absence claim was established by reading, not by grepping.** "Neither 0xc2 draft mentions it, nor does PANIC" rests on the five draft documents proper: the Hashstone `bip-tapscript-c2` and `bip-p521-schnorr` drafts, CHECKSIGMUX's two, and PANIC. Two hits for "441" in the stored trees are **not** counter-examples and were checked individually: one is the `bitcoin/bips` index the Hashstone fork inherits, which lists every BIP including 440 and 441, and the other is the digits appearing inside hex transaction blobs in a test-vectors file.
+
+**Every clause carries its own date**, because two of the four documents moved within three days of each other and a timeless sentence here would have been wrong within a day.
+
+**A standing lesson for rows built on a rival's description.** This row has now been wrong once in exactly that way: a proposal's characterisation of a competitor is a claim by an interested party and is dated by the day it was written, not by the day it is read. Check the competitor at its own head before repeating it.
+
+**Alternatives considered:**
+
+- the two encodings alone, without BIP 441, rejected by the maintainer because the site would then say two unsubmitted drafts clash over a leaf version while the repository that assigns leaf versions has already given it away;
+- the bullet as briefed, rejected because it would have published a characterisation of PANIC that PANIC contradicted the day before;
+- the spendability consequence, declined twice, as above.
+
+**Decided by:** the maintainer, who approved both halves and the `bip-441` standards entry after the check came back; the seat stopped before writing rather than build on the brief, and the run orchestrator confirmed BIP 441 independently.
+
 ## Data and categories
 
 
@@ -4811,6 +4841,34 @@ split is the assessment's; the review had both halves as one bullet and as reade
 **Revisit when there is a testnet.** That is the condition, and it is written here so that the next person who meets the paper finds this entry instead of re-making the decision.
 
 **Decided by:** the maintainer, on 2026-12-24, on a seat's recommendation, choosing to record the omission rather than drop the source silently.
+
+### D388 — `lattice-other`, so that a chain graded `production` can name the scheme it signs with (2026-12-25)
+
+**Decision:** the closed list of algorithm ids gains `lattice-other`, "Other lattice-based signatures", in the `lattice` family, standard "various (no single standard)". Abelian then reads `schemes: ["lattice-other", "ml-kem", "fn-dsa", "slh-dsa"]` and `today: ["lattice-other"]`, and Zcash's `today` gains `hash-based-other`.
+
+**What the published page said before this.** Abelian's PQ schemes cell rendered the muted word "none" and its Signatures today cell "not stated", beside the `■ In production` badge on accounts, and no legend note on that page explains either word. The table told readers that the chain this site grades highest for post-quantum accounts uses no post-quantum scheme.
+
+**The rule both fields follow, stated because it was only ever implicit:** `schemes` holds the post-quantum schemes a row uses, tests or plans; `today` holds what the row signs with today, and a post-quantum scheme enters `today` as soon as it is live on mainnet, not only when it is the only option.
+
+**Six rows already followed it** — Algorand (`fn-dsa`), Nervos (`slh-dsa`), Cellframe, Mochimo, QRL and Quantus — and Nervos's lock is opt-in, so "opt-in" was never the test. Zcash was the one row in production on a post-quantum scheme whose `today` did not name it, since NU8 activated on 17 December 2026.
+
+**Why a new id was the only honest fill for Abelian.** Its production scheme is its own: a linkable ring signature for shielded coins and a plain lattice signature for pseudonym coins, from the PQRingCT and PQRingCTX libraries, whose parameters state no security level, name no paper and match no NIST parameter set. `hash-based-other` is the wrong family, and `ml-dsa` would have been false — the code reuses some of ML-DSA-87's constants but not its modulus, its matrix shape or its compression.
+
+**The entry is the lattice counterpart of `hash-based-other`,** which already carries Zcash's Bonsai and Mochimo's WOTS+, and single-chain ids are not new on this list: `shrincs` serves Bitcoin alone, `lattice-fhe` Zama, `redjubjub` and `redpallas` Zcash.
+
+**`ml-kem` carries Kyber768 round 3**, the mapping Cellframe's round-1 Dilithium already has to `ml-dsa` and Foundation Passport's "CRYSTALS-Kyber" to `ml-kem`; `params` names the actual variant, as those rows do.
+
+**`fn-dsa` and `slh-dsa` are the Blanc Fork's**, planned and not shipped, as Canton's SLH-DSA fallback and QRL's ML-DSA-87 for QRL 2.0 already are. They needed a new details bullet, because the two tests that bind these fields to the row's prose read only its layer cells and details — never its milestone.
+
+**The milestone says "2027, which Abelian marks TBC" and carries no `date`.** A date the publisher itself marks provisional must not render as a settled one, which is what a `date` field would have done.
+
+**The same change corrects an absence the project's own page contradicts:** the custody criterion said a search on 15 December found no MEXC delisting notice, and Abelian's site has since announced the delisting with a withdrawal deadline of 22 January 2027. The criterion now cites that page, dates it, and says that MEXC's own notice was not read — the scope of what was actually seen.
+
+**Alternatives considered:** `schemes: ["ml-kem"]` with no new id, rejected because the page would then present FIPS 203 as Abelian's post-quantum cryptography and omit the scheme its `production` badge rests on; and leaving both fields empty, rejected because the gap between the badge and the standard is the whole reason the chain pages carry a signature-schemes section.
+
+**Cost accepted with it:** one line in `ALGORITHM_IDS`, a family-word line in `tests/test_scheme_text.py` and `tests/test_today_text.py` so the new id is matchable against prose that says "lattice-based", four new `AL-` references, and a `docs/` rebuild for the new `algorithms/lattice-other.html` and its sitemap line. The tests still require the scheme to be named and cited in the row's own text.
+
+**Decided by:** the maintainer, on 2026-12-25, on a seat's recommendation, for the id, the Blanc Fork schemes and the MEXC correction. Zcash's `today` is an assistant default from the convention the six rows above already set.
 
 ## Design, accessibility and theme
 

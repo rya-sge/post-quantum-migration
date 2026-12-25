@@ -3610,12 +3610,12 @@
   },
   {
     "id": "CH-0901",
-    "title": "Abelian home page: \"04 · Blanc Fork, on the roadmap\"",
+    "title": "Abelian home page: \"04 · Blanc Fork, on the roadmap\", under the roadmap's year label \"2027 (TBC)\", and the banner \"MEXC is delisting ABEL\" with its 22 January 2027 withdrawal deadline (page carries no date of its own)",
     "publisher": "Abelian",
     "date": "",
     "url": "https://pqabelian.io/en",
     "kind": "official",
-    "accessed": "2026-12-15"
+    "accessed": "2026-12-25"
   },
   {
     "id": "CH-0902",
@@ -5893,6 +5893,24 @@
     "publisher": "Miguel Medeiros (Delving Bitcoin)",
     "date": "2026-12-22",
     "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1193",
+    "title": "Post-AI Newly Integrated Crypto [PANIC] (version 0.5.0, status Draft, BIP number \"?\", assigned \"?\"), a deployment proposal whose reference implementation is libbitcoin. It specifies the activation of BIP360 and the Hashstone leaf-version-0xc2 draft as one soft fork - \"Together they are Hashstone\" - and does not define the leaf version itself: its referenced-proposals table points 0xc2 at bip-tapscript-c2.md in bitcoin-hashstone/bips, its draft-values table gives that document as the assigner of the leaf version, and it states that \"This document adds nothing to either and changes nothing in either\". Version 0.4.0 of 20 Dec 2026 did use CHECKSIGMUX's flag byte, naming CHECKSIGMUX as the assigner of leaf version 0xc2 and assigning flag 0x03 to SHRINCS and 0x04 to P-521; the commit \"Unify the PANIC proposal with Hashstone\" of 23 Dec 2026 replaced that with selection by public key size, and the rationale now gives the flag byte as a cost: \"CHECKSIGMUX selects by a flag byte before every key, which costs a byte per key and gives a 32 byte key a second encoding\". Pinned to commit 615cee7, the head of the default branch; the mutable path is proposals/md/panic.md on master",
+    "publisher": "libbitcoin (libbitcoin.github.io)",
+    "date": "2026-12-23",
+    "url": "https://github.com/libbitcoin/libbitcoin.github.io/blob/615cee7edec6/proposals/md/panic.md",
+    "kind": "official",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "CH-1194",
+    "title": "BIP 441, \"Restoration of disabled script (Tapleaf 0xC2)\" (status Draft, version 0.2.2), which introduces \"a new tapleaf version (0xc2) which restores Bitcoin script to its pre-0.3.1 capability, relying on the Varops Budget in BIP440\". It has nothing to do with post-quantum signatures: it re-enables fifteen opcodes removed in v0.3.1 and redefines arithmetic opcodes to read variable-length unsigned integers. Its header gives \"Assigned: 2026-03-25\"; the file was last modified on 14 Sep 2026 and is listed in the BIPs repository index. Pinned to commit 79c931e, the head of the default branch on 23 Dec 2026, where both the file and its index entry stand as cited",
+    "publisher": "bitcoin/bips (GitHub)",
+    "date": "2026-03-25",
+    "url": "https://github.com/bitcoin/bips/blob/79c931ea252c/bip-0441.mediawiki",
     "kind": "official",
     "accessed": "2026-12-24"
   }

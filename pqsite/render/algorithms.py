@@ -574,7 +574,6 @@ def _sizes(algorithm: dict, site: Site, ctx: PageContext) -> str:
 
 def _users(algo_id: str, algorithm: dict, site: Site, ctx: PageContext) -> str:
     users = site.users_of(algo_id)
-    how = "use it today" if algorithm.get("classical") else "use it, test it or plan to use it"
     heading = "<h2>Who uses it</h2>"
     if not users:
         return f'{heading}\n<p class="muted">No project on this site lists it.</p>'
@@ -589,6 +588,14 @@ def _users(algo_id: str, algorithm: dict, site: Site, ctx: PageContext) -> str:
             f'<h3><a href="{ctx.link(f"{esc(category_id)}.html")}">{esc(category_title)}</a></h3>\n<ul>{items}</ul>'
         )
     count = len(users)
+    # The verb agrees with the count as well as the noun: "1 entry ... uses it", "2 entries ... use it".
+    if algorithm.get("classical"):
+        how = "uses it today" if count == 1 else "use it today"
+    else:
+        how = (
+            "uses it, tests it or plans to use it" if count == 1
+            else "use it, test it or plan to use it"
+        )
     intro = f"<p>{count} {'entry' if count == 1 else 'entries'} on this site {how}, from the status data.</p>"
     return "\n".join([heading, intro] + groups)
 

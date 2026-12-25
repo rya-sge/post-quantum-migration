@@ -49,6 +49,9 @@
     <loc>https://rya-sge.github.io/post-quantum-migration/algorithms/lattice-fhe.html</loc>
   </url>
   <url>
+    <loc>https://rya-sge.github.io/post-quantum-migration/algorithms/lattice-other.html</loc>
+  </url>
+  <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/algorithms/lms.html</loc>
   </url>
   <url>
@@ -99,7 +102,7 @@
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/chains.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://rya-sge.github.io/post-quantum-migration/chains/bitcoin.html</loc>

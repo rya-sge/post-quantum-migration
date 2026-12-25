@@ -6,7 +6,7 @@
     "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
     "A third column, TLS transport, records a post-quantum key exchange on a chain's own connections where one has been published. It is the layer where real deployment has gone furthest, and the one easiest to misread: it protects traffic that somebody records today against decryption later, and does nothing against a forged signature. Most rows are blank there because nobody has searched them, not because nothing was found."
   ],
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "layers": [
     "accounts",
     "consensus",
@@ -2474,7 +2474,8 @@
       "today": [
         "ecdsa-secp256k1",
         "redjubjub",
-        "redpallas"
+        "redpallas",
+        "hash-based-other"
       ],
       "params": "Bonsai (hash-based, ZIP 274); ZIP 2005 quantum recoverability",
       "milestone": {
@@ -2540,7 +2541,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-25",
       "legacy_keys": {
         "label": "Separate account",
         "text": "NU8 adds post-quantum transparent addresses with their own key and address derivation, so funds move to a new address; the existing transaction formats stay valid after NU8, and the shielded pools keep their own cryptography [[CH-0164]]",
@@ -3480,6 +3481,15 @@
           ]
         },
         {
+          "text": "22 and 23 Dec: two drafts specify the same tapscript leaf version, 0xc2, with different public-key encodings. The Hashstone draft, unchanged since 22 Dec, selects the signature scheme by the length of the public key, and names CHECKSIGMUX among those that \"also define leaf version 0xc2\" and \"put a flag byte before every key instead\" [[CH-1187]]; CHECKSIGMUX, unchanged since 14 Dec and the source of the flag-byte mechanism Waystone uses, reads a key as a flag byte followed by the key data, and defines no flag value for any post-quantum scheme [[CH-1188]]. That sentence of 22 Dec names libbitcoin's PANIC as well, which did put a flag byte before every key until 23 Dec, when its author unified it with Hashstone: version 0.5.0 selects by key length instead and deploys [[std:bip-360]] and the Hashstone 0xc2 draft together, saying it \"adds nothing to either and changes nothing in either\" [[CH-1193]]. Separately, [[std:bip-441]] (draft, assigned 25 Mar 2026) already uses tapleaf version 0xc2 for an unrelated proposal restoring disabled script opcodes; as of 24 Dec neither 0xc2 draft mentions it, nor does PANIC [[CH-1194]]",
+          "refs": [
+            "CH-1187",
+            "CH-1188",
+            "CH-1193",
+            "CH-1194"
+          ]
+        },
+        {
           "text": "16 Dec 2026: Olaoluwa Osuntokun published libp521, an experimental P-521 library with draft adaptations of hierarchical key derivation, [[std:bip-340]] Schnorr, MuSig2 and adaptor signatures; a P-521 Schnorr signature takes 132 bytes, against 64 for secp256k1 [[CH-0902]]. It is one developer's code, not a BIP, and P-521, like secp256k1, can be broken by Shor's algorithm.",
           "refs": [
             "CH-0902"
@@ -3527,7 +3537,7 @@
           "id": "q-proof"
         }
       ],
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-25",
       "legacy_keys": {
         "label": "Sunset by rule",
         "text": "[[std:bip-361]], a draft, restricts {{ecdsa|ECDSA}} and {{schnorr|Schnorr}} spends from a flag-day five years after activation by encumbering them with a quantum-safe rescue protocol, and counts it as supply discipline that “abandoned keys that never migrate remain unspendable” [[CH-0074]]. No rescue protocol is believed possible for P2PK outputs, which the BIP leaves to a separate proposal, and the developers' own cryptography-upgrade design takes no stance on freezing [[CH-0074]] [[CH-0071]]",
@@ -5270,11 +5280,18 @@
           "refs": []
         }
       },
-      "schemes": [],
-      "today": [],
-      "params": "PQRingCT and PQRingCTX (custom lattice-based linkable ring signature); no NIST parameter set",
+      "schemes": [
+        "lattice-other",
+        "ml-kem",
+        "fn-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "lattice-other"
+      ],
+      "params": "PQRingCT and PQRingCTX (custom lattice-based linkable ring signature), Kyber768 (round 3) for amounts; no NIST parameter set",
       "milestone": {
-        "text": "Planned, no date: the Blanc Fork, a hard fork that would let wallets sign with Abelian's lattice scheme, Falcon or SPHINCS+, or with two schemes at once [[CH-0901]]",
+        "text": "Planned for 2027, which Abelian marks TBC: the Blanc Fork would let wallets sign with its lattice suite, Falcon or SPHINCS+, or two at once [[CH-0901]]",
         "refs": [
           "CH-0901"
         ]
@@ -5310,10 +5327,16 @@
           "refs": [
             "CH-0128"
           ]
+        },
+        {
+          "text": "On the roadmap, not shipped: Abelian's own site, read 25 Dec 2026, places the Blanc Fork under the year label \"2027 (TBC)\" and says a wallet will choose among Abelian's lattice suite, Falcon or SPHINCS+, or be protected by two schemes at once (\"Multi-Algorithm Dual Shielding\"); the page gives no activation height and names no release [[CH-0901]]",
+          "refs": [
+            "CH-0901"
+          ]
         }
       ],
       "ready": {
-        "as_of": "2026-12-15",
+        "as_of": "2026-12-25",
         "wallet": {
           "state": "yes",
           "text": "Abelian's own Desktop Wallet Pro (v3.0.1) and Abelian App for iOS and Android create accounts and send ABEL on mainnet.",
@@ -5340,11 +5363,11 @@
         },
         "custody": {
           "state": "not-found",
-          "text": "MEXC supported ABEL on its native network before [[EX-0018]], but its own status feed now shows deposits closed and spot trading off [[CH-0879]], after Abelian said on 3 Dec 2026 that MEXC paused transfers [[EX-0028]]. No other exchange on this site lists ABEL. Searched: the public coin lists of the 18 exchanges on this site, and a web search for a MEXC pause or delisting notice (none found).",
-          "searched": "2026-12-15"
+          "text": "MEXC supported ABEL on its native network before [[EX-0018]], but its own status feed now shows deposits closed and spot trading off [[CH-0879]], after Abelian said on 3 Dec 2026 that MEXC paused transfers [[EX-0028]]. Abelian's own site, read 25 Dec 2026, now says MEXC is delisting ABEL and tells holders to withdraw before 22 Jan 2027 [[CH-0901]]; a search of this site's own sources on 15 Dec had found no delisting notice, which that page retires. No other exchange on this site lists ABEL. Searched: the public coin lists of the 18 exchanges on this site, and Abelian's own site; the delisting is Abelian's statement, and MEXC's own notice of it was not read.",
+          "searched": "2026-12-25"
         }
       },
-      "as_of": "2026-12-16",
+      "as_of": "2026-12-25",
       "legacy_keys": {
         "label": "No classical key",
         "text": "Abelian has never had a classical account key: a spend from a full-privacy address is authorised by a lattice-based linkable ring signature, and a coin at a pseudonym address by a plain lattice signature [[CH-0295]]",

@@ -911,6 +911,36 @@
     ]
   },
   {
+    "id": "lattice-other",
+    "name": "Other lattice-based signatures",
+    "aka": "PQRingCT, PQRingCTX",
+    "standard": "various (no single standard)",
+    "status": "chain-specific designs and proposals",
+    "family": "lattice",
+    "use": "signature",
+    "sizes": {
+      "Plain lattice signature (PQRingCTX)": "10,305 bytes, beside the 8,448-byte public key a spend reveals",
+      "Linkable ring signature (PQRingCTX)": "128,713 bytes for each coin in the ring, so about 901 KB for a ring of seven",
+      "Full-privacy public key (PQRingCTX)": "9,504 bytes",
+      "note": "the three figures above are computed from the library's own serialization functions, which is where a scheme with no specification states its sizes",
+      "others": "depend on the design; see each chain's page"
+    },
+    "summary": [
+      "This group collects lattice-based signatures that no standards body has specified: a chain's own construction, defined by its code rather than by a document such as [[std:fips-204]] or [[std:fips-206]]. On this site it appears through Abelian, where a spend from a full-privacy address is authorised by a linkable ring signature and a coin at a pseudonym address by a plain signature [[AL-0117]].",
+      "Abelian says its post-quantum signatures are lattice-based, drawn from its pqringct and pqringctx constructions, and that their hardness rests on Module-SIS and Module-LWE [[AL-0120]]. Those are the assumption families ML-DSA rests on, which is why this entry sits in the lattice family, but the parameters are not ML-DSA's: the code sets a ring of degree 256 with the modulus 8,522,826,353, which is no [[std:fips-204]] parameter set [[AL-0118]].",
+      "The parameters carry no security level and name no paper, so nothing standardised stands behind the scheme and what it gives has to be read from the code [[AL-0118]] [[AL-0119]]. A row graded at the top of this site's scale on a scheme of this kind is therefore saying something other than a row graded on ML-DSA or SLH-DSA, and the row's own cells are where that difference is set out."
+    ],
+    "refs": [
+      "AL-0117",
+      "AL-0118",
+      "AL-0119",
+      "AL-0120"
+    ],
+    "classical": false,
+    "security_searched": "2026-12-25",
+    "security": []
+  },
+  {
     "id": "ecdsa-secp256k1",
     "name": "ECDSA (secp256k1)",
     "aka": "",

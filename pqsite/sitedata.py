@@ -326,6 +326,7 @@ ALGORITHM_IDS = (
     "sr25519", "bls12-377", "ecdsa-stark-curve",  # pq-roadmap-site#D20
     "redjubjub", "redpallas",  # second review, 2026-12-13: Zcash's shielded spend signatures
     "ecdsa-p384",  # pq-guidance-bridges#D50: the AWS Nitro attestation that registers Base's enclave keys
+    "lattice-other",  # D388: Abelian's own lattice signatures, which no standard specifies
 )
 # Each of these algorithm pages carries at least one "Security research" entry (pq-roadmap-site-v2 §3.2, D9);
 # every other algorithm has entries or the date it was searched (`security_searched`).

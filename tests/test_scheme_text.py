@@ -16,6 +16,8 @@ FAMILY_WORDS = {
     "hash-based-other": ["hash-based", "xmss-like", "sphincs", "wots", "lamport", "bonsai",
                          "quantumroot", "leansphincs", "leanxmss", "shrincs"],
     "hash-based-proofs": ["stark", "hash-based", "binius", "jolt", "fri"],
+    # D388: the catch-all for a chain's own lattice signatures, as hash-based-other is for hash-based ones.
+    "lattice-other": ["lattice", "pqringct", "pqringctx"],
     "lattice-fhe": ["fhe", "bfv", "tfhe"],
     "fn-dsa": ["falcon"],
     "ml-dsa": ["dilithium"],
