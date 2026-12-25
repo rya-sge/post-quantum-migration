@@ -148,12 +148,12 @@
   "id": "ethereum-validator-key-registration",
   "title": "Ethereum: validator post-quantum key registration (EIP-8483) and the switch at the fork (EIP-8530)",
   "width": 524,
-  "height": 839,
+  "height": 888,
   "caption": "Why the registration goes through the withdrawal address and not through BLS, and what the fork does to validators that registered and to those that did not. Both EIPs are drafts [[CH-0142]] [[CH-0138]].",
   "description": [
    "Before the fork, a validator's withdrawal address sends the registration contract of [[std:eip-8483]] its BLS public key, 80 bytes of post-quantum material (a 40-byte leanXMSS public key and 40 bytes intended for VRF data), a proof of possession (a leanXMSS signature) and a fee [[CH-0142]].",
    "The contract verifies the proof, reverts if it is invalid, and queues the request with its sender. Once [[std:eip-8483]] is active, the queued requests are passed to the consensus layer at the end of each block.",
-   "The consensus layer checks that the sender is the validator's withdrawal address (only 0x02 credentials can register), records the key, and lets a later request replace it. Requests for 0x00 and 0x01 validators are ignored and the fee is not refunded, so the owner must switch to 0x02 first [[CH-0142]].",
+   "The consensus layer checks that the sender is the validator's withdrawal address, that the validator has 0x01 or 0x02 (compounding) credentials, and that it has not begun an exit; it then records the key, and a later request replaces it. Requests for validators with 0x00 (BLS) credentials are ignored and the fee is not refunded, so the owner must change to execution withdrawal credentials first [[CH-0142]].",
    "At the [[std:eip-8530]] fork, registered validators switch to their leanXMSS key and VRF root. Validators that did not register are exited, bypassing the exit queue, and become withdrawable only after a long delay unless they were already due to become withdrawable sooner; validators with 0x00 credentials, which have no withdrawal address, have their funds locked [[CH-0138]].",
    "All Core Devs Consensus call #193 (10 December 2026) scheduled [[std:eip-8483]] for Hegotá [[CH-0141]]."
   ],

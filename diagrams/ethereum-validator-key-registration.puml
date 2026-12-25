@@ -8,6 +8,11 @@
 ' The branch is drawn as two boxes with labelled arrows rather than a diamond.
 ' A label line that opens ** without closing it becomes a Creole bullet, so each bold phrase
 ' opens and closes on one line.
+' The credential rule changed twice. EIP-8483 required compounding (0x02) credentials on
+' 7 Dec 2026 and allowed 0x01 again on 14 Dec 2026 (ethereum/EIPs 430e1563 then 43e55e93).
+' The consensus layer is what applies it: the Heze spec gates registration on
+' has_execution_withdrawal_credential, which Electra defines as 0x01 or 0x02. The EIP's page
+' carries no revision date, so this box is checked against the spec, not against the page.
 !include _style.iuml
 top to bottom direction
 skinparam nodesep 16
@@ -20,7 +25,7 @@ package "Before the fork: registration (EIP-8483)" {
 
   rectangle "Once EIP-8483 is active, at the\nend of each block, the queued\nrequests go to the consensus layer" as queue <<neutral>>
 
-  rectangle "**Consensus layer** checks the\nsender is the validator's\nwithdrawal address (0x02\ncredentials only) and records\nthe key. A later request\nreplaces it. 0x00 and 0x01\nrequests are ignored and the\nfee is not refunded: switch\nto 0x02 first" as cl <<neutral>>
+  rectangle "**Consensus layer** checks the\nsender is the validator's\nwithdrawal address, that the\nvalidator has 0x01 or 0x02\ncredentials, and that it has\nnot begun an exit; it then\nrecords the key, and a later\nrequest replaces it. Requests\nfor 0x00 (BLS) validators are\nignored and the fee is not\nrefunded: change to execution\ncredentials first" as cl <<neutral>>
 
   send -down-> contract
   contract -down-> queue
