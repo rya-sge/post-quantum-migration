@@ -4,12 +4,16 @@
   "lead": [
     "This page gathers everything the tracker holds about Ethereum's post-quantum work in one place. The Blockchains table keeps the summary; the depth is here.",
     "Nothing on this page is written on this page. Every level, date, size, count and quoted proposal below is rendered from Ethereum's row on the Blockchains page and from the pages that row links, so a correction to the row corrects this page in the same build.",
-    "What the page adds is order: the graded cells in full, the published record, the schemes and their standing as standards, the steps the project has published, what becomes of the old keys, and the documents the row names."
+    "What the page adds is order: the graded cells in full, the design in one picture, the published record, the schemes and their standing as standards, the steps the project has published, what becomes of the old keys, and the documents the row names."
   ],
   "sections": {
     "standing": [
       "The graded columns of the Blockchains table describe what an account can sign with and what the consensus rule relies on. On Ethereum those two are carried by different proposals and different client work, so each cell is read on its own.",
       "Every cell this row carries is below in full, with the level it holds and the sources behind it. The table shows a short line where a cell runs long; nothing is shortened here."
+    ],
+    "design": [
+      "A validator's move is two steps apart in time, and the diagram below draws both: the registration that happens before the fork, and what the fork then does to a validator that registered and to one that did not.",
+      "Under it a text description says the same thing in words, for a reader who cannot see the image or who would rather read it."
     ],
     "published": [
       "Ethereum's record runs long: the calls where the scope of an upgrade is settled, drafts published and amended, devnets brought up, and the arguments about all of it. It is here in the order the row records it, and each item carries its own sources.",

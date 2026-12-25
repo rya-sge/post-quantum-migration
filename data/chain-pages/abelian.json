@@ -4,7 +4,7 @@
   "lead": [
     "This page gathers everything the tracker holds about Abelian's post-quantum work in one place. The Blockchains table keeps the summary; the depth is here.",
     "Nothing on this page is written on this page. Every level, date, size, count and quoted statement below is rendered from Abelian's row on the Blockchains page and from the pages that row links, so a correction to the row corrects this page in the same build.",
-    "What the page adds is order: the graded cells in full, whether a holder can use the chain today, the published record, the schemes and their standing as standards, what becomes of the classical keys, and where else the tracker names this chain."
+    "What the page adds is order: the graded cells in full, whether a holder can use the chain today, the design in one picture, the published record, the schemes and their standing as standards, what becomes of the classical keys, and where else the tracker names this chain."
   ],
   "sections": {
     "standing": [
@@ -14,6 +14,10 @@
     "ready": [
       "A level says how far the protocol has come. Whether a holder can use it is a different question, and the checklist below asks it of the things a holder needs: a wallet, an explorer that names the scheme, a way to move existing funds, and somewhere to custody or trade the coin.",
       "Each answer carries its own sources, or the day the search was made and what was read where nothing was found. A criterion nobody has settled says so rather than passing quietly."
+    ],
+    "design": [
+      "The diagram below separates what authorises an Abelian spend today, which differs by address type, from what the chain's own roadmap would add later.",
+      "Under it a text description says the same thing in words, for a reader who cannot see the image or who would rather read it."
     ],
     "published": [
       "What follows is the record the tracker keeps for this chain, in the order the row records it: how the design works, what its own libraries say about themselves, and what the project has placed on a roadmap without shipping. Each item carries its own sources.",

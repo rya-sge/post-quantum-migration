@@ -4,7 +4,7 @@
   "lead": [
     "This page gathers everything the tracker holds about Algorand's post-quantum work in one place: its accounts, its consensus, and the steps it has published for both. The Blockchains table keeps the summary; the depth is here.",
     "Nothing on this page is written on this page. Every level, date, size, count and quoted proposal below is rendered from Algorand's row on the Blockchains page and from the pages that row links, so a correction to the row corrects this page in the same build.",
-    "What the page adds is order: the graded cells in full, what a holder can find on mainnet today, the published record, the schemes and their standing as standards, the published steps, what becomes of the old keys, and the documents the row names."
+    "What the page adds is order: the graded cells in full, what a holder can find on mainnet today, the design in one picture, the published record, the schemes and their standing as standards, the published steps, what becomes of the old keys, and the documents the row names."
   ],
   "sections": {
     "standing": [
@@ -14,6 +14,10 @@
     "ready": [
       "A level says what the protocol supports. Whether a person holding coins can use it is a different question, and it has an answer of its own.",
       "The checklist below asks that question of the things a holder actually touches: a wallet, an explorer, a way to move an existing account, and somewhere to keep the coins. Each criterion carries its own cited sentence and the day it was checked."
+    ],
+    "design": [
+      "The diagram below follows one account through the rekey that Algorand's own documentation names as the migration path, and on to the two ways signing authority can return to the key it replaced.",
+      "Under it a text description says the same thing in words, for a reader who cannot see the image or who would rather read it."
     ],
     "published": [
       "What follows is the record the tracker keeps for this chain, in the order the row records it: what its developers published, what its releases turned on, and the arguments about them. Each item carries its own sources.",

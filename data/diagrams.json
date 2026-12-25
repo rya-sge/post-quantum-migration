@@ -161,6 +161,10 @@
    {
     "page": "chains.html",
     "slot": "entry:ethereum"
+   },
+   {
+    "page": "chains/ethereum.html",
+    "slot": "intro"
    }
   ]
  },
@@ -245,6 +249,149 @@
   "placements": [
    {
     "page": "custody.html",
+    "slot": "intro"
+   }
+  ]
+ },
+ {
+  "id": "algorand-rekey-falcon-account",
+  "title": "Algorand: rekeying an account to a Falcon-1024 key, and what undoes it",
+  "width": 327,
+  "height": 738,
+  "caption": "Algorand's own migration path: the address, the assets and the history stay, and only the Falcon key can authorize transactions afterwards — but a rekey back, or a close-out, returns that authority to the Ed25519 key [[CH-1040]] [[CH-1041]].",
+  "description": [
+   "Today an Algorand account signs with its Ed25519 key, and the address encodes that public key, so the key is exposed from the moment the account exists.",
+   "Algorand's documentation names rekeying as the migration path: the account keeps its public address and “from that point on, only the Falcon key can authorize its transactions” [[CH-1040]]. Pera Wallet does it for an existing account, rekeying it to a Falcon-1024 Quantum Account whose address, assets and history stay [[SW-0009]] [[CH-0874]].",
+   "The switch is not permanent. Rekeying back to the account's own address removes the authorized address, and a close-out on any transaction from a rekeyed account reverts signing authority to the original Ed25519 key [[CH-1040]] [[CH-1041]].",
+   "A multisig account can be rekeyed to a post-quantum address, which protects the funds, but the signer set then no longer applies: a single Falcon key controls the account [[CH-1040]].",
+   "Algorand's own documentation tempers the step. It calls migration “a forward-looking capability rather than a step to take today”, because after rekeying every transaction must be Falcon-signed, and wallets, dApps and tooling may not support post-quantum signing or may assume the 1,000 µAlgo minimum fee rather than the 3,000 µAlgo a Falcon signature costs [[CH-1040]]."
+  ],
+  "placements": [
+   {
+    "page": "chains/algorand.html",
+    "slot": "intro"
+   }
+  ]
+ },
+ {
+  "id": "aptos-authentication-key-rotation",
+  "title": "Aptos: the authentication key rotates, the address does not",
+  "width": 352,
+  "height": 902,
+  "caption": "An account adopts a post-quantum scheme in place by rotating its authentication key: the address and the assets stay, the key it replaces loses its authority, and the same call can rotate back [[CH-0299]] [[CH-0023]] [[CH-1036]].",
+  "description": [
+   "Aptos derives an account's address from its first authentication key and keeps the two apart, so an account can rotate to a new key without changing address [[CH-0299]]. The address is a hash of the public key, so the key is exposed at the first signed transaction. Today that key is an Ed25519, secp256k1 or P-256 key [[CH-0200]].",
+   "An account adopts the scheme in place by rotating its authentication key with 0x1::account::rotate_authentication_key_call, the private entry function [[std:aip-137]] names for the purpose, so the address and the assets stay [[CH-0023]] [[CH-1036]].",
+   "What it can rotate to: SLH-DSA-SHA2-128s, switched on for mainnet by governance proposal 208 on 21 December 2026, whose feature flag 107 reads enabled [[CH-1035]] [[CH-1032]], at 7,856 bytes a signature [[CH-0298]]. ML-DSA-44, flag 133, reads enabled on devnet and on no other network, and no AIP proposes it [[CH-1178]] [[CH-1033]] [[CH-1007]].",
+   "A rotation replaces the authentication key outright, so the key it replaces can no longer authorise a transaction, and the same call can rotate back to a classical key [[CH-0299]]. Nothing is forced and no deadline is published: an account that never rotates keeps signing as before [[CH-1036]].",
+   "SLH-DSA is an AnyPublicKey variant, so it can authenticate a SingleKey account on its own or sit in a K-of-N MultiKey account beside classical keys [[CH-0023]] [[CH-0200]]. Such a mixed account resists a quantum attacker only if its threshold cannot be met without the SLH-DSA signature."
+  ],
+  "placements": [
+   {
+    "page": "chains/aptos.html",
+    "slot": "intro"
+   }
+  ]
+ },
+ {
+  "id": "canton-mldsa-key-rotation",
+  "title": "Canton: what moves to ML-DSA-65 and what does not",
+  "width": 317,
+  "height": 968,
+  "caption": "Node and party signing keys rotate to ML-DSA-65, which reached its MainNet date on 19 December 2026; the namespace root key, transaction-view encryption and an encrypted private key store do not follow [[CH-0821]] [[CH-1054]] [[CH-0046]].",
+  "description": [
+   "ML-DSA-65 has been generally available since Canton 3.7.7 (8 December 2026), and Canton Network said the day after 19 December that the Global Synchronizer had reached its MainNet date [[CH-0821]] [[CH-1054]]. New synchronizers add it to their supported schemes by default, so nodes must support it [[CH-0821]].",
+   "A node moves by rotating its signing keys. Setting ML-DSA-65 as a node's default changes only the keys it generates afterwards, so Digital Asset says to set it “before the node is initialized” [[CH-0821]].",
+   "Signing itself stays opt-in: ML-DSA-65 is not the default signing scheme, and a party opts in by moving its assets to a compatible wallet [[CH-1055]].",
+   "Three things do not move. The namespace root key, which authorises key changes, cannot be rotated to ML-DSA-65 [[CH-0821]]. Transaction-view encryption is still classical, which matters for harvest now, decrypt later given Canton's privacy model [[CH-0046]].",
+   "The third is where the private key can live. AWS and GCP KMS hold ML-DSA-65 keys for a node whose crypto provider is the KMS, its root namespace key excepted, but a node using an encrypted private key store cannot hold them at all, because the KMS encrypts at most 4,096 bytes and the keys are larger [[CH-0821]].",
+   "Planned next: letting operators switch existing wallets and validators in Q1 2027 [[CH-1055]], then ML-DSA-87 and SLH-DSA-SHA2-128s for signing, X-Wing and ML-KEM-1024 for encryption and AES-256, with full MainNet algorithm support by July 2027 [[CH-0820]]."
+  ],
+  "placements": [
+   {
+    "page": "chains/canton.html",
+    "slot": "intro"
+   }
+  ]
+ },
+ {
+  "id": "zcash-nu8-pools",
+  "title": "Zcash after NU8: which pool the post-quantum addresses reach",
+  "width": 613,
+  "height": 890,
+  "caption": "NU8 added post-quantum transparent addresses secured by the hash-based Bonsai scheme; the shielded pools keep their own cryptography, and Ironwood's quantum-recoverable notes are a safety net rather than post-quantum security [[CH-0164]] [[CH-0050]].",
+  "description": [
+   "Transparent addresses sign with ECDSA on secp256k1 today [[CH-0202]]. NU8 activated on Mainnet at the fixed height 3,685,000, which the chain passed on 17 December 2026, and Zcash announced the same day that the upgrade had successfully activated [[CH-0165]] [[CH-0906]] [[CH-0914]].",
+   "It adds post-quantum transparent addresses, secured by the hash-based Bonsai signature scheme, with their own key and address derivation, so funds move to a new address [[CH-0163]] [[CH-0164]].",
+   "A community member's scan of Mainnet, posted on the Zcash Community Forum on 19 December 2026, counted 325 version 7 transactions since activation: 121 spend post-quantum inputs and 288 create post-quantum outputs. It is a forum post and not an Electric Coin Company or Zcash Foundation publication [[CH-1063]].",
+   "Only transparent addresses are covered. Sapling takes no new value after NU8, though ZEC already in it can still be moved out, and it keeps its RedJubjub spend authorization signatures as Orchard keeps its RedPallas ones [[CH-0163]] [[CH-0164]] [[CH-0203]].",
+   "Ironwood, created by NU6.3 at block 3,428,143 on 28 July 2026, holds quantum-recoverable notes: if discrete-log cryptography fails, funds in it can be recovered into a future post-quantum protocol [[CH-0052]] [[CH-0050]]. That is a safety net and not post-quantum security, and older Sprout, Sapling and Orchard funds have to move into it to benefit [[CH-0050]].",
+   "The scheme itself is still draft. ZIP 273 and ZIP 274 are both drafts, and ZIP 274 says an external audit of the scheme is in progress and that deployment depends on its outcome [[CH-1064]] [[CH-0164]]."
+  ],
+  "placements": [
+   {
+    "page": "chains/zcash.html",
+    "slot": "intro"
+   }
+  ]
+ },
+ {
+  "id": "nervos-sphincs-lock-script",
+  "title": "Nervos: an opt-in SPHINCS+ lock script, behind a classical 3-of-5 gate",
+  "width": 485,
+  "height": 890,
+  "caption": "CKB adopts a scheme as a lock script rather than as a consensus rule, so the SPHINCS+ script is taken up address by address — and the deployed code cell is itself locked by a classical secp256k1 multisig [[CH-0919]] [[CH-0921]].",
+  "description": [
+   "CKB puts cryptography in lock scripts rather than in consensus rules, so a new scheme is deployed as a script and adopted address by address. The docs give the path as deploy, adopt, migrate: a user creates an address referencing the new script's code hash and transfers assets to it, old addresses keep working, and the network does not fork [[CH-0919]].",
+   "Nervos's own docs give the script's status as “Live on Mainnet”, and the repository publishes the mainnet code hash and the deployment transaction, recorded on 13 January 2026 [[CH-0919]] [[CH-0920]] [[CH-0958]].",
+   "It supports all 12 [[std:fips-205]] parameter sets, with public keys of 32 to 64 bytes and signatures of 7,856 to 49,856 bytes [[CH-0919]] [[CH-0920]]. A large signature sits in the transaction's witness rather than in the lock, and inputs sharing one lock script are verified together, so moving 100 cells can need no more signature data than moving one [[CH-0919]].",
+   "Quantum Purse, the community wallet Nervos's docs name, creates such addresses and ships as a Windows, macOS and Linux app [[CH-0919]] [[CH-0922]].",
+   "The default lock script stays what it was: SECP256K1/blake160, in the genesis block, whose address commits to a 20-byte hash of the public key, which “shields the real public key till the first spend” [[CH-0923]].",
+   "The deployed code cell is locked by a 3-of-5 multisig of five named community members, who can therefore replace or freeze the script every one of its users depends on; those keys are classical secp256k1 keys [[CH-0921]]."
+  ],
+  "placements": [
+   {
+    "page": "chains/nervos.html",
+    "slot": "intro"
+   }
+  ]
+ },
+ {
+  "id": "abelian-spend-authorisation",
+  "title": "Abelian: what authorises a spend today, and what the Blanc Fork would add",
+  "width": 613,
+  "height": 541,
+  "caption": "Two address types, each with its own lattice-based signature, and amounts encrypted with Kyber768 through liboqs; the Blanc Fork's choice of Falcon or SPHINCS+ sits on the roadmap under the year label 2027 (TBC) [[CH-0295]] [[CH-0296]] [[CH-0901]].",
+  "description": [
+   "Abelian has signed with its own lattice-based signatures since its genesis block of 17 April 2022, so it has never had a classical account key [[CH-0128]] [[CH-0295]]. Today's node requires both PQRingCT and PQRingCTX, which says it was created from PQRingCT v0.11.11 [[CH-0292]] [[CH-0293]] [[CH-0294]] [[CH-0297]].",
+   "A spend from a full-privacy address is authorised by a lattice-based linkable ring signature. It is Abelian's own scheme, not a NIST standard [[CH-0129]] [[CH-0295]].",
+   "Not every spend is a ring spend: a coin at a pseudonym address is spent with a plain lattice signature, and the spend shows which coin it is, its public key and its amount [[CH-0295]].",
+   "Amounts are encrypted with Kyber768 (round 3) through the liboqs library, not with the standard ML-KEM [[CH-0296]].",
+   "On the roadmap, not shipped: Abelian's own site places the Blanc Fork under the year label “2027 (TBC)” and says a wallet will choose among Abelian's lattice suite, Falcon or SPHINCS+, or be protected by two schemes at once. The page gives no activation height and names no release [[CH-0901]]."
+  ],
+  "placements": [
+   {
+    "page": "chains/abelian.html",
+    "slot": "intro"
+   }
+  ]
+ },
+ {
+  "id": "qrl-two-networks",
+  "title": "QRL: the XMSS mainnet today, and the ML-DSA-87 testnet of QRL 2.0",
+  "width": 327,
+  "height": 660,
+  "caption": "QRL has signed every transaction with XMSS since its June 2018 genesis, so it has no classical key to retire; QRL 2.0 answers XMSS's statefulness with ML-DSA-87, and is on testnet [[CH-0009]] [[CH-0173]] [[CH-0010]].",
+  "description": [
+   "QRL has run since June 2018 with XMSS hash-based signatures for every transaction, and the mainnet node checks every transaction's signature with XMSS and rejects an invalid one [[CH-0009]] [[CH-0173]].",
+   "It has therefore never had a classical account key: there is nothing to migrate, and no old key left exposed [[CH-0009]] [[CH-0173]].",
+   "XMSS is stateful, in that a key must never reuse its one-time indices, which is an operational constraint for anyone holding keys [[CH-0009]]. The QRL block explorer names XMSS on account pages, with the tree height and the signatures left [[CH-0878]].",
+   "QRL 2.0, Project Zond, answers that with a stateless scheme: proof-of-stake and EVM-compatible, signing with ML-DSA-87 for transactions and for validators, on testnet V2 since Q1 2026 [[CH-0010]] [[CH-0009]].",
+   "It reaches mainnet only after the external audits complete, and QRL publishes no date for that [[CH-0010]]."
+  ],
+  "placements": [
+   {
+    "page": "chains/qrl.html",
     "slot": "intro"
    }
   ]
