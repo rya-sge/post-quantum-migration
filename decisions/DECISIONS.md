@@ -202,6 +202,10 @@ Each entry says who decided:
   - [D387 — The leaf-version 0xc2 collision: two encodings, and a numbered BIP that already holds it (2026-12-25)](#d387--the-leaf-version-0xc2-collision-two-encodings-and-a-numbered-bip-that-already-holds-it-2026-12-25)
   - [D389 — A chain page's prose frames the question its section asks, and never says where the chain stands (2026-12-25)](#d389--a-chain-pages-prose-frames-the-question-its-section-asks-and-never-says-where-the-chain-stands-2026-12-25)
   - [D393 — A repository path that cites code is not the naming of a private individual (2026-12-25)](#d393--a-repository-path-that-cites-code-is-not-the-naming-of-a-private-individual-2026-12-25)
+  - [D418 — A figure of a design that was passed over says so in its own caption (2026-12-25)](#d418--a-figure-of-a-design-that-was-passed-over-says-so-in-its-own-caption-2026-12-25)
+  - [D417 — The registration figure said 72 bytes where EIP-8483 says 80, and one claim in it is older still (2026-12-25)](#d417--the-registration-figure-said-72-bytes-where-eip-8483-says-80-and-one-claim-in-it-is-older-still-2026-12-25)
+  - [D419 — The 0x02-only rule is corrected in all three places, and the consequence it carried survives it (2026-12-25)](#d419--the-0x02-only-rule-is-corrected-in-all-three-places-and-the-consequence-it-carried-survives-it-2026-12-25)
+  - [D420 — A reference records that its source carries no revision date (2026-12-25)](#d420--a-reference-records-that-its-source-carries-no-revision-date-2026-12-25)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -290,6 +294,10 @@ Each entry says who decided:
   - [D371 — The Rank column filled to 66 rows, and what a blank rank means (2026-12-24)](#d371--the-rank-column-filled-to-66-rows-and-what-a-blank-rank-means-2026-12-24)
   - [D376 — [alloc] init's Bitcoin work is deliberately not a row, and what would change that (2026-12-24)](#d376--alloc-inits-bitcoin-work-is-deliberately-not-a-row-and-what-would-change-that-2026-12-24)
   - [D388 — lattice-other, so that a chain graded production can name the scheme it signs with (2026-12-25)](#d388--lattice-other-so-that-a-chain-graded-production-can-name-the-scheme-it-signs-with-2026-12-25)
+  - [D428 — "Keys that never move" becomes a prose field, as every other prose field already is (2026-12-25)](#d428--keys-that-never-move-becomes-a-prose-field-as-every-other-prose-field-already-is-2026-12-25)
+  - [D429 — Six cells were past the rule, not the three that were past the ceiling (2026-12-25)](#d429--six-cells-were-past-the-rule-not-the-three-that-were-past-the-ceiling-2026-12-25)
+  - [D430 — Ethereum's answer is restored to the wording the word limit had taken (2026-12-25)](#d430--ethereums-answer-is-restored-to-the-wording-the-word-limit-had-taken-2026-12-25)
+  - [D431 — Glamsterdam is on Ethereum's path as dated timeline context, at a level that denies it is progress (2026-12-25)](#d431--glamsterdam-is-on-ethereums-path-as-dated-timeline-context-at-a-level-that-denies-it-is-progress-2026-12-25)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -355,6 +363,7 @@ Each entry says who decided:
   - [D383 — A dedicated chain page lives under chains/, and the row's details are how a reader reaches it (2026-12-24)](#d383--a-dedicated-chain-page-lives-under-chains-and-the-rows-details-are-how-a-reader-reaches-it-2026-12-24)
   - [D391 — The "Ready for users" checklist is drawn on a chain's own page as well, and the badge is not (2026-12-25)](#d391--the-ready-for-users-checklist-is-drawn-on-a-chains-own-page-as-well-and-the-badge-is-not-2026-12-25)
   - [D406 — A chain diagram's boxes carry the role palette's border, not its fill alone (2026-12-25)](#d406--a-chain-diagrams-boxes-carry-the-role-palettes-border-not-its-fill-alone-2026-12-25)
+  - [D416 — The last two figures that carried their role in the fill are redrawn, and one named figure never had the defect (2026-12-25)](#d416--the-last-two-figures-that-carried-their-role-in-the-fill-are-redrawn-and-one-named-figure-never-had-the-defect-2026-12-25)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -385,6 +394,14 @@ Each entry says who decided:
   - [D355 — A row's summary is not a source, and a row that contradicts itself is fixed at once (2026-12-23)](#d355--a-rows-summary-is-not-a-source-and-a-row-that-contradicts-itself-is-fixed-at-once-2026-12-23)
   - [D361 — A row's params takes no glossary marker, and no check can see the braces (2026-12-23)](#d361--a-rows-params-takes-no-glossary-marker-and-no-check-can-see-the-braces-2026-12-23)
   - [D379 — A version is written v0.3.0, in the file and on the page (2026-12-24)](#d379--a-version-is-written-v030-in-the-file-and-on-the-page-2026-12-24)
+  - [D408 — Each release names the commit it shipped at (2026-12-25)](#d408--each-release-names-the-commit-it-shipped-at-2026-12-25)
+  - [D409 — The unreleased section carries no commit (2026-12-25)](#d409--the-unreleased-section-carries-no-commit-2026-12-25)
+  - [D410 — The commit is the short hash, as plain text and not a link (2026-12-25)](#d410--the-commit-is-the-short-hash-as-plain-text-and-not-a-link-2026-12-25)
+  - [D411 — v0.1.0 names the last commit of 22 December, and its line says that is a state and not a cut (2026-12-25)](#d411--v010-names-the-last-commit-of-22-december-and-its-line-says-that-is-a-state-and-not-a-cut-2026-12-25)
+  - [D427 — v0.1.0's source count corrected from 1,922 to 1,921 (2026-12-25)](#d427--v010s-source-count-corrected-from-1922-to-1921-2026-12-25)
+  - [D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)](#d424--a-figures-drawing-and-its-description-must-state-the-same-magnitudes-2026-12-25)
+  - [D425 — A figure is checked against its own description, not against the row it illustrates (2026-12-25)](#d425--a-figure-is-checked-against-its-own-description-not-against-the-row-it-illustrates-2026-12-25)
+  - [D426 — Three figure descriptions amended so the number check runs with no allowlist (2026-12-25)](#d426--three-figure-descriptions-amended-so-the-number-check-runs-with-no-allowlist-2026-12-25)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -3869,6 +3886,91 @@ The page's own prose lives in `data/chain-pages/<id>.json`: one lead per section
 
 **Decided by:** the maintainer, overruling an assistant recommendation to reduce the path.
 
+### D418 — A figure of a design that was passed over says so in its own caption (2026-12-25)
+
+**Decision:** `ethereum-xmss-stark-aggregation` keeps its drawing and gains its standing. Its caption now says that this is the design PQ Orbit was chosen over on 22 December 2026, and two paragraphs at the foot of its text description give what EIP-8558 does and what All Core Devs Consensus #194 decided. The figure itself is unchanged, because it is accurate about EIP-8530.
+
+**Why: a caption that leans on the text beside it travels without it.** On the Blockchains page the figure sits next to a row whose consensus cell says PQ Orbit is Izar's lead change, so a reader of that page had the context. A caption is quoted, linked and read on its own, and this one named STARK aggregation as what replaces BLS without a word about the proposal that removes the dependency on it. A reader could take aggregation for the plan.
+
+**This is the failure the repository already recorded once**, where a row restated as current a proof system its project had deleted, and the citation resolved cleanly for nine days because it was pinned. A pin, or an accurate drawing, is not a statement of standing.
+
+**Why the figure stays at all.** Both designs are drafts, and the aggregated one is what the December choice was made against, so a reader of the consensus row meets it either way. Deleting it would lose the alternative that the decision turned on.
+
+**Alternatives considered:**
+
+- redrawing the figure to show PQ Orbit instead, rejected because PQ Orbit's own parameters and the Izar activation date are open, and a figure of an undecided design is the mistake this entry is about;
+- deleting the figure, rejected above;
+- leaving the caption and relying on the row beside it, rejected above.
+
+**Decided by:** the team lead, ruling on a finding a seat raised and recorded rather than acted on.
+
+### D417 — The registration figure said 72 bytes where EIP-8483 says 80, and one claim in it is older still (2026-12-25)
+
+**Decision:** `ethereum-validator-key-registration` is corrected from "72 bytes of PQ material (a leanXMSS public key, 36 B, and 36 B intended for VRF data)" to 80 bytes, 40 B and 40 B. EIP-8483 says "80 bytes of post-quantum material, starting with the 40-byte leanXMSS public key" (Draft, created 2 November 2026, read 25 December 2026, https://eips.ethereum.org/EIPS/eip-8483).
+
+**How it was found.** The figure's own text description, directly beneath it on the page, already said 80 bytes and a 40-byte key. Picture and description contradicted each other wherever the figure is drawn, and the description was the one that matched the source. It was found by redrawing the figure for [D416](#d416--the-last-two-figures-that-carried-their-role-in-the-fill-are-redrawn-and-one-named-figure-never-had-the-defect-2026-12-25), not by any check.
+
+**The gap this exposes is structural, and it is still open.** A figure is two statements of the same fact — the drawing and the text description beside it — and **nothing in this repository compares them**, because the drawing is an image. `build.py --check` validates the data and cannot read an SVG's text; the tests check an SVG for scripts, external references and its size, never for what it says; and a search of `data/` for a wrong figure finds nothing, because the number is rendered into the picture. The wrong byte count entered on 12 December 2026 and was served from `docs/` for thirteen days under a description that gave the right one.
+
+**What would close it** is a check that reads the text nodes of each SVG and fails when a number in the drawing appears nowhere in that diagram's caption or description. It is not written here: it needs a rule for which numbers must match, and the figures use shorthands the prose spells out, such as "40 B" for "40 bytes". Recorded so the next person meets the question rather than the defect.
+
+**A second claim in the same figure is stale, and is not corrected here.** The figure says only 0x02 credentials can register and that 0x00 and 0x01 requests are ignored. EIP-8483 now reads "Validators with 0x01 or 0x02 (compounding) withdrawal credentials can register. The consensus layer ignores requests for validators with 0x00 (BLS) credentials", so a 0x01 validator can register today.
+
+**Why that one was left.** The same claim is in the figure's description and in the Ethereum row's own upgrade path, which cites CH-0142 for it. Correcting it changes what the Blockchains page claims, which belongs to whoever re-searches that row, and a figure may not contradict the row it restates. It is raised with the team lead rather than applied.
+
+**Decided by:** a seat, for the byte count, as a correction forced by the source. The credentials claim is referred and not decided.
+
+### D419 — The 0x02-only rule is corrected in all three places, and the consequence it carried survives it (2026-12-25)
+
+**Decision:** the Ethereum row's `path` step 2, the `ethereum-validator-key-registration` description and the drawing all drop the claim that only compounding (0x02) credentials can register. They now say that 0x01 or 0x02 credentials can register and that the consensus layer ignores requests for 0x00 (BLS) validators. This settles the claim [D417](#d417--the-registration-figure-said-72-bytes-where-eip-8483-says-80-and-one-claim-in-it-is-older-still-2026-12-25) referred rather than decided.
+
+**Why:** EIP-8483 reads "Validators with `0x01` or `0x02` (compounding) withdrawal credentials can register. The consensus layer ignores requests for validators with `0x00` (BLS) credentials" (Draft, created 2 November 2026, read 25 December 2026, https://eips.ethereum.org/EIPS/eip-8483).
+
+**When it changed, and it changed twice.** The restriction entered on 7 December 2026 and was lifted on 14 December 2026, by successive revisions of the same draft. The row was written on 11 December, inside that one-week window, so it was right when published and wrong eleven days later.
+
+**The consequence clause survives the correction and widens.** The row said that a stake whose withdrawal address is an ECDSA account still depends on that key. Both 0x01 and 0x02 credentials carry a 20-byte execution address, and the consensus layer checks the request comes from it, so the dependency holds for 0x01 validators too — which is where most staked ETH sits.
+
+**The consensus layer, not the EIP, is what applies the rule.** EIP-8483 defers the credential check to consensus-specs, whose Heze specification gates registration on `has_execution_withdrawal_credential`, defined in Electra as 0x01 or 0x02 (ethereum/consensus-specs, `specs/heze/beacon-chain.md` at commit 3a25c7c, read 25 December 2026, https://github.com/ethereum/consensus-specs). A re-search of this claim that reads only the EIP is reading the weaker of the two sources.
+
+**So the error was not only staleness, and this is the part worth keeping.** The consensus layer accepted 0x01 while the draft was still 0x02-only: the tracker's own verification log records on 13 December 2026 that "The EIP draft is 0x02-only. The Heze spec also accepts 0x01." Against the layer that enforces the rule, the row's claim was arguably never right — we read the wrong document for the question, and then that document went stale too.
+
+**The change was on a page this row already cited, for eleven days.** CH-0141 is the EF's dated tracker, and its entry of 14 December 2026 says "The new EIP-8483 draft allows validators with 0x01 or 0x02 withdrawal credentials to register." Nobody re-read it.
+
+**What that adds to the project's rule, and it is a new rule rather than an instance of the old one.** The repository already says a re-search reads the project's current head rather than only the sources a row cites, which guards against a source that has been retired. This case is the other failure: **a re-search also re-reads the row's own cited pages**, because a dated tracker changes under a fixed URL, and a citation that was right when taken is not a citation that stays right. Chasing the head would not have caught this any faster than re-reading CH-0141 would, so the two rules cover different gaps and neither replaces the other.
+
+**One addition, not a correction:** the same specification refuses a registration from a validator that has initiated an exit, which the figure never mentioned and now does. It is a real trap for a staker, and leaving it out while rewriting that very box would have made the box correct but partial.
+
+**One further addition the maintainer accepted:** the Izar fork specification's note that "withdrawal credentials can no longer be changed after the upgrade", so a 0x00 validator must switch to execution credentials with a non-zero execution address before it. It goes into `old_keys`, which is the claim it sharpens: EIP-8530 states the lock and Izar puts a deadline on it, and a deadline is something a staker can act on.
+
+**Making room for it cost the rest of the cell its slack, and that is worth knowing.** `old_keys` renders as a single `<p>`, so the whole answer is one paragraph under the 80-word limit of [D60](#d60--short-paragraphs-everywhere-2026-12-11), and Ethereum's stood at 76 words before this. The addition took it to 121 and failed `tests/test_paragraph_length.py`; the surrounding prose was compressed to 79, losing no claim — "Validators that have not registered a post-quantum key" became "Unregistered validators", and the EF's two options keep both branches in fewer words.
+
+**The next addition to this cell will not fit.** One word of margin is not a budget, and the constraint is structural rather than editorial: the renderer gives `old_keys` one paragraph where D60 asks for one idea each, and this cell now holds three. The options when it next comes up are to let `old_keys` render as paragraphs, as other prose fields do, or to add the first entry to the empty `EXCEPTIONS` table in that test. Neither was decided here, because neither belongs to a re-search of one row.
+
+**Found, verified and deliberately out.** This list exists so the next re-search of this row meets these rather than rediscovering them, and so the next `as_of` is honest about what it did and did not absorb. None was judged wrong; each was judged not to earn its space.
+
+- **The Izar fork carries 0x01 registrations over.** EIP-8483 says "Whether the migration fork carries over the registrations of validators that still have `0x01` credentials is left to that fork", and `upgrade_validators_to_izar` now applies every eligible self-registration without filtering on the credential prefix. So the EIP's open question has an answer in the development specification. Out because the row does not raise the question.
+- **Consolidations and the sweep threshold share the 80-byte field.** A request whose first 32 bytes are zero is a consolidation, its other 48 bytes the target's BLS public key, carrying no PQ material and needing no proof of possession; a registration also carries a 2-byte sweep threshold. Out as a specification detail a reader does not act on.
+- **Two consensus-specs releases postdate the previous `as_of`:** v1.7.2 of 23 December 2026 added PQ Orbit to Izar, and v1.7.3 of 24 December removed separate requests for voluntary exits and withdrawal sweep thresholds from the Izar development specification.
+- **ACDC #194 agreed to stage Izar in two upgrades**, "starting with a fork that stops processing key registrations". This sits in CH-1112's title and not in the row's prose. The Izar beacon chain specification already removes `process_validator_pq_registration_request` and both registration lists, so the staging is visible in the code as well as in the call notes.
+
+**The registration fee is unsettled, and the row says so rather than picking a side.** All Core Devs Consensus #194 chose a zero registration fee on 22 December 2026 and the draft still sets 0.0005 ETH and marks the value provisional. The site reports what the published document says and records the call as a fact about the state of the work; asserting zero would put the site ahead of the specification, which is the failure this entry exists to record.
+
+**Alternatives considered:** correcting the row and leaving the figure, which D27 forbids, since a figure may not contradict the row it restates. Also leaving the consequence clause out along with the restriction it was attached to, which would have dropped a true and now broader statement because the sentence around it was wrong.
+
+**Decided by:** a seat, as a correction forced by the source, with the team lead's reading of the consequence clause tested against the specification and confirmed. The exit condition was the team lead's call, as completing a claim the page already made. The credentials freeze was the maintainer's, who accepted it and declined the other two additions as not earning their space.
+
+### D420 — A reference records that its source carries no revision date (2026-12-25)
+
+**Decision:** CH-0142 now states that the EIP's page carries no revision date of its own, gives the repository's latest change to it, and quotes the credential rule with the dates of the two revisions that moved it. Its `accessed` date moves to 25 December 2026.
+
+**Why:** the old title asserted "last changed 2026-12-10", which was both wrong by 18 December and unobtainable from the cited page. A reader who opened the link to check would have found nothing to contradict it, because there is nothing there to read.
+
+**What this is for.** An eips.ethereum.org page shows a created date and a status and no revision date, so the page cannot tell a reader that the text moved under it. Recording that absence in the reference is what turns a silent staleness risk into a visible one, and it is cheaper than re-reading every pinned EIP.
+
+**Alternatives considered:** pinning the citation to a commit, which the repository's own rule prefers for code. Rejected for the URL itself, because the row should link readers to the current text rather than to a snapshot, but the commit dates are named in the title so the history stays reachable.
+
+**Decided by:** an assistant default, applied as a correction to a factually wrong reference.
+
 ## Data and categories
 
 
@@ -4996,6 +5098,81 @@ split is the assessment's; the review had both halves as one bullet and as reade
 
 **Decided by:** the maintainer, on 2026-12-25, on a seat's recommendation, for the id, the Blanc Fork schemes and the MEXC correction. Zcash's `today` is an assistant default from the convention the six rows above already set.
 
+### D428 — "Keys that never move" becomes a prose field, as every other prose field already is (2026-12-25)
+
+**Decision:** an upgrade path's `old_keys.text` may be a string, as before, or a prose list: blocks of paragraphs and bulleted lists. `_check_path` accepts it through `is_prose`, the same gate the other prose fields use, and `_upgrade_path` renders it with `prose` instead of `text_with_refs`.
+
+**Why:** the field renders as a single `<p>` and several cells carry parallel ideas, so they ran past [D60](#d60--short-paragraphs-everywhere-2026-12-11) with no way to divide them. D60's own sentence prescribes the remedy — "a paragraph that lists parallel items becomes a lead sentence plus bullets" — and the field had no shape to express it.
+
+**`path` is the precedent sitting beside it.** The steps of the same block render as an `<ol>`, one `<li>` each, so no step has ever had to share a paragraph and the limit has never bound there. `old_keys` closes that block and was the one part of it with no structure.
+
+**The label still opens the lead sentence.** `prose` gained a `prefix`, so "Keys that never move: " joins the first paragraph rather than standing alone above the bullets. A split row and a one-paragraph row therefore begin identically, which keeps the rendering of the rows that need no split byte-for-byte unchanged.
+
+**The `EXCEPTIONS` table in `tests/test_paragraph_length.py` stays empty.** It was the other way out and it was refused: the cells were past the rule, not past a quirk of the test, so an exemption would have recorded the breach rather than removed it.
+
+**Alternatives considered:** a new `items` list beside `text`, which would have invented a second shape for prose that the codebase already has one for; and the exceptions table, above.
+
+**Decided by:** the team lead, who measured the other cells and ruled for structure over an exemption. The prose-field shape, rather than a bespoke one, is a seat's default.
+
+### D429 — Six cells were past the rule, not the three that were past the ceiling (2026-12-25)
+
+**Decision:** all six `old_keys` cells over 60 words are split into a lead sentence and bullets: Ethereum, Bitcoin, Solana, Arc, Sui and Canton. The longest block of prose is now 43 words. The four cells at or under 60 — NEAR, Algorand and Flare at "Not stated", and Meteor at 48 — keep their single string.
+
+**Why the count differs from the ruling that ordered it.** The ruling named three cells, measured against the 80-word ceiling the test enforces: Ethereum 79, Bitcoin 79, Solana 78. But D60's rule is 60 words and the test allows slack to 80, so Arc at 72, Sui at 69 and Canton at 62 were also past the rule and merely inside the slack. Splitting three of six would have left the other three in breach of the rule the ruling was made to enforce.
+
+**The measurement, for the next person:** of the ten cells, six were over 60 and three of those within two words of the ceiling. A cell that renders at 79 is not "nearly fine"; it is 19 words past the rule and one edit from failing the build.
+
+**Decided by:** a seat, extending a ruling to the cells its own reasoning covers. The three the ruling named are split exactly as ordered; the other three are reported as an extension rather than assumed.
+
+### D430 — Ethereum's answer is restored to the wording the word limit had taken (2026-12-25)
+
+**Decision:** Ethereum's `old_keys` returns to its fuller phrasing — "Validators that have not registered a post-quantum key", "stay locked in the protocol", "a community governance question, with two natural options" — rather than the compressed text it carried for part of 2026-12-25.
+
+**Why:** that compression was never an editorial choice. Adding the credentials freeze of [D419](#d419--the-0x02-only-rule-is-corrected-in-all-three-places-and-the-consequence-it-carried-survives-it-2026-12-25) pushed the cell to 121 words, and the surrounding prose was cut to 79 to fit a limit the single-paragraph shape imposed. Splitting the cell gives the room back, so the words come back with it.
+
+**This is the part of the change a reader would notice**, and it is listed here rather than folded into D428 because it alters what the page says and not only how it is laid out. The other five cells keep their sentences; two needed a connective repaired where a split removed its antecedent, Bitcoin's "knows of none" becoming "knows of no such protocol" and Solana's "and SIMD-0759" losing its "and".
+
+**The room also buys two figures the cell could not have carried this morning**, both verified in the specification rather than taken from the summary that reported them.
+
+**"A long delay" is 16,384 epochs, about 73 days.** `UNREGISTERED_VALIDATOR_WITHDRAWABILITY_DELAY` is 16,384 in the mainnet configuration, under its Izar heading, and `initiate_legacy_validator_exits` sets an exited unregistered validator's withdrawable epoch to the upgrade epoch plus that delay — so it is the figure behind EIP-8530's phrase and not a separate one. A reader can act on 73 days; "a long delay" tells them only that someone looked.
+
+**The day figure is hedged on purpose.** 16,384 epochs is the specification's number; 73 days follows from 32 slots an epoch and a `SLOT_DURATION_MS` of 12000, and the same file carries `SLOT_DURATION_MS_EIP8198` of 10000 as a proposal. The cell therefore says "about 73 days at twelve-second slots", so a reader who meets a shorter slot later can see which half of the claim moved.
+
+**The lock is stated as the consequence it is.** At the upgrade a validator without execution credentials is given the zero execution address, and `withdrawal_credentials` is removed from the `Validator` container outright. So it is not that the credentials freeze: the balance has nowhere to go and the field that would redirect it no longer exists. That is a deadline with a consequence, which is why it earned the space.
+
+**An exit begun before the fork does not shorten the wait, and the cell now says so.** `initiate_legacy_validator_exits` brings an already-initiated exit forward to the upgrade epoch and raises a nearer withdrawal date to the upgrade epoch plus the same 16,384, skipping only a validator that was already withdrawable before the upgrade. The specification states it in its own note as well as its code.
+
+This was first set aside as being about a validator that is moving, while the cell answers for keys that never move. That reading was too literal: a staker who believes an early exit shortens the wait is exactly the reader the cell exists for, and the one thing they can act on is that it does not — unless they complete the withdrawal before the fork, which is the boundary the sentence keeps.
+
+**Found, verified and left out:** a slashed legacy validator keeps its original exit and withdrawable epochs, so `process_slashings` applies its penalty on schedule. It changes nothing a holder can act on, and a cell about keys that never move is not where a slashing timetable belongs.
+
+**Decided by:** a seat. The compression was recorded in D419 as forced by the limit, so undoing it when the limit moved needs no new permission; the entry exists so the two changes read as one decision rather than as a reversal. The two figures and the early-exit sentence are folded in here rather than taken as a fourth number, since they are the same decision about what the cell says once it has room.
+
+
+### D431 — Glamsterdam is on Ethereum's path as dated timeline context, at a level that denies it is progress (2026-12-25)
+
+**Decision:** the Ethereum upgrade path gains a first step for Glamsterdam, named Gloas on the consensus layer, dated January 2027, at level `not-covered` and layer `other`. It says the fork carries no post-quantum change of its own and is on the path as the date the post-quantum work waits behind, not as a step of it.
+
+**Why:** every post-quantum step the row lists sits behind a fork the row never named. Hegotá showed as "Q1 2027" with nothing saying what Q1 2027 was waiting on, and the row's own detail — correctly — tells the reader that Hegotá has no activation date. A path whose first real milestone is gated by an unnamed, now-dated fork is missing the one thing that makes the rest of it legible.
+
+**The level is the whole difficulty, and `not-covered` is the level that fits.** A scheduled fork with a day and an hour on it is the one item on this path a reader could mistake for post-quantum progress, because it is in a stronger state than anything post-quantum on the row. `planned` would have asserted that mistake in the badge before the sentence had a chance to deny it. `not-covered` means "outside the published plan", and on a post-quantum tracker the published plan is the post-quantum plan, so the badge says the opposite of the likely misreading. Its word is "Not covered" and it sits in the "No plan" colour band, which is the point rather than a cost.
+
+**Two things make that safe rather than merely defensible.** It is the first step on any path on the site to use `not-covered` — the fifty-one others use live, planned, research, production or partly-live — and `legend_line` keys all nine levels from `LEVEL_BANDS` unconditionally, so the badge is keyed on every page that shows it. `na` was the alternative and says less: "not applicable" states that no level fits, where `not-covered` states why.
+
+**The date is upstream's own and nothing was computed.** The mainnet configuration reads `GLOAS_FORK_EPOCH: 505600  # January 26, 2027, 02:40:23pm UTC`; the date is that comment, not a conversion from the epoch. At the same pin `HEZE_FORK_EPOCH` and `IZAR_FORK_EPOCH` are both `18446744073709551615`, the unscheduled value, which is why the step says the post-quantum forks are still unscheduled. One reference carries both this and the Izar delay figure, since they are two lines of one file at one commit; a second id pointing at the same bytes would have been worse.
+
+**The gap existed because our stored copy predated the scheduling commit.** `GLOAS_FORK_EPOCH` was unscheduled until commit `2c9db45badf116acf6b96fb256cdeb47c04a9b1a`, "Schedule Gloas for mainnet (#6010)", of 17 Dec 2026. A seat reading the stored copy found no date and no reason to doubt it. **This is the second time in one day that a stale local source produced a missing or wrong fact, and the first reached the published site for eleven days** — the rule that only 0x02 credentials could register, true when written and reversed upstream on 14 December (D419). An absence found in a stored copy is not an absence; it is a reading of whatever date that copy was taken.
+
+**A prose cross-reference to a step number survives no insertion.** The frames step said "leaves retiring the key to a later upgrade (step 5)", and inserting ahead of it made the placeholder step 6; the sentence was corrected in the same change and the rendered list read to confirm it. The test that pinned the frames step at `path[0]` was also positional and now finds it by its `[[std:eip-8141]]` marker instead, asserting exactly one match. Both are latent traps for every future path, not faults of this one, and the second is why a positional assertion about an ordered list is worth replacing on sight.
+
+**The question was decided twice, and the premise is what moved it.** It was put on the footing that the site lacked the date and answered yes; it was then re-put on the footing that the row already carried the date and answered no, and the step was taken back out; it was re-put a third time on the verified facts and answered yes again. Nothing about the fork changed between the three answers. The premise was load-bearing and wrong in the middle, which is the whole of why the answer moved, and it is recorded here because an entry that showed only the final yes would hide the one thing worth learning from it.
+
+**Whether the row already carried the date was asserted twice and wrong both times**, in opposite directions, before anyone read the row. It carries neither the epoch nor the date anywhere — not in the data, the built pages, the figures or the references — and its activation detail says Hegotá has no date, which is true of Hegotá and says nothing of Glamsterdam; telling a reader there is no date is the opposite of covering it. A fact can be new to our sources and still add nothing to our page, and those are two different checks: one reads the upstream project, the other reads what the row already says. The second is settled by reading the site, everywhere the site says things.
+
+**Alternatives considered:** leaving Glamsterdam out, on the ground that a fork with no post-quantum content is not this tracker's subject whatever its date. That ground is defensible and was never the one the step was taken out on — the removal rested on the premise that the row already carried the date, and when that premise failed there was nothing left holding it. It is recorded because it remains the argument anyone reopening this should have to answer, and because a decision reinstated on corrected facts is not the same as one that was never doubted.
+
+**Decided by:** the maintainer, who reinstated their original ruling once the facts were corrected. The level, the layer, the wording and the reference treatment are a seat's, accepted.
+
 ## Design, accessibility and theme
 
 
@@ -5903,6 +6080,24 @@ that instruction.
 
 **Decided by:** a seat, as a default for the maintainer to accept or refuse.
 
+**Status:** extended to the two older figures that had the same defect by [D416](#d416--the-last-two-figures-that-carried-their-role-in-the-fill-are-redrawn-and-one-named-figure-never-had-the-defect-2026-12-25).
+
+### D416 — The last two figures that carried their role in the fill are redrawn, and one named figure never had the defect (2026-12-25)
+
+**Decision:** `solana-pq-key-registry` and `ethereum-validator-key-registration` are redrawn from PlantUML activity steps to the role-palette rectangles of [D406](#d406--a-chain-diagrams-boxes-carry-the-role-palettes-border-not-its-fill-alone-2026-12-25). Their wording is unchanged but for the byte correction [D417](#d417--the-registration-figure-said-72-bytes-where-eip-8483-says-80-and-one-claim-in-it-is-older-still-2026-12-25) makes. Every figure on the site now carries its role in its border.
+
+**Why the shape had to change, and not just a colour.** PlantUML honours a fill on an activity step and ignores a border colour on one: `:step;<<#D8F1E9;line:#009E73;line.bold>>` parses, renders and leaves the border the default grey. There is no way to give an activity step the palette's border, so the two figures became rectangles.
+
+**A correction to the record.** A seat reported `harvest-vs-forgery` as one of the two older activity-step figures. It is not: it is built from the `pq`, `risk` and `neutral` rectangle stereotypes already, and its rendered SVG carries `#009E73` at thickness 3, `#D55E00` and dashed `#555555`. It needed no change and none was made. `ethereum-validator-key-registration` did have the defect and had not been named, which the same scan found.
+
+**What the scan was.** Every source in `diagrams/` was counted for activity steps, for rectangles and for raw fills against palette stereotypes, and the rendered SVGs were read for their stroke colours. Two sources used activity steps with raw fills; the rest were already stereotyped rectangles or uncoloured sequence diagrams.
+
+**The branch at the fork is now two boxes with labelled arrows**, not a diamond, because a rectangle diagram has no `if`. The two outcomes carry "Registered" and "Not registered" in their own labels as well as on the arrows, so the branch does not depend on the picture's shape either.
+
+**Checked:** both were simulated for deuteranopia, protanopia and greyscale and the four views of each were looked at. The thick, solid and dashed borders stay apart in every view.
+
+**Decided by:** the team lead, ruling that an established finding must be applied to the figures already published. The correction about `harvest-vs-forgery` is the seat's, against its own earlier report.
+
 ## Privacy and security of the site
 
 ### D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)
@@ -6313,6 +6508,215 @@ own `0.x` and `1.0.0`, which name the scheme rather than a release of this site 
 
 **Decided by:** the maintainer ("I would like to add a v before the version (v0.1.0, v0.2.0)"). Where the `v`
 lives, the refusal of the bare form and the no-entry judgement are assistant defaults under that instruction.
+
+### D408 — Each release names the commit it shipped at (2026-12-25)
+
+**Decision:** a numbered release in `CHANGELOG.md` carries a line reading `Commit: <hash>` between its version
+heading and its first `### <change type>` heading, so the release's commit is stated before its entries. The
+changelog page renders it under the release heading, above the change types. The parser learned the line, and
+refuses it anywhere else.
+
+**Why:** a release of this project is a state of the data, not a package anyone installs, so the only way a
+reader can reach the pages a release describes is the commit it was cut at. The repository carries no tags, which
+leaves the commit message as the sole record of where a version ended, readable only to someone already in the
+log.
+
+**Why the parser had to change with the file.** `pqsite/render/changelog.py` refused any text between a release
+heading and its first change type, so the line the maintainer asked for would have failed the build. `build.py
+--check` validates the data and never reads `CHANGELOG.md`, so nothing short of a build would have caught it.
+
+**The four release hashes were verified, not copied:** each was confirmed as the commit that introduced its own
+release heading, with `git log -S` on `CHANGELOG.md`. v0.3.0 is `946aeaa`, v0.2.2 `19e4084`, v0.2.1 `2829f48` and
+v0.2.0 `a022826`. v0.1.0's is of another kind and is settled in D411.
+
+**v0.1.0 names a state and not a cut, and D411 settles which commit that is.** No commit released v0.1.0: the
+changelog was written on the evening of 22 December, as the record of the day it describes. Its line names the
+last commit of that day and says so after the hash, so it is not read as the four release commits above it.
+
+**It earns a changelog entry.** The file's own test is whether a reader who has already read the page would read
+it differently, and a release that now states where it was cut answers a question the page could not answer
+before. The Versioning section of the file gained a paragraph stating the convention, so the next seat cutting a
+release knows the form.
+
+**Alternatives considered:** the line after the entries, as a footer per release (refused: the maintainer asked
+for it before them, and a reader who wants to check a claim wants the commit before reading the claims); a
+`Commit` entry under a `Build` change type (refused: it is metadata about the release, not a change the release
+made); and git tags instead of a line in the file (a larger change, and the file is what the page renders, so the
+page would still have shown nothing).
+
+**Decided by:** the maintainer ("each release carries the commit it shipped at"). The parser and page changes,
+the verification method and the entry judgement are assistant defaults under that instruction.
+
+### D409 — The unreleased section carries no commit (2026-12-25)
+
+**Decision:** `## Unreleased` is written without a `Commit:` line, and the parser refuses one there by name.
+
+**Why:** the commit that will close the section does not exist while the section is open. A head commit written
+in its place would be wrong at the next landing, and this tree has several seats landing in an afternoon.
+
+**Why refused rather than merely omitted:** a convention nothing enforces is a convention the next seat breaks,
+and the entries under "Since the last version" are already on the site, so a wrong commit there would be the one
+a reader checking a live claim would follow.
+
+**Alternatives considered:** a line naming the head at build time (refused above); and silence in the parser,
+accepting the line and rendering it (refused: it would publish a hash that is already stale).
+
+**Decided by:** an assistant default, derived from the maintainer's instruction rather than asked.
+
+### D410 — The commit is the short hash, as plain text and not a link (2026-12-25)
+
+**Decision:** the hash is written in the short form the repository's own logs use, seven hex digits, and the page
+renders it as text inside `<code>` with no link to any host. The parser accepts 7 to 40 lower-case hex digits, so
+a release may write a longer hash without a change.
+
+**Why the short form:** it is what `git log` prints and what a reader types into `git show`, and this repository
+is far from the size at which seven digits stop being unique. A full forty-digit hash on the page would be a
+string nobody reads and nobody retypes.
+
+**Why no link:** the maintainer asked for a line reading `Commit: <hash>`, so plain text is the faithful reading
+and a link is an addition. It also keeps the changelog page free of a second host in its markup, and the entries
+themselves already refuse links for the same reason.
+
+**A link was put to the maintainer and refused**, so this is settled rather than pending, and nobody should
+reopen it as an oversight. The reasons given: the changelog page is already dense with links, a reader who wants
+the commit can paste the hash, and the repository is linked from the footer of every page.
+
+**Alternatives considered:** a link to the commit on GitHub, which is where the repository is published (refused
+by the maintainer, above); and the full hash, for a repository that outlives the short form (refused above, and
+the parser accepts one if it is ever needed).
+
+**Decided by:** the short form and the plain text were assistant defaults under the maintainer's instruction; the
+refusal of a link is the maintainer's own, asked and answered on 2026-12-25.
+
+### D411 — v0.1.0 names the last commit of 22 December, and its line says that is a state and not a cut (2026-12-25)
+
+**Decision:** v0.1.0's line reads `Commit: 8a9cc5a`, followed by a clause saying that this is the state the
+release records rather than a commit that cut it. The maintainer chose the state-of-the-day commit over the
+commit that recorded the version, and over leaving the line out. The parser accepts an em-dash clause after a
+hash for exactly this, and the page renders it.
+
+**Why the clause, and why on the line itself:** four of the five hashes are release commits and this one is not,
+so five identical lines would have claimed that v0.1.0 was cut as a release. The changelog page renders only from
+`## Unreleased` down, so a sentence in the file's preamble would never reach a reader of the site, and a note in
+this log would be found only by someone already looking for it.
+
+**Which commit ends 22 December needed checking, because the two dates disagree.** The history was rebased: the
+nineteen commits authored on the evening of 22 December carry committer dates of 2026-12-23 at 11:04. By
+committer date the day ends at `096ca2e` (16:11); by author date, which records when the work was done and which
+the rebase preserved, it ends at `8a9cc5a` (19:39). The error comes from `git log --since/--until`, which filter
+on committer date unless told otherwise.
+
+**The test used on the other four hashes could not be applied to `096ca2e` at all.** Each of those was confirmed
+as the commit that introduced its own release heading, with `git log -S` on `CHANGELOG.md`; `096ca2e` does not
+touch that file in any way. That is itself the point — it is not a release commit — but it also means no
+heading-based check could have caught or confirmed it, which is why the build below is the test that settles it.
+
+**The build settles it, because it asks what the release says about itself rather than what a date says.**
+v0.1.0's own Summary says the site "publishes 69 static pages": building `096ca2e` writes 68 pages and 1,900
+references, and building `8a9cc5a` writes 69 and 1,921. The single page that differs is `changelog.html`, so
+`096ca2e` is a tree in which the page carrying this release does not yet exist, and a reader checking the
+release's own figure against it would find the site one page short.
+
+**v0.1.0 was not recorded retroactively, which is why a state exists to name.** `5e7f6b5`, the commit that created
+the file, is authored 2026-12-22 at 19:37, two minutes before `8a9cc5a`. The release is dated the day it was
+written, so "the state that release records" and "the last commit of that day" name the same tree.
+
+**One figure in that Summary was out by one, and D427 corrects it.** It said 1,922 sources where the named commit
+builds 1,921 references. Correcting a published figure is its own change with its own entry, not a side effect of
+adding a line, so it was put to the maintainer and settled separately.
+
+**Alternatives considered:** `096ca2e`, the last commit by committer date (refused above: its tree is 68 pages
+against the release's own 69); `5e7f6b5`, the commit that created the changelog (not chosen: it is the record
+being made rather than the state recorded, and it is one prose edit short of the day's end); leaving v0.1.0
+without a line, as it stood before this ruling (refused by the maintainer); and a clause in the file's preamble
+only, or a footnote, in place of one on the line (refused above, because neither reaches the page).
+
+**Decided by:** the maintainer, who ruled for the last commit of 22 December as the state that release describes.
+Which commit that is, the clause and its wording are assistant work under that instruction; the hash differs from
+the one first proposed for it, on the evidence of the two builds above.
+
+### D427 — v0.1.0's source count corrected from 1,922 to 1,921 (2026-12-25)
+
+**Decision:** the two places in v0.1.0 that said the site cited 1,922 sources now say 1,921. The maintainer chose
+to correct the figure rather than annotate it.
+
+**Why correct rather than annotate:** the changelog exists so that a reader can check a release against what
+shipped. A figure that a build of the commit the release names contradicts defeats that, and an annotation would
+leave the wrong number standing in the sentence a reader quotes.
+
+**Method:** `8a9cc5a`, the commit v0.1.0 names under D411, was exported and built. Its References page reads
+"Every source the site cites (1921 references)". The other three figures in the same sentence were checked
+against the same build and are right: 69 static pages, 21 status categories, 321 rows.
+
+**Both places were corrected, not only the Summary.** The figure appears once in v0.1.0's Summary and once in the
+References bullet below it. Leaving one would have put two counts of the same thing in one release, which is the
+drift this project keeps finding in other forms.
+
+**The discrepancy was found only because the release gained a commit to build.** Nothing in the data or the suite
+compares a figure a release published with the tree that produced it, and no check would have caught this. That
+is D408 paying for itself on the day it landed.
+
+**Alternatives considered:** leaving the figure and noting the difference in the entry (refused above); and
+looking for a definition of "sources" under which 1,922 would be right (none: no count in the data at that commit
+gives it, and the page's own word is references).
+
+**Decided by:** the maintainer, who chose correction over annotation and gave the reason above. The method, the
+check of the other three figures and the correction of the second place are assistant work under that
+instruction.
+
+### D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)
+
+**Decision:** `build.py --check` now fails when a number drawn inside a diagram's SVG appears nowhere in that diagram's own caption or description. It is an error, not a warning, and there is no per-diagram allowlist.
+
+**Why:** a figure states every fact twice, once in the drawing and once in the text description beside it, and until now nothing compared the two. The drawing is an image, so `--check` read the data and not the picture, and a search of `data/` for a wrong figure found nothing because the number was rendered into the SVG. The wrong byte count of [D417](#d417--the-registration-figure-said-72-bytes-where-eip-8483-says-80-and-one-claim-in-it-is-older-still-2026-12-25) was served for thirteen days under a description that gave the right one.
+
+**Which numbers must match: a magnitude, and the number only.** A drawn number is in scope when it stands as its own word and its value is at least 13. The standalone-word test excludes every number welded into an identifier by construction, with no list to maintain: `ML-DSA-44`, `secp256k1`, `0x02`, `v0.11.11`, `P-256`, `3-of-5`, `SHA2-256`, `X25519` and `NU6.3` all have a letter, a dot or a hyphen against the digits.
+
+**A unit is never normalised, and that is what makes the rule safe.** A rule that maps "B" to "bytes" is the same rule that can map bytes to bits, and so can normalise two different facts into agreement. Comparing the bare number needs no unit table, so that failure has no way in. The only normalisations are stripping a thousands separator and resolving a `[[std:…]]` marker to the document's own name, and neither can change a fact.
+
+**So the check verifies how many, and never of what.** A drawing reading "80 bits" against a description reading "80 bytes" passes it. This is deliberate: the unit is what a reader can check at a glance and the digit is what they cannot. It is written down here, and pinned by a test, so that nobody later believes the check covers more than it does.
+
+**Two asymmetries, both deliberate.** The drawing is read strictly and the prose permissively: a number inside a hyphenated adjective counts, so a description saying "a 40-byte public key" satisfies a drawing saying "40 B". The cost is that an identifier in a description could supply its digits to the drawing, which the floor of 13 keeps narrow.
+
+**The number-word mapping was considered and rejected.** Letting "four validators" in prose satisfy a drawn "4" pins five numbers across the corpus and two of those five are coincidence: "one layer up" in the SLH-DSA description pins the "1" of "Layers 1 to d−2", which it has nothing to do with. Small cardinals appear in every paragraph of English, so pinning them is nearly free and therefore nearly meaningless. It is recorded because the next person will propose it again.
+
+**The check reads portrait variants too**, since a portrait variant is a third place the same fact is written. It also fails when a number is split across two adjacent `<text>` nodes, which would leave it reading fragments and silently seeing nothing. PlantUML emits one `<text>` per line of a label and has never split one here, so that guard exists to make the check fail loudly rather than quietly stop working.
+
+**Cost:** 30 ms and 267 KB read for the whole corpus, measured over five runs, against a diagram suite of 1.3 s and a full suite of six minutes.
+
+**Alternatives considered:** a warning rather than an error, refused because a warning in a 199-warning baseline is invisible; an allowlist for the figures that fired, refused because an allowlist is a place for the next wrong number to hide; and checking the figure against the row it illustrates, refused on evidence in [D425](#d425--a-figure-is-checked-against-its-own-description-not-against-the-row-it-illustrates-2026-12-25).
+
+**Decided by:** the maintainer, who chose the error over the warning variant and took the reason above for refusing an allowlist. The rule, its scope and the measurements are assistant work under that instruction.
+
+### D425 — A figure is checked against its own description, not against the row it illustrates (2026-12-25)
+
+**Decision:** the number check of [D424](#d424--a-figures-drawing-and-its-description-must-state-the-same-magnitudes-2026-12-25) compares a drawing with its own caption and description. It does not compare a drawing with the category row it illustrates.
+
+**Why: the stronger-sounding check is vacuous, and the evidence says so.** Comparing each chain figure against its row leaves 1 of 41 drawn magnitudes unmatched — and the one that fires is the *correct* `80` of the Ethereum registration figure, which the row never states. It fires on the broken figure too, so a maintainer reading its output cannot tell the fix happened.
+
+**The reason the other forty pass is the real finding.** A row serialised to JSON is a grab-bag of dates, gas figures, block heights and URL fragments, so almost any number lands somewhere in it by chance. A check that passes for that reason is worse than no check, because it reports agreement it never established.
+
+**There is also no link to follow.** A `data/diagrams.json` entry carries a title, a caption, a description, a size and its placements, and no row id; the chain is inferable only from a placement slot, and a diagram that illustrates no row has none at all.
+
+**What this check cannot do, and what covers it instead.** Where a drawing and the row disagree and the description agrees with the drawing, no comparison inside the repository helps: both statements are wrong together. Only re-reading the source catches that, which is the discipline already recorded for pinned citations in `CLAUDE.md`.
+
+**Decided by:** an assistant proposal the maintainer accepted, on the measurements above.
+
+### D426 — Three figure descriptions amended so the number check runs with no allowlist (2026-12-25)
+
+**Decision:** three descriptions in `data/diagrams.json` now state a figure their drawing already stated, so the corpus passes [D424](#d424--a-figures-drawing-and-its-description-must-state-the-same-magnitudes-2026-12-25) with no suppressions.
+
+- `stateful-hash-based-xmss-lms` cites `[[std:rfc-8391]]` and `[[std:rfc-8554]]`, which its drawing names and its description did not.
+- `hybrid-key-exchange-x25519-mlkem768` gives the two totals its drawing computes, 1,216 bytes and 1,120 bytes.
+- `abelian-spend-authorisation` gives the date its drawing carries, November 2023.
+
+**Why amend rather than suppress:** each of the five was the drawing saying something its description did not, which is the thing the check is for. None was a factual error, and all five closed with a sentence or a citation, so there was nothing to put on an allowlist.
+
+**The RFC citations were a source-policy call, not a tidying edit.** The figure named two documents the description never cited, and adding a citation to a published description is a decision about what the page claims to rest on. The maintainer's answer covered them.
+
+**Each amendment is a fact already published in the drawing, verified before being written into prose.** The two totals are sums of components the description already gave (1,184 + 32 and 1,088 + 32). The Abelian date is `[[CH-0294]]`, the PQRingCTX library's first commit of 17 November 2023, which the chain's own row already states.
+
+**Decided by:** the maintainer, who directed that the descriptions be fixed so the check needs no allowlist, and whose answer covered the two RFC citations. Which sentences change is assistant work under that instruction.
 
 ## Workflow and commits
 

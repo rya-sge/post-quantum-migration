@@ -62,6 +62,10 @@ A level entry names the row, the layer, and the level it left and the level it r
 
 Every release heading carries its date, written `YYYY-MM-DD` as every date in the data is. Dates inside an entry are written in words, because the page shows an entry as prose.
 
+A numbered release also names the commit it shipped at, on a line reading `Commit: <hash>` between its heading and its first change type, so the release's commit is stated before its entries. The hash is the short form the repository's own logs use, and `git show <hash>` reaches the state the release describes. The unreleased entries carry no such line, because their commit does not exist yet.
+
+A hash that is not the commit that cut its release says so in a clause after it, set off by an em dash, so one line is never read as the other. v0.1.0 carries the only one: it names the last commit of 22 December, the state that release records, because the changelog was written that same evening and no commit cut the version.
+
 ## Unreleased
 
 ### Added
@@ -86,16 +90,35 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
   - Ethereum — the validator key registration before the fork and the switch at it, the diagram the Blockchains row already carried. The other Ethereum diagram, which draws EIP-8530's STARK aggregation, is not placed there: All Core Devs Consensus #194 made PQ Orbit, which removes the dependency on proof aggregation, Izar's lead change on 22 December 2026.
 - Each diagram states only what its chain's row and the references that row cites already say, and carries a caption, a text description and the references it restates, as every figure on the site does.
 - A chain's own page now shows the "Ready for users" checklist its row holds, rendered from the same block the Blockchains page draws, so one checklist is never described in two ways. The "n of m" badge stays on the Blockchains table alone, where it exists to fold the list into a cell that has no room for it.
+- Changelog — each release names the commit it shipped at, on a line between its version heading and its first change type: v0.3.0 at `946aeaa`, v0.2.2 at `19e4084`, v0.2.1 at `2829f48`, v0.2.0 at `a022826` and v0.1.0 at `8a9cc5a`. The repository publishes no tags, so a reader could not reach the state a release describes without reading the commit log. The entries under "Since the last version" carry no commit, because the one that will close the section does not exist yet.
+- Changelog, v0.1.0 — its line says that `8a9cc5a` is the state of 22 December the release records and not a commit that cut it, because the file was written that same evening and nothing released that version. The other four hashes are release commits, and the clause after the hash is what keeps one line from being read as the other.
+- The build now refuses a figure whose drawing states a number its own description does not. A figure states every fact twice, in the picture and in the text beneath it, and nothing compared the two: the drawing is an image, so the data check read the data and not the picture, and searching the data for a wrong figure found nothing because the number was rendered into the drawing. That is how a wrong byte count was served for thirteen days under a description giving the right one. The check compares the number and never the unit — a rule that read "B" as "bytes" would be the same rule that could read bytes as bits, and so could make two different facts agree — which means it verifies how many and never of what, and a drawing reading "80 bits" against a description reading "80 bytes" passes it. It covers numbers of 13 or more, since smaller ones are the cardinals prose writes as words; it reads portrait variants too; and it fails if a number is ever split across two text elements, so that it stops loudly rather than quietly reading fragments. It runs in 30 milliseconds over every figure, and there is no per-figure exemption list, because an exemption list is a place for the next wrong number to hide.
+- Blockchains, Ethereum — the upgrade path names the fork its post-quantum work is waiting on, and gives its date. Glamsterdam, Gloas on the consensus layer, is scheduled for mainnet at epoch 505,600, which the consensus configuration's own comment dates 26 January 2027; Hegotá follows it, and the two forks that carry the post-quantum changes are still unscheduled. The path showed Hegotá as "Q1 2027" with nothing saying what Q1 2027 was waiting on. The step is marked "Not covered" and not "Planned", because the fork carries no post-quantum change of its own and a date this firm would otherwise read as post-quantum progress.
 
 ### Fixed
 
+- Blockchains, Ethereum — the validator registration diagram said 72 bytes of post-quantum material, a 36-byte leanXMSS public key and 36 bytes for VRF data. EIP-8483 says 80 bytes, starting with a 40-byte public key, and the figure's own text description already said so, so the picture and the words beneath it disagreed wherever the figure is drawn. The figure now says 80, 40 and 40. A second claim in it was stale and was referred rather than fixed here, because it is in the Ethereum row as well: the entry below corrects it in both.
+- Blockchains, Ethereum — the row's upgrade path and its registration figure said that only validators with compounding (0x02) withdrawal credentials can register a post-quantum key. EIP-8483 required that from 7 December 2026 and allowed 0x01 again on 14 December, so the claim was right the day it was written and wrong for the eleven days it was published; the proposal's page carries no revision date, so the citation went on resolving cleanly while the rule beneath it moved twice. The path step, the figure's description and the drawing now say that 0x01 or 0x02 credentials can register and that the consensus layer ignores requests for 0x00 (BLS) validators. What that sentence carried survives it and reaches further: both prefixes hold the execution address the request must come from, so a stake whose withdrawal address is an ECDSA account still depends on that key — and that now covers 0x01 validators, where most staked ETH sits. The figure also gains a condition it never showed, that a validator which has initiated an exit can no longer register. A new dated detail adds that the consensus layer, not the proposal, is what applies the credential rule, and that it accepted 0x01 before the draft did; and that the registration fee is unsettled in the other direction, since All Core Devs Consensus #194 chose a zero fee on 22 December 2026 while the draft still sets 0.0005 ETH and marks the value provisional. The site reports the published figure and records the call beside it.
+- Blockchains, Ethereum — the "Old keys" answer gains a deadline. It said that validators still on 0x00 withdrawal credentials have no withdrawal address, so their funds stay locked, which states a lock without saying when it closes. The Izar development specification says withdrawal credentials can no longer be changed after the upgrade, so a 0x00 validator has to switch to execution credentials with a non-zero execution address before it; the cell now says so, and says that Izar's activation date is open. A lock a staker can still escape is a different fact from a lock that has already closed.
+- Blockchains — six "Keys that never move" answers are now a lead sentence and bullets rather than one long paragraph: Ethereum, Bitcoin, Solana, Arc, Sui and Canton. Each was carrying three or four parallel ideas in a single paragraph, which the site's own rule gives 60 words and which they ran to between 62 and 79; the longest block is now 43. The answers say what they said, one idea at a time, and the four shorter cells are unchanged.
+- Blockchains, Ethereum — the "Keys that never move" answer reads in full again. Fitting the deadline above into one paragraph had cost it "Validators that have not registered a post-quantum key", "stay locked in the protocol" and "two natural options"; the split gives the room back and the words return with it.
+- Blockchains, Ethereum — "a long delay" is now a number. An unregistered validator becomes withdrawable 16,384 epochs after the switch, about 73 days at twelve-second slots, which is the consensus specification's `UNREGISTERED_VALIDATOR_WITHDRAWABILITY_DELAY` and the figure behind the draft's phrase. The cell names the slot length because the same configuration file carries a proposal to shorten it, so a reader can see which half of "73 days" would move.
+- Blockchains, Ethereum — exiting ahead of the switch does not shorten that wait. The upgrade brings an exit already begun forward to the upgrade epoch and pushes a nearer withdrawal date out to the same 16,384 epochs; only a validator that is already withdrawable before the upgrade keeps its earlier date. A staker reading the previous cell could reasonably have concluded the opposite.
+- Blockchains, Ethereum — the locked balance is stated as a consequence rather than a setting. At the Izar upgrade a validator without execution withdrawal credentials is given the zero execution address, and the credentials field is removed from the validator record altogether, so a 0x00 validator that has not converted has a balance with nowhere to go and no field left to redirect it.
+- Blockchains, Ethereum — the STARK aggregation diagram says what became of the design it draws. Its caption named leanXMSS-with-STARK-proofs as what replaces BLS aggregation and said nothing about PQ Orbit, which drops proof aggregation and which All Core Devs Consensus #194 made Izar's lead change on 22 December 2026. The caption now says the figure is the design PQ Orbit was chosen over, and the description gives what EIP-8558 does and what that call decided. The drawing is unchanged and accurate about EIP-8530; both remain drafts.
+- Every figure on the site now carries its role in its border, not in its fill alone. The Solana key-registry and Ethereum validator-registration figures were built from PlantUML activity steps, which take a fill from the palette but keep one grey border for every box, so a red-green colour-blind reader had only the labels to go on — the three pale fills are 3.3 CIE76 delta E apart at worst under deuteranopia. Both are redrawn with the thick, solid and dashed borders the other figures use; their wording is unchanged but for the byte correction above.
 - Blockchains, Bitcoin — the competing Bitcoin proposal is Hashstone, not Hashcover. Its authors revised and renamed it on 19 December 2026 as "Hashcover with the addition of P-521", five days before the row was last dated, and the row said that design had "no P-521" while the word Hashstone appeared nowhere in the data. The accounts cell and a new dated detail now say that Hashstone adds secp521r1 Schnorr verification to Hashcover's P2MR and SHRINCS opcode, that it keeps standalone secp256k1 usable in P2MR where Waystone requires secp521r1, SHRINCS or a hybrid of them, and that its draft BIPs are open only in the proposal's own repository. The accounts level stays `planned`: a rival draft at the same maturity does not move what Bitcoin itself has activated.
 - Blockchains, Bitcoin — the row no longer places only one design's drafts. It said Waystone "has no BIP of its own, no code and no activation date published" and then named Hashstone's repository, from which a reader could infer that Hashstone was ahead on BIPs. Neither design has a BIP in the BIPs repository and neither has published an activation date: the flag-byte mechanism Waystone uses is specified in the CHECKSIGMUX draft, which another group keeps in a repository of its own with no reference code, and Hashstone's draft BIPs, which do carry reference code and test vectors, sit in a fork of the BIPs repository. A new dated detail adds that the Hashstone authors opened a Bitcoin Core implementation on their own fork of Core on 22 December 2026 — two open pull requests, neither in Bitcoin Core itself — and that the Waystone authors had published no implementation of their own as of 24 December 2026. The accounts level stays `planned`: an unmerged pull request on a third party's fork of Bitcoin Core is not Bitcoin Core.
 - Blockchains, Abelian — the row names what it signs with. Its PQ schemes cell read "none" and its Signatures today cell "not stated", beside the `■ In production` badge on accounts, so the table said that the chain graded highest on this site for post-quantum accounts uses no post-quantum scheme; both now name Abelian's own lattice signatures, with Kyber768 round 3 for amounts, and the Blanc Fork's Falcon and SPHINCS+ as planned. The milestone is the 2027 the project now publishes, marked TBC as the project marks it, and a new detail gives what its roadmap says and what it does not: no activation height and no release. The accounts level is unchanged at `production`.
 - Blockchains, Abelian — the custody criterion no longer says no MEXC delisting notice was found. Abelian's own site now says MEXC is delisting ABEL and tells holders to withdraw before 22 January 2027, which retires a search dated 15 December; the criterion cites that page, and says that MEXC's own notice of the delisting was not read. The criterion stays `not found`, because a delisting is not an exchange that supports the coin.
 - Blockchains, Zcash — the Signatures today column names Bonsai. The row has read `production` on accounts since NU8 activated on 17 December 2026, yet the column listed only ECDSA, RedJubjub and RedPallas, so the one chain on the page signing transparent transactions with a post-quantum scheme appeared to sign with nothing but classical ones. Six rows already name a live post-quantum scheme there, Algorand and Nervos among them, and Nervos's lock is opt-in too. The level and every figure in the row are unchanged.
+- Changelog, v0.1.0 — the source count. Two places in that release said the site cited 1,922 sources on 22 December 2026, and building `8a9cc5a`, the commit the release now names, gives a References page reading 1,921; both now say 1,921. The other three figures in the same sentence were checked against that build and are right, at 69 static pages, 21 categories and 321 rows.
+- The discrepancy above was found only because v0.1.0 gained a commit to build. Nothing in the data or the suite compares a figure a release published with the tree that produced it, so no check would have caught it.
+- Three figure descriptions now state a figure their own drawing already carried, which is what the new check above found across all nineteen. The stateful hash-based signatures diagram cites RFC 8391 and RFC 8554, the two documents it names in the picture and had never cited in its text. The hybrid key exchange diagram gives the two totals it computes, 1,216 bytes for the client's key share and 1,120 for the server's, where the description had given only the parts they are made of. The Abelian diagram gives the date it draws, November 2023, when PQRingCTX was created from PQRingCT — a date the chain's row already stated. None of the five was a factual error: each was the picture saying something the words beside it did not, and each closed with a sentence or a citation rather than an exemption.
 
 ## [v0.3.0] - 2026-12-24
+
+Commit: 946aeaa
 
 ### Added
 
@@ -158,12 +181,16 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 
 ## [v0.2.2] - 2026-12-23
 
+Commit: 19e4084
+
 ### Fixed
 
 - Blockchains, Solana — SIMD-0759 entered the proposals directory on 17 December 2026, not 18. The commit that added the file is dated 17 December at 16:24 UTC. The proposal's status, its unassigned feature key and everything else the row says about it are unchanged.
 - Blockchains, Bitcoin — the accounts summary said the Waystone output's prefix byte selects "secp256k1, P-521 or SHRINCS keys and hybrids of them", which listed a standalone secp256k1 option the design does not offer. The row's own details say there is none, and that this is what makes an address in the new output safe against a weakened secp256k1; the diagram caption and the diagram description say the same. The summary now reads "a prefix byte selecting the key type, with no standalone secp256k1 option", and the supported combinations stay in the details, where one of them is secp521r1 alone.
 
 ## [v0.2.1] - 2026-12-23
+
+Commit: 2829f48
 
 ### Changed
 
@@ -174,6 +201,8 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
   - The validator registration diagram — a validator's withdrawal address commits 80 bytes of post-quantum material, a 40-byte leanXMSS public key and 40 bytes intended for VRF data.
 
 ## [v0.2.0] - 2026-12-23
+
+Commit: a022826
 
 ### Added
 
@@ -240,9 +269,11 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 
 ## [v0.1.0] - 2026-12-22
 
+Commit: 8a9cc5a — the last commit of 22 December, the state this release records rather than a commit that cut it: v0.1.0 was written that same evening as an inventory of the site, and nothing released it.
+
 ### Summary
 
-The first published version is the site as it stands on 22 December 2026, two weeks after the first commit of 9 December. It publishes 69 static pages built from the JSON data: 21 status categories holding 321 rows, with every level cited from one of 1,922 sources. Nothing was released before it, so this entry is an inventory of what the site contains, and every later release is read against it.
+The first published version is the site as it stands on 22 December 2026, two weeks after the first commit of 9 December. It publishes 69 static pages built from the JSON data: 21 status categories holding 321 rows, with every level cited from one of 1,921 sources. Nothing was released before it, so this entry is an inventory of what the site contains, and every later release is read against it.
 
 ### Added
 
@@ -259,7 +290,7 @@ The first published version is the site as it stands on 22 December 2026, two we
 - **Guidance**, 15 rows of what standards bodies and governments have published, each deadline marked required, proposed or encouraged.
 - **Timeline**, 209 dated announcements.
 - **Gaps**, 18 gaps that cross categories, beside the gaps and takeaways each category table carries of its own.
-- **References**, the 1,922 sources the rows cite, each with its publisher, its own publication date and the day it was read.
+- **References**, the 1,921 sources the rows cite, each with its publisher, its own publication date and the day it was read.
 - **Search**, over the rows, the algorithms, the glossary, the lessons, the gaps, the guidance and the timeline.
 - **Node upgrades**, the released and scheduled node versions that carry each chain's post-quantum work.
 - **Bitcoin exposed keys**, the coins whose public key is already on the chain, counted from a dated chain read.
