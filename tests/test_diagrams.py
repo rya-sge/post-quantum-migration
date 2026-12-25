@@ -69,6 +69,14 @@ class DiagramFilesTest(unittest.TestCase):
             with self.subTest(diagram=diagram_id):
                 self.assertEqual(sitedata.svg_size(SVG_DIR / f"{diagram_id}.svg"), (diagram["width"], diagram["height"]))
 
+    def test_no_number_is_split_across_text_nodes(self):
+        """The figure check (D424) reads a drawing's numbers from its `<text>` nodes, so a number broken across two
+        of them would leave it reading fragments and silently seeing nothing. PlantUML emits one `<text>` per line
+        of a label and has never split one, and this is what says so out loud if that ever changes."""
+        for path in sorted(SVG_DIR.glob("*.svg")):
+            with self.subTest(svg=path.name):
+                self.assertIsNone(sitedata._number_split_across_nodes(sitedata.svg_text_nodes(path)))
+
 
 class DiagramPagesTest(unittest.TestCase):
     @classmethod
@@ -142,6 +150,34 @@ class DiagramValidationTest(unittest.TestCase):
         self.assertIn("the lesson has no [[fig:harvest-vs-forgery]] marker", messages)
         self.assertIn("[[fig:harvest-vs-forgery]] without a 'marker' placement", messages)
         self.assertIn("solana-pq-key-registry: description missing", messages)
+
+    def test_a_number_drawn_but_not_stated_fails(self):
+        """The defect D424 was written for: the drawing said 72 bytes and 36 B where the description beneath it
+        said 80 and 40, and nothing compared them, so the wrong figure was served for thirteen days."""
+        site = load_site()
+        site.diagrams = copy.deepcopy(site.diagrams)
+        description = site.diagrams["ethereum-validator-key-registration"]["description"]
+        site.diagrams["ethereum-validator-key-registration"]["description"] = [
+            paragraph.replace("80 bytes", "72 bytes").replace("40-byte", "36-byte").replace("40 bytes", "36 bytes")
+            for paragraph in description
+        ]
+        messages = " | ".join(str(problem) for problem in sitedata._check_diagrams(site))
+        self.assertIn("draws 80, which its caption and description do not state", messages)
+        self.assertIn("draws 40, which its caption and description do not state", messages)
+
+    def test_the_number_check_compares_magnitude_and_never_the_unit(self):
+        """Deliberate, and the reason the check needs no unit table: it verifies *how many* and never *of what*.
+        A rule that normalised "B" to "bytes" would be the same rule that could normalise bytes to bits, and so
+        could normalise two different facts into agreement. A description that keeps every number and changes only
+        its unit therefore passes, and this records that limit rather than leaving it to be discovered (D424)."""
+        site = load_site()
+        site.diagrams = copy.deepcopy(site.diagrams)
+        site.diagrams["ethereum-validator-key-registration"]["description"] = [
+            paragraph.replace("bytes", "bits").replace("40-byte", "40-bit")
+            for paragraph in site.diagrams["ethereum-validator-key-registration"]["description"]
+        ]
+        messages = " | ".join(str(problem) for problem in sitedata._check_diagrams(site))
+        self.assertNotIn("which its caption and description do not state", messages)
 
 
 if __name__ == "__main__":
