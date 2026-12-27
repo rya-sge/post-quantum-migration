@@ -9618,6 +9618,113 @@
           "id": "optimism"
         }
       ]
+    },
+    {
+      "id": "x-layer",
+      "name": "X Layer",
+      "url": "https://web3.okx.com/xlayer",
+      "kind": "L2 (OP Stack)",
+      "layers": {
+        "accounts": {
+          "level": "partly-live",
+          "text": "As of 27 Dec 2026, mainnet answers calls to precompiles that verify {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA-SHA2-128s}} signatures, and has since 23 Dec, so a smart account can require one [[EX-0036]] [[EX-0037]]. Ordinary accounts still sign with {{ecdsa}}; one delegated to an approved contract can switch its ECDSA key off [[CH-1212]]. OKX's code labels the ML-DSA verifier experimental [[CH-1209]]",
+          "short": "Contracts can verify ML-DSA-65 and SLH-DSA on mainnet since 23 Dec 2026; ordinary accounts still sign with ECDSA",
+          "refs": [
+            "EX-0036",
+            "EX-0037",
+            "CH-1212",
+            "CH-1209"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "A trusted sequencer orders blocks, and withdrawals reach Ethereum through AggLayer pessimistic proofs [[CH-1208]]. Neither OKX's post-quantum roadmap nor its explorer page names a post-quantum step for the sequencer or the settlement keys [[EX-0033]] [[EX-0038]] (searched 2026-12-27)",
+          "short": "A trusted sequencer and AggLayer settlement; OKX's post-quantum roadmap names no step for these keys",
+          "refs": [
+            "CH-1208",
+            "EX-0033",
+            "EX-0038"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "ML-DSA-65 and SLH-DSA-SHA2-128s (verification precompiles a contract can call)",
+      "milestone": {
+        "text": "No dated milestone for ordinary accounts: OKX's explorer page says one-click upgrades in OKX Wallet are coming \"soon\" (searched 2026-12-27) [[EX-0038]]",
+        "refs": [
+          "EX-0038"
+        ]
+      },
+      "details": [
+        {
+          "text": "X Layer is an Ethereum layer 2 built by OKX on an enhanced OP Stack, with a trusted sequencer and OKB as its gas token; withdrawals settle through AggLayer pessimistic proofs [[CH-1208]]",
+          "refs": [
+            "CH-1208"
+          ]
+        },
+        {
+          "text": "The verifiers came with the hard fork release of 18 Dec 2026, which set mainnet activation at block 79,227,000 [[EX-0036]]. Read on 27 Dec 2026 on three endpoints, two of them not operated by OKX, a known-valid test signature of each scheme verifies from block 79,229,500 (23 Dec, 04:02 UTC), and the same signature with one byte changed fails [[EX-0037]]. That shows the verifiers are live, not that they are correct.",
+          "refs": [
+            "EX-0036",
+            "EX-0037"
+          ]
+        },
+        {
+          "text": "What they check: pure {{ml-dsa|ML-DSA-65}} with an empty context over a message of any length, and {{slh-dsa|SLH-DSA-SHA2-128s}} over a 32-byte message that the calling contract computes [[CH-1209]] [[CH-1210]]. OKX's code labels the ML-DSA verifier experimental, and both use pre-1.0 Rust libraries: libcrux-ml-dsa 0.0.12, and slh-dsa 0.2.0-rc.5, a release candidate [[CH-1209]] [[CH-1210]].",
+          "refs": [
+            "CH-1209",
+            "CH-1210"
+          ]
+        },
+        {
+          "text": "How an account retires its ECDSA key: it delegates by [[std:eip-7702]] to a contract on OKX's approved list, which calls the policy contract's disableEoaSign [[CH-1212]]. From then on the node refuses transactions and delegations signed by that key, and ecrecover returns nothing for the address; enableEoaSign has no condition, so the account can turn ECDSA back on [[CH-1212]] [[CH-1213]]. One delegate has been approved since 24 Dec 2026, and its source is unverified on OKX's explorer [[CH-1211]].",
+          "refs": [
+            "CH-1212",
+            "CH-1213",
+            "CH-1211"
+          ]
+        },
+        {
+          "text": "These features can be switched: the verifiers and the ECDSA policy are feature flags that X Layer's configuration precompile receives from a contract on Ethereum (XLayerSystemConfig), and the policy contract is an upgradeable proxy [[EX-0036]] [[CH-1211]].",
+          "refs": [
+            "EX-0036",
+            "CH-1211"
+          ]
+        },
+        {
+          "text": "OKX's roadmap of 14 Dec 2026 set out four phases, and its explorer page now marks testnet and mainnet verification completed; one-click upgrades in OKX Wallet are promised \"soon\", with no date [[EX-0033]] [[EX-0038]]",
+          "refs": [
+            "EX-0033",
+            "EX-0038"
+          ]
+        },
+        {
+          "text": "Address model: the address is a hash of the public key, so a key is exposed at its first signed transaction",
+          "refs": []
+        }
+      ],
+      "see_also": [
+        {
+          "category": "exchanges",
+          "id": "okx"
+        }
+      ],
+      "as_of": "2026-12-27",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "An account delegated to a contract OKX has approved can switch its ECDSA key off, and the node then refuses that key's transactions [[CH-1212]] [[CH-1213]]. The account can switch it back on through its delegate. The only approved delegate's code is unverified, so what controls the account once ECDSA is off is not documented [[CH-1211]]",
+        "refs": [
+          "CH-1212",
+          "CH-1213",
+          "CH-1211"
+        ]
+      }
     }
   ],
   "gaps": [

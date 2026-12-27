@@ -5985,5 +5985,59 @@
     "url": "https://x.com/SuiNetwork/status/2135887428649164817",
     "kind": "x",
     "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1208",
+    "title": "X Layer overview (about-xlayer.mdx): an Ethereum layer 2 built by OKX on an enhanced OP Stack, with a trusted sequencer (op-node in sequencer mode) and OKB as gas token; its architecture flow settles withdrawals through AggLayer pessimistic proofs. Pinned to commit 93f0da3",
+    "publisher": "OKX (okx/xlayer-docs, GitHub)",
+    "date": "2026-11-25",
+    "url": "https://github.com/okx/xlayer-docs/blob/93f0da3a6685a24ec4f581f285e5267d041a42da/developer/build-on-xlayer/about-xlayer.mdx",
+    "kind": "code",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1209",
+    "title": "xlayer_ml_dsa.rs: \"Experimental XLayer ML-DSA-65 (FIPS 204) signature verification precompile\"; input public key (1,952 bytes) ‖ signature (3,309 bytes) ‖ message, with the FIPS 204 context fixed to the empty string. The crate's Cargo.toml pins libcrux-ml-dsa =0.0.12, portable backend only, under the comment \"X Layer prototype\". Pinned to okx/optimism commit ebaff34, the one xlayer-reth v0.0.8.2 builds",
+    "publisher": "OKX (okx/optimism, GitHub)",
+    "date": "2026-12-17",
+    "url": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_ml_dsa.rs",
+    "kind": "code",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1210",
+    "title": "xlayer_slh_dsa.rs: SLH-DSA-SHA2-128s (FIPS 205) verification precompile; input exactly public key (32) ‖ message (32) ‖ signature (7,856), the message \"a fixed 32-byte digest\"; pure FIPS 205 slh-verify with an empty context. xlayer-reth v0.0.8.2's Cargo.lock resolves slh-dsa 0.2.0-rc.5. Pinned to okx/optimism commit ebaff34",
+    "publisher": "OKX (okx/optimism, GitHub)",
+    "date": "2026-12-17",
+    "url": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_slh_dsa.rs",
+    "kind": "code",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1211",
+    "title": "OKX explorer, X Layer contract 0x97cf…61ae: source verified as a TransparentUpgradeableProxy, whose implementation 0x5fd3…8021 is verified as EoaPolicy (Solidity 0.8.28); the delegate whitelist 0x842b…05dA approved delegate 0x7b56…1f72 on 24 Dec 2026, and that delegate's source is unverified (read 27 Dec 2026 in a browser)",
+    "publisher": "OKX (X Layer explorer)",
+    "date": "",
+    "url": "https://web3.okx.com/explorer/x-layer/evm/address/0x97cfa1f04861fec1d3093caae908261fbe4e61ae/contract",
+    "kind": "official",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1212",
+    "title": "EoaPolicy.sol: disableEoaSign() reverts unless the caller is delegated to a contract XLayerDelegateWhitelist allows (\"governance-approved EIP-7702 delegates\"); enableEoaSign() clears the flag with no condition; enableEcrecoverForTx() sets a transaction-scoped override for a sign-disabled account. Pinned to okx/optimism commit ebaff34",
+    "publisher": "OKX (okx/optimism, GitHub)",
+    "date": "2026-12-17",
+    "url": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/packages/contracts-bedrock/src/L2/EoaPolicy.sol",
+    "kind": "code",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1213",
+    "title": "On-chain read by eth_call (X Layer mainnet (196), 2026-12-27): EoaPolicy at 0x97cf…61ae reads enabled; called from an arbitrary address, disableEoaSign() reverts with DelegateNotAllowed, enableEcrecoverForTx() reverts with EoaSignNotDisabled, and enableEoaSign() succeeds. XLayerDelegateWhitelist at 0x842b…05dA reads whitelistEnabled true and delegate 0x7b56…1f72 allowed. Read on three endpoints, two of them not operated by OKX",
+    "publisher": "X Layer JSON-RPC endpoints (rpc.xlayer.tech, xlayer.drpc.org, 196.rpc.thirdweb.com)",
+    "date": "2026-12-27",
+    "url": "https://github.com/okx/xlayer-docs/blob/93f0da3a6685a24ec4f581f285e5267d041a42da/developer/network-information/network-information.mdx",
+    "kind": "code",
+    "accessed": "2026-12-27"
   }
 ]

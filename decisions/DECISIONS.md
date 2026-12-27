@@ -300,6 +300,7 @@ Each entry says who decided:
   - [D431 — Glamsterdam is on Ethereum's path as dated timeline context, at a level that denies it is progress (2026-12-25)](#d431--glamsterdam-is-on-ethereums-path-as-dated-timeline-context-at-a-level-that-denies-it-is-progress-2026-12-25)
   - [D434 — Yubico's post-quantum beta is for a new YubiKey, so the YubiHSM 2 stays at none, and the YubiKey gets no row in an existing category (2026-12-27)](#d434--yubicos-post-quantum-beta-is-for-a-new-yubikey-so-the-yubihsm-2-stays-at-none-and-the-yubikey-gets-no-row-in-an-existing-category-2026-12-27)
   - [D435 — Nine news items of 23 to 27 December: six rows updated, no level moved, and X Layer read on its own chain (2026-12-27)](#d435--nine-news-items-of-23-to-27-december-six-rows-updated-no-level-moved-and-x-layer-read-on-its-own-chain-2026-12-27)
+  - [D436 — X Layer gets a Blockchains row, at Partly live for accounts, and its old keys are "Not stated" (2026-12-27)](#d436--x-layer-gets-a-blockchains-row-at-partly-live-for-accounts-and-its-old-keys-are-not-stated-2026-12-27)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -5259,6 +5260,38 @@ This was first set aside as being about a validator that is moving, while the ce
 - keeping the Aptos read's old date and adding a reference for the re-read, refused because the finding was identical.
 
 **Decided by:** an assistant default, accepted by the team lead. The P-256 ruling is the maintainer's.
+
+### D436 — X Layer gets a Blockchains row, at Partly live for accounts, and its old keys are "Not stated" (2026-12-27)
+
+**Decision:** X Layer, OKX's layer 2, gets a row on Blockchains, taking the page from 101 rows to 102. Accounts are **Partly live**, consensus is **None**, and the Old keys label is **Not stated**. This closes the follow-up [D234](#d234--twelve-priority-chains-added-and-the-four-claims-that-had-to-be-checked-first-2026-12-18) left open, where X Layer was the twelfth chain on the priority list and the only one still missing.
+
+**Why Partly live:** mainnet has verified ML-DSA-65 and SLH-DSA-SHA2-128s signatures since 23 December 2026, read on the chain itself ([D435](#d435--nine-news-items-of-23-to-27-december-six-rows-updated-no-level-moved-and-x-layer-read-on-its-own-chain-2026-12-27)). The legend's Partly live covers "an optional or experimental feature": OKX's code labels the ML-DSA verifier experimental, and only a contract account can use either verifier. Ordinary accounts still sign with ECDSA.
+
+**Why consensus is None:** a trusted sequencer orders blocks and withdrawals settle through AggLayer pessimistic proofs. Neither OKX's post-quantum roadmap nor its explorer page names a step for those keys.
+
+**Why the old keys are "Not stated", and not "Replaced":** the contract that switches an account's ECDSA key off is published and verified, and its behaviour was confirmed on the chain.
+
+- An account delegates by EIP-7702 to a contract OKX has approved, and that delegate switches the ECDSA key off; the node then refuses the key's transactions and authorisations.
+- Switching it back on has no condition, so the account can restore ECDSA through its delegate.
+- The only approved delegate's source is unverified, so nothing published shows that a post-quantum key controls the account once ECDSA is off.
+
+"Replaced" would fit the policy contract alone, but it asserts that the post-quantum key can hand authority back. **The label follows what is documented, and changes when the delegate's code is published.**
+
+**The verifier wording was checked by a cryptographer.** Both names are accurate, the live claim is dated because it rests on a configuration switch rather than a hard fork, "experimental" is said of ML-DSA alone, and the libraries are named with their pre-1.0 versions. The code cited is the commit OKX's hard fork release builds, not an earlier stored one.
+
+**The chain row cites the OKX row's references directly** (the release and the chain read), with no copies, as Abelian and NEAR already cite references from other categories. It carries no X handle: X Layer's account is not yet in the verified account graph, so under [D111](#d111--a-row-with-no-checked-channel-leaves-the-field-out-2026-12-13) the field is left out rather than guessed. It carries no market-cap id: no CoinMarketCap entry was matched to it, which is left for a later change.
+
+**Tests carry the new scope, and no assertion was weakened ([D26](#d26--test-edits-counts-and-fixtures-need-no-question-2026-12-11)):** the chain count in `tests/test_data.py` and `tests/test_coverage_data.py` goes from 101 to 102, and `DEFERRED_PROJECTS` in `tests/test_chain_rechecks_73.py` is now empty. The test class that reads it now checks nothing, and its own docstring says to delete it once the deferred projects have rows; that is left to a later change.
+
+**No page is added.** A Blockchains row renders on the Blockchains page; only chains with their own prose file get a page of their own. So the sitemap keeps its 79 URLs, and only the Blockchains page's date moves.
+
+**Alternatives considered:**
+
+- keeping X Layer inside the OKX row only, refused because a live mainnet chain would sit under an exchange;
+- accounts at Live, refused because the verifiers are labelled experimental and no ordinary account can use them;
+- Old keys at "Replaced", refused as above.
+
+**Decided by:** the maintainer approved the row and the Partly live level. The consensus level, the Old keys label and the wording are an assistant default, accepted by the team lead.
 
 ## Design, accessibility and theme
 
