@@ -74,8 +74,10 @@ class OtherTrackersTest(unittest.TestCase):
         self.assertIn("https://www.certik.com/post-quantum/migration", urls)
         for url, label, _ in OTHER_TRACKERS:
             self.assertIn(external_link(url, label), about)
+        # The home page no longer points to them: the maintainer's ruling of 27 Dec 2026 (D444).
         home = PAGES["home"](site)["index.html"]
-        self.assertIn('about.html#other-trackers', home)
+        self.assertNotIn('about.html#other-trackers', home)
+        self.assertNotIn("Other sites track the same migration", home)
 
 
 class LevelCriteriaTest(unittest.TestCase):

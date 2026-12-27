@@ -135,6 +135,7 @@ Each entry says who decided:
   - [D57 — Other trackers listed, not used as sources (2026-12-11)](#d57--other-trackers-listed-not-used-as-sources-2026-12-11)
   - [D187 — Alchemy's post-quantum readiness page joins the other trackers (2026-12-15)](#d187--alchemys-post-quantum-readiness-page-joins-the-other-trackers-2026-12-15)
   - [D353 — A fifth tracker joins the list, and no entry carries a third party's count (2026-12-23)](#d353--a-fifth-tracker-joins-the-list-and-no-entry-carries-a-third-partys-count-2026-12-23)
+  - [D444 — The home page no longer points to other trackers (2026-12-27)](#d444--the-home-page-no-longer-points-to-other-trackers-2026-12-27)
   - [D59 — The current classical scheme is cited (2026-12-11)](#d59--the-current-classical-scheme-is-cited-2026-12-11)
   - [D63 — Rows from the project's own sources, not aggregators (2026-12-12)](#d63--rows-from-the-projects-own-sources-not-aggregators-2026-12-12)
   - [D120 — Code references point to a commit, with lines (2026-12-13)](#d120--code-references-point-to-a-commit-with-lines-2026-12-13)
@@ -2523,7 +2524,7 @@ the field two things at once — the same objection D282 raised against giving o
 - **Decision:** the About page lists other tracking sites (DefiLlama's quantum-readiness page and CertiK's post-quantum migration page), one factual line each, with "They are not used as sources here."
 - **Decided by:** the maintainer asked to list them as alternatives. Plan D57.
 - **Why:** the maintainer wanted readers to see other trackers; [D27](#d27--sources-only-no-hypotheses-of-our-own-2026-12-11) keeps them out of the citations.
-- **Status:** extended by [D187](#d187--alchemys-post-quantum-readiness-page-joins-the-other-trackers-2026-12-15) (Alchemy's page).
+- **Status:** extended by [D187](#d187--alchemys-post-quantum-readiness-page-joins-the-other-trackers-2026-12-15) (Alchemy's page); the home page's link to the list is removed by [D444](#d444--the-home-page-no-longer-points-to-other-trackers-2026-12-27).
 
 ### D187 — Alchemy's post-quantum readiness page joins the other trackers (2026-12-15)
 
@@ -2541,6 +2542,13 @@ the field two things at once — the same objection D282 raised against giving o
 - **No operator is named anywhere on qrindex.org**, which is recorded here because it is the kind of thing a later reader would want to know and will not find on the site. As for every entry since [D57](#d57--other-trackers-listed-not-used-as-sources-2026-12-11), it is not a source: no row or status cites it, and the test that keeps tracker hosts out of the references covers it.
 - **Alternatives considered:** updating the count to 84, rejected for the staleness reason above; dating the count ("84 as of 23 Dec 2026"), rejected because it adds maintenance to a figure that serves the reader no better than its absence.
 - **Decided by:** the maintainer, on 2026-12-23 ("Add also https://qrindex.org/ in the list of alternative quantum readiness website"), and for the count, choosing to drop it over updating or dating it. The stale figure was found by the seat reviewing an external improvement document, which had flagged it correctly.
+
+### D444 — The home page no longer points to other trackers (2026-12-27)
+
+- **Decision:** the home page's intro drops its closing sentence, "Other sites track the same migration: other trackers", which linked to the About page's list. The About page keeps its "Other trackers" section and every entry in it ([D57](#d57--other-trackers-listed-not-used-as-sources-2026-12-11), [D187](#d187--alchemys-post-quantum-readiness-page-joins-the-other-trackers-2026-12-15), [D353](#d353--a-fifth-tracker-joins-the-list-and-no-entry-carries-a-third-partys-count-2026-12-23)).
+- **Why:** the maintainer judged it unnecessary on the main page ("no need to mention them in the main page").
+- **Test:** the check that the home page linked to the list is inverted, so it now checks that the home page does not; the About-page checks are unchanged.
+- **Decided by:** the maintainer, on 2026-12-27.
 
 ### D59 — The current classical scheme is cited (2026-12-11)
 

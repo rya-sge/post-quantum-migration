@@ -63,8 +63,7 @@ def _intro(site: Site, ctx: PageContext) -> str:
         "the date of the search that found nothing. It gathers published sources and adds no hypotheses of its own; "
         f'see <a href="{ctx.link("about.html")}#what-this-site-is">About</a>. It is a snapshot prepared with Claude, '
         "not investment advice and not a security audit of any project.</p>\n"
-        f'<p class="as-of">{snapshot} New to the topic? Start with <a href="{ctx.link("learn/index.html")}">Learn</a>. '
-        f'Other sites track the same migration: <a href="{ctx.link("about.html#other-trackers")}">other trackers</a>.</p>'
+        f'<p class="as-of">{snapshot} New to the topic? Start with <a href="{ctx.link("learn/index.html")}">Learn</a>.</p>'
         "</div>"
     )
 
@@ -243,7 +242,8 @@ def _dates_to_watch(site: Site, ctx: PageContext, build_day: date) -> str:
         f"<section><h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n"
         f"<p>The {len(shown)} soonest dates a source has set, as they stood on "
         f"{human_date(build_day.isoformat())}: network upgrades and migrations, and the deadlines "
-        f"standards bodies have set. A company's own target for its products is not here.{rest}</p>\n"
+        f"standards bodies have set. Dates a company has set for its own products, such as a wallet's planned "
+        f"release, are left out.{rest}</p>\n"
         + dates_to_watch_list(shown, site, ctx) + "</section>"
     )
 
