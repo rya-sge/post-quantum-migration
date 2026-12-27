@@ -7331,6 +7331,8 @@ Correction (2026-12-27): the branch was re-signed on 27 December, which gave the
 - `df4569f` is unsigned too, so the hash in the clause is not final either. The clause says what the line will name, not that this hash stays.
 - The file's preamble now says v0.5.0 carries such a clause, and why.
 
+**Status (2026-12-28):** the branch was re-signed and pushed. v0.5.0's line now names its cut commit, `c334508`, with no clause, and the preamble states the clause form as the rule for any release cut before a re-sign.
+
 **Why a line, and not none until the re-sign:** the changelog tests require a commit on every numbered release ([D408](#d408--each-release-names-the-commit-it-shipped-at-2026-12-25)). A release with no line would need an exemption in two tests, which weakens that check. The clause form of [D411](#d411--v010-names-the-last-commit-of-22-december-and-its-line-says-that-is-a-state-and-not-a-cut-2026-12-25) keeps every check and every line honest.
 
 **Alternatives considered:**

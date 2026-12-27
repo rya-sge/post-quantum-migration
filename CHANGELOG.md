@@ -66,15 +66,15 @@ A numbered release also names the commit it shipped at, on a line reading `Commi
 
 A hash that is not the commit that cut its release says so in a clause after it, set off by an em dash, so one line is never read as the other.
 
-v0.1.0, v0.4.0 and v0.5.0 each carry one. v0.1.0 names the last commit of 22 December, the state that release records, because the changelog was written that same evening and no commit cut the version. v0.4.0 names the last commit of 25 December, the day its work was built and published, because it was written up as a release afterwards.
+v0.1.0 and v0.4.0 each carry one. v0.1.0 names the last commit of 22 December, the state that release records, because the changelog was written that same evening and no commit cut the version. v0.4.0 names the last commit of 25 December, the day its work was built and published, because it was written up as a release afterwards.
 
-v0.5.0 names the last commit before its cut, because the branch is re-signed after a release is cut, and re-signing gives the cutting commit a new hash. Once the branch is re-signed, the line names the cut commit and loses its clause.
+A release cut before the branch is re-signed first names the last commit before its cut, with such a clause, because re-signing gives the cutting commit a new hash. Once the branch is re-signed, a follow-up names the cut commit and drops the clause, as it did for v0.5.0.
 
 ## Unreleased
 
 ## [v0.5.0] - 2026-12-27
 
-Commit: df4569f — the last commit before the one that cut this release: the line names the cut commit once the branch is re-signed.
+Commit: c334508
 
 ### Added
 
