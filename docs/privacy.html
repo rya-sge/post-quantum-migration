@@ -20,6 +20,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <script src="theme.js"></script>
+<link rel="preload" href="fonts/pq-tracker-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
@@ -55,10 +56,14 @@ and works without them.</p>
 <ul>
 <li><code>site.js</code> filters the list on the search page, sorts the status tables when you click a
 heading, shows one group of rows when you pick a "Show only" button, and hides the rows that lack the words you type
-in a "Filter rows" box. It also answers the search field in the header of every page, and the
+in a "Filter rows" box. On a category page it shows the rows as a list beside one row's details, and "Full table"
+puts the whole table back; on the home page it lights the squares of the total you pick.</li>
+<li><code>site.js</code> also answers the search field in the header of every page, and the
 <code>/</code> key that puts the cursor in it. The menus at the top of the page are the browser's own: it opens and
-closes them, and the script does nothing for them. It stores nothing: a chosen group is kept only in the page address
-(<code>#show-privacy</code>, for example), so you can link to it.</li>
+closes them, and the script does nothing for them.</li>
+<li><code>site.js</code> stores nothing. A chosen group, and a category page's choice between the list and the full
+table, are kept in the page address alone (<code>#show-privacy</code>, <code>#full-table</code>), so either can be
+linked to or bookmarked.</li>
 <li>The words you type in the header's field, or on the search page, are put in your browser's address bar as well
 (<code>#q=dilithium</code>, for example), so a search can be linked or bookmarked. Typed words stay in the address bar
 only: the part after the <code>#</code> is never sent in a request, so this site's host never receives them and they

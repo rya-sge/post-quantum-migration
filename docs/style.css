@@ -1,4 +1,4 @@
-/* Post-quantum migration tracker: one stylesheet, system fonts. Light and dark follow prefers-color-scheme, unless the
+/* Post-quantum migration tracker: one stylesheet, one font served by this site. Light and dark follow prefers-color-scheme, unless the
  * theme menu (theme.js) sets data-theme="light" or "dark" on <html>. */
 
 :root {
@@ -47,6 +47,19 @@
   --chart-classical: #5b616b; --chart-post-quantum: #0b57d0; --chart-hybrid: #b3541e; --chart-stripe: #ffffff;
   /* The single-colour bar of the build's charts (pq-readability-nav#D22). */
   --chart-neutral: #5b616b;
+  /* The home page's squares (log D394): one per entry, and stronger than the badges' bands because a 22 px square has
+     no word beside it. Hues follow the bands; inside a band the levels also step in lightness, and every square
+     carries its level's shape, so colour is never the only cue (log D92, and the palette in D401). */
+  --tile-production-bg: #0b5e2c;  --tile-production-fg: #ffffff;
+  --tile-live-bg: #2a8249;        --tile-live-fg: #ffffff;
+  --tile-partly-live-bg: #a9dab6; --tile-partly-live-fg: #0f5223;
+  --tile-testing-bg: #ffc83d;     --tile-testing-fg: #4a3800;
+  --tile-planned-bg: #6357c9;     --tile-planned-fg: #ffffff;
+  /* #cfcaf7 stood 9.1 delta E from the grey of "none" under tritanopia, which cvd_check reports as a FAIL;
+     #bfb4f8 stands 16.1 and keeps its letter at 5.65:1. Every other light pair stays where it was. */
+  --tile-research-bg: #bfb4f8;    --tile-research-fg: #372d94;
+  --tile-none-bg: #e4e6ea;        --tile-none-fg: #5b616b;
+  --selected: #e6effd;
 }
 
 /* The dark pair of the teal accent is #69cbcb (pq-plan74#D208): 9.40:1 on the dark --bg and 8.35:1 on the dark
@@ -70,6 +83,14 @@
     --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
     --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
     --chart-neutral: #a2a8b2;
+    --tile-production-bg: #6fe09a;  --tile-production-fg: #06210f;
+    --tile-live-bg: #2a8249;        --tile-live-fg: #ffffff;
+    --tile-partly-live-bg: #1f5230; --tile-partly-live-fg: #b5ecc3;
+    --tile-testing-bg: #f0b93a;     --tile-testing-fg: #2e2300;
+    --tile-planned-bg: #948bf5;     --tile-planned-fg: #15123a;
+    --tile-research-bg: #35327a;    --tile-research-fg: #d5d1ff;
+    --tile-none-bg: #2b2e34;        --tile-none-fg: #a2a8b2;
+    --selected: #22304a;
   }
 }
 
@@ -88,8 +109,41 @@
   --band-no-plan-bg: #2a2c30;  --band-no-plan-fg: #c9ccd2;
   --chart-classical: #a2a8b2; --chart-post-quantum: #8ab4ff; --chart-hybrid: #f0a070; --chart-stripe: #15171b;
   --chart-neutral: #a2a8b2;
+  --tile-production-bg: #6fe09a;  --tile-production-fg: #06210f;
+  --tile-live-bg: #2a8249;        --tile-live-fg: #ffffff;
+  --tile-partly-live-bg: #1f5230; --tile-partly-live-fg: #b5ecc3;
+  --tile-testing-bg: #f0b93a;     --tile-testing-fg: #2e2300;
+  --tile-planned-bg: #948bf5;     --tile-planned-fg: #15123a;
+  --tile-research-bg: #35327a;    --tile-research-fg: #d5d1ff;
+  --tile-none-bg: #2b2e34;        --tile-none-fg: #a2a8b2;
+  --selected: #22304a;
 }
 :root[data-theme="light"] { color-scheme: light; }
+
+/* PQ Tracker Sans (SIL Open Font License, fonts/OFL.txt), copied into the site and never fetched from another host
+   (log D400). It is a glyph subset of Archivo by Omnibus-Type, renamed because a subset is a Modified Version under
+   the OFL and clause 3 bars one from carrying "Archivo", which is a Reserved Font Name. The copyright notice and the
+   licence URL travel inside both files, and OFL.txt ships beside them.
+   One file holds every weight. The second is asked for only by a page with a letter outside the first one's range.
+
+   It sets the headings, the brand, the captions and the wall's big numbers, and nothing else. In the running text it
+   cost a `target-size` violation (WCAG 2.2 AA 2.5.8, serious) on chains.html and node-upgrades.html, 54 element
+   checks in all: the reference markers are too small to meet 24 px on their own and pass under the rule's spacing
+   exception, which `.ref + .ref` is calibrated for against the system font's metrics (log D198). Its wider box
+   for the same font-size puts a marker within 19.2 px of its neighbour on the line below, and neither a larger
+   margin, a taller line box in the cell nor a taller hit box recovers it - the last makes it worse, 86 checks,
+   because the boxes then overlap. Measured with axe-core 4.14.1 on this build: font in the running text, 54 checks;
+   headings only, none. */
+@font-face {
+  font-family: "PQ Tracker Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/pq-tracker-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "PQ Tracker Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/pq-tracker-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 * { box-sizing: border-box; }
 
@@ -394,7 +448,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .crumb-sep { color: var(--muted); margin-right: 0.2rem; }
 .breadcrumb a[aria-current="page"] { color: var(--fg); text-decoration: none; font-weight: 600; }
 .section-siblings { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
-.overview-table .section-row th { text-align: left; background: var(--panel); font-size: 1rem; padding-top: 0.6rem; }
+.overview-table .section-row :is(th, td) { text-align: left; font-weight: 700; background: var(--panel); font-size: 1rem; padding-top: 0.6rem; }
 
 main { max-width: 72rem; margin: 0 auto; padding: 1rem; }
 /* From 80rem (1280 px) a page that carries a wide data table widens to 90rem, so its columns wrap less; at 1440 px the
@@ -452,6 +506,9 @@ td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-n
    would push every other column out of the scroll box, so it wraps inside its own cell. It is a value and not a
    label, so the row heading it sits in is not bold. */
 .btc-address { overflow-wrap: anywhere; }
+/* A long identifier in running text breaks rather than pushing the page sideways: the changelog's
+   UNREGISTERED_VALIDATOR_WITHDRAWABILITY_DELAY ran 6 px past a 390 px screen. */
+main code { overflow-wrap: anywhere; }
 table.exposed-addresses tbody th.btc-address { min-width: 14rem; font-weight: 400; }
 /* The spelled-out name beside an output type's abbreviation, quieter than the abbreviation itself. */
 .type-spelled-out { font-size: 0.85rem; color: var(--muted); }
@@ -892,3 +949,190 @@ details.timeline-period > summary > .muted { font-size: 0.9rem; }
    first change type, and it is metadata about the release rather than an entry in it, so it reads smaller and
    muted: a reader scanning the entries should not mistake the line for one of them. */
 .release-commit { margin: 0.2rem 0 0.9rem; font-size: 0.9rem; color: var(--muted); }
+/* ---- The home page (logs D394, D395) ------------------------------------------------------------------------------- */
+main:has(> .status-wall) { max-width: 84rem; }
+main:has(> .status-wall) > h1 { max-width: 20ch; margin: 2rem 0 1rem; font-size: clamp(2.1rem, 1.3rem + 3vw, 3.4rem); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
+@media (min-width: 64rem) {
+  main:has(> .status-wall) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 4rem; }
+  main:has(> .status-wall) > * { grid-column: 1 / -1; min-width: 0; }
+  main:has(> .status-wall) > h1 { grid-column: 1; align-self: center; }
+  main:has(> .status-wall) > .home-intro { grid-column: 2; margin-top: 2rem; }
+}
+.home-intro { max-width: 46rem; }
+.home-intro p { margin: 0 0 0.6rem; }
+
+.tile { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 3px; font-size: 13px; line-height: 1; text-decoration: none; }
+.tile-production { background: var(--tile-production-bg); color: var(--tile-production-fg); }
+.tile-live { background: var(--tile-live-bg); color: var(--tile-live-fg); }
+.tile-partly-live { background: var(--tile-partly-live-bg); color: var(--tile-partly-live-fg); }
+.tile-testing { background: var(--tile-testing-bg); color: var(--tile-testing-fg); }
+.tile-planned { background: var(--tile-planned-bg); color: var(--tile-planned-fg); }
+.tile-research { background: var(--tile-research-bg); color: var(--tile-research-fg); }
+.tile-none { background: var(--tile-none-bg); color: var(--tile-none-fg); }
+.tile-not-covered, .tile-not-recorded { border: 1px solid var(--muted); color: var(--muted); }
+.tile-na { border: 1px dashed var(--muted); color: var(--muted); }
+/* A pale square has to show its own edge. On the page's white the "none" fill reads 1.25:1 and the testing fill
+   1.55:1, and in the dark theme "none" reads 1.32:1 and research 1.61:1, all under the 3:1 that WCAG 2.2 asks of a
+   graphical object whose boundary carries meaning (1.4.11) - and the wall's whole claim is that each square is one
+   entry, so a square nobody can see is an entry nobody can count. The edge is the square's own letter colour, which
+   is at least 4.5:1 on its fill in both themes. The outlined levels (not covered, n/a, not recorded) already carry
+   a border, and the four dark fills need none. */
+.tile-partly-live, .tile-testing, .tile-research, .tile-none { box-shadow: inset 0 0 0 1px currentColor; }
+
+/* The half and three-quarter circles are drawn: most system fonts set those two characters at half the size of the
+   others, too small to read in a square. The character stays in the page for a reader of its text. */
+.tile-testing, .tile-partly-live { font-size: 0; }
+.tile-testing::before, .tile-partly-live::before { content: ""; width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 50%; }
+.tile-testing::before { background: linear-gradient(90deg, currentColor 50%, transparent 0); }
+.tile-partly-live::before { background: conic-gradient(currentColor 75%, transparent 0); }
+
+.wall-totals { display: grid; grid-template-columns: 1.25fr 0.8fr 1.1fr 0.85fr 1.1fr; margin: 1rem 0 0; padding: 0; list-style: none; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--border); }
+.wall-total { position: relative; display: flex; flex-direction: column; padding: 1rem 1rem 1.1rem; border-left: 1px solid var(--border); }
+.wall-total:first-child { border-left: 0; }
+.wall-total strong { font-size: 2.6rem; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.wall-total-name { margin: 0.15rem 0 0.5rem; font-size: 1.05rem; font-weight: 650; }
+.wall-level { display: flex; align-items: center; gap: 0.5rem; min-height: 28px; font-size: 0.9rem; }
+/* The script puts a button over the whole total: its words are the total's name, so the numbers stay plain text. */
+.wall-total button { font: inherit; font-weight: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+.wall-total button::after { content: ""; position: absolute; inset: 0; }
+.wall-total:has(button):hover { background: var(--panel); }
+.wall-total:has(button[aria-pressed="true"]) { background: var(--selected); box-shadow: inset 0 -4px 0 var(--link); }
+.wall-total button:focus-visible { outline: 0; }
+.wall-total button:focus-visible::after { outline: 3px solid var(--link); outline-offset: -3px; }
+.wall-note { min-height: 2.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.75rem 0 0; }
+.wall-note button { font: inherit; font-weight: 600; color: var(--fg); background: var(--bg); border: 1px solid var(--muted); border-radius: 0.4rem; min-height: 2.75rem; padding: 0 0.9rem; cursor: pointer; }
+.wall-section { scroll-margin-top: 1rem; }
+.wall-section h3 { margin: 1.4rem 0 0; padding-bottom: 0.4rem; font-size: 1rem; border-bottom: 1px solid var(--fg); }
+.wall-row { position: relative; display: grid; grid-template-columns: 14.5rem minmax(0, 1fr) 13rem; gap: 0.25rem 1.25rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.wall-row p { margin: 0; }
+.wall-name { font-weight: 600; line-height: 1.3; }
+.wall-layer { display: block; font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+.wall-tiles { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.wall-tiles li { display: flex; }
+.wall-count { text-align: right; font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wall-count strong { font-size: 1.2rem; color: var(--fg); }
+/* The square under the pointer names itself where its line's count is, so no card covers the squares around it. */
+.wall-tiles .tile:hover, .wall-tiles .tile:focus-visible { outline: 3px solid var(--fg); outline-offset: 1px; opacity: 1; }
+/* The square under the keyboard is the one the arrow keys moved to, and it is drawn like the one under the pointer:
+   `site.js` leaves one square of each line in the tab order and moves within the line with the arrow keys, so the
+   wall costs a reader one stop per line rather than one per square (log D402). Without the script every square keeps its own stop. */
+.wall-tiles .tile:hover::after, .wall-tiles .tile:focus-visible::after {
+  content: attr(aria-label); position: absolute; z-index: 1; top: 0; right: 0; bottom: 1px; width: 13rem;
+  display: flex; align-items: center; justify-content: flex-end; text-align: right;
+  background: var(--bg); color: var(--fg); font-size: 0.9rem; font-weight: 600; line-height: 1.3;
+}
+.status-wall[data-highlight] .wall-tiles .tile:not(.highlighted):not(:hover) { opacity: 0.16; }
+.wall-rule { max-width: 60rem; font-size: 0.9rem; color: var(--muted); }
+.same-counts > summary { cursor: pointer; color: var(--link); font-weight: 600; }
+.same-counts > summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.home-news { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: 0 4rem; }
+.home-news > section { min-width: 0; }
+.home-news ul { padding: 0; list-style: none; }
+.home-news li { margin: 0; padding: 0.85rem 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.level-meanings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0 2rem; }
+.level-meanings > div { padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+.level-meanings dt { margin: 0 0 0.35rem; }
+.level-meanings dd { margin: 0; }
+@media (max-width: 60rem) {
+  .wall-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wall-total, .wall-total:first-child { border-left: 0; border-top: 1px solid var(--border); padding: 0.85rem 0.75rem; }
+  .wall-total:nth-child(-n+2) { border-top: 0; }
+  .wall-total:nth-child(even) { border-left: 1px solid var(--border); }
+  .wall-total:last-child { grid-column: 1 / -1; }
+  .wall-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 0.75rem; }
+  .wall-tiles { grid-column: 1 / -1; grid-row: 2; }
+  .wall-layer { display: inline; }
+  .wall-tiles .tile:hover::after, .wall-tiles .tile:focus-visible::after { bottom: auto; min-height: 2.75rem; width: 60%; }
+}
+
+/* ---- A category's rows as a list beside one row's details (logs D397, D398) --------------------------------------------
+   Everything here is held to the screen and to a page `theme.js` has marked: printed, or without JavaScript, the
+   page is the whole table with every row's details under it. The mark is set before the first paint, so the list is
+   the first thing drawn and nothing moves when `site.js` arrives. `.full-table` is the reader's own choice. */
+.view-switch, .row-panel { display: none; }
+.level-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem; }
+@media (min-width: 40.0625rem) { .table-filter-label { float: left; margin: 0.25rem 0.75rem 0 0; } }
+.level-filter-layer { margin-right: 0.3rem; font-size: 0.9rem; font-weight: 600; }
+.table-filter .level-filter button { border-radius: 0.3rem; }
+@media screen {
+  .js .view-switch { display: flex; gap: 0; margin: 1rem 0 0.5rem; }
+  .view-switch button { font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--fg); background: var(--bg); border: 1px solid var(--muted); min-height: 44px; padding: 0 1rem; cursor: pointer; }
+  .view-switch button:first-child { border-radius: 0.4rem 0 0 0.4rem; }
+  .view-switch button:last-child { border-left: 0; border-radius: 0 0.4rem 0.4rem 0; }
+  .view-switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .view-switch button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+  .js .rows-and-panel:not(.full-table) ~ .row-details { display: none; }
+  .js .rows-and-panel:not(.full-table) .in-panel,
+  .js .rows-and-panel:not(.full-table) tbody .see-also,
+  .js .rows-and-panel:not(.full-table) tbody .key-tech,
+  .js .rows-and-panel:not(.full-table) tbody .key-tech + br,
+  .js .rows-and-panel:not(.full-table) td[data-label="PQ schemes"],
+  .js .rows-and-panel:not(.full-table) td[data-label="Signatures today"],
+  .js .rows-and-panel:not(.full-table) td[data-label="Classical today"],
+  .js .rows-and-panel:not(.full-table) td[data-label="Next milestone"],
+  .js .rows-and-panel:not(.full-table) td[data-label="Rollup stage (ETHBEAT)"],
+  .js .rows-and-panel:not(.full-table) td[data-label="Country (headquarters)"],
+  .js .rows-and-panel:not(.full-table) td[data-label="Customer action"] { display: none; }
+  .js .rows-and-panel:not(.full-table) table.status-table { min-width: 0; }
+  .js .rows-and-panel:not(.full-table) table.status-table tbody th { min-width: 0; }
+  /* The columns the list keeps have to fit three fifths of the page: from 80 rem the box around them clips, with no
+     scrollbar to say so (log D244), and tests/pw/tables.spec.mjs measures it. */
+  .js .rows-and-panel:not(.full-table) tbody .where { display: block; }
+  .js .rows-and-panel:not(.full-table) :is(th, td) { padding-left: 0.4rem; padding-right: 0.4rem; }
+  .js .rows-and-panel:not(.full-table) tbody tr.selected > * { background: var(--selected); }
+  .js .rows-and-panel:not(.full-table) tbody tr:hover > * { background: var(--panel); }
+  .js .rows-and-panel:not(.full-table) tbody tr.selected:hover > * { background: var(--selected); }
+
+  .rows-and-panel:not(.full-table) .row-panel .entry { margin: 0; }
+  .row-panel .entry > h3 { margin: 0; font-size: 1.6rem; line-height: 1.2; outline-offset: 4px; }
+  .row-panel .entry > ul { padding-left: 1.2rem; overflow-wrap: anywhere; }
+  .row-panel .entry > ul > li { margin: 0.6rem 0; }
+  .back-to-list { margin: 0 0 1rem; }
+  .back-to-list a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--muted); border-radius: 0.4rem; font-weight: 600; color: var(--fg); text-decoration: none; }
+  .row-facts { margin: 1rem 0; border-top: 1px solid var(--fg); }
+  .row-facts > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .row-facts dt { margin: 0 0 0.25rem; font-size: 0.9rem; }
+  .row-facts dd { margin: 0; overflow-wrap: anywhere; }
+  .row-facts > .brief { display: flex; justify-content: space-between; gap: 1rem; }
+  .row-facts > .brief dt { margin: 0; }
+  .row-facts .status { float: right; margin: -1.75rem 0 0; }
+  .row-facts .where { display: block; }
+}
+/* From 72 rem the list and the panel sit side by side; the panel follows the reader down the list and scrolls inside
+   itself, and the list stays in the page's own scroll, so no box traps it (log D150). */
+@media screen and (min-width: 72rem) {
+  .js .rows-and-panel:not(.full-table) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .js .rows-and-panel:not(.full-table) .row-panel { display: block; position: sticky; top: 0; max-height: 100vh; min-height: 30rem; margin: 1rem 0; padding: 0.25rem 0.75rem 1.5rem 0; overflow-y: auto; }
+  .js .rows-and-panel:not(.full-table) .row-panel[hidden] { visibility: hidden; }
+  .back-to-list { display: none; }
+}
+/* A badge in the list may wrap at every width the list sits beside the panel: from 80 rem the box clips, and with the
+   badges held to one line Blockchains' list ran 24 px past its box (tests/pw/tables.spec.mjs). */
+@media screen and (min-width: 72rem) {
+  .js .rows-and-panel:not(.full-table) tbody .status { white-space: normal; }
+}
+/* Below 72 rem the panel takes the list's place once a row is chosen. */
+@media screen and (max-width: 71.9375rem) {
+  .js .rows-and-panel.row-open:not(.full-table) .row-panel { display: block; scroll-margin-top: 0.5rem; }
+  .js .rows-and-panel.row-open:not(.full-table) .table-scroll { display: none; }
+  /* A group of buttons stays on one line, which scrolls sideways inside its own box: wrapped, the groups of the
+     Blockchains page stood 730 px tall above the first row. */
+  .table-filter [role="group"] { flex-wrap: nowrap; overflow-x: auto; padding: 4px; margin: 0.3rem -4px 0; }
+  .table-filter [role="group"] > * { flex: none; }
+  .table-filter button { min-height: 44px; }
+}
+@media screen and (max-width: 40rem) {
+  .js .rows-and-panel:not(.full-table) table.status-table tbody tr { padding: 0.6rem 0; }
+  .js .rows-and-panel:not(.full-table) table.status-table tbody th { padding: 0 0.5rem 0.2rem; }
+  .js .rows-and-panel:not(.full-table) table.status-table td[data-label] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.15rem 0.5rem; }
+  .js .rows-and-panel:not(.full-table) table.status-table td[data-label]::before { font-weight: 400; margin-right: auto; }
+  .js .rows-and-panel:not(.full-table) table.status-table td:is([data-label="Rank"], [data-label="PQ schemes"], [data-label="Signatures today"], [data-label="Classical today"], [data-label="Next milestone"], [data-label="Rollup stage (ETHBEAT)"], [data-label="Country (headquarters)"], [data-label="Customer action"]) { display: none; }
+  .js .rows-and-panel:not(.full-table) table.status-table td br { display: none; }
+}
+/* The typeface, where it shows: the headline a reader lands on, the numbers over the wall, and the words that label
+   a figure or a table. The running text and the cells keep the system font, for the reason in the @font-face note. */
+h1, h2, h3, h4, .brand, .subtitle, .wall-total strong, .wall-total-name, .watch-countdown,
+figcaption, caption, .legend-title, .level-summary-title {
+  font-family: "PQ Tracker Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}

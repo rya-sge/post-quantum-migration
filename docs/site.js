@@ -768,6 +768,306 @@
     target.scrollIntoView();
   }
 
+  /* ---- The home page's squares (log D394) -------------------------------------------------------------------------
+   * Each total becomes a button over the squares it adds up: they stay lit, the others fade, and the lines are put in
+   * order of that total's share, largest first. A second press, or the button beside the note, puts the page back. */
+  function setUpWall() {
+    var wall = document.querySelector(".status-wall");
+    if (!wall) { return; }
+    var note = wall.querySelector(".wall-note");
+    var plainNote = note.textContent;
+    var totals = Array.prototype.slice.call(wall.querySelectorAll(".wall-total"));
+    var sections = Array.prototype.slice.call(wall.querySelectorAll(".wall-section"));
+    var rows = Array.prototype.slice.call(wall.querySelectorAll(".wall-row")).map(function (row) {
+      var count = row.querySelector(".wall-count");
+      return { element: row, section: row.parentNode, count: count, plain: count.cloneNode(true),
+        tiles: Array.prototype.slice.call(row.querySelectorAll(".wall-tiles .tile")) };
+    });
+    var ranked = document.createElement("div");
+    ranked.hidden = true;
+    wall.appendChild(ranked);
+
+    function putBack() {
+      wall.removeAttribute("data-highlight");
+      rows.forEach(function (row) {
+        row.section.appendChild(row.element);
+        row.element.replaceChild(row.plain.cloneNode(true), row.element.querySelector(".wall-count"));
+      });
+      sections.forEach(function (section) { section.hidden = false; });
+      ranked.hidden = true;
+      note.textContent = plainNote;
+    }
+
+    function highlight(total) {
+      var levels = total.getAttribute("data-levels").split(" ");
+      var counted = total.getAttribute("data-counted");
+      var lit = 0;
+      rows.forEach(function (row) {
+        row.lit = 0;
+        row.tiles.forEach(function (tile) {
+          var wanted = levels.some(function (level) { return tile.classList.contains("tile-" + level); });
+          tile.classList.toggle("highlighted", wanted);
+          if (wanted) { row.lit += 1; }
+        });
+        lit += row.lit;
+        var count = textElement("p", "wall-count", "");
+        count.appendChild(textElement("strong", "", String(row.lit)));
+        count.appendChild(document.createTextNode(" of " + row.tiles.length + " " + counted));
+        row.element.replaceChild(count, row.element.querySelector(".wall-count"));
+      });
+      rows.slice().sort(function (one, other) {
+        return other.lit / other.tiles.length - one.lit / one.tiles.length || other.lit - one.lit;
+      }).forEach(function (row) { ranked.appendChild(row.element); });
+      sections.forEach(function (section) { section.hidden = true; });
+      ranked.hidden = false;
+      wall.setAttribute("data-highlight", total.getAttribute("data-wall-group"));
+      note.textContent = lit + " entries " + counted + ", the categories with the largest share first. ";
+      var back = textElement("button", "", "Show every category in order");
+      back.type = "button";
+      back.addEventListener("click", function () { choose(null); totals[0].querySelector("button").focus(); });
+      note.appendChild(back);
+    }
+
+    function choose(chosen) {
+      totals.forEach(function (total) {
+        total.querySelector("button").setAttribute("aria-pressed", total === chosen ? "true" : "false");
+      });
+      putBack();
+      if (chosen) { highlight(chosen); }
+    }
+
+    rows.forEach(function (row) { oneStopPerLine(row.tiles); });
+    note.setAttribute("aria-live", "polite");
+    totals.forEach(function (total) {
+      var name = total.querySelector(".wall-total-name");
+      var button = textElement("button", "", name.textContent);
+      button.type = "button";
+      button.setAttribute("aria-pressed", "false");
+      name.textContent = "";
+      name.appendChild(button);
+      button.addEventListener("click", function () {
+        choose(button.getAttribute("aria-pressed") === "true" ? null : total);
+      });
+    });
+  }
+
+  /* One line of squares, one tab stop. The squares are ordinary links in the markup, so a reader with no script
+   * reaches every one of them; with the script a line costs one stop and the arrow keys move inside it, which is the
+   * pattern a toolbar uses. Home and End go to the ends of the line, and the stop follows the square last visited, so
+   * tabbing back into the wall returns to where the reader was. */
+  function oneStopPerLine(tiles) {
+    if (tiles.length < 2) { return; }
+    var at = 0;
+
+    function stopAt(next) {
+      at = Math.max(0, Math.min(tiles.length - 1, next));
+      tiles.forEach(function (tile, index) { tile.tabIndex = index === at ? 0 : -1; });
+      tiles[at].focus();
+    }
+
+    tiles.forEach(function (tile, index) {
+      tile.tabIndex = index === 0 ? 0 : -1;
+      tile.addEventListener("focus", function () {
+        at = index;
+        tiles.forEach(function (other, which) { other.tabIndex = which === index ? 0 : -1; });
+      });
+      tile.addEventListener("keydown", function (event) {
+        /* Left and right only: a line wraps over several visual rows, so down would be the next row of the same
+         * line as often as the next line, and the page's own scroll is what a reader expects from it. */
+        var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (step) { event.preventDefault(); stopAt(at + step); return; }
+        if (event.key === "Home") { event.preventDefault(); stopAt(0); }
+        if (event.key === "End") { event.preventDefault(); stopAt(tiles.length - 1); }
+      });
+    });
+  }
+
+  /* The one word the address carries for a category page's view (log D415). No element has this id, so a browser
+   * loading `chains.html#full-table` scrolls nowhere and the page opens at the top, as it should. */
+  var FULL_TABLE = "full-table";
+
+  /* ---- A category's rows as a list beside one row's details (log D398) --------------------------------------------
+   * The address chooses the row, as it always has: a name links to its row's details (`#e-aptos`), and this moves that
+   * section into the panel instead of letting the page jump to it. So every link into a row or its details, from this
+   * site or another, lands on the same words. The section is moved and never copied, so its anchors stay unique; the
+   * row's own cells are copied beside it, with ids of their own. */
+  function setUpRowPanel() {
+    var box = document.querySelector(".rows-and-panel");
+    var details = document.querySelector(".row-details");
+    var switcher = document.querySelector(".view-switch");
+    if (!box || !switcher) { return; }
+    var panel = box.querySelector(".row-panel");
+    /* The panel's own heading is in the page, so that the `<h3>` of a row's details never opens the page two levels
+     * below the `<h1>`. It is not the panel's content and is never cleared with it. */
+    var panelHeading = panel.querySelector(".panel-heading");
+    var table = box.querySelector("table.status-table");
+    var sideBySide = window.matchMedia("(min-width: 72rem)");
+    var chosen = null;  // { row, section, facts, place }
+
+    function sectionOf(row) { return document.getElementById("e-" + row.id.slice(4)); }
+    function rowOf(section) { return document.getElementById("row-" + section.id.slice(2)); }
+    function nameOf(row) { return row.querySelector("th[scope=row]"); }
+
+    /* A copy whose ids, and whatever in it points at them, are its own. */
+    function copied(node) {
+      var copy = node.cloneNode(true);
+      var renamed = Object.create(null);
+      Array.prototype.forEach.call(copy.querySelectorAll("[id]"), function (element) {
+        renamed[element.id] = element.id + "-panel";
+        element.id = renamed[element.id];
+      });
+      ["popovertarget", "aria-controls", "aria-describedby", "aria-labelledby"].forEach(function (name) {
+        Array.prototype.forEach.call(copy.querySelectorAll("[" + name + "]"), function (element) {
+          var target = renamed[element.getAttribute(name)];
+          if (target) { element.setAttribute(name, target); }
+        });
+      });
+      return copy;
+    }
+
+    function factLine(label, nodes) {
+      var value = document.createElement("dd");
+      nodes.forEach(function (node) { value.appendChild(node); });
+      /* A word or a number needs no line of its own under its label. */
+      var brief = !value.querySelector("a, .status") && value.textContent.trim().length <= 20;
+      var line = textElement("div", brief ? "brief" : "", "");
+      line.appendChild(textElement("dt", "", label));
+      line.appendChild(value);
+      return line;
+    }
+
+    function factsOf(row) {
+      var facts = textElement("dl", "row-facts", "");
+      Array.prototype.forEach.call(row.querySelectorAll("td[data-label]"), function (cell) {
+        facts.appendChild(factLine(cell.getAttribute("data-label"), Array.prototype.slice.call(copied(cell).childNodes)));
+      });
+      return facts;
+    }
+
+    function clearPanel() {
+      if (!chosen) { return; }
+      chosen.row.classList.remove("selected");
+      chosen.facts.remove();
+      if (chosen.place) { chosen.place.replaceWith(chosen.section); }
+      while (panel.lastChild && panel.lastChild !== panelHeading) { panel.removeChild(panel.lastChild); }
+      chosen = null;
+    }
+
+    function choose(row) {
+      if (chosen && chosen.row === row) { return; }
+      clearPanel();
+      var section = sectionOf(row);
+      var place = null;
+      if (section) {
+        place = document.createComment("the chosen row's details are in the panel");
+        section.replaceWith(place);
+      } else {  /* a row with nothing beyond its cells has no section (#D286): the panel still names it */
+        section = textElement("section", "entry", "");
+        section.appendChild(textElement("h3", "", nameOf(row).firstChild.textContent));
+      }
+      var facts = factsOf(row);
+      var pointer = nameOf(row).querySelector(".see-also");
+      if (pointer) { facts.appendChild(factLine("Elsewhere on this site", [copied(pointer)])); }
+      var listing = section.querySelector(":scope > ul") || section.querySelector(":scope > .back-to-table");
+      section.insertBefore(facts, listing);
+      /* On a narrow screen the panel has taken the list's place, so the way back is the first thing in it. */
+      var back = textElement("p", "back-to-list", "");
+      var link = textElement("a", "", "Back to the list");
+      link.href = "#" + row.id;
+      back.appendChild(link);
+      panel.appendChild(back);
+      panel.appendChild(section);
+      panel.scrollTop = 0;
+      panel.hidden = false;
+      row.classList.add("selected");
+      chosen = { row: row, section: section, facts: facts, place: place };
+    }
+
+    function firstShownRow() {
+      return Array.prototype.filter.call(table.tBodies[0].rows, function (row) { return !row.hidden; })[0];
+    }
+
+    function showAs(view, writeAddress) {
+      var whole = view === "table";
+      if (whole) { clearPanel(); }
+      box.classList.toggle("full-table", whole);
+      Array.prototype.forEach.call(switcher.querySelectorAll("button"), function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-view") === view ? "true" : "false");
+      });
+      if (writeAddress) { putInAddress(whole); }
+      if (!whole && sideBySide.matches && !chosen) { choose(firstShownRow()); }
+    }
+
+    /* The choice is in the address and nowhere else (log D415): `#full-table` survives a reload and can be sent to
+     * someone, and the site stores nothing in the browser, which is not a thing this design gets to change.
+     * `replaceState` rather than assigning the hash, so the choice adds no step to the Back button and fires no
+     * `hashchange` for `followAddress` to answer. A reader who then clicks a row replaces the flag with that row's
+     * own address: the view stays as it is, and what they can share from then on is the row rather than the view. */
+    function putInAddress(whole) {
+      var here = window.location.pathname + window.location.search;
+      try { window.history.replaceState(null, "", whole ? here + "#" + FULL_TABLE : here); } catch (refused) { /* a
+        browser that will not rewrite a file:// address: the view still changed, only the address did not */ }
+    }
+
+    function focusQuietly(element) {
+      if (!element) { return; }
+      if (!element.matches("a, button")) { element.setAttribute("tabindex", "-1"); }
+      element.focus({ preventScroll: true });
+    }
+
+    /* Where the address leads. `asked` is a reader's own click, which the focus follows; at load it stays put. */
+    function followAddress(asked) {
+      if (box.classList.contains("full-table")) { return; }
+      var wanted = "";
+      try { wanted = decodeURIComponent(window.location.hash.slice(1)); } catch (unreadable) { wanted = ""; }
+      var target = wanted ? document.getElementById(wanted) : null;
+      var section = target ? target.closest("section.entry") : null;
+      var row = section ? rowOf(section) : (target ? target.closest("tr[id^='row-']") : null);
+      if (row) { row.hidden = false; }
+      if (section && row) {
+        choose(row);
+        box.classList.add("row-open");
+        if (target !== section) { target.scrollIntoView({ block: sideBySide.matches ? "nearest" : "start" }); }
+        else if (!sideBySide.matches) { panel.scrollIntoView(); }
+        else if (!asked) { row.scrollIntoView({ block: "center" }); }
+        if (asked) { focusQuietly(target === section ? section.querySelector("h3") : target); }
+        return;
+      }
+      /* A reference, a heading, a filter's name: the browser has gone there, and the chosen row stays as it was. */
+      if (target && !row && !(details && details.contains(target))) {
+        if (sideBySide.matches && !chosen) { choose(firstShownRow()); target.scrollIntoView(); }
+        return;
+      }
+      box.classList.remove("row-open");
+      if (row) {
+        if (sideBySide.matches) { choose(row); }
+        row.scrollIntoView({ block: "center" });
+        if (asked) { focusQuietly(nameOf(row).querySelector("a")); }
+        return;
+      }
+      if (target && details && details.contains(target)) { showAs("table", false); target.scrollIntoView(); return; }
+      if (sideBySide.matches && !chosen) { choose(firstShownRow()); }
+    }
+
+    Array.prototype.forEach.call(switcher.querySelectorAll("button"), function (button) {
+      button.addEventListener("click", function () { showAs(button.getAttribute("data-view"), true); });
+    });
+    window.addEventListener("hashchange", function () {
+      /* A shared `#full-table` link opened in a tab that already holds this page is a `hashchange`, not a load, so
+       * the address has to be answered in both places or the link works only from cold (log D415). */
+      if (window.location.hash.slice(1) === FULL_TABLE) { showAs("table", false); return; }
+      followAddress(true);
+    });
+    sideBySide.addEventListener("change", function () {
+      if (sideBySide.matches && !chosen && !box.classList.contains("full-table")) { choose(firstShownRow()); }
+    });
+    /* Paper has room for everything, and no panel to choose with. */
+    window.addEventListener("beforeprint", clearPanel);
+    window.addEventListener("afterprint", function () { followAddress(false); });
+    if (window.location.hash.slice(1) === FULL_TABLE) { showAs("table", false); }
+    followAddress(false);  /* returns at once when the line above has opened the whole table */
+  }
+
   /* T13, the header's menus: there is no code here any more, and that is the point.
    * The section panels are native popovers (pq-plan74#D207) and the phone drawer is one too (log D212), so the
    * browser opens one panel, closes the others, closes the open one on Escape, closes on a click outside, gives
@@ -782,5 +1082,7 @@
   setUpFilters();
   setUpRowFilter();
   setUpListFilters();
+  setUpWall();
+  setUpRowPanel();
   openFoldsAroundTheTarget();
 }());

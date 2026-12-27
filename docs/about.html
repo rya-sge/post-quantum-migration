@@ -20,6 +20,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <script src="theme.js"></script>
+<link rel="preload" href="fonts/pq-tracker-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
@@ -64,8 +65,8 @@ its word, so no level is ever told apart by colour alone.</p>
 <tbody><tr><td data-label="Colour band">In use</td><td data-label="Status"><span class="status status-production" title="in use, with proof beyond the provider&#x27;s own announcement"><span class="shape" aria-hidden="true">■</span> In production</span></td><td data-label="Meaning">in use, with proof beyond the provider&#x27;s own announcement</td></tr><tr><td data-label="Colour band">In use</td><td data-label="Status"><span class="status status-live" title="available now by the provider&#x27;s own statement or code; no real use found yet"><span class="shape" aria-hidden="true">●</span> Live (announced)</span></td><td data-label="Meaning">available now by the provider&#x27;s own statement or code; no real use found yet</td></tr><tr><td data-label="Colour band">In use</td><td data-label="Status"><span class="status status-partly-live" title="in real use, but limited: optional or experimental, some accounts only, or one part still classical"><span class="shape" aria-hidden="true">◕</span> Partly live</span></td><td data-label="Meaning">in real use, but limited: optional or experimental, some accounts only, or one part still classical</td></tr><tr><td data-label="Colour band">Testing</td><td data-label="Status"><span class="status status-testing" title="usable on a public testnet or devnet, in a pilot, or in released software not yet switched on"><span class="shape" aria-hidden="true">◐</span> Testing</span></td><td data-label="Meaning">usable on a public testnet or devnet, in a pilot, or in released software not yet switched on</td></tr><tr><td data-label="Colour band">Planned or research</td><td data-label="Status"><span class="status status-planned" title="on a roadmap or in a proposal"><span class="shape" aria-hidden="true">◇</span> Planned</span></td><td data-label="Meaning">on a roadmap or in a proposal</td></tr><tr><td data-label="Colour band">Planned or research</td><td data-label="Status"><span class="status status-research" title="a proof of concept, benchmark or paper only"><span class="shape" aria-hidden="true">△</span> Research</span></td><td data-label="Meaning">a proof of concept, benchmark or paper only</td></tr><tr><td data-label="Colour band">No plan</td><td data-label="Status"><span class="status status-none" title="no published plan found"><span class="shape" aria-hidden="true">✕</span> None</span></td><td data-label="Meaning">no published plan found</td></tr><tr><td data-label="Colour band">No plan</td><td data-label="Status"><span class="status status-not-covered" title="outside the published plan"><span class="shape" aria-hidden="true">○</span> Not covered</span></td><td data-label="Meaning">outside the published plan</td></tr><tr><td data-label="Colour band">No plan</td><td data-label="Status"><span class="status status-na" title="not applicable"><span class="shape" aria-hidden="true">–</span> n/a</span></td><td data-label="Meaning">not applicable</td></tr></tbody>
 </table></div>
 <h3 id="reading-tables">Reading a category table</h3>
-<p id="summary-line">Above each table, a line per layer counts the rows at each level, from the same data as the table.
-It gives the overview before the rows; it is a count, not a verdict on any row.</p>
+<p id="summary-line">Under each table, a line per layer counts the rows at each level, from the same data as the table.
+It is a count, not a verdict on any row.</p>
 <p id="short-lines">A long cell shows its level and one short line. The &ldquo;more&rdquo; link opens the cell&rsquo;s
 full text in the row&rsquo;s details, with its sources.</p>
 <p>A short line restates that text in fewer words: it adds no fact, no number and no source of its own. A cell that is already
@@ -163,8 +164,10 @@ sources and is never copied from the site that gave the idea.</p>
 <h2 id="how-it-is-built">How it is built</h2>
 <p>The facts live in JSON data files. A short Python program using only the standard library checks every
 reference and turns the data into these static pages, which GitHub Pages serves.</p>
-<p>The pages use no web fonts and
-nothing from another host; the &ldquo;?&rdquo; help next to a term is a native browser popover. One small local
+<p>Headings are set in PQ Tracker Sans, a subset of <a href="https://github.com/Omnibus-Type/Archivo" target="_blank" rel="noopener noreferrer">Archivo<span class="new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> renamed as its SIL
+Open Font License requires, in two files this site serves itself; the running text keeps your system&rsquo;s font.</p>
+<p>The pages load nothing from another host; the &ldquo;?&rdquo; help
+next to a term is a native browser popover. One small local
 script filters the search page and sorts and filters the tables; it sends and stores nothing, and the pages work
 without it.
 See the <a href="privacy.html">privacy page</a>.</p>
