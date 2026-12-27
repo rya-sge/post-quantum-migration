@@ -298,6 +298,7 @@ Each entry says who decided:
   - [D429 — Six cells were past the rule, not the three that were past the ceiling (2026-12-25)](#d429--six-cells-were-past-the-rule-not-the-three-that-were-past-the-ceiling-2026-12-25)
   - [D430 — Ethereum's answer is restored to the wording the word limit had taken (2026-12-25)](#d430--ethereums-answer-is-restored-to-the-wording-the-word-limit-had-taken-2026-12-25)
   - [D431 — Glamsterdam is on Ethereum's path as dated timeline context, at a level that denies it is progress (2026-12-25)](#d431--glamsterdam-is-on-ethereums-path-as-dated-timeline-context-at-a-level-that-denies-it-is-progress-2026-12-25)
+  - [D434 — Yubico's post-quantum beta is for a new YubiKey, so the YubiHSM 2 stays at none, and the YubiKey gets no row in an existing category (2026-12-27)](#d434--yubicos-post-quantum-beta-is-for-a-new-yubikey-so-the-yubihsm-2-stays-at-none-and-the-yubikey-gets-no-row-in-an-existing-category-2026-12-27)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -5189,6 +5190,37 @@ This was first set aside as being about a validator that is moving, while the ce
 **Alternatives considered:** leaving Glamsterdam out, on the ground that a fork with no post-quantum content is not this tracker's subject whatever its date. That ground is defensible and was never the one the step was taken out on — the removal rested on the premise that the row already carried the date, and when that premise failed there was nothing left holding it. It is recorded because it remains the argument anyone reopening this should have to answer, and because a decision reinstated on corrected facts is not the same as one that was never doubted.
 
 **Decided by:** the maintainer, who reinstated their original ruling once the facts were corrected. The level, the layer, the wording and the reference treatment are a seat's, accepted.
+
+### D434 — Yubico's post-quantum beta is for a new YubiKey, so the YubiHSM 2 stays at none, and the YubiKey gets no row in an existing category (2026-12-27)
+
+**Decision:** the YubiHSM 2 row on the HSM page keeps its keys level `none`. Its cell now cites Yubico's post-quantum beta page and the module's own library code, and says the beta covers a new YubiKey, not the YubiHSM.
+
+**Why the beta does not lift the row:** every Yubico source ties the beta, and its ML-DSA and ML-KEM, to a next-generation YubiKey on a new secure element, for testing and not production. None of them names the YubiHSM. The module's algorithm table and the algorithm list in Yubico's `yubihsm-shell` library, read at its latest commit, list no post-quantum algorithm.
+
+**A reader will assume that a post-quantum beta at Yubico lifts the Yubico row, and the cell now says why it does not.** The only YubiHSM post-quantum mention stays the "YubiHSM roadmap" line of the November 2026 Capital Markets Day, with no algorithm and no date, which the row's detail already records.
+
+**Neither Yubico page shows a date to a reader, so both references stay undated ([D259](#d259--a-source-with-no-publication-date-of-its-own-says-undated-2026-12-19)).** Both were read in a browser as well as fetched. The beta page's "November 3, 2026" is the day the beta opened, not the day the page was published, so it goes in the cell and not in the reference's date. Dates found only in a page's hidden metadata were not used, since no ruling makes them count.
+
+**The cell was kept to 60 words ([D60](#d60--short-paragraphs-everywhere-2026-12-11)).** A layer cell renders as a list item, so `tests/test_paragraph_length.py` does not count it, and its text must be one string. The rule was applied anyway: the list of classical algorithms the table names was dropped, and the FIPS numbers moved to the beta page's reference title.
+
+**The YubiKey gets no row in any existing category.** This is not a ruling that it is out of scope. Whether it gets a category of its own is open and being assessed separately; this entry gets a Status line when that is settled.
+
+**Why no row in an existing category:**
+
+- it is mainly an authentication key (FIDO2, passkeys, PIV, OpenPGP), and the hardware-wallets page tracks keys that sign coin transactions;
+- the beta page's "digital wallets" does not say crypto-asset wallets, and Yubico's YubiKey 5.8 page uses the phrase for digital identity wallets;
+- the post-quantum key is a beta for testing, and Yubico names neither its chip nor a parameter set, so an enclaves row would have nothing to hold.
+
+**One chain already relies on a YubiKey, and that is the case against.** Sui's documentation names a YubiKey external signer for Sui transactions and says it cannot sign with ML-DSA-65 yet; the Sui row already cites it.
+
+**Revisit when** a chain or custodian documents using the post-quantum YubiKey, or Yubico names crypto-asset wallets or parameter sets for it.
+
+**Alternatives considered:**
+
+- a hardware-wallets row at level `testing`, rejected because the device is not a wallet and no source says it signs coin transactions;
+- an enclaves row for its secure element, rejected because Yubico does not name the chip.
+
+**Decided by:** the maintainer, for the YubiKey, accepting a seat's recommendation. The YubiHSM wording and its references are a seat's, accepted by the team lead.
 
 ## Design, accessibility and theme
 

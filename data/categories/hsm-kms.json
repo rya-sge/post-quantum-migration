@@ -1354,11 +1354,13 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "The YubiHSM 2 User Guide's algorithm table, the list of every algorithm the module supports, names AES, the Brainpool and {{nist}} curves, {{ecdsa}}, Ed25519, HMAC, MGF1 and RSA, and no post-quantum algorithm; the word \"quantum\" appears nowhere on the page [[CU-0166]]. Yubico's own post-quantum pages name {{ml-dsa}} and {{ml-kem}} for the YubiKey, not for the YubiHSM [[CU-0167]] (searched 2026-12-22)",
-          "short": "The product's own algorithm table names no post-quantum algorithm; Yubico's post-quantum pages cover the YubiKey.",
+          "text": "The YubiHSM 2 User Guide's algorithm table names no post-quantum algorithm [[CU-0166]], and nor does Yubico's library for the module at its commit of 22 Dec [[CU-0175]]. Yubico's post-quantum beta, open since 3 Nov 2026 and for testing only, covers a new YubiKey on a new secure element: it names {{ml-dsa}} and {{ml-kem}} for that key, not for the YubiHSM [[CU-0167]] [[CU-0174]] (searched 2026-12-27)",
+          "short": "The product's own algorithm table names no post-quantum algorithm; Yubico's post-quantum beta covers a new YubiKey, not the YubiHSM.",
           "refs": [
             "CU-0166",
-            "CU-0167"
+            "CU-0175",
+            "CU-0167",
+            "CU-0174"
           ]
         },
         "chain-support": {
@@ -1368,7 +1370,7 @@
         },
         "transport": {
           "level": "none",
-          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-22)",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-27)",
           "refs": []
         }
       },
@@ -1383,7 +1385,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-27",
       "uses": []
     }
   ],

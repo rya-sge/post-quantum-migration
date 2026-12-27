@@ -1059,7 +1059,7 @@
     "date": "",
     "url": "https://www.yubico.com/pqc/",
     "kind": "official",
-    "accessed": "2026-12-22"
+    "accessed": "2026-12-27"
   },
   {
     "id": "CU-0168",
@@ -1114,5 +1114,23 @@
     "accessed": "2026-12-22",
     "url": "https://github.com/cosmos/kms/tree/22218da",
     "kind": "code"
+  },
+  {
+    "id": "CU-0174",
+    "title": "PQC Beta Program: a next-generation YubiKey in public beta from 3 November 2026, for testing, with ML-DSA (FIPS 204) and ML-KEM (FIPS 203) (the page carries no publication date of its own)",
+    "publisher": "Yubico",
+    "date": "",
+    "url": "https://www.yubico.com/pqc-beta-program/",
+    "kind": "official",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CU-0175",
+    "title": "yubihsm-shell, lib/yubihsm.h: the library's algorithm list, with no post-quantum algorithm (commit 2541692)",
+    "publisher": "Yubico",
+    "date": "",
+    "url": "https://github.com/Yubico/yubihsm-shell/blob/2541692d8dca44adfed030f80d22e1a3e5b75def/lib/yubihsm.h",
+    "kind": "code",
+    "accessed": "2026-12-27"
   }
 ]
