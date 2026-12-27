@@ -301,6 +301,7 @@ Each entry says who decided:
   - [D434 — Yubico's post-quantum beta is for a new YubiKey, so the YubiHSM 2 stays at none, and the YubiKey gets no row in an existing category (2026-12-27)](#d434--yubicos-post-quantum-beta-is-for-a-new-yubikey-so-the-yubihsm-2-stays-at-none-and-the-yubikey-gets-no-row-in-an-existing-category-2026-12-27)
   - [D435 — Nine news items of 23 to 27 December: six rows updated, no level moved, and X Layer read on its own chain (2026-12-27)](#d435--nine-news-items-of-23-to-27-december-six-rows-updated-no-level-moved-and-x-layer-read-on-its-own-chain-2026-12-27)
   - [D436 — X Layer gets a Blockchains row, at Partly live for accounts, and its old keys are "Not stated" (2026-12-27)](#d436--x-layer-gets-a-blockchains-row-at-partly-live-for-accounts-and-its-old-keys-are-not-stated-2026-12-27)
+  - [D437 — "SHRINCS Explained" is cited on the SHRINCS algorithm page, beside BIP 363 (2026-12-27)](#d437--shrincs-explained-is-cited-on-the-shrincs-algorithm-page-beside-bip-363-2026-12-27)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -5261,6 +5262,8 @@ This was first set aside as being about a validator that is moving, while the ce
 
 **Decided by:** an assistant default, accepted by the team lead. The P-256 ruling is the maintainer's.
 
+**Status:** the SHRINCS explainer item was taken up afterwards: [D437](#d437--shrincs-explained-is-cited-on-the-shrincs-algorithm-page-beside-bip-363-2026-12-27) cites it on the SHRINCS algorithm page, beside BIP 363.
+
 ### D436 — X Layer gets a Blockchains row, at Partly live for accounts, and its old keys are "Not stated" (2026-12-27)
 
 **Decision:** X Layer, OKX's layer 2, gets a row on Blockchains, taking the page from 101 rows to 102. Accounts are **Partly live**, consensus is **None**, and the Old keys label is **Not stated**. This closes the follow-up [D234](#d234--twelve-priority-chains-added-and-the-four-claims-that-had-to-be-checked-first-2026-12-18) left open, where X Layer was the twelfth chain on the priority list and the only one still missing.
@@ -5292,6 +5295,31 @@ This was first set aside as being about a validator that is moving, while the ce
 - Old keys at "Replaced", refused as above.
 
 **Decided by:** the maintainer approved the row and the Partly live level. The consensus level, the Old keys label and the wording are an assistant default, accepted by the team lead.
+
+### D437 — "SHRINCS Explained" is cited on the SHRINCS algorithm page, beside BIP 363 (2026-12-27)
+
+**Decision:** "SHRINCS Explained", an interactive explainer of BIP 363 by The Bitcoin Dev Project, is cited on the SHRINCS algorithm page. It sits beside BIP 363 on the sentence that gives the smallest stateful signature, and never alone behind a claim. The Bitcoin page shows the same summary, so it carries the citation on the same sentence. The entry's sizes and their reference are unchanged.
+
+**The maintainer's ruling named a lesson that does not exist.** The ruling was to add the explainer as further reading on the hash-based signature lesson, if the material is worth it. There is no such lesson, and no page has a further-reading convention.
+
+**So the reference on the algorithm page was chosen as the nearest form that needs no design change.** A further-reading field would be a new rendering convention, which is a design change and was not approved. This is an assistant decision under the maintainer's ruling, accepted by the team lead, and the maintainer may reverse it.
+
+**Why the material is worth it:** a cryptographer checked it against BIP 363 version 0.2.0 and found no misleading divergence.
+
+- Every size matches: a 48-byte public key, stateful signatures of 548 to 4,615 bytes, stateless signatures of 5,777 bytes, and an 82-byte secret key.
+- The fallback cases, the rule to save state before signing, and the key of the stateful message hash all match the draft.
+- It is maintained, since it already gives the 4,615-byte maximum the draft adopted on 15 December; its lessons link the draft's own sections, and it sells nothing.
+
+**Two caveats are in the reference's title:** its links to the BIP point at the working group's unpinned copy, so their target can move, and its worked examples use toy values, which it labels as such. It shows no date to a reader, so the reference is undated.
+
+**The explainer loads an analytics script.** That is noted and is not a reason to refuse the link: the site already links to many external pages that it does not control.
+
+**Alternatives considered:**
+
+- a further-reading field on lesson or algorithm pages, refused as a design change that was not approved;
+- leaving it off, refused because it passed the check and the maintainer's ruling was to add it if worth it.
+
+**Decided by:** the maintainer ruled to add it if the material is worth it; the placement is an assistant decision under that ruling, accepted by the team lead.
 
 ## Design, accessibility and theme
 

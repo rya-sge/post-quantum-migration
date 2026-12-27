@@ -84,7 +84,7 @@
         },
         "pq-auth": {
           "level": "partly-live",
-          "text": "Since 17 June 2026 Cloudflare accepts {{ml-dsa}} ({{std:fips-204}}) certificates on the edge-to-origin connection, in Authenticated Origin Pulls and in the Custom Origin Trust Store [[CE-0003]] [[CE-0001]]. Cloudflare warns that presenting an ML-DSA certificate gains nothing unless the verifying side also refuses classical certificates, or an attacker who compromises the classical key can still impersonate the peer [[CE-0001]]. Visitor-facing authentication is still classical; Merkle Tree Certificates, which replace all but the handshake signature with a proof under 800 bytes, were to be tried with Chrome [[AL-0039]].",
+          "text": "Since 17 June 2026 Cloudflare accepts {{ml-dsa}} ([[std:fips-204]]) certificates on the edge-to-origin connection, in Authenticated Origin Pulls and in the Custom Origin Trust Store [[CE-0003]] [[CE-0001]]. Cloudflare warns that presenting an ML-DSA certificate gains nothing unless the verifying side also refuses classical certificates, or an attacker who compromises the classical key can still impersonate the peer [[CE-0001]]. Visitor-facing authentication is still classical; Merkle Tree Certificates, which replace all but the handshake signature with a proof under 800 bytes, were to be tried with Chrome [[AL-0039]].",
           "short": "ML-DSA certificates to the origin since June 2026, opt-in; visitor-facing authentication still classical.",
           "refs": [
             "CE-0003",
@@ -131,7 +131,7 @@
           ]
         },
         {
-          "text": "Cloudflare's own ML-DSA upload endpoints accept a private key only in the {{std:fips-204}} seed-only encoding; the expanded-key encoding is rejected [[CE-0001]].",
+          "text": "Cloudflare's own ML-DSA upload endpoints accept a private key only in the [[std:fips-204]] seed-only encoding; the expanded-key encoding is rejected [[CE-0001]].",
           "refs": [
             "CE-0001"
           ]

@@ -1089,5 +1089,14 @@
     "url": "https://pqabelian.io/en",
     "kind": "official",
     "accessed": "2026-12-25"
+  },
+  {
+    "id": "AL-0121",
+    "title": "SHRINCS Explained: an interactive explainer of BIP 363 by The Bitcoin Dev Project, with diagrams and short lessons on key generation, both signing paths and the parameters. Its links to the BIP point at the working group's unpinned copy (SHRINCS/shrincs-bip, branch main), and its worked examples use toy values, labelled as such",
+    "publisher": "The Bitcoin Dev Project (shrincs.bitcoindevs.xyz)",
+    "date": "",
+    "url": "https://shrincs.bitcoindevs.xyz/",
+    "kind": "third-party",
+    "accessed": "2026-12-27"
   }
 ]
