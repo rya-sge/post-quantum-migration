@@ -22,7 +22,10 @@ from pqsite.sitedata import LEGEND
 
 ROOT = Path(__file__).resolve().parents[1]
 NO_RANK_FILE = ROOT / "no-rank-file.json"  # absent on purpose: the pages build unranked, as tests/test_charts_72 does
-CHART_PAGES = 23  # the pages that draw a level today: the 22 categories and the home page (plan #74 §4)
+CHART_PAGES = 22  # the pages that draw a chart today: the 22 categories (plan #74 §4)
+# The home page draws levels and keys them, but not as chart bars: the status wall replaced its stacked chart
+# (log D394), so there is no texture to key. Its squares carry their level's shape, and `What each level
+# means` names all nine. `HomeKeysItsLevelsTest` below holds it to that.
 SWATCH = re.compile(r'<svg class="level-texture"[^>]*>(?P<rects>.*?)</svg>')
 TILE = re.compile(r'<pattern id="(?P<id>[\w-]+)"(?P<attributes>[^>]*)><g[^>]*>(?P<marks>.*?)</g></pattern>')
 
@@ -125,16 +128,16 @@ class RenderedPagesTest(unittest.TestCase):
             with self.subTest(page=relative):
                 self.assertEqual(set(checks.KEY_SWATCH_LEVEL.findall(self.pages[relative])), set(LEGEND))
 
-    def test_the_home_page_keys_the_levels_of_its_overview_chart(self):
-        """D211: the home page carried the only chart of them all whose page had no legend at all.
+    def test_the_home_page_draws_no_chart_and_so_keys_no_texture(self):
+        """D211 asked the home page to key its chart, and the status wall replaced that chart (log D394).
 
-        What is asserted is the key and where it stands, never the prose or the markup around it, so that the
-        legend may be reworded, shortened or re-wrapped without failing this for the wrong reason."""
+        A texture key answers a bar drawn in a texture. The wall has none, so the rule that applies is the one
+        behind D211 rather than its letter: a page that draws levels must say what they mean, which is what
+        `HomeKeysItsLevelsTest` asserts."""
         home = self.pages["index.html"]
-        self.assertEqual(set(checks.KEY_SWATCH_LEVEL.findall(home)), set(LEGEND))
+        self.assertNotIn(checks.CHART_TRACK, home)
         self.assertEqual(self.drawn_levels(home), set())
-        self.assertLess(checks.KEY_SWATCH_LEVEL.search(home).start(), home.index(checks.CHART_TRACK),
-                        "the key must stand before the first bar it explains")
+
 
     def test_a_single_colour_bar_needs_no_key(self):
         """The Timeline and Quantum bars count rather than grade, so they name no level (`count`)."""
@@ -269,3 +272,30 @@ class TheKeyMustBeInTheOpenTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HomeKeysItsLevelsTest(unittest.TestCase):
+    """The home page draws every entry as a square, so it has to say what each level means (D211, log D394).
+
+    The square's second channel is its shape, not a texture: at 22 px with the level's shape at 13 px inside it,
+    read against a measured 4.79:1 to 10.39:1, colour is never the only thing carrying a level. What is asserted
+    is that all nine are named and shaped, never the prose around them."""
+
+    @classmethod
+    def setUpClass(cls):
+        site = sitedata.load(ROOT / "data", ROOT / "content", rank_file=NO_RANK_FILE)
+        cls.home = {relative: html for render in PAGES.values() for relative, html in render(site).items()}["index.html"]
+
+    def test_every_level_the_wall_draws_is_named_with_its_shape(self):
+        drawn = set(re.findall(r'class="tile tile-([a-z-]+)"', self.home)) & set(LEGEND)
+        self.assertEqual(drawn, set(LEGEND), "the wall draws a level the legend does not hold, or misses one")
+        meanings = re.search(r'<dl class="level-meanings">(.*?)</dl>', self.home, re.S)
+        self.assertIsNotNone(meanings, "the home page names no level meanings")
+        for level, entry in LEGEND.items():
+            with self.subTest(level=level):
+                self.assertIn(f"status-{level}", meanings.group(1))
+                self.assertIn(f'>{entry.shape}</span>', meanings.group(1))
+
+    def test_the_meanings_stand_after_the_squares_they_explain(self):
+        self.assertLess(self.home.index('<div class="status-wall">'),
+                        self.home.index('<dl class="level-meanings">'))

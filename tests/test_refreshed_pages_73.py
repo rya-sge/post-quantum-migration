@@ -165,7 +165,9 @@ class NotStatedNeedsASearchDateTest(RefreshedPages):
         return next(entry for entry in self.site.categories[category_id]["entries"] if entry.get("id") == row_id)
 
     def test_the_column_is_shown_on_bridges_so_this_story_applies(self):
-        self.assertIn(f'<th scope="col">{TODAY_HEADING}</th>', self.pages[f"{CATEGORY_US12_NAMES}.html"])
+        # `in-panel` rides on the heading of a column the list folds into the panel (log D398).
+        self.assertRegex(self.pages[f"{CATEGORY_US12_NAMES}.html"],
+                         rf'<th scope="col"[^>]*>{re.escape(TODAY_HEADING)}</th>')
 
     def test_every_bridges_row_saying_not_stated_gives_a_dated_search_note(self):
         """Ran skipped for one commit as finding F1 (board post #4289): `bridges/starknet` showed "not stated"

@@ -58,6 +58,7 @@ OTHER_TRACKERS = (
     ),
 )
 # The licences of the repository (pq-readability-nav#D2); the page names them, never links the repository (log D42).
+ARCHIVO_URL = "https://github.com/Omnibus-Type/Archivo"  # the typeface this site serves itself (log D400)
 MIT_LICENCE_URL = "https://opensource.org/license/mit"
 CC_BY_LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
 # The ready citation line of pq-readability-nav US9 (#D3), "<date>" left for the reader to fill.
@@ -94,10 +95,14 @@ and works without them.</p>
 <ul>
 <li><code>site.js</code> filters the list on the search page, sorts the status tables when you click a
 heading, shows one group of rows when you pick a "Show only" button, and hides the rows that lack the words you type
-in a "Filter rows" box. It also answers the search field in the header of every page, and the
+in a "Filter rows" box. On a category page it shows the rows as a list beside one row's details, and "Full table"
+puts the whole table back; on the home page it lights the squares of the total you pick.</li>
+<li><code>site.js</code> also answers the search field in the header of every page, and the
 <code>/</code> key that puts the cursor in it. The menus at the top of the page are the browser's own: it opens and
-closes them, and the script does nothing for them. It stores nothing: a chosen group is kept only in the page address
-(<code>#show-privacy</code>, for example), so you can link to it.</li>
+closes them, and the script does nothing for them.</li>
+<li><code>site.js</code> stores nothing. A chosen group, and a category page's choice between the list and the full
+table, are kept in the page address alone (<code>#show-privacy</code>, <code>#full-table</code>), so either can be
+linked to or bookmarked.</li>
 <li>The words you type in the header's field, or on the search page, are put in your browser's address bar as well
 (<code>#q=dilithium</code>, for example), so a search can be linked or bookmarked. Typed words stay in the address bar
 only: the part after the <code>#</code> is never sent in a request, so this site's host never receives them and they
@@ -184,8 +189,8 @@ its word, so no level is ever told apart by colour alone.</p>
 <tbody>{legend_rows}</tbody>
 </table></div>
 <h3 id="reading-tables">Reading a category table</h3>
-<p id="summary-line">Above each table, a line per layer counts the rows at each level, from the same data as the table.
-It gives the overview before the rows; it is a count, not a verdict on any row.</p>
+<p id="summary-line">Under each table, a line per layer counts the rows at each level, from the same data as the table.
+It is a count, not a verdict on any row.</p>
 <p id="short-lines">A long cell shows its level and one short line. The &ldquo;more&rdquo; link opens the cell&rsquo;s
 full text in the row&rsquo;s details, with its sources.</p>
 <p>A short line restates that text in fewer words: it adds no fact, no number and no source of its own. A cell that is already
@@ -283,8 +288,10 @@ sources and is never copied from the site that gave the idea.</p>
 <h2>How it is built</h2>
 <p>The facts live in JSON data files. A short Python program using only the standard library checks every
 reference and turns the data into these static pages, which GitHub Pages serves.</p>
-<p>The pages use no web fonts and
-nothing from another host; the &ldquo;?&rdquo; help next to a term is a native browser popover. One small local
+<p>Headings are set in PQ Tracker Sans, a subset of {external_link(ARCHIVO_URL, "Archivo")} renamed as its SIL
+Open Font License requires, in two files this site serves itself; the running text keeps your system&rsquo;s font.</p>
+<p>The pages load nothing from another host; the &ldquo;?&rdquo; help
+next to a term is a native browser popover. One small local
 script filters the search page and sorts and filters the tables; it sends and stores nothing, and the pages work
 without it.
 See the <a href="{ctx.link("privacy.html")}">privacy page</a>.</p>

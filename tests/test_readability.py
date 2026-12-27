@@ -249,18 +249,19 @@ class LevelSummaryTest(RealSiteTestCase):
                     for level, count in expected:
                         self.assertIn(f"{count} {html.escape(sitedata.LEGEND[level].word)}</span>", line)
 
-    def test_the_summary_sits_under_the_legend_above_the_filters_and_the_table(self):
+    def test_the_summary_sits_under_the_table_with_the_legend(self):
+        """The rows come first and the figures follow, under "Reading this table" (log D397). The summary keeps
+        its place after the legend, because a reader meets the levels before the count of them; both are now
+        below the table rather than between the reader and it."""
         for category_id, category in self.site.categories.items():
             if not category.get("layers"):
                 continue
             page = self.pages[f"{category_id}.html"]
             with self.subTest(category=category_id):
                 summary = page.index('<div class="level-summary">')
+                self.assertLess(page.index('<table class="status-table"'), summary)
+                self.assertLess(page.index('<h2 id="reading-this-table">'), summary)
                 self.assertLess(page.index('<div class="legend">'), summary)
-                self.assertLess(summary, page.index('<div class="row-filter"'))
-                self.assertLess(summary, page.index('<table class="status-table"'))
-                if category.get("filters"):
-                    self.assertLess(summary, page.index('<div class="table-filter"'))
 
     def test_the_home_page_has_no_summary_line(self):
         self.assertNotIn("level-summary", self.pages["index.html"])  # #D39

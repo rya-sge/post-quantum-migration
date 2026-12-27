@@ -26,17 +26,20 @@ async function openCategories(page) {
   return page.locator(".nav-panel-all a");
 }
 
-test("the row is in the Categories panel, under the five columns, at both widths", async ({ page }) => {
+/* One column per section of the header: six since Transport & edge arrived with the CDN & edge category. */
+const COLUMNS = 6;
+
+test("the row is in the Categories panel, under the section columns, at both widths", async ({ page }) => {
   await page.goto("index.html");
   const row = await openCategories(page);
   await expect(row).toBeVisible();
   await expect(row).toHaveText("All categories, and where each one stands");
   const rowBox = await row.boundingBox();
   const columns = page.locator("#nav-categories .nav-column");
-  expect(await columns.count(), "the panel is not five columns").toBe(5);
+  expect(await columns.count(), `the panel is not ${COLUMNS} columns`).toBe(COLUMNS);
   /* below every column, not beside one: the lowest column's bottom edge is above the row's top edge */
   let lowest = 0;
-  for (let at = 0; at < 5; at += 1) {
+  for (let at = 0; at < COLUMNS; at += 1) {
     const box = await columns.nth(at).boundingBox();
     lowest = Math.max(lowest, box.y + box.height);
   }

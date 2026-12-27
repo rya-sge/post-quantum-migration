@@ -261,17 +261,20 @@ class CategoryOverviewTest(unittest.TestCase):
             with self.subTest(category=category_id):
                 self.assertEqual(self.pages[f"{category_id}.html"].count('<figure class="overview"'), 1)
 
-    def test_the_overview_sits_after_the_level_summary_and_before_the_filters_and_the_table(self):
+    def test_the_overview_sits_after_the_table_and_after_the_level_summary(self):
+        """A reader who opens a category page came for the rows, so the table is first and the three figures
+        follow it under "Reading this table" (log D397). Inside that block the order is unchanged: the legend,
+        then the summary, then the overview."""
         for category_id in CATEGORY_TITLES:
             with self.subTest(category=category_id):
                 page_html = self.pages[f"{category_id}.html"]
                 overview_at = page_html.index('<figure class="overview"')
-                self.assertLess(page_html.index('<div class="level-summary">'), overview_at)
-                after = [page_html.index(marker) for marker in
-                         ('<div class="table-filter"', '<div class="row-filter"', '<table class="status-table"')
-                         if marker in page_html]
-                self.assertGreaterEqual(len(after), 2)  # the row filter and the table; the filter bar when it has groups
-                self.assertTrue(all(overview_at < at for at in after))
+                before = [page_html.index(marker) for marker in
+                          ('<div class="row-filter"', '<table class="status-table"',
+                           '<h2 id="reading-this-table">', '<div class="level-summary">')
+                          if marker in page_html]
+                self.assertEqual(len(before), 4)
+                self.assertTrue(all(at < overview_at for at in before))
 
     def test_each_layer_bar_counts_what_the_table_shows(self):
         words = word_to_level()
@@ -364,6 +367,9 @@ class BlockchainsTopChainsTest(unittest.TestCase):
         best = sorted(self.ranks.items(), key=lambda pair: pair[1])[:TOP_CHAINS_SHOWN]
         self.assertEqual([(int(rank), row_id) for rank, row_id in self.listed], [(rank, row_id) for row_id, rank in best])
         self.assertEqual(self.page.count('<ol class="top-chains">'), 1)
+        # Above the table, where D397 does not reach it. Its items link to `#row-x`, so it is navigation and not
+        # a figure, and a list whose only purpose is to take a reader to a row is of no use once they have
+        # scrolled past the rows (log D397, scope note 2026-12-25). The charts stay below.
         self.assertTrue(self.page.index('<figure class="top-chains-figure">') < self.page.index('<table class="status-table"'))
 
     def test_each_listed_chain_shows_its_accounts_and_consensus_badges(self):

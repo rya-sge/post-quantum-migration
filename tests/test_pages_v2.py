@@ -182,11 +182,15 @@ class StatusTableTest(RealSiteCase):
                     self.assertGreaterEqual(len(layer_cells), len(category["layers"]) + 1)  # layers + milestone
 
     def test_sortable_headings_are_marked(self):
+        """`Next milestone` also carries `in-panel`, the class the list view folds on (log D398), so the test asks
+        for `data-sortable` on the heading rather than for one exact spelling of the whole tag."""
         for category_id in self.site.categories:
             table = chains_table(self.pages[f"{category_id}.html"])
             with self.subTest(category=category_id):
                 self.assertIn('<th scope="col" data-sortable>Name</th>', table)
-                self.assertIn('<th scope="col" data-sortable>Next milestone</th>', table)
+                milestone = re.search(r'<th scope="col"([^>]*)>Next milestone</th>', table)
+                self.assertIsNotNone(milestone, "no Next milestone heading")
+                self.assertIn("data-sortable", milestone.group(1))
 
     def test_unranked_tables_are_ordered_by_name(self):
         for category_id, category in self.site.categories.items():

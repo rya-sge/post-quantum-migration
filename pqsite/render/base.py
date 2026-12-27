@@ -304,7 +304,11 @@ def ref_list(site: Site, ctx: PageContext) -> str:
     if not ctx.cited:
         return ""
     items = "\n".join(_ref_item(ref_id, site.refs[ref_id]) for ref_id in ctx.cited)
-    return f'<section class="references" id="references">\n<h2>References</h2>\n<ol>\n{items}\n</ol>\n</section>'
+    # The sources stay open. The draft folded them, and the maintainer refused it: on a site whose argument is that
+    # its figures are traceable, the evidence does not go behind a click, and the source list is what tells this
+    # tracker apart from the aggregators it will not copy from (log D399, refused 2026-12-25).
+    return (f'<section class="references" id="references">\n<h2>References</h2>\n'
+            f'<ol>\n{items}\n</ol>\n</section>')
 
 
 def _ref_item(ref_id: str, ref: dict) -> str:
@@ -627,10 +631,17 @@ def header_search(ctx: PageContext) -> str:
 
     From the phone breakpoint up the stylesheet hides the icon and lays the field out here in the flow; below it the
     field is a popover the icon opens across the width of the screen. One field, one input, at every width."""
-    search_page = esc(ctx.link(SEARCH_PAGE_LINK[0]))
     return (
         f'<button type="button" class="nav-search-tab" popovertarget="{HEADER_SEARCH_ID}"'
         f' aria-label="{esc(HEADER_SEARCH_TAB_LABEL)}">{HEADER_SEARCH_ICON}</button>'
+        + _search_field(ctx)
+    )
+
+
+def _search_field(ctx: PageContext) -> str:
+    """The field itself: one input, one id, in the header of every page."""
+    search_page = esc(ctx.link(SEARCH_PAGE_LINK[0]))
+    return (
         f'<div class="header-search" role="search" popover id="{HEADER_SEARCH_ID}">'
         f'<label class="visually-hidden" for="{HEADER_SEARCH_INPUT_ID}">{esc(HEADER_SEARCH_LABEL)}</label>'
         f'<input class="header-search-input" id="{HEADER_SEARCH_INPUT_ID}" type="search"'
@@ -832,7 +843,13 @@ def _footer(site: Site, ctx: PageContext) -> str:
 
 def page(title: str, body: str, site: Site, ctx: PageContext, above_title: str = "") -> str:
     """A whole HTML page: the layout, nav, footer and CSP meta around `body` (already HTML). `above_title` (HTML)
-    goes before the `<h1>`: a category page's breadcrumb and its "In this section" line."""
+    goes before the `<h1>`: a category page's breadcrumb and its "In this section" line.
+
+    The `<h1>` is the page's own title. The draft gave the home page a question instead, and the maintainer refused
+    it: the site's name tells a first-time visitor they are in the right place and is what a shared link previews,
+    and the question reads just as well in the lead paragraph under it (log D423, refused 2026-12-25). The search
+    field stays in the header of every page: the draft moved the home page's into the body, and the maintainer
+    refused that too (log D396)."""
     # The home page's title is the site name: do not repeat it in the tab title.
     doc_title = title if title == SITE_NAME else f"{title} · {SITE_NAME}"
     return _template().substitute(

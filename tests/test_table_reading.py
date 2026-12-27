@@ -45,14 +45,29 @@ class StylesheetTest(unittest.TestCase):
         # must not have replaced it.
         self.assertIn("table.status-table tbody tr { border-top: 2px solid var(--border);", self.css)
 
+    def in_a_min_width_block(self, rule: str) -> bool:
+        """True when this rule sits inside an `@media ... (min-width: ...)` block of the stylesheet."""
+        before = self.css[:self.css.index(rule)]
+        opened = [m for m in re.finditer(r"@media[^{]*\{", before)]
+        if not opened:
+            return False
+        depth = before.count("{", opened[-1].end()) - before.count("}", opened[-1].end())
+        return depth >= 0 and "min-width" in opened[-1].group(0)
+
     def test_the_heading_sticks_only_inside_the_wide_block(self):
         block = WIDE_BLOCK.search(self.css)
         self.assertIsNotNone(block, "the 80rem block is gone")
         inside = block.group(1)
         self.assertIn("table.status-table thead th { position: sticky; top: 0; z-index: 2; }", inside)
         self.assertIn(".table-scroll:has(> table.status-table) { overflow-x: clip; }", inside)
-        # Outside the block the wrapper still scrolls sideways, which is what a phone needs.
-        self.assertNotIn("position: sticky", self.css.replace(inside, ""))
+        # Outside the block the wrapper still scrolls sideways, which is what a phone needs. The table heading
+        # must not stick anywhere else; another element may, as the row panel does beside the list (log D398),
+        # but only where there is a wide screen to spare, so every sticky sits in a `min-width` block.
+        outside = self.css.replace(inside, "")
+        self.assertNotIn("table.status-table thead th { position: sticky", outside)
+        for rule in re.findall(r"[^\n{]*\{[^}]*position: sticky[^}]*\}", outside):
+            with self.subTest(rule=rule.strip()[:60]):
+                self.assertTrue(self.in_a_min_width_block(rule), rule.strip()[:120])
 
     def test_nothing_else_in_the_stylesheet_clips_a_table(self):
         # A clip at a narrower width would hide a column of a squeezed table with no scrollbar to reveal it.

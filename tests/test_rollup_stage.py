@@ -42,7 +42,10 @@ class RollupStageTest(unittest.TestCase):
         self.assertEqual(cells, len(entries))
 
     def test_plain_note_is_on_the_page(self):
-        self.assertIn(f"<th scope=\"col\" data-sortable>{HEADING}</th>", self.rollup)
+        # The list view folds this column into the panel, so its heading also carries `in-panel` (log D398).
+        heading = re.search(rf'<th scope="col"([^>]*)>{re.escape(HEADING)}</th>', self.rollup)
+        self.assertIsNotNone(heading, f"no {HEADING} heading")
+        self.assertIn("data-sortable", heading.group(1))
         self.assertIn(PLAIN, self.rollup)
 
     def test_caveat_is_present(self):

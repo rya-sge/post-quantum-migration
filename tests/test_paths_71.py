@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import copy
 import dataclasses
+import html
 import json
 import re
 import tempfile
@@ -182,6 +183,19 @@ class PathRenderTest(unittest.TestCase):
                 milestone = row[row.index('<td data-label="Next milestone"'):]
                 self.assertIn(f'<a class="path-link" href="#e-{row_id}-path">Upgrade path', milestone)
 
+    def test_path_by_overrides_the_heading_where_no_single_body_published_the_order(self):
+        """D443, the maintainer, 2026-12-27: Bitcoin's steps are separate draft proposals and no Bitcoin body ordered
+        them, so "as published by Bitcoin" credited an order to nobody. Ethereum's path is compiled from Foundation
+        pages, draft EIPs and the consensus specifications, the same rule applied by an assistant."""
+        expected = {
+            "bitcoin": "as proposed in separate drafts",
+            "ethereum": "as compiled from the Ethereum Foundation's plan, draft EIPs and the consensus specifications",
+        }
+        self.assertEqual({row_id: row["path_by"] for row_id, row in self.rows.items() if "path_by" in row}, expected)
+        for row_id, by in expected.items():
+            with self.subTest(row=row_id):
+                self.assertIn(f"<strong>Upgrade path</strong> ({html.escape(by)}", self.block(row_id))
+
     def test_rows_without_a_path_have_no_link_and_no_block(self):
         # plan #71 D16: a chain without a published multi-step plan shows neither the link nor the block.
         for row_id in set(self.rows) - PATH_CHAINS:
@@ -195,7 +209,11 @@ class PathRenderTest(unittest.TestCase):
             with self.subTest(row=row_id):
                 block = self.block(row_id)
                 self.assertIn("<strong>Upgrade path</strong>", block)
-                self.assertIn(f"(as published by {self.rows[row_id]['name']}", block)
+                # D443: a row whose steps no single body published names who ordered them; every other row keeps
+                # "as published by <row name>".
+                by = self.rows[row_id].get("path_by") or f"as published by {self.rows[row_id]['name']}"
+                self.assertIn(f"({html.escape(by)}", block)
+                self.assertEqual(block.count("(as published by"), 0 if "path_by" in self.rows[row_id] else 1)
                 self.assertEqual(block.count("<ol>"), 1)
                 self.assertEqual(len(self.steps(row_id)), len(self.rows[row_id]["path"]))
 
@@ -310,6 +328,29 @@ class PathCheckTest(unittest.TestCase):
     def test_old_keys_without_a_path_is_refused(self):
         # plan #71 D15: old_keys belongs to a path.
         self.assertRejected(self.bad(lambda entry: entry.pop("path")), "old_keys without a path")
+
+    def test_path_by_without_a_path_is_refused(self):
+        # D443: the heading override belongs to a path, as old_keys does.
+        entry = self.bad(lambda entry: entry.update(path_by="as proposed in separate drafts"))
+        entry.pop("path")
+        self.assertRejected(entry, "path_by without a path")
+
+    def test_a_plain_path_by_passes(self):
+        # D443: a label in words is accepted.
+        self.assertEqual(sitedata._check_path(self.bad(lambda entry: entry.update(path_by="as proposed in separate drafts")),
+                                              CHAIN_LAYERS, FLARE_WHERE), [])
+
+    def test_path_by_with_a_digit_a_marker_or_no_words_is_refused(self):
+        # D443: a label, not a claim. The steps carry the dates and the sources, so the label carries neither.
+        for value in ("as proposed in 2026", "as published by [[CH-0001]]", "as in {{bip}}", "as <b>drafted</b>"):
+            with self.subTest(value=value):
+                problems = messages(sitedata._check_path(self.bad(lambda entry: entry.update(path_by=value)),
+                                                         CHAIN_LAYERS, FLARE_WHERE))
+                self.assertTrue(any("carries a digit, a marker or a tag" in message for message in problems), problems)
+        for value in ("", "  ", " as drafted", 7, None):
+            with self.subTest(value=value):
+                self.assertRejected(self.bad(lambda entry: entry.update(path_by=value)),
+                                    "path_by must be a non-empty string with no leading or trailing space")
 
     def test_fewer_than_two_steps_is_refused(self):
         # plan #71 D16: a path is two or more ordered steps.

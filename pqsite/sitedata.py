@@ -1225,6 +1225,10 @@ PATH_OTHER_LAYER = "other"  # a step that changes neither user accounts nor vali
 PATH_MIN_STEPS = 2  # pq-provider-split-paths#D16: a path is two or more ordered steps
 PATH_DATE = re.compile(r"^(\d{4}(-Q[1-4]|-(0[1-9]|1[0-2]))?)?$")  # "", YYYY, YYYY-Qn or YYYY-MM
 OLD_KEYS_NOT_STATED = "Not stated"
+# `path_by` (D443): the parenthesis after "Upgrade path", for a row whose path no single body published in that order.
+# Without it the heading reads "as published by <row name>". It is a label and not a claim, so it carries no figure and
+# no marker: the steps below it carry the dates and the sources.
+PATH_BY_FORBIDDEN = re.compile(r"\d|\[\[|\]\]|\{\{|\}\}|<|>")
 
 
 def _check_path(entry: dict, layers: list[str], where: str) -> list[Problem]:
@@ -1232,7 +1236,8 @@ def _check_path(entry: dict, layers: list[str], where: str) -> list[Problem]:
     of keys that never move (pq-provider-split-paths#D15). A path is only ever written on purpose, so every fault is an
     error. Whether each ref id resolves is checked with every other citation, in `_check_citations`."""
     if "path" not in entry:
-        return [error(where, "old_keys without a path")] if "old_keys" in entry else []
+        orphans = [field for field in ("old_keys", "path_by") if field in entry]
+        return [error(where, f"{field} without a path") for field in orphans]
     category_id = where.split("/")[-1].split(".json")[0]
     if category_id not in PATH_CATEGORIES:
         return [error(where, f"path on category {category_id!r}: only {', '.join(sorted(PATH_CATEGORIES))} rows carry one")]
@@ -1240,6 +1245,13 @@ def _check_path(entry: dict, layers: list[str], where: str) -> list[Problem]:
     if not isinstance(steps, list) or len(steps) < PATH_MIN_STEPS:
         return [error(where, f"path needs a list of at least {PATH_MIN_STEPS} steps")]
     problems = []
+    if "path_by" in entry:
+        path_by = entry["path_by"]
+        if not (isinstance(path_by, str) and path_by.strip() and path_by == path_by.strip()):
+            problems.append(error(where, "path_by must be a non-empty string with no leading or trailing space"))
+        elif PATH_BY_FORBIDDEN.search(path_by):
+            problems.append(error(where, f"path_by {path_by!r} carries a digit, a marker or a tag: it is a label, "
+                                         "and the steps carry the dates and the sources (D443)"))
     step_layers = [*layers, PATH_OTHER_LAYER]
     for number, step in enumerate(steps, start=1):
         step_where = f"{where} path step {number}"

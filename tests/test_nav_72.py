@@ -16,6 +16,7 @@ from __future__ import annotations
 import html
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
 from unittest import mock
 
@@ -44,7 +45,10 @@ MENU_PAGE_PATHS = frozenset(menu_page.page_path for menu_page in MENU_PAGES_IN_S
 LINK = re.compile(r'<a href="([^"]+)"([^>]*)>(.*?)</a>', re.S)
 BREADCRUMB = re.compile(r'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>(.*?)</ol></nav>', re.S)
 SIBLINGS = re.compile(r'<p class="section-siblings">In this section: (.*?)</p>', re.S)
-SECTION_ROW = re.compile(r'<tr class="section-row" id="s-([^"]+)"><th scope="rowgroup"[^>]*>(.*?)</th></tr>')
+# The band is a `<td>` under a `counts-` id, and the `<tbody>` it opens is named for it (log D412). It was a
+# `<th scope="rowgroup">` under an `s-` id, which axe reported as `th-has-data-cells` and which collided with the
+# status wall's own `s-` ids. The breadcrumbs still point at `s-`, which is now the wall's section.
+SECTION_ROW = re.compile(r'<tr class="section-row"><td colspan="\d+" id="counts-([^"]+)">(.*?)</td></tr>')
 
 
 def load_site() -> sitedata.Site:
@@ -140,8 +144,12 @@ class BreadcrumbTest(unittest.TestCase):
                 ])
 
     def test_the_section_link_resolves_on_the_home_page(self):
+        """`index.html#s-x` lands on the status wall's section, which is above the fold. The counts table's own
+        band is `counts-x`, so the two no longer share an id (log D412); both have to exist."""
+        wall_ids = set(re.findall(r'<section class="wall-section" id="s-([^"]+)">', self.pages["index.html"]))
         for section_id, _, _, category_id, _ in self.category_pages():
             with self.subTest(category=category_id):
+                self.assertIn(section_id, wall_ids)
                 self.assertIn(section_id, self.home_section_ids)
 
     def test_the_last_crumb_alone_has_aria_current(self):
@@ -201,26 +209,26 @@ def table_rows(home_html: str) -> list[dict]:
     return rows
 
 
-def chart_bars(home_html: str) -> list[dict]:
-    """The home chart's bars, in order: the label's link and text, the total and each non-zero count by its word."""
-    figure = re.search(r'<figure class="chart chart-stacked">(.*?)</figure>', home_html, re.S).group(1)
-    bars = []
-    for label_html, numbers in re.findall(
-            r'<li class="chart-item"><span class="chart-item-label">(.*?)</span>.*?<span class="chart-numbers">(.*?)</span></li>',
-            figure, re.S):
-        href, _, text = LINK.search(label_html).groups()
-        total, _, parts = html.unescape(numbers).partition(": ")
-        counted = {}
-        for part in filter(None, parts.split(", ")):
-            value, word = part.split(" ", 1)
-            counted[word] = int(value)
-        bars.append({"href": href, "label": html.unescape(text), "total": int(total.removesuffix(" entries")), "counts": counted})
-    return bars
+def wall_rows(home_html: str) -> list[dict]:
+    """The status wall's rows, in order: the name's link, the squares' total, and each level's count by its word.
+
+    This read the home page's stacked chart until the wall replaced it (log D394). The guarantee is the one the
+    chart carried and is worth no less here: the figure above the table says what the table says. One square is
+    one entry, so the squares are counted rather than a number being read out of a label."""
+    wall = re.search(r'<div class="status-wall">(.*)', home_html, re.S).group(1)
+    rows = []
+    for row_html in re.findall(r'<div class="wall-row">(.*?)</div>', wall, re.S):
+        href = LINK.search(row_html).group(1)
+        counted = Counter(sitedata.LEGEND[level].word
+                          for level in re.findall(r'class="tile tile-([a-z-]+)"', row_html)
+                          if level in sitedata.LEGEND)
+        rows.append({"href": href, "total": sum(counted.values()), "counts": dict(counted)})
+    return rows
 
 
 class HomeSectionsAndBarsTest(unittest.TestCase):
-    """US3 See the whole picture: the home table grouped in the five sections, a stacked bar per table row of
-    entries per level, each bar's numbers in text equal to the table's (D10)."""
+    """US3 See the whole picture: the home table grouped in the five sections, and one wall row per table row,
+    its squares per level equal to the table's numbers (D10; the wall replaced the stacked chart, log D394)."""
 
     @classmethod
     def setUpClass(cls):
@@ -228,7 +236,7 @@ class HomeSectionsAndBarsTest(unittest.TestCase):
         cls.site = site
         cls.home = render_all(site)["index.html"]
         cls.rows = table_rows(cls.home)
-        cls.bars = chart_bars(cls.home)
+        cls.wall = wall_rows(cls.home)
 
     def test_one_section_heading_row_per_section_in_order(self):
         sections = SECTION_ROW.findall(self.home)
@@ -237,7 +245,8 @@ class HomeSectionsAndBarsTest(unittest.TestCase):
                          [(section_id, title) for section_id, title, _ in CATEGORY_SECTIONS])
 
     def test_each_section_holds_its_categories_rows(self):
-        bodies = re.findall(r'<tbody>\s*<tr class="section-row" id="s-([^"]+)">.*?</tr>(.*?)</tbody>', self.home, re.S)
+        bodies = re.findall(r'<tbody aria-labelledby="counts-([^"]+)">\s*<tr class="section-row">.*?</tr>(.*?)</tbody>',
+                            self.home, re.S)
         self.assertEqual([section_id for section_id, _ in bodies], [section_id for section_id, _, _ in CATEGORY_SECTIONS])
         for (section_id, body), (_, _, members) in zip(bodies, CATEGORY_SECTIONS):
             with self.subTest(section=section_id):
@@ -248,19 +257,23 @@ class HomeSectionsAndBarsTest(unittest.TestCase):
         hrefs = {row["href"] for row in self.rows}
         self.assertEqual(hrefs, {category_page(category_id) for category_id in CATEGORY_TITLES})
 
-    def test_one_bar_per_table_row_in_the_same_order(self):
+    def test_one_wall_row_per_table_row_in_the_same_order(self):
         counted_rows = [row for row in self.rows if row["counts"] is not None]
-        self.assertEqual(len(self.bars), len(counted_rows))
-        self.assertEqual([(bar["href"], bar["label"]) for bar in self.bars],
-                         [(row["href"], row["label"]) for row in counted_rows])
+        self.assertEqual(len(self.wall), len(counted_rows))
+        self.assertEqual([row["href"] for row in self.wall], [row["href"] for row in counted_rows])
 
-    def test_each_bars_numbers_equal_the_table_rows_cells(self):
+    def test_each_wall_rows_squares_equal_the_table_rows_cells(self):
         counted_rows = [row for row in self.rows if row["counts"] is not None]
-        for bar, row in zip(self.bars, counted_rows):
+        for wall_row, row in zip(self.wall, counted_rows):
             with self.subTest(row=row["label"]):
-                self.assertEqual(bar["total"], row["total"])
-                self.assertEqual(bar["counts"], {word: count for word, count in row["counts"].items() if count})
-                self.assertEqual(sum(bar["counts"].values()), bar["total"])
+                self.assertEqual(wall_row["total"], row["total"])
+                self.assertEqual(wall_row["counts"], {word: count for word, count in row["counts"].items() if count})
+                self.assertEqual(sum(wall_row["counts"].values()), wall_row["total"])
+
+    def test_the_home_page_draws_no_stacked_chart(self):
+        """The wall carries this now (log D394). Were the chart to come back beside it, the page would state the
+        same counts twice and the two could drift."""
+        self.assertNotIn('<figure class="chart chart-stacked">', self.home)
 
     def test_the_table_counts_every_level_of_the_legend(self):
         words = [LEGEND[level].word for level in LEGEND]

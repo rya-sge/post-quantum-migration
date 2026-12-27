@@ -101,7 +101,10 @@ class LevelSegmentFilterTest(unittest.TestCase):
             cls.home = (out_dir / "index.html").read_text(encoding="utf-8")
         table = cls.chains[cls.chains.index('<table class="status-table"'):]
         cls.groups = {row: set((groups or "").split()) for row, groups in ROW.findall(table)}
-        figure = cls.chains[cls.chains.index('<figure class="overview"'):cls.chains.index('<table class="status-table"')]
+        # The figure follows the table now (log D397), so the slice runs from the figure to the end of it. The
+        # segments themselves did not move: all twenty are still drawn, below the rows rather than above them.
+        figure_at = cls.chains.index('<figure class="overview"')
+        figure = cls.chains[figure_at:cls.chains.index("</figure>", figure_at)]
         cls.segments = SEGMENT.findall(figure)
 
     def members(self, group: str) -> set[str]:
@@ -181,7 +184,11 @@ class LevelSegmentFilterTest(unittest.TestCase):
         self.assertNotIn("chart-count", self.home)
         self.assertNotRegex(self.home, r"<figure[^>]*data-filter-table")
         self.assertNotIn('class="table-filter"', self.home)
-        self.assertIn('<figure class="chart chart-stacked">', self.home)  # the chart itself is still there
+        # The stacked chart it guarded gave way to the status wall (log D394). The rule it carries is unchanged:
+        # the home page shows the counts and offers no control over them. The wall's own totals only light
+        # squares already on the screen, which is not a filter over a table.
+        self.assertNotIn('<figure class="chart chart-stacked">', self.home)
+        self.assertIn('<div class="status-wall">', self.home)
         self.assertIn("Entries per status, by category", self.home)
 
     def test_the_category_pages_are_the_ones_that_get_it(self):

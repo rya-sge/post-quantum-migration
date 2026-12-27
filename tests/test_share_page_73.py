@@ -253,9 +253,11 @@ class LegendNoteTest(RenderedSite):
     def test_the_note_stands_with_the_legend_on_every_category_page(self):
         note = words_of(in_use_levels_note())
         pages_with_legend = [path for path, page_html in self.pages.items() if '<div class="legend">' in page_html]
-        # Every category page, and the home page, which carries the legend as the key to its chart (log D211).
-        self.assertEqual(set(pages_with_legend),
-                         {f"{category_id}.html" for category_id in sitedata.CATEGORY_TITLES} | {"index.html"})
+        # Every category page. The home page carried it too as the key to its stacked chart (log D211); the
+        # status wall replaced that chart, and the wall's squares are keyed by `What each level means` instead
+        # (log D394), which `tests/test_chart_texture_key_74.py` holds to all nine.
+        self.assertEqual(set(pages_with_legend), {f"{category_id}.html" for category_id in sitedata.CATEGORY_TITLES})
+        self.assertIn('<dl class="level-meanings">', self.pages["index.html"])
         for page_path in pages_with_legend:
             with self.subTest(page=page_path):
                 self.assertIn(note, words_of(self.pages[page_path]))

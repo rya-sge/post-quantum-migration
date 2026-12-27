@@ -6,7 +6,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 
-from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND, Site
+from ..sitedata import CATEGORY_SECTIONS, CATEGORY_TITLES, LEGEND, LEVEL_BANDS, Site
 from .base import (
     HOME_CATEGORIES_ANCHOR, SITE_NAME, PageContext, esc, human_date, legend_line, table_scroll, page, ref_list,
     status_badge, text_with_refs, time_tag,
@@ -36,25 +36,27 @@ def render(site: Site, today: date | None = None) -> dict[str, str]:
         # The anchor the Categories panel's last row links to (pq-plan74#D233). It is written here and not left to
         # `contents_list`, which only puts ids on the pages of PAGES_WITH_CONTENTS and does not reach this one.
         f'<h2 id="{HOME_CATEGORIES_ANCHOR}">Where each category stands</h2>',
-        "<p>Each entry is counted once, at the most advanced status of its layers; a TLS transport layer is not counted. "
-        "Blockchains are counted per layer: one row for accounts and one for consensus. The category page gives every layer.</p>",
-        # The legend is the key to the bars below as well as to the table's columns (log D211); it carries the
-        # "levels can be hard to tell apart" link the paragraph above used to repeat.
-        legend_line(ctx),
-        _overview_chart(site, ctx),
-        _overview_table(site, ctx),
-        _what_changed(site, ctx),
-        _dates_to_watch(site, ctx, today or date.today()),
+        _status_wall(site, ctx),
+        f'<p class="wall-rule">{COUNTING_RULE}</p>',
+        '<details class="same-counts"><summary>The same counts as a table</summary>'
+        + _overview_table(site, ctx) + "</details>",
+        '<div class="home-news">'
+        + _what_changed(site, ctx) + _dates_to_watch(site, ctx, today or date.today())
+        + "</div>",
+        _level_meanings(ctx),
         _more_links(ctx),
         ref_list(site, ctx),
     ]
-    return {ctx.path: page(SITE_NAME, "\n".join(section for section in sections if section), site, ctx)}
+    body = "\n".join(section for section in sections if section)
+    # The heading is the site's name (log D423) and the search field is the header's (log D396).
+    return {ctx.path: page(SITE_NAME, body, site, ctx)}
 
 
 def _intro(site: Site, ctx: PageContext) -> str:
     snapshot = f"Snapshot of {time_tag(site.snapshot)}." if site.snapshot else "No data yet."
     return (
-        "<p>This site tracks how blockchains, oracles, bridges, wallets, stablecoin issuers, custody providers and "
+        '<div class="home-intro">'
+        "<p class=\"lead\">This site tracks how blockchains, oracles, bridges, wallets, stablecoin issuers, custody providers and "
         "rollup proof systems are moving to post-quantum cryptography: which algorithm, by when, and what is still "
         "missing.</p>\n"
         "<p>Every status other than none, not covered and n/a cites at least one source; a &ldquo;none&rdquo; status gives "
@@ -63,6 +65,7 @@ def _intro(site: Site, ctx: PageContext) -> str:
         "not investment advice and not a security audit of any project.</p>\n"
         f'<p class="as-of">{snapshot} New to the topic? Start with <a href="{ctx.link("learn/index.html")}">Learn</a>. '
         f'Other sites track the same migration: <a href="{ctx.link("about.html#other-trackers")}">other trackers</a>.</p>'
+        "</div>"
     )
 
 
@@ -75,6 +78,10 @@ def entry_level(entry: dict) -> str:
 
 
 OVERVIEW_CAPTION = "Entries per status, by category"
+COUNTING_RULE = (
+    "Each entry is counted once, at the most advanced status of its layers; a TLS transport layer is not counted. "
+    "Blockchains are counted per layer: one row for accounts and one for consensus. The category page gives every layer."
+)
 
 
 @dataclass(frozen=True)
@@ -147,10 +154,21 @@ def _overview_table(site: Site, ctx: PageContext) -> str:
 
 
 def _section_body(section_id: str, section_title: str, rows: list[CountedRow], ctx: PageContext) -> str:
-    """A section's rows in their own `<tbody>`, opened by a heading row the breadcrumbs link to (#D8)."""
-    heading = (f'<tr class="section-row" id="s-{esc(section_id)}">'
-               f'<th scope="rowgroup" colspan="{len(LEGEND) + 2}">{esc(section_title)}</th></tr>')
-    return f"<tbody>\n{heading}\n" + "\n".join(_overview_row(row, ctx) for row in rows) + "\n</tbody>"
+    """A section's rows in their own `<tbody>`, opened by a heading row the breadcrumbs link to (#D8).
+
+    The band is a cell and the group is named on the `<tbody>`, which is a `rowgroup`. It was a
+    `<th scope="rowgroup">` spanning every column, and axe reported `th-has-data-cells` on the whole table for it,
+    on the live site as much as here: a header cell that spans the width heads no data cells, so the markup claimed
+    something it did not do. `aria-labelledby` on the rowgroup says the same thing and is the better supported of
+    the two, since `scope="rowgroup"` is widely ignored (log D412).
+
+    The band's own id is `counts-`, not `s-`: the status wall above gives its six sections the `s-` ids, and
+    the home page was serving each of them twice. A breadcrumb's `index.html#s-networks` now lands on the wall,
+    which is the section a reader arriving from a category page is looking for and is not inside a fold."""
+    heading = (f'<tr class="section-row">'
+               f'<td colspan="{len(LEGEND) + 2}" id="counts-{esc(section_id)}">{esc(section_title)}</td></tr>')
+    return (f'<tbody aria-labelledby="counts-{esc(section_id)}">\n{heading}\n'
+            + "\n".join(_overview_row(row, ctx) for row in rows) + "\n</tbody>")
 
 
 def layer_level(entry: dict, layer: str) -> str:
@@ -200,8 +218,8 @@ def _what_changed(site: Site, ctx: PageContext) -> str:
     if not events:
         return ""
     items = "".join(_event_line(event, site, ctx) for event in events)
-    return (f"<h2>What changed</h2>\n<ul class=\"timeline\">{items}</ul>\n"
-            f'<p><a href="{ctx.link("timeline.html")}">The whole timeline</a></p>')
+    return (f"<section><h2>What changed</h2>\n<ul class=\"timeline\">{items}</ul>\n"
+            f'<p><a href="{ctx.link("timeline.html")}">The whole timeline</a></p></section>')
 
 
 def _event_line(event: dict, site: Site, ctx: PageContext) -> str:
@@ -222,9 +240,119 @@ def _dates_to_watch(site: Site, ctx: PageContext, build_day: date) -> str:
     rest = (f' <a href="{ctx.link(f"timeline.html#{DATES_TO_WATCH_ID}")}">All {len(items)} dates to watch</a>.'
             if len(items) > len(shown) else "")
     return (
-        f"<h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n"
+        f"<section><h2>{esc(DATES_TO_WATCH_TITLE)}</h2>\n"
         f"<p>The {len(shown)} soonest dates a source has set, as they stood on "
         f"{human_date(build_day.isoformat())}: network upgrades and migrations, and the deadlines "
         f"standards bodies have set. A company's own target for its products is not here.{rest}</p>\n"
-        + dates_to_watch_list(shown, site, ctx)
+        + dates_to_watch_list(shown, site, ctx) + "</section>"
+    )
+
+
+# ---- The status wall (log D394) ------------------------------------------------------------------------------------
+# One square per counted entry, in the same count as the table below it, each square leading to that entry's details.
+# The four colour bands of the legend become five totals: the "No plan" band is split, because "none" is a project
+# with no plan found while "not covered" and "n/a" are the site's own statements about what it did not grade. On
+# 25 December 2026, 21 of the wall's 439 squares were those statements - 3 "not covered" and 18 "n/a" - and under
+# one band a reader adding it up read all 197 as projects without a plan (log D395).
+#
+# Those figures count squares, so their scope is this wall and the table below it: one square per entry per row drawn, a
+# row being a category or one of its layers. Counting instead every layer of every entry in `data/categories/`,
+# layers no home row draws included, gives a larger set; that is not what any figure on this page reports.
+WALL_TOTALS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
+    ("in-use", "In use", ("production", "live", "partly-live"), "in use"),
+    ("testing", "Testing", ("testing",), "in testing"),
+    ("planned", "Planned or research", ("planned", "research"), "planned or research"),
+    ("no-plan-found", "No plan found", ("none",), "with no plan found"),
+    ("not-covered", "Not covered or n/a", ("not-covered", "na"), "not covered or n/a"),
+)
+assert [level for _, _, levels, _ in WALL_TOTALS for level in levels] == list(LEGEND)
+assert {band.band_id for band in LEVEL_BANDS} <= {total_id for total_id, _, _, _ in WALL_TOTALS} | {"no-plan"}
+# The total whose count each line carries before a reader picks one.
+WALL_DEFAULT_TOTAL = WALL_TOTALS[0]
+
+
+def _status_wall(site: Site, ctx: PageContext) -> str:
+    """Every counted entry as a square, grouped as the table groups them."""
+    rows = [(section_id, section_title, [row for row in rows if row.counts is not None])
+            for section_id, section_title, rows in counted_rows(site)]
+    total_entries = sum(row.entries for _, _, section_rows in rows for row in section_rows)
+    sections = "\n".join(
+        f'<section class="wall-section" id="s-{esc(section_id)}"><h3>{esc(section_title)}</h3>\n'
+        + "\n".join(_wall_row(row, site, ctx) for row in section_rows) + "</section>"
+        for section_id, section_title, section_rows in rows if section_rows
+    )
+    note = f"Each square is one of {total_entries} entries, and leads to that project."
+    return (f'<div class="status-wall">\n{_wall_totals(site)}\n<p class="wall-note">{note}</p>\n{sections}\n</div>')
+
+
+def _wall_totals(site: Site) -> str:
+    """The five totals over the squares: each one's own count, then the levels it adds up."""
+    counts = Counter()
+    for _, _, rows in counted_rows(site):
+        for row in rows:
+            if row.counts is not None:
+                counts.update(row.counts)
+    items = []
+    for total_id, name, levels, counted in WALL_TOTALS:
+        total = sum(counts[level] for level in levels)
+        inside = "".join(
+            f'<span class="wall-level"><span class="tile tile-{esc(level)}" aria-hidden="true">'
+            f'{esc(LEGEND[level].shape)}</span> {counts[level]} {esc(LEGEND[level].word)}</span>'
+            for level in levels
+        )
+        items.append(
+            f'<li class="wall-total" data-wall-group="{esc(total_id)}" data-levels="{esc(" ".join(levels))}"'
+            f' data-counted="{esc(counted)}"><strong>{total}</strong> '
+            f'<span class="wall-total-name">{esc(name)}</span>{inside}</li>'
+        )
+    return f'<ul class="wall-totals">{"".join(items)}</ul>'
+
+
+def _wall_row(row: CountedRow, site: Site, ctx: PageContext) -> str:
+    """One line of the wall: the category (and layer), its squares, and the count of the chosen total."""
+    entries = (site.categories.get(row.category_id) or {}).get("entries", [])
+    page_link = ctx.link(f"{row.category_id}.html")
+    tiles = sorted(
+        ((layer_level(entry, row.layer) if row.layer else entry_level(entry), entry) for entry in entries),
+        key=lambda pair: (LEVEL_RANK.get(pair[0], len(LEVEL_RANK)), pair[1].get("name", "").casefold()),
+    )
+    squares = "".join(_wall_tile(level, entry, page_link) for level, entry in tiles)
+    layer = f' <span class="wall-layer">{esc(row.layer_words)}</span>' if row.layer else ""
+    counted = WALL_DEFAULT_TOTAL[3]
+    lit = sum(1 for level, _ in tiles if level in WALL_DEFAULT_TOTAL[2])
+    return (
+        f'<div class="wall-row"><p class="wall-name"><a href="{esc(page_link)}">{esc(row.title)}</a>{layer}</p>'
+        f'<ul class="wall-tiles">{squares}</ul>'
+        f'<p class="wall-count"><strong>{lit}</strong> of {len(tiles)} {esc(counted)}</p></div>'
+    )
+
+
+def _wall_tile(level: str, entry: dict, page_link: str) -> str:
+    """One square. Its own level's shape rides inside it, so colour is never the only cue (log D92), and its name
+    and level are its accessible name, which the stylesheet also draws beside the line under the pointer.
+
+    The square is an ordinary link, in the tab order as the markup leaves it: with no script a keyboard reader
+    reaches every entry, slowly, rather than none of them. `site.js` then gives the line one tab stop and moves
+    between its squares with the arrow keys."""
+    word = LEGEND[level].word if level in LEGEND else "not recorded"
+    name = entry.get("name", entry.get("id", ""))
+    href = f'{page_link}#e-{esc(entry.get("id", ""))}'
+    return (f'<li><a class="tile tile-{esc(level)}" href="{href}" aria-label="{esc(name)}: {esc(word)}">'
+            f'<span aria-hidden="true">{esc(LEGEND[level].shape if level in LEGEND else "·")}</span></a></li>')
+
+
+def _level_meanings(ctx: PageContext) -> str:
+    """What each level means, in the reader's own words rather than a legend of shapes alone (log D394).
+
+    The legend proper still draws the textures the charts use, and it moved to the category pages where those charts
+    are; here the home page needs the meanings, which is what a first-time reader came for."""
+    items = "".join(
+        f"<div><dt>{status_badge(level)}</dt><dd>{esc(entry.meaning[:1].upper() + entry.meaning[1:])}.</dd></div>"
+        for level, entry in LEGEND.items()
+    )
+    return (
+        '<h2 id="levels">What each level means</h2>\n'
+        f'<dl class="level-meanings">{items}</dl>\n'
+        f'<p class="legend-links"><a href="{ctx.link("about.html#legend")}">What they mean</a>. '
+        f'Levels can be hard to tell apart: <a href="{ctx.link("about.html#levels-note")}">see About</a>.</p>'
     )

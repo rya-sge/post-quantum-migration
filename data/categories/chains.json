@@ -2644,6 +2644,7 @@
           "CH-0054"
         ]
       },
+      "path_by": "as compiled from the Ethereum Foundation's plan, draft EIPs and the consensus specifications",
       "path": [
         {
           "text": "From epoch 501,248, which the mainnet configuration's own comment dates 7 January 2027, 06:27:35 UTC, nodes reject any block carrying an attester slashing until Izar ([[std:eip-8560]], Last Call); proposer slashings continue. It shields today's {{bls}} keys rather than adding a post-quantum signature, so it is on this path as a dated step and not as progress [[CH-1226]] [[CH-1203]].",
@@ -3486,6 +3487,7 @@
           "CH-0995"
         ]
       },
+      "path_by": "as proposed in separate drafts",
       "path": [
         {
           "text": "A new output type without the quantum-exposed key-path spend: Pay-to-Merkle-Root ([[std:bip-360]], draft) [[CH-0073]], the output that both current designs, Waystone and Hashstone, adopt [[CH-0995]] [[CH-1186]]. P2MR resists only long-exposure attacks: a key revealed while its spend waits to confirm stays exposed until post-quantum signatures arrive, in a separate proposal such as the SHRINCS BIP submitted on 10 Dec (pull request open) [[CH-0140]].",

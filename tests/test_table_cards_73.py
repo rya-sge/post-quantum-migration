@@ -35,7 +35,9 @@ TABLE = re.compile(r"<table\b(?P<attributes>[^>]*)>(?P<body>.*?)</table>", re.S)
 CLASS = re.compile(r'class="([^"]*)"')
 THEAD = re.compile(r"<thead>(.*?)</thead>", re.S)
 COLUMN_HEADING = re.compile(r'<th\b[^>]*scope="col"[^>]*>(.*?)</th>', re.S)
-ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S)
+# The `<tr>`'s own attributes are captured, not skipped over: `labelled_cells` reads the class off the row to
+# leave a grouping band out, and could not while this pattern threw it away.
+ROW = re.compile(r"<tr\b(?P<attributes>[^>]*)>(?P<cells>.*?)</tr>", re.S)
 CELL_OPEN = re.compile(r"<t(?P<kind>[dh])\b(?P<attributes>[^>]*)>")
 DATA_LABEL = re.compile(r'data-label="([^"]*)"')
 COLSPAN = re.compile(r'colspan="(\d+)"')
@@ -70,11 +72,11 @@ def labelled_cells(body: str, columns: list[str]) -> list[tuple[int, str | None]
     counted, so a cell is matched with the heading that stands above it."""
     after_head = body[THEAD.search(body).end():] if THEAD.search(body) else body
     cells = []
-    for row in ROW.findall(after_head):
-        if 'class="section-row"' in row:  # a grouping row spanning the table, with no value under a heading
+    for row in ROW.finditer(after_head):
+        if "section-row" in row.group("attributes"):  # a band spanning the table, with no value under a heading
             continue
         index = 0
-        for cell in CELL_OPEN.finditer(row):
+        for cell in CELL_OPEN.finditer(row.group("cells")):
             if cell.group("kind") == "d":
                 label = DATA_LABEL.search(cell.group("attributes"))
                 cells.append((index, html.unescape(label.group(1)) if label else None))

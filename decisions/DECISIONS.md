@@ -306,6 +306,7 @@ Each entry says who decided:
   - [D438 — A written review of the Bitcoin page, applied where its primary source confirms it (2026-12-27)](#d438--a-written-review-of-the-bitcoin-page-applied-where-its-primary-source-confirms-it-2026-12-27)
   - [D440 — A written review of the Ethereum page, applied where its primary source confirms it (2026-12-27)](#d440--a-written-review-of-the-ethereum-page-applied-where-its-primary-source-confirms-it-2026-12-27)
   - [D442 — Passkey authenticators get a category of their own, under Wallets, rating the authenticator alone (2026-12-27)](#d442--passkey-authenticators-get-a-category-of-their-own-under-wallets-rating-the-authenticator-alone-2026-12-27)
+  - [D443 — An upgrade path can say who ordered its steps, where no single body published them (2026-12-27)](#d443--an-upgrade-path-can-say-who-ordered-its-steps-where-no-single-body-published-them-2026-12-27)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -5488,6 +5489,23 @@ This was first set aside as being about a validator that is moving, while the ce
 
 **Decided by:** the maintainer chose to build the category and approved its layers, their readings, the four borderline calls and the ids, PK-0001 to PK-0025. The six vendor rows and their levels are assistant defaults accepted by the team lead, Bitwarden's as an application of the approved reading. The validator pattern is an assistant default, accepted by the team lead under the maintainer's approval of the two ids.
 
+### D443 — An upgrade path can say who ordered its steps, where no single body published them (2026-12-27)
+
+**Decision:** a row with a path may carry `path_by`, a plain label that replaces the parenthesis after "Upgrade path". Without it the heading keeps "as published by <row name>", on the Blockchains page and on a chain's own page alike.
+
+**Values:**
+
+- Bitcoin: "as proposed in separate drafts". No Bitcoin body published an order: the steps are separate draft proposals.
+- Ethereum: "as compiled from the Ethereum Foundation's plan, draft EIPs and the consensus specifications". The path combines Foundation pages, draft EIPs and the specification's configuration.
+
+**Why a field and not a new default:** for the rows whose own project published the order, "as published by" is right. The maintainer chose an override on the rows where it is wrong over a change to every chain's heading.
+
+**How it is held:** `_check_path` refuses `path_by` on a row without a path, as it refuses `old_keys` there. It also refuses a digit, a reference or term marker, or a tag: the heading is a label, and the steps beneath it carry the dates and the sources.
+
+**Alternatives considered:** rewording the heading for every chain, refused by the maintainer.
+
+**Decided by:** the maintainer on 27 December 2026, for the field and for Bitcoin's value. Ethereum's value is an assistant application of the same ruling, which the maintainer can reverse. The validator's rules are an assistant default.
+
 ## Design, accessibility and theme
 
 
@@ -5825,7 +5843,7 @@ decided by the maintainer.
 - **The key stays in the open:** on a page that draws bars, the build also fails when the swatches sit inside a closed `<details>`, a popover or an element marked hidden. A key a reader must open first is in the markup and not on the page, which is the one shape that satisfies a check and still leaves the textures naming nothing. What a stylesheet hides is not claimed: a check on the built HTML cannot see it.
 - **A texture counts as a key only beside its level's word:** a swatch standing alone names nothing, so the build counts it only when the level's word is in the element that holds it. This is what tells the key from a control that wears the same texture, such as a filter chip. It is a local test, not a search of the page, because a word anywhere on a page says nothing about a texture elsewhere on it.
 - **Decided by:** the gap was reported by the maintainer on 17 December; the placement is plan #74's D-74-3, an assistant default, awaiting the maintainer's confirmation. The two rules above were asked for by the orchestrator of plan #74, against a legend rework that may fold the block away or turn the repeated level counts into filter chips.
-- **Status: the scope narrows in v0.5.0, and the rule does not.** [D394](#d394--the-home-pages-stacked-chart-becomes-a-wall-of-one-square-per-entry-2026-12-25) removes the home page's chart, so the pages that draw a textured bar stop including it. Every rule and build check above stands unchanged for the pages that still draw one. Not yet applied to the site.
+- **Status: the scope narrows in v0.5.0, and the rule does not.** [D394](#d394--the-home-pages-stacked-chart-becomes-a-wall-of-one-square-per-entry-2026-12-25) removes the home page's chart, so the pages that draw a textured bar stop including it. Every rule and build check above stands unchanged for the pages that still draw one. Applied on 27 December 2026 in the change that applies the v0.5.0 design: the home page no longer draws a textured bar, and the category pages, which still do, keep the legend as their key.
 
 ### D211 — The home page carries the legend (2026-12-17)
 
@@ -5833,7 +5851,7 @@ decided by the maintainer.
 - **Why:** of the 20 pages that draw a level, the home page was the only one with no legend at all, and its chart is the one that shows all nine. Under [D210](#d210--the-legend-is-the-key-to-the-charts-each-level-carries-its-texture-2026-12-17) the key lives in the legend, so the page cannot key its chart without one.
 - **Alternatives considered:** a key of its own above the home chart, which is the second vocabulary D210 rejects; the texture inside every status badge, which would put it in the nine columns of every table on the site.
 - **Decided by:** plan #74's D-74-2, where the maintainer scoped the home page to cheap fixes and named the chart legend among them; the placement above the chart is an assistant default, awaiting the maintainer's confirmation.
-- **Status: the mechanism changes in v0.5.0.** [D394](#d394--the-home-pages-stacked-chart-becomes-a-wall-of-one-square-per-entry-2026-12-25) replaces the home page's chart with a wall of squares, so there is no chart for a legend to sit above. The page still carries a key to all nine levels, as the "What each level means" list, which is what this decision asked for. Not yet applied to the site.
+- **Status: the mechanism changes in v0.5.0.** [D394](#d394--the-home-pages-stacked-chart-becomes-a-wall-of-one-square-per-entry-2026-12-25) replaces the home page's chart with a wall of squares, so there is no chart for a legend to sit above. The page still carries a key to all nine levels, as the "What each level means" list, which is what this decision asked for. Applied on 27 December 2026 in the change that applies the v0.5.0 design.
 
 ### D212 — The phone menu is a drawer, one item a row, every row 44 px (2026-12-17)
 
@@ -6434,7 +6452,7 @@ Each square is 22 px with its level's shape at 13 px inside it, so colour is now
 
 **Decided by:** the maintainer, on 25 December 2026.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D395 — The "No plan" band splits into two home totals (2026-12-25)
 
@@ -6452,7 +6470,7 @@ That scope is the wall and the counts table below it: **one square per entry per
 
 An earlier draft of this reasoning said a reader "would have read 21 of them as projects without a plan". That understated the defect by an order of magnitude while appearing to quantify it, since 21 is the size of the error and not the size of the figure misread. Corrected 2026-12-25.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D396 — Refused: the search field leaves the header for the home page (2026-12-25)
 
@@ -6465,6 +6483,8 @@ An earlier draft of this reasoning said a reader "would have read 21 of them as 
 Had they stayed bundled, a refusal reasoned entirely about a search field would have decided a heading too. The split is why the heading got its own hearing, and a later reader should not conclude that the bundling made no difference.
 
 **Applied, not only recorded.** The draft's `header_field` switch and its `search_field(ctx, popover)` split are gone: `page()` is back to its tracked signature and the field is built by a private helper with the popover always on, so the refusal leaves the code smaller than the proposal would have.
+
+**Residue removed on 27 December 2026.** The draft still shipped `setUpSuggestions` in `site.js`, about 100 lines answering the home-page field this refusal kept out, unreachable on every page, with its `.search-suggestions` rules. The privacy page also said the script names projects as you type and that the field is large on the home page. All of it went in the change that applies the v0.5.0 design, so the shipped code matches the refusal.
 
 **Decided by:** the maintainer, on 25 December 2026.
 
@@ -6482,7 +6502,7 @@ Had they stayed bundled, a refusal reasoned entirely about a search field would 
 
 **Decided by:** the maintainer, on 25 December 2026, for the decision and for the scope note.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D398 — A category page shows its rows as a list beside one row's details (2026-12-25)
 
@@ -6512,7 +6532,7 @@ Three conditions ship with it, and none of them is a follow-up: the switch says 
 
 **Decided by:** the maintainer, on 25 December 2026, over a draft that had offered the list as the second view and on every page. They were told the threshold makes the list the default on one page in twenty-one and confirmed that is what they want.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D399 — Refused: a page's sources fold behind a click (2026-12-25)
 
@@ -6523,6 +6543,8 @@ Three conditions ship with it, and none of them is a follow-up: the switch says 
 **This changes no source policy.** Which sources count, how they are cited, and the two dates each carries are all untouched; the proposal was about presentation alone, and so is the refusal.
 
 **What the refusal removed.** The three `.ref-fold` rules left the stylesheet as dead code, including a `@media print` rule for `::details-content`, and the `hashchange` listener the proposal added to open a fold around a linked reference went with them, since nothing links into a fold any more.
+
+**Residue removed on 27 December 2026.** The draft still carried the fold's comment in `style.css`, with no rule under it. It went in the change that applies the v0.5.0 design.
 
 **Decided by:** the maintainer, on 25 December 2026.
 
@@ -6548,6 +6570,10 @@ Three conditions ship with it, and none of them is a follow-up: the switch says 
 
 **It is now held by a test.** `tests/test_local_font.py` reads every font file the stylesheet serves and fails if any name record outside 0, 10 and 14 carries "Archivo", or if the family is not "PQ Tracker Sans". Checked against the original binary, which the test rejects on thirteen records.
 
+**The About page corrected on 27 December 2026.** The draft's About page said "The typeface is Archivo" for files served as PQ Tracker Sans on headings only. It now says the headings are set in PQ Tracker Sans, a subset of Archivo renamed as the licence requires, and that the running text keeps the reader's system font.
+
+**A limit of the figures above, noted 27 December 2026.** A browser refuses a font asked for by a page opened from `file://`, and the axe scan of the built site runs on `file://`, so it drew the headings in the fallback font. The real typeface was checked in rendered pages, with the font loading confirmed over a local HTTP server. The "54 checks" figure was therefore not reproduced by axe; a scan over HTTP can settle it.
+
 **Alternatives considered:**
 
 - a web font host, refused by the site's own rules before taste came into it: the CSP names `'self'` only and the site makes no third-party request;
@@ -6555,7 +6581,7 @@ Three conditions ship with it, and none of them is a follow-up: the switch says 
 
 **Decided by:** the maintainer, on 25 December 2026, having asked for the licence terms to be verified. The Reserved Font Name point was a seat's finding, reported rather than acted on, and the rename is the maintainer's ruling on it the same day. The new name is a seat's choice under that ruling.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D401 — The squares' palette, and the edge on a pale fill (2026-12-25)
 
@@ -6569,7 +6595,7 @@ Three conditions ship with it, and none of them is a follow-up: the switch says 
 
 **Decided by:** a seat, as a defect repair; the maintainer was told it was one and did not need to rule.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D402 — The status wall is one tab stop per line (2026-12-25)
 
@@ -6583,7 +6609,7 @@ Three conditions ship with it, and none of them is a follow-up: the switch says 
 
 **Decided by:** a seat, as a defect repair; the maintainer was told it was one and did not need to rule.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D403 — Refused: a "Show only" button per level per layer on every category page (2026-12-25)
 
@@ -6609,7 +6635,7 @@ A breadcrumb's `index.html#s-networks` now lands on the wall, which is above the
 
 **Decided by:** the maintainer asked for the repair; the shape is an assistant default they have yet to see.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D413 — The switch says how many columns the full table adds (2026-12-25)
 
@@ -6621,7 +6647,7 @@ A breadcrumb's `index.html#s-networks` now lands on the wall, which is above the
 
 **Decided by:** the maintainer, on 25 December 2026.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D414 — The filter hint says a match can sit in a folded column (2026-12-25)
 
@@ -6631,7 +6657,7 @@ A breadcrumb's `index.html#s-networks` now lands on the wall, which is above the
 
 **Decided by:** the maintainer, on 25 December 2026.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D415 — The chosen view lives in the address and nowhere else (2026-12-25)
 
@@ -6647,7 +6673,7 @@ A breadcrumb's `index.html#s-networks` now lands on the wall, which is above the
 
 **Decided by:** the maintainer, on 25 December 2026, with the storage ban restated as not negotiable.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D423 — Refused: the home `<h1>` asks the question instead of naming the site (2026-12-25)
 
@@ -6677,7 +6703,7 @@ The split is why this one got its own hearing instead of riding in on the other'
 
 **Note on the number:** this entry was drafted as D416, which another seat had already used the same day. It is D432 and nothing else changed.
 
-**Status: accepted on 25 December 2026 and not yet applied to the site.** It ships in v0.5.0, and until then the published pages keep the previous behaviour. The decision is recorded now because the design is reproducible work and the ruling behind it is not.
+**Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 
 ## Privacy and security of the site

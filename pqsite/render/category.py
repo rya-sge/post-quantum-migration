@@ -93,21 +93,27 @@ def _category_page(category_id: str, site: Site) -> str:
     if category is None:
         body = '<p class="notice">The data for this category is coming.</p>'
         return page(title, body, site, ctx, above_title=where_am_i)
+    # The rows come first (log D397). The legend, the counts and the charts explain the table, so they follow it
+    # under a heading of their own, where a reader who has read a row goes to find out how to read it.
     sections = [
         _intro(category.get("intro", ""), site, ctx),
         figures_at(ctx.path, "intro", site, ctx),
         f'<p class="as-of">Data as of {time_tag(category.get("as_of", ""))}.</p>',
+        _node_upgrades_note(category_id, site, ctx),
+        top_chains_figure(category, category.get("entries", []), site, ctx),
+        _status_table(category_id, category, site, ctx),
+        READING_THIS_TABLE_HEADING,
         legend_line(ctx, provider=bool(category.get("provider"))),
         _legend_note(category, site, ctx),
         _level_summary(category, ctx),
         overview(category, category.get("entries", []), site, ctx),
-        _node_upgrades_note(category_id, site, ctx),
-        _status_table(category_id, category, site, ctx),
         _stage_note(category, site, ctx),
         _rank_attribution(category_id, site, ctx),
         _see_also(category.get("see_also"), site, ctx),
         _uses_legend(category),
+        '<div class="row-details">',
         _details(category_id, category, site, ctx),
+        "</div>",
         _item_list("Gaps", "gaps", category.get("gaps", []), site, ctx),
         _item_list("What holders and integrators should check", "takeaways", category.get("takeaways", []), site, ctx),
         ref_list(site, ctx),
@@ -156,6 +162,12 @@ def _sortable_heading(label: str) -> str:
     return f'<th scope="col" data-sortable>{label}</th>'
 
 
+def _in_panel(heading: str) -> str:
+    """A column heading the list view folds into the panel: the class rides on the `<th>` it was given."""
+    return heading.replace('<th scope="col"', '<th scope="col" class="in-panel"', 1) \
+        if 'class=' not in heading.split(">")[0] else heading
+
+
 def _level_summary(category: dict, ctx: PageContext) -> str:
     """One line per layer: how many rows sit at each level present, each with its shape and word
     (pq-readability-hw-staking#D5, #D43), counted from the same rows as the table."""
@@ -192,9 +204,9 @@ OVERVIEW_PER_LAYER = "a row appears once per layer"  # so nobody adds the bars t
 
 
 def overview(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> str:
-    """The category at a glance, between the summary line and the filter bar (pq-readability-nav#D11, #D12, #D13):
-    a bar per layer of its rows per level, as the table counts them, and, on the ranked chains page, the ten
-    best-ranked chains with their accounts and consensus levels. The summary line stays its text equivalent (log D148).
+    """The category at a glance (pq-readability-nav#D11, #D12, #D13): a bar per layer of its rows per level, as the
+    table counts them. It follows the table under "Reading this table" (log D397); the ranked chains page's ten
+    best-ranked chains stay above the table, in `top_chains_figure`. The summary line stays its text equivalent (log D148).
 
     The figure names the table its segments filter, so `site.js` can wire the two together (log D241)."""
     optional = frozenset(category.get("optional_layers") or ())
@@ -204,8 +216,17 @@ def overview(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> 
     if not chart:
         return ""
     table = f'table-{esc(category.get("id", ""))}'
-    return (f'<figure class="overview" data-filter-table="{table}">'
-            f'{chart}{_top_chains(rows, _market_rank(category.get("id", ""), site))}</figure>')
+    return f'<figure class="overview" data-filter-table="{table}">{chart}</figure>'
+
+
+def top_chains_figure(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> str:
+    """The ten best-ranked chains, each a link to its row. Above the table, and only where there is a rank file.
+
+    It stood inside the overview figure, and D397 carried the whole of that below the rows. The maintainer ruled
+    it back: this is navigation rather than a figure, so D397 does not reach it, and a list whose only purpose is
+    to take a reader to a row is of no use once they have scrolled past the rows (log D397, scope note
+    2026-12-25)."""
+    return _top_chains(rows, _market_rank(category.get("id", ""), site))
 
 
 def _layer_bar(rows: list[dict], layer: str, optional: bool = False) -> charts.Bar:
@@ -286,10 +307,14 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     head += "".join(_sortable_heading(esc(_layer_label(layer))) for layer in layers)
     head += _extra_headings(COLUMNS_AFTER_LAYERS, shown_columns)
     today_heading = _today_heading(category_id)
-    head += '<th scope="col">PQ schemes</th>' + (f'<th scope="col">{esc(today_heading)}</th>' if show_today else "")
-    head += _sortable_heading("Next milestone")
+    # `in-panel` marks a column the list view folds into the chosen row's panel (log D398); the full table shows them
+    # all. The cells themselves are found by their `data-label`, which they already carry for the phone's cards.
+    head += _in_panel('<th scope="col">PQ schemes</th>')
+    head += _in_panel(f'<th scope="col">{esc(today_heading)}</th>') if show_today else ""
+    head += _in_panel(_sortable_heading("Next milestone"))
     if show_stage:
-        head += _sortable_heading(STAGE_HEADING)
+        head += _in_panel(_sortable_heading(STAGE_HEADING))
+    list_first = len(entries) >= LIST_FIRST_ROWS
     groups = {entry.get("id", ""): _filter_groups(entry, category.get("filters", []), market_rank, site, layers)
               for entry in entries}
     # Only a chains row links its node and client releases (pq-plan73#D48), and that line can be the only thing in a
@@ -305,10 +330,55 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
     return (
         _rank_source(market_rank)
-        + _filter_bar(category_id, category.get("filters", []), groups, len(entries))
+        + _filter_bar(category_id, category.get("filters", []), groups, len(entries), layers, category)
         + _row_filter_box(category_id, ctx)
+        + _view_switch(category_id, head.count('class="in-panel"'), list_first)
+        + f'<div class="rows-and-panel{"" if list_first else " full-table"}" id="rows-{esc(category_id)}">'
         + table_scroll(f"Post-quantum status of {category.get('title', '')}") + f'<table class="status-table" id="table-{esc(category_id)}">\n<caption>{caption}</caption>\n'
         f"<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table></div>"
+        + _row_panel()
+        + "</div>"
+    )
+
+
+READING_THIS_TABLE_HEADING = '<h2 id="reading-this-table">Reading this table</h2>'
+PANEL_HEADING_ID = "picked-row"
+
+
+LIST_FIRST_ROWS = 40
+"""From this many rows a category page opens as the list, below it as the whole table (log D398, which the maintainer accepted with this threshold as its scope).
+
+On 25 December 2026 Blockchains had 101 rows and the next page 23, so every threshold between 24 and 101 gives the same split and
+40 is the one with nothing near it. Rendered height says the same: Blockchains is 276,086 px of full table on a
+phone and the next page is 43,917. Rows rather than height because the renderer has the count and cannot know the
+height, and because height moves with every prose edit and no test would notice the default flipping."""
+
+
+def _view_switch(category_id: str, folded: int, list_first: bool) -> str:
+    """The two ways the rows show (log D398). Drawn in the markup and revealed by the stylesheet only on a page
+    `theme.js` has marked, the pattern of log D212: with no script there is one view, the whole table, and no button
+    that would do nothing.
+
+    The second button says how many columns it brings back, counted from this page's own `in-panel` headings, so a
+    reader is told what the list is holding rather than left to find out (log D413). Across the category pages the
+    number runs from two to four: a generic word would be wrong on nearly every one of them."""
+    more = f"{folded} more column{'' if folded == 1 else 's'}"
+    return (
+        f'<div class="view-switch" role="group" aria-label="How the rows show" data-rows="rows-{esc(category_id)}">'
+        f'<button type="button" data-view="list" aria-pressed="{"true" if list_first else "false"}">'
+        'List and details</button>'
+        f'<button type="button" data-view="table" aria-pressed="{"false" if list_first else "true"}">'
+        f'Full table: {esc(more)}</button></div>\n'
+    )
+
+
+def _row_panel() -> str:
+    """The box the chosen row's details move into. It carries its own heading, at the level the page's own headings
+    are at: the details of a row are an `<h3>`, and without an `<h2>` in front of it the panel would open the page's
+    first heading two levels below the title (axe `heading-order`, found at 1280 px on 21 pages)."""
+    return (
+        f'<div class="row-panel" role="region" aria-labelledby="{PANEL_HEADING_ID}" hidden>'
+        f'<h2 class="panel-heading visually-hidden" id="{PANEL_HEADING_ID}">The row you picked</h2></div>'
     )
 
 
@@ -323,13 +393,19 @@ def _rank_source(market_rank: MarketRank | None) -> str:
 
 def _row_filter_box(category_id: str, ctx: PageContext) -> str:
     """A "Filter rows" box (site.js; hidden without the script, like the filter bar): it matches the text a row shows,
-    and the Search page indexes the full texts (pq-readability-hw-staking#D12, #D43)."""
+    and the Search page indexes the full texts (pq-readability-hw-staking#D12, #D43).
+
+    The hint says that a match can sit in a column the list is holding (log D414). It matches `data-filter-text`,
+    which is built from the whole row, so typing "ed25519" on Blockchains returns 26 rows whose matching words are
+    in the panel: without the sentence the result reads as wrong."""
     box_id = f"row-filter-{esc(category_id)}"
     return (
         f'<div class="row-filter" data-row-filter-table="table-{esc(category_id)}" hidden>'
         f'<label for="{box_id}">Filter rows</label>'
         f'<input type="search" id="{box_id}" autocomplete="off" aria-describedby="{box_id}-hint" aria-controls="table-{esc(category_id)}">'
-        f'<p class="row-filter-hint" id="{box_id}-hint">Shows the rows whose text in the table holds every word typed. '
+        f'<p class="row-filter-hint" id="{box_id}-hint">Shows the rows whose text in the table holds every word typed, '
+        f'including the columns the list keeps in the panel. In the list a row can therefore match on a word that '
+        f'is not on screen until you open that row. '
         f'The full texts are on the <a href="{ctx.link("search.html")}">Search page</a>.</p>'
         f'<p class="row-filter-count" aria-live="polite"></p></div>\n'
     )
@@ -384,11 +460,18 @@ def _filter_groups(entry: dict, filters: list[str], market_rank: MarketRank | No
     return named + levels
 
 
-def _filter_bar(category_id: str, filters: list[str], groups: dict[str, list[str]], total: int) -> str:
-    """Buttons that show one group of rows (site.js); hidden without the script, when every row shows."""
+def _filter_bar(category_id: str, filters: list[str], groups: dict[str, list[str]], total: int,
+                layers: list[str] | None = None, category: dict | None = None) -> str:
+    """Buttons that show one group of rows (site.js); hidden without the script, when every row shows.
+
+    The bar is on the one page that names `filters`, which is Blockchains. The draft put a group of level buttons
+    on every category page and the maintainer refused it: on a page of four to twenty rows the buttons take more
+    room than the rows they would filter (log D403, refused 2026-12-25). The level groups stay where the 101 rows
+    are."""
     counts = {filter_id: sum(filter_id in found for found in groups.values()) for filter_id in filters}
     shown = [filter_id for filter_id in filters if counts[filter_id]]
-    if not shown:
+    level_groups = _level_filter_groups(layers or [], category or {}, groups) if filters else ""
+    if not shown and not level_groups:
         return ""
     buttons = [f'<button type="button" data-filter="" aria-pressed="true">All ({total})</button>']
     buttons += [
@@ -399,8 +482,30 @@ def _filter_bar(category_id: str, filters: list[str], groups: dict[str, list[str
         f'<div class="table-filter" data-filter-table="table-{esc(category_id)}" hidden>'
         f'<p class="table-filter-label" id="filter-label-{esc(category_id)}">Show only:</p>'
         f'<div role="group" aria-labelledby="filter-label-{esc(category_id)}">{"".join(buttons)}</div>'
+        f'{level_groups}'
         f'<p class="table-filter-count" aria-live="polite"></p></div>\n'
     )
+
+
+def _level_filter_groups(layers: list[str], category: dict, groups: dict[str, list[str]]) -> str:
+    """One group of buttons per layer: the levels that layer holds, in the legend's order, each with its count."""
+    entries = category.get("entries", [])
+    out = []
+    for layer in layers:
+        counted = _layer_level_counts(entries, layer)
+        if len(counted) < 2:  # one level for every row is not a choice
+            continue
+        buttons = "".join(
+            f'<button type="button" data-filter="{esc(level_group(layer, level))}" aria-pressed="false">'
+            f'<span class="shape" aria-hidden="true">{esc(LEGEND[level].shape)}</span> '
+            f'{esc(LEGEND[level].word)} ({count})</button>'
+            for level, count in counted if any(level_group(layer, level) in found for found in groups.values())
+        )
+        if buttons:
+            label = esc(_layer_label(layer))
+            out.append(f'<div class="level-filter" role="group" aria-label="{label}">'
+                       f'<span class="level-filter-layer" aria-hidden="true">{label}</span>{buttons}</div>')
+    return "".join(out)
 
 
 def _rank_attribution(category_id: str, site: Site, ctx: PageContext) -> str:
@@ -411,7 +516,18 @@ def _rank_attribution(category_id: str, site: Site, ctx: PageContext) -> str:
 
 
 def _extra_headings(wanted: tuple[str, ...], shown_columns: list[str]) -> str:
-    return "".join(_sortable_heading(esc(EXTRA_COLUMN_HEADINGS[column])) for column in wanted if column in shown_columns)
+    return "".join(_extra_heading_list(wanted, shown_columns))
+
+
+def _extra_heading_list(wanted: tuple[str, ...], shown_columns: list[str]) -> list[str]:
+    """Every extra column folds into the panel, so `in-panel` is applied here rather than by the caller.
+
+    It used to be the caller's job, and only one of the two callers did it: `COLUMNS_AFTER_LAYERS` was marked and
+    `COLUMNS_AFTER_NAME` was not. The stylesheet hides a folded column's cells by `data-label`, so the heading that
+    missed the class stayed — and `cdn` rendered a "Country (headquarters)" header over a column with no cells
+    under it. Marking the heading here means a new extra column cannot repeat it (log D432)."""
+    return [_in_panel(_sortable_heading(esc(EXTRA_COLUMN_HEADINGS[column])))
+            for column in wanted if column in shown_columns]
 
 
 def _extra_cells(wanted: tuple[str, ...], shown_columns: list[str], entry: dict, site: Site, ctx: PageContext) -> list[str]:
@@ -717,9 +833,12 @@ def _upgrade_path(entry: dict, site: Site, ctx: PageContext) -> str:
     # opens that first sentence, so the block reads and renders as it did for a row that needs no split.
     closing = prose(old_keys.get("text", ""), site, ctx, refs=old_keys.get("refs", []),
                     prefix="Keys that never move: ")
+    # Who ordered the steps. Most rows' own project published its path; where no single body did, the row says so in
+    # `path_by` (D443), such as Bitcoin's separate draft proposals, and the default would credit an order to nobody.
+    by = entry.get("path_by") or f'as published by {entry.get("name", entry_id)}'
     # Also rendered by the dedicated chain pages, under the public name `upgrade_path_item` below (D381).
     return (f'<li class="upgrade-path" id="e-{esc(entry_id)}-path"><strong>Upgrade path</strong> '
-            f'(as published by {esc(entry.get("name", entry_id))}{published}):'
+            f'({esc(by)}{published}):'
             f'<ol>{"".join(items)}</ol>'
             f'{closing}</li>')
 
