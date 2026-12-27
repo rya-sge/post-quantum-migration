@@ -415,6 +415,7 @@ Each entry says who decided:
   - [D410 — The commit is the short hash, as plain text and not a link (2026-12-25)](#d410--the-commit-is-the-short-hash-as-plain-text-and-not-a-link-2026-12-25)
   - [D411 — v0.1.0 names the last commit of 22 December, and its line says that is a state and not a cut (2026-12-25)](#d411--v010-names-the-last-commit-of-22-december-and-its-line-says-that-is-a-state-and-not-a-cut-2026-12-25)
   - [D427 — v0.1.0's source count corrected from 1,922 to 1,921 (2026-12-25)](#d427--v010s-source-count-corrected-from-1922-to-1921-2026-12-25)
+  - [D433 — v0.4.0 is dated the day its work was done, not the day it was written up (2026-12-27)](#d433--v040-is-dated-the-day-its-work-was-done-not-the-day-it-was-written-up-2026-12-27)
   - [D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)](#d424--a-figures-drawing-and-its-description-must-state-the-same-magnitudes-2026-12-25)
   - [D425 — A figure is checked against its own description, not against the row it illustrates (2026-12-25)](#d425--a-figure-is-checked-against-its-own-description-not-against-the-row-it-illustrates-2026-12-25)
   - [D426 — Three figure descriptions amended so the number check runs with no allowlist (2026-12-25)](#d426--three-figure-descriptions-amended-so-the-number-check-runs-with-no-allowlist-2026-12-25)
@@ -6946,6 +6947,24 @@ gives it, and the page's own word is references).
 **Decided by:** the maintainer, who chose correction over annotation and gave the reason above. The method, the
 check of the other three figures and the correction of the second place are assistant work under that
 instruction.
+
+### D433 — v0.4.0 is dated the day its work was done, not the day it was written up (2026-12-27)
+
+**Decision:** the thirty-four entries that sat under `## Unreleased` became `## [v0.4.0] - 2026-12-25`. The release is dated 25 December, the day its work was built and published, and not 27 December, the day its heading was written. `## Unreleased` stays in the file as a bare heading, which the page drops while it is empty.
+
+**Why 25 December:** it is the day the state this release describes was published, and the day its named commit, `ad8d4ce`, is from. The heading itself was written on 27 December, after the work had shipped.
+
+**The commit line carries the clause of [D411](#d411--v010-names-the-last-commit-of-22-december-and-its-line-says-that-is-a-state-and-not-a-cut-2026-12-25).** It reads `Commit: ad8d4ce`, then says that this is the last commit of the work the release records rather than a commit that cut it. The commit that introduces the heading is not `ad8d4ce`, so a heading search does not find the hash the line names, which is v0.1.0's situation exactly; without the clause, the line would claim a cut that never happened ([D408](#d408--each-release-names-the-commit-it-shipped-at-2026-12-25)).
+
+**So the clause is now a form, not a one-off.** The file's preamble said v0.1.0 carried the only such clause. It now says v0.1.0 and v0.4.0 both carry one, and gives each its reason. The clause is worded close to v0.1.0's, so a reader meets the same shape twice.
+
+**The line otherwise follows the existing rules unchanged:** the short hash as plain text ([D410](#d410--the-commit-is-the-short-hash-as-plain-text-and-not-a-link-2026-12-25)), and no commit under `## Unreleased` ([D409](#d409--the-unreleased-section-carries-no-commit-2026-12-25)).
+
+**The test that checked the commit line was widened, not re-pointed.** It checked only the newest release, against the full line, so a clause would have failed it. It now checks every numbered release, matching up to the end of the hash, so a clause neither breaks it nor lets a release slip past; keying it on v0.3.0 was refused, because it would go stale at the next release and drop the newest one from coverage.
+
+**Alternatives considered:** dating the release 27 December, the day of the cut, put to the maintainer and refused.
+
+**Decided by:** the date is the maintainer's ruling, asked with 25 December recommended and 27 December as the alternative. The clause is an assistant application of D411 to a second case, which the maintainer has not been asked about. The test widening is an assistant default under the orchestrator's instruction.
 
 ### D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)
 

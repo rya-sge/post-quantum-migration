@@ -64,9 +64,15 @@ Every release heading carries its date, written `YYYY-MM-DD` as every date in th
 
 A numbered release also names the commit it shipped at, on a line reading `Commit: <hash>` between its heading and its first change type, so the release's commit is stated before its entries. The hash is the short form the repository's own logs use, and `git show <hash>` reaches the state the release describes. The unreleased entries carry no such line, because their commit does not exist yet.
 
-A hash that is not the commit that cut its release says so in a clause after it, set off by an em dash, so one line is never read as the other. v0.1.0 carries the only one: it names the last commit of 22 December, the state that release records, because the changelog was written that same evening and no commit cut the version.
+A hash that is not the commit that cut its release says so in a clause after it, set off by an em dash, so one line is never read as the other.
+
+v0.1.0 and v0.4.0 both carry one. v0.1.0 names the last commit of 22 December, the state that release records, because the changelog was written that same evening and no commit cut the version. v0.4.0 names the last commit of 25 December, the day its work was built and published, because it was written up as a release afterwards.
 
 ## Unreleased
+
+## [v0.4.0] - 2026-12-25
+
+Commit: ad8d4ce — the last commit of the work this release records, rather than a commit that cut it: v0.4.0 was written up afterwards.
 
 ### Added
 

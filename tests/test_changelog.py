@@ -125,12 +125,15 @@ class ChangelogPageTest(unittest.TestCase):
         self.assertIn("v0-1-0", anchors, anchors)
 
     def test_the_commit_line_sits_between_the_release_heading_and_its_first_change_type(self):
-        """D408: the release's commit is stated before its entries, as plain text and not a link (D410)."""
-        newest = max((r for r in read_releases() if r.version), key=lambda release: release.date)
-        line = f'<p class="release-commit">Commit: <code>{newest.commit}</code></p>'
-        self.assertIn(line, self.html)
-        after_heading = self.html.split(f'id="{newest.anchor}"', 1)[1]
-        self.assertLess(after_heading.index(line), after_heading.index("<h3>"), "the commit follows a change type")
+        """D408: every release's commit is stated before its entries, as plain text and not a link (D410). The match
+        stops at `</code>`, so a release whose line carries a clause (D411) is still checked rather than skipped."""
+        for release in (r for r in read_releases() if r.version):
+            with self.subTest(release=release.version):
+                line = f'<p class="release-commit">Commit: <code>{release.commit}</code>'
+                self.assertIn(line, self.html)
+                after_heading = self.html.split(f'id="{release.anchor}"', 1)[1]
+                self.assertLess(after_heading.index(line), after_heading.index("<h3>"),
+                                f"{release.version}: the commit follows a change type")
         self.assertNotIn("/commit/", self.html)
 
     def test_the_first_versions_commit_line_carries_its_clause(self):
