@@ -7276,13 +7276,15 @@ instruction.
 
 **Decision:** the thirty-four entries that sat under `## Unreleased` became `## [v0.4.0] - 2026-12-25`. The release is dated 25 December, the day its work was built and published, and not 27 December, the day its heading was written. `## Unreleased` stays in the file as a bare heading, which the page drops while it is empty.
 
-**Why 25 December:** it is the day the state this release describes was published, and the day its named commit, `ad8d4ce`, is from. The heading itself was written on 27 December, after the work had shipped.
+**Why 25 December:** it is the day the state this release describes was published, and the day its named commit, `0f985cc`, was authored. The heading itself was written on 27 December, after the work had shipped.
 
-**The commit line carries the clause of [D411](#d411--v010-names-the-last-commit-of-22-december-and-its-line-says-that-is-a-state-and-not-a-cut-2026-12-25).** It reads `Commit: ad8d4ce`, then says that this is the last commit of the work the release records rather than a commit that cut it. The commit that introduces the heading is not `ad8d4ce`, so a heading search does not find the hash the line names, which is v0.1.0's situation exactly; without the clause, the line would claim a cut that never happened ([D408](#d408--each-release-names-the-commit-it-shipped-at-2026-12-25)).
+**The commit line carries the clause of [D411](#d411--v010-names-the-last-commit-of-22-december-and-its-line-says-that-is-a-state-and-not-a-cut-2026-12-25).** It reads `Commit: 0f985cc`, then says that this is the last commit of the work the release records rather than a commit that cut it. The commit that introduces the heading is not `0f985cc`, so a heading search does not find the hash the line names, which is v0.1.0's situation exactly; without the clause, the line would claim a cut that never happened ([D408](#d408--each-release-names-the-commit-it-shipped-at-2026-12-25)).
 
 **So the clause is now a form, not a one-off.** The file's preamble said v0.1.0 carried the only such clause. It now says v0.1.0 and v0.4.0 both carry one, and gives each its reason. The clause is worded close to v0.1.0's, so a reader meets the same shape twice.
 
 **The line otherwise follows the existing rules unchanged:** the short hash as plain text ([D410](#d410--the-commit-is-the-short-hash-as-plain-text-and-not-a-link-2026-12-25)), and no commit under `## Unreleased` ([D409](#d409--the-unreleased-section-carries-no-commit-2026-12-25)).
+
+Correction (2026-12-27): the branch was re-signed on 27 December, which gave the named commit a new hash. It was `ad8d4ce` and is now `0f985cc`, with the same content and the same author date, 25 December; the changelog line and this entry name the new hash.
 
 **The test that checked the commit line was widened, not re-pointed.** It checked only the newest release, against the full line, so a clause would have failed it. It now checks every numbered release, matching up to the end of the hash, so a clause neither breaks it nor lets a release slip past; keying it on v0.3.0 was refused, because it would go stale at the next release and drop the newest one from coverage.
 

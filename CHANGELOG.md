@@ -102,7 +102,7 @@ v0.1.0 and v0.4.0 both carry one. v0.1.0 names the last commit of 22 December, t
 
 ## [v0.4.0] - 2026-12-25
 
-Commit: ad8d4ce — the last commit of the work this release records, rather than a commit that cut it: v0.4.0 was written up afterwards.
+Commit: 0f985cc — the last commit of the work this release records, rather than a commit that cut it: v0.4.0 was written up afterwards.
 
 ### Added
 
