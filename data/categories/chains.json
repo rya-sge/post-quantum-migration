@@ -1443,6 +1443,13 @@
             "CH-1002",
             "CH-1003"
           ]
+        },
+        {
+          "text": "Sui's post of 23 Dec 2026 says Cetus accepts post-quantum signatures and shared a mainnet transaction signed with {{ml-dsa|ML-DSA-65}}, Perpsplexity lets traders switch to a post-quantum key at the same address, and Blast's fee, claims and rewards bots now sign with post-quantum keys; Suilend and Bluefin are working on it [[CH-1207]]. Blast's bots and Perpsplexity's agents would be the first use beyond the two launch accounts, but the post names no account or transaction to check, so they stay claims [[CH-1207]] [[CH-1003]]",
+          "refs": [
+            "CH-1207",
+            "CH-1003"
+          ]
         }
       ],
       "ready": {
@@ -1478,7 +1485,7 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-27",
       "legacy_keys": {
         "label": "Valid until removed",
         "text": "An existing address keeps its key and adds a post-quantum one to its alias set, and Sui's docs say the address “is post-quantum secure only after you remove every classical key from its alias set”, because until then “an attacker who recovers that key can still sign for the address” [[CH-0759]]. After the removal, signatures from the original key fail [[CH-0759]]",
@@ -1588,14 +1595,15 @@
           ]
         },
         {
-          "text": "A second post-quantum scheme is now switched on for devnet and no other network: aptos-core's features.move defines ML_DSA_44_SIGNATURE as flag 133, added on 17 Dec 2026 with the commit that put {{ml-dsa|ML-DSA-44}} into single_key [[CH-1033]]. On 24 Dec 2026 that flag reads enabled on devnet and disabled on mainnet and testnet [[CH-1178]], where on 21 Dec it read disabled on all three [[CH-1032]] [[CH-1038]] [[CH-1039]], and no AIP proposes it: the 148 AIPs are unchanged since 8 Dec 2026 [[CH-1007]]",
+          "text": "A second post-quantum scheme is now switched on for devnet and no other network: aptos-core's features.move defines ML_DSA_44_SIGNATURE as flag 133, added on 17 Dec 2026 with the commit that put {{ml-dsa|ML-DSA-44}} into single_key [[CH-1033]]. On 27 Dec 2026 that flag reads enabled on devnet and disabled on mainnet and testnet [[CH-1178]], where on 21 Dec it read disabled on all three [[CH-1032]] [[CH-1038]] [[CH-1039]], and no AIP proposes it: the 148 AIPs are unchanged since 8 Dec 2026 [[CH-1007]]. Aptos announced it on its own X account on 26 Dec 2026 as a second choice of post-quantum signature beside SLH-DSA [[CH-1204]]",
           "refs": [
             "CH-1033",
             "CH-1178",
             "CH-1032",
             "CH-1038",
             "CH-1039",
-            "CH-1007"
+            "CH-1007",
+            "CH-1204"
           ]
         },
         {
@@ -1649,7 +1657,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-27",
       "legacy_keys": {
         "label": "Replaced",
         "text": "An account adopts the scheme in place, and a rotation replaces the authentication key outright, so the classical key it replaces can no longer authorise a transaction — but the same call can rotate back to a classical key [[CH-0299]]. Nothing is forced and no deadline is published: Aptos says accounts opt in at the same address and that the existing signature schemes keep working [[CH-1036]]",
@@ -5741,11 +5749,11 @@
         "ecdsa-secp256k1",
         "eddsa-ed25519"
       ],
-      "params": "ML-DSA-65 (named in the 4 Dec statement as media report it)",
+      "params": "ML-DSA-65 (named in the 4 Dec statement and in proposal 729)",
       "milestone": {
-        "text": "No date; mainnet deployment \"following testing, external security review, and governance approval\", with a roadmap and technical writeup promised \"in the coming weeks\" (4 Dec) [[CH-0254]]",
+        "text": "No date; Frontier, a public post-quantum testnet, was approved by text proposal on 27 Dec 2026 with no launch date [[CH-1205]]",
         "refs": [
-          "CH-0254"
+          "CH-1205"
         ]
       },
       "details": [
@@ -5767,9 +5775,23 @@
           "refs": [
             "CH-0256"
           ]
+        },
+        {
+          "text": "24 Dec 2026: Injective introduced Frontier, its first public post-quantum testnet, through governance proposal IIP-729, to demonstrate post-quantum accounts and transfers, tokenised-asset workflows, limit orders on its exchange module, and post-quantum validator signatures and block production with {{ml-dsa|ML-DSA-65}}; no launch date is given [[CH-1205]] [[CH-1206]]",
+          "refs": [
+            "CH-1205",
+            "CH-1206"
+          ]
+        },
+        {
+          "text": "Proposal 729 is a text proposal and changes no code. It passed on 27 Dec 2026 with 99.3% of yes-or-no votes in favour, while 40.6% of the votes cast were abstentions [[CH-1205]]. The technical roadmap that Injective's 4 Dec statement promised \"in the coming weeks\" has not been published [[CH-0254]]",
+          "refs": [
+            "CH-1205",
+            "CH-0254"
+          ]
         }
       ],
-      "as_of": "2026-12-12"
+      "as_of": "2026-12-27"
     },
     {
       "id": "linea",

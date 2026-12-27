@@ -299,6 +299,7 @@ Each entry says who decided:
   - [D430 — Ethereum's answer is restored to the wording the word limit had taken (2026-12-25)](#d430--ethereums-answer-is-restored-to-the-wording-the-word-limit-had-taken-2026-12-25)
   - [D431 — Glamsterdam is on Ethereum's path as dated timeline context, at a level that denies it is progress (2026-12-25)](#d431--glamsterdam-is-on-ethereums-path-as-dated-timeline-context-at-a-level-that-denies-it-is-progress-2026-12-25)
   - [D434 — Yubico's post-quantum beta is for a new YubiKey, so the YubiHSM 2 stays at none, and the YubiKey gets no row in an existing category (2026-12-27)](#d434--yubicos-post-quantum-beta-is-for-a-new-yubikey-so-the-yubihsm-2-stays-at-none-and-the-yubikey-gets-no-row-in-an-existing-category-2026-12-27)
+  - [D435 — Nine news items of 23 to 27 December: six rows updated, no level moved, and X Layer read on its own chain (2026-12-27)](#d435--nine-news-items-of-23-to-27-december-six-rows-updated-no-level-moved-and-x-layer-read-on-its-own-chain-2026-12-27)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -5221,6 +5222,43 @@ This was first set aside as being about a validator that is moving, while the ce
 - an enclaves row for its secure element, rejected because Yubico does not name the chip.
 
 **Decided by:** the maintainer, for the YubiKey, accepting a seat's recommendation. The YubiHSM wording and its references are a seat's, accepted by the team lead.
+
+### D435 — Nine news items of 23 to 27 December: six rows updated, no level moved, and X Layer read on its own chain (2026-12-27)
+
+**Decision:** a batch of nine news items sent by the maintainer updates six rows and moves no level. OKX, Cloudflare, Aptos, Utila, Injective and Sui gain dated text and references; two items change nothing on the site.
+
+**What each item did:**
+
+- **X Layer (OKX's layer 2), "post-quantum signature verification is now live on our mainnet", 23 Dec.** The OKX row said X Layer mainnet was unchanged, which was no longer true. Its chain-support cell now says that, as of 27 December 2026, mainnet answers calls to precompiles that verify ML-DSA-65 and SLH-DSA-SHA2-128s signatures, which a contract can call. The level stays `none`, because that layer grades the exchange's own deposits and withdrawals, and its listings show no post-quantum chain or address type.
+- **Cloudflare, "Project Quantum Leap", 3 Dec.** The row's milestone rested on a 1 December post whose only support for the 2027 date was a later update line. The milestone now cites the announcement itself, and a detail gives its dated plan (end of 2026, Q1 2027, Q2 2027, 2027); no layer moves, because the post predates and agrees with the documentation the layers rest on.
+- **Aptos, "ML-DSA-44 is now on Aptos devnet", 26 Dec.** It confirms what the row already said from code and feature flags, so the detail only adds that Aptos now says it on its own channel. The flags were re-read on 27 December with the same result, so the existing reference's access date moved rather than a new reference being added.
+- **Utila, "another post-quantum proof of concept", on Sui, 24 Dec.** No primary material stands behind the post: Utila's roadmap page, unchanged since 3 December, describes no proof of concept, and the earlier one the post implies was not found. That absence is what the new detail records; chain support stays `planned`, because a proof of concept is not support for a chain.
+- **Injective, IIP-729 "Frontier", 24 and 25 Dec.** Two details and a shorter milestone record the proposal and its result; both layers stay `planned`, and move to `testing` only when Frontier is public. The `params` note no longer says ML-DSA-65 was named "as media report it": the 4 December source is Injective's own article.
+- **Sui, ecosystem apps, 23 Dec.** A detail records the post's claims about Cetus, Perpsplexity, Blast, Suilend and Bluefin in the register of the 18 December recap: a capability or a claim, not recorded use.
+- **"SHRINCS Explained", reached through a personal account, 24 Dec.** No change: the Bitcoin row already carries SHRINCS and BIP 363, which is still an open draft. The account holder is not named anywhere.
+- **"P-256, Workhorse Elliptic Curve, Dies at 29", 7 Dec.** No change. It is satire on a personal blog, partly drafted with AI by its own disclosure, and carries no primary fact; the maintainer ruled that it stays off the site.
+
+**X Layer was read on its own chain, and three endpoints agree.** A known-valid test signature of each scheme verifies, the same signature with one byte changed fails, and an unused address beside them answers nothing. The verifiers first answer at block 79,229,500 (23 December, 04:02 UTC), which is 2,500 blocks after the activation height in the hard fork's release note; why is not established, and the row states both figures without reconciling them.
+
+**The read follows the existing form for a chain read, so it set no new policy.** It is cited as an ordinary reference, titled with what was read and at which block, as the BNB Chain read behind [D270](#d270--bnb-chains-accounts-layer-moves-to-testing-on-the-chains-answer-not-the-announcement-2026-12-21) was. It used three endpoints, two of them not operated by OKX; which node software stands behind those two could not be seen, so the reference says that much and names no client.
+
+**What the X Layer reading claims and what it does not.** A cryptographer's review settled the wording: both names are accurate (pure ML-DSA with an empty context is FIPS 204; SLH-DSA over a 32-byte message is FIPS 205), the claim is dated because the verifiers rest on a configuration switch rather than a hard fork, and one vector pair shows the verifiers are live, not that they are correct. The example transaction OKX links could not be traced, so the row does not say it used a verifier.
+
+**The Injective vote is read from the chain, and the chain reads differently from the post.** Proposal 729 is a text proposal, so it executes nothing. It passed on 27 December with 99.3% of yes-or-no votes, the "99%" of Injective's post, but 40.6% of the votes cast were abstentions, so yes was 59.0% of the votes cast; the row gives both figures, and the 25 December post is not cited because the chain is the better source.
+
+**Open points, recommended and not done:**
+
+- Sui: find the addresses of Blast's bots and Cetus's transaction and check them by named account, the method the Sui row's earlier reads recorded. That would settle whether post-quantum signatures are used beyond the two launch accounts. It was not put to the maintainer.
+- Utila: the earlier proof of concept, and what the Sui one tested.
+- X Layer: the cause of the 2,500-block gap.
+
+**Alternatives considered:**
+
+- moving Injective's layers to `testing` on the passed vote, refused because a text proposal launches nothing;
+- citing the posts for X Layer and Injective, refused where the chain could be read instead;
+- keeping the Aptos read's old date and adding a reference for the re-read, refused because the finding was identical.
+
+**Decided by:** an assistant default, accepted by the team lead. The P-256 ruling is the maintainer's.
 
 ## Design, accessibility and theme
 

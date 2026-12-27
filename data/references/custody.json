@@ -1132,5 +1132,14 @@
     "url": "https://github.com/Yubico/yubihsm-shell/blob/2541692d8dca44adfed030f80d22e1a3e5b75def/lib/yubihsm.h",
     "kind": "code",
     "accessed": "2026-12-27"
+  },
+  {
+    "id": "CU-0176",
+    "title": "Utila completes another post-quantum proof of concept, on Sui, using its native support for post-quantum signatures (on X)",
+    "publisher": "Utila (@utila_io)",
+    "date": "2026-12-24",
+    "url": "https://x.com/utila_io/status/2136084541483909611",
+    "kind": "x",
+    "accessed": "2026-12-27"
   }
 ]

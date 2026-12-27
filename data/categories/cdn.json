@@ -116,13 +116,20 @@
         }
       ],
       "milestone": {
-        "text": "Fully post-quantum by 2027, brought forward from 2029 on 3 Dec 2026 after the NSA's statement [[TL-0008]]",
+        "text": "Fully post-quantum by 2027, brought forward from 2029 on 3 Dec 2026 after its own risk analysis and the joint NSA, CISA and ONCD statement [[CE-0014]] [[TL-0008]]",
         "date": "2027",
         "refs": [
+          "CE-0014",
           "TL-0008"
         ]
       },
       "details": [
+        {
+          "text": "Cloudflare's dated plan of 3 Dec 2026: key internal systems such as its internal certificate authority support post-quantum cryptography by the end of 2026, and it is ready to issue post-quantum Merkle Tree Certificates in Q1 2027 [[CE-0014]]. Its interfaces support post-quantum JWTs and post-quantum authenticated TLS and SSH in Q2 2027, and every product is fully post-quantum in 2027, with critical vendors required to use post-quantum cryptography to protect its data [[CE-0014]].",
+          "refs": [
+            "CE-0014"
+          ]
+        },
         {
           "text": "Cloudflare's own ML-DSA upload endpoints accept a private key only in the {{std:fips-204}} seed-only encoding; the expanded-key encoding is rejected [[CE-0001]].",
           "refs": [
@@ -136,7 +143,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-27"
     },
     {
       "id": "akamai",

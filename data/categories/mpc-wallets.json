@@ -673,7 +673,7 @@
       "schemes": [],
       "today": [],
       "milestone": {
-        "text": "No dated milestone published (searched 2026-12-13)",
+        "text": "No dated milestone published (searched 2026-12-27)",
         "refs": []
       },
       "details": [
@@ -688,9 +688,16 @@
           "refs": [
             "CU-0107"
           ]
+        },
+        {
+          "text": "Utila said on X on 24 Dec 2026 that it had completed another post-quantum proof of concept, this time using Sui's native post-quantum signatures [[CU-0176]]. It names no scheme, account type or result, and its own roadmap page, last changed 3 Dec 2026, describes no proof of concept [[CU-0107]].",
+          "refs": [
+            "CU-0176",
+            "CU-0107"
+          ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-27",
       "uses": [
         {
           "scheme": "not named",

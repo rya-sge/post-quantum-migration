@@ -99,10 +99,11 @@
         },
         "chain-support": {
           "level": "none",
-          "text": "Since 12 Dec 2026 the testnet of X Layer, OKX's own layer 2, verifies {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}} signatures through precompiles a contract can call; OKX says that release does not enable post-quantum signing for existing accounts, and that X Layer mainnet and the production OKX Wallet app are unchanged [[EX-0033]]. No post-quantum chain or post-quantum address type found in its own listings for deposits and withdrawals (searched 2026-12-22)",
-          "short": "No post-quantum deposits or withdrawals; its own layer 2 verifies post-quantum signatures on testnet only, mainnet unchanged.",
+          "text": "As of 27 Dec 2026, X Layer, OKX's own layer 2, answers calls on mainnet to precompiles that verify {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA-SHA2-128s}} signatures, which a contract can call [[EX-0036]] [[EX-0037]]. Ordinary accounts still sign with ECDSA. No post-quantum chain or address type found in its own listings for deposits and withdrawals (searched 2026-12-22)",
+          "short": "No post-quantum deposits or withdrawals; its own layer 2 verifies post-quantum signatures on mainnet, for contracts only.",
           "refs": [
-            "EX-0033"
+            "EX-0036",
+            "EX-0037"
           ]
         },
         "transport": {
@@ -131,9 +132,17 @@
           ]
         },
         {
-          "text": "The roadmap has four phases: verification on the X Layer testnet from 12 Dec 2026; tests of new post-quantum accounts and of upgrading existing externally owned accounts, targeted at 15-23 Dec 2026; mainnet and OKX Wallet, timing to be confirmed; post-quantum by default as a long-term direction [[EX-0033]]. Its demo link is an unfilled placeholder, so no test transaction can be cited.",
+          "text": "The roadmap has four phases: verification on the X Layer testnet from 12 Dec 2026; tests of new post-quantum accounts and of upgrading existing externally owned accounts, targeted at 15-23 Dec 2026; mainnet and OKX Wallet, timing to be confirmed; post-quantum by default as a long-term direction [[EX-0033]]. Its demo link is an unfilled placeholder. OKX's explorer page now marks the testnet and mainnet phases completed, links an example mainnet transaction, and says OKX Wallet will \"soon\" offer one-click upgrades, with no date [[EX-0038]].",
           "refs": [
-            "EX-0033"
+            "EX-0033",
+            "EX-0038"
+          ]
+        },
+        {
+          "text": "X Layer's hard fork release of 18 Dec 2026 set mainnet activation at block 79,227,000 [[EX-0036]]. Read on 27 Dec 2026 on three endpoints, two of them not operated by OKX, a known-valid test signature of each scheme verifies from block 79,229,500 (23 Dec, 04:02 UTC), and the same signature with one byte changed fails [[EX-0037]].",
+          "refs": [
+            "EX-0036",
+            "EX-0037"
           ]
         },
         {
@@ -149,7 +158,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-27"
     },
     {
       "id": "bybit",

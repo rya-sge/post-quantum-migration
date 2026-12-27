@@ -5804,7 +5804,7 @@
     "publisher": "Aptos fullnode REST API (api.devnet.aptoslabs.com, api.mainnet.aptoslabs.com, api.testnet.aptoslabs.com)",
     "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
     "kind": "code",
-    "accessed": "2026-12-24"
+    "accessed": "2026-12-27"
   },
   {
     "id": "CH-1179",
@@ -5949,5 +5949,41 @@
     "url": "https://github.com/ethereum/consensus-specs/blob/3a25c7cafbea4f9a574a1b4b5e97e5f6289ecd33/configs/mainnet.yaml",
     "kind": "code",
     "accessed": "2026-12-25"
+  },
+  {
+    "id": "CH-1204",
+    "title": "ML-DSA-44 is now on Aptos devnet, complementing SLH-DSA, the hash-based scheme already live on mainnet via AIP-137; the code is aptos-core pull request 21234 (on X)",
+    "publisher": "Aptos (@Aptos)",
+    "date": "2026-12-26",
+    "url": "https://x.com/Aptos/status/2136869745756688745",
+    "kind": "x",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1205",
+    "title": "Injective governance proposal 729, \"Injective Frontier: Post-Quantum Testnet Launch\" (a text proposal), read 27 Dec 2026: status passed, voting ended 2026-12-27 15:32 UTC; final tally yes 12.36M INJ, abstain 8.49M, no 81.5K, no-with-veto about 1",
+    "publisher": "Injective (Cosmos SDK governance module, public LCD endpoint sentry.lcd.injective.network)",
+    "date": "2026-12-27",
+    "url": "https://sentry.lcd.injective.network/cosmos/gov/v1/proposals/729",
+    "kind": "official",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1206",
+    "title": "Introducing Injective Frontier: The Post-Quantum Future of Finance (X article introducing governance proposal IIP-729)",
+    "publisher": "Injective (@injective)",
+    "date": "2026-12-24",
+    "url": "https://x.com/injective/status/2136097108415717740",
+    "kind": "x",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1207",
+    "title": "Sui ecosystem update: Cetus, Perpsplexity and Blast sign or accept post-quantum signatures on mainnet; Suilend and Bluefin working on post-quantum accounts (on X)",
+    "publisher": "Sui (@SuiNetwork)",
+    "date": "2026-12-23",
+    "url": "https://x.com/SuiNetwork/status/2135887428649164817",
+    "kind": "x",
+    "accessed": "2026-12-27"
   }
 ]
