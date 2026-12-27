@@ -390,6 +390,13 @@
     "body": "Ethereum"
   },
   {
+    "id": "eip-8560",
+    "name": "EIP-8560",
+    "title": "Temporarily Disable Attester Slashings",
+    "url": "https://eips.ethereum.org/EIPS/eip-8560",
+    "body": "Ethereum"
+  },
+  {
     "id": "eip-8483",
     "name": "EIP-8483",
     "title": "Post-Quantum Material Registration",

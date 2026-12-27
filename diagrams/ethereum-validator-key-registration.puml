@@ -13,19 +13,21 @@
 ' The consensus layer is what applies it: the Heze spec gates registration on
 ' has_execution_withdrawal_credential, which Electra defines as 0x01 or 0x02. The EIP's page
 ' carries no revision date, so this box is checked against the spec, not against the page.
+' The draft dropped its 0.0005 ETH registration fee on 26 Dec 2026 (ethereum/EIPs 7107043e),
+' after All Core Devs Consensus #194 chose a zero fee on 22 Dec 2026.
 !include _style.iuml
 top to bottom direction
 skinparam nodesep 16
 skinparam ranksep 28
 
 package "Before the fork: registration (EIP-8483)" {
-  rectangle "**Validator's withdrawal address**\nsends the registration contract\nits BLS public key, 80 bytes of\nPQ material (a leanXMSS public\nkey, 40 B, and 40 B intended\nfor VRF data), a proof of\npossession (a leanXMSS\nsignature) and a fee" as send <<neutral>>
+  rectangle "**Validator's withdrawal address**\nsends the registration contract\nits BLS public key, 80 bytes of\nPQ material (a leanXMSS public\nkey, 40 B, and 40 B intended\nfor VRF data), a proof of\npossession (a leanXMSS\nsignature), and pays no fee" as send <<neutral>>
 
   rectangle "**Registration contract** verifies\nthe proof (reverts if invalid)\nand queues the request with its\nsender" as contract <<neutral>>
 
   rectangle "Once EIP-8483 is active, at the\nend of each block, the queued\nrequests go to the consensus layer" as queue <<neutral>>
 
-  rectangle "**Consensus layer** checks the\nsender is the validator's\nwithdrawal address, that the\nvalidator has 0x01 or 0x02\ncredentials, and that it has\nnot begun an exit; it then\nrecords the key, and a later\nrequest replaces it. Requests\nfor 0x00 (BLS) validators are\nignored and the fee is not\nrefunded: change to execution\ncredentials first" as cl <<neutral>>
+  rectangle "**Consensus layer** checks the\nsender is the validator's\nwithdrawal address, that the\nvalidator has 0x01 or 0x02\ncredentials, and that it has\nnot begun an exit; it then\nrecords the key, and a later\nrequest replaces it. Requests\nfor 0x00 (BLS) validators are\nignored, so the owner must\nfirst change to execution\ncredentials" as cl <<neutral>>
 
   send -down-> contract
   contract -down-> queue

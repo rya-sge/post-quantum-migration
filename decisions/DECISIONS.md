@@ -118,6 +118,7 @@ Each entry says who decided:
   - [D370 — A bit-count for a proof system says whether it is classical or quantum (2026-12-24)](#d370--a-bit-count-for-a-proof-system-says-whether-it-is-classical-or-quantum-2026-12-24)
   - [D373 — A draft transport proposal with no released client grades planned (2026-12-24)](#d373--a-draft-transport-proposal-with-no-released-client-grades-planned-2026-12-24)
   - [D380 — The Bitcoin row follows Hashcover to Hashstone, and the Accounts level does not move (2026-12-24)](#d380--the-bitcoin-row-follows-hashcover-to-hashstone-and-the-accounts-level-does-not-move-2026-12-24)
+  - [D441 — Ethereum's Accounts cell moves to Testing (devnet), on hegota-devnet-0 (2026-12-27)](#d441--ethereums-accounts-cell-moves-to-testing-devnet-on-hegota-devnet-0-2026-12-27)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -303,6 +304,7 @@ Each entry says who decided:
   - [D436 — X Layer gets a Blockchains row, at Partly live for accounts, and its old keys are "Not stated" (2026-12-27)](#d436--x-layer-gets-a-blockchains-row-at-partly-live-for-accounts-and-its-old-keys-are-not-stated-2026-12-27)
   - [D437 — "SHRINCS Explained" is cited on the SHRINCS algorithm page, beside BIP 363 (2026-12-27)](#d437--shrincs-explained-is-cited-on-the-shrincs-algorithm-page-beside-bip-363-2026-12-27)
   - [D438 — A written review of the Bitcoin page, applied where its primary source confirms it (2026-12-27)](#d438--a-written-review-of-the-bitcoin-page-applied-where-its-primary-source-confirms-it-2026-12-27)
+  - [D440 — A written review of the Ethereum page, applied where its primary source confirms it (2026-12-27)](#d440--a-written-review-of-the-ethereum-page-applied-where-its-primary-source-confirms-it-2026-12-27)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -2373,6 +2375,35 @@ settled the same question for a proposal whose code has no release.
   shared thread author and the site's own framing support, and claims no identity of the sets.
 
 **Decided by:** an assistant, from the primary sources, and accepted.
+
+### D441 — Ethereum's Accounts cell moves to Testing (devnet), on hegota-devnet-0 (2026-12-27)
+
+**Decision:** Ethereum's Accounts cell moves from `planned` to `testing`, tagged `devnet`. The cell opens with hegota-devnet-0 and keeps its Hegotá sentences: the fork has no activation date, and the EF favours Q1 2027.
+
+**The evidence, read at source on 27 December 2026:**
+
+- ethPandaOps' spec for hegota-devnet-0 runs EIP-8141 Frame transactions with leanSPHINCS checked by the protocol verifier at `0x81a3` (CH-1234). The spec for hegota-devnet-1 records it as launched on 14 December.
+- The devnet is public, with an explorer, a faucet and an RPC endpoint. Its genesis block is dated 14 December 2026, 11:19 UTC.
+- In blocks 93,720 to 93,739, 346 transactions carried a proof frame to `0x81a3`, and all 346 succeeded (CH-1235). They were read with read-only calls, and no transaction was sent.
+
+**Why it meets the rule.** D80 asks a Testing cell for a truthful tag, and D171 asks the Accounts layer for "a protocol feature on devnet". Signing checked by an application program does not count.
+
+- A verifier the protocol defines for its own transaction type is that protocol feature: the thing D171 found missing on Solana.
+- `devnet` is true. The operator and the kind of network are the same as for the devnets that already hold the Consensus cell at `testing`.
+- D246's other worry does not apply: the nodes run several client teams' own branches, not one person's fork, and the network states no expiry.
+
+**What the level does not claim:**
+
+- **An older signature version.** The devnet runs leanSPHINCS with a 36-byte key and a 5,646-byte signature, which its own README gives as 143-bit. The draft has since moved to a 40-byte key and 6,772 bytes, and the cell says so. hegota-devnet-1, which moves to the newer parameters, had not launched on 27 December.
+- **Nothing on mainnet.** Hegotá has no date, and leanSPHINCS is still under audit.
+
+**Daisugi was read and does not count.** That devnet's leanSPHINCS check is a contract each account calls in its VERIFY frame, not a protocol verifier, so it is the application case D171 excludes.
+
+**What moved with it:** the Blockchains legend counts and chart, the home chart and its numbers line (one more Testing, one fewer Planned), and the Ethereum page. No test pinned the count.
+
+**Alternatives considered:** holding `planned` until hegota-devnet-1 runs the newer parameters. Refused: D171 asks for a protocol feature on a devnet, not the final parameters, and the Consensus cell is already at `testing` on devnets that ran earlier leanXMSS parameters.
+
+**Decided by:** the maintainer, on 27 December 2026, choosing the recommended option on the evidence above, applying D80 and D171.
 
 ## Sources and citations
 
@@ -5368,6 +5399,49 @@ This was first set aside as being about a validator that is moving, while the ce
 - **A later release of the SHRINCS security analysis:** it was suggested that the figures resting on three conjectures date from the 23 December release. The analysis repository's first commit, `ab7a435` of 18 November 2026, already states them, so the entry dated 24 November stands unchanged.
 
 **Decided by:** the maintainer asked for the review to be applied where it is relevant and confirmed. The verification, the wording and the rejections are a seat's, under the run orchestrator; the cryptographic points were checked by a cryptography review.
+
+### D440 — A written review of the Ethereum page, applied where its primary source confirms it (2026-12-27)
+
+**Decision:** a review of the Ethereum page, as it stood on 25 December and reviewed on 27 December, was read item by item at its primary sources. Each change below rests on a source read on 27 December. The review says it was prepared with an assistant, so every claim in it was a lead and none was applied on its word.
+
+**Applied, each against the source named:**
+
+- **The attester slashing pause is on the path and in the details.** EIP-8560 is in Last Call until 6 January 2027. The mainnet configuration sets `ATTESTER_SLASHINGS_DISABLED_EPOCH: 501248` and dates it 7 January 2027, 06:27:35 UTC, until Izar. Proposer slashings continue.
+  - The path step follows D431: level `not-covered`, so the badge cannot be read as post-quantum progress. Its layer is `consensus`, because that is the only layer it changes.
+  - The detail gives the EIP's reason and the three client releases that implement it. The operator advice is attributed to the clients' own release notes.
+  - CH-1203 gains the configuration line, since it already pins that file at a commit that holds it (D431's one-file-one-reference rule).
+- **Hegotá's scope is stated as decided.** All Core Devs Execution #251 scheduled EIP-7851 and EIP-8151 on 17 December. Two details that said "the same call" had drifted away from the call they meant, and now follow it again. The Hegotá meta-EIP, last changed on 11 December, still lists the opposite, and the row says so.
+- **The EIP-8483 fee is gone.** All Core Devs Consensus #194 chose a zero fee on 22 December, and the draft removed `PQ_REGISTRATION_REQUEST_FEE` on 26 December. The registration diagram drops "a fee" and "the fee is not refunded" from two boxes and from its description. It was re-rendered at the same 524 × 888.
+- **Izar is staged in two upgrades.** The corrected transcript of #194 agrees a small upgrade about 1,000 epochs before Izar that stops processing key registrations.
+- **Two path steps follow the plan as it reads now.** Its leanSPHINCS aggregation and leanDA step now sits in a later fork after leanVM, not at Izar. Its J* placeholder no longer carries the retirement of ECDSA. Each step says what the 14 December version said and what the page says now.
+- **The consensus devnets are dated.** ethPandaOps archived the pq-devnet series on 14 December. The consensus cell now says the two families "have run". Its level stays `testing`/`devnet`, by the maintainer's ruling of 27 December 2026, with a recheck around 3 January 2027: if no post-quantum consensus devnet runs then, the cell drops to `planned`.
+- **The plan's 2029 baseline and MV-PQ are in the past tense.** The page read on 27 December shows neither. That page has no date of its own; "Last updated 26 Dec 2026" is the site-wide footer. So its reference is undated (D259), and the row says "read on 27 Dec".
+- **0x00 validators: both readings are kept, each with its source.** The Izar specification still gives such a validator the zero execution address. The Foundation's plan calls what happens to that stake "still open". One does not refute the other.
+- **The registration contract's mid-January date is recorded as a target.** The plan calls it "a date that is not decided yet", and its diagram says its dates are not yet checked against published sources.
+- **The leanXMSS sizes are in the EIP-8483 detail, not in a table.** The detail gives a 40-byte public key and a 2,264-byte proof of possession, and says the sizes come from a draft of a scheme still under audit. The maintainer chose this over a table on 27 December 2026. A table would need algorithm entries of their own, or rows on the shared `hash-based-other` entry.
+- **PQ Orbit is the design's one name.** "pq-orbit" stays only where the text names the Ethlabs post, and EIP-8558 is named where the design is defined. The three sets of seat counts stay distinct, because they differ.
+
+**Corrected, a factual error in the row:** a detail said EIP-8141 kept the leanSPHINCS verifier at 23,500 gas when it lowered the frame base cost on 18 December. On that day the verifier was at 21,200 gas, with a 36-byte key and a 5,646-byte signature. 23,500 gas, the 40-byte key and the 6,772-byte signature arrived on 20 December, and the detail giving them now cites that commit (CH-1230) rather than two sources of 11 December.
+
+**Rejected or only partly applied, with the reason:**
+
+- **A summary and a timeline at the top of the page:** not applied. Chain-page prose may carry no digit or reference (D382), so either one needs a renderer change.
+- **Collapsing the scheme details:** not applied. D399's reason, that the evidence stays open, applies to them as well.
+- **Sorting the published record by date:** not applied. The page shows the row's order and says it is not a ranking (D381). Only the local move that restored "the same call" was made.
+- **"Compiled from EF pages and draft EIPs" in place of "as published by Ethereum":** only partly applied here. The heading is shared code, and the maintainer ruled that a per-row `path_by` field sets it. For Ethereum it will read "as compiled from the Ethereum Foundation's plan, draft EIPs and the consensus specifications": an assistant application of that ruling to the second row it covers, approved by the orchestrator. The design seat sets it in its own commit.
+- **A client developer's estimate at #194 that Izar could not come before late April:** not carried. It is one participant's view, and the plan already gives Izar "Q1/Q2 2027" with the date open.
+- **The meeting bot's summary of #194:** not cited, because it is machine-written. The corrected transcript is cited instead.
+- **Daisugi:** not added. Its leanSPHINCS check is an account's own contract, which D171 does not count as a protocol feature (D441).
+- **The 7 January pause in Node upgrades:** not added, by the maintainer's ruling of 27 December 2026. That page lists post-quantum releases, and the pause defends BLS keys instead.
+
+**Open points:**
+
+- Recheck after the All Core Devs Execution call of 29 December, the target for the Hegotá specification freeze. Its chair said the date "cannot be guaranteed".
+- Recheck the consensus level around 3 January 2027, as set above.
+- Add a dated timeline event for the attester slashing pause once it activates on 7 January 2027.
+- Whether leanSPHINCS and leanXMSS get algorithm entries of their own, which would allow a size table, is a scope question still to be put.
+
+**Decided by:** the maintainer, on 27 December 2026, for the consensus recheck, for leaving Node upgrades out and for sizes in the details rather than a table. The corrections, the wording and the source treatment are a seat's, applied under the orchestrator's brief and accepted. The Accounts level is D441.
 
 ## Design, accessibility and theme
 

@@ -1252,12 +1252,12 @@
   },
   {
     "id": "CH-0142",
-    "title": "EIP-8483: Post-Quantum Material Registration (Draft, created 2026-11-02): the page carries no revision date of its own, and the repository's latest change to it is 2026-12-18. \"Validators with 0x01 or 0x02 (compounding) withdrawal credentials can register. The consensus layer ignores requests for validators with 0x00 (BLS) credentials.\" A 7 Dec 2026 revision had required compounding credentials and a 14 Dec 2026 revision allowed 0x01 again, which is why a citation pinned before that date reads as current",
+    "title": "EIP-8483: Post-Quantum Material Registration (Draft, created 2026-11-02): the page carries no revision date of its own, and the repository's latest change to it is 7107043e of 2026-12-26, which removes the 0.0005 ETH PQ_REGISTRATION_REQUEST_FEE: the contract now \"charges no fee (there is no fee controller and no fee getter)\". \"Validators with 0x01 or 0x02 (compounding) withdrawal credentials can register. The consensus layer ignores requests for validators with 0x00 (BLS) credentials.\" A 7 Dec 2026 revision had required compounding credentials and a 14 Dec 2026 revision allowed 0x01 again, which is why a citation pinned before that date reads as current",
     "publisher": "Ethereum Improvement Proposals (Potuz, Justin Traglia, Ignacio Hagopian, Toni Wahrstätter)",
     "date": "2026-11-02",
     "url": "https://eips.ethereum.org/EIPS/eip-8483",
     "kind": "official",
-    "accessed": "2026-12-25"
+    "accessed": "2026-12-27"
   },
   {
     "id": "CH-0143",
@@ -5943,7 +5943,7 @@
   },
   {
     "id": "CH-1203",
-    "title": "consensus-specs, mainnet configuration. Fork epochs: \"GLOAS_FORK_EPOCH: 505600  # January 26, 2027, 02:40:23pm UTC\", with \"HEZE_FORK_EPOCH\" and \"IZAR_FORK_EPOCH\" both at 18446744073709551615, the unscheduled value. The 26 January 2027 date is the file's own comment, not a conversion made here; commit 2c9db45badf116acf6b96fb256cdeb47c04a9b1a, \"Schedule Gloas for mainnet (#6010)\" of 17 Dec 2026, is what replaced the unscheduled value with it. Izar parameters: \"UNREGISTERED_VALIDATOR_WITHDRAWABILITY_DELAY: 16384\", under the Izar heading, with the file's own comment \"2**14 (= 16,384) epochs\". `initiate_legacy_validator_exits` sets an exited unregistered validator's withdrawable epoch to the upgrade epoch plus that delay, so this is the figure behind EIP-8530's \"long delay\". At 32 slots an epoch and the file's SLOT_DURATION_MS of 12000 it is about 73 days; the same file carries SLOT_DURATION_MS_EIP8198 of 10000 as a proposal, so the day figure follows today's slot timing and not a fixed rule. Pinned to commit 3a25c7c, the head of the default branch on 25 Dec 2026",
+    "title": "consensus-specs, mainnet configuration. Fork epochs: \"GLOAS_FORK_EPOCH: 505600  # January 26, 2027, 02:40:23pm UTC\", with \"HEZE_FORK_EPOCH\" and \"IZAR_FORK_EPOCH\" both at 18446744073709551615, the unscheduled value. The 26 January 2027 date is the file's own comment, not a conversion made here; commit 2c9db45badf116acf6b96fb256cdeb47c04a9b1a, \"Schedule Gloas for mainnet (#6010)\" of 17 Dec 2026, is what replaced the unscheduled value with it. Izar parameters: \"UNREGISTERED_VALIDATOR_WITHDRAWABILITY_DELAY: 16384\", under the Izar heading, with the file's own comment \"2**14 (= 16,384) epochs\". `initiate_legacy_validator_exits` sets an exited unregistered validator's withdrawable epoch to the upgrade epoch plus that delay, so this is the figure behind EIP-8530's \"long delay\". At 32 slots an epoch and the file's SLOT_DURATION_MS of 12000 it is about 73 days; the same file carries SLOT_DURATION_MS_EIP8198 of 10000 as a proposal, so the day figure follows today's slot timing and not a fixed rule. Pinned to commit 3a25c7c, the head of the default branch on 25 Dec 2026. Attester slashing pause: \"# January 7, 2027, 06:27:35am UTC\" above \"ATTESTER_SLASHINGS_DISABLED_EPOCH: 501248\", added by commit 8a27297a9, \"Make EIP-8560 activation epoch configurable (#6072)\", of 23 Dec 2026.",
     "publisher": "ethereum/consensus-specs (GitHub)",
     "date": "2026-12-25",
     "url": "https://github.com/ethereum/consensus-specs/blob/3a25c7cafbea4f9a574a1b4b5e97e5f6289ecd33/configs/mainnet.yaml",
@@ -6056,6 +6056,96 @@
     "date": "2026-12-11",
     "url": "https://x.com/i/article/2131449022384615424",
     "kind": "x",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1226",
+    "title": "EIP-8560: Temporarily Disable Attester Slashings (Last Call, last-call-deadline 2027-01-06). \"From an activation epoch that each network sets, epoch 501248 on Ethereum mainnet, until the Izar upgrade, a node treats a beacon block as invalid if it contains an attester slashing, and ignores every attester slashing received outside a block\"; \"Proposer slashings are not affected\"; the reason given is that a private key recovered for the aggregate public key of a set of validators could slash that set, \"which could have up to 131,072 members\". Its table dates the mainnet start 2027-01-07 06:27:35 UTC. Last changed at commit ac34b0a5 on 23 Dec 2026",
+    "publisher": "Ethereum Improvement Proposals (Nico Flaig, Enrico Del Fante, Potuz)",
+    "date": "2026-12-23",
+    "url": "https://eips.ethereum.org/EIPS/eip-8560",
+    "kind": "official",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1227",
+    "title": "Teku 26.12.1 release notes: \"This is a required update for all mainnet users, and must be installed before epoch 501248 (7 Jan 2027, 06:27:35 UTC), when attester slashings are disabled (EIP-8560). Attester slashings will be re-enabled in a future fork.\" It is also required on Hoodi and Sepolia before their activation epochs",
+    "publisher": "Consensys (Teku, GitHub)",
+    "date": "2026-12-26",
+    "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.1",
+    "kind": "code",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1228",
+    "title": "Ethereum post-quantum updates, entries of 25 and 26 Dec 2026: \"Lighthouse v9.0.0 and Lodestar v2.1.0 implement the pause for Mainnet, Hoodi and Sepolia on 7 January 2027\" and \"Teku 26.12.1 implements the pause for Mainnet, Hoodi and Sepolia\"; the same entries say \"Operator upgrades and activation are still pending\" and \"Proposer slashings continue\". Both client release notes call their release mandatory before the activation epoch (Lighthouse v9.0.0 and Lodestar v2.1.0, published 25 Dec 2026)",
+    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "date": "2026-12-26",
+    "url": "https://pq.ethereum.org/updates/",
+    "kind": "official",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1229",
+    "title": "All Core Devs Consensus #194 corrected transcript at commit 8428d91c: the call agrees to eliminate the EIP-8483 registration fee (00:23:11 to 00:23:39), and agrees a \"double upgrade\" for Izar, a small upgrade around 1,000 epochs before it to stop the registration queue \"for safety\" (01:16:24 to 01:17:26)",
+    "publisher": "ethereum/pm (GitHub)",
+    "date": "2026-12-22",
+    "url": "https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt",
+    "kind": "code",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1230",
+    "title": "Update EIP-8141: Verify 40-byte leanSPHINCS messages without padding (#12932), commit 4f04861d: LEANSPHINCS_VERIFIER takes a 40-byte public key, a 40-byte message and a 6,772-byte signature at 23,500 gas, up from a 36-byte key and a 5,646-byte signature at 21,200 gas. The values are unchanged at the draft's head on 24 Dec 2026 (ab15ef23)",
+    "publisher": "ethereum/EIPs (GitHub)",
+    "date": "2026-12-20",
+    "url": "https://github.com/ethereum/EIPs/commit/4f04861db98989304507e1bce87ae11e0de4f33f",
+    "kind": "code",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1231",
+    "title": "Ethereum post-quantum plan page, read on 27 Dec 2026; the page carries no date of its own, and the site-wide footer reads \"Last updated: 26 Dec 2026\": Izar \"Q1/Q2 2027\" with PQ Orbit and its date open; \"a preparatory fork, about 1,000 epochs (around four days) before Izar, that stops processing registrations\"; the preregistration contract \"is deployed about mid-January 2027, a date that is not decided yet\"; for 0x00 holders who do not convert, \"What happens to the stake of those who do not is still open\"; leanSPHINCS aggregation and leanDA sampling in a \"Later fork · After leanVM\", leanVM running \"to the end of July 2027\". Its diagram is a \"Review draft of 23 December 2026\" whose dates other than the Izar scheduling \"are not yet checked against published sources\". It no longer shows a 2029 baseline or the MV-PQ contingency",
+    "publisher": "Ethereum Foundation",
+    "date": "",
+    "url": "https://pq.ethereum.org/plan/",
+    "kind": "official",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1232",
+    "title": "EIP-8081: Hegotá network upgrade meta thread, at commit c4f09a4f of 11 Dec 2026, the file's latest change on 27 Dec 2026: it still lists EIP-7851 under Declined for Inclusion and EIP-8151 under Considered for Inclusion, so it predates All Core Devs Execution #251",
+    "publisher": "ethereum/EIPs (GitHub)",
+    "date": "2026-12-11",
+    "url": "https://github.com/ethereum/EIPs/blob/c4f09a4f/EIPS/eip-8081.md",
+    "kind": "code",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1233",
+    "title": "ethpandaops/pq-devnets commits 37dacc97 and 3c3950ae (14 Dec 2026): \"archive the pq-devnet-4 kubernetes config and drop its inventory\" and the same for pq-devnet-1; pq-devnet-3 had replaced pq-devnet-2 on 10 Dec (6702212c) and pq-devnet-4 replaced pq-devnet-3 on 12 Dec (edfb0a06)",
+    "publisher": "ethPandaOps (GitHub)",
+    "date": "2026-12-14",
+    "url": "https://github.com/ethpandaops/pq-devnets/commit/37dacc97",
+    "kind": "code",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1234",
+    "title": "hegota-devnet-0 spec, the first joint Hegotá devnet: EIP-8141 Frame transactions \"with unaggregated leanSPHINCS\", frozen at EIPs 2a8d5a46, through the protocol verifier at 0x81a3: a 36-byte public key and a 5,646-byte signature at 21,200 gas, the set before the draft's 40-byte key and 6,772-byte signature; also EIP-7851, EIP-8151 and EIP-8483. The hegota-devnet-1 spec, which supersedes it with 160-bit parameters and had not launched, records hegota-devnet-0 as \"launched 2026-12-14\"",
+    "publisher": "ethPandaOps (notes.ethereum.org)",
+    "date": "",
+    "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0",
+    "kind": "official",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1235",
+    "title": "On-chain read by eth_getBlockByNumber and eth_getTransactionReceipt (hegota-devnet-0, blocks 93,720 to 93,739, 2026-12-27 20:09 to 20:13 UTC): 825 of 855 transactions are Frame transactions (type 0x6), and 346 of them carry a proof frame to the leanSPHINCS verifier 0x81a3, each with 5,746 bytes of frame data; all 346 receipts report success. The genesis block is dated 2026-12-14 11:19 UTC. Read on the devnet's public endpoint, which ethPandaOps lists with an explorer and a faucet",
+    "publisher": "ethPandaOps (rpc.hegota-devnet-0.ethpandaops.io)",
+    "date": "2026-12-27",
+    "url": "https://hegota-devnet-0.ethpandaops.io/",
+    "kind": "code",
     "accessed": "2026-12-27"
   }
 ]
