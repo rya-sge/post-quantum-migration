@@ -66,9 +66,15 @@ A numbered release also names the commit it shipped at, on a line reading `Commi
 
 A hash that is not the commit that cut its release says so in a clause after it, set off by an em dash, so one line is never read as the other.
 
-v0.1.0 and v0.4.0 both carry one. v0.1.0 names the last commit of 22 December, the state that release records, because the changelog was written that same evening and no commit cut the version. v0.4.0 names the last commit of 25 December, the day its work was built and published, because it was written up as a release afterwards.
+v0.1.0, v0.4.0 and v0.5.0 each carry one. v0.1.0 names the last commit of 22 December, the state that release records, because the changelog was written that same evening and no commit cut the version. v0.4.0 names the last commit of 25 December, the day its work was built and published, because it was written up as a release afterwards.
+
+v0.5.0 names the last commit before its cut, because the branch is re-signed after a release is cut, and re-signing gives the cutting commit a new hash. Once the branch is re-signed, the line names the cut commit and loses its clause.
 
 ## Unreleased
+
+## [v0.5.0] - 2026-12-27
+
+Commit: df4569f — the last commit before the one that cut this release: the line names the cut commit once the branch is re-signed.
 
 ### Added
 
@@ -80,12 +86,39 @@ v0.1.0 and v0.4.0 both carry one. v0.1.0 names the last commit of 22 December, t
 - Blockchains — the rows open as a list of names and levels, and the row a reader picks opens in a panel beside it with every other column and the row's details. "Full table: 3 more columns" puts the whole table back, and `chains.html#full-table` opens it directly. The list is for a page of 40 rows or more, which is Blockchains alone; every other category page opens as the whole table and offers the list as its second view.
 - Blockchains — "Show only" gains a group of buttons for each layer, one button per level that layer holds, with its count. The other category pages, of three to twenty-three rows, keep the text filter alone.
 - Every page — headings are set in PQ Tracker Sans, a subset of Archivo renamed as its SIL Open Font License requires, in two files the site serves itself; the running text keeps the system font. The About page says so, where it said the pages used no web fonts.
+- Blockchains, X Layer — a row, taking the page from 101 chains to 102. Accounts are `partly-live`: since 23 December 2026 mainnet has verified ML-DSA-65 and SLH-DSA-SHA2-128s signatures through precompiles a contract can call, OKX's code labels the ML-DSA verifier experimental, and ordinary accounts still sign with ECDSA. Consensus is `none`, and the "Old keys" answer is "Not stated", because the code of the only delegate approved to switch an account's ECDSA key off is unverified.
+- Blockchains, Bitcoin — a dated detail quotes the author who posted Waystone. On 19 December 2026 Pieter Wuille wrote that it is "a proposal to migrate to secp521r1" and "isn't a PQC migration to begin with"; its SHRINCS key types remain optional.
+- Blockchains, Ethereum — the upgrade path gains the attester slashing pause of EIP-8560, in Last Call. From epoch 501,248, which the mainnet configuration dates 7 January 2027, nodes reject any block carrying an attester slashing until Izar, and proposer slashings continue. The step is marked "Not covered", because it shields today's BLS keys rather than adding a post-quantum signature, and a detail gives the EIP's reason: one recovered key could slash up to 131,072 validators.
+- Blockchains, Ethereum — the EIP-8483 detail gives the sizes a validator registers: a 40-byte leanXMSS public key and a 2,264-byte proof of possession. Both come from a draft of a scheme still under audit, and the detail says they may change.
+
+### Changed
+
+- Centralised exchanges, OKX — X Layer, OKX's own layer 2, verifies ML-DSA-65 and SLH-DSA-SHA2-128s signatures on mainnet, where the row said its mainnet was unchanged. Read on the chain at three endpoints, the verifiers answer from block 79,229,500 on 23 December 2026, 2,500 blocks after the activation height in the hard fork's release note, and the row gives both figures. The chain-support level stays `none`, because that layer grades the exchange's own deposits and withdrawals.
+- CDN & edge (transport), Cloudflare — the milestone cites Project Quantum Leap, announced on 3 December 2026, and a detail gives its dated plan. Key internal systems support post-quantum cryptography by the end of 2026, post-quantum Merkle Tree Certificates are ready in the first quarter of 2027, post-quantum JWTs and authenticated TLS and SSH follow in the second, and every product is fully post-quantum in 2027. No layer moves.
+- Blockchains, Injective — Frontier, a public post-quantum testnet, was approved by text proposal 729 on 27 December 2026, with no launch date. The proposal passed with 99.3% of yes-or-no votes, while 40.6% of the votes cast were abstentions, and as a text proposal it changes no code. Both layers stay `planned` until Frontier is public.
+- Blockchains, Sui — the row records Sui's post of 23 December 2026 that Cetus accepts post-quantum signatures, Perpsplexity lets traders switch to a post-quantum key and Blast's bots sign with them, and that Suilend and Bluefin are working on it. The post names no account or transaction to check, so the row reports these as claims and not as recorded use.
+- MPC & wallet infrastructure, Utila — the row records Utila's statement of 24 December 2026 that it completed another post-quantum proof of concept, on Sui's native post-quantum signatures. The statement names no scheme, account type or result, and Utila's roadmap describes no proof of concept, so chain support stays `planned`.
+- Blockchains, Ethereum, accounts — from `planned` to `testing`, tagged devnet. hegota-devnet-0, a public ethPandaOps devnet running since 14 December 2026, carries EIP-8141 Frame transactions whose leanSPHINCS signatures a protocol verifier checks, and on 27 December 346 of them succeeded in 20 blocks. It runs the earlier 5,646-byte signature rather than the draft's 6,772 bytes, and Hegotá, the fork that would take it to mainnet, has no date.
+- Blockchains, Ethereum — the EIP-8483 registration fee is gone. All Core Devs Consensus #194 chose a zero fee on 22 December 2026 and the draft dropped its 0.0005 ETH fee on 26 December, so the row and the registration diagram no longer say that a validator pays a fee that is not refunded. The same call agreed a small fork about 1,000 epochs before Izar that stops processing key registrations, and the path now says so.
+- Blockchains, Ethereum — the upgrade path follows the Ethereum Foundation's plan as it reads on 27 December 2026.
+  - leanSPHINCS aggregation and leanDA move from Izar to a later fork, because both need leanVM, which the plan expects by the end of July 2027.
+  - Retiring ECDSA for every account has no fork: the plan no longer places it, where its 14 December version put it at a placeholder fork.
+  - The plan's 2029 baseline and its MV-PQ contingency are in the past tense, because the page no longer shows them.
+  - The plan targets the registration contract for about mid-January 2027, "a date that is not decided yet", and calls the fate of 0x00 stake that does not convert "still open", beside the Izar specification's zero execution address.
+- Algorithms, SHRINCS — the largest stateful signature is 4,615 bytes, where the page gave 4,619. On 15 December 2026 the BIP-363 draft narrowed the stateful leaf index from 64 to 32 bits; the entry carried 4,619 under its read date of 11 December, which is what the draft said then. The figure is now marked as an upper bound, and the page says SHRINCS is built from XMSS for its stateful path and SPHINCS+ for its stateless fallback.
+- Bitcoin exposed keys — the Chainalysis figure is now the 33% share of all bitcoin it reports, down from 35.9% after more than $30 billion moved out, read in the article its post links. The page had carried only the $30 billion and said that article could not be read. It now says the 33% is a whole-chain share by a count the article does not detail, and that the page's own figures, read from the largest addresses one by one, are a floor for the chain and not an estimate of it.
 
 ### Fixed
 
 - Home page — the chart's "No plan" band held 204 of the 459 entries, and 21 of them were not projects without a plan but the site's own statements: 3 layers it does not cover and 18 that do not apply. A reader adding up the band counted all 204 as projects that had published nothing. The totals now separate "No plan found", 183, from "Not covered or n/a", 21.
 - Blockchains — the table no longer drops when the script shows the filter boxes. The level buttons were added by the script after the page drew, so the table moved down by 35 px on a narrow screen and 126 px on a wide one; the build now writes them into the page, hidden until the script is ready.
 - Blockchains, Bitcoin and Ethereum — the upgrade path's heading read "as published by Bitcoin" and "as published by Ethereum", crediting an order to a body that did not publish one. Bitcoin's steps are separate draft proposals, and its heading now reads "as proposed in separate drafts". Ethereum's path is compiled from the Ethereum Foundation's plan, draft EIPs and the consensus specifications, and its heading now says so. The steps, their levels and their sources are unchanged.
+- Blockchains, Bitcoin — the upgrade path, the milestone and the parameters no longer describe the developers' 7 December design, which Waystone revised and renamed on 17 December 2026. Step 1 named "the P2MR-like output of the developers' 7 Dec design" and now names the P2MR output that Waystone and Hashstone both adopt; the parameters said "optional P-521 leaf" and now say that P-521 Schnorr, which is not post-quantum, is usable alone or combined in both designs. The milestone said "BIP drafts with code in preparation, no date" and now says that Hashstone's draft BIPs and Core code are open on its own forks, while Waystone had published neither by 27 December 2026.
+- Blockchains, Bitcoin — each of Waystone's three key types may add a secp256k1 key. The row, the proposals diagram and its description said the prefix byte selects SHRINCS, secp521r1 or a combination of them, and now add the secp256k1 option Waystone's post lists for each. "Safe against a weakened secp256k1" was stated as the site's own and is now quoted as the authors' phrase, for a break specific to that curve and not a quantum computer.
+- Blockchains, Bitcoin — Gregory Maxwell's "~29 times" is quoted rather than glossed. The row said stateless SHRINCS signatures are about 29 times larger than P-521 ones, but his figure matches public key plus signature, and by signature alone the factor is about 44.
+- Blockchains, Ethereum — the consensus cell says the pq-devnets have run, not that they run. ethPandaOps archived the series on 14 December 2026, and the cell still described it in the present tense; it now gives that date and the dates of pq-devnet-3 and pq-devnet-4. The level stays `testing`.
+- Blockchains, Ethereum — Hegotá's account scope is stated as decided. A detail said it was "due to be decided" at All Core Devs Execution #251 on 17 December 2026, after that call had scheduled EIP-7851 and EIP-8151 into Hegotá; it now says so, and adds that the Hegotá meta-EIP, last changed on 11 December, still lists the first as declined and the second as considered.
+- Blockchains, Ethereum — the leanSPHINCS verifier's cost on 18 December 2026. A detail said EIP-8141 kept the verifier at 23,500 gas when it lowered the frame transaction's intrinsic cost that day, the figure the v0.2.1 entry below also gives for that cell. The verifier was at 21,200 gas then, with a 36-byte key and a 5,646-byte signature, and 23,500 gas, the 40-byte key and the 6,772-byte signature arrived on 20 December.
 
 ### Security
 
@@ -99,6 +132,7 @@ v0.1.0 and v0.4.0 both carry one. v0.1.0 names the last commit of 22 December, t
 ### Documentation
 
 - Decision log — D394, D395, D397, D398, D400, D401, D402, D412, D413, D414, D415 and D432 are marked applied, and D210 and D211 carry the change forward. D396, D399 and D400 record the leftovers of the refused proposals removed before shipping, and D443 records the upgrade-path heading.
+- Changelog, v0.4.0 — its commit line names `0f985cc` where it named `ad8d4ce`. Re-signing the branch on 27 December 2026 gave that commit a new hash, with the same content and the same author date.
 
 ## [v0.4.0] - 2026-12-25
 

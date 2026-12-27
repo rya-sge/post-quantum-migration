@@ -426,6 +426,7 @@ Each entry says who decided:
   - [D411 — v0.1.0 names the last commit of 22 December, and its line says that is a state and not a cut (2026-12-25)](#d411--v010-names-the-last-commit-of-22-december-and-its-line-says-that-is-a-state-and-not-a-cut-2026-12-25)
   - [D427 — v0.1.0's source count corrected from 1,922 to 1,921 (2026-12-25)](#d427--v010s-source-count-corrected-from-1922-to-1921-2026-12-25)
   - [D433 — v0.4.0 is dated the day its work was done, not the day it was written up (2026-12-27)](#d433--v040-is-dated-the-day-its-work-was-done-not-the-day-it-was-written-up-2026-12-27)
+  - [D445 — v0.5.0 is cut on 27 December 2026, and the next release is v0.6.0 (2026-12-27)](#d445--v050-is-cut-on-27-december-2026-and-the-next-release-is-v060-2026-12-27)
   - [D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)](#d424--a-figures-drawing-and-its-description-must-state-the-same-magnitudes-2026-12-25)
   - [D425 — A figure is checked against its own description, not against the row it illustrates (2026-12-25)](#d425--a-figure-is-checked-against-its-own-description-not-against-the-row-it-illustrates-2026-12-25)
   - [D426 — Three figure descriptions amended so the number check runs with no allowlist (2026-12-25)](#d426--three-figure-descriptions-amended-so-the-number-check-runs-with-no-allowlist-2026-12-25)
@@ -7299,6 +7300,45 @@ Correction (2026-12-27): the branch was re-signed on 27 December, which gave the
 **Alternatives considered:** dating the release 27 December, the day of the cut, put to the maintainer and refused.
 
 **Decided by:** the date is the maintainer's ruling, asked with 25 December recommended and 27 December as the alternative. The clause is an assistant application of D411 to a second case, which the maintainer has not been asked about. The test widening is an assistant default under the orchestrator's instruction.
+
+### D445 — v0.5.0 is cut on 27 December 2026, and the next release is v0.6.0 (2026-12-27)
+
+**Decision:** the entries under `## Unreleased` become `## [v0.5.0] - 2026-12-27`, and a bare `## Unreleased` stays above it, as in [D433](#d433--v040-is-dated-the-day-its-work-was-done-not-the-day-it-was-written-up-2026-12-27). The next release is v0.6.0, by the maintainer's instruction of 27 December 2026: "close v0.5.0; the next update will go on v0.6.0".
+
+**What it holds:** 33 entries.
+
+- 9 Added, 10 Changed, 9 Fixed, 1 Security, 2 Build and 2 Documentation.
+- Before the cut, Unreleased held entries only for the passkey category, [D442](#d442--passkey-authenticators-get-a-category-of-their-own-under-wallets-rating-the-authenticator-alone-2026-12-27), and for the design, recorded in [D443](#d443--an-upgrade-path-can-say-who-ordered-its-steps-where-no-single-body-published-them-2026-12-27) and the entries it lists. The cut adds the entries the file's own rule gives the work of D435 to D438, D440 and D441, and the v0.4.0 hash fix.
+- The largest single change is Ethereum's Accounts cell, moved from `planned` to `testing` on a devnet ([D441](#d441--ethereums-accounts-cell-moves-to-testing-devnet-on-hegota-devnet-0-2026-12-27)).
+
+**Left out, under "What earns an entry":**
+
+- D434: the YubiHSM 2 row gains sources, and no level moves.
+- D435's Aptos item: the same claim, now made on Aptos's own channel.
+- D437: a source added.
+- D444: a link dropped, and the dates sentence reworded with the same claim.
+- The Bitcoin Accounts cell rewritten as a summary, because every clause is kept in the details.
+- Two Cloudflare cells that showed a standard marker literally. The claim was the same, only its rendering was broken.
+
+**Why MINOR:** the release adds a category, Passkey authenticators, and a row, X Layer. The Versioning rules call something added MINOR. Under 0.x, 0.4.0 therefore becomes 0.5.0.
+
+**SHRINCS's 4,615 bytes is filed under Changed, not Fixed.** The entry carried 4,619 under its read date of 11 December, which is what the draft said until it changed on 15 December. That is the treatment v0.2.1 gave Ethereum's revised leanSPHINCS figures.
+
+**The commit line names the last commit before the cut, with a clause.** The cut commit cannot name its own hash, and the branch is re-signed after a release is cut. Re-signing gives every unsigned commit a new hash, the cut included.
+
+- The line reads `Commit: df4569f`, then a clause saying that this is the last commit before the cut and that the line names the cut commit once the branch is re-signed.
+- After the re-sign, a follow-up names the cut commit's new hash and drops the clause, as the v0.4.0 hash fix did.
+- `df4569f` is unsigned too, so the hash in the clause is not final either. The clause says what the line will name, not that this hash stays.
+- The file's preamble now says v0.5.0 carries such a clause, and why.
+
+**Why a line, and not none until the re-sign:** the changelog tests require a commit on every numbered release ([D408](#d408--each-release-names-the-commit-it-shipped-at-2026-12-25)). A release with no line would need an exemption in two tests, which weakens that check. The clause form of [D411](#d411--v010-names-the-last-commit-of-22-december-and-its-line-says-that-is-a-state-and-not-a-cut-2026-12-25) keeps every check and every line honest.
+
+**Alternatives considered:**
+
+- no commit line until the re-sign, refused because it needs a weaker test;
+- dating the release 28 December, the day the cut commit was made, not chosen because the maintainer's instruction and the work it closes are of 27 December, which is D433's rule for the date.
+
+**Decided by:** the maintainer, for the cut and for v0.6.0 as the next release. The entries, their change types, the commit-line form and this wording are assistant defaults, accepted by the orchestrator.
 
 ### D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)
 
