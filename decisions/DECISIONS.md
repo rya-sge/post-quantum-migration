@@ -302,6 +302,7 @@ Each entry says who decided:
   - [D435 — Nine news items of 23 to 27 December: six rows updated, no level moved, and X Layer read on its own chain (2026-12-27)](#d435--nine-news-items-of-23-to-27-december-six-rows-updated-no-level-moved-and-x-layer-read-on-its-own-chain-2026-12-27)
   - [D436 — X Layer gets a Blockchains row, at Partly live for accounts, and its old keys are "Not stated" (2026-12-27)](#d436--x-layer-gets-a-blockchains-row-at-partly-live-for-accounts-and-its-old-keys-are-not-stated-2026-12-27)
   - [D437 — "SHRINCS Explained" is cited on the SHRINCS algorithm page, beside BIP 363 (2026-12-27)](#d437--shrincs-explained-is-cited-on-the-shrincs-algorithm-page-beside-bip-363-2026-12-27)
+  - [D438 — A written review of the Bitcoin page, applied where its primary source confirms it (2026-12-27)](#d438--a-written-review-of-the-bitcoin-page-applied-where-its-primary-source-confirms-it-2026-12-27)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -5320,6 +5321,53 @@ This was first set aside as being about a validator that is moving, while the ce
 - leaving it off, refused because it passed the check and the maintainer's ruling was to add it if worth it.
 
 **Decided by:** the maintainer ruled to add it if the material is worth it; the placement is an assistant decision under that ruling, accepted by the team lead.
+
+### D438 — A written review of the Bitcoin page, applied where its primary source confirms it (2026-12-27)
+
+**Decision:** the corrections in a review of the Bitcoin page (as it stood on 25 December, reviewed on 27 December) were each re-read at their primary source, and applied where the source confirmed them. The review was itself prepared with an assistant, so every claim in it was treated as a lead and nothing went on the site because the review said so. The Accounts level does not move: `planned` means "on a roadmap or in a proposal", and both current drafts offer SHRINCS.
+
+**Applied, each against the source named:**
+
+- **SHRINCS's largest stateful signature is 4,615 bytes, not 4,619.** Commit `c2072dd` of the BIP-363 pull request (15 Dec 2026) narrowed the leaf index from 64 to 32 bits, taking `1 + 16 + 8 + 4594` to `1 + 16 + 4 + 4594`, and the draft still calls itself version 0.2.0. AL-0085 is pinned to the head `19e3902` under [D195](#d195--every-github-reference-names-a-commit-whatever-its-kind-2026-12-17), where 548, 5,777, 48 and 2^40 were re-read unchanged.
+- **4,615 is the upper bound of a stateful signature.** The BIP lets the signer choose the tree: an unbalanced tree makes each stateful signature larger than the last, a balanced one gives larger signatures of constant size. The notes say so, and the summary says SHRINCS is built from XMSS and SPHINCS+, not from SPHINCS+ alone.
+- **Upgrade path step 1 and the milestone no longer rest on the 7 December design.** Step 1 names the P2MR output that Waystone and Hashstone both adopt, and the milestone says which of the two has published draft BIPs and code.
+- **The parameters drop "optional P-521 leaf"**, which describes the superseded two-leaf design. In Waystone P-521 is a key type inside the one leaf type.
+- **Waystone's key types gain the secp256k1 variants** its post lists: each of its three key types may add "a secp256k1 … public key and signature". They are added in the cell, the 17 December bullet, the diagram and its description. The diagram's height moved from 835 to 868 and it draws no new magnitude, so [D424](#d424--a-figures-drawing-and-its-description-must-state-the-same-magnitudes-2026-12-25) is unaffected.
+- **"The steps above"** was right on the Blockchains page, where the path renders before the details, and wrong on the chain page, where it renders after them. The sentence now names "the upgrade-path steps", which reads true on both.
+- **The dated proposals are in date order.** No decision fixed the order, and the 17 December Waystone bullet sat last, so the 19 December Hashstone bullet referred to Waystone before introducing it.
+
+**Applied, though the review had it otherwise:**
+
+- **P-521 signatures: 131 or 132 bytes.** The Waystone and Hashstone posts both say 131. Hashstone's own draft specification, the only published one, fixes 132 (`len(sig) ≠ 132` fails), as libp521 does. The page states both and does not guess why the posts differ.
+- **Gregory Maxwell's "~29 times".** The review called the row's paraphrase confirmed, but his 29 and his 20 match public key plus signature, and by signature alone the factor is about 44. The row now quotes him.
+- **The 33% and the 7.7%.** The Chainalysis article linked from its X post was read, and it does carry the fall from 35.9% to 33%, so the exposed-keys page no longer says that article could not be read. Both pages now say the 33% is a whole-chain share by an undisclosed count, against a floor read from the largest addresses.
+
+**Also corrected while the sources were open:**
+
+- "Safe against a weakened secp256k1" was the Waystone authors' phrase, stated as the site's own. It is now attributed and narrowed: a break specific to that curve, not a quantum computer.
+- A Waystone hybrid is a key type where both signatures must verify, and only the SHRINCS key types give post-quantum protection.
+- The first SHRINCS draft's reuse warning now says reuse lets an observer "produce forgeries", the BIP's own wording, rather than "forge a new one".
+
+**The 19 December quotation names its author.** A new 19 December bullet quotes Pieter Wuille, who posted the Waystone proposal, that it is "a proposal to migrate to secp521r1" and "isn't a PQC migration to begin with". It was read in its thread, where it answers an argument about BIP-361 Phase A, and both clauses are quoted so his reason travels with the remark. He is named under [D345](#d345--an-author-is-named-a-person-whose-post-is-the-evidence-is-described-by-role-2026-12-23): an author cited as author, speaking about his own proposal.
+
+**The Accounts cell is rewritten as the page's summary, by the maintainer's ruling of 27 December 2026.** The review asked for a short answer at the top of the page, and a chain-page lead cannot carry one, since it cannot cite and may hold no digit ([D382](#d382--a-dedicated-chain-page-derives-every-figure-and-may-state-none-2026-12-24)). The cell can, so its 200 words became 58: no design is agreed, both drafts add P2MR with P-521, SHRINCS or both, only Hashstone keeps standalone secp256k1, and P-521 is not post-quantum.
+
+- **The maintainer's condition was that nothing is lost.** Every clause of the old cell was listed and found again in the details or the milestone, on the chain page and in the Blockchains details alike.
+- **Three clauses had no home and gained one.** BIP-363's submission and numbering on 10 and 15 December get a dated bullet. The CHECKSIGMUX draft's separate repository and missing reference code join the Waystone bullet, and Hashstone's reference code and test vectors join its own bullet, which keeps the symmetry of [D384](#d384--the-bitcoin-row-states-the-two-designs-bip-and-implementation-status-symmetrically-2026-12-24).
+- **The level stays `planned`**, and the cell keeps the cryptographic wording: draft BIP-363, P-521 not post-quantum, and nothing that puts P-521 and SHRINCS at one security level.
+
+**Rejected or only partly applied, and why:**
+
+- **A summary as a lead above the sections:** refused by D382, for the reason above, and answered by the Accounts cell instead.
+- **A comparison table of Waystone and Hashstone:** D382 rejects "a structured `proposals` list on the row for the page to tabulate". The table's values were checked all the same, and its Hashstone code entry was already out of date, with six open pull requests on the fork rather than two.
+- **Collapsing the scheme details and the references:** the references fold is the proposal the maintainer refused in [D399](#d399--refused-a-pages-sources-fold-behind-a-click-2026-12-25), and the scheme details are not what makes the page long.
+- **Shortening the references that carry paragraphs:** their titles hold facts no row repeats, so a shorter title would lose them.
+- **"As published by Bitcoin":** the upgrade-path heading is built from the row's name for every row, so no Bitcoin data can fix it. The maintainer gave it to the design seat's render rewrite, as an optional per-row field that lets Bitcoin read "as proposed in separate drafts".
+- **"Published by: Bitcoin"** stays. It is the BIP series' `body` in `standards.json`, the same convention as "Ethereum" for the EIPs.
+- **"Signature vs ECDSA (64 B)"** stays. A raw secp256k1 ECDSA signature, r and s, is 64 bytes, and DER's up to 72 bytes is an encoding; no Bitcoin-page sentence calls 64 bytes Bitcoin's on-chain ECDSA size.
+- **A later release of the SHRINCS security analysis:** it was suggested that the figures resting on three conjectures date from the 23 December release. The analysis repository's first commit, `ab7a435` of 18 November 2026, already states them, so the entry dated 24 November stands unchanged.
+
+**Decided by:** the maintainer asked for the review to be applied where it is relevant and confirmed. The verification, the wording and the rejections are a seat's, under the run orchestrator; the cryptographic points were checked by a cryptography review.
 
 ## Design, accessibility and theme
 

@@ -6039,5 +6039,23 @@
     "url": "https://github.com/okx/xlayer-docs/blob/93f0da3a6685a24ec4f581f285e5267d041a42da/developer/network-information/network-information.mdx",
     "kind": "code",
     "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1216",
+    "title": "Reply in the Waystone thread on BIP-361 Phase A (post 113): \"Waystone doesn't include a standalone secp256k1 option simply because it is a proposal to migrate to secp521r1\" and \"Waystone isn't a PQC migration to begin with\"",
+    "publisher": "Pieter Wuille (Delving Bitcoin)",
+    "date": "2026-12-19",
+    "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/113",
+    "kind": "official",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1217",
+    "title": "More than $30 billion in bitcoin moved out of quantum-vulnerable addresses in about a week (X article linked from the post of the same day): the share of all bitcoin in vulnerable addresses fell from 35.9% to 33%",
+    "publisher": "Chainalysis (@chainalysis)",
+    "date": "2026-12-11",
+    "url": "https://x.com/i/article/2131449022384615424",
+    "kind": "x",
+    "accessed": "2026-12-27"
   }
 ]

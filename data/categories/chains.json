@@ -3403,17 +3403,13 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "Design first published 7 Dec, revised and renamed Waystone on 17 Dec (P2MR-like output, one leaf type, a prefix byte selecting the key type, with no standalone secp256k1 option) [[CH-0071]] [[CH-0995]]; the SHRINCS BIP ([[std:bip-363]]) submitted 10 Dec and numbered on 15 Dec (draft, pull request open) [[CH-0140]]; the competing design posted as Hashcover on 11 Dec was revised and renamed Hashstone on 19 Dec, which adds a secp521r1 (P-521) Schnorr option to that P2MR and SHRINCS-opcode design and keeps standalone secp256k1 usable in the new output [[CH-0822]] [[CH-1186]]; neither design has a BIP in the BIPs repository and neither has published an activation date: the flag-byte mechanism Waystone uses is specified in the CHECKSIGMUX draft, which another group keeps in a repository of its own, with no reference code and test vectors still to come [[CH-1188]], and Hashstone's draft BIPs, which do carry reference code and test vectors, sit in a fork of the BIPs repository [[CH-1187]]",
-          "short": "Waystone (17 Dec) revises the 7 Dec design: one leaf type, no forced SHRINCS path, no activation date",
+          "text": "No design is agreed and none has an activation date [[CH-0995]] [[CH-1186]]. Both current drafts, Waystone and Hashstone, add a P2MR output that signs with P-521, with the hash-based SHRINCS (draft [[std:bip-363]]) [[CH-0140]], or with both; only Hashstone keeps standalone secp256k1. P-521 is not post-quantum, and the author who posted Waystone calls it \"a proposal to migrate to secp521r1\" [[CH-1216]]",
+          "short": "No design agreed: Waystone and Hashstone both add P2MR with P-521 and the hash-based SHRINCS; no activation date",
           "refs": [
-            "CH-0071",
-            "CH-0072",
-            "CH-0140",
-            "CH-0822",
             "CH-0995",
             "CH-1186",
-            "CH-1187",
-            "CH-1188"
+            "CH-0140",
+            "CH-1216"
           ]
         },
         "consensus": {
@@ -3436,22 +3432,25 @@
         "ecdsa-secp256k1",
         "schnorr-secp256k1"
       ],
-      "params": "SHRINCS (hash-based), optional P-521 leaf; SLH-DSA / SHRINCS suggested for custody preparation",
+      "params": "SHRINCS, which is hash-based, and P-521 Schnorr, which is not post-quantum, each usable alone or combined in both Waystone and Hashstone; SLH-DSA / SHRINCS suggested for custody preparation",
       "milestone": {
-        "text": "BIP drafts with code in preparation, no date; activation by user consensus [[CH-0071]]",
+        "text": "No activation date; Hashstone's draft BIPs and Core code are open on its own forks, and Waystone had published neither by 27 Dec 2026 [[CH-1187]] [[CH-1189]] [[CH-0995]]",
         "refs": [
-          "CH-0071"
+          "CH-1187",
+          "CH-1189",
+          "CH-0995"
         ]
       },
       "path": [
         {
-          "text": "A new output type without the quantum-exposed key-path spend: Pay-to-Merkle-Root ([[std:bip-360]], draft) [[CH-0073]], or the P2MR-like output of the developers' 7 Dec design [[CH-0071]]. P2MR resists only long-exposure attacks: a key revealed while its spend waits to confirm stays exposed until post-quantum signatures arrive, in a separate proposal such as the SHRINCS BIP submitted on 10 Dec (pull request open) [[CH-0140]].",
+          "text": "A new output type without the quantum-exposed key-path spend: Pay-to-Merkle-Root ([[std:bip-360]], draft) [[CH-0073]], the output that both current designs, Waystone and Hashstone, adopt [[CH-0995]] [[CH-1186]]. P2MR resists only long-exposure attacks: a key revealed while its spend waits to confirm stays exposed until post-quantum signatures arrive, in a separate proposal such as the SHRINCS BIP submitted on 10 Dec (pull request open) [[CH-0140]].",
           "layer": "accounts",
           "level": "planned",
           "date": "",
           "refs": [
             "CH-0073",
-            "CH-0071",
+            "CH-0995",
+            "CH-1186",
             "CH-0140"
           ]
         },
@@ -3490,9 +3489,10 @@
       },
       "details": [
         {
-          "text": "The steps above are separate draft proposals; Bitcoin has not agreed an order or a design, and the freeze of [[std:bip-361]] is not part of the developers' 7 Dec design [[CH-0071]]",
+          "text": "The upgrade-path steps are separate draft proposals; Bitcoin has not agreed an order or a design, and neither Waystone nor Hashstone includes the freeze of [[std:bip-361]] [[CH-0995]] [[CH-1186]]",
           "refs": [
-            "CH-0071"
+            "CH-0995",
+            "CH-1186"
           ]
         },
         {
@@ -3521,18 +3521,55 @@
           ]
         },
         {
-          "text": "11 Dec: five developers proposed Hashcover, a subset of that design: only P2MR and a SHRINCS verification opcode (OP_CHECKSHRINCS), with secp256k1 still usable in the new output, no tripwire and no P-521 [[CH-0822]]. On 12 Dec Gregory Maxwell answered that P-521 is still needed: stateless SHRINCS signatures are about 29 times larger than P-521 ones, which would slow the migration [[CH-0823]]",
+          "text": "10 and 15 Dec: the SHRINCS working group submitted its BIP to the BIPs repository as a pull request on 10 Dec, and it was numbered [[std:bip-363]] on 15 Dec; it is still a draft and the pull request is open [[CH-0140]]",
+          "refs": [
+            "CH-0140"
+          ]
+        },
+        {
+          "text": "11 Dec: five developers proposed Hashcover, a subset of that design: only P2MR and a SHRINCS verification opcode (OP_CHECKSHRINCS), with secp256k1 still usable in the new output, no tripwire and no P-521 [[CH-0822]]. On 12 Dec Gregory Maxwell answered that P-521 is still needed: stateless SHRINCS is \"~29 times larger than 521r\", his name for P-521, which would slow the migration [[CH-0823]]",
           "refs": [
             "CH-0822",
             "CH-0823"
           ]
         },
         {
-          "text": "19 Dec: the Hashcover authors revised and renamed their proposal Hashstone, \"Hashcover with the addition of P-521\", which they say came after significant community demand for additional ECC options; secp521r1 Schnorr verification joins P2MR and the SHRINCS opcode [[CH-1186]]. Hashstone allows standalone secp256k1 in P2MR, where Waystone requires every key to include secp521r1, SHRINCS or a hybrid of them [[CH-1186]] [[CH-0995]]. Its draft BIPs are open in the proposal's own repository and have not been submitted to the BIPs repository [[CH-1187]]",
+          "text": "16 Dec 2026: Olaoluwa Osuntokun published libp521, an experimental P-521 library with draft adaptations of hierarchical key derivation, [[std:bip-340]] Schnorr, MuSig2 and adaptor signatures; a P-521 Schnorr signature takes 132 bytes, against 64 for secp256k1 [[CH-0902]]. Hashstone's draft specification adopts this scheme and its 132-byte signatures, while the Waystone and Hashstone posts both give 131 bytes; Waystone has published no specification of its own [[CH-1187]] [[CH-0995]] [[CH-1186]]. P-521, like secp256k1, can be broken by Shor's algorithm.",
+          "refs": [
+            "CH-0902",
+            "CH-1187",
+            "CH-0995",
+            "CH-1186"
+          ]
+        },
+        {
+          "text": "17 Dec: the same group revised the design and renamed it Waystone. The Tripwire and the expected disabling of the elliptic-curve path are dropped after push-back, argued through more than a hundred replies in a thread one of the authors opened for it on 10 Dec [[CH-1089]], so backup SHRINCS branches \"will no longer be required, though they will still be possible\"; the authors say this prioritises adoption of secp521r1. There is now one leaf type rather than two, with a prefix byte (from the CHECKSIGMUX proposal) selecting the key type: secp521r1, SHRINCS or a hybrid in which both signatures must verify, and each of the three can add a secp256k1 key. There is no standalone secp256k1 option, so an address in the new output is, in the authors' words, \"safe against a weakened secp256k1\": a break specific to that curve, not a quantum computer. One supported combination is secp521r1 alone, which carries no post-quantum protection: only its SHRINCS key types do, and the proposal answers a classical break of secp256k1 as well as a quantum one. Lattice schemes are still avoided, citing \"the recent breakthrough in lattice-based cryptography\" [[CH-0995]]. The flag byte is specified in CHECKSIGMUX, a draft that another group keeps in a repository of its own, with no reference code and its test vectors still to come [[CH-1188]]",
+          "refs": [
+            "CH-0995",
+            "CH-1089",
+            "CH-1188"
+          ]
+        },
+        {
+          "text": "19 Dec: replying in the Waystone thread to a point about [[std:bip-361]], Pieter Wuille, who posted the proposal, wrote that it is \"a proposal to migrate to secp521r1\" and \"isn't a PQC migration to begin with\" [[CH-1216]]. Its SHRINCS key types remain optional [[CH-0995]]",
+          "refs": [
+            "CH-1216",
+            "CH-0995"
+          ]
+        },
+        {
+          "text": "19 Dec: the Hashcover authors revised and renamed their proposal Hashstone, \"Hashcover with the addition of P-521\", which they say came after significant community demand for additional ECC options; secp521r1 Schnorr verification joins P2MR and the SHRINCS opcode [[CH-1186]]. Hashstone allows standalone secp256k1 in P2MR, where Waystone requires every key to include secp521r1, SHRINCS or a hybrid of them [[CH-1186]] [[CH-0995]]. Its draft BIPs, which carry reference code and test vectors, are open in a fork of the BIPs repository and have not been submitted to the BIPs repository itself [[CH-1187]]",
           "refs": [
             "CH-1186",
             "CH-0995",
             "CH-1187"
+          ]
+        },
+        {
+          "text": "20 and 22 Dec: two further proposals were posted in the same debate, each by one person writing from outside both groups of authors, and neither with a BIP, a repository or reference code. Stonehedge, which its author calls \"a quick draft of a proposal\", adds a standalone secp256k1 key type to Waystone, with a tripwire that a hidden inner key can override at spend time, so a trigger need not freeze the coins [[CH-1191]]. Freestone, \"a rough sketch, not a spec\" in its author's words, instead puts an opt-in tripwire on each leaf of Hashstone, so that a trigger disables only the leaves that chose one [[CH-1192]]",
+          "refs": [
+            "CH-1191",
+            "CH-1192"
           ]
         },
         {
@@ -3541,13 +3578,6 @@
             "CH-1189",
             "CH-0995",
             "CH-1190"
-          ]
-        },
-        {
-          "text": "20 and 22 Dec: two further proposals were posted in the same debate, each by one person writing from outside both groups of authors, and neither with a BIP, a repository or reference code. Stonehedge, which its author calls \"a quick draft of a proposal\", adds a standalone secp256k1 key type to Waystone, with a tripwire that a hidden inner key can override at spend time, so a trigger need not freeze the coins [[CH-1191]]. Freestone, \"a rough sketch, not a spec\" in its author's words, instead puts an opt-in tripwire on each leaf of Hashstone, so that a trigger disables only the leaves that chose one [[CH-1192]]",
-          "refs": [
-            "CH-1191",
-            "CH-1192"
           ]
         },
         {
@@ -3560,21 +3590,16 @@
           ]
         },
         {
-          "text": "16 Dec 2026: Olaoluwa Osuntokun published libp521, an experimental P-521 library with draft adaptations of hierarchical key derivation, [[std:bip-340]] Schnorr, MuSig2 and adaptor signatures; a P-521 Schnorr signature takes 132 bytes, against 64 for secp256k1 [[CH-0902]]. It is one developer's code, not a BIP, and P-521, like secp256k1, can be broken by Shor's algorithm.",
-          "refs": [
-            "CH-0902"
-          ]
-        },
-        {
           "text": "Exposure is concentrated in P2PK outputs (including Satoshi-era coins), reused addresses and Taproot outputs. On 3 Dec 2026, six 50 BTC mining rewards from Dec 2009 - Jan 2010 (300 BTC) moved from P2PK to new script-hash outputs and have not moved since, consistent with an owner upgrading custody rather than a sale [[CH-0075]]",
           "refs": [
             "CH-0075"
           ]
         },
         {
-          "text": "Chainalysis (11 Dec, third party): after the NSA's 2 Dec warning, more than 610,000 transactions moved over $30 billion out of addresses with exposed public keys, cutting their share of all bitcoin from 35.9% to 33%; about $1 billion of it had not moved in 10 years [[CH-0166]]",
+          "text": "Chainalysis (11 Dec, third party): after the NSA's 2 Dec warning, more than 610,000 transactions moved over $30 billion out of addresses with exposed public keys, cutting their share of all bitcoin from 35.9% to 33%; about $1 billion of it had not moved in 10 years [[CH-0166]]. The 33% is Chainalysis's whole-chain share, by a count its article does not detail, so it is not comparable with the exposed-keys page, which reads only the largest addresses [[CH-1217]]",
           "refs": [
-            "CH-0166"
+            "CH-0166",
+            "CH-1217"
           ]
         },
         {
@@ -3592,13 +3617,6 @@
           "refs": [
             "CH-0849"
           ]
-        },
-        {
-          "text": "17 Dec: the same group revised the design and renamed it Waystone. The Tripwire and the expected disabling of the elliptic-curve path are dropped after push-back, argued through more than a hundred replies in a thread one of the authors opened for it on 10 Dec [[CH-1089]], so backup SHRINCS branches \"will no longer be required, though they will still be possible\"; the authors say this prioritises adoption of secp521r1. There is now one leaf type rather than two, with a prefix byte (from the CHECKSIGMUX proposal) selecting the key type. There is no standalone secp256k1 option, so an address in the new output is safe against a weakened secp256k1. One supported combination is secp521r1 alone, which carries no post-quantum protection, so the proposal covers a classical break of secp256k1 as well as a quantum one. Lattice schemes are still avoided, citing \"the recent breakthrough in lattice-based cryptography\" [[CH-0995]]",
-          "refs": [
-            "CH-0995",
-            "CH-1089"
-          ]
         }
       ],
       "see_also": [
@@ -3607,7 +3625,7 @@
           "id": "q-proof"
         }
       ],
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-27",
       "legacy_keys": {
         "label": "Sunset by rule",
         "text": "[[std:bip-361]], a draft, restricts {{ecdsa|ECDSA}} and {{schnorr|Schnorr}} spends from a flag-day five years after activation by encumbering them with a quantum-safe rescue protocol, and counts it as supply discipline that “abandoned keys that never migrate remain unspendable” [[CH-0074]]. No rescue protocol is believed possible for P2PK outputs, which the BIP leaves to a separate proposal, and the developers' own cryptography-upgrade design takes no stance on freezing [[CH-0074]] [[CH-0071]]",

@@ -680,28 +680,29 @@
     },
     "signature_sizes": [
       {
-        "set": "SHRINCS (per BIP draft PR #2407, open, read 2026-12-11), stateful path (smallest signature)",
+        "set": "SHRINCS (per BIP draft PR #2407, open, read 2026-12-27), stateful path (smallest signature)",
         "category": 1,
         "public_key": 48,
         "signature": 548,
         "stateful": true,
-        "note": "Draft version 0.2.0. Stateful signatures grow with use; the signer chooses the shape of the tree, which sets how many stateful signatures a key can make [[AL-0085]].",
+        "note": "Draft version 0.2.0. The signer chooses the shape of the tree: in an unbalanced tree each stateful signature can be larger than the last, up to 4,615 bytes, while a balanced tree gives larger signatures of constant size [[AL-0085]].",
         "refs": [
           "AL-0085"
         ]
       },
       {
-        "set": "SHRINCS (per BIP draft PR #2407, open, read 2026-12-11), stateful path (largest signature)",
+        "set": "SHRINCS (per BIP draft PR #2407, open, read 2026-12-27), stateful path (largest signature)",
         "category": 1,
         "public_key": 48,
-        "signature": 4619,
+        "signature": 4615,
         "stateful": true,
         "refs": [
           "AL-0085"
-        ]
+        ],
+        "note": "An upper bound, at the deepest leaf the draft allows. On 15 Dec 2026 the draft narrowed the stateful leaf index from 64 to 32 bits, which took this bound from 4,619 to 4,615 bytes [[AL-0085]]."
       },
       {
-        "set": "SHRINCS (per BIP draft PR #2407, open, read 2026-12-11), stateless path",
+        "set": "SHRINCS (per BIP draft PR #2407, open, read 2026-12-27), stateless path",
         "category": 1,
         "public_key": 48,
         "signature": 5777,
@@ -714,7 +715,7 @@
       }
     ],
     "summary": [
-      "SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-0014]].",
+      "SHRINCS is a hash-based signature scheme proposed for Bitcoin, in the line of work that tunes SPHINCS+-style signatures to Bitcoin's needs [[AL-0014]]. It is built from XMSS, for its compact stateful path, and SPHINCS+, for its stateless fallback [[AL-0085]].",
       "It has two paths: a compact stateful path, with signatures as small as 548 bytes [[AL-0085]] [[AL-0121]] for signers that can reliably manage state, and a stateless fallback that uses the [[std:fips-205]] algorithms with a parameter set outside [[std:fips-205]]; its signatures go up to 5,777 bytes, below the 7,856 bytes of the smallest [[std:fips-205]] parameter set [[AL-0015]].",
       "A signer using the compact path must keep state and never reuse a one-time key [[AL-0015]]. The 7 Dec 2026 \"Design for a Bitcoin cryptography upgrade\" makes SHRINCS the cornerstone of a new output type; its security is designed to rest only on SHA-256 [[AL-0015]]. It is not a NIST standard."
     ],
@@ -737,7 +738,7 @@
       {
         "date": "2026-08-26",
         "kind": "blog",
-        "finding": "The first SHRINCS draft warns that if a wallet reuses a state counter, anyone who saw both signatures can forge a new one, and lists a security proof among the work still missing.",
+        "finding": "The first SHRINCS draft warns that if a wallet reuses a state counter, anyone who saw both signatures can produce forgeries, and lists a security proof among the work still missing.",
         "refs": [
           "AL-0075"
         ]

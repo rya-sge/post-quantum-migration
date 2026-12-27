@@ -10,11 +10,11 @@ skinparam ranksep 34
 
 rectangle "**New output type** (Waystone,\n17 Dec 2026): commits to the root\nof a Merkle tree of scripts, like\nBIP-360's P2MR, which has no\nkey-path spend" as out <<pq>>
 
-rectangle "**One leaf type**, where a prefix\nbyte (from the CHECKSIGMUX\nproposal) selects the key type:\nSHRINCS (hash-based), secp521r1,\nor a combination of them" as leaf <<pq>>
+rectangle "**One leaf type**, where a prefix\nbyte (from the CHECKSIGMUX\nproposal) selects the key type:\nsecp521r1, SHRINCS (hash-based)\nor a hybrid of both, and each of\nthe three can add a secp256k1 key" as leaf <<pq>>
 
 out -down-> leaf
 
-rectangle "**No standalone secp256k1**, so an\naddress in the new output is safe\nagainst a weakened secp256k1.\nsecp521r1 alone is supported, and\nis not post-quantum" as keys <<risk>>
+rectangle "**No standalone secp256k1**, so an\naddress in the new output resists\na break specific to secp256k1,\nbut not a quantum computer.\nsecp521r1 alone is supported, and\nis not post-quantum" as keys <<risk>>
 
 leaf -down-> keys
 

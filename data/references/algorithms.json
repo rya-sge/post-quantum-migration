@@ -804,12 +804,12 @@
   },
   {
     "id": "AL-0085",
-    "title": "BIP 363: a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407)",
+    "title": "BIP 363: a hash-based semi-stateful signature scheme (bitcoin/bips pull request #2407, open; bip-0363.md version 0.2.0 at the head commit 19e3902 of 18 Dec 2026)",
     "publisher": "conduition (SHRINCS Working Group)",
     "date": "2026-12-10",
-    "url": "https://github.com/bitcoin/bips/pull/2407",
+    "url": "https://github.com/bitcoin/bips/blob/19e39029f73ff8a1b096ec67798d8d9675955406/bip-0363.md",
     "kind": "third-party",
-    "accessed": "2026-12-11"
+    "accessed": "2026-12-27"
   },
   {
     "id": "AL-0086",

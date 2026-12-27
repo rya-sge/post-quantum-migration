@@ -481,11 +481,12 @@
   {
    "source": "Chainalysis, on X",
    "source_as_of": "2026-12-11",
-   "figure": "$30 billion of quantum-vulnerable BTC moved to safer addresses",
+   "figure": "33% of all bitcoin in vulnerable addresses, down from 35.9% after more than $30 billion moved out in about a week",
    "refs": [
-    "CH-0166"
+    "CH-0166",
+    "CH-1217"
    ],
-   "difference": "An amount moved, not a share held, and the only one of the three stated in dollars. A 35.9% to 33% fall attributed to Chainalysis elsewhere sits in a linked article we could not read, so this page does not carry it."
+   "difference": "A whole-chain share, by a count whose method the article does not give, against our 100 addresses. The figure was read in the article the post links."
   },
   {
    "source": "This page",

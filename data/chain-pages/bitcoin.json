@@ -32,7 +32,8 @@
     ],
     "exposure": [
       "Which coins a quantum attacker could reach first is a question about which public keys are already written on the chain, and a page of this site answers it address by address.",
-      "Its headline figures are below, with the day the chain was read. That page publishes addresses and balances and names nobody."
+      "Its headline figures are below, with the day the chain was read. That page publishes addresses and balances and names nobody.",
+      "Those figures cover only the largest addresses, read one by one, so they are a floor for the chain and not an estimate of it."
     ],
     "standards": [
       "The documents below are the ones this chain's row names in its own text. The list is built from those mentions, so it holds no document the row does not cite, and it loses one when the row stops naming it.",
