@@ -34,6 +34,7 @@ CATEGORY_TITLES: dict[str, str] = {
     "wrapped-assets": "Wrapped assets",  # pq-readability-hw-staking#D56: custodial tokens moved from bridges
     "software-wallets": "Software wallets",
     "smart-wallets": "Smart-contract wallets",  # pq-roadmap-site-v2#D12
+    "passkey-authenticators": "Passkey authenticators",  # D442
     "custody": "Custody providers",  # pq-roadmap-site-v3#D47: today's custody page split in three
     "mpc-wallets": "MPC & wallet infrastructure",
     "hsm-kms": "HSMs & cloud KMS",
@@ -55,7 +56,7 @@ CATEGORY_SECTIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("networks", "Networks", ("chains", "bitcoin-layers", "rollup-proofs", "permissioned-ledgers", "privacy-protocols")),
     ("cross-chain", "Cross-chain & data", ("bridges", "oracles")),
     ("assets", "Assets & staking", ("stablecoins", "wrapped-assets", "staking", "staking-providers")),
-    ("wallets", "Wallets", ("hardware-wallets", "software-wallets", "smart-wallets")),
+    ("wallets", "Wallets", ("hardware-wallets", "software-wallets", "smart-wallets", "passkey-authenticators")),
     ("custody-keys", "Custody, keys & exchanges", ("custody", "mpc-wallets", "hsm-kms", "software-kms", "enclaves", "exchanges")),
     # Its own section, and not a sixth member of "Custody, keys & exchanges": a CDN row says what a connection is
     # protected by, never what a key is protected by, and a reader who met it among the custodians would read it as
@@ -217,6 +218,7 @@ REFERENCE_PREFIXES: dict[str, str] = {
     "wrapped-assets": "WA",  # pq-readability-hw-staking#D56
     "software-wallets": "SW",
     "smart-wallets": "SA",
+    "passkey-authenticators": "PK",  # D442
     "custody": "CU",
     "mpc-wallets": "MW",  # pq-roadmap-site-v3#D47; rows that moved keep citing their CU- references
     "hsm-kms": "HK",
@@ -489,6 +491,8 @@ SMALLEST_DRAWN_MAGNITUDE = 13
 STANDARD_ID = re.compile(
     r"^(fips-\d+(-\d+)?|sp-800-\d+[a-z0-9]*|ir-\d+|rfc-\d+|draft-[a-z0-9-]+|eip-\d+|erc-\d+|bip-\d+"
     r"|simd-\d{4}|cip-\d+|cps-\d{4}|tip-\d+|nep-\d+|cap-\d{4}|aip-\d+"
+    # The W3C WebAuthn level and the FIDO Alliance CTAP version the Passkey authenticators page cites (D442).
+    r"|webauthn-\d+|ctap-\d+-\d+"
     # NIST's additional-signatures selection process, not a standard: the strip cites it for HAWK (pq-plan73#D56).
     r"|nist-pqc-additional-signatures)$"
 )

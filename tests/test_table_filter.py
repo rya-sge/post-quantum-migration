@@ -186,7 +186,7 @@ class LevelSegmentFilterTest(unittest.TestCase):
 
     def test_the_category_pages_are_the_ones_that_get_it(self):
         """Twenty, not twenty-two: `data/categories/*.json` holds twenty-one files. Counted, not quoted."""
-        self.assertEqual(len(list((REPO_DIR / "data" / "categories").glob("*.json"))), 21)
+        self.assertEqual(len(list((REPO_DIR / "data" / "categories").glob("*.json"))), 22)
 
 
 if __name__ == "__main__":

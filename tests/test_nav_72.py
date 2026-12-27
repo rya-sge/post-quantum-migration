@@ -1,6 +1,6 @@
 """Navigation and the home page (plan pq-readability-nav #72: US1, US2, US3; D6, D7, D8, D10).
 
-The breadcrumb and "In this section" line on the 21 category pages, the home page grouped in the six sections with
+The breadcrumb and "In this section" line on the 22 category pages, the home page grouped in the six sections with
 one stacked bar per table row, and the sections the header is built from. The site is loaded and rendered once, with
 no rank file; every count is read from the rendered table, never typed here.
 
@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Transport & edge, arrived with the CDN & edge category: a CDN row says what a connection is protected by and not
 # what a key is, so it is not a member of any of the five.
 SECTION_COUNT = 6
-CATEGORY_COUNT = 21
+CATEGORY_COUNT = 22
 NOT_RECORDED_WORD = "not recorded"
 # Pages the header lists in a section beside its categories, each after the category it follows (pq-plan73#D48):
 # today Node upgrades, third in Networks (the person, 2026-12-16: Blockchains, Bitcoin layers, Node upgrades). Such
@@ -63,7 +63,7 @@ def category_page(category_id: str) -> str:
 
 
 class SectionsBehindTheHeaderTest(unittest.TestCase):
-    """US1 Find a category, the part that outlived the Categories menu: the six sections, their 21 categories and
+    """US1 Find a category, the part that outlived the Categories menu: the six sections, their 22 categories and
     the order `STATUS_NAV` gives them.
 
     The header's own markup is tested in `tests/test_header_nav_73.py` (pq-plan73#D59-#D62). These four read
@@ -89,7 +89,7 @@ class SectionsBehindTheHeaderTest(unittest.TestCase):
             ("networks", "Networks", ("chains", "bitcoin-layers", "rollup-proofs", "permissioned-ledgers", "privacy-protocols")),
             ("cross-chain", "Cross-chain & data", ("bridges", "oracles")),
             ("assets", "Assets & staking", ("stablecoins", "wrapped-assets", "staking", "staking-providers")),
-            ("wallets", "Wallets", ("hardware-wallets", "software-wallets", "smart-wallets")),
+            ("wallets", "Wallets", ("hardware-wallets", "software-wallets", "smart-wallets", "passkey-authenticators")),
             ("custody-keys", "Custody, keys & exchanges", ("custody", "mpc-wallets", "hsm-kms", "software-kms", "enclaves", "exchanges")),
             ("transport", "Transport & edge", ("cdn",)),
         )
@@ -102,7 +102,7 @@ class SectionsBehindTheHeaderTest(unittest.TestCase):
 
 
 class BreadcrumbTest(unittest.TestCase):
-    """US2 Know where I am: on each of the 21 category pages a `<nav aria-label="Breadcrumb">` with an `<ol>`,
+    """US2 Know where I am: on each of the 22 category pages a `<nav aria-label="Breadcrumb">` with an `<ol>`,
     Status › <section> › <category>; the section link goes to that section on the home page (D8); a line
     "In this section" links the section's other categories."""
 

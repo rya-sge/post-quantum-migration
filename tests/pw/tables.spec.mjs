@@ -21,7 +21,7 @@ const PAGE = "chains.html";  // the widest status table: 7 columns, the most row
  * than the check and ran the test past its budget. A new category page belongs in this list. */
 const CATEGORY_PAGES = ["bitcoin-layers.html", "bridges.html", "cdn.html", "chains.html", "custody.html",
   "enclaves.html", "exchanges.html", "hardware-wallets.html", "hsm-kms.html", "mpc-wallets.html", "oracles.html",
-  "permissioned-ledgers.html", "privacy-protocols.html", "rollup-proofs.html", "smart-wallets.html",
+  "passkey-authenticators.html", "permissioned-ledgers.html", "privacy-protocols.html", "rollup-proofs.html", "smart-wallets.html",
   "software-kms.html", "software-wallets.html", "stablecoins.html", "staking-providers.html", "staking.html",
   "wrapped-assets.html"];
 

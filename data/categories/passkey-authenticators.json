@@ -1,0 +1,876 @@
+{
+  "id": "passkey-authenticators",
+  "title": "Passkey authenticators",
+  "nav_line": "Passkey authenticators: security keys, phone and computer platforms, and password managers that hold passkeys.",
+  "provider": true,
+  "intro": [
+    "A passkey is a key pair that a website or a chain checks through WebAuthn. The authenticator that holds it can be a security key, a phone or computer's own platform, or a password manager. This page lists the post-quantum work each vendor states for its authenticators.",
+    "An account controlled by a passkey becomes post-quantum only when its authenticator signs with {{ml-dsa}} and the chain or contract that checks the passkey verifies that signature, and no row on this site yet records a chain or wallet that does the second. ML-DSA is registered for COSE, the format WebAuthn names algorithms in [[std:rfc-9964]], but the WebAuthn specification has no post-quantum text yet [[std:webauthn-3]]. So a level on this page never changes the level of a chain or wallet that accepts passkeys.",
+    "A passkey's algorithm is fixed when it is created: the authenticator uses the first algorithm in the site's list that it supports [[std:ctap-2-3]], so a site that puts a classical algorithm such as ES256 ahead of ML-DSA, or a tampered browser that removes ML-DSA from the list, ends up with a classical passkey.",
+    "An ML-DSA passkey stays post-quantum once made, but an account is only as strong as its weakest way in, including its other passkeys and recovery methods. So a live row here means the authenticator can sign with ML-DSA, not that a site or account using it is post-quantum.",
+    "The passkey-signing level rates the credential alone. CTAP 2.3 defines no post-quantum PIN protocol, so on every security key on this page the PIN exchange with the computer, and the PRF outputs some apps use as encryption keys, travel under {{p-256|P-256}} [[std:ctap-2-3]]. A recording made today forges nothing, but could later reveal those PRF outputs."
+  ],
+  "legend_note": [
+    "Three columns.",
+    [
+      "Passkey signing: whether the authenticator creates passkeys that sign with a post-quantum algorithm. Live means a released product does, by the vendor's own statement or code; testing means a beta, a partner pilot or a developer build. It rates the credential only, not the classical PIN exchange.",
+      "Smart card keys: post-quantum PIV or OpenPGP keys on the same device. n/a for a provider with no card interface.",
+      "Attestation: whether the signature an authenticator adds at registration, to prove its model, uses a post-quantum algorithm. A classical one could later let a fake device look genuine, but forges no passkey. Not covered means the vendor states that attestation stays classical."
+    ]
+  ],
+  "as_of": "2026-12-27",
+  "layers": [
+    "passkey-signing",
+    "smart-card-keys",
+    "attestation"
+  ],
+  "see_also": {
+    "text": "A passkey can control the account on these rows; each link opens the row, with its sources:",
+    "links": [
+      {
+        "category": "chains",
+        "entry": "sui"
+      },
+      {
+        "category": "chains",
+        "entry": "aptos"
+      },
+      {
+        "category": "chains",
+        "entry": "starknet"
+      },
+      {
+        "category": "chains",
+        "entry": "internet-computer"
+      },
+      {
+        "category": "chains",
+        "entry": "tempo"
+      },
+      {
+        "category": "chains",
+        "entry": "iota"
+      },
+      {
+        "category": "chains",
+        "entry": "scroll"
+      },
+      {
+        "category": "chains",
+        "entry": "alephium"
+      },
+      {
+        "category": "chains",
+        "entry": "arcblock"
+      },
+      {
+        "category": "smart-wallets",
+        "entry": "coinbase-smart-wallet"
+      },
+      {
+        "category": "software-wallets",
+        "entry": "coinbase-wallet"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "yubico",
+      "name": "Yubico (next-generation YubiKey)",
+      "url": "https://www.yubico.com/pqc-beta-program/",
+      "kind": "hardware security key (FIDO2, PIV, OpenPGP)",
+      "layers": {
+        "passkey-signing": {
+          "level": "testing",
+          "text": "A public beta of a next-generation YubiKey on a new secure element, open from 3 Nov 2026 and \"not production use\", lets testers generate and sign in with {{ml-dsa}} passkeys [[CU-0174]]",
+          "refs": [
+            "CU-0174"
+          ],
+          "short": "Public beta from 3 Nov 2026, for testing, not production: ML-DSA passkey generation and sign-in."
+        },
+        "smart-card-keys": {
+          "level": "testing",
+          "text": "The same beta generates X.509 credentials for PIV backed by {{ml-dsa}} for signing and {{ml-kem}} for key encapsulation [[CU-0174]]",
+          "refs": [
+            "CU-0174"
+          ],
+          "short": "Beta PIV credentials with ML-DSA signing and ML-KEM key encapsulation."
+        },
+        "attestation": {
+          "level": "planned",
+          "text": "Yubico's November 2026 investor presentation lists \"PQ attestation\" in its post-quantum roadmap [[CU-0168]]; the beta's \"new FIDO attestation\" is described as designed to evolve with post-quantum standards, not as post-quantum itself [[CU-0174]]",
+          "refs": [
+            "CU-0168",
+            "CU-0174"
+          ],
+          "short": "Post-quantum attestation is on Yubico's roadmap; the beta's new attestation is not stated as post-quantum."
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "parameter set not named",
+          "purpose": "other: passkey signing",
+          "status": "testing",
+          "refs": [
+            "CU-0174"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "parameter set not named",
+          "purpose": "other: PIV signing",
+          "status": "testing",
+          "refs": [
+            "CU-0174"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "parameter set not named",
+          "purpose": "other: PIV key encapsulation",
+          "status": "testing",
+          "refs": [
+            "CU-0174"
+          ]
+        }
+      ],
+      "details": [
+        {
+          "text": "Yubico names neither the chip nor an {{ml-dsa}} parameter set for the beta, and says its documentation is available only to accepted participants [[CU-0174]].",
+          "refs": [
+            "CU-0174"
+          ]
+        },
+        {
+          "text": "Yubico's server library, python-fido2 2.3.0 (8 Dec 2026), offers ML-DSA-44, ML-DSA-65 and ML-DSA-87 by default when its cryptography backend supports them, after seven classical algorithms in its order of preference [[PK-0016]]. An authenticator takes the first algorithm in that list it supports [[std:ctap-2-3]], so with these defaults a key that also supports ES256 creates a classical passkey.",
+          "refs": [
+            "PK-0016"
+          ]
+        },
+        {
+          "text": "Sui's documentation names a YubiKey external signer for Sui transactions, and says it cannot sign with ML-DSA-65 yet [[CH-0760]].",
+          "refs": [
+            "CH-0760"
+          ]
+        }
+      ],
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "sui"
+        }
+      ],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "1password",
+      "name": "1Password",
+      "url": "https://1password.com/blog/post-quantum-passkeys",
+      "kind": "password manager (software passkey provider)",
+      "layers": {
+        "passkey-signing": {
+          "level": "live",
+          "text": "From version 8.12.44, 1Password creates {{ml-dsa}} passkeys, but only for websites that ask for ML-DSA. Creating one is not supported on iOS or through the native macOS autofill extension; signing in works on all supported platforms [[PK-0001]]",
+          "refs": [
+            "PK-0001"
+          ],
+          "short": "Creates ML-DSA passkeys from 8.12.44 for sites that ask; not created on iOS or macOS autofill."
+        },
+        "smart-card-keys": {
+          "level": "na",
+          "text": "Not applicable: a passkey provider with no PIV or OpenPGP card interface.",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on attestation for its passkeys (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "variant chosen by the website",
+          "purpose": "other: passkey signing",
+          "status": "live",
+          "refs": [
+            "PK-0001"
+          ]
+        }
+      ],
+      "details": [
+        {
+          "text": "1Password bases its support on the COSE encoding of ML-DSA [[std:rfc-9964]], and says it works in the W3C and the FIDO Alliance on a way to update existing passkeys without the user re-registering [[PK-0001]].",
+          "refs": [
+            "PK-0001"
+          ]
+        }
+      ],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "keepassdx",
+      "name": "KeePassDX",
+      "url": "https://github.com/Kunzisoft/KeePassDX",
+      "kind": "open-source password manager for Android (passkey provider)",
+      "layers": {
+        "passkey-signing": {
+          "level": "live",
+          "text": "KeePassDX 4.5.4, released on 10 Sep 2026, adds the ML-DSA-44, ML-DSA-65 and ML-DSA-87 passkey algorithms [[PK-0018]], and its code at 24 Dec 2026 still signs with them [[PK-0025]]",
+          "refs": [
+            "PK-0018",
+            "PK-0025"
+          ],
+          "short": "Version 4.5.4 (10 Sep 2026) adds ML-DSA-44, -65 and -87 passkeys; Android only."
+        },
+        "smart-card-keys": {
+          "level": "na",
+          "text": "Not applicable: a passkey provider with no PIV or OpenPGP card interface.",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on attestation for its passkeys (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44, ML-DSA-65, ML-DSA-87",
+          "purpose": "other: passkey signing",
+          "status": "live",
+          "refs": [
+            "PK-0018"
+          ]
+        }
+      ],
+      "details": [],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "hypr",
+      "name": "HYPR",
+      "url": "https://www.hypr.com/blog/post-quantum-passkeys",
+      "kind": "passkey authenticator app and FIDO2 server",
+      "layers": {
+        "passkey-signing": {
+          "level": "testing",
+          "text": "HYPR calls it a preview: self-attested {{ml-dsa}} passkeys in its Android app, checked by its FIDO2 server, which now lists ML-DSA first. Its iOS app does not support the post-quantum algorithms yet [[PK-0017]]",
+          "refs": [
+            "PK-0017"
+          ],
+          "short": "A preview: ML-DSA passkeys in the Android app, verified by its own server; not on iOS."
+        },
+        "smart-card-keys": {
+          "level": "na",
+          "text": "Not applicable: a passkey provider with no PIV or OpenPGP card interface.",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "The preview's passkeys are self-attested, and HYPR says how attestation will change for post-quantum keys \"hasn't been settled yet\" [[PK-0017]] (searched 2026-12-27)",
+          "refs": [
+            "PK-0017"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44, ML-DSA-65, ML-DSA-87",
+          "purpose": "other: passkey signing",
+          "status": "testing",
+          "refs": [
+            "PK-0017"
+          ]
+        }
+      ],
+      "details": [],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "solokeys",
+      "name": "SoloKeys Solo 2",
+      "url": "https://github.com/solokeys/solo2",
+      "kind": "open-source hardware security key (FIDO2, PIV, OpenPGP)",
+      "layers": {
+        "passkey-signing": {
+          "level": "testing",
+          "text": "FIDO2 ML-DSA-44 is in the project's source for the unlocked developer (\"Hacker\") model only, built from source and marked pre-standard [[PK-0011]] [[PK-0012]]. The latest release on GitHub dates from 25 Aug 2022, so no shipped firmware is shown to carry it [[PK-0013]]",
+          "refs": [
+            "PK-0011",
+            "PK-0012",
+            "PK-0013"
+          ],
+          "short": "ML-DSA-44 passkeys on the developer model only, built from source; no release since 2022."
+        },
+        "smart-card-keys": {
+          "level": "testing",
+          "text": "PIV with ML-DSA-44 is in the source for both models, including the certified Secure build [[PK-0011]] [[PK-0012]], but no release since 25 Aug 2022 is shown to carry it [[PK-0013]]",
+          "refs": [
+            "PK-0011",
+            "PK-0012",
+            "PK-0013"
+          ],
+          "short": "PIV ML-DSA-44 in the source for both models; no release since 2022."
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44",
+          "purpose": "other: passkey signing",
+          "status": "testing",
+          "refs": [
+            "PK-0011",
+            "PK-0012"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44",
+          "purpose": "other: PIV signing",
+          "status": "testing",
+          "refs": [
+            "PK-0011",
+            "PK-0012"
+          ]
+        }
+      ],
+      "details": [
+        {
+          "text": "The project's examples use COSE algorithm -48 for ML-DSA-44, the value the IANA registry assigns [[PK-0012]] [[std:rfc-9964]].",
+          "refs": [
+            "PK-0012"
+          ]
+        }
+      ],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "swissbit",
+      "name": "Swissbit iShield Key",
+      "url": "https://www.swissbit.com/en/news/press/swissbit-at-it-sa-2026-secure-access-today-and-in-the-post-quantum-era",
+      "kind": "hardware security key (FIDO2, PKI)",
+      "layers": {
+        "passkey-signing": {
+          "level": "testing",
+          "text": "An \"iShield Key PQC Evaluation Platform\" lets selected partners test post-quantum authentication flows ahead of final specifications [[PK-0004]]. No algorithm is named, and launch dates are to be announced later [[PK-0004]] [[PK-0005]]",
+          "refs": [
+            "PK-0004",
+            "PK-0005"
+          ],
+          "short": "A partner evaluation platform for post-quantum authentication; no algorithm named, no launch date."
+        },
+        "smart-card-keys": {
+          "level": "research",
+          "text": "Swissbit showed functional PKI-based post-quantum demonstrators at it-sa in October 2026, and says it is working on hybrid security keys [[PK-0005]]",
+          "refs": [
+            "PK-0005"
+          ]
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "not named",
+          "params": "hybrid, not named",
+          "purpose": "other: passkey signing",
+          "status": "testing",
+          "refs": [
+            "PK-0004",
+            "PK-0005"
+          ]
+        }
+      ],
+      "details": [],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "thales",
+      "name": "Thales SafeNet (FIDO and PKI authenticators)",
+      "url": "https://cpl.thalesgroup.com/blog/access-management/post-quantum-authentication-pki-fido-migration",
+      "kind": "hardware security keys and smart cards (FIDO2, PKI)",
+      "layers": {
+        "passkey-signing": {
+          "level": "planned",
+          "text": "Thales will be among the first with a \"PQC-enabled CTAP 2.3 platform for laboratory testing in 2027\". It says such keys give partial protection, because CTAP 2.3 keeps a classical PIN protocol, and that CTAP 2.4 will protect both the credential and the PIN [[PK-0003]]",
+          "refs": [
+            "PK-0003"
+          ],
+          "short": "A CTAP 2.3 lab-testing platform in 2027; Thales waits for CTAP 2.4 for full protection."
+        },
+        "smart-card-keys": {
+          "level": "planned",
+          "text": "\"In early 2027, Thales will also make fully quantum-safe PKI authenticators and middleware available\" [[PK-0003]]",
+          "refs": [
+            "PK-0003"
+          ]
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "token2",
+      "name": "Token2",
+      "url": "https://www.token2.com/blog/105",
+      "kind": "hardware security keys (FIDO2, PIV, OpenPGP)",
+      "layers": {
+        "passkey-signing": {
+          "level": "planned",
+          "text": "Token2 says post-quantum keys are \"past the idea stage\" with a working proof of concept. Its keys cannot take firmware updates, so {{ml-dsa}} login keys will come with a new hardware generation, once FIDO certification rules are final [[PK-0002]]",
+          "refs": [
+            "PK-0002"
+          ],
+          "short": "ML-DSA login keys planned on new hardware, after FIDO certification rules are final."
+        },
+        "smart-card-keys": {
+          "level": "none",
+          "text": "Token2 says the PIV and OpenPGP card specifications do not yet clearly define post-quantum keys, and its latest devices offer RSA-3072/4096 and P-384 meanwhile [[PK-0002]] (searched 2026-12-27)",
+          "refs": [
+            "PK-0002"
+          ],
+          "short": "Waiting for the PIV and OpenPGP specifications; classical RSA-3072/4096 and P-384 meanwhile."
+        },
+        "attestation": {
+          "level": "not-covered",
+          "text": "Token2's plan keeps its current ECDSA attestation certificate authority: a full {{ml-dsa}} chain is too large for a USB registration message [[PK-0002]]",
+          "refs": [
+            "PK-0002"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-p256",
+        "eddsa-ed25519"
+      ],
+      "details": [
+        {
+          "text": "Token2's FIDO2 keys sign with ES256 ({{p-256|ECDSA P-256}}) and EdDSA ({{eddsa|Ed25519}}) today [[PK-0002]].",
+          "refs": [
+            "PK-0002"
+          ]
+        }
+      ],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "nitrokey",
+      "name": "Nitrokey (Nitrokey 3, Nitrokey Passkey)",
+      "url": "https://docs.nitrokey.com/nitrokeys/nitrokey3/faq",
+      "kind": "open-source hardware security keys (FIDO2, PIV, OpenPGP)",
+      "layers": {
+        "passkey-signing": {
+          "level": "planned",
+          "text": "Nitrokey is \"working on adding support for PQC\" with no ETA, and names ML-DSA for FIDO2 as \"the first planned PQC feature\" [[PK-0009]]. It has prepared a FIDO2 proof of concept [[PK-0010]]",
+          "refs": [
+            "PK-0009",
+            "PK-0010"
+          ],
+          "short": "ML-DSA for FIDO2 is its first planned post-quantum feature; no ETA."
+        },
+        "smart-card-keys": {
+          "level": "planned",
+          "text": "For OpenPGP, Nitrokey is working with the parties involved to update the card specification and implement post-quantum keys; for PIV it is \"investigating\" draft extensions [[PK-0010]]",
+          "refs": [
+            "PK-0010"
+          ],
+          "short": "Working to update the OpenPGP card specification; investigating PIV extensions."
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "The secure element in the Nitrokey 3 does not support post-quantum algorithms, so they must be implemented in firmware [[PK-0009]]. Its bootloader checks firmware with RSA-4096 or P-256, depending on the model [[PK-0010]].",
+          "refs": [
+            "PK-0009",
+            "PK-0010"
+          ]
+        }
+      ],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "bitwarden",
+      "name": "Bitwarden",
+      "url": "https://github.com/bitwarden/clients/pull/25351",
+      "kind": "password manager (software passkey provider)",
+      "layers": {
+        "passkey-signing": {
+          "level": "planned",
+          "text": "Code for ML-DSA-44, ML-DSA-65 and ML-DSA-87 passkeys was merged on 18 Dec 2026, not for mobile [[PK-0019]], behind an \"ml-dsa-passkeys\" feature flag [[PK-0020]]. The latest client releases predate it [[PK-0021]]",
+          "refs": [
+            "PK-0019",
+            "PK-0020",
+            "PK-0021"
+          ],
+          "short": "ML-DSA passkey code merged 18 Dec 2026 behind a feature flag; in no release yet."
+        },
+        "smart-card-keys": {
+          "level": "na",
+          "text": "Not applicable: a passkey provider with no PIV or OpenPGP card interface.",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on attestation for its passkeys (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "onespan",
+      "name": "OneSpan (Digipass FIDO2)",
+      "url": "https://www.onespan.com/cybersecurity/blog/onespan-and-post-quantum-cryptography-pqc",
+      "kind": "hardware and mobile authenticators (FIDO2)",
+      "layers": {
+        "passkey-signing": {
+          "level": "planned",
+          "text": "OneSpan's roadmap \"includes prompt support of PQC for passkeys and FIDO2 security keys as soon as the underlying standards enable it\" [[PK-0022]]",
+          "refs": [
+            "PK-0022"
+          ]
+        },
+        "smart-card-keys": {
+          "level": "none",
+          "text": "Nothing published on post-quantum PIV or OpenPGP keys (searched 2026-12-27)",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "OneSpan says most of its authenticators, Digipass hardware among them, rest on symmetric cryptography such as AES-128, and that it aims to finish its public-key migrations in 2027 [[PK-0022]].",
+          "refs": [
+            "PK-0022"
+          ]
+        }
+      ],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "google-titan-opensk",
+      "name": "Google Titan Security Key / OpenSK",
+      "url": "https://security.googleblog.com/2023/08/toward-quantum-resilient-security-keys.html",
+      "kind": "hardware security key, and Google's open-source security-key firmware",
+      "layers": {
+        "passkey-signing": {
+          "level": "research",
+          "text": "In 2023 Google released a hybrid ECC and Dilithium FIDO2 implementation in OpenSK, its open-source security-key firmware, co-developed with ETH Zurich [[PK-0006]]. Nothing is published for the Titan Security Key itself",
+          "refs": [
+            "PK-0006"
+          ],
+          "short": "A 2023 hybrid ECC and Dilithium proof of concept in OpenSK; nothing for Titan keys."
+        },
+        "smart-card-keys": {
+          "level": "none",
+          "text": "Nothing published (searched 2026-12-27)",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "Dilithium (pre-standard), hybrid with ECDSA",
+          "purpose": "other: passkey signing",
+          "status": "research",
+          "refs": [
+            "PK-0006"
+          ]
+        }
+      ],
+      "details": [],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "apple-passkeys",
+      "name": "Apple (iCloud Keychain passkeys)",
+      "url": "https://support.apple.com/guide/security/secc7c82e533/web",
+      "kind": "platform passkey provider",
+      "layers": {
+        "passkey-signing": {
+          "level": "none",
+          "text": "Apple's overview of its quantum-secure cryptography covers iMessage, TLS, VPN, SSH, Apple Watch and CryptoKit, and does not mention passkeys [[SE-0012]] (searched 2026-12-27)",
+          "refs": [
+            "SE-0012"
+          ]
+        },
+        "smart-card-keys": {
+          "level": "na",
+          "text": "Not applicable: a passkey provider with no PIV or OpenPGP card interface.",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "CryptoKit's Secure Enclave keys for {{ml-dsa}} are a developer API, recorded on the Secure enclaves page, not a passkey feature [[SE-0012]].",
+          "refs": [
+            "SE-0012"
+          ]
+        }
+      ],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "google-password-manager",
+      "name": "Google Password Manager (Android, Chrome)",
+      "url": "https://blog.google/security/post-quantum-security-on-android/",
+      "kind": "platform passkey provider",
+      "layers": {
+        "passkey-signing": {
+          "level": "none",
+          "text": "Google's 10 Dec 2026 post names {{ml-dsa}} in Android Verified Boot, the Keystore, Play App Signing and attestation chains, and does not mention passkeys [[PK-0007]] (searched 2026-12-27)",
+          "refs": [
+            "PK-0007"
+          ],
+          "short": "Google's post-quantum post of 10 Dec 2026 does not mention passkeys."
+        },
+        "smart-card-keys": {
+          "level": "na",
+          "text": "Not applicable: a passkey provider with no PIV or OpenPGP card interface.",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation for passkeys (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "microsoft-windows-hello",
+      "name": "Microsoft (Windows Hello passkeys)",
+      "url": "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/",
+      "kind": "platform passkey provider",
+      "layers": {
+        "passkey-signing": {
+          "level": "none",
+          "text": "Microsoft's 18 Dec 2026 post names {{ml-kem}} and {{ml-dsa}} in the Windows cryptographic APIs, TLS and certificates, and does not mention passkeys or Windows Hello [[PK-0008]] (searched 2026-12-27)",
+          "refs": [
+            "PK-0008"
+          ],
+          "short": "Microsoft's post-quantum post of 18 Dec 2026 does not mention passkeys or Windows Hello."
+        },
+        "smart-card-keys": {
+          "level": "na",
+          "text": "Not applicable: a passkey provider with no PIV or OpenPGP card interface.",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation for passkeys (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "feitian",
+      "name": "Feitian",
+      "url": "https://github.com/FeitianTech/FidoSoftwareAuthenticator",
+      "kind": "hardware security keys (FIDO2, PIV)",
+      "layers": {
+        "passkey-signing": {
+          "level": "none",
+          "text": "No post-quantum statement from Feitian found (searched 2026-12-27)",
+          "refs": []
+        },
+        "smart-card-keys": {
+          "level": "none",
+          "text": "Nothing published (searched 2026-12-27)",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [
+        {
+          "text": "Feitian's GitHub account hosts a fork of a software FIDO2 key with {{ml-dsa}} passkeys, which its README calls \"a research project, not for production use\" [[PK-0014]]. It is not a Feitian product.",
+          "refs": [
+            "PK-0014"
+          ]
+        },
+        {
+          "text": "Cryptsoft, a third party, ran a hybrid {{ml-dsa}} passkey proof of concept on a stock Feitian dongle reflashed with modified OpenSK firmware, not FIDO2 certified [[PK-0015]].",
+          "refs": [
+            "PK-0015"
+          ]
+        }
+      ],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "hid-crescendo",
+      "name": "HID Crescendo Key",
+      "url": "https://www.hidglobal.com/products/crescendo-key",
+      "kind": "hardware security key (FIDO2, PKI, OATH)",
+      "layers": {
+        "passkey-signing": {
+          "level": "none",
+          "text": "HID's product page describes FIDO2, PKI and OATH and names no post-quantum algorithm [[PK-0023]] (searched 2026-12-27)",
+          "refs": [
+            "PK-0023"
+          ]
+        },
+        "smart-card-keys": {
+          "level": "none",
+          "text": "Nothing published on post-quantum PKI keys (searched 2026-12-27)",
+          "refs": []
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "kensington",
+      "name": "Kensington VeriMark",
+      "url": "https://www.kensington.com/en-za/News-Index---Blogs--Press-Center/News-and-Press-Center/2026-news-press-center/kensington-expands-verimark-portfolio-with-new-nfc-usb-c-and-usb-a-fido2-level-2-security-keys/",
+      "kind": "hardware security keys (FIDO2)",
+      "layers": {
+        "passkey-signing": {
+          "level": "none",
+          "text": "Kensington's newest keys, launched in April 2026, support CTAP 2.1, and their announcement names no post-quantum algorithm [[PK-0024]] (searched 2026-12-27)",
+          "refs": [
+            "PK-0024"
+          ]
+        },
+        "smart-card-keys": {
+          "level": "na",
+          "text": "Not applicable: the announcement describes FIDO2 and FIDO U2F keys with no PIV or OpenPGP interface [[PK-0024]].",
+          "refs": [
+            "PK-0024"
+          ]
+        },
+        "attestation": {
+          "level": "none",
+          "text": "Nothing published on post-quantum attestation (searched 2026-12-27)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "details": [],
+      "as_of": "2026-12-27"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "The three platform passkey providers here, Apple, Google and Microsoft, publish no post-quantum plan for their passkeys; each one's post-quantum overview names other uses [[SE-0012]] [[PK-0007]] [[PK-0008]]. The rows that create {{ml-dsa}} passkeys today are password managers and one Android app [[PK-0001]] [[PK-0018]] [[PK-0017]] (searched 2026-12-27).",
+      "refs": [
+        "SE-0012",
+        "PK-0007",
+        "PK-0008",
+        "PK-0001",
+        "PK-0018",
+        "PK-0017"
+      ]
+    },
+    {
+      "text": "Server defaults decide which passkey a key creates. Yubico's python-fido2 2.3.0 lists ML-DSA after seven classical algorithms [[PK-0016]], while HYPR's server lists ML-DSA first [[PK-0017]]. Since an authenticator takes the first algorithm it supports [[std:ctap-2-3]], the same ML-DSA-capable key creates a classical passkey with the first and a post-quantum one with the second.",
+      "refs": [
+        "PK-0016",
+        "PK-0017"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "If a passkey controls your wallet or chain account, ask two questions: does your authenticator create {{ml-dsa}} passkeys, and does the chain or contract verify them? No row on this site records a yes to the second yet, so the passkey stays a classical key for that account whatever this page shows [[std:webauthn-3]].",
+      "refs": []
+    }
+  ]
+}

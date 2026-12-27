@@ -576,5 +576,26 @@
     "title": "Private Policy Keystore",
     "url": "https://github.com/ethereum/ERCs/pull/2413",
     "body": "Ethereum"
+  },
+  {
+    "id": "rfc-9964",
+    "name": "RFC 9964",
+    "title": "ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9964",
+    "body": "IETF"
+  },
+  {
+    "id": "webauthn-3",
+    "name": "WebAuthn Level 3",
+    "title": "Web Authentication: An API for accessing Public Key Credentials - Level 3 (W3C Recommendation, 25 August 2026)",
+    "url": "https://www.w3.org/TR/2026/REC-webauthn-3-20260825/",
+    "body": "W3C"
+  },
+  {
+    "id": "ctap-2-3",
+    "name": "CTAP 2.3",
+    "title": "Client to Authenticator Protocol (CTAP) v2.3, Proposed Standard, 26 February 2026",
+    "url": "https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html",
+    "body": "FIDO Alliance"
   }
 ]

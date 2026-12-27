@@ -305,6 +305,7 @@ Each entry says who decided:
   - [D437 — "SHRINCS Explained" is cited on the SHRINCS algorithm page, beside BIP 363 (2026-12-27)](#d437--shrincs-explained-is-cited-on-the-shrincs-algorithm-page-beside-bip-363-2026-12-27)
   - [D438 — A written review of the Bitcoin page, applied where its primary source confirms it (2026-12-27)](#d438--a-written-review-of-the-bitcoin-page-applied-where-its-primary-source-confirms-it-2026-12-27)
   - [D440 — A written review of the Ethereum page, applied where its primary source confirms it (2026-12-27)](#d440--a-written-review-of-the-ethereum-page-applied-where-its-primary-source-confirms-it-2026-12-27)
+  - [D442 — Passkey authenticators get a category of their own, under Wallets, rating the authenticator alone (2026-12-27)](#d442--passkey-authenticators-get-a-category-of-their-own-under-wallets-rating-the-authenticator-alone-2026-12-27)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -5250,6 +5251,8 @@ This was first set aside as being about a validator that is moving, while the ce
 
 **Revisit when** a chain or custodian documents using the post-quantum YubiKey, or Yubico names crypto-asset wallets or parameter sets for it.
 
+**Status:** the open question is answered by [D442](#d442--passkey-authenticators-get-a-category-of-their-own-under-wallets-rating-the-authenticator-alone-2026-12-27) (2026-12-27): the YubiKey gets a row on a new Passkey authenticators page, not in an existing category, so the reasons above still stand.
+
 **Alternatives considered:**
 
 - a hardware-wallets row at level `testing`, rejected because the device is not a wallet and no source says it signs coin transactions;
@@ -5442,6 +5445,48 @@ This was first set aside as being about a validator that is moving, while the ce
 - Whether leanSPHINCS and leanXMSS get algorithm entries of their own, which would allow a size table, is a scope question still to be put.
 
 **Decided by:** the maintainer, on 27 December 2026, for the consensus recheck, for leaving Node upgrades out and for sizes in the details rather than a table. The corrections, the wording and the source treatment are a seat's, applied under the orchestrator's brief and accepted. The Accounts level is D441.
+
+### D442 — Passkey authenticators get a category of their own, under Wallets, rating the authenticator alone (2026-12-27)
+
+**Decision:** a new category, Passkey authenticators (`passkey-authenticators`, reference prefix `PK`), sits in the Wallets section after Smart-contract wallets. It lists 18 security keys, platforms and password managers that hold passkeys, with three counted layers: `passkey-signing`, `smart-card-keys` and `attestation`. The sitemap gains one URL, from 79 to 80.
+
+**What each layer reads, as the maintainer approved it on 27 December 2026:**
+
+- Passkey signing: whether the authenticator creates passkeys that sign with a post-quantum algorithm. Live means a released product does, by the vendor's own statement or code; testing means a beta, a partner pilot or a developer build. It rates the credential only.
+- Smart card keys: post-quantum PIV or OpenPGP keys on the same device; n/a for a provider with no card interface.
+- Attestation: whether the signature an authenticator adds at registration is post-quantum; not covered means the vendor states it stays classical.
+
+**Why attestation is its own layer:** it signs once, at registration, and only proves the device model. Breaking it could let a fake device look genuine, but forges no existing passkey, so it cannot share a level with the credential.
+
+**Why a level here never moves a chain or wallet level:** an account controlled by a passkey is post-quantum only when the authenticator signs with ML-DSA and the chain or contract verifies it. No row on the site records the second yet. The notes say so, citing RFC 9964 and WebAuthn Level 3, and the category links back to the 11 rows where a passkey controls an account.
+
+**The notes carry two limits on what "live" means, both reviewed by a cryptographer:**
+
+- The algorithm is fixed when a passkey is created. An authenticator takes the first algorithm in the site's list that it supports (CTAP 2.3), so a site that lists ES256 first, or a tampered browser, ends up with a classical passkey. An earlier wording, that a site also accepting ES256 could "downgrade" an existing ML-DSA passkey, was rejected as wrong.
+- The PIN exchange and PRF outputs of every CTAP 2.3 key travel under P-256. A recording forges nothing but could later reveal those outputs. Nothing is said about the hybrid tunnel's linking to a synced browser, because it was not analysed.
+
+**Four borderline calls, accepted by the maintainer, each stated in its cell:**
+
+- 1Password at live, although creation is not supported on iOS or the native macOS autofill;
+- SoloKeys at testing for both layers, although the code is in source only and no release since August 2022 carries it;
+- Swissbit at testing, for a partner evaluation platform that names no algorithm;
+- Token2's attestation at not covered, because Token2 states its new keys keep an ECDSA attestation authority.
+
+**Six vendors were searched after the design and each got a row:** KeePassDX at live (release 4.5.4, and its current code), HYPR at testing (a preview), Bitwarden at planned (code merged behind a feature flag, in no release yet), OneSpan at planned, HID Crescendo and Kensington at none.
+
+**Why Bitwarden is planned, not testing:** code merged behind a feature flag and in no release is not a public beta, a partner pilot or a developer build its users can run. SoloKeys differs, because the owner of its developer model can build and flash the code. This applies the approved reading of testing, and the row is revisited at Bitwarden's next release.
+
+**Two standard ids needed a validator pattern:** `webauthn-3` and `ctap-2-3` were approved, but `STANDARD_ID` admitted neither. One alternative was added for each, `webauthn-<n>` and `ctap-<n>-<n>`; it extends the validator, weakens no check, and changes no renderer.
+
+**Tests carry the new scope, and no assertion was weakened ([D26](#d26--test-edits-counts-and-fixtures-need-no-question-2026-12-11)):** the category counts go from 21 to 22 and the chart pages from 22 to 23, the table-filter list gains the page, and `tests/test_passkey_authenticators.py` guards the layers, the absence dates, the two notes and the link-back.
+
+**Alternatives considered:**
+
+- one cross-category gap line instead of a category, the assistant's first recommendation, refused by the maintainer;
+- rows in Hardware wallets or Secure enclaves, refused in [D434](#d434--yubicos-post-quantum-beta-is-for-a-new-yubikey-so-the-yubihsm-2-stays-at-none-and-the-yubikey-gets-no-row-in-an-existing-category-2026-12-27);
+- attestation folded into passkey signing, refused for the reason above.
+
+**Decided by:** the maintainer chose to build the category and approved its layers, their readings, the four borderline calls and the ids, PK-0001 to PK-0025. The six vendor rows and their levels are assistant defaults accepted by the team lead, Bitwarden's as an application of the approved reading. The validator pattern is an assistant default, accepted by the team lead under the maintainer's approval of the two ids.
 
 ## Design, accessibility and theme
 

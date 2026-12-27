@@ -70,6 +70,13 @@ v0.1.0 and v0.4.0 both carry one. v0.1.0 names the last commit of 22 December, t
 
 ## Unreleased
 
+### Added
+
+- Passkey authenticators — a new page in the Wallets section, `passkey-authenticators.html`, for the security keys, phone and computer platforms and password managers that hold passkeys. It has 18 rows and three columns: passkey signing, smart card keys and attestation.
+  - 1Password and KeePassDX create ML-DSA passkeys today, at Live; Yubico, SoloKeys, Swissbit and HYPR are at Testing.
+  - Apple, Google Password Manager and Microsoft publish nothing for their passkeys, and stay at None.
+  - The page rates the authenticator alone. Its notes say that an account controlled by a passkey becomes post-quantum only when the chain or contract checking it verifies ML-DSA too, which no row on the site records yet, and that a passkey's algorithm is fixed by what the site asked for when it was created.
+
 ## [v0.4.0] - 2026-12-25
 
 Commit: ad8d4ce — the last commit of the work this release records, rather than a commit that cut it: v0.4.0 was written up afterwards.

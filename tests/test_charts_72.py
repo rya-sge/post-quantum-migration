@@ -25,7 +25,7 @@ from pqsite.sitedata import CATEGORY_TITLES, LEGEND
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_RANK_FILE = ROOT / "tests" / "fixtures" / "market-rank-72.json"
 NO_RANK_FILE = ROOT / "no-rank-file.json"
-CATEGORY_PAGES = 21  # the category pages of CATEGORY_TITLES (D6), CDN & edge and Staking providers among them
+CATEGORY_PAGES = 22  # the category pages of CATEGORY_TITLES (D6), CDN & edge, Staking providers and Passkey authenticators among them
 TOP_CHAINS_SHOWN = 10  # D11: the ten chain rows with the best rank
 LEVEL_BY_SORT = {str(position): level for position, level in enumerate(LEGEND, start=1)}  # the table's data-sort
 

@@ -22,7 +22,7 @@ from pqsite.sitedata import LEGEND
 
 ROOT = Path(__file__).resolve().parents[1]
 NO_RANK_FILE = ROOT / "no-rank-file.json"  # absent on purpose: the pages build unranked, as tests/test_charts_72 does
-CHART_PAGES = 22  # the pages that draw a level today: the 21 categories and the home page (plan #74 §4)
+CHART_PAGES = 23  # the pages that draw a level today: the 22 categories and the home page (plan #74 §4)
 SWATCH = re.compile(r'<svg class="level-texture"[^>]*>(?P<rects>.*?)</svg>')
 TILE = re.compile(r'<pattern id="(?P<id>[\w-]+)"(?P<attributes>[^>]*)><g[^>]*>(?P<marks>.*?)</g></pattern>')
 
