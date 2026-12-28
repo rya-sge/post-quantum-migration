@@ -7094,6 +7094,36 @@
     "accessed": "2026-12-28",
     "category": "chains"
   },
+  "CH-1500": {
+    "id": "CH-1500",
+    "title": "Pi Network blog, the index of posts: the newest is of 23 December 2026, and none uses the word quantum",
+    "publisher": "Pi Network",
+    "date": "",
+    "url": "https://minepi.com/blog/",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1501": {
+    "id": "CH-1501",
+    "title": "Plasma documentation index (llms.txt): no page carries the word quantum",
+    "publisher": "Plasma",
+    "date": "",
+    "url": "https://docs.plasma.org/llms.txt",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1502": {
+    "id": "CH-1502",
+    "title": "Plume blog, the index of posts: the newest is of 14 December 2026, and none mentions quantum",
+    "publisher": "Plume",
+    "date": "",
+    "url": "https://plume.org/blog",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
   "BL-0001": {
     "id": "BL-0001",
     "title": "BOLT #3: funding transaction output, a 2-of-2 multisig (commit 1914628)",

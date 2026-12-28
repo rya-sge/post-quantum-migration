@@ -3276,7 +3276,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "Parity's first step is “the option to switch to ML-DSA keys”, a pathway to migrate assets to accounts secured by {{ml-dsa|ML-DSA}}, which leaves the sr25519 account as it was [[CH-0834]]. A later mechanism is to let users “retain their existing accounts while ensuring they can only be accessed using their new ML-DSA keys”, with no date and no word on whether that can be undone (read 2026-12-28) [[CH-0834]]",
+        "refs": [
+          "CH-0834"
+        ]
+      }
     },
     {
       "id": "bitcoin-cash",
@@ -5352,7 +5359,17 @@
           ]
         }
       ],
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path: Plume signed the Blockchain Association's commitment [[CH-1100]] but has no roadmap of its own, and its blog, whose newest post is of 14 Dec 2026, does not mention quantum (searched 2026-12-28) [[CH-1502]]. Circle's PQ Registry, launched on 18 Dec 2026 on 27 EVM chains that include Plume, lets a holder record a post-quantum key against an existing address, but it verifies no signature and protects no funds, so it is not a migration path [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-1100",
+          "CH-1502",
+          "CH-1254",
+          "CH-1255"
+        ]
+      }
     },
     {
       "id": "tempo",
@@ -7103,7 +7120,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path: Ronin's documentation and its newsletter, whose newest post is of 17 Nov 2026, carry no post-quantum plan, so every account keeps its secp256k1 key alone (searched 2026-12-28) [[CH-0522]] [[CH-1102]]",
+        "refs": [
+          "CH-0522",
+          "CH-1102"
+        ]
+      }
     },
     {
       "id": "cronos",
@@ -7764,7 +7789,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path: Plasma's documentation index carries no occurrence of “quantum”, so every account keeps its secp256k1 key alone (searched 2026-12-28) [[CH-1501]]. Circle's PQ Registry, launched on 18 Dec 2026 on 27 EVM chains that include Plasma, lets a holder record a post-quantum key against an existing address, but it verifies no signature and protects no funds, so it is not a migration path [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-1501",
+          "CH-1254",
+          "CH-1255"
+        ]
+      }
     },
     {
       "id": "stable",
@@ -7929,8 +7963,15 @@
           "id": "cosmos"
         }
       ],
-      "as_of": "2026-12-18",
-      "params": "ML-DSA-65 (FIPS 204) for validator and account signatures; ML-KEM (FIPS 203) in hybrid key exchange for transport on customer-facing endpoints; SLH-DSA (FIPS 205) named only as a fallback if confidence in lattices weakens"
+      "as_of": "2026-12-28",
+      "params": "ML-DSA-65 (FIPS 204) for validator and account signatures; ML-KEM (FIPS 203) in hybrid key exchange for transport on customer-facing endpoints; SLH-DSA (FIPS 205) named only as a fallback if confidence in lattices weakens",
+      "legacy_keys": {
+        "label": "Retirement announced",
+        "text": "No account can migrate yet: phase 3 of the plan, from Q2 2027, moves existing accounts and their holdings to {{ml-dsa|ML-DSA}}-controlled accounts and runs “until legacy key usage is retired”, with no date for that end [[CH-0981]]. Until then an account's native tokens stay under its secp256k1 key, while registered assets could be reconstituted by transfer agents if a legacy key were compromised [[CH-0981]]",
+        "refs": [
+          "CH-0981"
+        ]
+      }
     },
     {
       "id": "xdc",
@@ -8340,7 +8381,15 @@
           "id": "arbitrum"
         }
       ],
-      "as_of": "2026-12-28"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Robinhood says only that it will launch the chain's upgrade alongside Arbitrum's, and says nothing of the {{ecdsa|ECDSA}} key [[CH-1246]]. Offchain Labs' roadmap lets an existing account register a post-quantum key at the same address and says ECDSA “will need to be switched off”, possibly after 2027, on a date each chain's governance decides [[RP-0052]]",
+        "refs": [
+          "CH-1246",
+          "RP-0052"
+        ]
+      }
     },
     {
       "id": "aster",
@@ -9043,7 +9092,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No account can migrate: Pharos's article of 4 Dec 2026 puts {{slh-dsa}} transaction signatures in a proof of concept and says only that “if accounts ever need to migrate, Pharos will publish clear guidance well in advance” (searched 2026-12-28) [[CH-1072]]. Circle's PQ Registry, launched on 18 Dec 2026 on 27 EVM chains that include Pharos, lets a holder record a post-quantum key against an existing address, but it verifies no signature and protects no funds, so it is not a migration path [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-1072",
+          "CH-1254",
+          "CH-1255"
+        ]
+      }
     },
     {
       "id": "celo",
@@ -9209,7 +9267,16 @@
           "id": "stellar"
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path: Pi's white paper and platform documentation name no post-quantum step [[CH-0951]] [[CH-0952]], and its blog, whose newest post is of 23 Dec 2026, does not use the word quantum (searched 2026-12-28) [[CH-1500]]",
+        "refs": [
+          "CH-0951",
+          "CH-0952",
+          "CH-1500"
+        ]
+      }
     },
     {
       "id": "alephium",
