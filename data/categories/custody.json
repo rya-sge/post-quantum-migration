@@ -112,10 +112,11 @@
       "kind": "qualified custodian; multisig and MPC wallets",
       "layers": {
         "keys": {
-          "level": "research",
-          "text": "26 May 2026: with Silence Laboratories [[CU-0028]], an {{mpc}} protocol producing {{ml-dsa}} signatures (threshold ML-DSA is not a NIST standard) used in a transaction simulation on BitGo's MPC wallet infrastructure [[CU-0003]].",
-          "short": "26 May 2026: an {{mpc}} protocol producing {{ml-dsa}} signatures, used in a transaction simulation; threshold ML-DSA not a NIST standard.",
+          "level": "planned",
+          "text": "21 Dec 2026: BitGo says it has implemented {{mpc}} signing for lattice-based and hash-based post-quantum schemes, and targets production readiness in its {{hsm|HSMs}} and SDK by Q2 2027 [[CU-0177]]. On 26 May 2026, with Silence Laboratories [[CU-0028]], it used an MPC protocol producing {{ml-dsa}} signatures (threshold ML-DSA is not a NIST standard) in a transaction simulation [[CU-0003]].",
+          "short": "Post-quantum {{mpc}} signing, lattice- and hash-based, targeted production-ready in its HSMs and SDK by Q2 2027.",
           "refs": [
+            "CU-0177",
             "CU-0003",
             "CU-0028"
           ]
@@ -128,9 +129,12 @@
           ]
         },
         "transport": {
-          "level": "none",
-          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
-          "refs": []
+          "level": "planned",
+          "text": "21 Dec 2026: in 2027 BitGo plans to begin moving the cryptography it uses for encryption, authentication and secure communications to post-quantum cryptography, independent of blockchains; it names no scheme [[CU-0177]]. A post-quantum key exchange protects the recorded traffic of those connections, not signatures or stored keys.",
+          "refs": [
+            "CU-0177"
+          ],
+          "short": "From 2027, post-quantum cryptography for encryption, authentication and secure communications; no scheme named."
         }
       },
       "key_tech": "MPC",
@@ -139,12 +143,19 @@
       ],
       "today": [],
       "milestone": {
-        "text": "Continued development and testing with select customers; no general-availability date [[CU-0003]]",
+        "text": "Q2 2027: production readiness of post-quantum MPC signing in its HSMs and SDK [[CU-0177]]",
+        "date": "2027-06",
         "refs": [
-          "CU-0003"
+          "CU-0177"
         ]
       },
       "details": [
+        {
+          "text": "21 Dec 2026: BitGo says more than 87% of the bitcoin in its custodial wallets sits at addresses whose public keys are unexposed, aims for 100% in Q1 2027, and plans automated migration for clients in Q1 2027 [[CU-0177]]. A fresh address hides its public key only until the first spend from it; this is not post-quantum cryptography.",
+          "refs": [
+            "CU-0177"
+          ]
+        },
         {
           "text": "9 Jul 2026: Bitcoin quantum-risk tools (risk score, {{utxo}} selection, moving funds off exposed addresses); BitGo says they are not a substitute for a protocol-level post-quantum signature upgrade [[CU-0004]].",
           "refs": [
@@ -158,7 +169,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-16",
+      "as_of": "2026-12-28",
       "mpc_vendors": [
         "silence-laboratories"
       ],
@@ -244,11 +255,17 @@
           ]
         },
         {
+          "text": "Coinbase Prime Vault clients were told directly that their bitcoin wallet upgrade begins on 16 Dec 2026, and will be told when assets on other networks move; Coinbase says its 100% goal depends on opt-outs by Prime and institutional clients and on protocol readiness [[CU-0114]].",
+          "refs": [
+            "CU-0114"
+          ]
+        },
+        {
           "text": "A fresh address hides the key only where the address is a hash of the key: not for Taproot outputs, and not on chains whose address is the public key itself, such as Solana. The key becomes public as soon as a spend from that address is broadcast.",
           "refs": []
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-28",
       "see_also": [
         {
           "category": "exchanges",
@@ -1152,8 +1169,9 @@
   ],
   "gaps": [
     {
-      "text": "None of the 5 custody providers here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: BitGo has run a transaction simulation and Coinbase describes a plan [[CU-0003]] [[CU-0006]]; Liminal's claimed quantum-resistant protection names no algorithm and covers its recovery kit, not signing [[CU-0106]], and Ceffu and Cobo have published none (searched 2026-12-13).",
+      "text": "None of the 5 custody providers here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: BitGo targets production readiness by Q2 2027 after a transaction simulation, and Coinbase describes a plan [[CU-0177]] [[CU-0003]] [[CU-0006]]; Liminal's claimed quantum-resistant protection names no algorithm and covers its recovery kit, not signing [[CU-0106]], and Ceffu and Cobo have published none (searched 2026-12-13).",
       "refs": [
+        "CU-0177",
         "CU-0003",
         "CU-0006",
         "CU-0106"

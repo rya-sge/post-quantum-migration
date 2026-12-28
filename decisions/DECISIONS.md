@@ -101,6 +101,7 @@ Each entry says who decided:
   - [D327 — Zcash accounts move to in production on a community measurement (2026-12-22)](#d327--zcash-accounts-move-to-in-production-on-a-community-measurement-2026-12-22)
   - [D338 — An upstream roadmap is not a chain's own plan, ruled once for every OP Stack row (2026-12-23)](#d338--an-upstream-roadmap-is-not-a-chains-own-plan-ruled-once-for-every-op-stack-row-2026-12-23)
   - [D448 — A chain that adopts its stack's roadmap in its own words takes that roadmap's level (2026-12-28)](#d448--a-chain-that-adopts-its-stacks-roadmap-in-its-own-words-takes-that-roadmaps-level-2026-12-28)
+  - [D450 — BitGo's keys and transport move to Planned, and Upbit's transport to Live, on their December statements; a move to fresh addresses moves no level (2026-12-28)](#d450--bitgos-keys-and-transport-move-to-planned-and-upbits-transport-to-live-on-their-december-statements-a-move-to-fresh-addresses-moves-no-level-2026-12-28)
   - [D335 — Five consensus cells settled: three move, and two are rewritten without moving (2026-12-23)](#d335--five-consensus-cells-settled-three-move-and-two-are-rewritten-without-moving-2026-12-23)
   - [D333 — A plan that excludes the layer is "not covered", not "no plan" (2026-12-23)](#d333--a-plan-that-excludes-the-layer-is-not-covered-not-no-plan-2026-12-23)
   - [D332 — Six account levels move, and each row says what the level rests on (2026-12-23)](#d332--six-account-levels-move-and-each-row-says-what-the-level-rests-on-2026-12-23)
@@ -1780,6 +1781,26 @@ row by row.
 **Alternatives considered:** keeping `none` and only re-wording, on the view that "alongside Arbitrum" names no step of the chain's own. Refused, because D338's test is adoption and this is adoption.
 
 **Decided by:** the maintainer, on 28 December 2026, choosing the recommended option.
+
+### D450 — BitGo's keys and transport move to Planned, and Upbit's transport to Live, on their December statements; a move to fresh addresses moves no level (2026-12-28)
+
+**Decision:** BitGo's Keys move from `research` to `planned` and its TLS transport from `none` to `planned`, on its press release of 21 December 2026 (CU-0177). Its chain support stays `research`. Upbit's TLS transport moves from `none` to `live`, on its notice and report of 16 December 2026 (EX-0041, EX-0043). MEXC's Keys stay `none` (EX-0042), and Binance's transport stays `planned` (EX-0040). Decided by the maintainer.
+
+**Why:**
+
+- BitGo says it has implemented multiparty signing for lattice-based and hash-based post-quantum schemes and targets production readiness in its HSMs and SDK by Q2 2027. That is a commitment with a date beside its May 2026 simulation, and the About page rates a cell with both a commitment and a proof of concept as planned.
+- BitGo says that in 2027 it plans to begin moving the cryptography it uses for encryption, authentication and secure communications to post-quantum cryptography. That names a component and a year, as Fireblocks Trust Company's planned transport cell does. It names no chain or date for post-quantum transactions, so chain support stays `research`.
+- Upbit's report says it has finished applying a hybrid key exchange to its TLS 1.3 connections, pairing the existing key exchange with a post-quantum key-encapsulation mechanism; it names no scheme. A provider's own statement that it is in place is live (announced), as for Anchorage's internal TLS; no handshake of ours counts.
+- The report's link was taken from Upbit's own notice on upbit.com, and the file is served from its operator Dunamu's domain over HTTPS. Its title matches the notice, and it was checked for active content and malware before it was read. It was not stored.
+- MEXC dates the first phase of a cold-wallet "security migration" to the end of Q1 2027, but does not say what it changes and is still evaluating signature algorithms. That is not a post-quantum commitment, so the cell stays `none` and its text says what the plan leaves out.
+- Binance says about 80% of its planned upgrades were done on 17 December, but the figure mixes connections and key management and does not say which connections negotiate the new key exchange. Its transport stays `planned` until it does.
+- Binance's roadmap of 17 December names ML-KEM and ML-DSA for the upgrades due by 31 January 2027, so its row now lists both as planned schemes: ML-KEM for its hybrid TLS key exchange, ML-DSA with its purpose not stated (EX-0040).
+
+**What does not move a level:** a company moving bitcoin to fresh addresses whose public keys are unexposed. Binance, Coinbase, Upbit, Bitget, BitGo, Robinhood and Gemini say they did or will, and the rows now say so with dates and say it is not post-quantum cryptography. Binance itself calls it "a mitigation, not a substitute for post-quantum signatures".
+
+Amounts counted by third parties stay off the site, and an executive's statement in an interview or on a personal account is a lead, not the company's statement.
+
+**What moved with it:** the fixture in `tests/test_provider_rows_71.py` that pinned the references of the Exchanges gap on exposed wallet keys now pins the seven companies the sentence names, under [D26](#d26--test-edits-counts-and-fixtures-need-no-question-2026-12-11); no assertion was weakened.
 
 ### D335 — Five consensus cells settled: three move, and two are rewritten without moving (2026-12-23)
 

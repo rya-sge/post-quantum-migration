@@ -155,7 +155,7 @@ class ProviderRowsTest(unittest.TestCase):
         exchanges = self.cats["exchanges"]
         gap = two_columns.gap_text(exchanges, "public keys are already public")
         item = next(g for g in exchanges["gaps"] if g["text"] == gap)
-        self.assertEqual(set(item["refs"]), {"EX-0003", "EX-0025", "EX-0009"})
+        self.assertEqual(set(item["refs"]), {"EX-0003", "EX-0030", "EX-0025", "EX-0029", "EX-0039", "EX-0034", "EX-0009"})
         for name in ("Binance", "Upbit", "Bybit", "Taproot"):
             self.assertIn(name, gap)
         for g in exchanges["gaps"]:

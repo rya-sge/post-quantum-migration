@@ -31,9 +31,10 @@
       "layers": {
         "keys": {
           "level": "planned",
-          "text": "Binance says its migration to NIST's post-quantum standards is under way across its systems, which include authentication and software signing, and expects to finish by early January 2027 [[EX-0001]] [[EX-0002]]. It names no scheme; on-chain signing of its wallets is not covered by that date and waits for each blockchain [[EX-0002]].",
-          "short": "Migration to NIST's post-quantum standards across its systems, software signing included, expected by early January 2027; not on-chain signing.",
+          "text": "17 Dec 2026: by 31 Jan 2027 Binance will complete post-quantum upgrades to selected internal key-management systems and secure connections, using {{ml-kem}} and {{ml-dsa}}; it says about 80% of the planned upgrades were complete on 17 Dec [[EX-0040]]. Its earlier posts described the migration across its systems, software signing included [[EX-0001]] [[EX-0002]]. On-chain signing of its wallets is not covered and waits for each blockchain [[EX-0040]].",
+          "short": "{{ml-kem|ML-KEM}} and {{ml-dsa|ML-DSA}} in selected key-management systems and connections by 31 Jan 2027; not on-chain signing.",
           "refs": [
+            "EX-0040",
             "EX-0001",
             "EX-0002"
           ]
@@ -45,29 +46,51 @@
         },
         "transport": {
           "level": "planned",
-          "text": "Binance is adopting NIST-approved post-quantum standards \"across its transport and operational layers\" [[EX-0001]], and expects its migration to finish by early January 2027 [[EX-0002]]. It names no key-exchange scheme. Such a key exchange protects the recorded traffic of its connections up to its front servers, not signatures or stored keys.",
-          "short": "Post-quantum standards for its transport layer, with the migration expected by early January 2027.",
+          "text": "17 Dec 2026: the same upgrades cover its front-end API gateway and its content delivery network, with {{ml-kem}} in hybrid TLS beside today's key exchange, due 31 Jan 2027 [[EX-0040]]. It does not say which connections already negotiate it. Such a key exchange protects the recorded traffic of its connections up to its front servers, not signatures or stored keys.",
+          "short": "Hybrid {{ml-kem|ML-KEM}} TLS on its API gateway and content delivery network by 31 Jan 2027.",
           "refs": [
-            "EX-0001",
-            "EX-0002"
+            "EX-0040"
           ]
         }
       },
-      "uses": [],
-      "schemes": [],
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "hybrid, TLS",
+          "purpose": "key exchange / transport",
+          "status": "planned",
+          "refs": [
+            "EX-0040"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "EX-0040"
+          ]
+        }
+      ],
+      "schemes": [
+        "ml-kem",
+        "ml-dsa"
+      ],
       "today": [],
       "milestone": {
-        "text": "Early January 2027: migration to NIST's post-quantum standards across its systems expected [[EX-0002]]",
-        "date": "2027-01",
+        "text": "31 Jan 2027: post-quantum upgrades to selected secure connections and internal key-management systems complete [[EX-0040]]",
+        "date": "2027-01-31",
         "refs": [
-          "EX-0002"
+          "EX-0040"
         ]
       },
       "details": [
         {
-          "text": "5 Dec 2026: cold-wallet funds move in batches to new addresses \"whose public keys have never appeared on-chain\"; a Post-Quantum Support Program of at least US$10 million for other projects; \"Timelines for each workstream are still being assessed\" [[EX-0003]].",
+          "text": "5 Dec 2026: Binance said it is moving cold-wallet funds in batches to new addresses whose public keys have never appeared on chain, and set up a Post-Quantum Support Program of at least US$10 million [[EX-0003]]. On 17 Dec it set the end of March 2027 for moving eligible cold-wallet operations, bitcoin and the other major coins first, to single-use addresses, and said it will update its Proof of Reserves once the move is done [[EX-0040]]. It calls this \"a mitigation, not a substitute for post-quantum signatures\": a key still shows when a spend is broadcast, and hot wallets follow a separate path [[EX-0040]].",
           "refs": [
-            "EX-0003"
+            "EX-0003",
+            "EX-0040"
           ]
         },
         {
@@ -77,7 +100,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-28"
     },
     {
       "id": "okx",
@@ -218,7 +241,7 @@
           ]
         },
         {
-          "text": "It names cold-wallet protection a core priority; its wallet measures reduce unnecessary public-key exposure, which it says is not full post-quantum protection [[EX-0009]].",
+          "text": "It names cold-wallet protection a core priority: priority wallet assessments and migration preparation are under way, with measures to reduce unnecessary public-key exposure, which it says are not full post-quantum protection [[EX-0009]]. It announces no completed move (searched 2026-12-28).",
           "refs": [
             "EX-0009"
           ]
@@ -230,7 +253,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-28",
       "key_tech": "MPC + TEE"
     },
     {
@@ -373,7 +396,7 @@
           ]
         },
         {
-          "text": "Bitget is moving long-held bitcoin in its own cold wallets to fresh P2WPKH and P2WSH addresses before the end of 2026. It says address rotation does not remove the exposure when a public key appears after a transaction is broadcast [[EX-0029]].",
+          "text": "Bitget is moving long-held bitcoin in its own cold wallets to fresh, single-use P2WPKH and P2WSH addresses whose public keys have never appeared on chain, and expects to finish before the end of 2026; no completion statement was found (searched 2026-12-28) [[EX-0029]]. It says address rotation does not remove the exposure when a public key appears after a transaction is broadcast [[EX-0029]].",
           "refs": [
             "EX-0029"
           ]
@@ -391,7 +414,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-28",
       "milestone": {
         "text": "End of 2027: a post-quantum encryption scheme deployed for key backups, MPC key shards and recovery keys [[EX-0029]]",
         "date": "2027-12",
@@ -484,13 +507,13 @@
           ]
         },
         {
-          "text": "Over the coming months Gemini is moving to fresh change addresses on bitcoin, Zcash and other {{utxo}} chains, so that leftover funds never return to an address whose public key is already public, and it aims to spread large balances over more addresses [[EX-0034]]. A fresh address hides the public key only until the first spend from it.",
+          "text": "Over the coming months Gemini is moving to fresh change addresses on bitcoin, Zcash and other {{utxo}} chains, so that leftover funds never return to an address whose public key is already public, and it aims to spread large balances over more addresses [[EX-0034]]. A fresh address hides the public key only until the first spend from it. No completed move is announced in its own channels (searched 2026-12-28).",
           "refs": [
             "EX-0034"
           ]
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-28"
     },
     {
       "id": "mexc",
@@ -504,8 +527,11 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "No post-quantum plan for its own systems published by MEXC (searched 2026-12-11)",
-          "refs": []
+          "text": "22 Dec 2026: after a quantum risk assessment of its cold wallets, MEXC targets the end of Q1 2027 for the first phase of a cold-wallet security migration, then warm wallets; it does not say what the migration changes, and says it is still evaluating post-quantum signature algorithms [[EX-0042]] (searched 2026-12-28)",
+          "refs": [
+            "EX-0042"
+          ],
+          "short": "First phase of a cold-wallet security migration by the end of Q1 2027; no post-quantum scheme named."
         },
         "chain-support": {
           "level": "live",
@@ -528,7 +554,7 @@
       "schemes": [],
       "today": [],
       "details": [],
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-28"
     },
     {
       "id": "htx",
@@ -801,7 +827,7 @@
           ]
         },
         {
-          "text": "Coinbase is moving bitcoin to single-use addresses whose public keys have not been disclosed, by about 19 Jan 2027, and other coins by the end of February 2027 [[EX-0030]]. A new address hides its public key only until the first spend from it; this is not post-quantum cryptography.",
+          "text": "Coinbase began moving the bitcoin it stores to single-use addresses whose public keys have never been disclosed on 4 Dec 2026, said it would rotate more wallets from 16 Dec, and expects to finish on or about 19 Jan 2027; it says most of its bitcoin already sat at such addresses [[EX-0030]]. Other {{utxo}} coins from 14 Dec, and non-staked ETH, USDC and several other networks from 6 Jan, are due by 28 Feb 2027 [[EX-0030]]. A new address hides its public key only until the first spend from it; this is not post-quantum cryptography.",
           "refs": [
             "EX-0030"
           ]
@@ -811,7 +837,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-28"
     },
     {
       "id": "kraken",
@@ -862,10 +888,11 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "10 Dec 2026: Upbit moved the bitcoin it holds to new cold-wallet addresses, which it calls a pre-emptive security measure for changes in the cryptographic environment; it names no post-quantum algorithm or plan [[EX-0025]] (searched 2026-12-11)",
-          "short": "10 Dec 2026: moved its bitcoin to new cold-wallet addresses; no post-quantum algorithm or plan named.",
+          "text": "10 Dec 2026: Upbit moved the bitcoin in its cold wallets to new addresses whose public keys are not exposed, as a pre-emptive step against changes in cryptography [[EX-0025]] [[EX-0041]]. It names no post-quantum algorithm or plan for its own keys (searched 2026-12-28)",
+          "short": "10 Dec 2026: cold-wallet bitcoin moved to addresses with unexposed public keys; no post-quantum algorithm or plan named.",
           "refs": [
-            "EX-0025"
+            "EX-0025",
+            "EX-0041"
           ]
         },
         "chain-support": {
@@ -874,9 +901,13 @@
           "refs": []
         },
         "transport": {
-          "level": "none",
-          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
-          "refs": []
+          "level": "live",
+          "text": "16 Dec 2026: Upbit says it has finished applying a hybrid key exchange to its TLS 1.3 connections, pairing the existing key exchange with a post-quantum key-encapsulation mechanism; it names no scheme [[EX-0041]] [[EX-0043]]. It says this is separate from bitcoin's own signatures [[EX-0041]]. A hybrid key exchange protects the recorded traffic of those connections, not signatures or stored keys.",
+          "refs": [
+            "EX-0041",
+            "EX-0043"
+          ],
+          "short": "Says its TLS 1.3 connections already use a hybrid post-quantum key exchange; no scheme named."
         }
       },
       "uses": [],
@@ -890,7 +921,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-28"
     },
     {
       "id": "bitpanda",
@@ -943,11 +974,11 @@
   "gaps": [
     {
       "check": "infrastructure gap",
-      "text": "4 of the 19 exchanges here have published a post-quantum plan for their own keys that names a scheme, component or date: Bitget for its key backups, {{mpc}} key shards and recovery keys by the end of 2027 [[EX-0029]], Bybit for its platform by the end of Q3 2027 [[EX-0009]], Binance for its systems by early January 2027 [[EX-0002]], and Coinbase, whose vaults are being upgraded [[EX-0030]] and whose company-wide key system, CoreKMS, is to get a post-quantum version (its plan and source are on Coinbase's custody row). None of these dates covers post-quantum signing on chain, which waits for each blockchain. KuCoin tested a hybrid key exchange, shown under TLS transport [[EX-0019]]; OKX and Kraken state an intention for their own systems without a scheme or date [[EX-0004]] [[EX-0023]].",
+      "text": "4 of the 19 exchanges here have published a post-quantum plan for their own keys that names a scheme, component or date: Bitget for its key backups, {{mpc}} key shards and recovery keys by the end of 2027 [[EX-0029]], Bybit for its platform by the end of Q3 2027 [[EX-0009]], Binance for selected connections and key-management systems, with {{ml-kem}} and {{ml-dsa}}, by 31 Jan 2027 [[EX-0040]], and Coinbase, whose vaults are being upgraded [[EX-0030]] and whose company-wide key system, CoreKMS, is to get a post-quantum version (its plan and source are on Coinbase's custody row). None of these dates covers post-quantum signing on chain, which waits for each blockchain. KuCoin tested a hybrid key exchange, shown under TLS transport [[EX-0019]]; OKX and Kraken state an intention for their own systems without a scheme or date [[EX-0004]] [[EX-0023]].",
       "refs": [
         "EX-0029",
         "EX-0009",
-        "EX-0002",
+        "EX-0040",
         "EX-0030",
         "EX-0019",
         "EX-0004",
@@ -970,10 +1001,14 @@
       ]
     },
     {
-      "text": "Exchange wallets can hold large balances at addresses whose public keys are already public, from a past spend, reuse, a signed proof of reserves, or a Taproot output, which shows its key from the start. Binance, Upbit and Bybit say they move funds to new addresses or reduce public-key exposure [[EX-0003]] [[EX-0025]] [[EX-0009]]. This page does not check which exchange wallets are exposed.",
+      "text": "Exchange wallets can hold large balances at addresses whose public keys are already public, from a past spend, reuse, a signed proof of reserves, or a Taproot output, which shows its key from the start. Binance, Coinbase, Upbit and Bitget say they move funds to new addresses, Robinhood and Gemini say they plan to, and Bybit says it reduces public-key exposure [[EX-0003]] [[EX-0030]] [[EX-0025]] [[EX-0029]] [[EX-0039]] [[EX-0034]] [[EX-0009]]. This page does not check which exchange wallets are exposed.",
       "refs": [
         "EX-0003",
+        "EX-0030",
         "EX-0025",
+        "EX-0029",
+        "EX-0039",
+        "EX-0034",
         "EX-0009"
       ]
     },
