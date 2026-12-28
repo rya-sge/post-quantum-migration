@@ -100,6 +100,7 @@ Each entry says who decided:
   - [D289 — A chain read that carries a level is a reference, not a commit message (2026-12-21)](#d289--a-chain-read-that-carries-a-level-is-a-reference-not-a-commit-message-2026-12-21)
   - [D327 — Zcash accounts move to in production on a community measurement (2026-12-22)](#d327--zcash-accounts-move-to-in-production-on-a-community-measurement-2026-12-22)
   - [D338 — An upstream roadmap is not a chain's own plan, ruled once for every OP Stack row (2026-12-23)](#d338--an-upstream-roadmap-is-not-a-chains-own-plan-ruled-once-for-every-op-stack-row-2026-12-23)
+  - [D448 — A chain that adopts its stack's roadmap in its own words takes that roadmap's level (2026-12-28)](#d448--a-chain-that-adopts-its-stacks-roadmap-in-its-own-words-takes-that-roadmaps-level-2026-12-28)
   - [D335 — Five consensus cells settled: three move, and two are rewritten without moving (2026-12-23)](#d335--five-consensus-cells-settled-three-move-and-two-are-rewritten-without-moving-2026-12-23)
   - [D333 — A plan that excludes the layer is "not covered", not "no plan" (2026-12-23)](#d333--a-plan-that-excludes-the-layer-is-not-covered-not-no-plan-2026-12-23)
   - [D332 — Six account levels move, and each row says what the level rests on (2026-12-23)](#d332--six-account-levels-move-and-each-row-says-what-the-level-rests-on-2026-12-23)
@@ -1759,6 +1760,25 @@ readers January 2036 when upstream now says 2027.
 
 **Decided by:** the maintainer, applied to all four rows at once at the maintainer's request rather than
 row by row.
+
+### D448 — A chain that adopts its stack's roadmap in its own words takes that roadmap's level (2026-12-28)
+
+**Decision:** Where a chain built on a shared stack states, on a channel it controls, that it will adopt or upgrade alongside its stack's post-quantum roadmap, its layers take the level that roadmap holds on the stack's own row. The milestone says the chain follows the upstream date, and gives no date of its own unless the chain published one. First applied to Robinhood Chain, whose accounts and consensus move from `none` to `planned` on Arbitrum's roadmap.
+
+**Why:** [D338](#d338--an-upstream-roadmap-is-not-a-chains-own-plan-ruled-once-for-every-op-stack-row-2026-12-23) keeps an upstream roadmap out of a chain's row only while the chain "has published nothing adopting it". Its test is adoption, so a chain that adopts the roadmap passes it. Keeping such a row at `none` would make the column say the same thing about a chain that has committed to a plan and one that has said nothing.
+
+**The evidence for Robinhood Chain, read on 28 December 2026:**
+
+- On 22 December 2026 Robinhood Crypto's own X account published an article saying Robinhood "will launch the Robinhood Chain upgrade alongside Arbitrum's" and that the chain "will upgrade alongside" Ethereum and Arbitrum (CH-1246). Robinhood's 2024 newsroom recap names that account as one of its own, so under [D330](#d330--a-company-channel-is-the-organisation-speaking-a-personal-account-needs-corroboration-2026-12-23) it is the company speaking. Its newsroom and documentation carry no post-quantum page, and the row says the source is an X article.
+- Offchain Labs' roadmap of 17 December 2026 covers both layers: a post-quantum key for accounts through native account abstraction, and post-quantum data availability and proofs for rollups (RP-0052). Arbitrum's own row holds `planned` on both.
+
+**What the level does not claim:** a scheme or a date of Robinhood's own. Offchain aims to finish its work in 2027, and each chain's governance decides when to deploy, so the milestone gives the upstream target and no date field.
+
+**What moved with it:** the fixture in `tests/test_new_rows.py` that pinned Robinhood Chain at `none` now pins `planned`, under [D26](#d26--test-edits-counts-and-fixtures-need-no-question-2026-12-11); no assertion was weakened.
+
+**Alternatives considered:** keeping `none` and only re-wording, on the view that "alongside Arbitrum" names no step of the chain's own. Refused, because D338's test is adoption and this is adoption.
+
+**Decided by:** the maintainer, on 28 December 2026, choosing the recommended option.
 
 ### D335 — Five consensus cells settled: three move, and two are rewritten without moving (2026-12-23)
 

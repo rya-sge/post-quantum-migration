@@ -8046,19 +8046,23 @@
       "kind": "L2 (Arbitrum)",
       "layers": {
         "accounts": {
-          "level": "none",
-          "text": "An Ethereum-compatible chain that supports [[std:erc-4337]] smart accounts [[CH-0840]], so ordinary wallets sign with {{ecdsa}} on secp256k1 as on Ethereum. Offchain Labs has a post-quantum working group for Arbitrum [[RP-0025]]; no Robinhood post-quantum plan for Robinhood Chain found (searched 2026-12-14)",
-          "short": "Ethereum-compatible, so wallets sign with {{ecdsa}}; Arbitrum has a post-quantum working group; no Robinhood plan found",
+          "level": "planned",
+          "text": "Robinhood says it will launch the Robinhood Chain post-quantum upgrade alongside Arbitrum's, and names no scheme or date of its own [[CH-1246]]. Offchain Labs' 17 Dec 2026 roadmap gives Arbitrum accounts a post-quantum signing key through native {{account-abstraction|account abstraction}}, keeping the same address, with leanSPHINCS the leading candidate [[RP-0052]]. Wallets sign with {{ecdsa}} on secp256k1 today [[CH-0840]]",
+          "short": "Follows Arbitrum's roadmap: a post-quantum key at the same address; no scheme or date of Robinhood's own",
           "refs": [
-            "CH-0840",
-            "RP-0025"
+            "CH-1246",
+            "RP-0052",
+            "CH-0840"
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "Built on Arbitrum Dedicated Blockchains, with a first-come, first-served sequencer [[CH-0840]]. No Robinhood post-quantum plan for its sequencer or proofs found (searched 2026-12-14)",
+          "level": "planned",
+          "text": "Built on Arbitrum Dedicated Blockchains, with a first-come, first-served sequencer [[CH-0840]]. Robinhood says the chain will upgrade alongside Ethereum and Arbitrum [[CH-1246]]; Offchain Labs' roadmap moves a rollup's data availability to post-quantum commitments with Ethereum's blobs and builds its multi-prover design on post-quantum proof systems [[RP-0052]]",
+          "short": "Follows Arbitrum's roadmap, which makes data availability and proofs post-quantum; Robinhood names no step of its own",
           "refs": [
-            "CH-0840"
+            "CH-0840",
+            "CH-1246",
+            "RP-0052"
           ]
         }
       },
@@ -8067,8 +8071,11 @@
         "ecdsa-secp256k1"
       ],
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-14)",
-        "refs": []
+        "text": "No date of its own: the upgrade launches alongside Arbitrum's, which Offchain Labs aims to finish in 2027 [[CH-1246]] [[RP-0052]]",
+        "refs": [
+          "CH-1246",
+          "RP-0052"
+        ]
       },
       "details": [
         {
@@ -8076,6 +8083,12 @@
           "refs": [
             "CH-0840",
             "CH-0841"
+          ]
+        },
+        {
+          "text": "The 22 Dec 2026 statement is an X article on Robinhood Crypto's own account; Robinhood's newsroom and documentation carry no post-quantum page (searched 2026-12-28) [[CH-1246]]",
+          "refs": [
+            "CH-1246"
           ]
         }
       ],
@@ -8085,7 +8098,7 @@
           "id": "arbitrum"
         }
       ],
-      "as_of": "2026-12-14"
+      "as_of": "2026-12-28"
     },
     {
       "id": "aster",

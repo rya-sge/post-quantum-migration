@@ -13,7 +13,7 @@
     ]
   ],
   "selection": "Rows: the 15 first centralised exchanges of DefiLlama's CEX list (free API /protocols, entries of category CEX, ordered by the assets DefiLlama tracks; read 2026-12-11), plus Coinbase (D45), Kraken and Upbit (their own statements) and Bitpanda (added at the person's request, 2026-12-12); Bithumb left out: its own press release and notice answered HTTP 403 (2026-12-15), so no own source could be read, only media; Korbit (now Digital X) left out: only media (searched 2026-12-15). The list only selects; no figure from it is shown or kept (D5). Record: v3-research/exchanges.md. CoinMarketCap's spot ranking was the approved source but needs a paid plan (HTTP 403, error 1006, 2026-12-11).",
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-28",
   "layers": [
     "keys",
     "chain-support",
@@ -275,21 +275,27 @@
       "layers": {
         "keys": {
           "level": "none",
-          "text": "Its Q3 2026 quarterly report lists quantum computing among the developments that could make the cryptography of many cryptocurrencies insecure [[EX-0010]]; no post-quantum plan for its own systems published (searched 2026-12-11)",
-          "short": "Its Q3 2026 report names quantum computing as a risk to cryptocurrencies; no plan for its own systems.",
+          "text": "22 Dec 2026: by end Q1 2027 Robinhood moves custodied ECDSA assets such as BTC and ETH to addresses whose public keys are unrevealed, a hardening step and not post-quantum cryptography [[EX-0039]]. Its systems move first to larger-parameter versions of today's algorithms by March 2027, then to post-quantum algorithms \"soon after the industry aligns on them\", with no date or scheme named [[EX-0039]]. Its Q3 2026 report lists quantum computing as a risk to many cryptocurrencies [[EX-0010]] (searched 2026-12-28)",
+          "short": "Hardening by end Q1 2027 and larger classical parameters by March 2027; the post-quantum step has no date or scheme",
           "refs": [
+            "EX-0039",
             "EX-0010"
           ]
         },
         "chain-support": {
           "level": "none",
-          "text": "No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-11)",
-          "refs": []
+          "text": "Robinhood expects every asset it holds to be quantum resistant by the end of 2027, as each chain upgrades its own cryptography, and names no chain, scheme or address type [[EX-0039]]. No post-quantum chain or post-quantum address type found in its own listings (searched 2026-12-28)",
+          "refs": [
+            "EX-0039"
+          ],
+          "short": "Expects all assets quantum resistant by end 2027 as chains upgrade; names no chain or address type"
         },
         "transport": {
           "level": "none",
-          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
-          "refs": []
+          "text": "Its systems plan secures the public surface first, naming no post-quantum key exchange or date [[EX-0039]] (searched 2026-12-28)",
+          "refs": [
+            "EX-0039"
+          ]
         }
       },
       "uses": [],
@@ -301,9 +307,15 @@
           "refs": [
             "EX-0011"
           ]
+        },
+        {
+          "text": "Robinhood Wallet, its self-custody app, will follow each chain's migration; Robinhood names no plan of its own for it [[EX-0039]]",
+          "refs": [
+            "EX-0039"
+          ]
         }
       ],
-      "as_of": "2026-12-15"
+      "as_of": "2026-12-28"
     },
     {
       "id": "bitget",

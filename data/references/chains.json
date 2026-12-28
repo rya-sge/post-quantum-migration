@@ -6237,5 +6237,14 @@
     "url": "https://github.com/kaspanet/rusty-kaspa/pull/1207",
     "kind": "code",
     "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1246",
+    "title": "Robinhood's post-quantum plans: what to know (X article, on X): custodied ECDSA assets hardened by end Q1 2027 by moving them to addresses with unrevealed public keys; all assets expected quantum resistant by end 2027 as each L1 upgrades; its systems to larger-parameter classical algorithms by March 2027, then post-quantum algorithms; the Robinhood Chain upgrade to launch alongside Arbitrum's",
+    "publisher": "Robinhood Crypto (@RobinhoodCrypto)",
+    "date": "2026-12-22",
+    "url": "https://x.com/RobinhoodCrypto/status/2135441141482786997",
+    "kind": "x",
+    "accessed": "2026-12-28"
   }
 ]

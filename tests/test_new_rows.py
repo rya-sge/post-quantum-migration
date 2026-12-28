@@ -165,9 +165,11 @@ class ChainRowsTest(unittest.TestCase):
     def test_new_rows_at_the_logged_levels(self):
         # Log D238: Dash's consensus was `none` for want of a source until Dash Core Group published its
         # two-release plan on 5 Dec 2026 and opened the masternode-keys DIP, so it is now `planned`.
+        # D448: Robinhood Chain was `none` on both layers until Robinhood adopted Arbitrum's roadmap in its own
+        # words on 22 Dec 2026, so it now takes that roadmap's `planned`.
         expected = {
             "dash": {"accounts": "planned", "consensus": "planned"},
-            "robinhood-chain": {"accounts": "none", "consensus": "none"},
+            "robinhood-chain": {"accounts": "planned", "consensus": "planned"},
             "aster": {"accounts": "planned", "consensus": "none"},
         }
         for row_id, levels in expected.items():
