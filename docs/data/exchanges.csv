@@ -1,0 +1,20 @@
+id,name,as_of,keys_level,keys_where,keys_via,keys_short,keys_refs,chain-support_level,chain-support_where,chain-support_via,chain-support_short,chain-support_refs,transport_level,transport_where,transport_via,transport_short,transport_refs
+binance,Binance,2026-12-28,planned,,,{{ml-kem|ML-KEM}} and {{ml-dsa|ML-DSA}} in selected key-management systems and connections by 31 Jan 2027; not on-chain signing.,EX-0040 EX-0001 EX-0002,none,,,,,planned,,,Hybrid {{ml-kem|ML-KEM}} TLS on its API gateway and content delivery network by 31 Jan 2027.,EX-0040
+okx,OKX,2026-12-27,none,,,"Its roadmap names post-quantum schemes for its own layer 2 and wallet app, not for the exchange's keys.",EX-0004 EX-0033,none,,,"No post-quantum deposits or withdrawals; its own layer 2 verifies post-quantum signatures on mainnet, for contracts only.",EX-0036 EX-0037,none,,,,
+bybit,Bybit,2026-12-28,planned,,,Internal {{ml-dsa}} tests; platform migration by the end of Q3 2027; on-chain signing waits for each chain.,EX-0009,none,,,,,planned,,,Deployment across critical communication links from Q1 2027; no key-exchange scheme named.,EX-0009
+bitfinex,Bitfinex,2026-12-15,none,,,,,none,,,,,none,,,,
+robinhood,Robinhood,2026-12-28,none,,,Hardening by end Q1 2027 and larger classical parameters by March 2027; the post-quantum step has no date or scheme,EX-0039 EX-0010,none,,,Expects all assets quantum resistant by end 2027 as chains upgrade; names no chain or address type,EX-0039,none,,,,EX-0039
+bitget,Bitget,2026-12-28,planned,,,"Post-quantum encryption of key backups, MPC key shards and recovery keys by the end of 2027.",EX-0029 EX-0012,none,,,,,planned,,,Hybrid ML-KEM key exchange on its core TLS 1.3 connections by the end of Q1 2027.,EX-0029
+gate,Gate,2026-12-15,none,,,,,none,,,,,none,,,,
+gemini,Gemini,2026-12-28,none,,,"11 Dec 2026: says it is hardening custody and not waiting for networks; no scheme, component or date named.",EX-0034,none,,,No post-quantum chain or address type listed; it plans to support each chain's new schemes once they ship.,EX-0034,none,,,,
+mexc,MEXC,2026-12-28,none,,,First phase of a cold-wallet security migration by the end of Q1 2027; no post-quantum scheme named.,EX-0042,live,,,"Lists the coins of two post-quantum chains, QRL and Abelian (ABEL); ABEL deposits closed, withdrawals open (16 Dec 2026).",EX-0017 EX-0018 EX-0028 CH-0879,none,,,,
+htx,HTX,2026-12-15,none,,,,,none,,,,,none,,,,
+bitstamp,Bitstamp,2026-12-15,none,,,,,none,,,,,none,,,,
+deribit,Deribit,2026-12-22,none,,,,,none,,,,,none,,,,
+kucoin,KuCoin,2026-12-15,none,,,Exploring post-quantum algorithms for wallet keys; no scheme or date named.,EX-0019,none,,,,,testing,,,9 Dec 2025: a public test domain negotiates hybrid X25519MLKEM768 with browsers that support it; not the trading site.,EX-0019
+crypto-com,Crypto.com,2026-12-22,none,,,"Signed the Blockchain Association's joint commitment, which sets no deadline and names no scheme; no roadmap of its own.",EX-0022,none,,,,,none,,,,
+poloniex,Poloniex,2026-12-15,none,,,,,none,,,,,none,,,,
+coinbase,Coinbase,2026-12-28,planned,,,"Its company-wide {{mpc}} key system, CoreKMS, is to get a post-quantum version (see its custody row); on-chain signing waits.",EX-0030,none,,,,,none,,,Faster post-quantum upgrades for secure Internet connections promised; no scheme or date.,EX-0030
+kraken,Kraken,2026-12-22,none,,,"3 Dec 2026: preparing its own systems for post-quantum cryptography; no algorithm, component or date named.",EX-0023,none,,,,,none,,,,
+upbit,Upbit,2026-12-28,none,,,10 Dec 2026: cold-wallet bitcoin moved to addresses with unexposed public keys; no post-quantum algorithm or plan named.,EX-0025 EX-0041,none,,,,,live,,,Says its TLS 1.3 connections already use a hybrid post-quantum key exchange; no scheme named.,EX-0041 EX-0043
+bitpanda,Bitpanda,2026-12-15,none,,,No post-quantum plan for its own systems; a July 2026 blog post names no migration step.,EX-0027,none,,,,,none,,,,

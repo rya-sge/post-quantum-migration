@@ -1,0 +1,11 @@
+id,name,as_of,status_level,status_where,status_via,status_short,status_refs
+safe,Safe,2026-12-17,planned,,,"leanSPHINCS verifier and signer merged into Safe's contracts, 15 Dec 2026; version 1.6.0 targeted for H1 2027, unreleased.",SA-0014 SA-0015 SA-0012 SA-0013 SA-0006
+crossmint,Crossmint Wallets,2026-12-17,live,,,"Post-quantum signers available on Stellar, 17 Dec 2026, with an ML-DSA device key; one cited mainnet transaction, called a test.",SA-0017 SA-0018 SA-0019 SA-0007
+ambire,Ambire (Ambire Ice),2026-12-17,planned,,,"14 Dec 2026: Ambire names leanSPHINCS and ties signer support to the Ice device's first batch, expected early 2027.",SA-0020 SA-0008
+kohaku-pq-account,Kohaku post-quantum account (Ethereum Foundation),2026-12-22,testing,,,"ERC-4337 account checking a classical and a post-quantum signature, {{ml-dsa}} or Falcon; verifiers on Ethereum Sepolia and Arbitrum Sepolia.",SA-0004
+openzeppelin-starknet-pq,OpenZeppelin post-quantum accounts (Starknet),2026-12-11,testing,,,,SA-0005
+coinbase-smart-wallet,Coinbase Smart Wallet (Base Account),2026-12-22,none,,,No post-quantum plan for the Coinbase Smart Wallet or Base Account; Base's chain roadmap names no wallet.,SA-0011 SA-0023
+quip,Quip Network wallets,2026-12-22,live,,,"SHRINCS wallets deployed on Ethereum, Base and BNB Chain mainnets; audited by Oak Security, 24 Sep 2026.",SA-0025 SA-0024 SA-0027 SA-0026
+vector,Vector (Blueshift),2026-12-22,testing,,,"Vector and its six verifiers are executable on Solana mainnet; ML-DSA-44 in audit, Falcon-512, XMSS and MAYO-2 unaudited.",SA-0030 SA-0031
+squads,Squads (Altitude),2026-12-22,planned,,,Squads says Falcon-512 signing runs on Solana mainnet but cites no program; broader rollout planned early Q1 2027.,SA-0032 SA-0033
+alchemy-smart-accounts,Alchemy smart accounts,2026-12-22,planned,,,"Alchemy is assessing leanSPHINCS verification for its smart accounts; transaction testing planned, no code or date published.",SA-0035

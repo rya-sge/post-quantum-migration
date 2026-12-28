@@ -1,0 +1,15 @@
+id,name,as_of,keys_level,keys_where,keys_via,keys_short,keys_refs,chain-support_level,chain-support_where,chain-support_via,chain-support_short,chain-support_refs,transport_level,transport_where,transport_via,transport_short,transport_refs
+google-confidential-space,Google Cloud Confidential Space,2026-12-22,planned,,,"Google's roadmap gives its Confidential Computing offerings, Confidential Space among them, post-quantum attestation by 2028.",SE-0019 SE-0024 SE-0001,na,,,,,production,,,"Hybrid ML-KEM key exchange on Google's API endpoints, its attestation service at confidentialcomputing.googleapis.com included.",SE-0019 SE-0025 SE-0001
+infineon-optiga-trust-m,Infineon OPTIGA Trust M V3,2026-12-22,none,,,,,na,,,,,na,,,,SE-0021
+nxp-se050,NXP EdgeLock SE050,2026-12-22,none,,,,,na,,,,,na,,,,SE-0022
+stm32,STMicroelectronics STM32 (STM32U585),2026-12-22,production,,,ST's {{ml-dsa}} and {{ml-kem}} library holds CAVP validation A7125 (8 Jul 2025); its X-CUBE-PQC package is marked NRND.,SE-0004 SE-0014,na,,,,,na,,,,SE-0014
+infineon,"Infineon (OPTIGA TPM, TEGRION security controllers)",2026-12-15,production,,,"TPMs: {{xmss}} for firmware updates; TEGRION SLC27: ML-KEM and ML-DSA certified (EAL6+, 1 Oct 2025); next, SLB 9678 in 2027.",SE-0002 SE-0015,na,,,,,na,,,,SE-0002
+nxp,"NXP (i.MX 94 EdgeLock Secure Enclave, next-generation secure elements)",2026-12-15,planned,,,"Post-quantum support coming to nearly all new products, from i.MX 94 and 95; {{ml-dsa}} keys for secure boot.",SE-0003,na,,,,,na,,,,SE-0003 SE-0006
+microchip,Microchip (MEC175xB embedded controllers),2026-12-15,partly-live,,,"MEC175xB: {{ml-dsa}}, LMS verification and {{ml-kem}} in immutable hardware, through the early adopter program (15 May 2025).",SE-0007,na,,,,,na,,,,SE-0007
+intel,Intel TDX and SGX,2026-12-22,none,,,"An intention only: post-quantum cryptography among Intel's TDX enhancements; no algorithm, component or date named.",SE-0008,na,,,,,na,,,,SE-0008
+amd,AMD SEV-SNP (EPYC),2026-12-22,planned,,,,SE-0009,na,,,,,na,,,,SE-0009
+arm,Arm TrustZone and CCA (PSA Certified Crypto API),2026-12-15,planned,,,"Beta PSA Certified Crypto API extension: LMS, HSS, {{xmss}}, XMSS^MT, {{ml-dsa}}, {{slh-dsa}} and {{ml-kem}}; not yet Final.",SE-0010,na,,,,,na,,,,SE-0010
+aws-nitro-enclaves,AWS Nitro Enclaves,2026-12-22,none,,,,,na,,,,,production,,,"No network of its own; its {{ml-kem}} protection is AWS KMS's link, reached through the parent instance",SE-0020 CU-0144
+apple-secure-enclave,Apple Secure Enclave,2026-12-22,live,,,"CryptoKit offers Secure Enclave keys for ML-KEM-768, ML-KEM-1024, ML-DSA-65 and ML-DSA-87, from the version 26 operating systems.",SE-0016 SE-0017,na,,,,,na,,,"Not applicable: a subsystem of Apple's systems on chip, with no network connection of its own.",SE-0023
+android-keystore,Android Keystore / KeyMint,2026-12-22,live,,,"Android 17 (API level 37) adds ML-DSA-65 and ML-DSA-87 keys to Android Keystore, implemented in the device's TEE.",SE-0027 SE-0029 SE-0026,na,,,,,na,,,,SE-0028
+azure-confidential-computing,Azure confidential computing,2026-12-15,none,,,,,na,,,,,none,,,,

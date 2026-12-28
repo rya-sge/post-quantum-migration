@@ -1,0 +1,21 @@
+id,name,as_of,keys_level,keys_where,keys_via,keys_short,keys_refs,chain-support_level,chain-support_where,chain-support_via,chain-support_short,chain-support_refs,transport_level,transport_where,transport_via,transport_short,transport_refs
+anchorage,Anchorage Digital,2026-12-15,planned,,,"Post-quantum cryptography being deployed in its HSM infrastructure and new HSM hardware in development; no algorithm, vendor, use or date.",CU-0005,none,,,,CU-0005,live,,,Post-quantum TLS on internal systems and hybrid key encapsulation on managed ChromeOS devices; no scheme named.,CU-0005
+bitgo,BitGo,2026-12-28,planned,,,"Post-quantum {{mpc}} signing, lattice- and hash-based, targeted production-ready in its HSMs and SDK by Q2 2027.",CU-0177 CU-0003 CU-0028,research,,,,CU-0003,planned,,,"From 2027, post-quantum cryptography for encryption, authentication and secure communications; no scheme named.",CU-0177
+coinbase-custody,Coinbase Custody / Prime,2026-12-28,planned,,,"PQ-CoreKMS, a post-quantum version of its {{mpc}} key system, is due within a year of 23 Jul 2026.",CU-0006,none,,,"Vaults to support the signature schemes chains adopt, once they migrate; no scheme, chain or date.",CU-0114,none,,,"Coinbase says it is speeding up post-quantum work on secure Internet connections; no scheme, connection or date.",CU-0114
+copper,Copper,2026-12-15,none,,,,,none,,,,,none,,,,
+taurus,Taurus,2026-12-15,testing,,,Taurus says its Arc pilot's {{slh-dsa}} key is in Thales HSMs (unshown); SLH-DSA is not on the Luna FIPS certificate.,CU-0149 CU-0151 CU-0150 CU-0013 CU-0009,testing,,,Mainnet pilot with Swissquote (Dec 2026): one Arc smart account's transfers checked with {{slh-dsa|SLH-DSA-SHA2-128s}}; relay and upgrade key classical.,CU-0149 CU-0150 CU-0151,none,,,Its policy defines {{ml-kem}} and hybrid modes; its pages do not say its own connections use them.,CU-0009
+ledger-enterprise,Ledger Enterprise,2026-12-15,planned,,,"Ledger group plan: signed updates and Genuine Check to migrate, no algorithm named; {{ml-kem}} and {{ml-dsa}} experimental in its SDK.",CU-0010,none,,,,,planned,,,Ledger group plan: a hybrid post-quantum Secure Channel between its products and its {{hsm|HSMs}} in 2027.,CU-0010
+crypto-finance,Crypto Finance,2026-12-15,none,,,"A 7 Jul 2026 roadmap of six governance priorities; no algorithm, product change or date.",CU-0042,none,,,,,none,,,,
+bitpanda-enterprise,Bitpanda Enterprise Custody,2026-12-15,none,,,,,none,,,,,none,,,,
+fireblocks-trust,Fireblocks Trust Company,2026-12-15,planned,,,"Fireblocks' platform roadmap: post-quantum MPC through 2027, per chain; neither post names Fireblocks Trust Company.",CU-0002 CU-0038,planned,,,"Platform plan: wallet signing to post-quantum through 2027, per chain; one NEAR demonstration account on {{ml-dsa|ML-DSA-65}}.",CU-0038 CU-0001 CU-0149,planned,,,"Platform plan: internal systems, communications and client software by end-2027; no algorithm named.",CU-0038
+ripple-custody,Ripple Custody,2026-12-15,none,,,"ECDSA and EdDSA keys only; Ripple names no post-quantum algorithm in use, though it offers Securosys HSMs.",CU-0071 CU-0070,research,,,,ST-0007,none,,,,
+fidelity-digital-assets,Fidelity Digital Assets,2026-12-15,none,,,,CU-0073,none,,,,,none,,,,
+sygnum,Sygnum Bank,2026-12-15,none,,,,CU-0075,none,,,,,none,,,,
+bny,BNY,2026-12-15,none,,,,,none,,,,,none,,,,
+amina,AMINA Bank,2026-12-15,none,,,,,none,,,,,none,,,,
+zodia-custody,Zodia Custody,2026-12-15,none,,,,,none,,,,,none,,,,
+komainu,Komainu,2026-12-15,none,,,,,none,,,,,none,,,,
+hex-trust,Hex Trust,2026-12-15,none,,,Keys in FIPS 140-3 Level 3 Securosys {{hsm|HSMs}}; no post-quantum cryptography described.,CU-0100 CU-0101,none,,,,CU-0100,none,,,,
+cobo,Cobo,2026-12-15,none,,,"95% of assets in cold wallets, keys in FIPS 140-2 {{hsm|HSMs}}; no post-quantum cryptography described.",CU-0102,none,,,,CU-0102,none,,,,
+ceffu,Ceffu,2026-12-15,none,,,{{mpc}} key shares on air-gapped FIPS 140-3 devices; no post-quantum cryptography described.,CU-0103 CU-0104,none,,,,CU-0103,none,,,,
+liminal,Liminal Custody,2026-12-15,none,,,"5 Oct 2026: its recovery kit is called ""PQC-ready today"", but no algorithm or mechanism is named.",CU-0106,none,,,Waits for blockchains to adopt quantum-safe signatures and tracks proposals such as BIP 360; no post-quantum chain support.,CU-0106,none,,,,

@@ -1,0 +1,743 @@
+{
+  "id": "oracles",
+  "title": "Oracles",
+  "nav_line": "Oracle networks, and what authorises the data chains accept from them.",
+  "intro": [
+    "{{oracle|Oracles}} bring facts from off the chain onto it. Most of those graded here are signer networks: prices and messages are accepted because a quorum of operators signed them, today with elliptic-curve ({{ecdsa}}, {{eddsa|Ed25519}}, {{schnorr|Schnorr}}) or pairing-based ({{bls|BLS}}) signatures, all in the scope of the NSA advisory of 2 December 2026 [[OR-0014]].",
+    "Two rows are shaped differently, and each says so. UMA signs nothing: an answer stands because it is bonded, and a disputed one is settled by a token-holder vote, so the keys at risk are the participants' own Ethereum accounts. Flare's FTSO is enshrined in its own chain rather than sold as a service, so its row grades the data providers' signing keys and the Blockchains page grades the chain's accounts and validators.",
+    "An attacker able to forge a quorum could push false prices (liquidations, mispriced collateral) or mint bridged tokens, a risk independent of whether the host chain itself is post-quantum safe.",
+    "Even when an oracle migrates, the verifying contract on each destination chain must accept the new signatures, so timelines depend on each chain's gas costs and {{precompile|precompiles}}.",
+    "Several {{bridge|bridges}} and apps also verify {{bn254}}-based proofs, which, the Ethereum Foundation now says, \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-0013]].",
+    "Cross-chain messaging layers are not graded here. Both LayerZero and Wormhole do serve attested on-chain data to contracts, and Wormhole's Queries product names \"prices, rates, and liquidity\" among what it returns [[OR-0030]] [[OR-0031]]. Neither sources a fact from off the chain, though: each relays state that is already on another chain. Both are attested by the quorums already graded on Bridges, so their keys and their migration are read there rather than here."
+  ],
+  "as_of": "2026-12-23",
+  "layers": [
+    "status"
+  ],
+  "entries": [
+    {
+      "id": "chainlink",
+      "name": "Chainlink",
+      "url": "https://chain.link",
+      "channels": {
+        "x": "@chainlink",
+        "blog": "https://chain.link/blog"
+      },
+      "kind": "Decentralized oracle networks (DONs): node and DON signatures",
+      "layers": {
+        "status": {
+          "level": "planned",
+          "text": "7 Dec 2026: implementation under way and a top priority since Q4 2026; {{hybrid-signature|hybrid}} classical + post-quantum cryptography, building on {{nist}} standards, planned for the platform, rollout set for 2027. No algorithm named [[OR-0001]].",
+          "short": "7 Dec 2026: implementation of {{hybrid-signature|hybrid}} classical + post-quantum cryptography under way; rollout set for 2027; no algorithm named.",
+          "refs": [
+            "OR-0001"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "Today: OCR aggregator reports are verified with ecrecover, so ECDSA over secp256k1 (Chainlink's libocr contracts, read 2026-12-22). Target: hybrid classical + post-quantum, built on NIST standards and blockchain-ecosystem standards; no algorithm or parameter set named by Chainlink.",
+      "milestone": {
+        "text": "2027: rollout; exact timelines subject to change [[OR-0001]]",
+        "date": "2027",
+        "refs": [
+          "OR-0001"
+        ]
+      },
+      "details": [
+        {
+          "text": "7–8 Dec 2026: Chainlink published \"Chainlink's Post-Quantum Security: Keeping DeFi Safe in the Age of AI and Quantum Threats\" and said on X that it is implementing post-quantum cryptography across its platform [[OR-0001]] [[OR-0002]].",
+          "refs": [
+            "OR-0001",
+            "OR-0002"
+          ]
+        },
+        {
+          "text": "Approach: hybrid cryptography, combining established classical algorithms with post-quantum schemes, secure as long as either holds; implementations build on NIST standards and blockchain-ecosystem standards; crypto-agile design so components can be replaced without redesigning the protocol; new Chainlink Runtime Environment (CRE) capabilities to manage post-quantum risk [[OR-0001]].",
+          "refs": [
+            "OR-0001"
+          ]
+        },
+        {
+          "text": "The work became a top priority in Q4 2026, with researchers including Ari Juels, Dan Boneh, Christian Cachin, Lorenz Breidenbach and Gregory Neven [[OR-0001]]. Media reports (8 Dec 2026) named {{ml-kem}} and {{ml-dsa}}; Chainlink's post names them only in a researcher's biography, not as its choice [[OR-0003]] [[OR-0004]].",
+          "refs": [
+            "OR-0001",
+            "OR-0003",
+            "OR-0004"
+          ]
+        },
+        {
+          "text": "Signatures today, from Chainlink's own OCR contract library: the OCR1 aggregator behind the classic Data Feeds recovers each report signature with ecrecover [[OR-0023]], and so does the OCR2 aggregator, under a section its code heads \"ECDSA signatures\" [[OR-0024]]. Both are {{ecdsa|ECDSA}} over secp256k1.",
+          "refs": [
+            "OR-0023",
+            "OR-0024"
+          ]
+        },
+        {
+          "text": "The same library's OCR3 directory ships two attestation verifiers: an ECDSA one, and one Chainlink titles \"Internal library for attestation verification using BLS aggregate signatures over {{bn254|BN254}}\" [[OR-0025]]. At that commit the only contracts using either sit in the library's own `dev` folder, named as demos (read 2026-12-22), so BN254 is not among the signatures this row reports as in use today.",
+          "refs": [
+            "OR-0025"
+          ]
+        },
+        {
+          "text": "Chainlink is named a member of the Solana Foundation's Post-Quantum Working Group, announced 9 Dec 2026, as is Pyth [[CH-0136]] [[CH-0137]]. Membership is not a published plan, so it does not move this row's level.",
+          "refs": [
+            "CH-0136",
+            "CH-0137"
+          ]
+        },
+        {
+          "text": "Not yet published: the exact algorithms, and which products (data feeds, CCIP, DONs) get them first.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "chronicle",
+      "name": "Chronicle",
+      "url": "https://chroniclelabs.org",
+      "channels": {
+        "x": "@ChronicleLabs"
+      },
+      "kind": "Scribe: aggregated Schnorr signatures; optimistic verification in ScribeOptimistic",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No published post-quantum plan found (searched 2026-12-22)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "schnorr-secp256k1"
+      ],
+      "params": "Scribe's own Schnorr variant over secp256k1 (Keccak-256 challenge, Ethereum-address commitment; not BIP-340). Signatures are checked on-chain only if challenged in ScribeOptimistic.",
+      "milestone": {
+        "text": "None published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "{{oracle}} network originating in MakerDAO/Sky; its Scribe contracts use aggregated {{schnorr|Schnorr}} signatures in a custom variant over secp256k1, not [[std:bip-340]] [[OR-0016]]; the ScribeOptimistic version verifies them on-chain only if a poke is challenged [[OR-0017]]. An elliptic-curve scheme in scope of the NSA advisory [[OR-0014]].",
+          "refs": [
+            "OR-0016",
+            "OR-0017",
+            "OR-0014"
+          ]
+        },
+        {
+          "text": "Scribe aggregates signers' public keys by summing them, which is open to rogue-key attacks; the specification requires a proof of possession, which can be an {{ecdsa}} signature, so a post-quantum Scribe would have to replace that step too [[OR-0016]].",
+          "refs": [
+            "OR-0016"
+          ]
+        },
+        {
+          "text": "No post-quantum statement or roadmap found as of 22 Dec 2026, searched across Chronicle's own site, documentation and GitHub. A third-party review (Dec 2026) also found no post-quantum scheme in Chronicle's primary documentation [[OR-0009]].",
+          "refs": [
+            "OR-0009"
+          ]
+        },
+        {
+          "text": "Aggregated Schnorr has no drop-in post-quantum equivalent: a post-quantum version needs either many individual post-quantum signatures (large, costly on-chain) or a proof-based aggregation.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "redstone",
+      "name": "RedStone",
+      "url": "https://www.redstone.finance",
+      "channels": {
+        "x": "@redstone_defi"
+      },
+      "kind": "Signed data packages; signer list and threshold set per consumer contract",
+      "layers": {
+        "status": {
+          "level": "testing",
+          "where": "testnet",
+          "text": "15 Dec 2026: NAV feeds for funds tokenized by Securitize are signed with {{ml-dsa}} in place of the elliptic-curve signature, and verified on-chain on the Ethereum Sepolia testnet [[OR-0022]]. RedStone says mainnet follows \"once Ethereum adds native ML-DSA verification\", through a network upgrade \"that is still being drafted\" [[OR-0022]].",
+          "short": "{{ml-dsa}}-signed NAV feeds run on the Ethereum Sepolia testnet; mainnet waits on native Ethereum verification.",
+          "refs": [
+            "OR-0022"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "Node signatures ECDSA (secp256k1), checked with ecrecover in consumer contracts. Post-quantum feeds: ML-DSA, with no parameter set named by RedStone; FIPS 204 is cited, ML-DSA-44, -65 and -87 are not.",
+      "milestone": {
+        "text": "Mainnet once Ethereum verifies these signatures natively; no date given [[OR-0022]]",
+        "refs": [
+          "OR-0022"
+        ]
+      },
+      "details": [
+        {
+          "text": "Data packages are signed by RedStone nodes with {{ecdsa}} (secp256k1): `SignatureLib.recoverSignerAddress` calls ecrecover, accepts only a `v` of 27 or 28, and rejects an `s` above half the secp256k1 curve order [[OR-0026]].",
+          "refs": [
+            "OR-0026"
+          ]
+        },
+        {
+          "text": "`RedstoneConsumerBase` declares `getAuthorisedSignerIndex` and `getUniqueSignersThreshold` virtual, so each integrating contract supplies its own signer list and threshold [[OR-0027]]. A post-quantum migration therefore falls on every integrating protocol's verifier, not on RedStone alone.",
+          "refs": [
+            "OR-0027"
+          ]
+        },
+        {
+          "text": "The post-quantum feeds are a parallel deployment, not a {{hybrid-signature|hybrid}} signature: a consumer contract built for them \"verifies the ML-DSA signature and rejects anything signed the old way\", while \"the post-quantum feeds run alongside RedStone's existing feeds, which keep operating as before\" [[OR-0022]].",
+          "refs": [
+            "OR-0022"
+          ]
+        },
+        {
+          "text": "RedStone bounds its own claim: \"Ethereum transactions and the fund tokens themselves still rely on classical cryptography\" [[OR-0022]]. It also says it \"based the signature format on draft Ethereum proposals for post-quantum signatures\", and reports that checking one of the new signatures on Ethereum \"currently costs about 30 times as much as a normal update\" [[OR-0022]].",
+          "refs": [
+            "OR-0022"
+          ]
+        },
+        {
+          "text": "The feeds carry the NAV of funds tokenized by Securitize, a list RedStone introduces with \"including\" rather than as a complete one; an upgrade to the Trusted Single Source Oracle (TSSO) is planned to incorporate them, with no date [[OR-0022]]. RedStone also calls this the \"first post-quantum-signed oracle data\" to Ethereum, which is its own claim and is not verified here [[OR-0022]].",
+          "refs": [
+            "OR-0022"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "pyth",
+      "name": "Pyth",
+      "url": "https://www.pyth.network",
+      "channels": {
+        "x": "@PythNetwork"
+      },
+      "kind": "Five independent routers, 3-of-5 quorum",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No published post-quantum plan found (searched 2026-12-22)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519"
+      ],
+      "params": "Pyth Core (since 26 Aug 2026): five routers sign the price Merkle root with ECDSA (secp256k1), 3-of-5 quorum. Pyth Pro: routers sign EVM updates with ECDSA (secp256k1) and Solana, Aptos and Cardano updates with Ed25519. Publishers: Ed25519.",
+      "milestone": {
+        "text": "None published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Since the Pyth Core upgrade (26 Aug 2026), prices are signed by five independent routers using the same {{ecdsa}} scheme as Wormhole guardians, with a 3-of-5 quorum (previously 13 of 19 Wormhole guardians). Publishers can authenticate with {{eddsa|Ed25519}} [[OR-0012]]. Pyth Pro updates are signed by trusted router keys whose envelope depends on the chain: ECDSA over secp256k1 for EVM, Ed25519 for Solana, Aptos and Cardano [[OR-0015]].",
+          "refs": [
+            "OR-0012"
+          ]
+        },
+        {
+          "text": "No post-quantum statement found as of 22 Dec 2026, searched across Pyth's own site, documentation and GitHub.",
+          "refs": []
+        },
+        {
+          "text": "Pyth is named a member of the Solana Foundation's Post-Quantum Working Group, announced 9 Dec 2026, as is Chainlink [[CH-0136]] [[CH-0137]]. Membership is not a published plan, so it does not move this row's level.",
+          "refs": [
+            "CH-0136",
+            "CH-0137"
+          ]
+        },
+        {
+          "text": "A small, centralised signer set could in principle switch scheme quickly, but each destination-chain verifier contract would need an upgrade.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "api3",
+      "name": "API3",
+      "url": "https://api3.org",
+      "kind": "First-party Airnode oracles: the data provider signs its own data, one signer per beacon",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No published post-quantum plan found (searched 2026-12-22)",
+          "refs": [
+            "OR-0029"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "Airnode signatures ECDSA (secp256k1) over the Ethereum signed-message prefix; one signer per beacon, the Airnode the caller names.",
+      "milestone": {
+        "text": "None published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A beacon update carries data signed by the data provider's own Airnode: the contract hashes the template id, the timestamp and the data, applies the Ethereum signed-message prefix with `toEthSignedMessageHash`, and requires the recovered signer to equal the named Airnode, so the scheme is {{ecdsa}} over secp256k1 [[OR-0029]].",
+          "refs": [
+            "OR-0029"
+          ]
+        },
+        {
+          "text": "Because the signer is the data provider rather than a node operator, a post-quantum migration falls on many independent providers instead of one operator set. That is a different shape of problem from an oracle whose own nodes sign.",
+          "refs": []
+        },
+        {
+          "text": "No post-quantum statement or roadmap found as of 22 Dec 2026, searched across API3's own site, documentation and GitHub.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "dia",
+      "name": "DIA",
+      "url": "https://www.diadata.org",
+      "channels": {
+        "x": "@DIAdata_org",
+        "blog": "https://www.diadata.org/blog/"
+      },
+      "kind": "Feeders write prices to DIA's own rollup; an Attestor signs each price for delivery",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No published post-quantum plan found (searched 2026-12-23)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "Prices: ECDSA over secp256k1, the scheme DIA's Cardano contract checks and the scheme its shared signing library implements. Cross-chain delivery: a custom Hyperlane instance, whose security module DIA does not name.",
+      "milestone": {
+        "text": "None published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "DIA's Attestor reads each price, signs it and submits it to the OracleIntentRegistry that destination oracles read [[OR-0032]]. Its Cardano contract accepts a price only if an authorized key signed it, checked with Aiken's secp256k1 {{ecdsa|ECDSA}} verifier [[OR-0033]].",
+          "refs": [
+            "OR-0032",
+            "OR-0033"
+          ]
+        },
+        {
+          "text": "DIA's own security notes put signer-key compromise out of scope: theft or misuse of any authorized key \"allows an attacker to sign arbitrary intents that the protocol will accept until the key is rotated\" [[OR-0034]]. That note covers the Cardano deployment.",
+          "refs": [
+            "OR-0034"
+          ]
+        },
+        {
+          "text": "DIA services sign through a shared library that holds the ECDSA key in memory or in a PKCS#11 {{hsm|HSM}} [[OR-0035]], so a post-quantum move would also wait on an HSM that supports the new scheme.",
+          "refs": [
+            "OR-0035"
+          ]
+        },
+        {
+          "text": "Cross-chain delivery runs on a custom instance of Hyperlane, checked by an Interchain Security Module that DIA's documentation does not identify [[OR-0036]]. Hyperlane's own standard multisig module recovers validator signatures with {{ecdsa|ECDSA}} [[BR-0162]], so that layer is a second set of classical keys to migrate.",
+          "refs": [
+            "OR-0036",
+            "BR-0162"
+          ]
+        },
+        {
+          "text": "DIA Random republishes the drand network's randomness together with drand's own threshold signatures [[OR-0037]].",
+          "refs": [
+            "OR-0037"
+          ]
+        },
+        {
+          "text": "Not established here: how many keys authorise a DIA price on EVM chains. The Cardano contract above is the signer check this row could read in public source (searched 2026-12-23).",
+          "refs": []
+        },
+        {
+          "text": "No post-quantum statement found as of 23 Dec 2026, searched across DIA's documentation, its blog, the 5,281 pages of its own sitemap and its GitHub organisation.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "uma",
+      "name": "UMA",
+      "url": "https://uma.xyz",
+      "channels": {
+        "x": "@UMAprotocol"
+      },
+      "kind": "Optimistic oracle: bonded answers, disputes settled by token-holder votes",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No published post-quantum plan found (searched 2026-12-23)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "No signed data feed. Answers, disputes and votes are ordinary Ethereum transactions, so the keys at risk are the participants' own account keys: ECDSA over secp256k1, graded under Ethereum on the Blockchains page.",
+      "milestone": {
+        "text": "None published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "UMA checks no signature on its data. A proposer posts an answer with a bond, anyone may dispute it during a challenge period, and disputes go to a token-holder vote [[OR-0038]]. Votes are committed as a hash and then revealed, by the voter's own account or by the delegate it named [[OR-0039]], so what stands behind a vote is an ordinary Ethereum account key: {{ecdsa|ECDSA}} over secp256k1.",
+          "refs": [
+            "OR-0038",
+            "OR-0039"
+          ]
+        },
+        {
+          "text": "So this row grades no oracle signature of UMA's own: what a forger would need is the account keys of enough voters during a dispute, or of a proposer. Those keys are Ethereum accounts, read under Ethereum on the Blockchains page.",
+          "refs": []
+        },
+        {
+          "text": "8 Oct 2026: a forum member posting as pemulis posted a \"rough first draft\" on UMA's governance forum for \"bunker mode\" voting: hold tokens in smart contract wallets and vote through a delegate contract whose `owner` and `nextOwner` are fresh addresses, so that a public key is exposed only once [[OR-0041]]. It hides keys rather than adding a post-quantum signature, names no scheme and no date, is not a UMA improvement proposal, and had no reply on 23 Dec 2026, so it does not move this row's level.",
+          "refs": [
+            "OR-0041"
+          ]
+        },
+        {
+          "text": "An emergency path skips the vote: a bonded proposal that only the named executor account can execute, and only after a waiting time [[OR-0040]].",
+          "refs": [
+            "OR-0040"
+          ]
+        },
+        {
+          "text": "No post-quantum statement by UMA found as of 23 Dec 2026, searched across UMA's documentation, its website, its governance forum, its improvement proposals and its GitHub organisation.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "tellor",
+      "name": "Tellor",
+      "url": "https://tellor.io",
+      "channels": {
+        "x": "@WeAreTellor",
+        "blog": "https://tellor.io/blog/"
+      },
+      "kind": "Own proof-of-stake chain: validators sign reported data, checked by a bridge contract on each destination chain",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No published post-quantum plan found (searched 2026-12-23)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519"
+      ],
+      "params": "Oracle data and validator-set updates: ECDSA over secp256k1, two thirds of validator power. Block consensus: Ed25519.",
+      "milestone": {
+        "text": "None published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Tellor's validators sign oracle attestations and validator-set checkpoints with secp256k1, which its own signer interface states in those words [[OR-0044]]. A bridge contract on each destination chain recovers those signatures until the signers' power reaches the threshold [[OR-0042]], which the chain sets at two thirds of total validator power [[OR-0043]].",
+          "refs": [
+            "OR-0044",
+            "OR-0042",
+            "OR-0043"
+          ]
+        },
+        {
+          "text": "Block consensus uses {{eddsa|Ed25519}} keys. On 23 Dec 2026 the network had 18 validators, all with Ed25519 consensus keys, and the four largest held 67.6% of the voting power [[OR-0045]].",
+          "refs": [
+            "OR-0045"
+          ]
+        },
+        {
+          "text": "If the validator set a bridge contract knows about goes stale, a guardian address can replace it outright [[OR-0046]], so that address is a classical key of its own.",
+          "refs": [
+            "OR-0046"
+          ]
+        },
+        {
+          "text": "Two migrations would be needed, not one: the chain's own signing keys, and the verifier contract on every destination chain.",
+          "refs": []
+        },
+        {
+          "text": "No post-quantum statement found as of 23 Dec 2026, searched across Tellor's documentation, its blog (all 191 pages of its sitemap) and its GitHub organisation.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "seda",
+      "name": "SEDA",
+      "url": "https://www.seda.xyz",
+      "channels": {
+        "x": "@sedaprotocol",
+        "blog": "https://www.seda.xyz/blog"
+      },
+      "kind": "Programmable oracle with two services: SEDA Fast (one signer) and SEDA Core (the validators of its own chain)",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No published post-quantum plan found (searched 2026-12-23)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519"
+      ],
+      "params": "SEDA Fast: ECDSA over secp256k1, one signer. SEDA Core: ECDSA over secp256k1, 66.67% of voting power. Block consensus: Ed25519.",
+      "milestone": {
+        "text": "None published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "SEDA Fast, the low-latency service, is authorised by one key: its verifier contract accepts a result whose signature recovers to a single stored signer address [[OR-0047]].",
+          "refs": [
+            "OR-0047"
+          ]
+        },
+        {
+          "text": "SEDA Core results come from SEDA's own chain. Validators register a separate \"SEDA key\" to sign batches, which SEDA's documentation says \"currently consist of a single secp256k1 key\" [[OR-0049]], and the prover contract on the destination chain recovers those signatures until 66.67% of voting power is reached [[OR-0048]].",
+          "refs": [
+            "OR-0049",
+            "OR-0048"
+          ]
+        },
+        {
+          "text": "Block consensus uses {{eddsa|Ed25519}} keys. On 23 Dec 2026 the chain had 37 validators, all with Ed25519 consensus keys, and the six largest held 70.1% of the voting power [[OR-0050]].",
+          "refs": [
+            "OR-0050"
+          ]
+        },
+        {
+          "text": "The chain numbers its signing schemes and can switch one on at a given block height, and its documentation already warns validators they may be asked to register a key \"when we roll out a new proving scheme\" [[OR-0049]]. That is room for a new scheme, not a plan to adopt one: secp256k1 is the only scheme defined.",
+          "refs": [
+            "OR-0049"
+          ]
+        },
+        {
+          "text": "No post-quantum statement found as of 23 Dec 2026, searched across SEDA's documentation, its website, its blog and its GitHub organisation.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "stork",
+      "name": "Stork",
+      "url": "https://www.stork.network",
+      "channels": {
+        "x": "@StorkOracle",
+        "blog": "https://www.stork.network/blog"
+      },
+      "kind": "Pull oracle: publishers sign prices, a Stork aggregator signs the combined result",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No published post-quantum plan found (searched 2026-12-23)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "params": "Publishers and aggregators: ECDSA over secp256k1. Stork's documentation names EIP-712; the EVM contract checks the signature over the Ethereum signed-message prefix instead.",
+      "milestone": {
+        "text": "None published",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Publishers sign their own data and a Stork aggregator signs the combined price, both with secp256k1 keys and {{ecdsa|ECDSA}}, which Stork's documentation states in those words [[OR-0051]]. On-chain, only the aggregator's signature is checked: the contract accepts an update signed by any listed Stork signing address, and never looks at the publishers' signatures [[OR-0052]].",
+          "refs": [
+            "OR-0051",
+            "OR-0052"
+          ]
+        },
+        {
+          "text": "On Base, that list held exactly one address on 23 Dec 2026, and the contract's legacy fallback key was the same address [[OR-0054]], so one key authorises every Stork price on that chain.",
+          "refs": [
+            "OR-0054"
+          ]
+        },
+        {
+          "text": "Stork's documentation says its signatures use \"an implementation of the [[std:eip-712]] signing spec\" [[OR-0051]]. Its EVM verifier does not: it hashes the update's fields and applies the Ethereum signed-message prefix, with no [[std:eip-712]] domain separator [[OR-0053]]. Either way the scheme is ECDSA over secp256k1, so the post-quantum exposure is the same.",
+          "refs": [
+            "OR-0051",
+            "OR-0053"
+          ]
+        },
+        {
+          "text": "No post-quantum statement by Stork found as of 23 Dec 2026, searched across Stork's documentation, its website, its blog, all 43 pages of its sitemap and its GitHub organisation. Third-party posts that describe a \"quantum-resistant roadmap\" for Stork are not Stork's own.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "flare-ftso",
+      "name": "Flare FTSO",
+      "url": "https://dev.flare.network/ftso/overview",
+      "channels": {
+        "x": "@FlareNetworks",
+        "blog": "https://flare.network/news"
+      },
+      "kind": "Oracle enshrined in the Flare chain: about 100 data providers, weighted by stake",
+      "layers": {
+        "status": {
+          "level": "planned",
+          "text": "14 Dec 2026: Flare plans to move its data providers' signatures to post-quantum schemes by Q2 2027, with a transition period in which both {{ecdsa|ECDSA}} and the new signatures are accepted; the first verification {{precompile|precompiles}} are to be for {{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}}, and Flare says it will ship its own if no standard ones are ready in time [[CH-0850]].",
+          "short": "Data provider signatures to move to {{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}} precompiles by Q2 2027, both schemes accepted for a time.",
+          "refs": [
+            "CH-0850"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "bn254"
+      ],
+      "params": "Today: ECDSA over secp256k1 for data providers, and a provider-selection proof on BN254 for the fast feeds. Target: ML-DSA and SLH-DSA verification precompiles; no parameter set named.",
+      "milestone": {
+        "text": "By Q2 2027: post-quantum signatures in Flare's core protocols, the FTSO named among them [[CH-0850]]",
+        "date": "2027-06",
+        "refs": [
+          "CH-0850"
+        ]
+      },
+      "details": [
+        {
+          "text": "The FTSO is built into Flare rather than run beside it: its block-latency feeds update with each block, about every 1.1 seconds, and are anchored to Scaling feeds agreed every 90 seconds [[OR-0055]]. A Scaling result is confirmed when signatures pass a threshold of more than 50% of the voting weight, and Flare states that \"signature verification is done through standard ECDSA signatures\" [[OR-0056]].",
+          "refs": [
+            "OR-0055",
+            "OR-0056"
+          ]
+        },
+        {
+          "text": "14 Dec 2026: Flare's plan covers the Flare Systems Protocol, naming the FTSO among the data protocols it supports, and moves data provider and Flare Confidential Compute node signatures to post-quantum schemes by Q2 2027. Results relayed to other chains are to follow each destination chain's own post-quantum standards [[CH-0850]].",
+          "refs": [
+            "CH-0850"
+          ]
+        },
+        {
+          "text": "The fast feeds carry a second classical dependency the plan does not mention: an update needs the provider's {{ecdsa|ECDSA}} signature and a selection proof [[OR-0057]], and that proof is verified with curve arithmetic on {{bn254|BN254}} [[OR-0058]] [[OR-0059]], which the Ethereum Foundation says \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-0013]]. The proof decides which provider may update a feed, not what the price is, and the ECDSA signature is still required, so breaking BN254 alone would not forge a price; what it could weaken is the fairness of the selection. Whether the selection proof is in Flare's migration is not published [[CH-0850]].",
+          "refs": [
+            "OR-0057",
+            "OR-0058",
+            "OR-0059",
+            "OR-0013",
+            "CH-0850"
+          ]
+        },
+        {
+          "text": "This row grades the data providers' signing keys. Flare's row on the Blockchains page grades different keys: its users' account keys and its validators' consensus keys.",
+          "refs": []
+        }
+      ],
+      "as_of": "2026-12-23",
+      "see_also": [
+        {
+          "category": "chains",
+          "id": "flare"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "text": "Eight of the eleven oracles tracked (Chronicle, Pyth, API3, DIA, UMA, Tellor, SEDA and Stork) have no published post-quantum plan (searched 2026-12-22 and 2026-12-23). Every one of them still rests on elliptic curves: Chronicle on aggregated {{schnorr|Schnorr}} [[OR-0016]], Pyth's routers [[OR-0012]], API3's Airnodes [[OR-0029]], DIA's Attestor [[OR-0033]], Tellor's [[OR-0044]] and SEDA's [[OR-0049]] validators and Stork's aggregator [[OR-0052]] on {{ecdsa|ECDSA}}, and UMA on the account keys of whoever proposes or votes [[OR-0039]].",
+      "refs": [
+        "OR-0016",
+        "OR-0012",
+        "OR-0029",
+        "OR-0033",
+        "OR-0044",
+        "OR-0049",
+        "OR-0052",
+        "OR-0039"
+      ]
+    },
+    {
+      "text": "Chainlink has not published which algorithms it will use or which products (data feeds, CCIP, DONs) migrate first [[OR-0001]].",
+      "refs": [
+        "OR-0001"
+      ]
+    },
+    {
+      "text": "Every destination-chain verifier contract must accept the new signatures (Pyth Pro alone publishes verifier contracts for EVM chains, Aptos, Cardano, IOTA and Sui [[OR-0015]]), so an oracle's migration also waits on each chain's gas costs and {{precompile|precompiles}}; BNB Chain's post-quantum verification precompiles, for example, are still a draft [[CH-0066]]. RedStone states this blocker about itself: its mainnet launch waits on Ethereum adding native {{ml-dsa|ML-DSA}} verification \"through a network upgrade that is still being drafted\", and checking one of its post-quantum signatures today \"currently costs about 30 times as much as a normal update\" [[OR-0022]].",
+      "refs": [
+        "OR-0015",
+        "CH-0066",
+        "OR-0022"
+      ]
+    },
+    {
+      "text": "Aggregated {{schnorr|Schnorr}} (Chronicle's Scribe) has no drop-in post-quantum equivalent [[OR-0008]].",
+      "refs": [
+        "OR-0008"
+      ]
+    },
+    {
+      "text": "Components that verify {{bn254}} proofs are exposed: the Ethereum Foundation says BN254 \"should now be treated as insecure, including against classical, non-quantum attackers\" [[OR-0013]].",
+      "refs": [
+        "OR-0013"
+      ]
+    },
+    {
+      "text": "Three of the new rows rest on a single key: DIA's authorized signer on Cardano [[OR-0034]], SEDA Fast's one stored signer [[OR-0047]], and Stork's one signing address on Base [[OR-0054]]. A level says whether a plan exists, not how many keys an attacker would need, and those are not the same risk.",
+      "refs": [
+        "OR-0034",
+        "OR-0047",
+        "OR-0054"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "Check oracle and bridge signer sets separately from the chains: an asset bridged into a chain that becomes post-quantum still depends on the bridge's classical signers [[BR-0016]].",
+      "refs": [
+        "BR-0016"
+      ]
+    },
+    {
+      "text": "Ask each provider which signature scheme every destination-chain verifier will accept, and when; {{hybrid-signature|hybrid}} (classical + post-quantum) is the common transition model [[OR-0001]].",
+      "refs": [
+        "OR-0001"
+      ]
+    },
+    {
+      "text": "Check whether any integrated bridge or zero-knowledge component verifies {{bn254}} proofs [[OR-0013]].",
+      "refs": [
+        "OR-0013"
+      ]
+    }
+  ]
+}

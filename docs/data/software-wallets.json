@@ -1,0 +1,1028 @@
+{
+  "id": "software-wallets",
+  "title": "Software wallets",
+  "nav_line": "Software wallets, and whether each can create, back up and sign new keys.",
+  "provider": true,
+  "intro": "A chain can accept post-quantum signatures and still leave its users exposed until their wallet can create, back up and sign with the new keys. Wallets also decide how users move funds from exposed keys, and whether an address can be kept through the upgrade. Each wallet therefore has its own post-quantum timeline, separate from the chains it supports [[SW-0006]].",
+  "as_of": "2026-12-22",
+  "layers": [
+    "status"
+  ],
+  "entries": [
+    {
+      "id": "metamask",
+      "name": "MetaMask",
+      "url": "https://metamask.io",
+      "channels": {
+        "x": "@MetaMask"
+      },
+      "kind": "browser extension and mobile wallet (EVM)",
+      "layers": {
+        "status": {
+          "level": "research",
+          "text": "A commitment is published, but no product release. On 11 Dec 2026 MetaMask's chairman and chief executive wrote that \"over the coming months we will publish MetaMask's PQAI security roadmap\", and that \"users should not have to change how they use MetaMask; the necessary upgrades should happen under the covers\" [[SW-0037]]. That is a first-person essay, not a product announcement: no MetaMask date, no shipped feature [[SW-0037]]. The only code is an experimental proof of concept, \"not intended for review or merging\", still an open draft on 15 Dec 2026 [[SW-0001]].",
+          "refs": [
+            "SW-0037",
+            "SW-0001"
+          ],
+          "short": "11 Dec 2026: a published commitment to a roadmap \"over the coming months\"; only an experimental proof of concept."
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "hash-based-other",
+        "slh-dsa"
+      ],
+      "today": [],
+      "uses": [],
+      "milestone": {
+        "text": "No dated milestone published; MetaMask says a roadmap will come \"over the coming months\" [[SW-0037]]",
+        "refs": [
+          "SW-0037"
+        ]
+      },
+      "details": [
+        {
+          "text": "The proof of concept adds post-quantum accounts on [[std:eip-8141]] frame transactions against a local devnet, each account using {{ml-dsa|ML-DSA-44}}, leanSPHINCS or {{slh-dsa|SLH-DSA-SHA2-128s}} as examples, \"not a recommendation\" of an algorithm [[SW-0001]] [[SW-0002]] [[SW-0003]].",
+          "refs": [
+            "SW-0001",
+            "SW-0002",
+            "SW-0003"
+          ]
+        },
+        {
+          "text": "Its upgrade path keeps the address: an [[std:eip-7702]] upgrade to a \"PQ DeleGator\", the post-quantum key derived from the Secret Recovery Phrase [[SW-0001]] [[SW-0003]].",
+          "refs": [
+            "SW-0001",
+            "SW-0003"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17"
+    },
+    {
+      "id": "phantom",
+      "name": "Phantom",
+      "url": "https://phantom.com",
+      "channels": {
+        "x": "@phantom"
+      },
+      "kind": "browser extension and mobile wallet (Solana, EVM, Bitcoin)",
+      "layers": {
+        "status": {
+          "level": "planned",
+          "text": "9 Dec 2026: Phantom published a plan. \"The first step, targeted for March 31, 2027, lets every wallet add post-quantum backup keys to its existing address\", and \"the full network upgrade is targeted for the end of 2027\" [[SW-0038]]. The page names no post-quantum signature scheme. Phantom also says about 90% of requests to its own services already use a post-quantum key exchange, which is transport and not transaction signing [[SW-0038]].",
+          "refs": [
+            "SW-0038"
+          ],
+          "short": "9 Dec 2026: Phantom published a plan with post-quantum backup keys targeted for March 31, 2027; no scheme named."
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "31 Mar 2027, Phantom's own target: a wallet can add post-quantum backup keys to its existing address [[SW-0038]]",
+        "date": "2027-03-31",
+        "refs": [
+          "SW-0038"
+        ]
+      },
+      "details": [
+        {
+          "text": "Chain context: the Solana Foundation said on 3 Dec 2026 that no action is needed today [[SW-0004]], and on 17 Dec 2026 Anza brought the network's first step, securing assets, forward from 31 Mar 2027 to February 2027 [[CH-0916]]. Phantom's own 31 Mar 2027 date has not moved with it [[SW-0038]].",
+          "refs": [
+            "SW-0004",
+            "CH-0916",
+            "SW-0038"
+          ]
+        },
+        {
+          "text": "Phantom says it is \"an initial member of the Solana Post-Quantum Working Group\", and that any upgrade \"will only ever happen inside the app: we will never ask you to type your recovery phrase into a website\" [[SW-0038]].",
+          "refs": [
+            "SW-0038"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "trust-wallet",
+      "name": "Trust Wallet",
+      "url": "https://trustwallet.com",
+      "channels": {
+        "x": "@TrustWallet"
+      },
+      "kind": "mobile and browser extension multi-chain wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan of Trust Wallet's own found. On 14 Dec 2026 its blog published a \"Joint Statement on Post-Quantum Readiness\" whose signatories undertake to \"prepare support for new signature schemes and secure migration pathways as networks become ready\" [[SW-0039]]. Trust Wallet is not among the statement's 21 named signatories, although it hosts it as a company post, and it names no scheme, date or migration path of its own [[SW-0039]]. Its blog and its wallet-core repository were read; its X account was not (searched 2026-12-17)",
+          "refs": [
+            "SW-0039"
+          ],
+          "short": "Hosts a 14 Dec 2026 joint statement it is not a named signatory of; no plan of its own."
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No dated milestone found on Trust Wallet's blog or in its repository (searched 2026-12-17); the joint statement it hosts gives no dates [[SW-0039]]",
+        "refs": [
+          "SW-0039"
+        ]
+      },
+      "details": [
+        {
+          "text": "Only external proposals exist in its open-source wallet-core repository, e.g. a post-quantum suite opened by an outside contributor on 8 Dec 2026, not reviewed [[SW-0005]].",
+          "refs": [
+            "SW-0005"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17"
+    },
+    {
+      "id": "coinbase-wallet",
+      "name": "Coinbase Wallet / Base app",
+      "url": "https://www.base.org",
+      "channels": {
+        "x": "@base",
+        "blog": "https://www.base.org/blog"
+      },
+      "kind": "mobile and smart wallet (Base Account, passkeys)",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published for the wallet itself; Base's roadmap names no wallet (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No post-quantum milestone found for the wallet itself (searched 2026-12-17: the Base blog, its post-quantum roadmap page and the Base documentation)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Chain context: Base targets Q1 2027 for post-quantum signature support and account migration, and tells self-custody users to watch their wallet provider's channels [[SW-0006]].",
+          "refs": [
+            "SW-0006"
+          ]
+        },
+        {
+          "text": "Coinbase's July 2026 post-quantum post covers its custody key management and says a concrete Base plan will follow [[SW-0007]].",
+          "refs": [
+            "SW-0007"
+          ]
+        },
+        {
+          "text": "This wallet is not one of the 21 names in the joint statement on post-quantum readiness of 14 Dec 2026, which some reports have read the other way [[SW-0039]].",
+          "refs": [
+            "SW-0039"
+          ]
+        },
+        {
+          "text": "What the 17 Dec 2026 search covered: the Base blog index and its post-quantum roadmap page, which name only \"wallet providers\" and no wallet product, and the Base documentation [[SW-0006]]. The project's X account was read for 16 and 17 Dec only, so a post between 9 and 15 Dec would not have been seen.",
+          "refs": [
+            "SW-0006"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
+      "see_also": [
+        {
+          "category": "smart-wallets",
+          "id": "coinbase-smart-wallet"
+        }
+      ]
+    },
+    {
+      "id": "rabby",
+      "name": "Rabby",
+      "url": "https://rabby.io",
+      "channels": {
+        "x": "@Rabby_io"
+      },
+      "kind": "browser extension and mobile EVM wallet",
+      "layers": {
+        "status": {
+          "level": "research",
+          "text": "17 Dec 2026: a \"Quantum Migration\" entry appears in Rabby's own repository, in an open draft pull request adding a Secure Terminal page [[SW-0040]]. The diff adds the label, the route and an icon only, and the pull request says \"every other route shows a placeholder card for now\", so nothing is implemented behind it [[SW-0040]]. No plan, scheme or date is published (searched 2026-12-17: the blog, GitHub releases and the project's X account).",
+          "refs": [
+            "SW-0040"
+          ],
+          "short": "17 Dec 2026: a Quantum Migration label, route and icon in an unmerged draft; nothing implemented behind it."
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-17: Rabby's repository, its releases and its X account)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-17"
+    },
+    {
+      "id": "exodus",
+      "name": "Exodus",
+      "url": "https://www.exodus.com",
+      "channels": {
+        "x": "@exodus"
+      },
+      "kind": "desktop, mobile and extension multi-chain wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published by Exodus (searched 2026-12-09)",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-17: the Exodus site, its press-release index and its X account, last posting 20 Nov 2026)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Exodus is not one of the 21 names in the joint statement on post-quantum readiness of 14 Dec 2026, whose signatories undertake to \"prepare support for new signature schemes and secure migration pathways as networks become ready\" [[SW-0039]].",
+          "refs": [
+            "SW-0039"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "pera",
+      "name": "Pera (Algorand)",
+      "url": "https://perawallet.app",
+      "channels": {
+        "x": "@PeraAlgoWallet"
+      },
+      "kind": "mobile and web wallet (Algorand, EVM)",
+      "layers": {
+        "status": {
+          "level": "production",
+          "text": "Quantum Accounts available today: Algorand accounts secured with FALCON-1024; users create one or rekey an existing account while keeping its address [[SW-0008]] [[SW-0009]].",
+          "refs": [
+            "SW-0008",
+            "SW-0009"
+          ]
+        }
+      },
+      "schemes": [
+        "fn-dsa"
+      ],
+      "today": [
+        "fn-dsa"
+      ],
+      "uses": [
+        {
+          "scheme": "fn-dsa",
+          "params": "FALCON-1024",
+          "purpose": "transaction signing",
+          "status": "production",
+          "refs": [
+            "SW-0008",
+            "SW-0009"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "Dec 2026: live (help article updated 4 Dec 2026) [[SW-0009]]",
+        "date": "2026-12",
+        "refs": [
+          "SW-0009"
+        ]
+      },
+      "details": [
+        {
+          "text": "Only the Algorand account is protected: EVM addresses in the same wallet are not quantum-resilient [[SW-0009]].",
+          "refs": [
+            "SW-0009"
+          ]
+        },
+        {
+          "text": "The Algorand Foundation says native Falcon accounts are supported across Algorand SDKs, AlgoKit and Pera Wallet [[SW-0010]].",
+          "refs": [
+            "SW-0010"
+          ]
+        },
+        {
+          "text": "The level rests on open access: Quantum Accounts are in the released wallet, and anyone can create one or rekey an existing account [[SW-0009]]. No Falcon rekey attributable to Pera is cited; the dated count of Falcon-signed transactions on Algorand evidences the chain, not this wallet [[CH-1047]].",
+          "refs": [
+            "SW-0009",
+            "CH-1047"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "zodl",
+      "name": "Zodl (Zcash)",
+      "url": "https://github.com/zodl-inc/zodl-android",
+      "kind": "mobile Zcash wallet, formerly Zashi",
+      "layers": {
+        "status": {
+          "level": "production",
+          "text": "Zodl 3.23.0, published on 18 Dec 2026 and installable by anyone from the store listing, supports NU8's post-quantum transparent addresses, secured by the hash-based Bonsai scheme [[SW-0044]] [[SW-0045]]. Under More → Post Quantum the user chooses which funds to move from each pool [[SW-0044]]. The migration needs NU8 active, which it has been since 17 Dec 2026, and works for the Zodl account only, not Keystone, Ledger or view-only ones [[SW-0045]] [[CH-0914]].",
+          "short": "18 Dec 2026: Zodl 3.23.0 ships NU8 post-quantum transparent addresses; the user picks which funds to move.",
+          "refs": [
+            "SW-0044",
+            "SW-0045",
+            "CH-0914"
+          ]
+        }
+      },
+      "schemes": [
+        "hash-based-other"
+      ],
+      "today": [
+        "hash-based-other"
+      ],
+      "uses": [
+        {
+          "scheme": "hash-based-other",
+          "params": "Bonsai, the hash-based signature scheme of Zcash's post-quantum transparent addresses (ZIP 280)",
+          "purpose": "transaction signing",
+          "status": "production",
+          "refs": [
+            "SW-0045",
+            "CH-0164"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "18 Dec 2026: 3.23.0 released with post-quantum transparent addresses [[SW-0044]] [[SW-0045]]",
+        "date": "2026-12-18",
+        "refs": [
+          "SW-0044",
+          "SW-0045"
+        ]
+      },
+      "details": [
+        {
+          "text": "Post-quantum transparent funds are public, so the move trades shielding for quantum resistance: the store listing says \"PQ transparent funds are public, and Zodl warns before a payment uses them\" [[SW-0044]].",
+          "refs": [
+            "SW-0044"
+          ]
+        },
+        {
+          "text": "Chain context: NU8 activated on Zcash mainnet on 17 Dec 2026, which is the gate this migration waits on [[CH-0914]].",
+          "refs": [
+            "CH-0914"
+          ]
+        },
+        {
+          "text": "The same release adds post-quantum encryption to the wallet's \"Private connection\", which is transport and not transaction signing [[SW-0044]].",
+          "refs": [
+            "SW-0044"
+          ]
+        },
+        {
+          "text": "The wallet was renamed from Zashi: Google Play gives the developer as Zcash Open Development Lab, and neither store listing states the rename [[SW-0044]].",
+          "refs": [
+            "SW-0044"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "meteor",
+      "name": "Meteor Wallet (NEAR)",
+      "url": "https://meteorwallet.app",
+      "kind": "web, browser extension and mobile wallet (NEAR)",
+      "layers": {
+        "status": {
+          "level": "production",
+          "text": "Optional {{ml-dsa|ML-DSA-65}} full-access keys, in the web wallet, the Chrome extension and both mobile apps, which anyone can add, make primary or revoke [[CH-0869]]. NEAR turned ML-DSA-65 on at mainnet on 20 July 2026, and named Meteor the first NEAR wallet to support it on 28 July 2026 [[CH-0869]]. Meteor says an account is \"not fully\" quantum-safe until the old ed25519 key is revoked, because \"any full access key can control the account\" [[CH-0869]].",
+          "short": "ML-DSA-65 full-access keys on NEAR since July 2026; the account stays exposed until the old key is revoked.",
+          "refs": [
+            "CH-0869"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519",
+        "ml-dsa"
+      ],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65 full-access keys, each with its own 24-word phrase",
+          "purpose": "transaction signing",
+          "status": "production",
+          "refs": [
+            "CH-0869"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "28 July 2026: NEAR named Meteor the first NEAR wallet to support ML-DSA-65 keys [[CH-0869]]",
+        "date": "2026-07-28",
+        "refs": [
+          "CH-0869"
+        ]
+      },
+      "details": [
+        {
+          "text": "Each post-quantum key has its own 24-word phrase, and Meteor says the keys \"are public on-chain, so you can check the new key in any NEAR explorer\" [[CH-0869]].",
+          "refs": [
+            "CH-0869"
+          ]
+        },
+        {
+          "text": "Bridging is the limit: Meteor says NEAR Intents, which powers cross-chain bridging, \"does not accept post-quantum signatures yet\", so it cannot be used while the post-quantum key is primary [[CH-0869]].",
+          "refs": [
+            "CH-0869"
+          ]
+        },
+        {
+          "text": "Chain context: NEAR stores an ML-DSA-65 access key on-chain by its hash, so an account's key list shows it as an ml-dsa-65-hash: key; the standard was merged on 21 July 2026 and the command-line and SDK support documented on 7 July 2026 [[SW-0047]] [[SW-0048]].",
+          "refs": [
+            "SW-0047",
+            "SW-0048"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
+      "path": [
+        {
+          "text": "Add a post-quantum key: the account adds an optional {{ml-dsa|ML-DSA-65}} full-access key, in the web wallet, the Chrome extension or either mobile app, using a key it already holds [[CH-0869]].",
+          "layer": "status",
+          "level": "live",
+          "date": "2026-07",
+          "refs": [
+            "CH-0869"
+          ]
+        },
+        {
+          "text": "Make it primary, which is where the limit bites: Meteor says NEAR Intents, which powers cross-chain bridging, \"does not accept post-quantum signatures yet\", so bridging cannot be used while the post-quantum key is primary [[CH-0869]].",
+          "layer": "status",
+          "level": "partly-live",
+          "date": "2026-07",
+          "refs": [
+            "CH-0869"
+          ]
+        },
+        {
+          "text": "Revoke the old {{eddsa|Ed25519}} key. Until that step the account is \"not fully\" quantum-safe, because \"any full access key can control the account\" [[CH-0869]].",
+          "layer": "status",
+          "level": "live",
+          "date": "2026-07",
+          "refs": [
+            "CH-0869"
+          ]
+        }
+      ],
+      "old_keys": {
+        "text": "Stays valid until the holder revokes it: the post-quantum key is added beside the Ed25519 key, not in place of it, and Meteor says an account is \"not fully\" quantum-safe while the old key remains, because \"any full access key can control the account\".",
+        "refs": [
+          "CH-0869"
+        ]
+      }
+    },
+    {
+      "id": "near-mobile",
+      "name": "NEAR Mobile",
+      "url": "https://www.nearmobile.app",
+      "kind": "mobile wallet (NEAR)",
+      "layers": {
+        "status": {
+          "level": "production",
+          "text": "Post-quantum vault accounts, which sign with {{ml-dsa|ML-DSA-65}} on NEAR mainnet, arrived in NEAR Mobile 4.1 on 9 Nov 2026; 4.2 has been the current release since 11 Dec 2026 [[SW-0046]]. An existing account cannot become one: \"existing accounts can't be converted into vaults. To protect funds you already hold, create a vault and move them into it\" [[SW-0046]]. A vault does send, receive, stake and apps that support post-quantum keys, and \"the rest of NEAR Mobile's features stay with your main account for now\" [[SW-0046]].",
+          "short": "Post-quantum ML-DSA-65 vaults since 4.1, 9 Nov 2026; funds have to be moved in, not converted.",
+          "refs": [
+            "SW-0046"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65, in a separate vault account rather than the main account",
+          "purpose": "transaction signing",
+          "status": "production",
+          "refs": [
+            "SW-0046"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "9 Nov 2026: post-quantum vaults shipped in NEAR Mobile 4.1 [[SW-0046]]",
+        "date": "2026-11-09",
+        "refs": [
+          "SW-0046"
+        ]
+      },
+      "details": [
+        {
+          "text": "Chain context: ML-DSA-65 access keys are live on NEAR mainnet as an opt-in and are stored on-chain by their hash [[SW-0047]] [[SW-0048]].",
+          "refs": [
+            "SW-0047",
+            "SW-0048"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "gram-wallet",
+      "name": "Gram Wallet (TON)",
+      "kind": "standalone TON wallet",
+      "layers": {
+        "status": {
+          "level": "live",
+          "text": "TON states that Gram Wallet \"now supports post-quantum key generation and registration\" under TEP-911, which has a wallet derive {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} reserve keys from its existing mnemonic and record their public-key hashes on-chain [[CH-0990]] [[CH-0989]]. The commitment signs nothing: the standard \"does not define such a protocol, guarantee recovery, or prescribe the signature schemes\" a future recovery would use [[CH-0989]]. No page or release of Gram Wallet's own could be reached (searched 2026-12-21), so this row rests on TON's statement about the wallet rather than on the wallet's.",
+          "short": "TON says Gram Wallet registers ML-DSA-44 and SLH-DSA-SHA2-192s backup keys; the commitment signs nothing.",
+          "refs": [
+            "CH-0990",
+            "CH-0989"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519"
+      ],
+      "milestone": {
+        "text": "16 Dec 2026: TON names Gram Wallet as supporting post-quantum backup keys [[CH-0990]]",
+        "date": "2026-12-16",
+        "refs": [
+          "CH-0990"
+        ]
+      },
+      "details": [
+        {
+          "text": "Chain context: TEP-911 has been active on TON since 16 Dec 2026, and a spend is still signed with Ed25519 [[CH-0990]] [[CH-0989]].",
+          "refs": [
+            "CH-0990",
+            "CH-0989"
+          ]
+        },
+        {
+          "text": "Two TON facts bear on any TON wallet: Telegram Wallets \"could be recovered through their association with Telegram accounts, even without prior registration\", and a wallet that has never sent a transaction does not expose its public key at all [[CH-0990]].",
+          "refs": [
+            "CH-0990"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "my-wallet",
+      "name": "My Wallet (TON)",
+      "url": "https://mywallet.io",
+      "kind": "mobile and browser TON wallet",
+      "layers": {
+        "status": {
+          "level": "partly-live",
+          "text": "Version 26.12.2, announced on 15 Dec 2026, registers post-quantum backup keys, which the wallet names {{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}} with FIPS 204 and FIPS 205 linked and no parameter set of its own [[SW-0049]]. One part stays classical: \"transfers are confirmed with the regular signature, and the record matters only in an emergency\" [[SW-0049]]. The feature \"exists only in wallets created from a secret phrase: Ledger wallets, view-only wallets and wallets added by private key do not have it\" [[SW-0049]].",
+          "short": "15 Dec 2026, version 26.12.2: post-quantum backup keys; transfers are still confirmed with the regular signature.",
+          "refs": [
+            "SW-0049"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [
+        "eddsa-ed25519"
+      ],
+      "milestone": {
+        "text": "15 Dec 2026: version 26.12.2 registers post-quantum backup keys [[SW-0049]]",
+        "date": "2026-12-15",
+        "refs": [
+          "SW-0049"
+        ]
+      },
+      "details": [
+        {
+          "text": "The parameter sets come from TON and not from the wallet: TEP-911 names ML-DSA-44 and SLH-DSA-SHA2-192s, while the wallet's own post names neither them nor any TON standard number [[CH-0989]] [[SW-0049]].",
+          "refs": [
+            "CH-0989",
+            "SW-0049"
+          ]
+        },
+        {
+          "text": "Chain context: TEP-911 has been active on TON since 16 Dec 2026, and a spend is still signed with Ed25519 [[CH-0990]].",
+          "refs": [
+            "CH-0990"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "slush",
+      "name": "Slush (Sui)",
+      "url": "https://slush.app",
+      "channels": {
+        "x": "@SlushWallet"
+      },
+      "kind": "browser extension and mobile wallet (Sui)",
+      "layers": {
+        "status": {
+          "level": "live",
+          "text": "Sui's post-quantum page carries a Slush public release dated 18 Dec 2026: \"New Slush wallets get a post-quantum address by default (supported wallet types only)\", and wallets created from a recovery phrase or private key \"can move to a post-quantum address\" [[SW-0050]]. The same page's FAQ still says the public release is planned for January 2027, so the source disagrees with itself [[SW-0050]]. Slush has published nothing of its own since 17 Dec 2026, when it said post-quantum signatures were \"live on Sui, and coming soon to Slush\" [[SW-0041]].",
+          "refs": [
+            "SW-0050",
+            "SW-0041"
+          ],
+          "short": "18 Dec 2026: Sui records a Slush public release; Slush's own last word was \"coming soon\", on 17 Dec."
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ml-dsa"
+      ],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65, the account signature scheme Sui enables on mainnet",
+          "purpose": "transaction signing",
+          "status": "live",
+          "refs": [
+            "SW-0050",
+            "CH-0750"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "18 Dec 2026: Sui records Slush's public release, a post-quantum address by default for new wallets [[SW-0050]]",
+        "date": "2026-12-18",
+        "refs": [
+          "SW-0050"
+        ]
+      },
+      "details": [
+        {
+          "text": "Developer mode came first: Sui describes an alpha in which \"users can upgrade existing addresses or create new post-quantum ones\" [[SW-0050]].",
+          "refs": [
+            "SW-0050"
+          ]
+        },
+        {
+          "text": "Chain context: {{ml-dsa|ML-DSA-65}} accounts are on for Sui mainnet from protocol version 145 [[CH-0750]]; Sui said wallet, SDK and CLI support would arrive alongside [[SW-0012]] [[SW-0011]].",
+          "refs": [
+            "CH-0750",
+            "SW-0012",
+            "SW-0011"
+          ]
+        },
+        {
+          "text": "Sui's docs say the Sui Ledger app does not sign with ML-DSA-65 yet [[SW-0013]].",
+          "refs": [
+            "SW-0013"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "electrum",
+      "name": "Electrum",
+      "url": "https://electrum.org",
+      "channels": {
+        "x": "@ElectrumWallet"
+      },
+      "kind": "desktop and Android Bitcoin wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published by Electrum; a user request for a key-exposure migration guide was redirected to the docs repository [[SW-0014]] (searched 2026-12-09)",
+          "refs": [
+            "SW-0014"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-17: the Electrum 4.9.0 release notes, which contain no mention of quantum, the project's issue tracker and its X account).",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Chain context: Bitcoin's consensus accepts no post-quantum signature, so no Bitcoin wallet can protect coins on its own; Sparrow's maintainer puts it as needing a soft fork, and Bitcoin Core developers made post-quantum signatures their top protocol priority on 3 Dec 2026 [[SW-0015]] [[SW-0017]].",
+          "refs": [
+            "SW-0015",
+            "SW-0017"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "sparrow",
+      "name": "Sparrow",
+      "url": "https://sparrowwallet.com",
+      "channels": {
+        "x": "@SparrowWallet"
+      },
+      "kind": "desktop Bitcoin wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published; the maintainer states that real post-quantum protection requires a Bitcoin soft fork, which a wallet cannot add on its own [[SW-0015]] (searched 2026-12-09)",
+          "short": "No post-quantum plan; the maintainer says real protection needs a Bitcoin soft fork, which a wallet cannot add.",
+          "refs": [
+            "SW-0015"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-17: the project's releases, its issue tracker and its X account, whose most recent post is from 26 Nov 2026).",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "7 Dec 2026: the maintainer declined a change marking coins whose public key is already exposed, wary of quantum messaging on every address [[SW-0016]].",
+          "refs": [
+            "SW-0016"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17"
+    },
+    {
+      "id": "bitcoin-core",
+      "name": "Bitcoin Core wallet",
+      "url": "https://bitcoincore.org",
+      "channels": {
+        "x": "@bitcoincoreorg"
+      },
+      "kind": "full-node wallet",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No wallet post-quantum plan published; Bitcoin Core developers made post-quantum signatures their top priority at protocol level on 3 Dec 2026 [[SW-0017]] (searched 2026-12-09)",
+          "refs": [
+            "SW-0017"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-17: the Bitcoin Core blog, the v32.2rc1 release notes, which contain no mention of quantum, and the project's X account).",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "5 Dec 2026: a contributor opened an unmerged proof of concept adding hash-based \"PQSB-segwit\" locks to the wallet, still requiring an ordinary signature alongside [[SW-0018]].",
+          "refs": [
+            "SW-0018"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17"
+    },
+    {
+      "id": "q-proof",
+      "name": "Q-Proof",
+      "url": "https://github.com/timechainimmortality/q-proof",
+      "kind": "Bitcoin wallet overlay (phone app beside your wallet)",
+      "layers": {
+        "status": {
+          "level": "research",
+          "text": "Released by David Chaum on 13 Dec 2026, not audited: an optional overlay in which the user's Bitcoin wallet signs a line binding a coin to a new {{slh-dsa|SLH-DSA-SHA2-128f}} shadow key [[SW-0036]] [[SW-0024]] [[SW-0033]] [[SW-0026]]. A spend without the shadow signature still confirms on Bitcoin; only wallets that check flag it [[SW-0025]].",
+          "short": "Released 13 Dec 2026, not audited: an optional wallet overlay; a spend without its shadow signature still confirms.",
+          "refs": [
+            "SW-0036",
+            "SW-0024",
+            "SW-0033",
+            "SW-0026",
+            "SW-0025"
+          ]
+        }
+      },
+      "schemes": [
+        "slh-dsa",
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "uses": [
+        {
+          "scheme": "slh-dsa",
+          "params": "SLH-DSA-SHA2-128f (FIPS 205), deterministic, one context string per kind of signed object; older shadow keys ML-DSA-65",
+          "purpose": "other: ownership commitment",
+          "status": "research",
+          "refs": [
+            "SW-0026"
+          ]
+        }
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-17: the project's repository, its releases and its documentation)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "The user's own wallet signs, with its ordinary Sign Message ({{ecdsa}}), one short line holding the SHA-256 and SHA3-256 hashes of a claim that names the coin and the shadow key; the Q-Proof app then signs the claim and that signature with the shadow key, and never gets the Bitcoin private key [[SW-0027]] [[SW-0028]] [[SW-0024]].",
+          "refs": [
+            "SW-0027",
+            "SW-0028",
+            "SW-0024"
+          ]
+        },
+        {
+          "text": "New shadow keys are {{slh-dsa|SLH-DSA-SHA2-128f}}, signing deterministically with a context string; keys made before that choice are {{ml-dsa|ML-DSA-65}} and still verify [[SW-0026]].",
+          "refs": [
+            "SW-0026"
+          ]
+        },
+        {
+          "text": "The receipt's fingerprint is timestamped in Bitcoin with OpenTimestamps; the app marks a coin Protected once that timestamp is six blocks deep [[SW-0031]] [[SW-0024]].",
+          "refs": [
+            "SW-0031",
+            "SW-0024"
+          ]
+        },
+        {
+          "text": "Only single-key outputs can be committed: P2PKH, P2WPKH and P2SH-wrapped P2WPKH (single-key addresses starting 1, 3 or bc1q; a 3 or bc1q address that holds a multisig or other script is refused); P2PK and {{taproot}} outputs are not covered [[SW-0029]] [[SW-0028]] [[SW-0024]].",
+          "refs": [
+            "SW-0029",
+            "SW-0028",
+            "SW-0024"
+          ]
+        },
+        {
+          "text": "Protection is a social convention, not a Bitcoin rule: a coin has standing when its commitment was timestamped before its Bitcoin private key was exposed (in practice, before the Q-Day each receiver settles on), so the commitment must come first. A commitment proves only control of the coin's {{ecdsa}} key when it was timestamped, so anyone holding that key before the receiver's Q-Day cut-off can make one with equal standing [[SW-0025]] [[SW-0024]] [[SW-0028]].",
+          "refs": [
+            "SW-0025",
+            "SW-0024",
+            "SW-0028"
+          ]
+        },
+        {
+          "text": "Anyone checking a receipt learns the coin's public key from the wallet's signature; the project advises keeping that key unpublished until the coin is spent [[SW-0030]] [[SW-0028]] [[SW-0032]].",
+          "refs": [
+            "SW-0030",
+            "SW-0028",
+            "SW-0032"
+          ]
+        },
+        {
+          "text": "No outside firm has audited the code; the example integrated wallet, a modified BlueWallet, sends bitcoin on test networks only until it passes an outside audit [[SW-0033]] [[SW-0032]].",
+          "refs": [
+            "SW-0033",
+            "SW-0032"
+          ]
+        },
+        {
+          "text": "The code is under the MIT licence; David Chaum's separate patent pledge always protects individuals, and protects businesses and nonprofits while they hold no more than 10,000 BTC for others [[SW-0034]] [[SW-0035]].",
+          "refs": [
+            "SW-0034",
+            "SW-0035"
+          ]
+        },
+        {
+          "text": "Installable phone builds are now in the repository, and the project says the app \"runs on Android and iPhone\" and \"starts on signet, Bitcoin's test network\"; an iPhone build has to be signed by the user, as there is no App Store or TestFlight release [[SW-0042]].",
+          "refs": [
+            "SW-0042"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17"
+    },
+    {
+      "id": "zengo",
+      "name": "Zengo",
+      "url": "https://zengo.com",
+      "kind": "mobile wallet with no seed phrase: two-party MPC between the phone and Zengo's server",
+      "layers": {
+        "status": {
+          "level": "none",
+          "text": "No post-quantum plan published: Zengo's posts and pages (site search and its WordPress API, 237 posts), its help center, its research page and the names and descriptions of the ZenGo-X GitHub repositories have no mention of \"quantum\" or \"post-quantum\" (searched 2026-12-11)",
+          "short": "No post-quantum plan published: no mention of \"quantum\" in Zengo's posts, help center, research page or GitHub repository names.",
+          "refs": []
+        }
+      },
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-17: the Zengo blog, whose most recent post is from 8 Dec 2026; the row lists no X account, so none was read).",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Instead of a seed phrase, one secret share is created on the phone and a second on Zengo's servers; each transaction is signed by the two shares together [[SW-0019]].",
+          "refs": [
+            "SW-0019"
+          ]
+        },
+        {
+          "text": "Zengo's March 2024 post presents Gotham City, its MPC cryptographic library, as a two-party {{ecdsa|ECDSA}} client/server application, with Ethereum client integration added to Bitcoin [[SW-0020]]; its README lists secp256k1 as the only supported curve [[SW-0021]]. Zengo publishes no production scheme for the Ed25519 chains it supports, such as Solana; its 2022 Solana threshold-signing library was a proof of concept [[SW-0022]].",
+          "refs": [
+            "SW-0020",
+            "SW-0021",
+            "SW-0022"
+          ]
+        },
+        {
+          "text": "Zengo also sells Zengo Business, a company treasury wallet on the same MPC key shares; no MPC SDK or wallet infrastructure product found (searched 2026-12-11) [[SW-0023]].",
+          "refs": [
+            "SW-0023"
+          ]
+        }
+      ],
+      "as_of": "2026-12-17"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "Seven of the eighteen wallets listed ship a post-quantum feature anyone can use, and five of the seven can sign with a post-quantum key: Pera's Falcon-1024 accounts, Zodl's NU8 transparent addresses, Meteor's keys, NEAR Mobile's vaults and Slush's addresses [[SW-0009]] [[SW-0044]] [[CH-0869]] [[SW-0046]] [[SW-0050]]. Gram Wallet and My Wallet register TEP-911 backup keys that sign nothing today [[CH-0990]] [[CH-0989]].",
+      "refs": [
+        "SW-0009",
+        "SW-0044",
+        "CH-0869",
+        "SW-0046",
+        "SW-0050",
+        "CH-0990",
+        "CH-0989"
+      ]
+    },
+    {
+      "text": "Sui enables {{ml-dsa|ML-DSA-65}} accounts on mainnet and records a Slush public release on 18 Dec 2026, but the Sui Ledger app cannot sign with ML-DSA-65 yet, so a holder who keys from a Ledger device cannot follow [[CH-0761]] [[SW-0050]] [[SW-0013]].",
+      "refs": [
+        "CH-0761",
+        "SW-0050",
+        "SW-0013"
+      ]
+    },
+    {
+      "text": "Base targets Q1 2027 and Solana February 2027 for post-quantum accounts [[SW-0006]] [[CH-0916]]. Phantom has published a dated plan, but no mainstream EVM wallet has: MetaMask's only code is an unmerged proof of concept [[SW-0038]] [[SW-0001]]. Solana's own upgrade page puts the wallet layer first: wallets, SDKs and indexers \"will need to add v2 support before anyone can move funds to an ML-DSA-44 address on mainnet\" [[SW-0043]].",
+      "refs": [
+        "SW-0006",
+        "CH-0916",
+        "SW-0038",
+        "SW-0001",
+        "SW-0043"
+      ]
+    },
+    {
+      "text": "Bitcoin wallets wait for a soft fork: none can offer post-quantum protection on its own [[SW-0015]].",
+      "refs": [
+        "SW-0015"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "Before moving funds to a post-quantum account, check that your wallet can sign with it and back it up.",
+      "refs": []
+    },
+    {
+      "text": "Where a wallet offers a post-quantum account, check what it covers: Pera's protects the Algorand account only, not EVM addresses in the same app [[SW-0009]].",
+      "refs": [
+        "SW-0009"
+      ]
+    },
+    {
+      "text": "Upgrade paths that keep the address (rekeying, [[std:eip-7702]] delegation) avoid moving funds; prefer the wallet's own documented path over third-party tools [[SW-0009]] [[SW-0001]].",
+      "refs": [
+        "SW-0009",
+        "SW-0001"
+      ]
+    },
+    {
+      "text": "Adding a post-quantum key is only half the move: remove the classical one. Meteor says an account is \"not fully\" quantum-safe until the old key is revoked, because \"any full access key can control the account\" [[CH-0869]].",
+      "refs": [
+        "CH-0869"
+      ]
+    },
+    {
+      "text": "Start any migration from inside the wallet app. My Wallet warns about \"quantum upgrade\" sites and names its own official channel, and Phantom says an upgrade \"will only ever happen inside the app: we will never ask you to type your recovery phrase into a website\" [[SW-0049]] [[SW-0038]].",
+      "refs": [
+        "SW-0049",
+        "SW-0038"
+      ]
+    }
+  ]
+}

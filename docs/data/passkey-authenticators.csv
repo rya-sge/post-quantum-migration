@@ -1,0 +1,19 @@
+id,name,as_of,passkey-signing_level,passkey-signing_where,passkey-signing_via,passkey-signing_short,passkey-signing_refs,smart-card-keys_level,smart-card-keys_where,smart-card-keys_via,smart-card-keys_short,smart-card-keys_refs,attestation_level,attestation_where,attestation_via,attestation_short,attestation_refs
+yubico,Yubico (next-generation YubiKey),2026-12-27,testing,,,"Public beta from 3 Nov 2026, for testing, not production: ML-DSA passkey generation and sign-in.",CU-0174,testing,,,Beta PIV credentials with ML-DSA signing and ML-KEM key encapsulation.,CU-0174,planned,,,Post-quantum attestation is on Yubico's roadmap; the beta's new attestation is not stated as post-quantum.,CU-0168 CU-0174
+1password,1Password,2026-12-27,live,,,Creates ML-DSA passkeys from 8.12.44 for sites that ask; not created on iOS or macOS autofill.,PK-0001,na,,,,,none,,,,
+keepassdx,KeePassDX,2026-12-27,live,,,"Version 4.5.4 (10 Sep 2026) adds ML-DSA-44, -65 and -87 passkeys; Android only.",PK-0018 PK-0025,na,,,,,none,,,,
+hypr,HYPR,2026-12-27,testing,,,"A preview: ML-DSA passkeys in the Android app, verified by its own server; not on iOS.",PK-0017,na,,,,,none,,,,PK-0017
+solokeys,SoloKeys Solo 2,2026-12-27,testing,,,"ML-DSA-44 passkeys on the developer model only, built from source; no release since 2022.",PK-0011 PK-0012 PK-0013,testing,,,PIV ML-DSA-44 in the source for both models; no release since 2022.,PK-0011 PK-0012 PK-0013,none,,,,
+swissbit,Swissbit iShield Key,2026-12-27,testing,,,"A partner evaluation platform for post-quantum authentication; no algorithm named, no launch date.",PK-0004 PK-0005,research,,,,PK-0005,none,,,,
+thales,Thales SafeNet (FIDO and PKI authenticators),2026-12-27,planned,,,A CTAP 2.3 lab-testing platform in 2027; Thales waits for CTAP 2.4 for full protection.,PK-0003,planned,,,,PK-0003,none,,,,
+token2,Token2,2026-12-27,planned,,,"ML-DSA login keys planned on new hardware, after FIDO certification rules are final.",PK-0002,none,,,Waiting for the PIV and OpenPGP specifications; classical RSA-3072/4096 and P-384 meanwhile.,PK-0002,not-covered,,,,PK-0002
+nitrokey,"Nitrokey (Nitrokey 3, Nitrokey Passkey)",2026-12-27,planned,,,ML-DSA for FIDO2 is its first planned post-quantum feature; no ETA.,PK-0009 PK-0010,planned,,,Working to update the OpenPGP card specification; investigating PIV extensions.,PK-0010,none,,,,
+bitwarden,Bitwarden,2026-12-27,planned,,,ML-DSA passkey code merged 18 Dec 2026 behind a feature flag; in no release yet.,PK-0019 PK-0020 PK-0021,na,,,,,none,,,,
+onespan,OneSpan (Digipass FIDO2),2026-12-27,planned,,,,PK-0022,none,,,,,none,,,,
+google-titan-opensk,Google Titan Security Key / OpenSK,2026-12-27,research,,,A 2023 hybrid ECC and Dilithium proof of concept in OpenSK; nothing for Titan keys.,PK-0006,none,,,,,none,,,,
+apple-passkeys,Apple (iCloud Keychain passkeys),2026-12-27,none,,,,SE-0012,na,,,,,none,,,,
+google-password-manager,"Google Password Manager (Android, Chrome)",2026-12-27,none,,,Google's post-quantum post of 10 Dec 2026 does not mention passkeys.,PK-0007,na,,,,,none,,,,
+microsoft-windows-hello,Microsoft (Windows Hello passkeys),2026-12-27,none,,,Microsoft's post-quantum post of 18 Dec 2026 does not mention passkeys or Windows Hello.,PK-0008,na,,,,,none,,,,
+feitian,Feitian,2026-12-27,none,,,,,none,,,,,none,,,,
+hid-crescendo,HID Crescendo Key,2026-12-27,none,,,,PK-0023,none,,,,,none,,,,
+kensington,Kensington VeriMark,2026-12-27,none,,,,PK-0024,na,,,,PK-0024,none,,,,

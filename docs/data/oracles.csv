@@ -1,0 +1,12 @@
+id,name,as_of,status_level,status_where,status_via,status_short,status_refs
+chainlink,Chainlink,2026-12-22,planned,,,7 Dec 2026: implementation of {{hybrid-signature|hybrid}} classical + post-quantum cryptography under way; rollout set for 2027; no algorithm named.,OR-0001
+chronicle,Chronicle,2026-12-22,none,,,,
+redstone,RedStone,2026-12-22,testing,testnet,,{{ml-dsa}}-signed NAV feeds run on the Ethereum Sepolia testnet; mainnet waits on native Ethereum verification.,OR-0022
+pyth,Pyth,2026-12-22,none,,,,
+api3,API3,2026-12-22,none,,,,OR-0029
+dia,DIA,2026-12-23,none,,,,
+uma,UMA,2026-12-23,none,,,,
+tellor,Tellor,2026-12-23,none,,,,
+seda,SEDA,2026-12-23,none,,,,
+stork,Stork,2026-12-23,none,,,,
+flare-ftso,Flare FTSO,2026-12-23,planned,,,"Data provider signatures to move to {{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}} precompiles by Q2 2027, both schemes accepted for a time.",CH-0850

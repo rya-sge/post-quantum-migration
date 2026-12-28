@@ -1,0 +1,281 @@
+{
+  "id": "permissioned-ledgers",
+  "title": "Permissioned ledgers",
+  "nav_line": "Ledgers run by approved operators, and what each has published so far.",
+  "intro": [
+    "This page lists permissioned ledgers, where approved operators order and confirm transactions. In Besu's QBFT protocol, \"approved accounts, known as validators, validate transactions and blocks\" [[PL-0003]].",
+    "As on the Blockchains page, each row has two layers: the keys parties sign transactions with, and the keys of the nodes that order or confirm them. Each row rests on the project's own documentation, code and posts.",
+    "Not yet assessed, for further analysis later: GoQuorum, which Consensys says is no longer actively maintained; its repository was archived on 5 June 2026 [[PL-0011]]."
+  ],
+  "legend_note": [
+    "Two columns, as on the Blockchains page.",
+    [
+      "Accounts: the keys a party or account signs transactions with (Besu accounts, Corda parties).",
+      "Consensus: the keys of the nodes that order or confirm transactions (Besu's QBFT and IBFT 2.0 validators, Corda's notaries).",
+      "Besu is also an Ethereum client: work in its code for Ethereum's devnets counts for its row, because private Besu networks run the same software; a branch that is not in a release is at most planned."
+    ]
+  ],
+  "as_of": "2026-12-22",
+  "layers": [
+    "accounts",
+    "consensus"
+  ],
+  "entries": [
+    {
+      "id": "besu",
+      "name": "Hyperledger Besu",
+      "url": "https://www.lfdecentralizedtrust.org/projects/besu",
+      "channels": {
+        "x": "@Besu_eth"
+      },
+      "layers": {
+        "accounts": {
+          "level": "research",
+          "text": "Besu's hegota-devnet-0 branch follows [[std:eip-8141]]'s leanSPHINCS verifier (pull request merged 11 Dec 2026, \"a devnet-only EIP change\") [[PL-0004]]; the latest release is 26.12.1 (21 Dec 2026), which names no post-quantum change [[PL-0006]]. Today keys are secp256k1, or secp256r1 on a private network configured for it [[PL-0002]]",
+          "short": "A devnet-only branch follows Ethereum's leanSPHINCS verifier proposal; today keys are secp256k1 or secp256r1.",
+          "refs": [
+            "PL-0004",
+            "PL-0006",
+            "PL-0002"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "QBFT {{validator|validators}} sign each block with their node key [[PL-0003]], on the network's curve, secp256k1 or secp256r1 [[PL-0002]]. An open issue on Besu's tracker, opened by a maintainer on 14 Dec 2026, gathers the requirements for a post-quantum, AI-safe Besu for BFT networks: \"At a minimum QBFT should be made PQ safe\", with {{ml-dsa|ML-DSA}}, {{fn-dsa|FN-DSA}} and {{slh-dsa|SLH-DSA}} named as the likely signing schemes for validator block seals [[PL-0012]]",
+          "short": "QBFT validators sign blocks with secp256k1 or secp256r1 node keys; an open Besu issue proposes post-quantum QBFT seals.",
+          "refs": [
+            "PL-0003",
+            "PL-0002",
+            "PL-0012"
+          ]
+        }
+      },
+      "schemes": [
+        "hash-based-other"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
+      "params": "leanSPHINCS (devnet branch only)",
+      "details": [
+        {
+          "text": "Besu's documentation says it uses \"the Ethereum standard secp256k1 elliptic curve\" by default; a private network can set secp256r1 instead in its genesis file, an early access feature, and all nodes must use the same curve [[PL-0002]]",
+          "refs": [
+            "PL-0002"
+          ]
+        },
+        {
+          "text": "The leanSPHINCS change (11 Dec 2026) checks a 36-byte public key and a 5,646-byte signature, through the lean-pq library (0.23.0-beta.3, a beta release), on the hegota-devnet-0 branch [[PL-0004]]",
+          "refs": [
+            "PL-0004"
+          ]
+        },
+        {
+          "text": "The same branch adds Ethereum's post-quantum registration requests for {{validator|validators}} and builders ([[std:eip-8483]], 40-byte leanXMSS keys); proof-of-authority chains without the system contracts keep a no-op request coordinator [[PL-0005]]",
+          "refs": [
+            "PL-0005"
+          ]
+        },
+        {
+          "text": "The migration issue #12284 sketches for an existing BFT chain: a genesis update setting a transition at a future timestamp, nodes restarted one by one, elliptic-curve block seals before that timestamp and post-quantum seals after. It also asks that existing chain data stay importable and that users be protected from importing chain data built with elliptic-curve seals, since \"historic blocks sealed with EC-based signatures will no longer be trustable\" [[PL-0012]]",
+          "refs": [
+            "PL-0012"
+          ]
+        },
+        {
+          "text": "The same issue puts transaction signing schemes out of scope, because Besu follows public Ethereum there, and calls Ethereum's own account work ([[std:eip-8141]] and [[std:eip-7851]]) \"a necessary pre-requisite to enterprise chains being made PQ-safe\" [[PL-0012]]",
+          "refs": [
+            "PL-0012"
+          ]
+        },
+        {
+          "text": "QBFT is \"the recommended enterprise-grade consensus protocol for private networks\"; a validator's node key can be kept in a hardware security module through a plugin [[PL-0003]], and which modules offer post-quantum signing is on the HSMs & cloud KMS page",
+          "refs": [
+            "PL-0003"
+          ]
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    {
+      "id": "corda",
+      "name": "Corda (R3)",
+      "url": "https://github.com/corda/corda",
+      "channels": {
+        "x": "@inside_r3"
+      },
+      "layers": {
+        "accounts": {
+          "level": "none",
+          "text": "Open-source Corda 4.15 supports four signature schemes, RSA, {{ecdsa|ECDSA}} on secp256k1 and on P-256, and Ed25519 (the default), plus composite keys built from them [[PL-0007]]; SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-0009]], was removed in April 2024, from Corda 4.12 on [[PL-0008]]. No post-quantum signing plan found (searched 2026-12-22)",
+          "short": "Corda 4.15 signs with RSA, ECDSA or Ed25519; experimental SPHINCS-256 removed from 4.12 on; no post-quantum plan.",
+          "refs": [
+            "PL-0007",
+            "PL-0009",
+            "PL-0008"
+          ]
+        },
+        "consensus": {
+          "level": "none",
+          "text": "Corda's Crypto object lists every signature scheme Corda supports: RSA, {{ecdsa|ECDSA}} on secp256k1 and P-256, Ed25519, and composite keys [[PL-0007]]; the post-quantum algorithms were removed in April 2024 [[PL-0008]]. No post-quantum plan for notary signatures found (searched 2026-12-22)",
+          "short": "Corda supports RSA, ECDSA and Ed25519; post-quantum algorithms removed in April 2024; no post-quantum plan.",
+          "refs": [
+            "PL-0007",
+            "PL-0008"
+          ]
+        }
+      },
+      "schemes": [],
+      "today": [
+        "eddsa-ed25519",
+        "ecdsa-secp256k1",
+        "ecdsa-p256",
+        "rsa"
+      ],
+      "details": [
+        {
+          "text": "Corda 4.3's list of cipher suites described SPHINCS-256 as experimental, \"a post-quantum secure algorithm that relies only on hash functions\", included \"as a hedge\" against a future quantum computer, and not usable for TLS [[PL-0009]]",
+          "refs": [
+            "PL-0009"
+          ]
+        },
+        {
+          "text": "The April 2024 change moved Corda to the long-term-support version of the Bouncy Castle library and removed the post-quantum algorithms, which that version did not support [[PL-0008]]",
+          "refs": [
+            "PL-0008"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    },
+    {
+      "id": "fabric",
+      "name": "Hyperledger Fabric",
+      "url": "https://www.lfdecentralizedtrust.org/projects/fabric",
+      "layers": {
+        "accounts": {
+          "level": "planned",
+          "text": "Identities are X.509 certificates, and the membership service provider checks each certificate's own key algorithm against an allow-list: {{ecdsa|ECDSA}} always, Ed25519 only where the channel enables MSP version V3_0, and no post-quantum algorithm [[PL-0017]] [[PL-0018]]. An open, unmerged pull request would add {{ml-dsa|ML-DSA}} identities behind a new V3_2 channel capability, with integration tests and a drafted release note [[PL-0014]] [[PL-0013]]",
+          "short": "The membership allow-list admits ECDSA and Ed25519 only; an open pull request would add ML-DSA identities.",
+          "refs": [
+            "PL-0017",
+            "PL-0018",
+            "PL-0014",
+            "PL-0013"
+          ]
+        },
+        "consensus": {
+          "level": "planned",
+          "text": "Orderers and peers carry the same X.509 membership identities, so the same allow-list governs them [[PL-0017]]. The same pull request has SmartBFT skip the low-S check for non-{{ecdsa|ECDSA}} signatures and verify cluster authentication with {{ml-dsa|ML-DSA}}; its integration tests run SmartBFT and Raft networks whose identities are ML-DSA only, TLS included. It is open and unmerged [[PL-0013]]",
+          "short": "Orderers carry the same membership identities; the open pull request covers SmartBFT and Raft on ML-DSA identities.",
+          "refs": [
+            "PL-0017",
+            "PL-0013"
+          ]
+        }
+      },
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [
+        "ecdsa-p256",
+        "eddsa-ed25519"
+      ],
+      "params": "ML-DSA-44, ML-DSA-65 and ML-DSA-87 (pull request only)",
+      "details": [
+        {
+          "text": "What blocks a post-quantum signing identity is the membership layer, not the cryptography under it. Fabric requires fabric-lib-go v1.1.6 [[PL-0019]], the version whose software provider gained {{ml-dsa|ML-DSA}} on 29 Nov 2026 [[PL-0016]], so the stack below could verify such a signature; the MSP rejects the identity first, on the certificate's own key algorithm, before it even builds the certification chain [[PL-0018]]",
+          "refs": [
+            "PL-0019",
+            "PL-0016",
+            "PL-0018"
+          ]
+        },
+        {
+          "text": "Fabric's own cryptogen tool generates either an {{ecdsa|ECDSA}} key on P-256 or an Ed25519 key, by its key-algorithm argument [[PL-0020]]; Ed25519 identities are accepted only from MSP version V3_0 on [[PL-0017]]",
+          "refs": [
+            "PL-0020",
+            "PL-0017"
+          ]
+        },
+        {
+          "text": "The pull request publishes its own limits: SmartBFT would not support an ML-DSA orderer certificate issued by an {{ecdsa|ECDSA}} certificate authority, PKCS#11 would not hold ML-DSA keys, and an ML-DSA-65 certificate is \"about 7.7 KB as PEM\". Its cryptogen changes would generate ML-DSA-44, ML-DSA-65 and ML-DSA-87 material [[PL-0013]]",
+          "refs": [
+            "PL-0013"
+          ]
+        },
+        {
+          "text": "Around the ledger the post-quantum pieces have landed: Fabric CA release v1.5.23 (7 Dec 2026) \"adds support for ML-DSA ([[std:fips-204]]) keys and certificates\" [[PL-0015]], and Fabric Smart Client closed its two {{ml-dsa|ML-DSA}} issues completed on 3 and 10 Dec 2026 [[PL-0021]]. A certificate authority and a client library are not the ledger's own signing layer, so neither sets this row's level",
+          "refs": [
+            "PL-0015",
+            "PL-0021"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "No ledger here signs with a post-quantum scheme at its consensus layer today: Besu's QBFT validators sign with node keys on secp256k1 or secp256r1 [[PL-0003]] [[PL-0002]], Corda supports only RSA, {{ecdsa|ECDSA}} and Ed25519 schemes [[PL-0007]], and Fabric's orderers carry {{ecdsa|ECDSA}} or Ed25519 membership identities [[PL-0017]]. Two of the three have published work towards it, Besu a requirements issue of 14 Dec 2026 [[PL-0012]] and Fabric an unmerged pull request [[PL-0013]]; nothing comparable was found for Corda's notaries (searched 2026-12-22).",
+      "refs": [
+        "PL-0003",
+        "PL-0002",
+        "PL-0007",
+        "PL-0017",
+        "PL-0012",
+        "PL-0013"
+      ]
+    },
+    {
+      "text": "Corda removed SPHINCS-256, an experimental option that \"relies only on hash functions\" [[PL-0009]], in April 2024 [[PL-0008]]; no post-quantum scheme has replaced it (searched 2026-12-22).",
+      "refs": [
+        "PL-0009",
+        "PL-0008"
+      ]
+    },
+    {
+      "text": "A platform's post-quantum timing is often set by its dependencies rather than by its own team, and it cuts both ways. Corda dropped SPHINCS-256 when it moved to the long-term-support Bouncy Castle, which did not support it [[PL-0008]]. Fabric is the reverse case: its library and its certificate authority moved first, and the ledger is now what holds it back.",
+      "refs": [
+        "PL-0008"
+      ]
+    },
+    {
+      "text": "A ledger whose client is no longer maintained gains no post-quantum signing at all: Consensys says GoQuorum is no longer actively maintained and archived its repository on 5 June 2026 [[PL-0011]], and no post-quantum work for it was found (searched 2026-12-22). A network still running it has to migrate its client before it can migrate its cryptography.",
+      "refs": [
+        "PL-0011"
+      ]
+    },
+    {
+      "text": "Fabric and Corda identities are X.509 certificates [[PL-0010]] [[PL-0007]], so moving either to post-quantum signing takes both a certificate authority that issues post-quantum certificates and a platform that accepts what it issues. Corda has published neither (searched 2026-12-22); Fabric has the first and not the second, as its row sets out.",
+      "refs": [
+        "PL-0010",
+        "PL-0007"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "On a private Besu network, the genesis file sets the curve, secp256k1 or secp256r1, and all nodes must use the same one [[PL-0002]]: check which one yours sets.",
+      "refs": [
+        "PL-0002"
+      ]
+    },
+    {
+      "text": "On Fabric, check your Go toolchain version and whether your BCCSP is the software one or PKCS#11: the pull request that would add ML-DSA identities states that \"PKCS#11 never holds ML-DSA keys\", which \"stay in the software keystore\" [[PL-0013]].",
+      "refs": [
+        "PL-0013"
+      ]
+    }
+  ],
+  "see_also": {
+    "text": "Canton's protocol also runs on private synchronizers; its row is on the Blockchains page (Canton Network). A synchronizer created with Canton 3.7.7 or later adds {{ml-dsa|ML-DSA-65}} to its supported schemes by default, so whether an existing private synchronizer has it depends on the Canton version it was created with and on whether a logical synchronizer upgrade has moved it [[CH-0821]].",
+    "links": [
+      {
+        "category": "chains",
+        "entry": "canton"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+id,name,as_of,status_level,status_where,status_via,status_short,status_refs
+tether,Tether (USDT),2026-12-17,none,,,,
+circle,"Circle (USDC, EURC, CCTP)",2026-12-22,planned,,,"Target 31 Mar 2027 for Circle's most sensitive keys (administration, minting, custody); USDC contracts to accept classical and post-quantum signatures",ST-0010 ST-0001
+sky,Sky (USDS/DAI),2026-12-17,none,,,,
+ethena,Ethena (USDe),2026-12-17,none,,,,
+paxos,"Paxos (USDP, PYUSD, PAXG, USDG issuer)",2026-12-22,planned,,,Paxos and Fordefi target the first half of 2027 for their own systems; no token or mint key named,ST-0012
+ripple,Ripple (RLUSD),2026-12-17,none,,,,
+first-digital,First Digital (FDUSD),2026-12-17,none,,,,

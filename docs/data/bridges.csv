@@ -1,0 +1,24 @@
+id,name,as_of,status_level,status_where,status_via,status_short,status_refs
+layerzero,LayerZero,2026-12-22,research,,,LayerZero's post: Zero's {{guardian|Guardians}} sign with {{ml-dsa}}; end to end by 5 Feb 2027; {{dvn}} path not covered.,BR-0315 OR-0018 BR-0150
+chainlink,Chainlink CCIP,2026-12-14,planned,,,,BR-0006
+circle-cctp,Circle CCTP,2026-12-15,planned,,,"Target 31 Mar 2027 for Circle's most sensitive keys, CCTP named; on-chain attestation checks stay ECDSA, no CCTP date.",ST-0010 ST-0001 BR-0154
+base,Base canonical bridge,2026-12-14,planned,,,,BR-0011
+polygon-pos,Polygon PoS bridge,2026-12-14,planned,,,"Checkpoints Ethereum verifies to move to NIST-standard post-quantum schemes, in step with Ethereum; roadmap with dates promised for early 2027.",BR-0012
+arbitrum,Arbitrum canonical bridge,2026-12-21,none,,,Roadmap of 17 Dec 2026 names a post-quantum multi-prover but no bridge component (searched 2026-12-21),RP-0052 RP-0025 BR-0013
+starknet,Starknet,2026-12-17,planned,,,A proposed hash-based Starknet L1 would take over settlement and the bridge (vote pending); Ethereum verifies a {{stark}} today.,BR-0014 BR-0100 BR-0102 BR-0106 BR-0107
+wormhole,Wormhole,2026-12-22,none,,,,
+axelar,Axelar,2026-12-22,none,,,,
+thorchain,THORChain,2026-12-24,research,,,Transport merged 21 Dec 2026; six merge requests open; ML-DSA-65 keys and accounts off by default; no Asgard vault scheme.,BR-0029 BR-0024 BR-0025 BR-0026 BR-0027 BR-0019
+hyperlane,Hyperlane,2026-12-22,none,,,,
+across,Across,2026-12-22,none,,,,
+debridge,deBridge,2026-12-22,none,,,,
+tbtc,tBTC (Threshold Network),2026-12-22,none,,,"Bitcoin held by threshold {{ecdsa}} (secp256k1) wallets; no post-quantum scheme, component or date published (searched 2026-12-22)",BR-0200 BR-0214
+avalanche-bridge,Avalanche Bridge,2026-12-22,none,,,,
+ronin-bridge,Ronin Bridge,2026-12-22,none,,,"Since April 2025 transfers go through CCIP, so the bridge depends on CCIP's plan; no Ronin plan (searched 2026-12-22)",BR-0224 BR-0225 BR-0230
+hyperliquid-bridge,Hyperliquid bridge (Bridge2),2026-12-22,none,,,"Hyperliquid calls its post-quantum move a top priority, proposal expected Q1 2027, without naming the bridge; no plan (searched 2026-12-22)",CH-0101
+near-omni-bridge,NEAR Omni Bridge,2026-12-14,planned,,,"Inbound: NEAR to verify migrated chains' post-quantum signatures, ""an ongoing process in 2027""; outbound {{mpc}} signing: no timeline.",CH-0121
+ibc,IBC (Inter-Blockchain Communication),2026-12-22,none,,,"Cosmos docs: do not enable {{ml-dsa|ML-DSA}} validator keys on IBC chains; full IBC support ""in a later release"" (searched 2026-12-22)",BR-0251
+zksync,ZKsync canonical bridge,2026-12-22,none,,,"Matter Labs' post-quantum statements cover its prover, still wrapped in {{bn254}} for Ethereum; none names the bridge (searched 2026-12-22)",RP-0005 RP-0008
+scroll,Scroll canonical bridge,2026-12-22,none,,,No post-quantum plan from Scroll for the bridge or chain; proofs verified on Ethereum over {{bn254}} (searched 2026-12-22),
+polygon-zkevm,Polygon zkEVM / Agglayer unified bridge,2026-12-22,none,,,"Polygon's post-quantum post names the PoS bridge, not Agglayer's; dated roadmap promised early 2027 (searched 2026-12-22)",BR-0012
+linea,Linea canonical bridge,2026-12-21,none,,,Linea's 17 Dec 2026 roadmap names no bridge change; its Ethereum verifier is PLONK over {{bn254}} (searched 2026-12-21),BR-0314 RP-0015

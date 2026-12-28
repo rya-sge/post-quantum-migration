@@ -1,0 +1,955 @@
+{
+  "id": "mpc-wallets",
+  "title": "MPC & wallet infrastructure",
+  "nav_line": "MPC and threshold signing vendors, whose protocols are rebuilt per scheme.",
+  "provider": true,
+  "intro": "This page lists vendors of {{mpc}} and {{tss}} signing and wallet infrastructure; each row's kind is the vendor's own description. Taurus says MPC needs a new threshold protocol for each post-quantum signature family, recent (2025–2026) for {{ml-dsa}} [[CU-0009]]; DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme [[CU-0040]]. The custody providers page sets out the dependency and NIST's call for threshold schemes.",
+  "legend_note": [
+    "Three columns.",
+    [
+      "Keys (signing & encryption): the post-quantum algorithms the product uses or offers for its keys (signing, key generation, storage, wrapping, backups, API keys), preceded by a key-technology label (HSM, MPC, both, TEE for a trusted execution environment such as a secure enclave, MPC + TEE, or not disclosed) taken from the provider's own source. A key exchange never counts here.",
+      "Chain support: custody of assets on a post-quantum chain, or signing post-quantum transactions; there, research means a proof of concept, demonstration or simulation only, testing a pilot with customers or a public testnet, and in production use with customer assets shown beyond the provider's own announcement. A pilot needs a named customer: a demonstration on the provider's own account, such as Fireblocks' NEAR account, is not testing, while Taurus's transfers with Swissquote are [[CU-0001]] [[CU-0149]].",
+      "TLS transport: a post-quantum or hybrid key exchange on the provider's own connections (its API, its internal links, its channels to enclaves). It keeps the recorded traffic of that link confidential, only when the client also offers it; it does not protect signatures, authentication or stored keys, and it is not counted in the row's summary."
+    ]
+  ],
+  "as_of": "2026-12-22",
+  "layers": [
+    "keys",
+    "chain-support",
+    "transport"
+  ],
+  "entries": [
+    {
+      "id": "fireblocks",
+      "name": "Fireblocks",
+      "url": "https://www.fireblocks.com",
+      "channels": {
+        "x": "@FireblocksHQ",
+        "blog": "https://www.fireblocks.com/blog"
+      },
+      "kind": "MPC custody and wallet infrastructure platform",
+      "layers": {
+        "keys": {
+          "level": "planned",
+          "text": "3 Dec 2026: building post-quantum signing ({{ml-dsa}} and hash-based schemes) and researching threshold post-quantum signatures [[CU-0002]]. 9 Dec 2026: wallet signing to move to post-quantum schemes, with post-quantum {{mpc}} implementations rolling out through 2027 aligned with each chain's schemes and timelines, and external {{hsm|HSMs}} (Key Link) following their vendors' roadmaps [[CU-0038]]. Customers are to make a new post-quantum encrypted key backup and replace their API secrets when the updates ship [[CU-0038]].",
+          "short": "Post-quantum MPC rolling out through 2027, per chain; external HSMs follow their vendors; new post-quantum key backups.",
+          "refs": [
+            "CU-0002",
+            "CU-0038"
+          ]
+        },
+        "chain-support": {
+          "level": "planned",
+          "text": "9 Dec 2026: wallet signing to move to post-quantum schemes through 2027, aligned with the proposed schemes and timelines of each chain; no chain is named with a date [[CU-0038]]. 1 Oct 2026: one funded NEAR mainnet account rotated from {{eddsa|Ed25519}} to {{ml-dsa|ML-DSA-65}}, the key held in a software {{hsm}}, not in {{mpc}}; a demonstration, not customer custody [[CU-0001]]. Unlike Taurus's pilot with Swissquote [[CU-0149]], it names no customer, so it does not meet the legend's testing criterion.",
+          "short": "Wallet signing to post-quantum through 2027, chain by chain; one NEAR mainnet account rotated to {{ml-dsa|ML-DSA-65}} as a demonstration.",
+          "refs": [
+            "CU-0038",
+            "CU-0001",
+            "CU-0149"
+          ]
+        },
+        "transport": {
+          "level": "planned",
+          "text": "9 Dec 2026: all internal systems, communications and client software to move to post-quantum algorithms by the end of 2027, with high-risk components exposed to harvest-now-decrypt-later attacks first, in Q1 2027; hybrid \"where it fits\", internally and in customer-facing interfaces. No algorithm is named [[CU-0038]].",
+          "short": "Internal systems, communications and client software by end-2027, high-risk parts first in Q1 2027; no algorithm named.",
+          "refs": [
+            "CU-0038"
+          ]
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [
+        "ml-dsa",
+        "hash-based-other"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Q1 2027: API keys and other harvest-now-decrypt-later exposed components first; all internal systems, communications and client software by end-2027 [[CU-0038]]",
+        "date": "2027",
+        "refs": [
+          "CU-0038"
+        ]
+      },
+      "details": [
+        {
+          "text": "Fireblocks says the same on-chain sequence can support MPC-held keys once a suitable threshold ML-DSA implementation is available [[CU-0001]].",
+          "refs": [
+            "CU-0001"
+          ]
+        },
+        {
+          "text": "It says threshold post-quantum signing must still be assessed for robustness, recovery, proactive share refresh and independently reviewed implementations [[CU-0002]].",
+          "refs": [
+            "CU-0002"
+          ]
+        },
+        {
+          "text": "Wallet signing by deployment model: for {{mpc}}, research into post-quantum threshold schemes, then production-ready implementations through 2027, aligned with each chain; for Key Link, support for external {{hsm|HSMs}} moves in tandem with their vendors' roadmaps. Classical and post-quantum signatures run together where supported [[CU-0038]].",
+          "refs": [
+            "CU-0038"
+          ]
+        },
+        {
+          "text": "Customers will generate a new post-quantum encrypted key backup and replace API secrets when the updates ship [[CU-0038]].",
+          "refs": [
+            "CU-0038"
+          ]
+        }
+      ],
+      "as_of": "2026-12-15",
+      "see_also": [
+        {
+          "category": "custody",
+          "id": "fireblocks-trust"
+        }
+      ],
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65",
+          "purpose": "transaction signing",
+          "status": "research",
+          "refs": [
+            "CU-0001"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-0002"
+          ]
+        },
+        {
+          "scheme": "hash-based-other",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-0002"
+          ]
+        },
+        {
+          "scheme": "not named",
+          "params": "",
+          "purpose": "data or backup encryption",
+          "status": "planned",
+          "refs": [
+            "CU-0038"
+          ]
+        },
+        {
+          "scheme": "not named",
+          "params": "hybrid where it fits",
+          "purpose": "key exchange / transport",
+          "status": "planned",
+          "refs": [
+            "CU-0038"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silence-laboratories",
+      "name": "Silence Laboratories",
+      "url": "https://silencelaboratories.com",
+      "channels": {
+        "x": "@silencelabs_sl",
+        "blog": "https://silencelaboratories.com/blog"
+      },
+      "kind": "MPC wallet technology vendor (Post Quantum MPC)",
+      "layers": {
+        "keys": {
+          "level": "testing",
+          "text": "14 May 2026: post-quantum {{mpc}} wallet infrastructure combining {{ml-dsa}} and MPC, \"available immediately to select design partners\" (BitGo, Eigen Labs, Networks for Humanity, Zengo, Bron) [[CU-0030]], with Infosys as integrator [[CU-0156]]. Announced 15 Dec 2026, with no date given for the demonstration itself: a 2-of-3 {{ml-dsa|ML-DSA-65}} key held as {{mpc}} shares by three cloud nodes, with the signing code in trusted execution environments, signed transactions on a Canton test network; the protocol is Pebble, its threshold ML-DSA scheme [[CU-0152]] [[CU-0153]].",
+          "short": "{{ml-dsa}} {{mpc}} for select design partners; 2-of-3 {{ml-dsa|ML-DSA-65}} signing shown on a Canton test network (Dec 2026)",
+          "refs": [
+            "CU-0030",
+            "CU-0156",
+            "CU-0152",
+            "CU-0153"
+          ]
+        },
+        "chain-support": {
+          "level": "planned",
+          "text": "Announced 15 Dec 2026, with no date given for the demonstration itself: {{ml-dsa|ML-DSA-65}} transactions signed with a 2-of-3 {{mpc}} key on a Canton test network, which Canton nodes verified as ordinary ML-DSA signatures; a demonstration with no named customer and no transaction published [[CU-0152]] [[CU-0153]]. January 2027: MPC signing for {{slh-dsa}} on Canton, with live transactions shown to institutions in New York [[CU-0152]]. An earlier testnet transaction was shown with BitGo at an invite-only event [[CU-0029]].",
+          "short": "Planned: {{slh-dsa}} MPC signing on Canton, January 2027; {{ml-dsa|ML-DSA-65}} shown on a Canton test network, no named customer",
+          "refs": [
+            "CU-0152",
+            "CU-0153",
+            "CU-0029"
+          ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
+        }
+      },
+      "key_tech": "MPC + TEE",
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "January 2027: MPC signing for {{slh-dsa}} on Canton, with live transactions shown to institutions in New York [[CU-0152]]",
+        "refs": [
+          "CU-0152"
+        ],
+        "date": "2027-01"
+      },
+      "details": [
+        {
+          "text": "With BitGo, completed what both call the first post-quantum MPC transaction simulation by a regulated custodian (26 May 2026) [[CU-0003]].",
+          "refs": [
+            "CU-0003"
+          ]
+        },
+        {
+          "text": "Key-share operations run inside Google Cloud Confidential Space or similar trusted execution environments [[CU-0030]] [[CU-0153]].",
+          "refs": [
+            "CU-0030",
+            "CU-0153"
+          ]
+        },
+        {
+          "text": "Silence Laboratories says its threshold ML-DSA protocol, Pebble, has each signer draw its signing randomness from a discrete Gaussian, so the combined signature passes standard ML-DSA verification. Its July 2026 paper gives parameters only for 2-of-2, 2-of-3 and 3-of-3 signing in three rounds, with a proof that holds while fewer signers than the threshold are corrupted. It names no published code or audit [[CU-0155]] [[CU-0154]].",
+          "refs": [
+            "CU-0155",
+            "CU-0154"
+          ]
+        },
+        {
+          "text": "Silence Laboratories calls its offering \"the world's first production implementation of MPC on ML-DSA\", and on 28 Apr 2026 announced it for select design partners; it names no customer using it in production and no audit of the protocol, and its own table of 15 Dec 2026 lists ML-DSA as demonstrated on a Canton test network [[CU-0156]] [[CU-0157]] [[CU-0153]]. Its threshold protocol is not part of [[std:fips-204]]: only the signatures it produces are checked with a standard ML-DSA verifier [[CU-0155]].",
+          "refs": [
+            "CU-0156",
+            "CU-0157",
+            "CU-0153",
+            "CU-0155"
+          ]
+        }
+      ],
+      "as_of": "2026-12-16",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65",
+          "purpose": "transaction signing",
+          "status": "testing",
+          "refs": [
+            "CU-0030",
+            "CU-0029",
+            "CU-0152"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "transaction signing",
+          "status": "planned",
+          "refs": [
+            "CU-0152"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safeheron",
+      "name": "Safeheron",
+      "url": "https://safeheron.com",
+      "channels": {
+        "x": "@Safeheron",
+        "blog": "https://safeheron.com/blog"
+      },
+      "kind": "MPC wallet and self-custody infrastructure provider",
+      "layers": {
+        "keys": {
+          "level": "testing",
+          "text": "24 Aug 2026: pilot of an {{mpc}} protocol supporting {{ml-dsa|ML-DSA-65}}, with the Responsible Fintech Institute [[CU-0032]].",
+          "refs": [
+            "CU-0032"
+          ]
+        },
+        "chain-support": {
+          "level": "testing",
+          "text": "The pilot's banks test wallet generation and on-chain transfers on the quantum-resistant NEAR testnet, with regulators as observers [[CU-0032]].",
+          "refs": [
+            "CU-0032"
+          ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "24 Aug 2026: pilot launched; the infrastructure is to be open-sourced \"eventually\", no date [[CU-0032]]",
+        "date": "2026-08-24",
+        "refs": [
+          "CU-0032"
+        ]
+      },
+      "details": [],
+      "as_of": "2026-12-15",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-65",
+          "purpose": "transaction signing",
+          "status": "testing",
+          "refs": [
+            "CU-0032"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dfns",
+      "name": "DFNS",
+      "url": "https://dfns.co",
+      "channels": {
+        "x": "@dfnsHQ",
+        "blog": "https://dfns.co/article/securosys-hsm-integration"
+      },
+      "kind": "wallet-as-a-service and key infrastructure (MPC, HSM or offline keys)",
+      "layers": {
+        "keys": {
+          "level": "planned",
+          "text": "Keys can be stored in {{mpc}}, {{hsm|HSMs}} or offline [[CU-0039]]. Roadmap: from Q2 2027, a signing architecture that runs any post-quantum scheme inside secure hardware and enclaves; in the second half of 2027, a production library for post-quantum MPC and threshold signatures; post-quantum authentication on public endpoints as browsers, devices and certificate authorities allow [[CU-0040]].",
+          "short": "Roadmap: post-quantum signing in secure hardware from Q2 2027, then a post-quantum MPC library in the second half of 2027.",
+          "refs": [
+            "CU-0039",
+            "CU-0040"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain support published by DFNS: its roadmap, the Q2 2027 signing architecture included, \"covers the layer DFNS controls\" and ties no step to a chain [[CU-0040]] (searched 2026-12-15)",
+          "refs": [
+            "CU-0040"
+          ],
+          "short": "No chain support published: its roadmap, Q2 2027 signing architecture included, covers only the layer DFNS controls."
+        },
+        "transport": {
+          "level": "planned",
+          "text": "Roadmap: hybrid post-quantum key exchange on all DFNS systems by 31 Mar 2027; no algorithm is named [[CU-0040]].",
+          "refs": [
+            "CU-0040"
+          ]
+        }
+      },
+      "key_tech": "both",
+      "schemes": [
+        "ml-dsa"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "Mar 2027: hybrid post-quantum key exchange on all DFNS systems [[CU-0040]]",
+        "date": "2027-03",
+        "refs": [
+          "CU-0040"
+        ]
+      },
+      "details": [
+        {
+          "text": "Keys can be stored in {{mpc}}, {{hsm|HSMs}} or offline [[CU-0039]].",
+          "refs": [
+            "CU-0039"
+          ]
+        },
+        {
+          "text": "DFNS Labs says threshold signing has to be rebuilt for each post-quantum scheme, and that post-quantum keys will sign inside {{hsm|HSMs}} and enclaves until threshold protocols mature [[CU-0040]].",
+          "refs": [
+            "CU-0040"
+          ]
+        },
+        {
+          "text": "Its HSM integrations include Securosys, whose latest CyberVault generation offers {{ml-dsa}}, ML-{{kem}} and {{slh-dsa}}, according to DFNS [[CU-0041]].",
+          "refs": [
+            "CU-0041"
+          ]
+        }
+      ],
+      "as_of": "2026-12-15",
+      "hsm_vendors": [
+        "securosys"
+      ],
+      "uses": [
+        {
+          "scheme": "not named",
+          "params": "",
+          "purpose": "key exchange / transport",
+          "status": "planned",
+          "refs": [
+            "CU-0040"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "purpose not stated",
+          "status": "planned",
+          "refs": [
+            "CU-0040"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blockdaemon",
+      "name": "Blockdaemon",
+      "url": "https://www.blockdaemon.com",
+      "channels": {
+        "x": "@BlockdaemonHQ"
+      },
+      "kind": "institutional node, staking and MPC wallet infrastructure (Builder Vault)",
+      "layers": {
+        "keys": {
+          "level": "planned",
+          "text": "Its Builder Vault TSM documentation lists only classical signing operations [[CU-0031]]. Blockdaemon's post-quantum roadmap researches and performance-tests threshold post-quantum signing, with Aarhus University, and targets Q1 2027 to complete its evaluation of the available threshold protocols and confirm its approach for Builder Vault and Institutional Vault; production support is to follow once a protocol has been independently reviewed and supports key derivation, key refresh and key recovery [[CU-0158]]. For API and service authentication and for software signing it names P-384 or RSA-3072 as an interim step and {{ml-dsa|ML-DSA}} as the end state [[CU-0158]].",
+          "short": "Roadmap: a threshold post-quantum approach for Builder Vault confirmed in Q1 2027; {{ml-dsa|ML-DSA}} the end state for software signing.",
+          "refs": [
+            "CU-0031",
+            "CU-0158"
+          ]
+        },
+        "chain-support": {
+          "level": "planned",
+          "text": "Blockdaemon's roadmap targets Q1 2027 to publish its readiness status for each supported network, with a signing strategy per network based on the signature scheme that network is adopting [[CU-0158]]. It names no network and no scheme for any of them (read 2026-12-22). The validator keys themselves are on its Staking providers row, which has a column for them.",
+          "short": "Roadmap: a readiness status and a signing strategy per network in Q1 2027; no network or scheme named.",
+          "refs": [
+            "CU-0158"
+          ]
+        },
+        "transport": {
+          "level": "planned",
+          "text": "Roadmap: TLS 1.3 with the hybrid X25519MLKEM768 key exchange, which pairs {{ml-kem|ML-KEM}}-768 with X25519, on the public endpoints Blockdaemon operates, targeted Q1 2027 and starting with those served through cloud providers; P-384 or RSA-3072 certificate authorities before Chrome's 15 March 2027 deadline for P-256 certificate-authority keys, with {{ml-dsa|ML-DSA}} to follow [[CU-0158]].",
+          "short": "Roadmap: TLS 1.3 with hybrid X25519MLKEM768 on its public endpoints, targeted Q1 2027.",
+          "refs": [
+            "CU-0158"
+          ]
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [
+        "ml-dsa",
+        "ml-kem"
+      ],
+      "today": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256",
+        "eddsa-ed25519",
+        "schnorr-secp256k1",
+        "bls12-381",
+        "rsa"
+      ],
+      "milestone": {
+        "text": "Q1 2027: hybrid key exchange on the public endpoints it operates, and a confirmed threshold post-quantum approach for Builder Vault and Institutional Vault [[CU-0158]]",
+        "date": "2027-01",
+        "refs": [
+          "CU-0158"
+        ]
+      },
+      "details": [
+        {
+          "text": "The Builder Vault TSM documentation lists only classical signing operations: {{ecdsa}} on several curves (including secp256k1 and P-256), {{eddsa}}, {{schnorr|Schnorr}}, {{bls|BLS}} and RSA [[CU-0031]].",
+          "refs": [
+            "CU-0031"
+          ]
+        },
+        {
+          "text": "Blockdaemon frames its own exposure as small: nodes have \"no real link to on-chain value\" and validators \"limited exposure to on-chain value (rewards, slashing risk, gas for voting)\". It says it is not a custodian, though it builds and deploys wallet software for its customers [[CU-0158]].",
+          "refs": [
+            "CU-0158"
+          ]
+        },
+        {
+          "text": "The roadmap is written against the NSA's guidance of 2 Dec 2026 and says its timings \"are our current targets and will be updated as networks and standards evolve\". Its later items are Q2 2027 for coordinated upgrades across hosted and client-operated deployments and for external signer and extended HSM integration, and Q3 2027 for post-quantum hardening of the secure enclave environments behind signing and approvals [[CU-0158]].",
+          "refs": [
+            "CU-0158"
+          ]
+        }
+      ],
+      "as_of": "2026-12-22",
+      "see_also": [
+        {
+          "category": "staking-providers",
+          "id": "blockdaemon"
+        }
+      ],
+      "uses": [
+        {
+          "scheme": "ml-kem",
+          "params": "X25519MLKEM768, hybrid with X25519",
+          "purpose": "key exchange / transport",
+          "status": "planned",
+          "refs": [
+            "CU-0158"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "firmware or code signing",
+          "status": "planned",
+          "refs": [
+            "CU-0158"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kaleido",
+      "name": "Kaleido",
+      "url": "https://www.kaleido.io",
+      "channels": {
+        "x": "@kaleido_io"
+      },
+      "kind": "enterprise blockchain and digital-asset platform with key management",
+      "layers": {
+        "keys": {
+          "level": "none",
+          "text": "No post-quantum plan published by Kaleido (searched 2026-12-11)",
+          "refs": []
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "No post-quantum chain support published by Kaleido (searched 2026-12-11)",
+          "refs": []
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
+        }
+      },
+      "key_tech": "not disclosed",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-11)",
+        "refs": []
+      },
+      "details": [],
+      "as_of": "2026-12-15",
+      "uses": []
+    },
+    {
+      "id": "privy",
+      "name": "Privy",
+      "url": "https://privy.io",
+      "channels": {
+        "x": "@privy_io",
+        "blog": "https://privy.io/blog"
+      },
+      "kind": "embedded and agent wallet infrastructure (keys split into Shamir shares, rebuilt only inside AWS Nitro Enclaves)",
+      "layers": {
+        "keys": {
+          "level": "none",
+          "text": "Wallet keys are split into two encrypted Shamir shares and rebuilt only inside AWS Nitro Enclaves [[CU-0050]]. Privy is a founding partner of Tempo's Post-Quantum Readiness Group [[CU-0048]], but names no post-quantum scheme, component or date for its own product (searched 2026-12-12)",
+          "short": "Keys split into two Shamir shares, rebuilt only in AWS Nitro Enclaves; no post-quantum scheme, component or date named.",
+          "refs": [
+            "CU-0050",
+            "CU-0048"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Privy joined Solana's Post-Quantum Working Group [[CU-0049]] [[CH-0137]]; no support for post-quantum transactions or chains published by Privy (searched 2026-12-12)",
+          "refs": [
+            "CU-0049",
+            "CH-0137"
+          ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
+        }
+      },
+      "key_tech": "TEE",
+      "enclaves": [
+        "aws-nitro-enclaves"
+      ],
+      "schemes": [],
+      "today": [
+        "ecdsa-secp256k1",
+        "eddsa-ed25519",
+        "schnorr-secp256k1"
+      ],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-12)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "A wallet is split into a 2-of-2 Shamir share set: an enclave share encrypted to the TEE and an auth share stored by Privy; the key is rebuilt in memory inside an AWS Nitro Enclave only to sign [[CU-0050]].",
+          "refs": [
+            "CU-0050"
+          ]
+        },
+        {
+          "text": "Privy rebuilds keys in AWS Nitro Enclaves and relies on their attestation, which AWS signs with classical {{ecdsa}} P-384 [[CU-0050]] [[SE-0018]].",
+          "refs": [
+            "CU-0050",
+            "SE-0018"
+          ]
+        },
+        {
+          "text": "Exported keys are standard elliptic-curve keys, secp256k1 for EVM chains and ed25519 for Solana [[CU-0051]]; Bitcoin segwit and Cosmos use {{ecdsa}} on secp256k1, taproot {{schnorr|Schnorr}} ([[std:bip-340]]), TON Ed25519 ({{eddsa}}) [[CU-0052]].",
+          "refs": [
+            "CU-0051",
+            "CU-0052"
+          ]
+        },
+        {
+          "text": "Privy is a founding partner of Tempo's Post-Quantum Readiness Group [[CU-0048]], whose members, Tempo says, are accelerating post-quantum migration on Tempo by Q1 2027, a date for Tempo, not for Privy [[TL-0211]].",
+          "refs": [
+            "CU-0048",
+            "TL-0211"
+          ]
+        },
+        {
+          "text": "Privy also joined Solana's Post-Quantum Working Group [[CU-0049]] [[CH-0137]].",
+          "refs": [
+            "CU-0049",
+            "CH-0137"
+          ]
+        },
+        {
+          "text": "Stripe agreed to buy Privy in June 2025; Privy said it would continue as an independent product (media) [[CU-0053]].",
+          "refs": [
+            "CU-0053"
+          ]
+        }
+      ],
+      "as_of": "2026-12-15",
+      "uses": []
+    },
+    {
+      "id": "utila",
+      "name": "Utila",
+      "url": "https://utila.io",
+      "channels": {
+        "x": "@utila_io"
+      },
+      "kind": "non-custodial MPC wallet infrastructure (wallet-as-a-service; MPC or HSM signing)",
+      "layers": {
+        "keys": {
+          "level": "planned",
+          "text": "Dec 2026: backups move to hybrid encryption first, then API authentication, request signing, webhooks and certificates; it names no algorithm and no date [[CU-0107]].",
+          "short": "Backups to hybrid encryption first, then API authentication and request signing; no date.",
+          "refs": [
+            "CU-0107"
+          ]
+        },
+        "chain-support": {
+          "level": "planned",
+          "text": "Utila says it will support each chain's new signature scheme once it is production-ready, with tooling to move assets to new addresses, through {{mpc}} where it can be done securely, {{hsm}} signing without MPC, or on-chain multi-party controls; no chain or date is named [[CU-0107]].",
+          "short": "Plans to support each chain's new signature scheme once production-ready, with tooling to move assets; no chain or date named.",
+          "refs": [
+            "CU-0107"
+          ]
+        },
+        "transport": {
+          "level": "live",
+          "text": "Dec 2026: connections to Utila's public API use a hybrid post-quantum key exchange; no algorithm is named [[CU-0107]]. It covers the client's link to the API, and protects its recorded traffic, not signatures, authentication or stored keys. Utila also plans hybrid encryption for the transport of key material between its systems, with no date; there the payload is key material, so it would also protect keys in flight [[CU-0107]].",
+          "short": "Dec 2026: hybrid post-quantum key exchange on connections to the public API; no algorithm named.",
+          "refs": [
+            "CU-0107"
+          ]
+        }
+      },
+      "key_tech": "both",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No dated milestone published (searched 2026-12-27)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Utila runs an {{mpc}} protocol between itself and the customer, each holding one share, and calls this self-custody infrastructure [[CU-0108]].",
+          "refs": [
+            "CU-0108"
+          ]
+        },
+        {
+          "text": "Its rollout conditions are hybrid cryptography, reviewed implementations with independent security review, staged rollouts with recovery tested first, and guided migration paths [[CU-0107]].",
+          "refs": [
+            "CU-0107"
+          ]
+        },
+        {
+          "text": "Utila said on X on 24 Dec 2026 that it had completed another post-quantum proof of concept, this time using Sui's native post-quantum signatures [[CU-0176]]. It names no scheme, account type or result, and its own roadmap page, last changed 3 Dec 2026, describes no proof of concept [[CU-0107]].",
+          "refs": [
+            "CU-0176",
+            "CU-0107"
+          ]
+        }
+      ],
+      "as_of": "2026-12-27",
+      "uses": [
+        {
+          "scheme": "not named",
+          "params": "hybrid",
+          "purpose": "key exchange / transport",
+          "status": "live",
+          "refs": [
+            "CU-0107"
+          ]
+        },
+        {
+          "scheme": "not named",
+          "params": "hybrid",
+          "purpose": "data or backup encryption",
+          "status": "planned",
+          "refs": [
+            "CU-0107"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cordial-systems",
+      "name": "Cordial Systems",
+      "url": "https://cordial.systems",
+      "kind": "institutional wallet software (Cordial Treasury) run in the customer's own cloud, co-hosted or on premises; the customer owns the custody stack",
+      "layers": {
+        "keys": {
+          "level": "none",
+          "text": "Cordial describes recovery of a customer's wallet and {{mpc}} set-up, but no post-quantum cryptography [[CU-0109]] (searched 2026-12-13)",
+          "refs": [
+            "CU-0109"
+          ]
+        },
+        "chain-support": {
+          "level": "none",
+          "text": "Cordial describes no post-quantum chain support [[CU-0109]] (searched 2026-12-13)",
+          "refs": [
+            "CU-0109"
+          ]
+        },
+        "transport": {
+          "level": "none",
+          "text": "No post-quantum key exchange documented on its own pages (searched 2026-12-15)",
+          "refs": []
+        }
+      },
+      "key_tech": "MPC",
+      "schemes": [],
+      "today": [],
+      "milestone": {
+        "text": "No published milestone found (searched 2026-12-13)",
+        "refs": []
+      },
+      "details": [
+        {
+          "text": "Cordial tells customers they are not outsourcing custody but building it within their own perimeter, and that they own and control the entire custody stack [[CU-0109]].",
+          "refs": [
+            "CU-0109"
+          ]
+        }
+      ],
+      "as_of": "2026-12-15",
+      "uses": []
+    },
+    {
+      "id": "turnkey",
+      "name": "Turnkey",
+      "url": "https://www.turnkey.com",
+      "channels": {
+        "x": "@turnkeyhq"
+      },
+      "kind": "wallet infrastructure and key management run in secure enclaves (AWS Nitro Enclaves)",
+      "layers": {
+        "keys": {
+          "level": "planned",
+          "text": "10 Dec 2026: Turnkey is adding {{ml-dsa|ML-DSA-44}} API keys and ML-DSA-87 signatures on its key import and export bundles; its quorum keys are still in design. Its enclave provisioning uses P-256 and P-384 today, and it is in talks with AWS about Nitro attestation. No date is given [[CU-0140]].",
+          "short": "Adding ML-DSA-44 API keys and ML-DSA-87 bundle signatures; enclave provisioning still P-256 and P-384; no date.",
+          "refs": [
+            "CU-0140"
+          ]
+        },
+        "chain-support": {
+          "level": "planned",
+          "text": "Turnkey plans key generation, address generation and signing for wallets with {{ml-dsa}}, {{slh-dsa}} and {{fn-dsa|FN-DSA}} (FIPS 206, not yet published), \"ASAP\", with no date and no chain named [[CU-0140]].",
+          "short": "Plans post-quantum wallet key generation and signing with {{ml-dsa}}, {{slh-dsa}} and FN-DSA, \"ASAP\"; no date or chain.",
+          "refs": [
+            "CU-0140"
+          ]
+        },
+        "transport": {
+          "level": "planned",
+          "text": "10 Dec 2026: Turnkey picked {{ml-kem|ML-KEM-1024}} (HPKE KEM ID 0x0042, from an IETF draft, not hybrid) for the encrypted channels that carry key imports, key exports and messages from its enclaves to users; it is also the top candidate for enclave provisioning, which uses P-256 and ECDH today [[CU-0140]]. On import and export, the encrypted payload is key material, so a post-quantum KEM there also protects keys in flight; the ML-KEM channel does not authenticate the sender, so Turnkey signs the bundles with ML-DSA-87 for their authenticity [[CU-0140]]. No date is given, and no post-quantum TLS on its public API is stated.",
+          "short": "ML-KEM-1024 picked for the encrypted channels carrying key imports and exports; no date; no API TLS statement.",
+          "refs": [
+            "CU-0140"
+          ]
+        }
+      },
+      "key_tech": "TEE",
+      "enclaves": [
+        "aws-nitro-enclaves"
+      ],
+      "schemes": [
+        "ml-dsa",
+        "slh-dsa",
+        "fn-dsa",
+        "ml-kem"
+      ],
+      "today": [],
+      "milestone": {
+        "text": "No date published: the changes are to ship \"ASAP\", backwards-compatible ones first, then breaking changes [[CU-0140]]",
+        "refs": [
+          "CU-0140"
+        ]
+      },
+      "details": [
+        {
+          "text": "Turnkey says it uses secure enclaves to deploy software internally, and calls the move \"Project Q\", its highest-priority effort [[CU-0140]].",
+          "refs": [
+            "CU-0140"
+          ]
+        },
+        {
+          "text": "Its enclave provisioning signs remote attestations with P-384, and Turnkey tracks the attestation scheme of AWS Nitro Enclaves, which AWS signs with classical {{ecdsa}} P-384 [[CU-0140]] [[SE-0018]].",
+          "refs": [
+            "CU-0140",
+            "SE-0018"
+          ]
+        },
+        {
+          "text": "It is changing its APIs so that transport ciphertext is ephemeral, purged after a time. This cuts what Turnkey stores; it does not stop traffic from being recorded in transit [[CU-0140]].",
+          "refs": [
+            "CU-0140"
+          ]
+        }
+      ],
+      "as_of": "2026-12-15",
+      "uses": [
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-44",
+          "purpose": "other: API authentication",
+          "status": "planned",
+          "refs": [
+            "CU-0140"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "ML-DSA-87",
+          "purpose": "other: bundle signing",
+          "status": "planned",
+          "refs": [
+            "CU-0140"
+          ]
+        },
+        {
+          "scheme": "ml-kem",
+          "params": "ML-KEM-1024 (HPKE KEM ID 0x0042, draft)",
+          "purpose": "key exchange / transport",
+          "status": "planned",
+          "refs": [
+            "CU-0140"
+          ]
+        },
+        {
+          "scheme": "ml-dsa",
+          "params": "",
+          "purpose": "transaction signing",
+          "status": "planned",
+          "refs": [
+            "CU-0140"
+          ]
+        },
+        {
+          "scheme": "slh-dsa",
+          "params": "",
+          "purpose": "transaction signing",
+          "status": "planned",
+          "refs": [
+            "CU-0140"
+          ]
+        },
+        {
+          "scheme": "fn-dsa",
+          "params": "",
+          "purpose": "transaction signing",
+          "status": "planned",
+          "refs": [
+            "CU-0140"
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "text": "None of the 7 vendors here that sign with {{mpc}} (key technology MPC, both or MPC + TEE) reports a post-quantum threshold protocol in production with customer assets: Silence Laboratories offers its post-quantum MPC to select design partners, Safeheron runs a testnet pilot, DFNS targets a threshold library in the second half of 2027, Fireblocks describes research and implementations rolling out through 2027, Utila names no date for its keys (its live part is the key exchange of its API), Blockdaemon targets Q1 2027 to confirm its own threshold approach [[CU-0158]], and Cordial Systems has published none [[CU-0030]] [[CU-0032]] [[CU-0040]] [[CU-0038]] [[CU-0107]] [[CU-0031]] [[CU-0109]].",
+      "refs": [
+        "CU-0030",
+        "CU-0032",
+        "CU-0040",
+        "CU-0038",
+        "CU-0107",
+        "CU-0031",
+        "CU-0109",
+        "CU-0158"
+      ]
+    },
+    {
+      "text": "No vendor here has post-quantum chain support in production with customer assets; the 1 testing entry (Safeheron) is a testnet pilot with banks [[CU-0032]]. Silence Laboratories plans {{slh-dsa}} {{mpc}} signing on Canton for January 2027, after a test-network demonstration with no named customer [[CU-0152]]; Fireblocks plans wallet signing through 2027, aligned with each chain, after a single NEAR mainnet demonstration account [[CU-0038]] [[CU-0001]]; Utila and Turnkey plan post-quantum signing with no date and no chain named [[CU-0107]] [[CU-0140]]. Blockdaemon targets Q1 2027 for a readiness status and a signing strategy for each network it supports, but names no network and no scheme [[CU-0158]]; Cordial Systems, DFNS, Kaleido and Privy have published no post-quantum chain support (searched 2026-12-11; Privy 2026-12-12; Cordial Systems 2026-12-13; DFNS 2026-12-15; Blockdaemon 2026-12-22).",
+      "refs": [
+        "CU-0032",
+        "CU-0152",
+        "CU-0038",
+        "CU-0001",
+        "CU-0107",
+        "CU-0140",
+        "CU-0158"
+      ]
+    },
+    {
+      "text": "Until post-quantum threshold signing is in production, interim models (HSMs, enclaves) hold or rebuild the whole key in one place [[CU-0040]] [[CU-0002]]. Encrypted key-share backups and API credentials also need post-quantum protection [[CU-0038]] [[CU-0107]]. Post-quantum threshold schemes will also need share refresh and recovery [[CU-0002]].",
+      "refs": [
+        "CU-0040",
+        "CU-0002",
+        "CU-0038",
+        "CU-0107"
+      ]
+    },
+    {
+      "text": "Utila lists on-chain multi-party controls as one route, beside {{mpc}} and {{hsm}} signing without MPC [[CU-0107]]. It does not say on which chains, or whether each party would sign with a post-quantum scheme. Such controls resist a quantum attacker only where the chain or an account contract checks a post-quantum signature from enough parties to reach the threshold, and no signer, recovery, module or upgrade path still accepts a classical signature.",
+      "refs": [
+        "CU-0107"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "text": "If your custodian signs with {{mpc}}, ask which threshold protocol it will use for the post-quantum signature your chains adopt, and how keys are held until that protocol is in production (several plan an interim stage in HSMs or enclaves) [[CU-0006]] [[CU-0040]]; if it signs in {{hsm|HSMs}}, ask which HSM and whether its firmware offers that signature [[CU-0009]].",
+      "refs": [
+        "CU-0006",
+        "CU-0040",
+        "CU-0009"
+      ]
+    },
+    {
+      "text": "A post-quantum key exchange on a vendor's API keeps that link's recorded traffic confidential; it does not make signing, API authentication or key backups post-quantum, so ask about each of those apart [[CU-0107]].",
+      "refs": [
+        "CU-0107"
+      ]
+    }
+  ]
+}

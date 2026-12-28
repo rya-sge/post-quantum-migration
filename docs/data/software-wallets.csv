@@ -1,0 +1,19 @@
+id,name,as_of,status_level,status_where,status_via,status_short,status_refs
+metamask,MetaMask,2026-12-17,research,,,"11 Dec 2026: a published commitment to a roadmap ""over the coming months""; only an experimental proof of concept.",SW-0037 SW-0001
+phantom,Phantom,2026-12-22,planned,,,"9 Dec 2026: Phantom published a plan with post-quantum backup keys targeted for March 31, 2027; no scheme named.",SW-0038
+trust-wallet,Trust Wallet,2026-12-17,none,,,Hosts a 14 Dec 2026 joint statement it is not a named signatory of; no plan of its own.,SW-0039
+coinbase-wallet,Coinbase Wallet / Base app,2026-12-22,none,,,,
+rabby,Rabby,2026-12-17,research,,,"17 Dec 2026: a Quantum Migration label, route and icon in an unmerged draft; nothing implemented behind it.",SW-0040
+exodus,Exodus,2026-12-22,none,,,,
+pera,Pera (Algorand),2026-12-22,production,,,,SW-0008 SW-0009
+zodl,Zodl (Zcash),2026-12-22,production,,,18 Dec 2026: Zodl 3.23.0 ships NU8 post-quantum transparent addresses; the user picks which funds to move.,SW-0044 SW-0045 CH-0914
+meteor,Meteor Wallet (NEAR),2026-12-22,production,,,ML-DSA-65 full-access keys on NEAR since July 2026; the account stays exposed until the old key is revoked.,CH-0869
+near-mobile,NEAR Mobile,2026-12-22,production,,,"Post-quantum ML-DSA-65 vaults since 4.1, 9 Nov 2026; funds have to be moved in, not converted.",SW-0046
+gram-wallet,Gram Wallet (TON),2026-12-22,live,,,TON says Gram Wallet registers ML-DSA-44 and SLH-DSA-SHA2-192s backup keys; the commitment signs nothing.,CH-0990 CH-0989
+my-wallet,My Wallet (TON),2026-12-22,partly-live,,,"15 Dec 2026, version 26.12.2: post-quantum backup keys; transfers are still confirmed with the regular signature.",SW-0049
+slush,Slush (Sui),2026-12-22,live,,,"18 Dec 2026: Sui records a Slush public release; Slush's own last word was ""coming soon"", on 17 Dec.",SW-0050 SW-0041
+electrum,Electrum,2026-12-22,none,,,,SW-0014
+sparrow,Sparrow,2026-12-17,none,,,"No post-quantum plan; the maintainer says real protection needs a Bitcoin soft fork, which a wallet cannot add.",SW-0015
+bitcoin-core,Bitcoin Core wallet,2026-12-17,none,,,,SW-0017
+q-proof,Q-Proof,2026-12-17,research,,,"Released 13 Dec 2026, not audited: an optional wallet overlay; a spend without its shadow signature still confirms.",SW-0036 SW-0024 SW-0033 SW-0026 SW-0025
+zengo,Zengo,2026-12-17,none,,,"No post-quantum plan published: no mention of ""quantum"" in Zengo's posts, help center, research page or GitHub repository names.",

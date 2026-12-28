@@ -3,7 +3,7 @@ pq-readability-nav#D2-#D5)."""
 
 from __future__ import annotations
 
-from ..sitedata import CATEGORY_TITLES, LEGACY_KEYS_LABELS, LEGEND, LEVEL_BANDS, TESTING_WHERE, Site
+from ..sitedata import ACCOUNTS_VIA, CATEGORY_TITLES, LEGACY_KEYS_LABELS, LEGEND, LEVEL_BANDS, TESTING_WHERE, Site
 from .base import AUTHOR_LINKS, CONTACT_URL, LOGO_LINK, SITE_NAME, PageContext, contact_note, esc, external_link, page, status_badge, time_tag
 from .category import USABLE_TODAY_LABELS
 from .changelog import FEED_PATH
@@ -393,9 +393,10 @@ file holds it, or, for a reference of another page, the name of its file, such a
 for a long cell, which adds no fact of its own.</li>
 <li><code>refs</code>: the reference ids the cell cites.</li>
 <li><code>where</code>: on a Testing cell, where the post-quantum signatures run: {where_tags}.</li>
-<li><code>via</code>: on a Blockchains Accounts cell, how the post-quantum keys are reached.
-<code>contracts</code>: only through a contract the holder must deploy or move to.
-<code>backup</code>: a post-quantum key can be registered on chain but cannot sign a spend yet.</li>
+<li><code>via</code>: on a Blockchains Accounts cell, how the post-quantum keys are reached, shown beside the badge.
+<code>contracts</code> (&ldquo;{esc(ACCOUNTS_VIA["contracts"])}&rdquo;): only through a contract the holder must deploy or
+move to. <code>backup</code> (&ldquo;{esc(ACCOUNTS_VIA["backup"])}&rdquo;): a post-quantum key can be registered on chain
+but cannot sign a spend yet.</li>
 <li><code>{USABLE_TODAY_FIELD}</code>: on a Blockchains row, in the JSON only, whether a holder can use post-quantum keys
 today. It is derived from the Accounts level and <code>via</code>, never stored in the data.</li>
 <li><code>legacy_keys</code>: on a Blockchains row, the &ldquo;Old keys&rdquo; answer: what migrating does to the
