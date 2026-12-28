@@ -3968,7 +3968,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "Post-quantum authorisation for unshielded spending is still a problem statement (MPS-0051), with no scheme, no date and no migration described [[CH-0119]] [[CH-0204]]. Midnight's blog has published nothing newer on it than its update of 16 Dec 2026, so an unshielded output's {{schnorr|Schnorr}} key is all it has [[CH-1103]] (searched 2026-12-28)",
+        "refs": [
+          "CH-0119",
+          "CH-0204",
+          "CH-1103"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -4391,7 +4400,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "Spend authorisation stays elliptic-curve based, with no migration planned: the roadmap still lists Seraphis and Jamtis as upcoming without calling them post-quantum [[CH-0091]]. The fully post-quantum sketch of 5 Dec 2026, which would migrate through a turnstile, is one researcher's proposal still open for discussion [[CH-0289]] (searched 2026-12-28)",
+        "refs": [
+          "CH-0091",
+          "CH-0289"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -5001,7 +5018,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "Litecoin's plan of 21 Dec 2026 moves no account key: ordinary spends are to follow whatever approach Bitcoin settles on, and MWEB's exit-only fallback still signs with {{ecdsa|ECDSA}} [[CH-1105]] [[CH-1106]]. The plan has had no revision since it was published (searched 2026-12-28)",
+        "refs": [
+          "CH-1105",
+          "CH-1106"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6006,7 +6031,17 @@
           ]
         }
       ],
-      "as_of": "2026-12-27",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Injective's statement of 4 Dec 2026 makes “replacing signing keys without changing account addresses” a design priority, and proposal 729, passed on 27 Dec, repeats it as account key migration without changing addresses [[CH-0254]] [[CH-1205]]. Neither says whether the replaced {{ecdsa|ECDSA}} key keeps any authority, and the roadmap the statement promised is not yet published (searched 2026-12-28). Circle's PQ Registry lists Injective among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-0254",
+          "CH-1205",
+          "CH-1254",
+          "CH-1255"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6176,7 +6211,17 @@
           "id": "op-stack"
         }
       ],
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "Ink has published no plan for its accounts: its documentation holds no statement on post-quantum accounts, and OP Labs' roadmap of 16 Dec 2026 is an upstream plan Ink has not adopted [[CH-0280]] [[CH-0903]] (searched 2026-12-28). Circle's PQ Registry lists Ink among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-0280",
+          "CH-0903",
+          "CH-1254",
+          "CH-1255"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6580,7 +6625,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "IOTA's plan is native Move verification of {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}}, which an IOTA member called “on the short-term roadmap” on 11 Dec 2026, for use in Move authenticators [[CH-0506]] [[CH-0505]]. Nothing published says what becomes of an account's {{eddsa|Ed25519}} key once a post-quantum authenticator is set, and the issue has no newer reply (searched 2026-12-28)",
+        "refs": [
+          "CH-0506",
+          "CH-0505"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6992,7 +7045,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "MultiversX has published no official plan: the only design is a discussion draft of 27 Oct 2026 that calls itself not an official publication [[CH-0519]]. That draft would have {{eddsa|Ed25519}} stop authorising spending on every account at once at activation, with no date [[CH-0519]] (searched 2026-12-28)",
+        "refs": [
+          "CH-0519"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -7192,7 +7252,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Replaced",
+        "text": "Kaia's plan builds on AccountUpdate, which it describes as “replacing an account's key without moving assets”: the account changes its key and keeps its address, balances and approvals, and post-quantum key types are to be added by the end of Q1 2027 [[CH-0526]]. AccountUpdate can be sent again to set another key, and the plan does not say whether a post-quantum key can sit beside a classical one in Kaia's weighted multisig key type [[CH-0527]]",
+        "refs": [
+          "CH-0526",
+          "CH-0527"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -7414,7 +7482,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "Mantle has chosen no account design: its article of 3 Dec 2026 reports proofs of concept and verification tests on its Sepolia testnet, says it will share its direction once that work is done, and leaves any change to externally owned accounts to Ethereum [[CH-1074]] (searched 2026-12-28)",
+        "refs": [
+          "CH-1074"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -8046,7 +8121,16 @@
           "id": "cosmos"
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "MANTRA has published no plan: its node still runs a fork of Cosmos SDK v0.53 with Ethereum-style secp256k1 keys, from before the SDK's opt-in {{ml-dsa|ML-DSA}} accounts, and none of its repository's changes since 12 Dec touches signatures [[CH-0625]] [[CH-0623]] [[CH-0029]] (searched 2026-12-28)",
+        "refs": [
+          "CH-0625",
+          "CH-0623",
+          "CH-0029"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9410,7 +9494,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Revoked",
+        "text": "Under IIP-64, a draft, an existing 0x account binds a post-quantum key and then signs its new transactions with both keys; activating post-quantum-only mode “permanently retires the account's legacy ECDSA key” [[CH-1121]]. Until the holder does so, legacy transactions signed with {{ecdsa|ECDSA}} alone are still accepted at the first stage, and a later governance-gated fork, with no height set, would retire them network-wide [[CH-1121]]. None of these rules is active on mainnet [[CH-1119]]",
+        "refs": [
+          "CH-1121",
+          "CH-1119"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9630,7 +9722,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "HSK Chain has published no plan for its accounts: HashKey Group's announcement of 21 Dec 2026 says only that the group is exploring post-quantum signatures and migration frameworks, and the chain's own cryptography documentation describes its classical scheme alone [[CH-1136]] [[CH-1137]]. Every account's {{ecdsa|ECDSA}} key is all it has (searched 2026-12-28)",
+        "refs": [
+          "CH-1136",
+          "CH-1137"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9824,13 +9924,20 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "see_also": [
         {
           "category": "chains",
           "id": "avalanche"
         }
       ],
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "Kite has published no plan for its accounts: its developer documentation, unchanged since June 2026, has no page on cryptography at all [[CH-1147]] (searched 2026-12-28)",
+        "refs": [
+          "CH-1147"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9879,7 +9986,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "MegaETH has published no plan for its accounts: its blog and news index and its documentation repository say nothing about post-quantum cryptography, so every account's {{ecdsa|ECDSA}} key is all it has [[CH-1148]] [[CH-1149]] (searched 2026-12-28)",
+        "refs": [
+          "CH-1148",
+          "CH-1149"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9929,13 +10044,21 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "see_also": [
         {
           "category": "chains",
           "id": "optimism"
         }
       ],
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "Manta Pacific has published no plan for its accounts: its documentation, unchanged since August 2026, mentions the subject nowhere, and its site has no working news index [[CH-1150]] [[CH-1151]] (searched 2026-12-28)",
+        "refs": [
+          "CH-1150",
+          "CH-1151"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9985,7 +10108,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "see_also": [
         {
           "category": "rollup-proofs",
@@ -9996,6 +10119,14 @@
           "id": "optimism"
         }
       ],
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "Katana has published no plan for its accounts: its blog index and its documentation say nothing about post-quantum cryptography, so every account's {{ecdsa|ECDSA}} key is all it has [[CH-1152]] [[CH-1153]] (searched 2026-12-28)",
+        "refs": [
+          "CH-1152",
+          "CH-1153"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
