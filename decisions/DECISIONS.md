@@ -311,6 +311,7 @@ Each entry says who decided:
   - [D440 — A written review of the Ethereum page, applied where its primary source confirms it (2026-12-27)](#d440--a-written-review-of-the-ethereum-page-applied-where-its-primary-source-confirms-it-2026-12-27)
   - [D442 — Passkey authenticators get a category of their own, under Wallets, rating the authenticator alone (2026-12-27)](#d442--passkey-authenticators-get-a-category-of-their-own-under-wallets-rating-the-authenticator-alone-2026-12-27)
   - [D443 — An upgrade path can say who ordered its steps, where no single body published them (2026-12-27)](#d443--an-upgrade-path-can-say-who-ordered-its-steps-where-no-single-body-published-them-2026-12-27)
+  - [D449 — The exposed-keys comparison says what each network-wide count measures, and the DefiLlama row keeps its 17 December figure (2026-12-28)](#d449--the-exposed-keys-comparison-says-what-each-network-wide-count-measures-and-the-defillama-row-keeps-its-17-december-figure-2026-12-28)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -5583,6 +5584,20 @@ This was first set aside as being about a validator that is moving, while the ce
 **Alternatives considered:** rewording the heading for every chain, refused by the maintainer.
 
 **Decided by:** the maintainer on 27 December 2026, for the field and for Bitcoin's value. Ethereum's value is an assistant application of the same ruling, which the maintainer can reverse. The validator's rules are an assistant default.
+
+### D449 — The exposed-keys comparison says what each network-wide count measures, and the DefiLlama row keeps its 17 December figure (2026-12-28)
+
+**Decision:** on the exposed-keys page, the "How the method differs" cells of the DefiLlama and Chainalysis rows say what each source counts and when, from the sources read live on 28 December 2026. DefiLlama splits its count into reused addresses, P2PK, Taproot and other, and treats a hashed address as exposed after its first spend. Chainalysis measured over about a week from 3 December, counts coins unmoved for ten years as lost, and does not say which address types it counts as exposed.
+
+- The rest of the gap between 28.5% and 33% is left unexplained, because neither source gives enough method to trace it.
+- The section's fixed prose no longer calls the Chainalysis figure "dollars that moved": two of the three figures are whole-chain shares. The phrases that the tests pin are kept.
+- The DefiLlama row stays at 28.5% with its own date, 17 December, although the live page showed 27.1% for 27 December. Refreshing it is a separate change with a re-dated reference.
+
+**Why:** the two network-wide figures differ by 4.5 points, and the page did not say why. The table should explain the difference only as far as the sources support. The figures were not in question, so no count changes.
+
+**Alternatives considered:** a paragraph under the table instead of the table cells; refreshing DefiLlama's figure in the same change.
+
+**Decided by:** the maintainer asked for the explanation. The run orchestrator ruled on the fixed prose and on keeping the 17 December figure, on the seat's recommendation.
 
 ## Design, accessibility and theme
 

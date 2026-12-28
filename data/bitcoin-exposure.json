@@ -476,7 +476,7 @@
    "refs": [
     "BX-0004"
    ],
-   "difference": "A whole-chain count, against our 100 addresses. Its P2PK figure sits inside our sampled range, and its reused-address total is the one our 1,528,060 BTC of exposed non-Taproot balance is a floor under."
+   "difference": "A whole-chain count, against our 100 addresses, split into reused addresses, P2PK (with Satoshi's coins), Taproot and other; its key-exposure column treats a hashed address as exposed after its first spend, and the page gives no other method. Its P2PK figure sits inside our sampled range, and its reused-address total is the one our 1,528,060 BTC of exposed non-Taproot balance is a floor under."
   },
   {
    "source": "Chainalysis, on X",
@@ -486,7 +486,7 @@
     "CH-0166",
     "CH-1217"
    ],
-   "difference": "A whole-chain share, by a count whose method the article does not give, against our 100 addresses. The figure was read in the article the post links."
+   "difference": "A whole-chain share measured over about a week from 3 December and published on 11 December, six days before DefiLlama's count, while coins were still moving out of exposed addresses. It counts coins unmoved for ten years as lost and puts about 2 million of them in exposed addresses, but it does not say which address types it counts as exposed, so the rest of the gap with DefiLlama cannot be traced from either source. The figure was read in the article the post links."
   },
   {
    "source": "This page",

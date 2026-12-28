@@ -507,11 +507,12 @@ def _comparison(data: dict, site: Site, ctx: PageContext) -> str:
     )
     return (
         '<section id="comparison">\n<h2>How this compares with other counts</h2>\n'
-        "<p>Three published figures for the same question disagree, and the disagreement is the useful part. One "
-        "counts the whole chain, one counts dollars that moved, and this page counts 100 addresses by hand.</p>\n"
+        "<p>Three published figures for the same question disagree, and the disagreement is the useful part. Two "
+        "count the whole chain, on different dates and by different rules, and this page counts 100 addresses "
+        "by hand.</p>\n"
         + _table(COMPARISON_COLUMNS, rows, "exposure-comparison", "Published counts of exposed Bitcoin supply")
-        + "\n<p>None of the three contradicts another. A whole-chain share, a floor from a short list and an "
-        "amount moved in a month are three different measurements, and a reader who takes one of them as "
+        + "\n<p>None of the three contradicts another. Two whole-chain shares and a floor from a short list "
+        "are three different measurements, and a reader who takes one of them as "
         "&ldquo;the&rdquo; number will misread the other two.</p>\n"
         "<p>The shares are also falling, which is easy to misread. DefiLlama puts the drop at about seven "
         "percentage points over thirty days, but no key becomes private again: the share falls only because "

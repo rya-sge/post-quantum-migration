@@ -6255,5 +6255,23 @@
     "url": "https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20260709-finma-aufsichtsmitteilung-05-2026.pdf?sc_lang=en&hash=0C6FDB12F5427E073560E67D88CCEB96",
     "kind": "official",
     "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1248",
+    "title": "Winter Solstice README (commit fdd9899): research code for a SHA-256 one-time signature for Bitcoin; \"has not been audited\", \"no BIP yet\", and Bitcoin needs \"a soft fork that adds a signature-checking opcode\" to verify it",
+    "publisher": "Artema Labs (artemalabs/winter-solstice, GitHub)",
+    "date": "2026-12-28",
+    "url": "https://github.com/artemalabs/winter-solstice/blob/fdd9899079afd4d5f65789442462b21afc8614b5/README.md",
+    "kind": "code",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1249",
+    "title": "Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains (arXiv:2612.35465v1)",
+    "publisher": "Artema Labs (arXiv)",
+    "date": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.35465v1",
+    "kind": "official",
+    "accessed": "2026-12-28"
   }
 ]
