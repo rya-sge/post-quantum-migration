@@ -63,7 +63,7 @@ def stacked_parts(numbers: str) -> tuple[int, list[tuple[int, str]]]:
 
 def overview_html(page_html: str) -> str:
     start = page_html.index('<figure class="overview"')
-    end = page_html.index("</ul></figure>", start)  # the stacked chart's end; the top-chains figure follows
+    end = page_html.index("</ul></figure>", start)  # the stacked chart's end
     return page_html[start:end + len("</ul></figure>")]
 
 
@@ -367,10 +367,12 @@ class BlockchainsTopChainsTest(unittest.TestCase):
         best = sorted(self.ranks.items(), key=lambda pair: pair[1])[:TOP_CHAINS_SHOWN]
         self.assertEqual([(int(rank), row_id) for rank, row_id in self.listed], [(rank, row_id) for row_id, rank in best])
         self.assertEqual(self.page.count('<ol class="top-chains">'), 1)
-        # Above the table, where D397 does not reach it. Its items link to `#row-x`, so it is navigation and not
-        # a figure, and a list whose only purpose is to take a reader to a row is of no use once they have
-        # scrolled past the rows (log D397, scope note 2026-12-25). The charts stay below.
-        self.assertTrue(self.page.index('<figure class="top-chains-figure">') < self.page.index('<table class="status-table"'))
+        # Below the table, in a closed fold (pq-improvement-report#D13, which supersedes log D397's scope note of
+        # 2026-12-25 that kept it above): above the rows it pushed the first chain row a screen down on a phone.
+        self.assertTrue(self.page.index('<figure class="top-chains-figure">') > self.page.index('</table>'))
+        fold = self.page.index('<details class="top-chains-fold">')
+        self.assertLess(fold, self.page.index('<figure class="top-chains-figure">'))
+        self.assertNotIn('<details class="top-chains-fold" open', self.page)
 
     def test_each_listed_chain_shows_its_accounts_and_consensus_badges(self):
         items = re.findall(r"<li><span class=\"top-chains-rank\">.*?</li>", self.figure)

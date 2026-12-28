@@ -6,7 +6,7 @@ import calendar
 import unicodedata
 
 from ..sitedata import (
-    TABLE_FILTERS, CATEGORY_TITLES, CHAIN_PAGES, EXTRA_COLUMNS, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER,
+    ACCOUNTS_VIA, TABLE_FILTERS, CATEGORY_TITLES, CHAIN_PAGES, EXTRA_COLUMNS, KEY_TECH_LABELS, LEGEND, PATH_OTHER_LAYER,
     TESTING_WHERE, USE_PURPOSES, USE_SCHEME_NOT_NAMED, VENDOR_LINK_CATEGORIES, MarketRank, Site, diagram_placements,
 )
 from . import charts
@@ -80,6 +80,36 @@ X_PROFILE = "https://x.com/"  # a row's `channels.x` handle links here (N5)
 NODE_UPGRADES_PAGE = "node-upgrades.html"  # linked above the chains table and from each chains row (pq-plan73#D48)
 READY_BADGE_LAYER = "accounts"  # the cell that carries a row's "Ready for users: n of m" (pq-readability-nav#D17)
 
+# "Usable today" (pq-improvement-report#D6, #D41): whether a holder can use post-quantum keys on mainnet today, derived
+# from the Accounts cell and never stored. The words a reader sees for each answer.
+USABLE_TODAY_LABELS = {"yes": "Yes", "smart-account": "Via a smart account", "not-yet": "Not yet", "na": "n/a"}
+USABLE_TODAY_LEVELS = frozenset({"production", "live", "partly-live"})  # on mainnet, for anyone (D6)
+USABLE_TODAY_CATEGORY = RANK_CHAINS  # Blockchains only (pq-improvement-report#D18)
+USABLE_TODAY_HEADING = "Usable today"
+CHECKED_WORD = "Checked"  # the line under every row's name, its `as_of` (pq-improvement-report#D10, #D31)
+
+
+def usable_today(accounts_cell: dict) -> str:
+    """The one place the Usable today rule lives (pq-improvement-report#D6, #D41): "yes" for In production, Live or
+    Partly live with no `via`; "smart-account" for those levels with `via: contracts`; "not-yet" for Testing and below
+    (testnets included) and for `via: backup`; "na" for an n/a cell. The row's line, its search words and the export
+    all call this, never re-derive it."""
+    level = accounts_cell.get("level")
+    if level == "na":
+        return "na"
+    if level not in USABLE_TODAY_LEVELS:
+        return "not-yet"
+    via = accounts_cell.get("via")
+    if via is None:
+        return "yes"
+    return "smart-account" if via == "contracts" else "not-yet"
+
+
+def _usable_today_words(entry: dict) -> str:
+    """The row's answer as the reader sees it, or "" where the row has no Accounts cell to answer from."""
+    accounts = (entry.get("layers") or {}).get("accounts")
+    return USABLE_TODAY_LABELS[usable_today(accounts)] if accounts else ""
+
 
 def render(site: Site) -> dict[str, str]:
     return {f"{category_id}.html": _category_page(category_id, site) for category_id in CATEGORY_TITLES}
@@ -100,8 +130,8 @@ def _category_page(category_id: str, site: Site) -> str:
         figures_at(ctx.path, "intro", site, ctx),
         f'<p class="as-of">Data as of {time_tag(category.get("as_of", ""))}.</p>',
         _node_upgrades_note(category_id, site, ctx),
-        top_chains_figure(category, category.get("entries", []), site, ctx),
         _status_table(category_id, category, site, ctx),
+        top_chains_figure(category, category.get("entries", []), site, ctx),
         READING_THIS_TABLE_HEADING,
         legend_line(ctx, provider=bool(category.get("provider"))),
         _legend_note(category, site, ctx),
@@ -198,6 +228,7 @@ OVERVIEW_NOT_COUNTED = "not counted in the level"  # a SECONDARY_LAYERS bar's no
 # could use, and the page's legend keys the nine levels alone, which `checks.py` holds a chart to.
 OVERVIEW_ONLY_RECORDED = "only the rows with a cell"
 TOP_CHAINS_SHOWN = 10
+TOP_CHAINS_SUMMARY = "The ten best-ranked chains by market cap"
 
 
 OVERVIEW_PER_LAYER = "a row appears once per layer"  # so nobody adds the bars together (log D241)
@@ -206,7 +237,7 @@ OVERVIEW_PER_LAYER = "a row appears once per layer"  # so nobody adds the bars t
 def overview(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> str:
     """The category at a glance (pq-readability-nav#D11, #D12, #D13): a bar per layer of its rows per level, as the
     table counts them. It follows the table under "Reading this table" (log D397); the ranked chains page's ten
-    best-ranked chains stay above the table, in `top_chains_figure`. The summary line stays its text equivalent (log D148).
+    best-ranked chains are a fold of their own right after the table, in `top_chains_figure`. The summary line stays its text equivalent (log D148).
 
     The figure names the table its segments filter, so `site.js` can wire the two together (log D241)."""
     optional = frozenset(category.get("optional_layers") or ())
@@ -220,13 +251,18 @@ def overview(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> 
 
 
 def top_chains_figure(category: dict, rows: list[dict], site: Site, ctx: PageContext) -> str:
-    """The ten best-ranked chains, each a link to its row. Above the table, and only where there is a rank file.
+    """The ten best-ranked chains, each a link to its row, only where there is a rank file. Right below the table, in
+    a closed fold (pq-improvement-report#D13).
 
-    It stood inside the overview figure, and D397 carried the whole of that below the rows. The maintainer ruled
-    it back: this is navigation rather than a figure, so D397 does not reach it, and a list whose only purpose is
-    to take a reader to a row is of no use once they have scrolled past the rows (log D397, scope note
-    2026-12-25)."""
-    return _top_chains(rows, _market_rank(category.get("id", ""), site))
+    It stood inside the overview figure, D397 carried that below the rows, and the maintainer then ruled the list
+    back above the table as navigation (log D397, scope note 2026-12-25). The improvement plan moved it below again:
+    above the table it pushed the first chain row a screen down on a phone, and the Top 10 button already shows the
+    same rows in the table. Closed, it costs one line under the rows."""
+    figure = _top_chains(rows, _market_rank(category.get("id", ""), site))
+    if not figure:
+        return ""
+    return (f'<details class="top-chains-fold"><summary>{TOP_CHAINS_SUMMARY}</summary>'
+            f'{figure}</details>')
 
 
 def _layer_bar(rows: list[dict], layer: str, optional: bool = False) -> charts.Bar:
@@ -324,7 +360,8 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
     with_a_page = set(CHAIN_PAGES) if category_id == RANK_CHAINS else set()
     rows = "\n".join(
         _status_row(entry, layers, show_today, market_rank, site, ctx, show_stage, groups[entry.get("id", "")],
-                    shown_columns, upgrade_counts, today_heading, entry.get("id", "") in with_a_page)
+                    shown_columns, upgrade_counts, today_heading, entry.get("id", "") in with_a_page,
+                    show_usable_today=category_id == USABLE_TODAY_CATEGORY)
         for entry in entries
     )
     caption = f"Post-quantum status of {esc(category.get('title', ''))}"
@@ -332,6 +369,7 @@ def _status_table(category_id: str, category: dict, site: Site, ctx: PageContext
         _rank_source(market_rank)
         + _filter_bar(category_id, category.get("filters", []), groups, len(entries), layers, category)
         + _row_filter_box(category_id, ctx)
+        + _sort_by(category_id, ranked=market_rank is not None)
         + _view_switch(category_id, head.count('class="in-panel"'), list_first)
         + f'<div class="rows-and-panel{"" if list_first else " full-table"}" id="rows-{esc(category_id)}">'
         + table_scroll(f"Post-quantum status of {category.get('title', '')}") + f'<table class="status-table" id="table-{esc(category_id)}">\n<caption>{caption}</caption>\n'
@@ -409,6 +447,21 @@ def _row_filter_box(category_id: str, ctx: PageContext) -> str:
         f'The full texts are on the <a href="{ctx.link("search.html")}">Search page</a>.</p>'
         f'<p class="row-filter-count" aria-live="polite"></p></div>\n'
     )
+
+
+SORT_BY_CHOICES = {"rank": "Rank", "name": "Name", "checked": "Last checked, newest first"}
+
+
+def _sort_by(category_id: str, ranked: bool) -> str:
+    """A "Sort by" control above the table (pq-improvement-report#D10, #D31), wired by site.js beside the filters and
+    hidden without the script, when the rows keep the order the build wrote: by rank where the page is ranked, by name
+    elsewhere. "Rank" is offered only where there is a rank; the first choice is that built order."""
+    choices = [key for key in SORT_BY_CHOICES if ranked or key != "rank"]
+    select_id = f"sort-by-{esc(category_id)}"
+    options = "".join(f'<option value="{key}">{esc(SORT_BY_CHOICES[key])}</option>' for key in choices)
+    return (f'<div class="sort-by" data-sort-table="table-{esc(category_id)}" hidden>'
+            f'<label for="{select_id}">Sort by</label>'
+            f'<select id="{select_id}" aria-controls="table-{esc(category_id)}">{options}</select></div>\n')
 
 
 # The groups of the filter bar (the person's request, 2026-12-13), each computed from data the page already shows.
@@ -558,9 +611,11 @@ def _status_row(
     entry: dict, layers: list[str], show_today: bool, market_rank: MarketRank | None, site: Site, ctx: PageContext,
     show_stage: bool = False, groups: list[str] | None = None, shown_columns: list[str] | None = None,
     upgrade_counts: dict[str, int] | None = None, today_heading: str = TODAY_HEADING_DEFAULT,
-    chain_page: bool = False,
+    chain_page: bool = False, show_usable_today: bool = False,
 ) -> str:
     shown_columns = shown_columns or []
+    # Usable today on the Blockchains rows only (pq-improvement-report#D18, #D30); the ranked page is that page.
+    usable = _usable_today_words(entry) if show_usable_today else ""
     cells = []
     if market_rank:
         rank = market_rank.by_entry.get(entry.get("id", ""))
@@ -568,7 +623,8 @@ def _status_row(
         cells.append(f'<td data-label="{RANK_HEADING}" data-sort="{rank if rank is not None else ""}">{shown}</td>')
     # The same test the details section itself applies, so the link appears exactly where the section does (#D286).
     cells.append(_name_cell(entry, site, ctx,
-                            filter_text=_row_filter_text(entry, layers, market_rank, site, shown_columns),
+                            filter_text=_row_filter_text(entry, layers, market_rank, site, shown_columns, usable),
+                            usable=usable,
                             show_details=has_details(entry, site, ctx, layers,
                                                      (upgrade_counts or {}).get(entry.get("id", ""), 0),
                                                      chain_page=chain_page)))
@@ -610,9 +666,12 @@ def fold_for_filter(text: str) -> str:
 
 
 def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | None, site: Site,
-                     shown_columns: list[str] | None = None) -> str:
-    """The words a row shows, folded, for the "Filter rows" box (#D43): never the full texts behind a short line."""
+                     shown_columns: list[str] | None = None, usable: str = "") -> str:
+    """The words a row shows, folded, for the "Filter rows" box (#D43): never the full texts behind a short line.
+    Usable today and the `via` tag are among them, with no filter button of their own (pq-improvement-report#D29)."""
     words = [entry.get("name", ""), entry.get("kind", "")]
+    if usable:
+        words.append(f"{USABLE_TODAY_HEADING} {usable}")
     for column in shown_columns or []:
         value = entry.get(EXTRA_COLUMNS[column])
         if column == "country":
@@ -624,7 +683,8 @@ def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | N
     for layer in layers:
         cell = (entry.get("layers") or {}).get(layer) or {}
         level = LEGEND.get(cell.get("level", ""))
-        words += [level.word if level else "", TESTING_WHERE.get(cell.get("where", ""), ""), plain_text(cell.get("short") or cell.get("text", ""), site)]
+        words += [level.word if level else "", TESTING_WHERE.get(cell.get("where", ""), ""),
+                  ACCOUNTS_VIA.get(cell.get("via", ""), ""), plain_text(cell.get("short") or cell.get("text", ""), site)]
     for use in entry.get("uses", []):
         words += [use.get("params") or site.algorithms.get(use.get("scheme", ""), {}).get("name", use.get("scheme", "")), use.get("purpose", "")]
     for key in ("schemes", "today"):
@@ -635,7 +695,20 @@ def _row_filter_text(entry: dict, layers: list[str], market_rank: MarketRank | N
     return fold_for_filter(" ".join(words))
 
 
-def _name_cell(entry: dict, site: Site, ctx: PageContext, filter_text: str = "", show_details: bool = True) -> str:
+def _row_facts(entry: dict, usable: str) -> str:
+    """The lines under a row's name: its Usable today answer on Blockchains (pq-improvement-report#D30), then when the
+    row was last checked, on every category (#D10, #D31). The "Sort by" control reads the checked date from here."""
+    lines = ""
+    if usable:
+        lines += (f'<br><span class="usable-today">{USABLE_TODAY_HEADING}: '
+                  f'<strong>{esc(usable)}</strong></span>')
+    if entry.get("as_of"):
+        lines += f'<br><span class="row-checked">{CHECKED_WORD} {time_tag(entry["as_of"])}</span>'
+    return lines
+
+
+def _name_cell(entry: dict, site: Site, ctx: PageContext, filter_text: str = "", show_details: bool = True,
+               usable: str = "") -> str:
     """The row heading: the name, which opens the row's details, then its kind; it also carries the words the
     "Filter rows" box matches (#D43).
 
@@ -655,7 +728,8 @@ def _name_cell(entry: dict, site: Site, ctx: PageContext, filter_text: str = "",
         name = esc(name_text)
     kind = f'<br><span class="kind-of">{esc(entry["kind"])}</span>' if entry.get("kind") else ""
     words = f' data-filter-text="{esc(filter_text)}"' if filter_text else ""
-    return f'<th scope="row" data-sort="{esc(name_text.casefold())}"{words}>{name}{kind}{_row_see_also(entry, site, ctx)}</th>'
+    return (f'<th scope="row" data-sort="{esc(name_text.casefold())}"{words}>{name}{kind}{_row_facts(entry, usable)}'
+            f'{_row_see_also(entry, site, ctx)}</th>')
 
 
 def _row_link(category_id: str, row_id: str, site: Site, ctx: PageContext) -> str:
@@ -712,7 +786,7 @@ def _layer_cell(
     cell: dict | None, site: Site, ctx: PageContext, prefix: str = "", *, more_href: str, label: str, row_name: str,
     suffix: str = "",
 ) -> str:
-    """The badge, the `where` tag, then the cell's text with its references; or, when the cell has a `short` line,
+    """The badge, the `where` tag, the `via` tag, then the cell's text with its references; or, when the cell has a `short` line,
     that line and a "more" link to the full text in the row's details (pq-readability-hw-staking#D2)."""
     data_label = f'data-label="{esc(label)}"'
     if not cell:
@@ -720,6 +794,9 @@ def _layer_cell(
     level_sort = LEVEL_SORT.get(cell.get("level", ""), "")
     tag = TESTING_WHERE.get(cell.get("where", ""))
     where = f' <span class="where">({esc(tag)})</span>' if tag else ""
+    # Level, then `where`, then `via`: "Testing (testnet) · contracts only" (pq-improvement-report#D25, #D39).
+    via_tag = ACCOUNTS_VIA.get(cell.get("via", ""))
+    via = f' <span class="via">\u00b7 {esc(via_tag)}</span>' if via_tag else ""
     if cell.get("short"):
         more = (f'<a class="more" href="{esc(more_href)}">more'
                 f'<span class="visually-hidden">: {esc(row_name)}, {esc(label)}</span></a>')
@@ -727,7 +804,7 @@ def _layer_cell(
     else:
         shown = text_with_refs(cell, site, ctx)
     tail = f"<br>{suffix}" if suffix else ""
-    return f'<td {data_label} data-sort="{level_sort}">{prefix}{status_badge(cell.get("level", ""))}{where}<br>{shown}{tail}</td>'
+    return f'<td {data_label} data-sort="{level_sort}">{prefix}{status_badge(cell.get("level", ""))}{where}{via}<br>{shown}{tail}</td>'
 
 
 def _algorithm_links(algo_ids: list[str], when_empty: str, site: Site, ctx: PageContext) -> str:

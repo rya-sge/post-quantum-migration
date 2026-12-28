@@ -124,6 +124,8 @@ Each entry says who decided:
   - [D380 — The Bitcoin row follows Hashcover to Hashstone, and the Accounts level does not move (2026-12-24)](#d380--the-bitcoin-row-follows-hashcover-to-hashstone-and-the-accounts-level-does-not-move-2026-12-24)
   - [D441 — Ethereum's Accounts cell moves to Testing (devnet), on hegota-devnet-0 (2026-12-27)](#d441--ethereums-accounts-cell-moves-to-testing-devnet-on-hegota-devnet-0-2026-12-27)
   - [D446 — Kaspa's Accounts cell moves to Testing (testnet), on Testnet 14 (2026-12-28)](#d446--kaspas-accounts-cell-moves-to-testing-testnet-on-testnet-14-2026-12-28)
+  - [D451 — Contract-only support is a tag on the Accounts badge, and "Usable today" is derived from it (2026-12-28)](#d451--contract-only-support-is-a-tag-on-the-accounts-badge-and-usable-today-is-derived-from-it-2026-12-28)
+  - [D452 — Old keys gains an eleventh label, "No migration yet" (2026-12-28)](#d452--old-keys-gains-an-eleventh-label-no-migration-yet-2026-12-28)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -396,6 +398,8 @@ Each entry says who decided:
   - [D415 — The chosen view lives in the address and nowhere else (2026-12-25)](#d415--the-chosen-view-lives-in-the-address-and-nowhere-else-2026-12-25)
   - [D423 — Refused: the home <h1> asks the question instead of naming the site (2026-12-25)](#d423--refused-the-home-h1-asks-the-question-instead-of-naming-the-site-2026-12-25)
   - [D432 — Every extra column is marked folded where it is built (2026-12-25)](#d432--every-extra-column-is-marked-folded-where-it-is-built-2026-12-25)
+  - [D453 — Each row says when it was checked, and the rows can be sorted by it (2026-12-28)](#d453--each-row-says-when-it-was-checked-and-the-rows-can-be-sorted-by-it-2026-12-28)
+  - [D454 — The top-ten list moves below the Blockchains table, folded (2026-12-28)](#d454--the-top-ten-list-moves-below-the-blockchains-table-folded-2026-12-28)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -2511,6 +2515,39 @@ settled the same question for a proposal whose code has no release.
 **Alternatives considered:** holding `research` until a KIP exists. Refused: the levels grade what runs, and a public testnet from the project's own release is what Testing records.
 
 **Decided by:** proposed by the assistant on the evidence above and approved by the orchestrator under the maintainer's standing rule that a level moves on the row's own sources, applying D80 and D171.
+
+### D451 — Contract-only support is a tag on the Accounts badge, and "Usable today" is derived from it (2026-12-28)
+
+**Decision:** a Blockchains Accounts cell may carry `via`, with two values. `contracts` shows "· contracts only" after the badge; `backup` shows "· backup key only". The badge reads level, then the `where` tag, then `via`: "Testing (testnet) · contracts only".
+
+- `via` is allowed only on a Blockchains Accounts cell at In production, Live, Partly live or Testing; `build.py --check` refuses it on any other layer or category, and at Planned and below.
+- A cell gets `contracts` when the chain's default account type still signs classically and post-quantum verification is reachable only through a contract the holder must deploy or move to, on a chain whose ordinary accounts are not themselves contracts. That sentence is the About page's.
+- A cell gets `backup` when a post-quantum key can be registered on chain but cannot sign a spend yet.
+
+**Usable today** is a line under each Blockchains row's name, in the list and the full table, never stored in the data. It is computed by one function, `usable_today()` in `pqsite/render/category.py`, which the row's line, its search words and the data export all call.
+
+- **Yes:** In production, Live or Partly live, with no `via`.
+- **Via a smart account:** those levels with `via: contracts`.
+- **Not yet:** Testing and below, testnets included, and any cell with `via: backup`.
+- **n/a:** an n/a Accounts cell.
+
+The answer and the tag are words the "Filter rows" box matches; there is no filter button for them. The line is not shown on the chain pages, and no other category gets the tag or the line.
+
+**Why:** contract-only support was visible only in the cell text, so a Partly live badge on Arc read the same as one on a chain whose own accounts sign post-quantum. A holder's first question is whether they can use post-quantum keys today, and the levels answer it only to a reader who knows the rule.
+
+**Alternatives considered:** a separate Contracts layer, refused because a new layer enters the level summary and the overview bars (D310 kept "who can upgrade" as prose for that reason); prose only, as before; counting testnets as usable, refused because a testnet holds no funds.
+
+**Decided by:** the maintainer, in the improvement plan's interview (plan #79 D5, D6, D25, D26), with the wording of the rule chosen there; the placement, the n/a answer, the Testing boundary and the search words are assistant defaults the maintainer accepted (plan #79 D18, D29, D30, D39, D41). No row carries the tag yet: it is applied row by row at each row's sources.
+
+### D452 — Old keys gains an eleventh label, "No migration yet" (2026-12-28)
+
+**Decision:** `legacy_keys` gains an eleventh unranked label, "No migration yet", for a row whose project has published no plan or path. A Planned row whose published plan is silent on old keys takes "Not stated", as [D280](#d280--old-keys-are-labelled-with-ten-unranked-answers-not-a-graded-level-2026-12-21) defines it; one whose plan speaks takes the label its sources support. The n/a row (Zama) keeps no Old keys line.
+
+**Why:** D280 gave the field only to rows with a published migration, so 67 rows answered nothing, and a reader could not tell "no migration" from "not looked at". D280 itself noted that, as a column, those rows would have read "No migration yet", never "not applicable", because they are the rows whose old keys are entirely exposed.
+
+**Alternatives considered:** Old keys on Planned rows only; dropping the step.
+
+**Decided by:** the maintainer, in the improvement plan's interview (plan #79 D12, D27), with the boundary between "Not stated" and "No migration yet" chosen there. This entry supersedes D280's scope ("each row with a published migration"); D280's ten labels and their boundaries stand. The label is added here; the rows are filled at their sources in a later change.
 
 ## Sources and citations
 
@@ -4935,6 +4972,8 @@ stated*, which would hide the only "both signatures" case on the site.
 **Decided by:** the maintainer, in interview, on the surveying seat's
 recommendation. The ten labels and their boundaries are that seat's work.
 
+**Status: partly superseded on 2026-12-28 by [D452](#d452--old-keys-gains-an-eleventh-label-no-migration-yet-2026-12-28).** The field now goes on every chain row except the n/a row, with an eleventh label, "No migration yet"; the ten labels and their boundaries stand.
+
 ### D281 — Every row with a published path answers the old-keys question (2026-12-21)
 
 **Decision:** a chain row carrying a `path` carries a `legacy_keys` line, and a
@@ -6628,6 +6667,8 @@ Had they stayed bundled, a refusal reasoned entirely about a search field would 
 
 **Decided by:** the maintainer, on 25 December 2026, for the decision and for the scope note.
 
+**Scope note superseded on 2026-12-28 by [D454](#d454--the-top-ten-list-moves-below-the-blockchains-table-folded-2026-12-28):** the top-ten list now sits below the table, folded.
+
 **Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
 ### D398 — A category page shows its rows as a list beside one row's details (2026-12-25)
@@ -6831,6 +6872,30 @@ The split is why this one got its own hearing instead of riding in on the other'
 
 **Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
 
+
+### D453 — Each row says when it was checked, and the rows can be sorted by it (2026-12-28)
+
+**Decision:** on every category page, a "Checked <date>" line sits under each row's name, from the row's `as_of`. A "Sort by" control above the table offers the built order (Rank on Blockchains, Name elsewhere), Name, and "Last checked, newest first".
+
+- No table column is added: the line belongs to the row's heading, so it shows in the list, the full table and the phone's cards alike.
+- The control is a native `<select>`, wired by `site.js` beside the filters and hidden without the script; with no script the rows keep the order the build wrote.
+- "Data as of" and the sitemap's `<lastmod>` rule are unchanged.
+
+**Why:** a row's age showed only inside its details, so a reader could not tell a row checked this week from one checked a month ago without opening it.
+
+**Alternatives considered:** a "Last checked" column, refused because the tables are already wide; showing only rows older than 14 days.
+
+**Decided by:** the maintainer, in the improvement plan's interview (plan #79 D10); placement on all categories and the control are assistant defaults the maintainer accepted (plan #79 D31).
+
+### D454 — The top-ten list moves below the Blockchains table, folded (2026-12-28)
+
+**Decision:** the Blockchains page's "ten best-ranked chains" list moves from above the table to right below it, inside a closed `<details>` fold. The Top 10 filter button above the table is unchanged.
+
+**Why:** above the table, the list pushed the first chain row about a screen down on a phone, and the Top 10 button already shows the best-ranked rows in the table itself. Closed, the list costs one line under the rows.
+
+**Alternatives considered:** keeping it above the table, collapsed; removing it.
+
+**Decided by:** the maintainer, in the improvement plan's interview (plan #79 D13). This supersedes the scope note of [D397](#d397--a-category-page-puts-its-rows-before-its-figures-2026-12-25) that kept the list above the table; D397's order for the figures stands.
 
 ## Privacy and security of the site
 

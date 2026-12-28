@@ -404,6 +404,19 @@ TESTING_WHERE: dict[str, str] = {
 }
 TESTING_WHERE_REQUIRED = frozenset({"chains"})
 
+# How a Blockchains Accounts cell's post-quantum keys are reached when the chain's own default account cannot use
+# them (pq-improvement-report#D5, #D25, #D26, #D39): the tag shown after the badge and the `where` tag. `contracts`:
+# the default account still signs classically and post-quantum verification is reachable only through a contract the
+# holder must deploy or move to, on a chain whose ordinary accounts are not themselves contracts. `backup`: a
+# post-quantum key can be registered on chain but cannot sign a spend yet. Allowed at Testing and above only.
+ACCOUNTS_VIA: dict[str, str] = {
+    "contracts": "contracts only",
+    "backup": "backup key only",
+}
+ACCOUNTS_VIA_CATEGORIES = frozenset({"chains"})
+ACCOUNTS_VIA_LAYER = "accounts"
+ACCOUNTS_VIA_LEVELS = frozenset({"production", "live", "partly-live", "testing"})
+
 # The key technology of a two-column row (pq-roadmap-site-v3#D41), only as the provider's own source states it.
 KEY_TECH_VALUES = ("HSM", "MPC", "both", "TEE", "MPC + TEE", "not disclosed")
 # How a key-technology value is shown; TEE added at the person's request (2026-12-12, Privy).
@@ -1194,6 +1207,7 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site,
             problems.append(warning(where, f"layer {layer!r} is not one of the category's layers; not shown"))
         problems += _check_cell(cell, f"{where} layer {layer}", site.standards)
         problems += _check_testing_where(cell, f"{where} layer {layer}", where.split("/")[-1].split(".json")[0])
+        problems += _check_accounts_via(cell, f"{where} layer {layer}", where.split("/")[-1].split(".json")[0], layer)
     for layer in layers:
         # An optional layer is recorded where a project has published something, so a row without its cell is not a
         # gap and gets no warning: an unfilled cell shows "not recorded", which claims nothing.
@@ -1305,6 +1319,7 @@ LEGACY_KEYS_LABELS = (
     "Sunset by rule",            # a consensus rule stops honouring it chain-wide, on a schedule: Bitcoin
     "Retirement announced",      # no account can migrate yet, and the end of classical signatures has no date
     "Not stated",                # there is a post-quantum path and the project has not said
+    "No migration yet",          # no published plan or path: every account's classical key is all it has (plan D27)
 )
 
 
@@ -1645,6 +1660,21 @@ def _check_testing_where(cell: dict, where: str, category_id: str) -> list[Probl
         return [error(where, "where is only for a testing cell")]
     if tag not in TESTING_WHERE:
         return [error(where, f"where {tag!r} is not one of {', '.join(TESTING_WHERE)}")]
+    return []
+
+
+def _check_accounts_via(cell: dict, where: str, category_id: str, layer: str) -> list[Problem]:
+    """A `via` tag only on a Blockchains Accounts cell at Testing or above, and from ACCOUNTS_VIA
+    (pq-improvement-report#D5, #D25, #D39). It may sit beside `where`."""
+    if "via" not in cell:
+        return []
+    tag = cell["via"]
+    if category_id not in ACCOUNTS_VIA_CATEGORIES or layer != ACCOUNTS_VIA_LAYER:
+        return [error(where, "via is only for an Accounts cell on the Blockchains page")]
+    if tag not in ACCOUNTS_VIA:
+        return [error(where, f"via {tag!r} is not one of {', '.join(ACCOUNTS_VIA)}")]
+    if cell.get("level") not in ACCOUNTS_VIA_LEVELS:
+        return [error(where, f"via is only for a cell at testing or above, not {cell.get('level')!r}")]
     return []
 
 

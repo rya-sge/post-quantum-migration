@@ -118,6 +118,24 @@ process, such as a paper or a vendor design, and outside work the project has no
 </ul>
 <p id="chains-rule">For blockchains, a feature flag or released tools alone give live (announced). In production
 needs real use, or a running mainnet of a chain that is post-quantum by design.</p>
+<p id="via-tags">On the Blockchains page, an Accounts badge can carry one of two tags after the level.</p>
+<ul>
+<li><strong>Contracts only</strong>: a cell gets &ldquo;contracts only&rdquo; when the chain&rsquo;s default account
+type still signs classically and post-quantum verification is reachable only through a contract the holder must deploy
+or move to, on a chain whose ordinary accounts are not themselves contracts.</li>
+<li><strong>Backup key only</strong>: a post-quantum key can be registered on chain, but it cannot sign a spend yet.</li>
+</ul>
+<p id="usable-today">Under each chain&rsquo;s name, &ldquo;Usable today&rdquo; answers whether a holder can use
+post-quantum keys on mainnet now, read from the Accounts cell alone.</p>
+<ul>
+<li><strong>Yes</strong>: in production, live or partly live, with no tag.</li>
+<li><strong>Via a smart account</strong>: the same levels, tagged &ldquo;contracts only&rdquo;.</li>
+<li><strong>Not yet</strong>: testing or below, testnets included, or tagged &ldquo;backup key only&rdquo;.</li>
+<li><strong>n/a</strong>: the Accounts cell is n/a.</li>
+</ul>
+<p id="old-keys-labels">A chain row&rsquo;s &ldquo;Old keys&rdquo; line says what migrating does to an account&rsquo;s
+classical key. &ldquo;No migration yet&rdquo; means the project has published no plan or path, so the classical key is
+still the only one an account has.</p>
 <p id="upgrade-paths">A blockchain row shows an upgrade path only when the chain&rsquo;s own project published two or more
 ordered steps of its migration. Each step is rated by the same levels as a layer, from its cited source. &ldquo;Keys that
 never move&rdquo; says what the plan does with keys that are never migrated, or &ldquo;Not stated&rdquo; when it is silent.</p>

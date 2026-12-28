@@ -81,7 +81,8 @@ class StylesheetTest(unittest.TestCase):
         self.assertTrue(SPEC.exists(), "the comment names a spec that is not there")
 
     def test_the_boxes_reserve_their_own_height_only_on_a_marked_page(self):
-        rule = ".js .table-filter[hidden], .js .row-filter[hidden] { display: block; visibility: hidden; }"
+        # The "Sort by" box (pq-improvement-report#D31) is revealed the same way, so it reserves its space too.
+        rule = ".js .table-filter[hidden], .js .row-filter[hidden], .js .sort-by[hidden] { display: block; visibility: hidden; }"
         self.assertIn(rule, self.css)
         # No height is written: the space reserved is the element itself, so nothing is guessed and the box
         # cannot drift from its reservation (D204 refused a guessed height).
@@ -90,7 +91,7 @@ class StylesheetTest(unittest.TestCase):
     def test_the_reservation_is_gated_by_the_mark(self):
         # Without the `.js` prefix the reservation would become an empty gap on a page with no script.
         for line in self.css.splitlines():
-            if "[hidden] {" in line and ("table-filter" in line or "row-filter" in line):
+            if "[hidden] {" in line and ("table-filter" in line or "row-filter" in line or "sort-by" in line):
                 self.assertTrue(line.startswith(".js "), line)
 
 

@@ -1,9 +1,10 @@
 /* The site's one script (pq-roadmap-site-v2#D2): search on search.html, the header's search field (pq-plan74#D228),
- * sorting, group filters and the "Filter rows" box on status tables (pq-readability-hw-staking#D12).
+ * sorting, the "Sort by" control, group filters and the "Filter rows" box on status tables (pq-readability-hw-staking#D12).
  * It makes no network request, stores nothing, and writes text and attributes only.
  * It reads the data-search-name, data-search-aliases, data-search-text, data-search-type, data-sort, data-filter,
  * data-groups, data-filter-text (on a row's heading or a list item), data-filter-list, data-filter-item,
- * data-filter-noun and data-filter-table (on the overview figure, whose segments filter that table, log D241)
+ * data-filter-noun and data-filter-table (on the overview figure, whose segments filter that table, log D241),
+ * data-sort-table and the datetime of a row's "Checked" line (the "Sort by" control)
  * attributes the build writes, and the words typed in a box; of page text it reads only the search
  * list's own items, to mark the matched letters in the name and snippet it shows (pq-plan73#D65). A marked list, such
  * as the Glossary, gets the same "Filter" box (pq-plan73#D37). The header's menus are native <details> and the phone
@@ -588,6 +589,51 @@
     });
   }
 
+  /* The "Sort by" control above a status table (pq-improvement-report#D10, #D31): the built order (rank, or name where
+   * the page has no rank), the name, or the row's checked date, newest first and ties by the built order. It reads the
+   * row heading's data-sort and the <time> of its "Checked" line, and clears any column heading's sort mark, since the
+   * rows no longer follow that column. Hidden without this script, when the rows keep the built order. */
+  function setUpSortBy() {
+    Array.prototype.forEach.call(document.querySelectorAll("div.sort-by[data-sort-table]"), function (box) {
+      var table = document.getElementById(box.getAttribute("data-sort-table"));
+      var select = box.querySelector("select");
+      if (!table || !table.tBodies[0] || !select) { return; }
+      var body = table.tBodies[0];
+      var built = Array.prototype.slice.call(body.rows);
+      function checkedOf(row) {
+        var time = row.querySelector("th[scope=row] .row-checked time");
+        return time ? (time.getAttribute("datetime") || "") : "";
+      }
+      function nameOf(row) {
+        var heading = rowHeading(row);
+        return heading ? (heading.getAttribute("data-sort") || "") : "";
+      }
+      var orders = {
+        rank: function () { return built.slice(); },
+        name: function () {
+          return built.slice().sort(function (a, b) { return nameOf(a) < nameOf(b) ? -1 : (nameOf(a) > nameOf(b) ? 1 : 0); });
+        },
+        checked: function () {
+          return built.slice().sort(function (a, b) {
+            var x = checkedOf(a), y = checkedOf(b);
+            if (x !== y) { return x < y ? 1 : -1; }
+            return built.indexOf(a) - built.indexOf(b);
+          });
+        }
+      };
+      select.addEventListener("change", function () {
+        var order = orders[select.value] || orders.rank;
+        order().forEach(function (row) { body.appendChild(row); });
+        Array.prototype.forEach.call(table.querySelectorAll("th[data-sortable]"), function (heading) {
+          heading.removeAttribute("aria-sort");
+          var mark = heading.querySelector(".sort-mark");
+          if (mark) { mark.textContent = ""; }
+        });
+      });
+      box.hidden = false;
+    });
+  }
+
   /* An item shows when it is in the chosen group and holds every typed word: the bar and the box filter together.
    * A filter view is a status table's rows ("N of M rows") or the items of a data-filter-list ("N of M terms"),
    * the forgiving row filter generalised to any list (pq-plan73#D37). */
@@ -1079,6 +1125,7 @@
   setUpSearch();
   setUpHeaderSearch();
   setUpSorting();
+  setUpSortBy();
   setUpFilters();
   setUpRowFilter();
   setUpListFilters();

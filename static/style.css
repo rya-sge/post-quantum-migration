@@ -724,7 +724,7 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
    height is guessed and nothing has to be deterministic. With no script there is no mark, no reservation and no
    box: the page stays complete without one (log D245). `visibility: hidden` keeps the box out of the tab order and
    out of the accessibility tree until it is revealed. */
-.js .table-filter[hidden], .js .row-filter[hidden] { display: block; visibility: hidden; }
+.js .table-filter[hidden], .js .row-filter[hidden], .js .sort-by[hidden] { display: block; visibility: hidden; }
 /* The box's own height is not quite all of it: both count lines are empty until the script writes "Showing 90 of
    90" into them, and an empty paragraph has no line box. Measured before this rule: the table still moved 56 px,
    28 px for each count line, in all three engines. One line of their own font is reserved instead, so filling them
@@ -756,6 +756,22 @@ figure.diagram details > p, figure.diagram details > ul { margin: 0.5rem 0; }
 .row-filter label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 .row-filter input { font: inherit; width: min(100%, 24rem); padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg); color: var(--fg); }
 .row-filter-hint, .row-filter-count { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* "Sort by" above a status table (site.js; hidden without the script, pq-improvement-report#D31). */
+.sort-by { margin: 0.5rem 0; }
+.sort-by label { font-weight: 600; margin-right: 0.5rem; }
+.sort-by select { font: inherit; min-height: 44px; padding: 0.2rem 0.5rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg); color: var(--fg); }
+.sort-by select:focus-visible { outline: 3px solid var(--link, currentColor); outline-offset: 2px; }
+
+/* The lines under a row's name: Usable today on Blockchains, then the date the row was checked (#D30, #D31). */
+.usable-today, .row-checked { font-size: 0.85rem; font-weight: normal; }
+.row-checked { color: var(--muted); }
+.via { font-size: 0.85em; color: var(--muted); white-space: nowrap; }
+
+/* The ten best-ranked chains, folded under the table (#D13). */
+.top-chains-fold { margin: 1rem 0; }
+.top-chains-fold > summary { cursor: pointer; font-weight: 600; }
+.top-chains-fold figure.top-chains-figure { margin-top: 0.5rem; }
 
 /* A short line and its "more" link (#D2); the link back from a row's details (#D10). */
 .more { font-size: 0.9rem; white-space: nowrap; }
