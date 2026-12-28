@@ -183,7 +183,9 @@ class DataPageTest(unittest.TestCase):
 
     def test_the_page_quotes_markers_without_leaving_an_unresolved_one(self):
         self.assertNotIn("[[", self.html)
+        self.assertNotRegex(self.html, r"\{\{[a-z0-9-]+")
         self.assertIn("&#91;&#91;CH-0001&#93;&#93;", self.html)
+        self.assertIn("&#123;&#123;ml-dsa|ML-DSA-65&#125;&#125;", self.html)
 
     def test_the_about_menu_and_the_sitemap_list_the_page_but_not_the_files(self):
         self.assertIn(DATA_PAGE_PATH, [link.target for link in ABOUT_MENU.links])

@@ -342,11 +342,14 @@ Check the sources before relying on a status.</p>
 # markers. The field lists are read from the same constants the data is checked against, so a level, a tag or an
 # Old keys label added to the data model reaches this page without an edit here.
 
-# A marker as a reader would type it. Written with character references for the brackets, because a built page
-# carrying the two opening brackets is how the output checks catch a marker no pattern resolved (log D237); here the
-# marker is the subject, quoted on purpose, and the reader sees the same characters.
-def _marker(inside: str) -> str:
-    return f"<code>&#91;&#91;{esc(inside)}&#93;&#93;</code>"
+# A marker as a reader would type it, its brackets and braces written as character references. A built page that
+# carries the raw characters is how the output checks and the suite catch a marker no pattern resolved (log D237);
+# here the marker is the subject, quoted on purpose, and the reader sees the same characters.
+MARKER_CHARACTERS = {"[": "&#91;", "]": "&#93;", "{": "&#123;", "}": "&#125;"}
+
+
+def _marker(written: str) -> str:
+    return "<code>" + "".join(MARKER_CHARACTERS.get(char, esc(char)) for char in written) + "</code>"
 
 
 def _data(site: Site) -> str:
@@ -413,11 +416,11 @@ by spaces.</p>
 <h2 id="markers">Reading the markers</h2>
 <p>The texts keep the markers the pages turn into links:</p>
 <ul>
-<li>{_marker("CH-0001")}: a reference, by its id in {REFERENCES_FILE}. A page shows it as a numbered link to its
+<li>{_marker("[[CH-0001]]")}: a reference, by its id in {REFERENCES_FILE}. A page shows it as a numbered link to its
 reference list.</li>
-<li>{_marker("std:fips-204")}: a standard, by its id. A page shows its name; with <code>|title</code> after the id, its
+<li>{_marker("[[std:fips-204]]")}: a standard, by its id. A page shows its name; with <code>|title</code> after the id, its
 title too.</li>
-<li><code>{{{{ml-dsa}}}}</code> and <code>{{{{ml-dsa|ML-DSA-65}}}}</code>: a term of the
+<li>{_marker("{{ml-dsa}}")} and {_marker("{{ml-dsa|ML-DSA-65}}")}: a term of the
 <a href="{ctx.link("terms.html")}">glossary</a>, by its id. The words after the bar are the ones shown; without
 them, the term&rsquo;s own name is.</li>
 </ul>

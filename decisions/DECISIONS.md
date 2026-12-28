@@ -7605,7 +7605,7 @@ Correction (2026-12-27): the branch was re-signed on 27 December, which gave the
 - **The feed id is written as a constant**, not derived from the site's address, so a move of the site does not make a reader's feed show every release again as new.
 - **Where it is announced:** a `<link rel="alternate" type="application/atom+xml">` in the changelog page's head, and visible links on the changelog and Data pages. The link loads nothing, so the Content Security Policy is unchanged.
 - **The sitemap lists the Data page only.** The data files and the feed are downloads, not pages.
-- **The Data page quotes markers with character references for the brackets**, so the output check that refuses a page carrying an unresolved marker (D237) still holds for every page; the reader sees the same characters.
+- **The Data page quotes markers with character references for the brackets and braces**, so the output check and the test that refuse a page carrying an unresolved marker (D237) still hold for every page; the reader sees the same characters.
 - **A file is a copy, not a source.** The Data page says so, and asks a reuser to cite the row's own sources; the data and text stay under CC BY 4.0, as the Terms of use say.
 - **Why:** plan pq-improvement-report (its D9, D15, D32, D33 and D41), approved by the maintainer on 28 December 2026; the formats are assistant defaults the maintainer confirmed in that approval.
 - **Alternatives considered:** a feed of row updates instead of releases, and no feed, both declined in that plan; the CSV carrying the full texts, left out because one cell's text with its markers makes the file unreadable in a spreadsheet, and the JSON already has them.
