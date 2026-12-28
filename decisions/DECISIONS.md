@@ -400,6 +400,7 @@ Each entry says who decided:
   - [D432 — Every extra column is marked folded where it is built (2026-12-25)](#d432--every-extra-column-is-marked-folded-where-it-is-built-2026-12-25)
   - [D453 — Each row says when it was checked, and the rows can be sorted by it (2026-12-28)](#d453--each-row-says-when-it-was-checked-and-the-rows-can-be-sorted-by-it-2026-12-28)
   - [D454 — The top-ten list moves below the Blockchains table, folded (2026-12-28)](#d454--the-top-ten-list-moves-below-the-blockchains-table-folded-2026-12-28)
+  - [D455 — Every Blockchains Accounts and Consensus cell carries a short line (2026-12-28)](#d455--every-blockchains-accounts-and-consensus-cell-carries-a-short-line-2026-12-28)
 - [Privacy and security of the site](#privacy-and-security-of-the-site)
   - [D229 — The search field's words go in the fragment, and no security header is weakened (2026-12-18)](#d229--the-search-fields-words-go-in-the-fragment-and-no-security-header-is-weakened-2026-12-18)
   - [D96 — Privacy by construction (2026-12-09)](#d96--privacy-by-construction-2026-12-09)
@@ -5812,6 +5813,7 @@ decided by the maintainer.
 - A short line does not change a row's `as_of`, so no `<lastmod>` moves.
 - **Decided by:** the maintainer ("Do 2 if you think it is improved the website quality"); the word limits, the warning and the `as_of` rule are assistant defaults the maintainer accepted (plan #69 D2–D4, D30, D42, D44).
 - **Why:** long cells made the tables hard to scan; the full text stays one click away.
+- **Status:** for the Blockchains Accounts and Consensus cells, the threshold is superseded on 2026-12-28 by [D455](#d455--every-blockchains-accounts-and-consensus-cell-carries-a-short-line-2026-12-28): every such cell carries a short line.
 
 ### D148 — Level summary and four colour bands (2026-12-14)
 - **Decision:** each category page with layers shows, under its intro, one line per layer counting the rows at each level, with shape and word.
@@ -6897,6 +6899,20 @@ The split is why this one got its own hearing instead of riding in on the other'
 **Alternatives considered:** keeping it above the table, collapsed; removing it.
 
 **Decided by:** the maintainer, in the improvement plan's interview (plan #79 D13). This supersedes the scope note of [D397](#d397--a-category-page-puts-its-rows-before-its-figures-2026-12-25) that kept the list above the table; D397's order for the figures stands.
+
+### D455 — Every Blockchains Accounts and Consensus cell carries a short line (2026-12-28)
+
+**Decision:** every Accounts and Consensus cell on the Blockchains page carries a `short` line, whatever its length; `build.py --check` refuses one without it. The list view shows each cell's short line only; the full text, its references and dates stay in the row's details.
+
+- For those two layers this supersedes the 25-word threshold of [D147](#d147--short-lines-on-long-cells-2026-12-14); every other layer and category keeps it.
+- What a short line may hold is unchanged from D147: no new fact, no reference, every number in the cell.
+- A None cell's short line keeps its searched date ("None found (searched 2026-12-14)").
+
+**Why:** cells under the threshold showed their whole text in the list, so one row could run to several lines beside rows of one line, and the list could not be scanned.
+
+**Alternatives considered:** clamping long cells with CSS, which hides words without saying so; leaving the lengths as they were.
+
+**Decided by:** the maintainer, in the improvement plan's interview (plan #79 D14); the count and the supersession of D147 were settled in that plan's cold read. The 50 missing lines were written before this check landed.
 
 ## Privacy and security of the site
 

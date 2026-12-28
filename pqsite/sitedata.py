@@ -417,6 +417,11 @@ ACCOUNTS_VIA_CATEGORIES = frozenset({"chains"})
 ACCOUNTS_VIA_LAYER = "accounts"
 ACCOUNTS_VIA_LEVELS = frozenset({"production", "live", "partly-live", "testing"})
 
+# The cells that carry a `short` line whatever their length (pq-improvement-report#D14, log D455): the Blockchains list
+# shows each Accounts and Consensus cell's short line only, so these layers no longer wait for the 25-word threshold
+# of pq-readability-hw-staking#D3 (log D147).
+SHORT_REQUIRED_LAYERS: dict[str, frozenset[str]] = {"chains": frozenset({"accounts", "consensus"})}
+
 # The key technology of a two-column row (pq-roadmap-site-v3#D41), only as the provider's own source states it.
 KEY_TECH_VALUES = ("HSM", "MPC", "both", "TEE", "MPC + TEE", "not disclosed")
 # How a key-technology value is shown; TEE added at the person's request (2026-12-12, Privy).
@@ -1208,6 +1213,7 @@ def _check_entry(entry: dict, layers: list[str], where: str, site: Site,
         problems += _check_cell(cell, f"{where} layer {layer}", site.standards)
         problems += _check_testing_where(cell, f"{where} layer {layer}", where.split("/")[-1].split(".json")[0])
         problems += _check_accounts_via(cell, f"{where} layer {layer}", where.split("/")[-1].split(".json")[0], layer)
+        problems += _check_short_required(cell, f"{where} layer {layer}", where.split("/")[-1].split(".json")[0], layer)
     for layer in layers:
         # An optional layer is recorded where a project has published something, so a row without its cell is not a
         # gap and gets no warning: an unfilled cell shows "not recorded", which claims nothing.
@@ -1660,6 +1666,15 @@ def _check_testing_where(cell: dict, where: str, category_id: str) -> list[Probl
         return [error(where, "where is only for a testing cell")]
     if tag not in TESTING_WHERE:
         return [error(where, f"where {tag!r} is not one of {', '.join(TESTING_WHERE)}")]
+    return []
+
+
+def _check_short_required(cell: dict, where: str, category_id: str, layer: str) -> list[Problem]:
+    """Every cell of a layer in SHORT_REQUIRED_LAYERS carries a `short` line, however short its text
+    (pq-improvement-report#D14). What a short line may hold is `_check_short`'s."""
+    if layer in SHORT_REQUIRED_LAYERS.get(category_id, frozenset()) and "short" not in cell:
+        return [error(where, f"a {category_id} {layer} cell needs a short line, whatever its length "
+                             "(the list shows the short line only)")]
     return []
 
 

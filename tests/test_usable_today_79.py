@@ -231,5 +231,34 @@ class AboutLegendTest(unittest.TestCase):
         self.assertIn("&ldquo;No migration yet&rdquo;", self.about)
 
 
+class ShortRequiredTest(unittest.TestCase):
+    """plan#D14 (log D455): every Blockchains Accounts and Consensus cell carries a short line, whatever its length."""
+
+    def problems(self, cell: dict, layer: str, where: str = CHAINS_WHERE) -> list[str]:
+        found = sitedata._check_entry(_entry(cell, layer), ["accounts", "consensus"], where, _site())
+        return [problem.message for problem in found if problem.severity == "error" and "short line" in problem.message]
+
+    def test_a_short_cell_without_a_short_line_is_refused(self):
+        for layer in ("accounts", "consensus"):
+            with self.subTest(layer=layer):
+                self.assertTrue(self.problems({"level": "live", "text": "Live [[CH-0001]]"}, layer))
+
+    def test_with_a_short_line_it_passes(self):
+        cell = {"level": "live", "text": "Live [[CH-0001]]", "short": "Live"}
+        self.assertEqual(self.problems(cell, "accounts"), [])
+
+    def test_other_layers_and_categories_keep_the_threshold(self):
+        self.assertEqual(self.problems({"level": "live", "text": "Live [[CH-0001]]"}, "transport"), [])
+        self.assertEqual(self.problems({"level": "live", "text": "Live [[CH-0001]]"}, "accounts",
+                                       where="categories/smart-wallets.json#x"), [])
+
+    def test_every_chain_accounts_and_consensus_cell_has_one(self):
+        site, _ = category_pages(FIXTURE_RANK_FILE)
+        missing = [(row["id"], layer) for row in site.categories["chains"]["entries"]
+                   for layer in ("accounts", "consensus")
+                   if layer in (row.get("layers") or {}) and not row["layers"][layer].get("short")]
+        self.assertEqual(missing, [])
+
+
 if __name__ == "__main__":
     unittest.main()

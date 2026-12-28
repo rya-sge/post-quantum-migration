@@ -22,8 +22,8 @@ def minimal_data_files() -> dict[str, object]:
     entry_alpha = {
         "id": "alpha", "name": "Alpha", "url": "https://alpha.example/", "kind": "L1",
         "layers": {
-            "accounts": {"level": "live", "text": "ML-DSA accounts {{ml-dsa}}", "refs": ["CH-0001"]},
-            "consensus": {"level": "testing", "where": "testnet", "text": "testnet [[CH-0002]]", "refs": []},
+            "accounts": {"level": "live", "text": "ML-DSA accounts {{ml-dsa}}", "short": "ML-DSA accounts", "refs": ["CH-0001"]},
+            "consensus": {"level": "testing", "where": "testnet", "text": "testnet [[CH-0002]]", "short": "testnet", "refs": []},
         },
         "schemes": ["ml-dsa"], "today": ["ecdsa-secp256k1"], "params": "ML-DSA-65",
         "milestone": {"text": "Mainnet fork", "date": "2027-03", "refs": ["CH-0002"]},
@@ -33,16 +33,16 @@ def minimal_data_files() -> dict[str, object]:
     entry_beta = {
         "id": "beta", "name": "Beta", "url": "https://beta.example/",
         "layers": {
-            "accounts": {"level": "planned", "text": "draft", "refs": ["CH-0002"]},
-            "consensus": {"level": "none", "text": "no published plan found (searched 2026-12-09)", "refs": []},
+            "accounts": {"level": "planned", "text": "draft", "short": "draft", "refs": ["CH-0002"]},
+            "consensus": {"level": "none", "text": "no published plan found (searched 2026-12-09)", "short": "None found (searched 2026-12-09)", "refs": []},
         },
         "schemes": [], "as_of": "2026-12-09",
     }
     entry_gamma = {
         "id": "gamma", "name": "Gamma",
         "layers": {
-            "accounts": {"level": "not-covered", "text": "outside the plan", "refs": []},
-            "consensus": {"level": "na", "text": "no consensus of its own", "refs": []},
+            "accounts": {"level": "not-covered", "text": "outside the plan", "short": "outside the plan", "refs": []},
+            "consensus": {"level": "na", "text": "no consensus of its own", "short": "no consensus of its own", "refs": []},
         },
         "schemes": [], "as_of": "2026-12-09",
     }
