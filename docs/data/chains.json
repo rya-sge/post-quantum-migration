@@ -3051,7 +3051,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Base's roadmap of 4 Dec 2026 promises “an upgrade path that lets users migrate accounts to post-quantum keys” in Q1 2027 and a deprecation timeline for classical-only primitives such as ecrecover, with the account migration design in a specification still to come [[CH-0058]]. That specification has not been published, so what an account's {{ecdsa|ECDSA}} key can still do is not said (searched 2026-12-28). Circle's PQ Registry lists Base among its supported chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-0058",
+          "CH-1254",
+          "CH-1255"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -4133,7 +4142,15 @@
           "id": "aztec"
         }
       ],
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Aztec's posts of 3 and 7 Dec 2026 describe demo accounts secured by post-quantum signatures on an internal testnet, and a public network targeted for 2027 [[CH-0086]] [[CH-0122]]. Neither says how an existing account moves to a post-quantum key or what its current signing key can still do, and Aztec's blog holds nothing later on it (searched 2026-12-28)",
+        "refs": [
+          "CH-0086",
+          "CH-0122"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -4462,7 +4479,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Retirement announced",
+        "text": "No account can migrate yet: Offchain's roadmap of 17 Dec 2026 has an existing account register a post-quantum key through Frame Transactions, keeping its address and balances, and lets an account disable {{ecdsa|ECDSA}} [[RP-0052]]. ECDSA is then to be switched off chain-wide, possibly after 2027, on a date the Arbitrum DAO decides, and a recovery path for holders who miss the registration window is still being designed [[RP-0052]]. Circle's PQ Registry lists Arbitrum among its supported chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "RP-0052",
+          "CH-1254",
+          "CH-1255"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -4536,7 +4562,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Aleo's plan of 4 Dec 2026 moves accounts to {{snark}}-compatible post-quantum signing and will “upgrade users to formally-verified, post-quantum cryptography” by 2028, while past transactions stay verifiable with today's primitives [[CH-0094]]. It does not say whether an account's current key keeps any authority after the upgrade, and Aleo's blog has published nothing on it since (searched 2026-12-28)",
+        "refs": [
+          "CH-0094"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -8295,7 +8328,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Aster's post of 4 Dec 2026 says Aster Chain will introduce NIST-standardised post-quantum signatures for user transactions while existing wallets keep working, and that “migration instructions will be shared through official Aster channels” [[CH-0842]]. It does not say what becomes of an account's current key, and Aster's documentation does not mention post-quantum signatures (searched 2026-12-28)",
+        "refs": [
+          "CH-0842"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9064,7 +9104,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No migration is published: Berachain's documentation index does not use the word quantum, and no issue in the beacon-kit repository mentions it [[CH-0954]]. Every account keeps the secp256k1 {{ecdsa|ECDSA}} key it has today (searched 2026-12-28)",
+        "refs": [
+          "CH-0954"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9185,7 +9232,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No migration is published: Alephium's FAQ says the project “does not view quantum computers as an immediate concern” and will address the issue “when it becomes a more significant threat” [[CH-0959]]. Every account's classical key is all it has; the FAQ and the node repository's issues name no plan (searched 2026-12-28)",
+        "refs": [
+          "CH-0959"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9713,7 +9767,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No migration is published: the founder's post of 12 Dec 2026 says post-quantum signatures are “clearly needed in the near future” and favours hash-based ones for “the coming PQC hard-fork”, with no design, scheme or date [[CH-1142]]. Every wallet's RSA or elliptic-curve key is all it has; that post and the node repository's issues say nothing about existing keys (searched 2026-12-28)",
+        "refs": [
+          "CH-1142"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
