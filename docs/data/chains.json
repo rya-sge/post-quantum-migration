@@ -407,6 +407,7 @@
         "accounts": {
           "level": "production",
           "text": "Native Falcon-1024 accounts live on mainnet (v5.0.0, Aug 2026) and in daily use: 10,696 Falcon-signed transactions on 19 Dec 2026, from 169 senders [[CH-0007]] [[CH-1047]] [[SW-0009]]",
+          "short": "Native Falcon-1024 accounts live on mainnet since Aug 2026, in daily use: 10,696 Falcon-signed transactions on 19 Dec",
           "refs": [
             "CH-0007",
             "CH-1047",
@@ -416,6 +417,7 @@
         "consensus": {
           "level": "partly-live",
           "text": "Falcon-signed State Proofs since 2022; block consensus (VRF, participation keys) still classical, research paper expected early 2027 [[CH-0008]]",
+          "short": "Falcon-signed State Proofs since 2022; block consensus (VRF, participation keys) still classical",
           "refs": [
             "CH-0008"
           ]
@@ -659,6 +661,7 @@
         "accounts": {
           "level": "production",
           "text": "Post-quantum since 2018 ({{xmss}}, hash-based) [[CH-0009]]: the mainnet node checks every transaction's signature with XMSS and rejects an invalid one [[CH-0173]]",
+          "short": "Post-quantum since 2018 ({{xmss}}, hash-based); the mainnet node checks every transaction's signature with XMSS",
           "refs": [
             "CH-0009",
             "CH-0173"
@@ -667,6 +670,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable on QRL 1.0 (proof-of-work); QRL 2.0 proof-of-stake validators sign with {{ml-dsa|ML-DSA-87}} on testnet [[CH-0010]]",
+          "short": "Not applicable on QRL 1.0 (proof-of-work); QRL 2.0 validators sign with {{ml-dsa|ML-DSA-87}} on testnet",
           "refs": [
             "CH-0010"
           ]
@@ -1688,6 +1692,7 @@
           "level": "testing",
           "where": "testnet",
           "text": "Four post-quantum signature algorithms tested on AlphaNet, {{ml-dsa}} among them, and a hybrid prototype on Devnet; key rotation keeps the address; one-time-key contingency [[CH-0026]] [[CH-0027]] [[CH-1155]]",
+          "short": "Four post-quantum signature algorithms, {{ml-dsa}} among them, tested on AlphaNet; a hybrid prototype on Devnet",
           "refs": [
             "CH-0026",
             "CH-0027",
@@ -1942,6 +1947,7 @@
         "accounts": {
           "level": "partly-live",
           "text": "{{ml-dsa}} verification in Soroban {{smart-account|smart accounts}} live on mainnet (Protocol 30, verified 3 Dec); classic accounts still {{eddsa|Ed25519}} [[CH-0036]]",
+          "short": "{{ml-dsa}} verification in Soroban {{smart-account|smart accounts}} live on mainnet (Protocol 30); classic accounts still {{eddsa|Ed25519}}",
           "refs": [
             "CH-0036"
           ]
@@ -2026,6 +2032,7 @@
         "accounts": {
           "level": "partly-live",
           "text": "Post-quantum {{smart-account|smart accounts}} possible today (experimental) [[CH-0038]]",
+          "short": "Post-quantum {{smart-account|smart accounts}} possible today (experimental)",
           "refs": [
             "CH-0038"
           ]
@@ -2153,6 +2160,7 @@
           "level": "testing",
           "where": "testnet",
           "text": "Falcon-512 and {{ml-dsa|ML-DSA-44}} on the Nile testnet [[CH-0040]]; Justin Sun targets a complete solution in Q1 2027 (media) [[CH-0041]]",
+          "short": "Falcon-512 and {{ml-dsa|ML-DSA-44}} on the Nile testnet; Justin Sun targets a complete solution in Q1 2027 (media)",
           "refs": [
             "CH-0040",
             "CH-0041"
@@ -2162,6 +2170,7 @@
           "level": "testing",
           "where": "testnet",
           "text": "Post-quantum block signatures on testnet [[CH-0040]]",
+          "short": "Post-quantum block signatures on testnet",
           "refs": [
             "CH-0040"
           ]
@@ -2243,6 +2252,7 @@
           "level": "testing",
           "where": "testnet",
           "text": "{{ml-dsa|ML-DSA-44}} tz5 accounts in the protocol (Ushuaia, Jun 2026) but disabled on mainnet; enabled on Quantumnet [[CH-0043]] [[CH-0044]]",
+          "short": "{{ml-dsa|ML-DSA-44}} tz5 accounts in the protocol since Jun 2026, disabled on mainnet, enabled on Quantumnet",
           "refs": [
             "CH-0043",
             "CH-0044"
@@ -2252,6 +2262,7 @@
           "level": "testing",
           "where": "testnet",
           "text": "Quantumnet replaces {{bls|BLS}} attestations with {{xmss}} + {{stark}} aggregation (experimental) [[CH-0044]]",
+          "short": "Quantumnet replaces {{bls|BLS}} attestations with {{xmss}} + {{stark}} aggregation (experimental)",
           "refs": [
             "CH-0044"
           ]
@@ -2514,6 +2525,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work",
+          "short": "Not applicable: proof-of-work",
           "refs": []
         }
       },
@@ -2979,6 +2991,7 @@
         "accounts": {
           "level": "planned",
           "text": "Post-quantum signature verification and account migration Q1 2027 [[CH-0058]]",
+          "short": "Post-quantum signature verification and account migration Q1 2027",
           "refs": [
             "CH-0058"
           ]
@@ -2986,6 +2999,7 @@
         "consensus": {
           "level": "planned",
           "text": "Proving, networking and settlement H1 2027 [[CH-0058]]",
+          "short": "Proving, networking and settlement H1 2027",
           "refs": [
             "CH-0058"
           ]
@@ -3122,6 +3136,7 @@
         "accounts": {
           "level": "planned",
           "text": "Opt-in {{ml-dsa|ML-DSA-87}} account keys on testnet by the end of Q1 2027, mainnet to follow; {{fn-dsa|Falcon}} \"may also be added later\" [[CH-0123]]",
+          "short": "Opt-in {{ml-dsa|ML-DSA-87}} account keys on testnet by the end of Q1 2027, mainnet to follow",
           "refs": [
             "CH-0123"
           ]
@@ -3129,6 +3144,7 @@
         "consensus": {
           "level": "planned",
           "text": "Consensus nodes move to post-quantum signatures for events and blocks in 2027, with post-quantum TLS for node and client connections [[CH-0123]]",
+          "short": "Consensus nodes move to post-quantum signatures for events and blocks in 2027, with post-quantum TLS",
           "refs": [
             "CH-0123"
           ]
@@ -3272,6 +3288,7 @@
         "accounts": {
           "level": "planned",
           "text": "Script-level post-quantum vaults (Quantumroot) usable since the May 2026 upgrade [[CH-0065]]; CHIP-2026-06 (draft) would add hybrid secp256k1 + {{slh-dsa|SLH-DSA}} signatures, proposed activation May 2028 [[CH-0118]]",
+          "short": "Post-quantum vaults (Quantumroot) usable since May 2026; a draft adds hybrid {{slh-dsa|SLH-DSA}} signatures, proposed for May 2028",
           "refs": [
             "CH-0118",
             "CH-0065"
@@ -3280,6 +3297,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work",
+          "short": "Not applicable: proof-of-work",
           "refs": []
         }
       },
@@ -3347,6 +3365,7 @@
         "consensus": {
           "level": "planned",
           "text": "Phase 3 (hard fork); vote aggregation still research (pqSTARK tested) [[CH-0067]] [[CH-0068]]",
+          "short": "Phase 3 (hard fork); vote aggregation still research (pqSTARK tested)",
           "refs": [
             "CH-0067",
             "CH-0068"
@@ -3886,6 +3905,7 @@
         "consensus": {
           "level": "planned",
           "text": "Proposals for post-quantum consensus keys are open for review; no scheme or date yet [[CH-0119]]",
+          "short": "Proposals for post-quantum consensus keys open for review; no scheme or date yet",
           "refs": [
             "CH-0119"
           ]
@@ -4236,6 +4256,7 @@
         "accounts": {
           "level": "na",
           "text": "Depends on the host chain; Zama's encryption (TFHE) is already post-quantum [[CH-0090]]",
+          "short": "Depends on the host chain; Zama's encryption (TFHE) is already post-quantum",
           "refs": [
             "CH-0090"
           ]
@@ -4243,6 +4264,7 @@
         "consensus": {
           "level": "na",
           "text": "Depends on the host chain; the {{zk-proof|zero-knowledge proof}} component is to migrate [[CH-0090]]",
+          "short": "Depends on the host chain; the {{zk-proof|zero-knowledge proof}} component is to migrate",
           "refs": [
             "CH-0090"
           ]
@@ -4304,6 +4326,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work (no consensus signatures)",
+          "short": "Not applicable: proof-of-work (no consensus signatures)",
           "refs": []
         }
       },
@@ -4449,6 +4472,7 @@
         "accounts": {
           "level": "planned",
           "text": "Accelerated (4 Dec): {{snark}}-compatible post-quantum signing and encryption of private records [[CH-0094]]",
+          "short": "Accelerated (4 Dec): {{snark}}-compatible post-quantum signing and encryption of private records",
           "refs": [
             "CH-0094"
           ]
@@ -4456,6 +4480,7 @@
         "consensus": {
           "level": "planned",
           "text": "Consensus and proof system (Varuna) to move to post-quantum, hash-based primitives via a network upgrade [[CH-0094]]",
+          "short": "Consensus and proof system (Varuna) to move to post-quantum, hash-based primitives via a network upgrade",
           "refs": [
             "CH-0094"
           ]
@@ -4628,6 +4653,7 @@
         "accounts": {
           "level": "none",
           "text": "No published plan; native {{account-abstraction|account abstraction}} would allow post-quantum accounts, none published [[CH-0100]] (searched 2026-12-09)",
+          "short": "No published plan; native {{account-abstraction|account abstraction}} would allow post-quantum accounts (searched 2026-12-09)",
           "refs": [
             "CH-0100"
           ]
@@ -4790,6 +4816,7 @@
           "level": "testing",
           "where": "devnet",
           "text": "{{ml-dsa|ML-DSA-65}} verification live on devnet (3 Dec) for smart contracts and {{smart-account|smart accounts}}; {{slh-dsa|SLH-DSA-SHA2-128s}} follows; Amoy testnet and mainnet next ({{hard-fork|hard fork}}) [[CH-0104]]",
+          "short": "{{ml-dsa|ML-DSA-65}} verification live on devnet for smart contracts and {{smart-account|smart accounts}}; Amoy testnet and mainnet next",
           "refs": [
             "CH-0104"
           ]
@@ -4797,6 +4824,7 @@
         "consensus": {
           "level": "planned",
           "text": "Heimdall validator signatures and checkpoints to Ethereum to migrate [[CH-0104]]",
+          "short": "Heimdall validator signatures and checkpoints to Ethereum to migrate",
           "refs": [
             "CH-0104"
           ]
@@ -4887,6 +4915,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work",
+          "short": "Not applicable: proof-of-work",
           "refs": []
         }
       },
@@ -4952,6 +4981,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work",
+          "short": "Not applicable: proof-of-work",
           "refs": []
         }
       },
@@ -5026,6 +5056,7 @@
         "accounts": {
           "level": "none",
           "text": "No published plan; the community asked for a roadmap on 3 Dec (no DFINITY reply yet) [[CH-0106]] (searched 2026-12-14)",
+          "short": "No published plan; the community asked for a roadmap on 3 Dec, no DFINITY reply yet (searched 2026-12-14)",
           "refs": [
             "CH-0106"
           ]
@@ -5217,6 +5248,7 @@
         "consensus": {
           "level": "none",
           "text": "No published post-quantum plan; batches settle to Ethereum through Arbitrum Nitro fraud proofs (searched 2026-12-23)",
+          "short": "No published post-quantum plan; batches settle to Ethereum through Arbitrum Nitro fraud proofs (searched 2026-12-23)",
           "refs": []
         }
       },
@@ -5282,6 +5314,7 @@
         "consensus": {
           "level": "planned",
           "text": "Post-quantum signatures for Commonware consensus by the end of Q1 2027 [[CH-0133]]",
+          "short": "Post-quantum signatures for Commonware consensus by the end of Q1 2027",
           "refs": [
             "CH-0133"
           ]
@@ -5363,6 +5396,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work",
+          "short": "Not applicable: proof-of-work",
           "refs": []
         }
       },
@@ -5463,6 +5497,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work",
+          "short": "Not applicable: proof-of-work",
           "refs": []
         }
       },
@@ -5575,6 +5610,7 @@
         "accounts": {
           "level": "production",
           "text": "Hash-based one-time signatures (WOTS+, derived from the {{xmss}} reference code) on mainnet [[CH-0130]]",
+          "short": "Hash-based one-time signatures (WOTS+, derived from the {{xmss}} reference code) on mainnet",
           "refs": [
             "CH-0130"
           ]
@@ -5856,6 +5892,7 @@
         "consensus": {
           "level": "planned",
           "text": "The same statement says the ML-DSA-65 work covers \"consensus signing\" and includes \"coordinating validator key rotation\" [[CH-0254]]; consensus-node keys are ed25519 today [[CH-0256]]",
+          "short": "The ML-DSA-65 work covers consensus signing and validator key rotation; consensus-node keys are ed25519 today",
           "refs": [
             "CH-0254",
             "CH-0256"
@@ -6108,6 +6145,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: no chain or consensus of its own; channels settle on Bitcoin [[BL-0001]]",
+          "short": "Not applicable: no chain or consensus of its own; channels settle on Bitcoin",
           "refs": [
             "BL-0001"
           ]
@@ -6257,6 +6295,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: merge-mined proof-of-work with Bitcoin [[BL-0019]]",
+          "short": "Not applicable: merge-mined proof-of-work with Bitcoin",
           "refs": [
             "BL-0019"
           ]
@@ -6330,6 +6369,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work (BlockDAG)",
+          "short": "Not applicable: proof-of-work (BlockDAG)",
           "refs": []
         }
       },
@@ -6438,6 +6478,7 @@
         "consensus": {
           "level": "none",
           "text": "Validators (authorities) sign with {{bls|BLS12-381}} and aggregate their signatures [[CH-0504]]. No post-quantum plan for validator signatures found (searched 2026-12-13)",
+          "short": "Validators sign with {{bls|BLS12-381}} and aggregate; no post-quantum plan for their signatures found (searched 2026-12-13)",
           "refs": [
             "CH-0504"
           ]
@@ -6507,6 +6548,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work",
+          "short": "Not applicable: proof-of-work",
           "refs": []
         }
       },
@@ -7042,6 +7084,7 @@
         "accounts": {
           "level": "planned",
           "text": "Post-quantum account key types ({{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}}) live on mainnet by the end of Q1 2027; holders keep their address [[CH-0526]]",
+          "short": "{{ml-dsa|ML-DSA}} and {{slh-dsa|SLH-DSA}} account key types on mainnet by the end of Q1 2027; holders keep their address",
           "refs": [
             "CH-0526"
           ]
@@ -7909,6 +7952,7 @@
         "consensus": {
           "level": "none",
           "text": "CometBFT v0.38 [[CH-0624]], before the ML-DSA validator keys of CometBFT v0.40 [[CH-0031]]. No MANTRA post-quantum plan found (searched 2026-12-13)",
+          "short": "CometBFT v0.38, before the ML-DSA validator keys of v0.40; no MANTRA post-quantum plan found (searched 2026-12-13)",
           "refs": [
             "CH-0624",
             "CH-0031"
@@ -7959,6 +8003,7 @@
         "accounts": {
           "level": "none",
           "text": "The transaction origin, and the fee delegator when there is one, are recovered from 65-byte secp256k1 signatures [[CH-0626]]. No VeChain post-quantum plan found (searched 2026-12-13)",
+          "short": "Senders and fee delegators sign with secp256k1; no VeChain post-quantum plan found (searched 2026-12-13)",
           "refs": [
             "CH-0626"
           ]
@@ -8197,6 +8242,7 @@
         "accounts": {
           "level": "planned",
           "text": "Aster says Aster Chain will introduce NIST-standardized post-quantum signatures for user transactions (4 Dec 2026) [[CH-0842]]; no scheme named",
+          "short": "Aster Chain to introduce NIST-standardized post-quantum signatures for user transactions (4 Dec 2026); no scheme named",
           "refs": [
             "CH-0842"
           ]
@@ -8204,6 +8250,7 @@
         "consensus": {
           "level": "none",
           "text": "Aster Chain is a Layer 1 for derivatives trading with Proof-of-Staked Authority (PoSA) consensus [[CH-0843]]. No post-quantum plan for validator signatures found (searched 2026-12-14)",
+          "short": "A Layer 1 with Proof-of-Staked Authority consensus; no post-quantum plan for validator signatures found (searched 2026-12-14)",
           "refs": [
             "CH-0843"
           ]
@@ -8249,6 +8296,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work (Eaglesong) [[CH-0924]]",
+          "short": "Not applicable: proof-of-work (Eaglesong)",
           "refs": [
             "CH-0924"
           ]
@@ -8372,6 +8420,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-useful-work, where mining is a by-product of matrix multiplication [[CH-0930]]",
+          "short": "Not applicable: proof-of-useful-work, where mining is a by-product of matrix multiplication",
           "refs": [
             "CH-0930"
           ]
@@ -9062,6 +9111,7 @@
         "consensus": {
           "level": "na",
           "text": "Not applicable: proof-of-work, and the block header carries a nonce, version, dependencies, two hashes, a timestamp and a target, with no signature field [[CH-0961]]",
+          "short": "Not applicable: proof-of-work; the block header has no signature field",
           "refs": [
             "CH-0961"
           ]
