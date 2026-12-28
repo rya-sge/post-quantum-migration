@@ -78,6 +78,10 @@ A release cut before the branch is re-signed first names the last commit before 
 - Blockchains, Robinhood Chain — accounts and consensus move from `none` to `planned`. On 22 December 2026 Robinhood said it will launch the Robinhood Chain post-quantum upgrade alongside Arbitrum's, so the row now takes the level of Offchain Labs' roadmap, which gives accounts a post-quantum key at the same address and makes the rollup's data availability and proofs post-quantum. Robinhood names no scheme or date of its own, and the milestone says the chain follows Arbitrum's 2027 target.
 - Centralised exchanges, Robinhood — the three cells now cite Robinhood's plan of 22 December 2026, and all stay `none`. By the end of Q1 2027 it moves custodied ECDSA assets to addresses whose public keys are unrevealed, which is hardening rather than post-quantum cryptography; its systems move to larger classical parameters by March 2027, and the post-quantum step after that has no date or scheme. It expects every asset to be quantum resistant by the end of 2027 as each chain upgrades, and names no chain or address type.
 
+### Fixed
+
+- Guidance, FINMA; Custody; Blockchains — FINMA's Guidance 05/2026 is now quoted as what it is: recommendations. The site said FINMA "expects" a board-approved roadmap by mid-2027, "requires" crypto-agility in outsourcing and recommends hybrid for critical data. The guidance recommends a PQC roadmap by mid-2027 at the latest, derived from a strategy the board adopts, and recommends crypto-agility as a prerequisite for new software and data outsourcing. On hybrid it reports other bodies' advice and takes no stance of its own. The cells now cite the guidance itself rather than the press release, which holds none of these details.
+
 ## [v0.5.0] - 2026-12-27
 
 Commit: c334508

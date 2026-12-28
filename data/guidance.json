@@ -101,12 +101,12 @@
     "id": "finma",
     "authority": "FINMA",
     "country": "CH",
-    "latest": {"text": "Guidance 05/2026 \"Quantum computing\" (9 Jul 2026): board-approved strategy; post-quantum roadmap by mid-2027; cryptographic inventory including distributed ledger technology and outsourced services; {{crypto-agility|crypto-agility}} required for software and data outsourcing (new and existing contracts); {{hybrid-signature|hybrid}} for critical data [[GU-0023]]. No Swiss authority reaction to the December 2026 disclosures found yet: FINMA's news, the federal cyber security centre's pages and the Federal Council's news carry nothing that answers them (searched 2026-12-17). The Federal Council's post-quantum decision of 4 Dec 2026 does not mention them [[GU-0062]].", "date": "2026-07-09", "refs": ["GU-0023", "GU-0062"]},
+    "latest": {"text": "Guidance 05/2026 \"Quantum computing\" (9 Jul 2026) recommends a strategy adopted by the board of directors and a PQC roadmap \"by mid-2027 at the latest\"; a cryptographic inventory including distributed ledger technology and outsourced services; and {{crypto-agility|crypto-agility}} as \"a prerequisite for all new outsourcing arrangements in the software and data sectors\", added to existing ones \"at the earliest opportunity\" [[GU-0068]] [[GU-0023]]. No Swiss authority reaction to the December 2026 disclosures found yet: FINMA's news, the federal cyber security centre's pages and the Federal Council's news carry nothing that answers them (searched 2026-12-17). The Federal Council's post-quantum decision of 4 Dec 2026 does not mention them [[GU-0062]].", "date": "2026-07-09", "refs": ["GU-0068", "GU-0023", "GU-0062"]},
     "algorithms": "NIST",
-    "hybrid": "Recommended for critical data",
-    "deadlines": "Board-approved post-quantum roadmap by mid-2027",
+    "hybrid": "No stance of FINMA's own: it reports that various organisations \"recommend a hybrid solution over pure PQC algorithms in the short to medium term\", notes that hybrid is \"frequently cited\" for critical data, and that it \"leads to increased complexity, which entails implementation risks\" [[GU-0068]]",
+    "deadlines": "Recommended, not binding: a PQC roadmap \"by mid-2027 at the latest\", derived from a strategy adopted by the board of directors [[GU-0068]]",
     "links": [
-      {"text": "FINMA Guidance 05/2026 \"Quantum computing\" (9 Jul 2026) [[GU-0023]]", "refs": ["GU-0023"]},
+      {"text": "FINMA Guidance 05/2026 \"Quantum computing\" (9 Jul 2026) [[GU-0068]], and FINMA's press release of the same day [[GU-0023]]", "refs": ["GU-0068", "GU-0023"]},
       {"text": "SIF / FIND, Action Plan to a Quantum-Safe Financial Future (Mar 2025): a seven-step voluntary plan for Swiss financial institutions [[GU-0028]]", "refs": ["GU-0028"]}
     ]
   },

@@ -1340,8 +1340,9 @@
   {
     "date": "2026-07-09",
     "who": "FINMA (Switzerland)",
-    "what": "Guidance 05/2026 \"Quantum computing\": a board-approved strategy and a post-quantum roadmap by mid-2027 for Swiss financial institutions, with a cryptographic inventory and {{crypto-agility|crypto-agility}} [[GU-0023]].",
+    "what": "Guidance 05/2026 \"Quantum computing\": FINMA recommends that Swiss financial institutions base their migration on a board-adopted strategy and draw up a post-quantum roadmap by mid-2027, with a cryptographic inventory and {{crypto-agility|crypto-agility}} [[GU-0068]] [[GU-0023]].",
     "refs": [
+      "GU-0068",
       "GU-0023"
     ],
     "categories": [],

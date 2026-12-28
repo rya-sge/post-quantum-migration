@@ -21,7 +21,7 @@
       "TLS transport: a post-quantum or hybrid key exchange on the provider's own connections (TLS, SSH, its API, internal links); it protects the recorded traffic of that connection only, not signatures or stored keys, and it is shown but not counted in the row's summary."
     ]
   ],
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-28",
   "layers": [
     "keys",
     "chain-support",
@@ -1177,10 +1177,10 @@
       ]
     },
     {
-      "text": "FINMA's Guidance 05/2026 expects a board-approved post-quantum roadmap by mid-2027, with a cryptographic inventory that includes distributed ledger technology [[GU-0023]] [[CH-0112]]. Several chains tracked here have published no mainnet activation date, for example Cardano [[CH-0078]], Avalanche [[CH-0096]] and Tezos [[CH-0043]]; Litecoin's plan of 21 Dec 2026 names no scheme and no date [[CH-1105]], and Dogecoin has only a draft proposal (each row gives its search date).",
+      "text": "FINMA's Guidance 05/2026 recommends a post-quantum roadmap by mid-2027, derived from a strategy the board adopts, and a cryptographic inventory that includes distributed ledger technology [[GU-0068]] [[CH-1247]]. Several chains tracked here have published no mainnet activation date, for example Cardano [[CH-0078]], Avalanche [[CH-0096]] and Tezos [[CH-0043]]; Litecoin's plan of 21 Dec 2026 names no scheme and no date [[CH-1105]], and Dogecoin has only a draft proposal (each row gives its search date).",
       "refs": [
-        "GU-0023",
-        "CH-0112",
+        "GU-0068",
+        "CH-1247",
         "CH-0078",
         "CH-0096",
         "CH-0043"

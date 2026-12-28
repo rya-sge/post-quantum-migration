@@ -982,12 +982,12 @@
   },
   {
     "id": "CH-0112",
-    "title": "FINMA Guidance 05/2026: quantum computing",
+    "title": "FINMA guidance on quantum computing (press release announcing Guidance 05/2026)",
     "publisher": "FINMA",
     "date": "2026-07-09",
     "url": "https://www.finma.ch/en/news/2026/07/20260709-mm-am-05-26/",
     "kind": "official",
-    "accessed": "2026-12-09"
+    "accessed": "2026-12-28"
   },
   {
     "id": "CH-0113",
@@ -6245,6 +6245,15 @@
     "date": "2026-12-22",
     "url": "https://x.com/RobinhoodCrypto/status/2135441141482786997",
     "kind": "x",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1247",
+    "title": "FINMA Guidance 05/2026 \"Quantum Computing\" (sections 3.1 to 3.5: strategy and roadmap, risk analysis and inventory, critical data, crypto-agility, external service providers)",
+    "publisher": "FINMA",
+    "date": "2026-07-09",
+    "url": "https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20260709-finma-aufsichtsmitteilung-05-2026.pdf?sc_lang=en&hash=0C6FDB12F5427E073560E67D88CCEB96",
+    "kind": "official",
     "accessed": "2026-12-28"
   }
 ]

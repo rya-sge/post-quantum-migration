@@ -10011,8 +10011,9 @@
       ]
     },
     {
-      "text": "Regulated holders and their providers face deadlines: Swiss FINMA expects a post-quantum roadmap by mid-2027 that includes distributed ledger technology, and asks for {{crypto-agility|crypto-agility}} from outsourcing providers [[CH-0112]]",
+      "text": "Regulated holders and their providers face supervisory expectations: Swiss FINMA recommends a post-quantum roadmap by mid-2027 and a cryptographic inventory that includes distributed ledger technology, and recommends making {{crypto-agility|crypto-agility}} a prerequisite for new software and data outsourcing [[CH-1247]] [[CH-0112]]",
       "refs": [
+        "CH-1247",
         "CH-0112"
       ]
     }
