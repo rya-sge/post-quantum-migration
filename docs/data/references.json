@@ -1046,7 +1046,7 @@
     "date": "2026-12-03",
     "url": "https://forum.dfinity.org/t/post-quantum-cryptography-on-icp-where-do-we-stand-after-the-joint-industry-statement-and-how-do-we-get-this-on-the-roadmap/76737",
     "kind": "third-party",
-    "accessed": "2026-12-14",
+    "accessed": "2026-12-28",
     "category": "chains"
   },
   "CH-0108": {
@@ -3576,7 +3576,7 @@
     "date": "",
     "url": "https://docs.arc.io/arc/concepts/post-quantum-security",
     "kind": "official",
-    "accessed": "2026-12-15",
+    "accessed": "2026-12-28",
     "category": "chains"
   },
   "CH-0858": {
@@ -3586,7 +3586,7 @@
     "date": "",
     "url": "https://docs.arc.io/arc/concepts/execution-layer#protocol-precompiles",
     "kind": "official",
-    "accessed": "2026-12-15",
+    "accessed": "2026-12-28",
     "category": "chains"
   },
   "CH-0859": {
@@ -4726,7 +4726,7 @@
     "date": "2026-12-11",
     "url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "kind": "official",
-    "accessed": "2026-12-18",
+    "accessed": "2026-12-28",
     "category": "chains"
   },
   "CH-0990": {
@@ -4736,7 +4736,7 @@
     "date": "2026-12-16",
     "url": "https://t.me/tonstatus/266",
     "kind": "official",
-    "accessed": "2026-12-18",
+    "accessed": "2026-12-28",
     "category": "chains"
   },
   "CH-0991": {
@@ -5634,7 +5634,7 @@
     "title": "dfinity/ic pull request #12420, \"upgrade rustls to 0.23.48 to prefer post-quantum key exchange\": merged on 17 December 2026 (commit 19cf229). Its description says that \"From 0.23.48 on, rustls' aws-lc-rs provider puts the hybrid post-quantum group X25519MLKEM768 first in its default key exchange groups, regardless of crate features\", and lists node-to-node TLS in ic-crypto, \"which starts from default_provider()\", among the clients affected. It pins that exact version and adds no ML-KEM code of its own. A comment describes a limited rollout, to the DFINITY cloud engine and one canary subnet, as the plan",
     "publisher": "DFINITY (github.com/dfinity/ic)",
     "date": "2026-12-17",
-    "accessed": "2026-12-23",
+    "accessed": "2026-12-28",
     "url": "https://github.com/dfinity/ic/pull/12420",
     "kind": "code",
     "category": "chains"
@@ -5664,7 +5664,7 @@
     "title": "ACP-312, \"ML-DSA Staking Certificates\" (Status Proposed, Track Standards), opened as a draft pull request on the Avalanche Foundation's own ACP repository: \"Avalanche nodes authenticate each other with TLS 1.3 using a staking certificate... The same staking key also signs the node's IPs and the blocks it proposes.\" It \"adds ML-DSA-44, ML-DSA-65, and ML-DSA-87 (FIPS 204) as allowed staking key types\", raises the maximum certificate size from 2 KiB to 8 KiB, and states that it \"does not change the network's other quantum-vulnerable cryptography, such as secp256k1 and BLS signatures. Migrating those is left to future ACPs.\" Of itself: \"A reference implementation is not yet available and must be provided for this ACP to be considered implementable\"",
     "publisher": "Avalanche Foundation (avalanche-foundation/ACPs, GitHub)",
     "date": "2026-12-22",
-    "accessed": "2026-12-23",
+    "accessed": "2026-12-28",
     "url": "https://github.com/avalanche-foundation/ACPs/pull/312",
     "kind": "official",
     "category": "chains"
@@ -5704,7 +5704,7 @@
     "title": "\"PQAI on the Internet Computer\", a post on the personal X account of DFINITY's founder, whose biography reads \"Founder @dfinity\": \"Therefore, we are replacing the NNS key, and the subnet keys, with a double signature created by combining a post quantum threshold scheme, and the existing classical encryption threshold scheme (so that both have to be broken, since as I've said before, the new post quantum schemes have not benefited from decades of analysis like classical schemes have, and AI will potentially weaken them too).\" And: \"The new post quantum signatures will be around 10 Kb each (optimization work can bring them down to about 2 Kb but that will take us a while).\" No scheme is named and no date is given",
     "publisher": "DFINITY's founder, on a personal X account (@dominic_w)",
     "date": "2026-12-18",
-    "accessed": "2026-12-23",
+    "accessed": "2026-12-28",
     "url": "https://x.com/dominic_w/status/2133958882758160823",
     "kind": "x",
     "category": "chains"
@@ -6971,6 +6971,126 @@
     "date": "2026-12-21",
     "url": "https://arxiv.org/abs/2612.35465v1",
     "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1250": {
+    "id": "CH-1250",
+    "title": "DFINITY on X, quote-posting its founder's \"PQAI on the Internet Computer\" post as the explanation: \"Two subnets already run post-quantum encryption, all subnets are next\"",
+    "publisher": "DFINITY (@dfinity)",
+    "date": "2026-12-18",
+    "url": "https://x.com/dfinity/status/2133971446305333316",
+    "kind": "x",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1251": {
+    "id": "CH-1251",
+    "title": "DFINITY on X: \"Two subnets encrypt traffic between nodes with ML-KEM, the NIST post-quantum standard\"",
+    "publisher": "DFINITY (@dfinity)",
+    "date": "2026-12-19",
+    "url": "https://x.com/dfinity/status/2134205062666969359",
+    "kind": "x",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1252": {
+    "id": "CH-1252",
+    "title": "NNS proposal 145687, \"Elect new IC/GuestOS revision (commit 7a4b215)\": release-2026-12-11_03-25-prefer-post-quantum, which enables rustls' prefer-post-quantum feature; executed 14 Dec 2026",
+    "publisher": "DFINITY (Internet Computer NNS dashboard)",
+    "date": "2026-12-14",
+    "url": "https://dashboard.internetcomputer.org/proposal/145687",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1253": {
+    "id": "CH-1253",
+    "title": "NNS proposal 145697, \"Update subnet io67a to replica version 7a4b215\": executed 14 Dec 2026",
+    "publisher": "DFINITY (Internet Computer NNS dashboard)",
+    "date": "2026-12-14",
+    "url": "https://dashboard.internetcomputer.org/proposal/145697",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1254": {
+    "id": "CH-1254",
+    "title": "Introducing PQ Registry: A Post-Quantum Key Record for Existing Wallets",
+    "publisher": "Circle",
+    "date": "2026-12-18",
+    "url": "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1255": {
+    "id": "CH-1255",
+    "title": "evm-key-registry-contracts README (circlefin, at 39987a9): PQRegistry binds the calling account to an opaque post-quantum key payload under an open scheme tag, and neither contract verifies any signature",
+    "publisher": "Circle (github.com/circlefin)",
+    "date": "2026-12-22",
+    "url": "https://github.com/circlefin/evm-key-registry-contracts/blob/39987a995e8d9ca89bb89d690b59f99005948b17/README.md",
+    "kind": "code",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1256": {
+    "id": "CH-1256",
+    "title": "ACP-313, Precompile for ML-DSA (FIPS 204) Signature Verification (draft pull request, Status Proposed, Track Standards): address still to be set, implementation \"not yet integrated into an Avalanche client\"",
+    "publisher": "Avalanche Foundation (avalanche-foundation/ACPs, GitHub)",
+    "date": "2026-12-23",
+    "url": "https://github.com/avalanche-foundation/ACPs/pull/313",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1257": {
+    "id": "CH-1257",
+    "title": "ACP-314, Minimal ERC-1271 Verifier Contract for an ML-DSA Public Key (draft pull request, Status Proposed, Track Best Practices): fixes the Quill Verifier's bytecode; its reference implementation carries the Lean proof",
+    "publisher": "Avalanche Foundation (avalanche-foundation/ACPs, GitHub)",
+    "date": "2026-12-23",
+    "url": "https://github.com/avalanche-foundation/ACPs/pull/314",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1258": {
+    "id": "CH-1258",
+    "title": "skaled release 6.0.0-beta.0 (pre-release); its CHANGELOG section 6.0.0 lists MlDsaPrecompilePatch and the ML-DSA-44, ML-DSA-65 and ML-DSA-87 precompiles",
+    "publisher": "SKALE Network (skalenetwork/skaled, GitHub)",
+    "date": "2026-12-23",
+    "url": "https://github.com/skalenetwork/skaled/releases/tag/6.0.0-beta.0",
+    "kind": "code",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1259": {
+    "id": "CH-1259",
+    "title": "skale-node, base-testnet branch, static_params.yaml at 5dda5c6: mlDsaPrecompilePatchTimestamp 1798543623 (29 Dec 2026, 11:27 UTC); the base-mainnet branch does not set it",
+    "publisher": "SKALE Network (skalenetwork/skale-node, GitHub)",
+    "date": "2026-12-24",
+    "url": "https://github.com/skalenetwork/skale-node/blob/5dda5c66e2f6588777f4cabb978ec253af49d985/static_params.yaml",
+    "kind": "code",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1260": {
+    "id": "CH-1260",
+    "title": "Stellar's Quantum Preparedness Update: Where We Are and What's Next",
+    "publisher": "Stellar Development Foundation",
+    "date": "2026-12-04",
+    "url": "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1261": {
+    "id": "CH-1261",
+    "title": "MyTonCtrl v2.21.0: create_pq_keys generates TEP-911 post-quantum reserve keys for a wallet, the validator wallet by default, and publishes their hashes on-chain",
+    "publisher": "TON (ton-blockchain/mytonctrl, GitHub)",
+    "date": "2026-12-21",
+    "url": "https://github.com/ton-blockchain/mytonctrl/releases/tag/v2.21.0",
+    "kind": "code",
     "accessed": "2026-12-28",
     "category": "chains"
   },

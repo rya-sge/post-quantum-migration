@@ -819,7 +819,7 @@
           ]
         },
         {
-          "text": "Arc Privacy (\"Near-term\"): post-quantum encryption of private state and of links to privacy nodes [[CH-0857]]",
+          "text": "Arc Privacy (\"Devnet\"): post-quantum encryption of private state and of links to privacy nodes [[CH-0857]]",
           "layer": "other",
           "level": "planned",
           "date": "",
@@ -849,20 +849,22 @@
       ],
       "old_keys": {
         "text": [
-          "Circle's PQ Key Registry, announced 14 Dec 2026 and not yet live, lets an existing account register a post-quantum record by signing a transaction with its current key [[CH-0856]].",
+          "Circle's PQ Registry, launched on 18 Dec 2026 on Arc mainnet and other EVM chains, lets an existing account record a post-quantum public key against its address by sending a transaction from that account [[CH-1254]] [[CH-1255]].",
           [
             "Circle says it is for recovery if classical signatures fail.",
-            "The post does not say how an asset's issuer or chain would use the records, or what happens to accounts that never register.",
-            "Scheme, chains and contract are unpublished [[CH-0856]]."
+            "Circle says registration does not protect funds or guarantee recovery, and has not committed to any recovery route [[CH-1254]].",
+            "The contract checks no signature and fixes no scheme: the key is an opaque payload under an open scheme tag [[CH-1255]]."
           ]
         ],
         "refs": [
-          "CH-0856"
+          "CH-0856",
+          "CH-1254",
+          "CH-1255"
         ]
       },
       "details": [
         {
-          "text": "Circle's stablecoin-native L1; public mainnet launched 16 Sep 2026 [[CH-0011]]. Circle's 4 Dec 2026 post says Arc mainnet supports on-chain verification of SLH-DSA-SHA2-128s ([[std:fips-205]]), usable alongside standard signatures, and that native post-quantum transaction signing is next [[CH-0113]]. The docs (read 15 Dec 2026) list four phases: wallet signatures \"In progress\", privacy \"Near-term\", off-chain infrastructure \"Mid-term\" and validator signatures \"Long-term\" [[CH-0857]]",
+          "text": "Circle's stablecoin-native L1; public mainnet launched 16 Sep 2026 [[CH-0011]]. Circle's 4 Dec 2026 post says Arc mainnet supports on-chain verification of SLH-DSA-SHA2-128s ([[std:fips-205]]), usable alongside standard signatures, and that native post-quantum transaction signing is next [[CH-0113]]. The docs (read 28 Dec 2026) list four phases: wallet signatures \"In progress\", privacy \"Devnet\" (\"Near-term\" on 15 Dec), off-chain infrastructure \"Mid-term\" and validator signatures \"Long-term\" [[CH-0857]]",
           "refs": [
             "CH-0011",
             "CH-0113",
@@ -928,7 +930,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-28",
       "legacy_keys": {
         "label": "Retirement announced",
         "text": "No account can migrate yet: Arc transactions are still signed with {{ecdsa|ECDSA}}, and the {{precompile}} only verifies post-quantum signatures for applications to use [[CH-0013]] [[CH-0857]]. Circle's whitepaper says the final phase “may require deprecating support for non-quantum-secure blockchains and accounts”, and that a post-quantum-only ecrecover “may break existing smart contracts and lead to stranded funds”, with no date [[CH-0012]]",
@@ -1946,10 +1948,11 @@
       "layers": {
         "accounts": {
           "level": "partly-live",
-          "text": "{{ml-dsa}} verification in Soroban {{smart-account|smart accounts}} live on mainnet (Protocol 30, verified 3 Dec); classic accounts still {{eddsa|Ed25519}} [[CH-0036]]",
-          "short": "{{ml-dsa}} verification in Soroban {{smart-account|smart accounts}} live on mainnet (Protocol 30); classic accounts still {{eddsa|Ed25519}}",
+          "text": "{{ml-dsa|ML-DSA-44, -65 and -87}} verification in Soroban {{smart-account|smart accounts}} live on mainnet since late November (Protocol 30, still active on 28 Dec); classic accounts still {{eddsa|Ed25519}}, with post-quantum signers for them moved up to Q1 2027 [[CH-0036]] [[CH-1260]]",
+          "short": "{{ml-dsa}} in Soroban {{smart-account|smart accounts}} live on mainnet (Protocol 30); classic accounts still {{eddsa|Ed25519}}, post-quantum signers due Q1 2027",
           "refs": [
-            "CH-0036"
+            "CH-0036",
+            "CH-1260"
           ]
         },
         "consensus": {
@@ -1970,10 +1973,10 @@
       ],
       "params": "ML-DSA-44, ML-DSA-65, ML-DSA-87",
       "milestone": {
-        "text": "By end 2027: a post-quantum signer for every account, same address [[CH-0037]]",
-        "date": "2027-12",
+        "text": "Q1 2027: post-quantum signers for every classic account, same address; by Q2 2027, ready to deprecate Ed25519 with a recovery mechanism [[CH-1260]]",
+        "date": "2027-01",
         "refs": [
-          "CH-0037"
+          "CH-1260"
         ]
       },
       "details": [
@@ -2010,12 +2013,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-19",
+      "as_of": "2026-12-28",
       "legacy_keys": {
         "label": "Retirement announced",
-        "text": "Classic accounts are still {{eddsa|Ed25519}}: stage 2 in 2027 is to add a quantum-safe signer through set_options and then remove the legacy Ed25519 signer, with “no new account type, no address change, no balance migration” [[CH-1042]]. Stage 3 is deprecation, and the ledger “at which Ed25519 is no longer accepted for new transaction authorization” is not fixed; Stellar says a forced cutoff requires freezing dormant accounts, with recovery or permanent loss still to be decided [[CH-1042]]",
+        "text": "Classic accounts are still {{eddsa|Ed25519}}: stage 2 in 2027 is to add a quantum-safe signer through set_options and then remove the legacy Ed25519 signer, with “no new account type, no address change, no balance migration” [[CH-1042]]. Stage 3 is deprecation, and the ledger “at which Ed25519 is no longer accepted for new transaction authorization” is not fixed; Stellar says a forced cutoff requires freezing dormant accounts, with recovery or permanent loss still to be decided [[CH-1042]]. On 4 Dec SDF moved stage 2 up to Q1 2027 and said it would be prepared by Q2 2027 to deprecate Ed25519 signatures, with a recovery mechanism for accounts that do not migrate in time [[CH-1260]]",
         "refs": [
-          "CH-1042"
+          "CH-1042",
+          "CH-1260"
         ]
       },
       "usable_today": "yes"
@@ -4546,17 +4550,19 @@
       "layers": {
         "accounts": {
           "level": "testing",
-          "text": "Quill (17 Dec): an {{ml-dsa|ML-DSA}} ([[std:fips-204]]) verification {{precompile}} and an immutable Quill Verifier contract let an existing [[std:erc-1271]] {{smart-account|smart account}}, such as a Safe v1.5.0 multisig, authorise with post-quantum signatures; it runs on a dedicated Avalanche testnet L1, is not on any mainnet, and is awaiting external audit [[CH-0999]]. Opt-in post-quantum signing native to the P-Chain and X-Chain remains a plan with no date [[CH-0096]]",
+          "text": "Quill (17 Dec): an {{ml-dsa|ML-DSA}} ([[std:fips-204]]) verification {{precompile}} and an immutable Quill Verifier contract let an existing [[std:erc-1271]] {{smart-account|smart account}}, such as a Safe v1.5.0 multisig, authorise with post-quantum signatures; it runs on a dedicated Avalanche testnet L1, is not on any mainnet, and is awaiting external audit [[CH-0999]]. On 23 Dec 2026 two drafts with status Proposed followed on the Avalanche Foundation's repository: ACP-313, a {{precompile}} for ML-DSA-44, -65 and -87 whose address is still to be set and whose implementation is \"not yet integrated into an Avalanche client\", and ACP-314, which fixes the Quill Verifier's bytecode [[CH-1256]] [[CH-1257]]. Opt-in post-quantum signing native to the P-Chain and X-Chain remains a plan with no date [[CH-0096]]",
           "refs": [
             "CH-0999",
-            "CH-0096"
+            "CH-0096",
+            "CH-1256",
+            "CH-1257"
           ],
           "where": "testnet",
           "short": "ML-DSA signing for existing Safe smart accounts runs on a dedicated Avalanche testnet, awaiting audit"
         },
         "consensus": {
           "level": "planned",
-          "text": "A node authenticates itself with a staking certificate, and \"The same staking key also signs the node's IPs and the blocks it proposes\"; that key must be ECDSA P-256 or RSA today [[CH-1084]]. ACP-312, opened as a draft on the Avalanche Foundation's own repository on 22 Dec 2026 with status Proposed, \"adds {{ml-dsa|ML-DSA-44}}, ML-DSA-65, and ML-DSA-87 ([[std:fips-204]]) as allowed staking key types\", which covers block attribution, and says of itself that \"A reference implementation is not yet available\" [[CH-1084]]. It carries no activation date, leaves the validator {{bls|BLS}} keys and secp256k1 to \"future ACPs\", and the C-Chain would still need an ACP and a validator vote [[CH-1084]] [[CH-0999]] (searched 2026-12-23)",
+          "text": "A node authenticates itself with a staking certificate, and \"The same staking key also signs the node's IPs and the blocks it proposes\"; that key must be ECDSA P-256 or RSA today [[CH-1084]]. ACP-312, opened as a draft on the Avalanche Foundation's own repository on 22 Dec 2026 with status Proposed, \"adds {{ml-dsa|ML-DSA-44}}, ML-DSA-65, and ML-DSA-87 ([[std:fips-204]]) as allowed staking key types\", which covers block attribution, and says of itself that \"A reference implementation is not yet available\" [[CH-1084]]. It carries no activation date, leaves the validator {{bls|BLS}} keys and secp256k1 to \"future ACPs\", and the C-Chain would still need an ACP and a validator vote [[CH-1084]] [[CH-0999]] (searched 2026-12-28)",
           "short": "ACP-312, a draft of 22 Dec 2026, would allow {{ml-dsa}} staking keys, which sign proposed blocks; no date, no implementation",
           "refs": [
             "CH-1084",
@@ -4576,11 +4582,12 @@
       ],
       "params": "Not named",
       "milestone": {
-        "text": "No date: ACP-312 is a draft needing a reference implementation, and the C-Chain needs an ACP and a validator vote [[CH-1084]] [[CH-0999]]",
+        "text": "No date: ACP-312 and ACP-313 are drafts with no implementation in an Avalanche client, and the C-Chain needs a validator vote [[CH-1084]] [[CH-1256]] [[CH-0999]]",
         "refs": [
           "CH-1084",
           "CH-0999",
-          "CH-0096"
+          "CH-0096",
+          "CH-1256"
         ]
       },
       "details": [
@@ -4604,11 +4611,14 @@
           ]
         },
         {
-          "text": "Today: X-, P- and C-Chain transactions use {{ecdsa}} (secp256k1) and validators use BLS12-381; the official ACP index still holds no post-quantum proposal among its 36 entries (searched 2026-12-18) [[CH-0098]], which Ava Labs' own page agrees with in saying the C-Chain route will go through an ACP [[CH-0999]] (an earlier community idea proposed hybrid validator signing [[CH-0099]])",
+          "text": "Today: X-, P- and C-Chain transactions use {{ecdsa}} (secp256k1) and validators use BLS12-381; three post-quantum ACPs are open as draft pull requests (312, 313 and 314, opened 22 and 23 Dec 2026) and none is yet in the official ACP index (searched 2026-12-28) [[CH-0098]] [[CH-1084]] [[CH-1256]] [[CH-1257]], which Ava Labs' own page agrees with in saying the C-Chain route will go through an ACP [[CH-0999]] (an earlier community idea proposed hybrid validator signing [[CH-0099]])",
           "refs": [
             "CH-0098",
             "CH-0999",
-            "CH-0099"
+            "CH-0099",
+            "CH-1084",
+            "CH-1256",
+            "CH-1257"
           ]
         },
         {
@@ -4624,13 +4634,14 @@
           ]
         },
         {
-          "text": "What the Quill page claims but does not let a reader check: a Lean proof that a Verifier never accepts an unauthorised signature nor locks an account out, with no proof artefact or repository linked, and no endpoint, chain id or explorer for the testnet L1 it says the technology runs on. The level rests on Ava Labs' own statement that it is running and open to trials [[CH-0999]]",
+          "text": "What the Quill page claims but does not let a reader check: a Lean proof that a Verifier never accepts an unauthorised signature nor locks an account out, with no proof artefact linked there (the proof is now published with ACP-314's reference implementation [[CH-1257]]), and no endpoint, chain id or explorer for the testnet L1 it says the technology runs on. The level rests on Ava Labs' own statement that it is running and open to trials [[CH-0999]]",
           "refs": [
-            "CH-0999"
+            "CH-0999",
+            "CH-1257"
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "legacy_keys": {
         "label": "Not stated",
         "text": "Quill lets an existing [[std:erc-1271]] {{smart-account|smart account}} authorise with post-quantum signatures on a dedicated testnet L1, which leaves what becomes of that account's {{ecdsa|ECDSA}} owners to the account's own configuration; Ava Labs does not say, and the native P-Chain and X-Chain path has no date [[CH-0999]]",
@@ -5055,28 +5066,33 @@
       "layers": {
         "accounts": {
           "level": "none",
-          "text": "No published plan; the community asked for a roadmap on 3 Dec (no DFINITY reply yet) [[CH-0106]] (searched 2026-12-14)",
-          "short": "No published plan; the community asked for a roadmap on 3 Dec, no DFINITY reply yet (searched 2026-12-14)",
+          "text": "No published plan. DFINITY's founder wrote on 18 Dec 2026 that Internet Identity is \"the next thing we'll get to\", with no design or date, in a post DFINITY's account shared [[CH-1088]] [[CH-1250]]; the community thread of 3 Dec asking for a roadmap still has no DFINITY reply [[CH-0106]] (searched 2026-12-28)",
+          "short": "No published plan; the founder named Internet Identity \"the next thing\", with no design or date (searched 2026-12-28)",
           "refs": [
-            "CH-0106"
+            "CH-0106",
+            "CH-1088",
+            "CH-1250"
           ]
         },
         "consensus": {
           "level": "none",
-          "text": "Threshold {{bls|BLS}}, chain-key and vetKeys all need post-quantum threshold schemes [[CH-0106]]. DFINITY's founder wrote on 18 Dec 2026 that \"we are replacing the NNS key, and the subnet keys, with a double signature created by combining a post quantum threshold scheme, and the existing classical encryption threshold scheme\", and that the new signatures would be about 10 Kb each [[CH-1088]]. That lands on exactly the keys this cell is about, but it names no scheme, carries no date, and sits on a personal X account with no DFINITY blog post, roadmap item or NNS proposal behind it, so on this site's rules it is not yet DFINITY speaking [[CH-1088]]. vetKeys is not addressed (searched 2026-12-23)",
-          "short": "Threshold BLS, chain-key and vetKeys all need post-quantum schemes; the only plan is on a founder's personal account",
+          "text": "Threshold {{bls|BLS}}, chain-key and vetKeys all need post-quantum threshold schemes [[CH-0106]]. DFINITY's founder wrote on 18 Dec 2026 that \"we are replacing the NNS key, and the subnet keys, with a double signature created by combining a post quantum threshold scheme, and the existing classical encryption threshold scheme\", and that the new signatures would be about 10 Kb each [[CH-1088]]. DFINITY's own account shared that post the same day as the explanation of its plans [[CH-1250]]. The plan still names no scheme and no date, no DFINITY blog post, roadmap item or NNS proposal describes it, and vetKeys is not addressed (searched 2026-12-28)",
+          "short": "Threshold BLS, chain-key and vetKeys all need post-quantum schemes; a founder's plan, shared by DFINITY, names no scheme or date",
           "refs": [
             "CH-0106",
-            "CH-1088"
+            "CH-1088",
+            "CH-1250"
           ]
         },
         "transport": {
           "level": "live",
-          "text": "A dependency change merged on 17 Dec 2026 moves rustls to 0.23.48, whose default provider puts X25519MLKEM768, X25519 with {{ml-kem|ML-KEM-768}}, first among its key-exchange groups; that pull request names node-to-node TLS in ic-crypto, \"which starts from default_provider()\", among the clients it affects [[CH-1081]]. The protection is therefore the library's default rather than code DFINITY wrote for it, and an earlier pull request written for this purpose alone was closed on 7 Dec without being merged, so it is not the change that shipped [[CH-1082]]. No replica release carrying it is cited and no subnet activation is recorded, a limited rollout to one canary subnet being described there as the plan; this covers the links between nodes and changes nothing about the accounts and consensus cells beside it [[CH-1081]]",
-          "short": "rustls 0.23.48, merged 17 Dec 2026, puts the hybrid group first for node-to-node TLS; no release or subnet cited",
+          "text": "Since 14 Dec 2026 one subnet, io67a, runs a release that turns on rustls' prefer-post-quantum feature, which puts X25519MLKEM768, X25519 with {{ml-kem|ML-KEM-768}}, first for TLS between nodes; NNS proposal 145687 elected that release and proposal 145697 deployed it [[CH-1252]] [[CH-1253]]. DFINITY wrote on 19 Dec that two subnets encrypt traffic between nodes with ML-KEM [[CH-1251]]; the NNS record shows one, and the rollout planned for this work named DFINITY's cloud engine and one canary subnet [[CH-1081]]. The other subnets run a release without it. A change merged on 17 Dec makes the same ordering the default by moving rustls to 0.23.48, but no release carrying it has been elected (searched 2026-12-28) [[CH-1081]]. This covers the links between nodes and changes nothing about the accounts and consensus cells beside it",
+          "short": "Since 14 Dec 2026 one subnet runs hybrid ML-KEM TLS between nodes; no release makes it the default yet",
           "refs": [
-            "CH-1081",
-            "CH-1082"
+            "CH-1252",
+            "CH-1253",
+            "CH-1251",
+            "CH-1081"
           ]
         }
       },
@@ -5096,7 +5112,7 @@
       },
       "details": [
         {
-          "text": "3 Dec 2026: a community thread asks DFINITY for a post-quantum roadmap after the joint industry statement and how to put it to an NNS vote; as of 14 Dec (10 posts, the last on 3 Dec) no DFINITY reply in the thread [[CH-0106]]. An earlier question on threshold BLS migration (Aug 2026) also lists the gaps [[CH-0108]]",
+          "text": "3 Dec 2026: a community thread asks DFINITY for a post-quantum roadmap after the joint industry statement and how to put it to an NNS vote; as of 28 Dec (15 posts, the last on 23 Dec) no DFINITY reply in the thread [[CH-0106]]. An earlier question on threshold BLS migration (Aug 2026) also lists the gaps [[CH-0108]]",
           "refs": [
             "CH-0106",
             "CH-0108"
@@ -5120,9 +5136,16 @@
             "CH-0208",
             "CH-0209"
           ]
+        },
+        {
+          "text": "7 Dec 2026: an earlier pull request written to offer X25519MLKEM768 first in node TLS was closed without being merged; the change that shipped is the rustls feature switched on in the 11 Dec release [[CH-1082]] [[CH-1252]]",
+          "refs": [
+            "CH-1082",
+            "CH-1252"
+          ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "usable_today": "not-yet"
     },
     {
@@ -5136,20 +5159,22 @@
       "layers": {
         "accounts": {
           "level": "partly-live",
-          "text": "TEP-0911, active since 16 Dec 2026, has a wallet derive two reserve key pairs from its existing mnemonic and record the SHA-512 hashes of the {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} public keys on-chain [[CH-0989]] [[CH-0990]]. Gram Wallet and My Wallet support generating and registering these backup keys, and Tonscan shows whether an account has registered [[CH-0990]]. Spends are still authorised by {{eddsa|Ed25519}}: the commitment is a hash, and TEP-0911 states that it defines no recovery protocol and guarantees no recovery [[CH-0989]]",
+          "text": "TEP-0911, active since 16 Dec 2026, has a wallet derive two reserve key pairs from its existing mnemonic and record the SHA-512 hashes of the {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} public keys on-chain [[CH-0989]] [[CH-0990]]. Gram Wallet and My Wallet support generating and registering these backup keys, and Tonscan shows whether an account has registered [[CH-0990]]; MyTonCtrl v2.21.0 (21 Dec) adds the same registration for validator and other node wallets [[CH-1261]]. Spends are still authorised by {{eddsa|Ed25519}}: the commitment is a hash, and TEP-0911 states that it defines no recovery protocol and guarantees no recovery [[CH-0989]]",
           "short": "ML-DSA-44 and SLH-DSA backup keys registrable on-chain from two wallets; spends still Ed25519",
           "refs": [
             "CH-0989",
-            "CH-0990"
+            "CH-0990",
+            "CH-1261"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Post-quantum key creation for validators is to arrive in a coming version of the MyTonCtrl validator tools, and a roadmap for moving the Catchain 2.0 consensus and the wallet smart contracts to post-quantum algorithms is to be published separately [[CH-0990]]. The contingency if current cryptography breaks is unchanged: halt the chain, have the last validator set hard-fork, and migrate wallets with registered post-quantum keys [[CH-0109]]",
-          "short": "Validator key tools and a Catchain 2.0 roadmap still to come; contingency is halt and hard fork",
+          "text": "MyTonCtrl v2.21.0 (21 Dec) lets validators register post-quantum backup keys for their wallets (TEP-911), but validators still sign consensus messages with {{eddsa|Ed25519}}, and the promised roadmap for moving the Catchain 2.0 consensus and the wallet smart contracts to post-quantum algorithms had not been published by 28 Dec [[CH-1261]] [[CH-0990]]. The contingency if current cryptography breaks is unchanged: halt the chain, have the last validator set hard-fork, and migrate wallets with registered post-quantum keys [[CH-0109]]",
+          "short": "Validator wallets can register post-quantum backup keys; consensus still Ed25519, Catchain 2.0 roadmap unpublished; contingency is halt and hard fork",
           "refs": [
             "CH-0990",
-            "CH-0109"
+            "CH-0109",
+            "CH-1261"
           ]
         }
       },
@@ -5162,7 +5187,7 @@
       ],
       "params": "ML-DSA-44 and SLH-DSA-SHA2-192s (TEP-0911 backup keys, hashes with SHA-512)",
       "milestone": {
-        "text": "A roadmap for the Catchain 2.0 consensus and the wallet smart contracts is to be published separately; no date given [[CH-0990]]",
+        "text": "A roadmap for the Catchain 2.0 consensus and the wallet smart contracts is to be published separately; none by 28 Dec 2026 [[CH-0990]]",
         "refs": [
           "CH-0990"
         ]
@@ -5216,7 +5241,7 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-28",
       "legacy_keys": {
         "label": "Classical key still signs",
         "text": "TEP-0911 records the hashes of two post-quantum public keys on-chain and nothing more: spends are still authorised by {{eddsa|Ed25519}}, and the standard says it defines no recovery protocol and guarantees no recovery [[CH-0989]]",
@@ -8521,12 +8546,14 @@
         "accounts": {
           "level": "testing",
           "where": "released-off",
-          "text": "Three {{ml-dsa|ML-DSA}} ([[std:fips-204]]) verification {{precompile|precompiles}} were merged into skaled on 16 December 2026, following the interface of draft EIP-8355 at different addresses [[CH-0931]], and they are in the 5.4.0-develop.0 pre-release of the same day [[CH-0933]]. They behave like empty accounts until a chain sets mlDsaPrecompilePatchTimestamp, and no SKALE chain config was found that sets it [[CH-0932]]",
-          "short": "ML-DSA verification precompiles are merged and in a development pre-release, inert until a chain switches them on",
+          "text": "Three {{ml-dsa|ML-DSA}} ([[std:fips-204]]) verification {{precompile|precompiles}} were merged into skaled on 16 December 2026, following the interface of draft EIP-8355 at different addresses [[CH-0931]], were in the 5.4.0-develop.0 pre-release that day [[CH-0933]], and ship in the 6.0.0-beta.0 pre-release of 23 December [[CH-1258]]. They behave like empty accounts until a chain's config sets mlDsaPrecompilePatchTimestamp [[CH-0932]]. SKALE's node config for its Base testnet moves to that release and sets the timestamp for 29 December 2026; its Base mainnet config does not set it (read 28 Dec 2026) [[CH-1259]]",
+          "short": "ML-DSA verification precompiles in a 6.0.0 beta pre-release, scheduled to switch on on SKALE's Base testnet on 29 December",
           "refs": [
             "CH-0931",
+            "CH-0933",
+            "CH-1258",
             "CH-0932",
-            "CH-0933"
+            "CH-1259"
           ]
         },
         "consensus": {
@@ -8576,12 +8603,13 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "legacy_keys": {
         "label": "Not stated",
-        "text": "The three {{ml-dsa|ML-DSA}} {{precompile|precompiles}} behave like empty accounts until a chain sets their activation timestamp, and no SKALE chain config was found that sets it [[CH-0932]]; nothing is published about what a post-quantum key would mean for an account's existing one",
+        "text": "The three {{ml-dsa|ML-DSA}} {{precompile|precompiles}} behave like empty accounts until a chain sets their activation timestamp, which SKALE's Base testnet config does for 29 Dec 2026 and its Base mainnet config does not [[CH-0932]] [[CH-1259]]; nothing is published about what a post-quantum key would mean for an account's existing one",
         "refs": [
-          "CH-0932"
+          "CH-0932",
+          "CH-1259"
         ]
       },
       "usable_today": "not-yet"
