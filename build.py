@@ -32,7 +32,9 @@ from datetime import date  # noqa: E402
 
 from pqsite import checks, sitedata  # noqa: E402
 from pqsite.render import render_site  # noqa: E402
-from pqsite.render.sitemap import ROBOTS_NAME, SITEMAP_NAME, robots_txt, sitemap_xml  # noqa: E402
+from pqsite.render.changelog import FEED_PATH, changelog_atom, read_releases  # noqa: E402
+from pqsite.render.export import DATA_FOLDER, write_exports  # noqa: E402
+from pqsite.render.sitemap import ROBOTS_NAME, SITE_URL, SITEMAP_NAME, robots_txt, sitemap_xml  # noqa: E402
 
 REPO_DIR = Path(__file__).resolve().parent
 STATIC_DIR = REPO_DIR / "static"
@@ -63,6 +65,10 @@ def main(argv: list[str] | None = None) -> int:
     (args.out / SITEMAP_NAME).write_text(sitemap_xml(site, pages), encoding="utf-8")
     # robots.txt names that sitemap, so a crawler finds it without being told (pq-plan73#D16).
     (args.out / ROBOTS_NAME).write_text(robots_txt(), encoding="utf-8")
+    # The downloads and the changelog feed (D459): written after the pages from the same checked data, so a
+    # category that fails its check has already stopped the build. They are files, not pages: no sitemap entry.
+    write_exports(site, args.out / DATA_FOLDER)
+    (args.out / FEED_PATH).write_text(changelog_atom(read_releases(), SITE_URL), encoding="utf-8")
     (args.out / BUILD_OUTPUT_MARKER).write_text("", encoding="utf-8")
     shutil.copytree(STATIC_DIR, args.out, dirs_exist_ok=True)
     if _report("output checks", checks.run(args.out)):

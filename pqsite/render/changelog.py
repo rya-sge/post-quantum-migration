@@ -18,10 +18,19 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from xml.sax.saxutils import escape as xml_escape
+
 from ..sitedata import Site
-from .base import PageContext, esc, page, time_tag
+from .base import SITE_NAME, Feed, PageContext, esc, page, time_tag
 
 PAGE_PATH = "changelog.html"
+# The Atom feed of the numbered releases (D459, pq-improvement-report#D15, #D33), written by `build.py` beside the page.
+FEED_PATH = "changelog.atom"
+FEED = Feed(FEED_PATH, f"{SITE_NAME}: changelog")
+# A feed's and an entry's `id` must never change, so it is written here once and not derived from the site's
+# address: if the site moves, its readers keep the entries they have already read (pq-improvement-report#D33).
+FEED_TAG = "tag:rya-sge.github.io,2026:post-quantum-migration/changelog"
+FEED_LICENCE = "CC BY 4.0"
 CHANGELOG_PATH = Path(__file__).resolve().parents[2] / "CHANGELOG.md"
 
 # `## Unreleased` opens the part this module renders; everything above it is for whoever maintains the file.
@@ -208,7 +217,7 @@ def _page(site: Site, releases: list[Release]) -> str:
     ctx = PageContext(PAGE_PATH)
     shown = [release for release in releases if release.sections or release.date]
     body = _intro(ctx) + "\n" + "\n".join(_release(release) for release in shown)
-    return page("Changelog", body, site, ctx)
+    return page("Changelog", body, site, ctx, feed=FEED)
 
 
 def _intro(ctx: PageContext) -> str:
@@ -224,7 +233,9 @@ now.</p>
 <p>A version is cut from these entries. Nothing here is software anyone installs, so the number says what a change
 breaks: a page or a row the site did not have before moves the middle number, and a changed answer about something
 it already covered moves the last. See the <a href="{ctx.link("about.html")}">About page</a> for what the levels
-themselves mean.</p>"""
+themselves mean.</p>
+<p>To follow new versions in a feed reader, subscribe to the <a href="{ctx.link(FEED_PATH)}">Atom feed</a>: one entry
+per numbered version.</p>"""
 
 
 def _release(release: Release) -> str:
@@ -235,10 +246,12 @@ def _release(release: Release) -> str:
     else:
         heading = esc(release.title)
         note = f"<p>{esc(UNRELEASED_NOTE)}</p>\n"
-    sections = "\n".join(
-        f"<h3>{esc(change_type)}</h3>\n{_blocks(blocks)}" for change_type, blocks in release.sections
-    )
-    return f'<h2 id="{esc(release.anchor)}">{heading}</h2>\n{note}{_commit(release)}{sections}'
+    return f'<h2 id="{esc(release.anchor)}">{heading}</h2>\n{note}{_commit(release)}{_sections(release)}'
+
+
+def _sections(release: Release) -> str:
+    """A release's change types, each an `<h3>` over its entries: the page's body of a release, and the feed's."""
+    return "\n".join(f"<h3>{esc(change_type)}</h3>\n{_blocks(blocks)}" for change_type, blocks in release.sections)
 
 
 def _commit(release: Release) -> str:
@@ -260,3 +273,49 @@ def _blocks(blocks: list) -> str:
 def _bullets(bullets: list) -> str:
     items = "".join(f"<li>{text}{_bullets(children) if children else ''}</li>" for text, children in bullets)
     return f"<ul>{items}</ul>"
+
+
+# --- the Atom feed (D459, pq-improvement-report#D15, #D33) -------------------------------------------------------
+
+
+def changelog_atom(releases: list[Release], site_url: str) -> str:
+    """The Atom feed of `releases`, as `read_releases()` gives them: one entry per numbered release, newest first.
+
+    The unreleased entries are left out: they have no date and no version, and an entry that changed under its id
+    with every landing is what a feed reader cannot show. Each entry's body is the page's own HTML for that release,
+    so the feed never says anything the page does not."""
+    numbered = [release for release in releases if release.version]
+    page_url = f"{site_url}{PAGE_PATH}"
+    updated = _atom_time(max(release.date for release in numbered)) if numbered else ""
+    entries = "".join(_atom_entry(release, page_url) for release in numbered)
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f"  <id>{FEED_TAG}</id>\n"
+        f"  <title>{xml_escape(FEED.title)}</title>\n"
+        f"  <updated>{updated}</updated>\n"
+        f'  <link rel="alternate" type="text/html" href="{xml_escape(page_url)}"/>\n'
+        f'  <link rel="self" type="application/atom+xml" href="{xml_escape(site_url + FEED_PATH)}"/>\n'
+        f"  <author><name>{xml_escape(SITE_NAME)}</name></author>\n"
+        f"  <rights>{FEED_LICENCE}</rights>\n"
+        f"{entries}"
+        "</feed>\n"
+    )
+
+
+def _atom_entry(release: Release, page_url: str) -> str:
+    body = _commit(release) + _sections(release)
+    return (
+        "  <entry>\n"
+        f"    <id>{FEED_TAG}/{release.version}</id>\n"
+        f"    <title>{xml_escape(release.title)}</title>\n"
+        f"    <updated>{_atom_time(release.date)}</updated>\n"
+        f'    <link rel="alternate" type="text/html" href="{xml_escape(page_url)}#{release.anchor}"/>\n'
+        f'    <content type="html">{xml_escape(body)}</content>\n'
+        "  </entry>\n"
+    )
+
+
+def _atom_time(day: str) -> str:
+    """A release date as Atom's date-time: the day itself, at midnight UTC, since the file dates releases by day."""
+    return f"{day}T00:00:00Z"

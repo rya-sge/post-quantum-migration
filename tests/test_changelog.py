@@ -152,6 +152,7 @@ class ChangelogPageTest(unittest.TestCase):
     def test_the_about_menu_reaches_it_beside_about(self):
         targets = [link.target for link in ABOUT_MENU.links]
         self.assertEqual(targets, ["gaps.html", "references.html", "about.html", PAGE_PATH,
+                                   "data.html",  # D459
                                    "terms-of-use.html", "privacy.html"])
         self.assertEqual([link.label for link in ABOUT_MENU.links if link.target == PAGE_PATH], ["Changelog"])
 

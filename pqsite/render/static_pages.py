@@ -3,9 +3,14 @@ pq-readability-nav#D2-#D5)."""
 
 from __future__ import annotations
 
-from ..sitedata import CATEGORY_TITLES, LEGEND, LEVEL_BANDS, Site
+from ..sitedata import CATEGORY_TITLES, LEGACY_KEYS_LABELS, LEGEND, LEVEL_BANDS, TESTING_WHERE, Site
 from .base import AUTHOR_LINKS, CONTACT_URL, LOGO_LINK, SITE_NAME, PageContext, contact_note, esc, external_link, page, status_badge, time_tag
+from .category import USABLE_TODAY_LABELS
+from .changelog import FEED_PATH
+from .export import CSV_LAYER_FIELDS, CSV_ROW_FIELDS, DATA_FOLDER, REFERENCES_FILE, USABLE_TODAY_FIELD
 from .sitemap import SITE_URL
+
+DATA_PAGE_PATH = "data.html"  # the Data page (D459, pq-improvement-report#D9)
 
 # The status legend's columns on About. Each heading is printed in the heading row and repeated in every cell's
 # `data-label`, which is what names the value once the row reads as a card below 40rem (pq-plan73#D47).
@@ -72,7 +77,8 @@ GITHUB_PAGES_DATA_COLLECTION = (
 
 
 def render(site: Site) -> dict[str, str]:
-    return {"privacy.html": _privacy(site), "terms-of-use.html": _terms_of_use(site), "about.html": _about(site)}
+    return {"privacy.html": _privacy(site), "terms-of-use.html": _terms_of_use(site), "about.html": _about(site),
+            DATA_PAGE_PATH: _data(site)}
 
 
 def _author_list() -> str:
@@ -328,3 +334,94 @@ Check the sources before relying on a status.</p>
 <ul>{"".join(f"<li>{external_link(url, esc(label))}: {esc(note)}</li>" for url, label, note in OTHER_PROJECTS)}</ul>
 <p class="muted">The logo is the author's, from {external_link(LOGO_LINK, "the access-denied blog")}.</p>"""
     return page("About", body, site, ctx)
+
+
+# --- the Data page (D459, pq-improvement-report#D9, #D32) -------------------------------------------------------
+#
+# What a reuser needs to read the downloads `render/export.py` writes: the licence, the files, every field and the
+# markers. The field lists are read from the same constants the data is checked against, so a level, a tag or an
+# Old keys label added to the data model reaches this page without an edit here.
+
+# A marker as a reader would type it. Written with character references for the brackets, because a built page
+# carrying the two opening brackets is how the output checks catch a marker no pattern resolved (log D237); here the
+# marker is the subject, quoted on purpose, and the reader sees the same characters.
+def _marker(inside: str) -> str:
+    return f"<code>&#91;&#91;{esc(inside)}&#93;&#93;</code>"
+
+
+def _data(site: Site) -> str:
+    ctx = PageContext(DATA_PAGE_PATH)
+    files = "".join(
+        f"<li>{esc(title)}: <a href=\"{ctx.link(f'{DATA_FOLDER}/{category_id}.json')}\">JSON</a> &middot; "
+        f"<a href=\"{ctx.link(f'{DATA_FOLDER}/{category_id}.csv')}\">CSV</a></li>"
+        for category_id, title in CATEGORY_TITLES.items() if category_id in site.categories
+    )
+    levels = "".join(f"<li><code>{esc(level)}</code>: {status_badge(level)}, {esc(entry.meaning)}</li>"
+                     for level, entry in LEGEND.items())
+    where_tags = ", ".join(f"<code>{esc(tag)}</code>" + (f" ({esc(shown)})" if shown != tag else "")
+                           for tag, shown in TESTING_WHERE.items())
+    usable = "".join(f"<li><code>{esc(value)}</code>: {esc(label)}</li>" for value, label in USABLE_TODAY_LABELS.items())
+    old_keys = "".join(f"<li>{esc(label)}</li>" for label in LEGACY_KEYS_LABELS)
+    row_columns = ", ".join(f"<code>{field}</code>" for field in CSV_ROW_FIELDS)
+    layer_columns = ", ".join(f"<code>&lt;layer&gt;_{field}</code>" for field in CSV_LAYER_FIELDS)
+    body = f"""<p>Every category of this site can be downloaded as JSON and as CSV. The files are written from the same data
+as the pages, each time the site is rebuilt.</p>
+<h2 id="licence">Licence and citation</h2>
+<p>The data is under the {external_link(CC_BY_LICENCE_URL, "Creative Commons Attribution 4.0 licence (CC BY 4.0)")},
+like the text of the pages. Credit the source, link the licence and say what you changed; the
+<a href="{ctx.link("terms-of-use.html")}">Terms of use</a> give a citation line.</p>
+<p>A file is a copy of this tracker, not a source. When you quote a level, cite the row&rsquo;s own sources, which
+every cell lists by reference id.</p>
+<h2 id="files">The files</h2>
+<ul>{files}</ul>
+<p>Every reference cited anywhere on the site is in <a href="{ctx.link(f"{DATA_FOLDER}/{REFERENCES_FILE}")}">{REFERENCES_FILE}</a>,
+one object keyed by reference id. Each reference is given as stored, plus <code>category</code>: the category whose
+file holds it, or, for a reference of another page, the name of its file, such as <code>timeline</code>.</p>
+<h2 id="fields">What each field means</h2>
+<p>A JSON file holds the category as the site reads it: its title, introduction, gaps and rows. Each row
+(<code>entries</code>) carries these fields:</p>
+<ul>
+<li><code>id</code> and <code>name</code>: the row&rsquo;s identifier, which does not change, and the name shown.</li>
+<li><code>as_of</code>: the day the row was last checked.</li>
+<li><code>layers</code>: one cell per layer, a column of the category&rsquo;s table. The category&rsquo;s own
+<code>layers</code> list gives them in the order the table shows.</li>
+<li><code>level</code>: the cell&rsquo;s level, one of the nine below.</li>
+<li><code>text</code>: the cell&rsquo;s full text, markers included; <code>short</code>: the one line the table shows
+for a long cell, which adds no fact of its own.</li>
+<li><code>refs</code>: the reference ids the cell cites.</li>
+<li><code>where</code>: on a Testing cell, where the post-quantum signatures run: {where_tags}.</li>
+<li><code>via</code>: on a Blockchains Accounts cell, how the post-quantum keys are reached.
+<code>contracts</code>: only through a contract the holder must deploy or move to.
+<code>backup</code>: a post-quantum key can be registered on chain but cannot sign a spend yet.</li>
+<li><code>{USABLE_TODAY_FIELD}</code>: on a Blockchains row, in the JSON only, whether a holder can use post-quantum keys
+today. It is derived from the Accounts level and <code>via</code>, never stored in the data.</li>
+<li><code>legacy_keys</code>: on a Blockchains row, the &ldquo;Old keys&rdquo; answer: what migrating does to the
+account&rsquo;s classical key, as a <code>label</code>, a <code>text</code> and its <code>refs</code>.</li>
+</ul>
+<p>The levels, as stored and as shown:</p>
+<ul>{levels}</ul>
+<p>The values of <code>{USABLE_TODAY_FIELD}</code>, as stored and as shown. A chain at In production, Live or Partly
+live reads yes, or smart-account when its <code>via</code> is <code>contracts</code>. Testing and below, and
+<code>via</code> <code>backup</code>, read not-yet.</p>
+<ul>{usable}</ul>
+<p>The labels of <code>legacy_keys</code>, which are not ranked:</p>
+<ul>{old_keys}</ul>
+<h2 id="csv">The CSV columns</h2>
+<p>A CSV file has one line per row: {row_columns}, then for each layer {layer_columns}. Reference ids are separated
+by spaces.</p>
+<p>An empty cell means the row has no such layer, or the field is not set. The full texts are in the JSON only.</p>
+<h2 id="markers">Reading the markers</h2>
+<p>The texts keep the markers the pages turn into links:</p>
+<ul>
+<li>{_marker("CH-0001")}: a reference, by its id in {REFERENCES_FILE}. A page shows it as a numbered link to its
+reference list.</li>
+<li>{_marker("std:fips-204")}: a standard, by its id. A page shows its name; with <code>|title</code> after the id, its
+title too.</li>
+<li><code>{{{{ml-dsa}}}}</code> and <code>{{{{ml-dsa|ML-DSA-65}}}}</code>: a term of the
+<a href="{ctx.link("terms.html")}">glossary</a>, by its id. The words after the bar are the ones shown; without
+them, the term&rsquo;s own name is.</li>
+</ul>
+<h2 id="feed">Following the changes</h2>
+<p>The <a href="{ctx.link(FEED_PATH)}">Atom feed</a> has one entry per version of the
+<a href="{ctx.link("changelog.html")}">changelog</a>, for a feed reader.</p>"""
+    return page("Data", body, site, ctx)

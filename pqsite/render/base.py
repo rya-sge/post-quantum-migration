@@ -562,6 +562,8 @@ ABOUT_MENU = HeaderMenu("about", "About", _one_column("about", (
     # D325: beside About, because it is about the site itself; before the licence and privacy pair, which the
     # footer also links and which a reader looks for together at the end of the list.
     HeaderMenuLink("changelog.html", "Changelog"),
+    # D459: the downloads beside the changelog, both for a reader who reuses or follows the data.
+    HeaderMenuLink("data.html", "Data"),
     HeaderMenuLink("terms-of-use.html", "Terms of use"),  # pq-readability-nav#D4
     HeaderMenuLink("privacy.html", "Privacy policy"),  # pq-plan73#D49
 )))
@@ -841,9 +843,10 @@ def _footer(site: Site, ctx: PageContext) -> str:
     )
 
 
-def page(title: str, body: str, site: Site, ctx: PageContext, above_title: str = "") -> str:
+def page(title: str, body: str, site: Site, ctx: PageContext, above_title: str = "", feed: Feed | None = None) -> str:
     """A whole HTML page: the layout, nav, footer and CSP meta around `body` (already HTML). `above_title` (HTML)
-    goes before the `<h1>`: a category page's breadcrumb and its "In this section" line.
+    goes before the `<h1>`: a category page's breadcrumb and its "In this section" line. `feed` names an Atom feed
+    the page announces in its `<head>`, where a feed reader looks for it (D459): the changelog's.
 
     The `<h1>` is the page's own title. The draft gave the home page a question instead, and the maintainer refused
     it: the site's name tells a first-time visitor they are in the right place and is what a shared link previews,
@@ -859,9 +862,27 @@ def page(title: str, body: str, site: Site, ctx: PageContext, above_title: str =
         site_subtitle=esc(SITE_SUBTITLE),
         root=ctx.root,
         canonical_url=esc(canonical_url(ctx)),
+        feed_link=_feed_link(feed, ctx),
         header_search=header_search(ctx),
         site_nav=header_nav(site, ctx),
         above_title=above_title,
         body=contents_list(body, ctx, site),
         footer=_footer(site, ctx),
     )
+
+
+@dataclass(frozen=True)
+class Feed:
+    """An Atom feed a page announces: its path from the site root and the title a feed reader lists it under."""
+
+    path: str
+    title: str
+
+
+def _feed_link(feed: Feed | None, ctx: PageContext) -> str:
+    """The `<link rel="alternate">` a feed reader finds a page's feed by; nothing for a page with no feed. It loads
+    nothing, so the page's policy is unchanged (D459)."""
+    if feed is None:
+        return ""
+    return (f'<link rel="alternate" type="application/atom+xml" title="{esc(feed.title)}" '
+            f'href="{esc(ctx.link(feed.path))}">\n')

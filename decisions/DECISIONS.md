@@ -442,6 +442,7 @@ Each entry says who decided:
   - [D426 — Three figure descriptions amended so the number check runs with no allowlist (2026-12-25)](#d426--three-figure-descriptions-amended-so-the-number-check-runs-with-no-allowlist-2026-12-25)
   - [D456 — CI runs the data check, a full build and the suite on every push and pull request, with made-up rank and price fixtures (2026-12-28)](#d456--ci-runs-the-data-check-a-full-build-and-the-suite-on-every-push-and-pull-request-with-made-up-rank-and-price-fixtures-2026-12-28)
   - [D458 — build.py --stale lists what has not been checked for 14 days, by hand only (2026-12-28)](#d458--buildpy---stale-lists-what-has-not-been-checked-for-14-days-by-hand-only-2026-12-28)
+  - [D459 — The data is downloadable as JSON and CSV, with a Data page, and the changelog has an Atom feed (2026-12-28)](#d459--the-data-is-downloadable-as-json-and-csv-with-a-data-page-and-the-changelog-has-an-atom-feed-2026-12-28)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -7593,6 +7594,22 @@ Correction (2026-12-27): the branch was re-signed on 27 December, which gave the
 - **Decided by:** the maintainer, approving plan pq-improvement-report (D11); the flags and the 14-day default were an assistant default, accepted (D38).
 - **Why:** not recorded; the maintainer chose "Local only" over the recommended scheduled workflow.
 - **Alternatives considered:** a scheduled workflow that only reports (recommended), or one that opens an issue.
+
+### D459 — The data is downloadable as JSON and CSV, with a Data page, and the changelog has an Atom feed (2026-12-28)
+
+- **Decision:** every build writes `docs/data/<category>.json` and `docs/data/<category>.csv` for the 22 categories, and `docs/data/references.json`. A Data page (`data.html`, in the About menu after Changelog) gives the licence, the files, what each field means and how the markers read. The build also writes `docs/changelog.atom`.
+- **The JSON** is the category as the site loads it, with the `[[ref]]`, `[[std:…]]` and `{{term|label}}` markers kept as stored. Each Blockchains row with an Accounts cell gains `usable_today`, computed by the same function as the page's line, never stored in the data.
+- **The CSV** has one line per row: `id`, `name`, `as_of`, then for each layer of the category `<layer>_level`, `_where`, `_via`, `_short` and `_refs` (ids separated by spaces). An absent layer leaves its cells empty; the full texts are in the JSON only.
+- **`references.json`** is one object keyed by reference id. Each reference is given as stored, plus `category`: the category whose file holds it (`permissioned` and `privacy` map to `permissioned-ledgers` and `privacy-protocols`), or the file's name for another page's references.
+- **The feed** has one entry per numbered release; the unreleased section is left out, because it has no date and changes with every landing. An entry's `id` is `tag:rya-sge.github.io,2026:post-quantum-migration/changelog/<version>`, its `updated` the release date at midnight UTC, and its content the page's own HTML for that release. It is parsed by the page's own reader, so the two cannot disagree.
+- **The feed id is written as a constant**, not derived from the site's address, so a move of the site does not make a reader's feed show every release again as new.
+- **Where it is announced:** a `<link rel="alternate" type="application/atom+xml">` in the changelog page's head, and visible links on the changelog and Data pages. The link loads nothing, so the Content Security Policy is unchanged.
+- **The sitemap lists the Data page only.** The data files and the feed are downloads, not pages.
+- **The Data page quotes markers with character references for the brackets**, so the output check that refuses a page carrying an unresolved marker (D237) still holds for every page; the reader sees the same characters.
+- **A file is a copy, not a source.** The Data page says so, and asks a reuser to cite the row's own sources; the data and text stay under CC BY 4.0, as the Terms of use say.
+- **Why:** plan pq-improvement-report (its D9, D15, D32, D33 and D41), approved by the maintainer on 28 December 2026; the formats are assistant defaults the maintainer confirmed in that approval.
+- **Alternatives considered:** a feed of row updates instead of releases, and no feed, both declined in that plan; the CSV carrying the full texts, left out because one cell's text with its markers makes the file unreadable in a spreadsheet, and the JSON already has them.
+- **Decided by:** the maintainer, through the plan's approval. The field layout of the CSV and the `category` mapping of `references.json` are assistant work within it.
 
 ## Workflow and commits
 

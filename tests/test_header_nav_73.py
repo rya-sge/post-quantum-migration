@@ -481,6 +481,7 @@ class CategoryColumnsTest(RenderedSite):
                          ["learn/index.html", "quantum.html", "algorithms/index.html", "terms.html"])
         self.assertEqual([link["target"] for link in items[ABOUT_MENU.menu_id].panel_links()],
                          ["gaps.html", "references.html", "about.html", "changelog.html",  # D325
+                          "data.html",  # D459
                           "terms-of-use.html", "privacy.html"])
 
     def test_the_privacy_page_is_named_privacy_policy_in_the_menu(self):
