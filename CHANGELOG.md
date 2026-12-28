@@ -72,6 +72,10 @@ A release cut before the branch is re-signed first names the last commit before 
 
 ## Unreleased
 
+### Changed
+
+- Blockchains, Kaspa, accounts — from `research` to `testing`, tagged testnet. Testnet 14, a public test network opened with the v2.3.0-tn14.1 pre-release on 25 December 2026, switches on script opcodes that check SLH-DSA signatures in all twelve FIPS 205 parameter sets and one-time WOTS+C signatures, and replaces MuHash with QuHash, built from hashing alone. The node code leaves all of it off on mainnet with no date, and no KIP proposes it. The "Old keys" answer is "Separate account": coins move to an output whose script checks the new signatures.
+
 ## [v0.5.0] - 2026-12-27
 
 Commit: c334508

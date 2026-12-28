@@ -6,7 +6,7 @@
     "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
     "A third column, TLS transport, records a post-quantum key exchange on a chain's own connections where one has been published. It is the layer where real deployment has gone furthest, and the one easiest to misread: it protects traffic that somebody records today against decryption later, and does nothing against a forged signature. Most rows are blank there because nobody has searched them, not because nothing was found."
   ],
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-28",
   "layers": [
     "accounts",
     "consensus",
@@ -6249,15 +6249,21 @@
       "name": "Kaspa",
       "url": "https://kaspa.org",
       "channels": {
-        "x_none": "2026-12-18"
+        "x_none": "2026-12-28"
       },
       "layers": {
         "accounts": {
-          "level": "research",
-          "text": "A rusty-kaspa core developer's experimental prototype (KOC) authorises native KAS payments with a 2,080-byte one-time {{hash-based-signature|hash-based signature}}, measured in local runs of Rusty Kaspa's script VM and not yet audited [[CH-0501]]. No KIP for post-quantum signatures found",
-          "short": "A core developer's unaudited experimental prototype signs payments with a 2,080-byte one-time hash-based signature; no KIP",
+          "level": "testing",
+          "where": "testnet",
+          "text": "Testnet 14, a public test network opened with the v2.3.0-tn14.1 pre-release on 25 Dec 2026, switches on script opcodes that check {{slh-dsa|SLH-DSA}} signatures in all twelve FIPS 205 parameter sets and one-time WOTS+C {{hash-based-signature|hash-based signatures}} [[CH-1236]] [[CH-1237]] [[CH-1238]] [[CH-1239]]. The node code leaves both switched off on mainnet and on Testnet 10, with no date, and no KIP proposes them [[CH-1240]] [[CH-1244]]",
+          "short": "Public Testnet 14 checks SLH-DSA and one-time WOTS+C signatures in scripts since 25 Dec 2026; off on mainnet, no date",
           "refs": [
-            "CH-0501"
+            "CH-1236",
+            "CH-1237",
+            "CH-1238",
+            "CH-1239",
+            "CH-1240",
+            "CH-1244"
           ]
         },
         "consensus": {
@@ -6267,16 +6273,19 @@
         }
       },
       "schemes": [
+        "slh-dsa",
         "hash-based-other"
       ],
       "today": [
         "schnorr-secp256k1",
         "ecdsa-secp256k1"
       ],
-      "params": "One-time Winternitz-style hash-chain signature (base 16, fixed digit sum), BLAKE3, 2,080 bytes (prototype)",
+      "params": "SLH-DSA in all twelve FIPS 205 parameter sets, over a 32-byte digest, and WOTS+C one-time signatures (w = 32, 52 chains, BLAKE3, 1,728 bytes), both on Testnet 14; earlier prototype: one-time Winternitz-style hash-chain signature, BLAKE3, 2,080 bytes",
       "milestone": {
-        "text": "No published milestone found (searched 2026-12-13)",
-        "refs": []
+        "text": "No mainnet date: the node code says its post-quantum and QuHash to-do items must be resolved before mainnet activation is scheduled (read 28 Dec 2026) [[CH-1240]]",
+        "refs": [
+          "CH-1240"
+        ]
       },
       "details": [
         {
@@ -6286,7 +6295,43 @@
           ]
         },
         {
-          "text": "The KOC prototype signs with 64 hash-chain values and a 32-byte salt, verified with BLAKE3; its README says the covenant scripts and the wallet's one-time-use enforcement still need an independent audit, and it states no plan to ship [[CH-0501]]",
+          "text": "Testnet 14 runs from the tn14 branch of rusty-kaspa, which switches the post-quantum opcodes and QuHash on from genesis [[CH-1240]]. Its guide calls it a network for experimenting with post-quantum signatures and proof verification in covenant scripts, with public peer discovery [[CH-1237]]. The release is marked as a pre-release [[CH-1236]]",
+          "refs": [
+            "CH-1240",
+            "CH-1237",
+            "CH-1236"
+          ]
+        },
+        {
+          "text": "The SLH-DSA opcode verifies pure SLH-DSA with an empty context over a 32-byte digest, which binds the signature to the spending transaction only when the script takes it from OpSigHash [[CH-1238]] [[CH-1239]]. A 32-byte digest caps collision resistance at about 128 bits, so the larger parameter sets add protection against a forged second transaction but not against a colliding pair an attacker gets the owner to sign.",
+          "refs": [
+            "CH-1238",
+            "CH-1239"
+          ]
+        },
+        {
+          "text": "WOTS+C is a one-time signature of 1,728 bytes: each key may sign once, and a key that signs two different messages, a re-signed replacement of the same spend included, gives away enough to forge another [[CH-1241]] [[CH-1238]]. It suits a coin spent once into fresh outputs, not an account key used again and again.",
+          "refs": [
+            "CH-1241",
+            "CH-1238"
+          ]
+        },
+        {
+          "text": "QuHash replaces MuHash as the commitment to the set of unspent coins on Testnet 14 [[CH-1240]] [[CH-1242]]. MuHash multiplies modulo a 3,072-bit prime, so its security rests on discrete logarithms, which Shor's algorithm solves [[CH-1243]]; QuHash is built from BLAKE2b hashing alone [[CH-1242]]",
+          "refs": [
+            "CH-1240",
+            "CH-1242",
+            "CH-1243"
+          ]
+        },
+        {
+          "text": "The same branch adds opcodes for field arithmetic, BLAKE2s and Merkle folding, so a covenant can check a proof in script and choose its proof system outside consensus; its tests verify a Stwo STARK proof and a {{groth16|Groth16}} proof [[CH-1245]]",
+          "refs": [
+            "CH-1245"
+          ]
+        },
+        {
+          "text": "Before Testnet 14, a rusty-kaspa core developer's experimental prototype (KOC) authorised native KAS payments with a 2,080-byte one-time {{hash-based-signature|hash-based signature}}, measured in local runs of the script VM [[CH-0501]]. It signs with 64 hash-chain values and a 32-byte salt, verified with BLAKE3; its README says the covenant scripts and the wallet's one-time-use enforcement still need an independent audit, and it states no plan to ship [[CH-0501]]",
           "refs": [
             "CH-0501"
           ]
@@ -6298,7 +6343,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "On Testnet 14 a post-quantum spend needs coins locked in an output whose script calls the new opcodes, so the holder sends them to a fresh output [[CH-1238]] [[CH-1237]]. Outputs locked to {{schnorr|Schnorr}} or {{ecdsa|ECDSA}} keys keep working beside them [[CH-0500]]",
+        "refs": [
+          "CH-1238",
+          "CH-1237",
+          "CH-0500"
+        ]
+      }
     },
     {
       "id": "iota",
@@ -9770,6 +9824,12 @@
           ]
         },
         {
+          "text": "OKX's explorer page also says post-quantum verification labels are live on X Layer Explorer, where a reader can check mainnet transactions signed with post-quantum signatures, and it links an example transaction (read 28 Dec 2026) [[EX-0038]]",
+          "refs": [
+            "EX-0038"
+          ]
+        },
+        {
           "text": "Address model: the address is a hash of the public key, so a key is exposed at its first signed transaction",
           "refs": []
         }
@@ -9780,7 +9840,7 @@
           "id": "okx"
         }
       ],
-      "as_of": "2026-12-27",
+      "as_of": "2026-12-28",
       "legacy_keys": {
         "label": "Not stated",
         "text": "An account delegated to a contract OKX has approved can switch its ECDSA key off, and the node then refuses that key's transactions [[CH-1212]] [[CH-1213]]. The account can switch it back on through its delegate. The only approved delegate's code is unverified, so what controls the account once ECDSA is off is not documented [[CH-1211]]",

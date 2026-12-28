@@ -6147,5 +6147,95 @@
     "url": "https://hegota-devnet-0.ethpandaops.io/",
     "kind": "code",
     "accessed": "2026-12-27"
+  },
+  {
+    "id": "CH-1236",
+    "title": "Rusty Kaspa v2.3.0-tn14.1 (pre-release for Testnet 14)",
+    "publisher": "Kaspa (kaspanet/rusty-kaspa, GitHub)",
+    "date": "2026-12-25",
+    "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
+    "kind": "official",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1237",
+    "title": "docs/testnet14.md: Testnet 14, a Kaspa test network for experimenting with post-quantum signatures and proof verification in covenant scripts (tn14 branch, commit 546fd3c)",
+    "publisher": "Kaspa (kaspanet/rusty-kaspa, GitHub)",
+    "date": "2026-12-25",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/546fd3cde8b0d6c3204818e4ec6d19b0649c3297/docs/testnet14.md",
+    "kind": "official",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1238",
+    "title": "crypto/txscript/src/opcodes/mod.rs: OpSphincs (pure SLH-DSA, empty context, over a 32-byte message hash), OpSigHash and OpWotsC, each refused unless the post-quantum opcodes are enabled (tn14 branch, commit 546fd3c)",
+    "publisher": "Kaspa (kaspanet/rusty-kaspa, GitHub)",
+    "date": "2026-12-27",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/546fd3cde8b0d6c3204818e4ec6d19b0649c3297/crypto/txscript/src/opcodes/mod.rs#L1564-L1616",
+    "kind": "code",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1239",
+    "title": "crypto/txscript/src/opcodes/sphincs_plus.rs: the twelve SLH-DSA parameter sets OpSphincs accepts, tagged in FIPS 205 Table 2 order (tn14 branch, commit 546fd3c)",
+    "publisher": "Kaspa (kaspanet/rusty-kaspa, GitHub)",
+    "date": "2026-12-27",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/546fd3cde8b0d6c3204818e4ec6d19b0649c3297/crypto/txscript/src/opcodes/sphincs_plus.rs",
+    "kind": "code",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1240",
+    "title": "consensus/core/src/config/params.rs: pq_activation, for \"the post-quantum signature opcodes and QuHash\", is always on for Testnet 14 and never on mainnet, Testnet 10 and devnet; mainnet's line reads \"Resolve all TODO(PQ) and TODO(QuHash) items before scheduling mainnet activation\" (tn14 branch, commit 546fd3c)",
+    "publisher": "Kaspa (kaspanet/rusty-kaspa, GitHub)",
+    "date": "2026-12-27",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/546fd3cde8b0d6c3204818e4ec6d19b0649c3297/consensus/core/src/config/params.rs#L664-L772",
+    "kind": "code",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1241",
+    "title": "Add an opcode for WOTS+C: one-time WOTS+C signatures, w = 32, 52 chains, 1,728 bytes, BLAKE3 (rusty-kaspa pull request 1201, merged into the pq branch)",
+    "publisher": "Kaspa (kaspanet/rusty-kaspa, GitHub)",
+    "date": "2026-12-24",
+    "url": "https://github.com/kaspanet/rusty-kaspa/pull/1201",
+    "kind": "code",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1242",
+    "title": "crypto/quhash/src/lib.rs: QuHash, a commitment to the unspent-coin set built from BLAKE2b hashing (tn14 branch, commit 546fd3c)",
+    "publisher": "Kaspa (kaspanet/rusty-kaspa, GitHub)",
+    "date": "2026-12-27",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/546fd3cde8b0d6c3204818e4ec6d19b0649c3297/crypto/quhash/src/lib.rs",
+    "kind": "code",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1243",
+    "title": "crypto/muhash/src/u3072.rs: MuHash arithmetic modulo a 3,072-bit prime (tn14 branch, commit 546fd3c)",
+    "publisher": "Kaspa (kaspanet/rusty-kaspa, GitHub)",
+    "date": "2026-12-27",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/546fd3cde8b0d6c3204818e4ec6d19b0649c3297/crypto/muhash/src/u3072.rs",
+    "kind": "code",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1244",
+    "title": "Kaspa Improvement Proposals: repository index at its latest commit (1 Nov 2026), with no post-quantum signature proposal",
+    "publisher": "Kaspa Improvement Proposals (GitHub)",
+    "date": "2026-11-01",
+    "url": "https://github.com/kaspanet/kips/tree/d832dbd89347dcb16d3d83bf6755b081714cbcb2",
+    "kind": "official",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "CH-1245",
+    "title": "Add generic field tower and hash opcodes for covenant proof verification (rusty-kaspa pull request 1207, merged into the pq branch)",
+    "publisher": "Kaspa (kaspanet/rusty-kaspa, GitHub)",
+    "date": "2026-12-25",
+    "url": "https://github.com/kaspanet/rusty-kaspa/pull/1207",
+    "kind": "code",
+    "accessed": "2026-12-28"
   }
 ]

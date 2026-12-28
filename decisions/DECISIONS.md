@@ -44,6 +44,7 @@ Each entry says who decided:
   - [D392 — Abelian, QRL, Zcash and Nervos get their pages, and the row decides each one's sections (2026-12-25)](#d392--abelian-qrl-zcash-and-nervos-get-their-pages-and-the-row-decides-each-ones-sections-2026-12-25)
   - [D404 — Every chain page draws a diagram, and each one is that chain's own (2026-12-25)](#d404--every-chain-page-draws-a-diagram-and-each-one-is-that-chains-own-2026-12-25)
   - [D405 — Ethereum's page takes the registration diagram, not the aggregation one (2026-12-25)](#d405--ethereums-page-takes-the-registration-diagram-not-the-aggregation-one-2026-12-25)
+  - [D447 — NaoX and an app on X Layer are left out of Blockchains for now (2026-12-28)](#d447--naox-and-an-app-on-x-layer-are-left-out-of-blockchains-for-now-2026-12-28)
 - [Levels and criteria](#levels-and-criteria)
   - [D334 — Blockchains gets a TLS transport column, written only where a chain has published something (2026-12-23)](#d334--blockchains-gets-a-tls-transport-column-written-only-where-a-chain-has-published-something-2026-12-23)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
@@ -119,6 +120,7 @@ Each entry says who decided:
   - [D373 — A draft transport proposal with no released client grades planned (2026-12-24)](#d373--a-draft-transport-proposal-with-no-released-client-grades-planned-2026-12-24)
   - [D380 — The Bitcoin row follows Hashcover to Hashstone, and the Accounts level does not move (2026-12-24)](#d380--the-bitcoin-row-follows-hashcover-to-hashstone-and-the-accounts-level-does-not-move-2026-12-24)
   - [D441 — Ethereum's Accounts cell moves to Testing (devnet), on hegota-devnet-0 (2026-12-27)](#d441--ethereums-accounts-cell-moves-to-testing-devnet-on-hegota-devnet-0-2026-12-27)
+  - [D446 — Kaspa's Accounts cell moves to Testing (testnet), on Testnet 14 (2026-12-28)](#d446--kaspas-accounts-cell-moves-to-testing-testnet-on-testnet-14-2026-12-28)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -810,6 +812,24 @@ So Bitcoin, whose accounts are `planned`, has no "Ready for users" section, and 
 - drawing a new Ethereum diagram of the migration as a whole, rejected for now because the row's two layers are carried by different proposals on different schedules, and one picture of both would either leave out the registration detail or repeat it.
 
 **Decided by:** a seat, as a default for the maintainer to accept or refuse.
+
+### D447 — NaoX and an app on X Layer are left out of Blockchains for now (2026-12-28)
+
+**Decision:** NaoX (formerly Naoris Protocol), which presents itself as a post-quantum layer 1, gets no Blockchains row for now. EquityQ, a launchpad app on X Layer, gets no row either.
+
+**Why NaoX waits:**
+
+- Its network is an invite-only pre-mainnet, and no public code, public RPC endpoint or public explorer was found (searched 28 December 2026).
+- The only sources are its own site and X account, and they disagree. The X account presents a hash-based backup key for every validator as current, while its site lists SLH-DSA backup keys as planned research.
+- Its site also says accounts sign hybrid ECDSA and ML-DSA-87 transactions, and beacon finality still uses classical BLS12-381. Without code, whether the post-quantum signature is mandatory cannot be checked.
+
+**When to revisit:** when a public network, a public RPC endpoint or public code exists.
+
+**Why EquityQ is left out:** it is an application built on X Layer's verification precompile, not a chain, wallet or custody product, and its only source is its own X post. X Layer's own row already records the precompile.
+
+**Alternatives considered:** a NaoX row graded from its site alone, at Testing as a pilot. Refused while the site and the account contradict each other and nothing public can be run or read.
+
+**Decided by:** the maintainer, on 28 December 2026, choosing the recommended option.
 
 ## Levels and criteria
 
@@ -2408,6 +2428,35 @@ settled the same question for a proposal whose code has no release.
 **Alternatives considered:** holding `planned` until hegota-devnet-1 runs the newer parameters. Refused: D171 asks for a protocol feature on a devnet, not the final parameters, and the Consensus cell is already at `testing` on devnets that ran earlier leanXMSS parameters.
 
 **Decided by:** the maintainer, on 27 December 2026, choosing the recommended option on the evidence above, applying D80 and D171.
+
+### D446 — Kaspa's Accounts cell moves to Testing (testnet), on Testnet 14 (2026-12-28)
+
+**Decision:** Kaspa's Accounts cell moves from `research` to `testing`, tagged `testnet`. The Consensus cell stays `na` (proof of work).
+
+**The evidence, read at source on 28 December 2026:**
+
+- rusty-kaspa's tn14 branch sets `pq_activation` to always on for Testnet 14 and to never on mainnet, Testnet 10 and devnet (CH-1240).
+- With it on, scripts can call `OpSphincs`, a pure SLH-DSA verify for all twelve FIPS 205 parameter sets, and `OpWotsC`, a one-time WOTS+C verify (CH-1238, CH-1239, CH-1241).
+- Kaspa published the v2.3.0-tn14.1 pre-release on 25 December and a guide with public peer discovery (CH-1236, CH-1237).
+
+**Why it meets the rule.** D80 asks for a true tag and D171 for a protocol feature. Both hold here.
+
+- These are consensus script opcodes in the node, not a program an application deploys.
+- `testnet` is true: the network is a Kaspa testnet by name and by node flag, run from Kaspa's own release.
+- What stopped Solana's edgenet under D246 does not apply. The nodes run a project release, not one developer's fork, and the guide gives no expiry.
+
+**What the level does not claim:**
+
+- **Nothing on mainnet.** The mainnet parameter carries a note that the post-quantum and QuHash to-do items must be resolved first, and no KIP proposes the change.
+- **A reusable account key.** WOTS+C is one-time, and the SLH-DSA opcode signs a 32-byte digest, which caps collision resistance near 128 bits whichever parameter set is used. The row says both.
+
+**Old keys: "Separate account".** A post-quantum spend needs coins sent to an output whose script calls the new opcodes, and outputs locked to Schnorr or ECDSA keys keep working, as on the Nervos and Pearl rows. The suite requires the answer for any row at Testing or above.
+
+**The source that pointed to it:** Kaspa's weekly developer roundup on X, 27 December 2026. kaspa.org links no X account, only a search, so the post is a lead and the row cites the code (`x_none` re-checked on 28 December).
+
+**Alternatives considered:** holding `research` until a KIP exists. Refused: the levels grade what runs, and a public testnet from the project's own release is what Testing records.
+
+**Decided by:** proposed by the assistant on the evidence above and approved by the orchestrator under the maintainer's standing rule that a level moves on the row's own sources, applying D80 and D171.
 
 ## Sources and citations
 
