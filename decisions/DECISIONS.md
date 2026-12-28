@@ -45,6 +45,7 @@ Each entry says who decided:
   - [D404 — Every chain page draws a diagram, and each one is that chain's own (2026-12-25)](#d404--every-chain-page-draws-a-diagram-and-each-one-is-that-chains-own-2026-12-25)
   - [D405 — Ethereum's page takes the registration diagram, not the aggregation one (2026-12-25)](#d405--ethereums-page-takes-the-registration-diagram-not-the-aggregation-one-2026-12-25)
   - [D447 — NaoX and an app on X Layer are left out of Blockchains for now (2026-12-28)](#d447--naox-and-an-app-on-x-layer-are-left-out-of-blockchains-for-now-2026-12-28)
+  - [D457 — A GitHub issue form for corrections, linked from the About page alone: a narrow exception to D42 (2026-12-28)](#d457--a-github-issue-form-for-corrections-linked-from-the-about-page-alone-a-narrow-exception-to-d42-2026-12-28)
 - [Levels and criteria](#levels-and-criteria)
   - [D334 — Blockchains gets a TLS transport column, written only where a chain has published something (2026-12-23)](#d334--blockchains-gets-a-tls-transport-column-written-only-where-a-chain-has-published-something-2026-12-23)
   - [D296 — A product gets the level for protection its users actually get, and the cell says whose it is (2026-12-22)](#d296--a-product-gets-the-level-for-protection-its-users-actually-get-and-the-cell-says-whose-it-is-2026-12-22)
@@ -435,6 +436,8 @@ Each entry says who decided:
   - [D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)](#d424--a-figures-drawing-and-its-description-must-state-the-same-magnitudes-2026-12-25)
   - [D425 — A figure is checked against its own description, not against the row it illustrates (2026-12-25)](#d425--a-figure-is-checked-against-its-own-description-not-against-the-row-it-illustrates-2026-12-25)
   - [D426 — Three figure descriptions amended so the number check runs with no allowlist (2026-12-25)](#d426--three-figure-descriptions-amended-so-the-number-check-runs-with-no-allowlist-2026-12-25)
+  - [D456 — CI runs the data check, a full build and the suite on every push and pull request, with made-up rank and price fixtures (2026-12-28)](#d456--ci-runs-the-data-check-a-full-build-and-the-suite-on-every-push-and-pull-request-with-made-up-rank-and-price-fixtures-2026-12-28)
+  - [D458 — build.py --stale lists what has not been checked for 14 days, by hand only (2026-12-28)](#d458--buildpy---stale-lists-what-has-not-been-checked-for-14-days-by-hand-only-2026-12-28)
 - [Workflow and commits](#workflow-and-commits)
   - [D105 — Plan first, stop at each phase (2026-12-09)](#d105--plan-first-stop-at-each-phase-2026-12-09)
   - [D106 — A cryptography review before the tests (2026-12-10)](#d106--a-cryptography-review-before-the-tests-2026-12-10)
@@ -833,6 +836,15 @@ So Bitcoin, whose accounts are `planned`, has no "Ready for users" section, and 
 **Alternatives considered:** a NaoX row graded from its site alone, at Testing as a pilot. Refused while the site and the account contradict each other and nothing public can be run or read.
 
 **Decided by:** the maintainer, on 28 December 2026, choosing the recommended option.
+
+### D457 — A GitHub issue form for corrections, linked from the About page alone: a narrow exception to D42 (2026-12-28)
+
+- **Decision:** `.github/ISSUE_TEMPLATE/correction.yml` is a correction form that asks for the category and row, the claim, and a primary source URL with its date. The About page's corrections paragraph links it right after the X note, and X stays a channel. The site shows no email address and stores nothing.
+- **The exception to [D42](#d42--the-footer-links-the-authors-github-profile-2026-12-11):** D42 keeps the repository off the site. The form is a place to send a correction, not a link to the project's code, so it is the one repository URL allowed, on About only. `contact_note` and every footer are unchanged and keep the author's profile.
+- **Tests:** `tests/test_ready_terms_72.py` and `tests/test_render.py` still refuse any repository link on every page, except that one form URL on About; a new test checks the form link is on About and on no other page. `tests/test_ci_and_corrections.py` keeps the form's category list in step with the site's categories.
+- **Decided by:** the maintainer, approving plan pq-improvement-report (D7, D35). Issues must be enabled on the repository for the link to work; the maintainer checks it at the push.
+- **Why:** not recorded; the maintainer chose the recommended option in each round.
+- **Alternatives considered:** X only, or a contact email, as the channel; a link in the footer and on About, superseding D42, or no link on the pages.
 
 ## Levels and criteria
 
@@ -7500,6 +7512,22 @@ Correction (2026-12-27): the branch was re-signed on 27 December, which gave the
 **Each amendment is a fact already published in the drawing, verified before being written into prose.** The two totals are sums of components the description already gave (1,184 + 32 and 1,088 + 32). The Abelian date is `[[CH-0294]]`, the PQRingCTX library's first commit of 17 November 2023, which the chain's own row already states.
 
 **Decided by:** the maintainer, who directed that the descriptions be fixed so the check needs no allowlist, and whose answer covered the two RFC citations. Which sentences change is assistant work under that instruction.
+
+### D456 — CI runs the data check, a full build and the suite on every push and pull request, with made-up rank and price fixtures (2026-12-28)
+
+- **Decision:** `.github/workflows/check.yml` runs on push and pull request with `permissions: contents: read`. It runs `build.py --check`, a full build into a temporary folder, and the unittest suite, on Python 3.12. Every action is pinned by its full commit hash, with the release in a comment.
+- **Fixtures:** CI has no real rank or price file, so it passes `tests/fixtures/market-rank-72.json` (made-up ranks keyed by CoinMarketCap id) and `tests/fixtures/bitcoin-price-made-up.json` (a made-up price). No real market data is committed.
+- **The switch:** with `PQ_FIXTURE_RANKS=1`, the suites that build the real site (`tests/test_data.py`, `tests/test_checks.py`, `tests/test_checks_v2.py` and every suite built on it, `tests/test_layout.py`) read the fixtures, through `tests/ci_fixtures.py`. Without it a local run is unchanged and as strict as before, and a local `--check` without the real rank file still fails. `tests/test_channels.py` already skips its account-graph check, with its reason, when the graph is absent.
+- **Decided by:** the maintainer, approving plan pq-improvement-report (D8, D28); Python 3.12 and the hash pinning were assistant defaults, accepted (D34, and the maintainer's answer to keep hash pinning). Playwright and the accessibility checks stay local. GitHub's workflow lockfile is noted in the README as a later option.
+- **Why:** not recorded; the maintainer chose the recommended option.
+- **Alternatives considered:** also running Playwright in CI, or no workflow; a `--ci` flag on `build.py` (chosen first, then replaced by the synthetic fixtures); running the data check outside CI.
+
+### D458 — `build.py --stale` lists what has not been checked for 14 days, by hand only (2026-12-28)
+
+- **Decision:** `python3 -I build.py --stale [--days 14] [--today YYYY-MM-DD]` covers all 22 categories. It prints each row whose `as_of` is more than the threshold before today, and each None cell whose "(searched YYYY-MM-DD)" date is. It writes nothing and exits 0.
+- **Decided by:** the maintainer, approving plan pq-improvement-report (D11); the flags and the 14-day default were an assistant default, accepted (D38).
+- **Why:** not recorded; the maintainer chose "Local only" over the recommended scheduled workflow.
+- **Alternatives considered:** a scheduled workflow that only reports (recommended), or one that opens an issue.
 
 ## Workflow and commits
 

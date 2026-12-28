@@ -1,0 +1,5 @@
+{
+ "source": "CoinMarketCap (test fixture, made-up price)",
+ "price_usd": 50000.0,
+ "fetched_at": "2026-12-01T00:00Z"
+}

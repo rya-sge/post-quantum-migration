@@ -58,6 +58,8 @@ OTHER_TRACKERS = (
     ),
 )
 # The licences of the repository (pq-readability-nav#D2); the page names them, never links the repository (log D42).
+# The one exception: the correction form, linked from About's corrections paragraph alone (pq-improvement-report#D35).
+CORRECTION_FORM_URL = "https://github.com/rya-sge/post-quantum-migration/issues/new?template=correction.yml"
 ARCHIVO_URL = "https://github.com/Omnibus-Type/Archivo"  # the typeface this site serves itself (log D400)
 MIT_LICENCE_URL = "https://opensource.org/license/mit"
 CC_BY_LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
@@ -297,6 +299,8 @@ without it.
 See the <a href="{ctx.link("privacy.html")}">privacy page</a>.</p>
 <h2 id="contact">Corrections</h2>
 {contact_note(ctx)}
+<p>Or use {external_link(CORRECTION_FORM_URL, "the correction form on GitHub")}: it asks for the row, the claim and a
+primary source with its date.</p>
 <h2>Disclaimer</h2>
 <p>Prepared with Claude (Anthropic, one of the companies discussed on this site). Not investment advice.
 Check the sources before relying on a status.</p>

@@ -10,6 +10,7 @@ from pathlib import Path
 from pqsite import sitedata
 from pqsite.render import PAGES, render_site
 from pqsite.render.base import PageContext, status_badge, text
+from pqsite.render.static_pages import CORRECTION_FORM_URL
 from tests.test_sitedata import minimal_data_files, write_minimal_site
 
 
@@ -174,6 +175,8 @@ class FooterTest(RenderCase):
                 self.assertIn('<a href="https://github.com/rya-sge" target="_blank" rel="noopener noreferrer">', footer)
         for path, html in pages.items():
             with self.subTest(path=path):
+                if path == "about.html":  # the one exception: the correction form, on About alone (log D457)
+                    html = html.replace(CORRECTION_FORM_URL, "", 1)
                 self.assertNotIn("github.com/rya-sge/post-quantum-migration", html)
 
 

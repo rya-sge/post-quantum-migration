@@ -1,0 +1,72 @@
+# The correction form linked from the About page (plan pq-improvement-report#D7, #D35).
+# Its category list follows pqsite.sitedata.CATEGORY_TITLES; tests/test_ci_and_corrections.py keeps the two in step.
+name: Correction
+description: Report a status, a date or a source on the site that is wrong or missing.
+title: "Correction: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A correction needs a primary source: the project's own code, documentation, blog or account.
+        Another tracker or an aggregator is not enough on its own.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: The page the row is on.
+      options:
+        - Blockchains
+        - Bitcoin layers
+        - Permissioned ledgers
+        - Oracles
+        - Cross-chain bridges
+        - Staking & restaking
+        - Staking providers
+        - Hardware wallets
+        - Stablecoin issuers
+        - Wrapped assets
+        - Software wallets
+        - Smart-contract wallets
+        - Passkey authenticators
+        - Custody providers
+        - MPC & wallet infrastructure
+        - HSMs & cloud KMS
+        - Software key management & PKI
+        - Centralised exchanges
+        - Rollup proof systems
+        - Privacy protocols
+        - Secure enclaves & secure elements
+        - CDN & edge (transport)
+        - Another page
+    validations:
+      required: true
+  - type: input
+    id: row
+    attributes:
+      label: Row
+      description: The project or product the correction is about, as the page names it.
+      placeholder: NEAR
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim
+      description: What the site says, and what it should say instead.
+    validations:
+      required: true
+  - type: input
+    id: source-url
+    attributes:
+      label: Primary source URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: source-date
+    attributes:
+      label: Source date
+      description: The day the source was published or last updated, YYYY-MM-DD, or "undated".
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true

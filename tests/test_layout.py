@@ -15,6 +15,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import build
+from tests.ci_fixtures import build_market_args
 
 
 class _TableWrapperFinder(HTMLParser):
@@ -76,7 +77,7 @@ class BuiltSiteTablesTest(unittest.TestCase):
         cls.out = Path(cls._tmp.name) / "site"
         with contextlib.redirect_stdout(io.StringIO()), \
                 contextlib.redirect_stderr(io.StringIO()):
-            build.main(["--out", str(cls.out)])
+            build.main(["--out", str(cls.out), *build_market_args()])
 
     @classmethod
     def tearDownClass(cls):

@@ -11,6 +11,7 @@ from pathlib import Path
 import build
 from pqsite import checks
 from pqsite.render.sitemap import page_url
+from tests.ci_fixtures import build_market_args
 
 CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{checks.SITE_CONTENT_SECURITY_POLICY}">'
 REFERRER_META = '<meta name="referrer" content="no-referrer">'
@@ -223,7 +224,7 @@ class RealBuildChecksTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "site"
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as errors:
-                status = build.main(["--out", str(out_dir)])
+                status = build.main(["--out", str(out_dir), *build_market_args()])
             self.assertEqual(status, 0, errors.getvalue()[-2000:])
             self.assertTrue((out_dir / "index.html").is_file())
             problems = checks.run(out_dir)

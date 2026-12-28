@@ -13,6 +13,7 @@ from pathlib import Path
 
 import build
 from pqsite import checks
+from tests.ci_fixtures import build_market_args
 from tests.test_checks import REFERRER_META, page_html
 
 REPO_DIR = Path(__file__).resolve().parents[1]
@@ -44,7 +45,7 @@ FORBIDDEN_SCRIPT_CALLS = {
 def built_site(out_dir: Path) -> None:
     """Build the repository's site into `out_dir`; fail loudly when the build does."""
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as errors:
-        status = build.main(["--out", str(out_dir)])
+        status = build.main(["--out", str(out_dir), *build_market_args()])
     if status != 0:
         raise AssertionError(f"build failed: {errors.getvalue()[-2000:]}")
 

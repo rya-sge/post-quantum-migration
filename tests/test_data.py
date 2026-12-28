@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from pqsite import sitedata
+from tests.ci_fixtures import load_market_kwargs
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO_ROOT / "data"
@@ -236,7 +237,7 @@ class RealDataTest(unittest.TestCase):
         self.assertEqual(violations, [], f"{rule.__name__}: {len(violations)} of {checked} break it:\n" + "\n".join(violations))
 
     def test_validate_reports_no_error(self):
-        problems = sitedata.load(DATA_DIR, CONTENT_DIR).validate()
+        problems = sitedata.load(DATA_DIR, CONTENT_DIR, **load_market_kwargs()).validate()
         errors = [str(problem) for problem in problems if problem.severity == "error"]
         self.assertEqual(errors, [])
 

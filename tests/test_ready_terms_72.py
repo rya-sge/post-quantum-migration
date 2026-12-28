@@ -32,6 +32,8 @@ BANNED_CLAIMS = re.compile(r"quantum[- ]safe|quantum[- ]proof|\bsecure\b", re.I)
 QUOTED = re.compile(r'"[^"]*"|“[^”]*”|&quot;.*?&quot;')
 # Log D42: no page links the repository; the author's GitHub profile (https://github.com/rya-sge) stays allowed.
 REPOSITORY_LINK = re.compile(r'href="https?://(?:www\.)?github\.com/rya-sge/', re.I)
+# The one exception, on About alone: the correction form (pq-improvement-report#D35, log D457).
+CORRECTION_FORM_LINK = 'href="https://github.com/rya-sge/post-quantum-migration/issues/new?template=correction.yml"'
 
 _build_dir: tempfile.TemporaryDirectory | None = None
 OUT: Path
@@ -377,7 +379,15 @@ class SiteWideTermsTest(unittest.TestCase):
 
     def test_no_page_links_the_repository(self):
         for path, page_html in PAGES.items():
+            if path == "about.html":
+                page_html = page_html.replace(CORRECTION_FORM_LINK, "", 1)
             self.assertIsNone(REPOSITORY_LINK.search(page_html), path)
+
+    def test_the_correction_form_is_linked_from_about_alone(self):
+        self.assertEqual(PAGES["about.html"].count(CORRECTION_FORM_LINK), 1)
+        for path, page_html in PAGES.items():
+            if path != "about.html":
+                self.assertNotIn(CORRECTION_FORM_LINK, page_html, path)
 
     def test_glossary_keeps_its_url_and_every_term_anchor(self):
         self.assertIn("terms.html", PAGES)

@@ -265,6 +265,19 @@ set the category's `as_of` to the newest date in the file. The snapshot date
 in the footer is the newest category `as_of`. References keep the date
 published (`date`) and the date you read them (`accessed`).
 
+### Listing what is out of date
+
+```bash
+python3 -I build.py --stale
+```
+
+This lists every row of every category whose `as_of` is more than 14 days
+old, and every None cell whose "(searched YYYY-MM-DD)" date is. It reads the
+data, writes nothing and always exits 0.
+
+Pass `--days N` for another threshold, and `--today YYYY-MM-DD` to count from
+another day. It runs only by hand: no scheduled job and no issue is made.
+
 ### Refreshing the market-cap ranks
 
 The chains table can show each chain's CoinMarketCap rank. Only the rank is
@@ -320,12 +333,57 @@ look, pass `--out <folder>`. To preview it locally:
 python3 -m http.server --bind 127.0.0.1 --directory docs
 ```
 
+### Checks on GitHub
+
+`.github/workflows/check.yml` runs on every push and pull request, on
+Python 3.12, with a read-only token. It runs the three checks above: the data
+check, a full build into a temporary folder, and the test suite. It publishes
+nothing.
+
+CI has no real rank or price file, so it passes two committed fixtures with
+made-up values: `tests/fixtures/market-rank-72.json` and
+`tests/fixtures/bitcoin-price-made-up.json`. Setting `PQ_FIXTURE_RANKS=1`
+makes the suites that build the real site read them too. Without it, a local
+run reads the real files and is as strict as before.
+
+Every action is pinned by its full commit hash, with the release in a comment
+beside it. GitHub's workflow lockfile is a possible later replacement for this
+pinning; it is not used yet.
+
+To run what CI runs, locally:
+
+```bash
+F=tests/fixtures
+python3 -I build.py --check --rank-file $F/market-rank-72.json \
+  --price-file $F/bitcoin-price-made-up.json
+PQ_FIXTURE_RANKS=1 python3 -I -m unittest discover -s tests -t .
+```
+
 ### Publishing
 
 GitHub Pages serves the `main` branch, folder `/docs`, as committed; it
 builds nothing and calls no API. Rebuild `docs/` only as the last commit
 before a push that has been approved, so the published pages match the data
 at that commit and carry the current ranks.
+
+## Data files and the feed
+
+Each build also writes the data behind the pages, listed on the site's Data
+page (`data.html`):
+
+- `docs/data/<category>.json` and `docs/data/<category>.csv`, one pair per
+  category;
+- `docs/data/references.json`, the references the rows cite;
+- `docs/changelog.atom`, a feed of the changelog's releases.
+
+They are written from the same data as the pages, so never edit them by hand.
+
+## Corrections
+
+A reader reports a mistake on X or through the correction form,
+`.github/ISSUE_TEMPLATE/correction.yml`, linked from the About page. The form
+asks for the category and row, the claim, and a primary source with its date.
+Issues must be enabled on the repository for the link to work.
 
 ## Licence
 

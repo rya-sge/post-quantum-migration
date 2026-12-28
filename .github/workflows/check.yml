@@ -1,0 +1,33 @@
+# The data check, a full build and the test suite, on every push and pull request (plan pq-improvement-report#D8).
+# CI has no real rank or price file, so it passes the committed made-up fixtures (#D28); nothing here publishes.
+# Every action is pinned by its full commit hash, the release in the comment beside it (#D34).
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      RANK_FILE: tests/fixtures/market-rank-72.json
+      PRICE_FILE: tests/fixtures/bitcoin-price-made-up.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check the data
+        run: python -I build.py --check --rank-file "$RANK_FILE" --price-file "$PRICE_FILE"
+      - name: Build the site
+        run: python -I build.py --out "$RUNNER_TEMP/site" --rank-file "$RANK_FILE" --price-file "$PRICE_FILE"
+      - name: Run the tests
+        env:
+          PQ_FIXTURE_RANKS: "1"
+        run: python -m unittest discover -s tests -t .

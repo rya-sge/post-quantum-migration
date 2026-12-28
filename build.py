@@ -3,6 +3,7 @@
 
     python3 -I build.py            validate, write the site, check what was written
     python3 -I build.py --check    validate only
+    python3 -I build.py --stale    list rows and None cells not checked for 14 days; writes nothing
 
 The market-cap ranks come from `~/.cache/pq-roadmap/market-rank.json` (`--rank-file` to change it), written by
 `python3 -I ~/.claude/skills/crypto-market-data/scripts/cmc_rank.py <listings> --chains data/categories/chains.json`;
@@ -24,7 +25,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import argparse  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
 import shutil  # noqa: E402
+from datetime import date  # noqa: E402
 
 from pqsite import checks, sitedata  # noqa: E402
 from pqsite.render import render_site  # noqa: E402
@@ -34,10 +38,17 @@ REPO_DIR = Path(__file__).resolve().parent
 STATIC_DIR = REPO_DIR / "static"
 # Written in every output; an existing non-empty folder without it is not ours to empty.
 BUILD_OUTPUT_MARKER = ".nojekyll"
+# A row or a None cell older than this is listed by --stale (plan pq-improvement-report#D11, #D38).
+STALE_AFTER_DAYS = 14
+# The date a None cell's text ends on, as `sitedata.SEARCHED_SUFFIX` requires it.
+NONE_CELL_SEARCHED_ON = re.compile(r"\(searched (\d{4}-\d{2}-\d{2})\)\s*$")
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
+    if args.stale:
+        print_stale_report(args.data, today=args.today or date.today(), days=args.days)
+        return 0
     site = sitedata.load(args.data, args.content, rank_file=args.rank_file, price_file=args.price_file)
     if _report("validation", site.validate()):
         return 1
@@ -71,7 +82,52 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--price-file", type=Path, default=None,
                         help=f"bitcoin price file (default: {sitedata.DEFAULT_PRICE_FILE})")
     parser.add_argument("--out", type=Path, default=REPO_DIR / "docs", help="output folder (default: docs)")
+    parser.add_argument("--stale", action="store_true",
+                        help="list rows and None cells checked more than --days ago; writes nothing")
+    parser.add_argument("--days", type=int, default=STALE_AFTER_DAYS,
+                        help=f"--stale threshold in days (default: {STALE_AFTER_DAYS})")
+    parser.add_argument("--today", type=date.fromisoformat, default=None,
+                        help="--stale reference day, YYYY-MM-DD (default: today)")
     return parser.parse_args(argv)
+
+
+def stale_findings(data_dir: Path, today: date, days: int) -> tuple[list[str], list[str]]:
+    """The rows whose `as_of` and the None cells whose searched date are more than `days` before `today` (plan
+    pq-improvement-report#D38), over every category of `sitedata.CATEGORY_TITLES`, as printable lines."""
+    stale_rows, stale_none_cells = [], []
+    for category_id in sitedata.CATEGORY_TITLES:
+        category_file = data_dir / "categories" / f"{category_id}.json"
+        if not category_file.is_file():
+            continue
+        for entry in json.loads(category_file.read_text(encoding="utf-8")).get("entries", []):
+            row = f"{category_id}/{entry.get('id', '?')}"
+            checked_on = _iso_day(entry.get("as_of"))
+            if checked_on and (today - checked_on).days > days:
+                stale_rows.append(f"  {row}  as_of {checked_on}  ({(today - checked_on).days} days)")
+            for layer, cell in (entry.get("layers") or {}).items():
+                if not isinstance(cell, dict) or cell.get("level") != "none":
+                    continue
+                searched = NONE_CELL_SEARCHED_ON.search(cell.get("text", ""))
+                searched_on = _iso_day(searched.group(1)) if searched else None
+                if searched_on and (today - searched_on).days > days:
+                    stale_none_cells.append(f"  {row} {layer}  searched {searched_on}  ({(today - searched_on).days} days)")
+    return stale_rows, stale_none_cells
+
+
+def print_stale_report(data_dir: Path, today: date, days: int) -> None:
+    stale_rows, stale_none_cells = stale_findings(data_dir, today, days)
+    print(f"stale report on {today}: checked more than {days} days ago")
+    print(f"rows ({len(stale_rows)}):")
+    print("\n".join(stale_rows) or "  none")
+    print(f"None cells ({len(stale_none_cells)}):")
+    print("\n".join(stale_none_cells) or "  none")
+
+
+def _iso_day(value: object) -> date | None:
+    try:
+        return date.fromisoformat(value) if isinstance(value, str) else None
+    except ValueError:
+        return None
 
 
 def _report(stage: str, problems: list[sitedata.Problem]) -> bool:
