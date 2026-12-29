@@ -5527,10 +5527,10 @@
       ],
       "params": "SLH-DSA-SHAKE-128s, which Tempo recommends, and ML-DSA-65 signers; more schemes later",
       "milestone": {
-        "text": "By the end of Q1 2027: whole chain post-quantum [[CH-0133]]",
-        "date": "2027-03",
+        "text": "January 2027: ML-DSA-65 and SLH-DSA signers for accounts; consensus date to be announced [[CH-1506]]",
+        "date": "2027-01",
         "refs": [
-          "CH-0133"
+          "CH-1506"
         ]
       },
       "details": [

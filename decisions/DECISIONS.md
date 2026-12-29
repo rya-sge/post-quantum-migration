@@ -129,6 +129,7 @@ Each entry says who decided:
   - [D461 — The via tag is applied to eight Blockchains rows (2026-12-29)](#d461--the-via-tag-is-applied-to-eight-blockchains-rows-2026-12-29)
   - [D452 — Old keys gains an eleventh label, "No migration yet" (2026-12-28)](#d452--old-keys-gains-an-eleventh-label-no-migration-yet-2026-12-28)
   - [D462 — Every Blockchains row except the n/a row must carry an Old keys answer (2026-12-29)](#d462--every-blockchains-row-except-the-na-row-must-carry-an-old-keys-answer-2026-12-29)
+  - [D464 — Circle's PQ Registry is named on every chain Circle lists, never as a migration path; Tempo's milestone keeps only the date its sources still agree on (2026-12-29)](#d464--circles-pq-registry-is-named-on-every-chain-circle-lists-never-as-a-migration-path-tempos-milestone-keeps-only-the-date-its-sources-still-agree-on-2026-12-29)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -853,7 +854,7 @@ So Bitcoin, whose accounts are `planned`, has no "Ready for users" section, and 
 - **The exception to [D42](#d42--the-footer-links-the-authors-github-profile-2026-12-11):** D42 keeps the repository off the site. The form is a place to send a correction, not a link to the project's code, so it is the one repository URL allowed, on About only. `contact_note` and every footer are unchanged and keep the author's profile.
 - **Tests:** `tests/test_ready_terms_72.py` and `tests/test_render.py` still refuse any repository link on every page, except that one form URL on About; a new test checks the form link is on About and on no other page. `tests/test_ci_and_corrections.py` keeps the form's category list in step with the site's categories.
 - **Decided by:** the maintainer, approving plan pq-improvement-report (D7, D35). Issues must be enabled on the repository for the link to work; the maintainer checks it at the push.
-- **Why:** not recorded; the maintainer chose the recommended option in each round.
+- **Why:** a public form asks every correction for a primary source and leaves a visible trail, without publishing an email address or storing anything on the site. (The maintainer, 2026-12-29, in interview.)
 - **Alternatives considered:** X only, or a contact email, as the channel; a link in the footer and on About, superseding D42, or no link on the pages.
 
 ## Levels and criteria
@@ -1818,7 +1819,7 @@ row by row.
 - `live` rested on a merged change that makes the hybrid group the default for every node, and no elected release carries it (CH-1081). So the changelog records the transport move as a fix; the consensus move follows the rule change.
 - Accounts stay `none`.
 
-**Why:** not recorded beyond the maintainer's words above.
+**Why:** when the organisation's own main account shares a plan as its explanation, the organisation is speaking through that post; secondary, ecosystem or employee accounts still cannot speak for it. (The maintainer, 2026-12-29, in interview.)
 
 **What else this reaches:** the rows judged under D330 were re-checked on 29 December 2026 for a repost or quote by the main official account (Aptos, Arweave). None was found in what could be read, which was each post's own page and the account's latest posts, since X's own search was not available. So no other level moves; a move found later is proposed to the maintainer, never applied by a seat.
 
@@ -2603,6 +2604,20 @@ The answer and the tag are words the "Filter rows" box matches; there is no filt
 **Why:** the Old keys answers were filled row by row; the check keeps a new row from arriving without one, so "no answer" never stands in for "No migration yet".
 
 **Decided by:** an assistant default the maintainer accepted in the improvement plan (plan #79 D40).
+
+
+### D464 — Circle's PQ Registry is named on every chain Circle lists, never as a migration path; Tempo's milestone keeps only the date its sources still agree on (2026-12-29)
+
+**Decision:** two rules for the Blockchains rows.
+
+- **Circle's PQ Registry.** Every row whose chain Circle's own launch list names carries one sentence in its "Old keys" text: a holder can record a post-quantum key there, but the registry checks no signature and protects no funds. It is never counted as the chain's migration path, and the label comes only from the chain's own plan. The sentence cites Circle's blog of 18 December 2026 and the registry's README (CH-1254, CH-1255). It is on 24 rows: the 27 chains Circle lists, less Codex, EDGE and Morph, which the site does not cover.
+- **Tempo's milestone** moves from "By the end of Q1 2027: whole chain post-quantum" (2027-03) to January 2027 for the account signers (2027-01). Tempo's post-quantum page, read on 29 December 2026, gives the consensus upgrade no date, where its roadmap of 3 December gave the end of Q1 2027 for the whole chain (CH-1506, CH-0133).
+
+**Why:** the registry launched on 27 EVM chains on 18 December 2026, and naming it on one row only would tell readers of the others nothing. Because it checks no signature, counting it as a path would overstate what a holder can do. For Tempo, the newer of its own two pages no longer gives a whole-chain date, so the Timeline keeps only the date both still agree on.
+
+**Alternatives considered:** naming the registry on Arc's row only, Circle's own chain; keeping Tempo's end-of-Q1 date with a note that the consensus date is now to be announced.
+
+**Decided by:** the maintainer, in interview, on 28 December 2026 ("Mention, never as a path") and 29 December 2026 ("Accounts Jan 2027 only"); plan #79 D43 and D44. The six rows the first pass missed were found by the plan's verification and completed in [D463](#d463--on-phones-the-level-filters-fold-under-filter-by-level-the-filter-hint-is-one-sentence-and-stacks-keeps-both-keys-sign-2026-12-29)'s change.
 
 ## Sources and citations
 
@@ -7674,14 +7689,14 @@ Correction (2026-12-27): the branch was re-signed on 27 December, which gave the
 - **Fixtures:** CI has no real rank or price file, so it passes `tests/fixtures/market-rank-72.json` (made-up ranks keyed by CoinMarketCap id) and `tests/fixtures/bitcoin-price-made-up.json` (a made-up price). No real market data is committed.
 - **The switch:** with `PQ_FIXTURE_RANKS=1`, the suites that build the real site (`tests/test_data.py`, `tests/test_checks.py`, `tests/test_checks_v2.py` and every suite built on it, `tests/test_layout.py`) read the fixtures, through `tests/ci_fixtures.py`. Without it a local run is unchanged and as strict as before, and a local `--check` without the real rank file still fails. `tests/test_channels.py` already skips its account-graph check, with its reason, when the graph is absent.
 - **Decided by:** the maintainer, approving plan pq-improvement-report (D8, D28); Python 3.12 and the hash pinning were assistant defaults, accepted (D34, and the maintainer's answer to keep hash pinning). Playwright and the accessibility checks stay local. GitHub's workflow lockfile is noted in the README as a later option.
-- **Why:** not recorded; the maintainer chose the recommended option.
+- **Why:** a push that breaks the data check, the build or the suite should fail visibly before GitHub Pages serves it. Playwright stays local because it needs Docker and takes about ten minutes. (The maintainer, 2026-12-29, in interview.)
 - **Alternatives considered:** also running Playwright in CI, or no workflow; a `--ci` flag on `build.py` (chosen first, then replaced by the synthetic fixtures); running the data check outside CI.
 
 ### D458 — `build.py --stale` lists what has not been checked for 14 days, by hand only (2026-12-28)
 
 - **Decision:** `python3 -I build.py --stale [--days 14] [--today YYYY-MM-DD]` covers all 22 categories. It prints each row whose `as_of` is more than the threshold before today, and each None cell whose "(searched YYYY-MM-DD)" date is. It writes nothing and exits 0.
 - **Decided by:** the maintainer, approving plan pq-improvement-report (D11); the flags and the 14-day default were an assistant default, accepted (D38).
-- **Why:** not recorded; the maintainer chose "Local only" over the recommended scheduled workflow.
+- **Why:** re-checking a row is research done by hand, so a scheduled job would only produce a list nobody acts on at that moment; running the report before a re-search round is enough. The maintainer chose "Local only" over the recommended scheduled workflow, and gave this reason on 2026-12-29 in interview.
 - **Alternatives considered:** a scheduled workflow that only reports (recommended), or one that opens an issue.
 
 ### D459 — The data is downloadable as JSON and CSV, with a Data page, and the changelog has an Atom feed (2026-12-28)

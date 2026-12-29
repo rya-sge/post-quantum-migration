@@ -402,8 +402,9 @@ The site sets no cookie, has no comment section and no form, and makes no reques
 third-party host: fonts, styles, images and both scripts come from the site itself, and a
 Content Security Policy in every page tells the browser to block anything else.
 
-It runs two small local scripts, `site.js` (search, table sorting, row filters and the
-menus' keyboard behaviour) and `theme.js` (the theme menu). Neither sends anything, and
+It runs two small local scripts, `site.js` (search, table sorting, the "Sort by"
+control, row filters, the folded level filters on phones and the menus' keyboard
+behaviour) and `theme.js` (the theme menu). Neither sends anything, and
 every page reads and works without them. The only browser storage is the theme you pick
 yourself. Words typed on the search page go into the address bar as `#q=...` so a search
 can be linked, and the part after the `#` is never sent in a request.
