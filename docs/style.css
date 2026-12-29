@@ -1070,6 +1070,27 @@ main:has(> .status-wall) > h1 { max-width: 20ch; margin: 2rem 0 1rem; font-size:
 @media (min-width: 40.0625rem) { .table-filter-label { float: left; margin: 0.25rem 0.75rem 0 0; } }
 .level-filter-layer { margin-right: 0.3rem; font-size: 0.9rem; font-weight: 600; }
 .table-filter .level-filter button { border-radius: 0.3rem; }
+/* The level groups fold on phones (log D463): the summary shows only below 40rem, where site.js closes the fold. */
+.level-filters > summary { display: none; }
+@media (max-width: 40rem) {
+  .level-filters { margin-top: 0; }
+  .level-filters > summary { display: list-item; min-height: 44px; padding: 0.6rem 0 0; font-weight: 600; cursor: pointer; }
+  .level-filters > summary:focus-visible { outline: 3px solid var(--link, currentColor); outline-offset: 2px; }
+  /* Before the script reveals the bar, its reserved height is the folded one, so closing the fold moves nothing. */
+  .js .table-filter[hidden] .level-filters > :not(summary) { display: none; }
+  /* Each control beside its label, as on wider screens: a label line apiece pushed the first row down. */
+  .table-filter { margin-top: 0.25rem; }
+  /* The bar's count repeats the "Filter rows" count word for word (both read the same view), so a phone keeps one. */
+  .table-filter-count { display: none; }
+  .row-filter { margin: 0.25rem 0; }
+  .table-filter-label { float: left; margin: 0.65rem 0.6rem 0 0; }
+  .js .row-filter, .js .row-filter[hidden] { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; }
+  .row-filter label { margin: 0; }
+  .row-filter input { flex: 1 1 8rem; width: auto; }
+  .row-filter-hint, .row-filter-count { flex-basis: 100%; }
+  .sort-by { margin: 0.25rem 0; }
+  html.js .view-switch { margin-top: 0.5rem; }
+}
 @media screen {
   .js .view-switch { display: flex; gap: 0; margin: 1rem 0 0.5rem; }
   .view-switch button { font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--fg); background: var(--bg); border: 1px solid var(--muted); min-height: 44px; padding: 0 1rem; cursor: pointer; }

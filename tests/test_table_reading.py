@@ -89,10 +89,11 @@ class StylesheetTest(unittest.TestCase):
         self.assertNotRegex(rule, r"height: \d")
 
     def test_the_reservation_is_gated_by_the_mark(self):
-        # Without the `.js` prefix the reservation would become an empty gap on a page with no script.
+        # Without the `.js` prefix the reservation would become an empty gap on a page with no script. A rule inside a
+        # media query is indented, and is held to the same prefix (log D463 adds one for phones).
         for line in self.css.splitlines():
             if "[hidden] {" in line and ("table-filter" in line or "row-filter" in line or "sort-by" in line):
-                self.assertTrue(line.startswith(".js "), line)
+                self.assertTrue(line.lstrip().startswith(".js "), line)
 
 
 class MilestoneWordsTest(unittest.TestCase):

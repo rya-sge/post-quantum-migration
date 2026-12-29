@@ -398,6 +398,7 @@ Each entry says who decided:
   - [D412 — The home counts table names its rowgroups instead of heading them (2026-12-25)](#d412--the-home-counts-table-names-its-rowgroups-instead-of-heading-them-2026-12-25)
   - [D413 — The switch says how many columns the full table adds (2026-12-25)](#d413--the-switch-says-how-many-columns-the-full-table-adds-2026-12-25)
   - [D414 — The filter hint says a match can sit in a folded column (2026-12-25)](#d414--the-filter-hint-says-a-match-can-sit-in-a-folded-column-2026-12-25)
+  - [D463 — On phones the level filters fold under "Filter by level", the filter hint is one sentence, and Stacks keeps "Both keys sign" (2026-12-29)](#d463--on-phones-the-level-filters-fold-under-filter-by-level-the-filter-hint-is-one-sentence-and-stacks-keeps-both-keys-sign-2026-12-29)
   - [D415 — The chosen view lives in the address and nowhere else (2026-12-25)](#d415--the-chosen-view-lives-in-the-address-and-nowhere-else-2026-12-25)
   - [D423 — Refused: the home <h1> asks the question instead of naming the site (2026-12-25)](#d423--refused-the-home-h1-asks-the-question-instead-of-naming-the-site-2026-12-25)
   - [D432 — Every extra column is marked folded where it is built (2026-12-25)](#d432--every-extra-column-is-marked-folded-where-it-is-built-2026-12-25)
@@ -6882,6 +6883,24 @@ A breadcrumb's `index.html#s-networks` now lands on the wall, which is above the
 **Decided by:** the maintainer, on 25 December 2026.
 
 **Status: accepted on 25 December 2026, and applied on 27 December 2026 in the change that applies the v0.5.0 design.** It is listed under Unreleased in the changelog, published before it is cut as v0.5.0.
+
+**Status (2026-12-29):** the wording is superseded by [D463](#d463--on-phones-the-level-filters-fold-under-filter-by-level-the-filter-hint-is-one-sentence-and-stacks-keeps-both-keys-sign-2026-12-29), which keeps its meaning in one sentence.
+
+### D463 — On phones the level filters fold under "Filter by level", the filter hint is one sentence, and Stacks keeps "Both keys sign" (2026-12-29)
+
+**Decision:** below 40rem, the Blockchains filter bar's level groups (Accounts, Consensus, TLS transport) sit in a closed fold summarised "Filter by level". The "Show only" buttons stay visible, and every explanatory text about the layers and the TLS caveat stays in full.
+
+- The fold is written open, and the stylesheet hides its summary above 40rem, so wider screens look as before. `site.js` closes it below 40rem, opens it if the address asks for one of its groups, and opens it again if the page grows wider. The whole bar is shown only by the script already, so the fold needs nothing more without it.
+- The "Filter rows" hint, shared by every category, becomes one sentence: "Shows rows holding every word typed, details included; full texts are on the Search page." It keeps D414's meaning, that a match can sit in text that is not on screen.
+- Below 40rem only, "Show only" and "Filter rows" sit beside their controls rather than above them, and the bar's own count line is hidden, since the "Filter rows" count beside it says the same thing.
+
+**Why:** the improvement plan asks that a chain row start within two phone screens (plan #79 D37), and at 390 px the first row started at 1970 px against 1688. With the fold, the shorter hint, each filter control beside its label and one count line instead of two, it starts at 1647 px in Chromium, 1648 in Firefox and 1682 in WebKit. At 1280 px the bar is unchanged, and the row starts 22 px higher (1252 px in Chromium) because the hint is a line shorter.
+
+**A review finding not applied (V1-3):** the verifier read Stacks' "Both keys sign" as holding for the first phase only, since its gloss says neither key can be removed and Stacks' post says only that users opt in "at first" by signing with both. The maintainer keeps the label, because the row's text already says that migration deadlines and limits on classical signatures are under discussion.
+
+**Alternatives considered:** shortening the layer explanations, refused because they carry the TLS caveat; folding the whole filter bar, which would hide "Show only" too.
+
+**Decided by:** the maintainer, on 29 December 2026 ("Fold level filters on phones", and keeping Stacks' label); the open-written fold and the hint's wording are assistant defaults within that choice.
 
 ### D415 — The chosen view lives in the address and nowhere else (2026-12-25)
 

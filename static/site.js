@@ -729,8 +729,23 @@
       var wanted = window.location.hash.indexOf("#show-") === 0 ? window.location.hash.slice(6) : "";
       var known = buttons.some(function (button) { return button.getAttribute("data-filter") === wanted; });
       show(known ? wanted : "", true);
+      foldLevelsOnPhones(bar, wanted);
       bar.hidden = false;
     });
+  }
+
+  /* The level groups sit in a fold written open (log D463): closed below 40rem, where they stood between the reader
+     and the first row, unless the address asks for one of their groups; open again whenever the page grows wider. */
+  function foldLevelsOnPhones(bar, wanted) {
+    var fold = bar.querySelector("details.level-filters");
+    if (!fold || !window.matchMedia) { return; }
+    var phone = window.matchMedia("(max-width: 40rem)");
+    var asked = wanted !== "" && Array.prototype.some.call(fold.querySelectorAll("button[data-filter]"), function (button) {
+      return button.getAttribute("data-filter") === wanted;
+    });
+    fold.open = !phone.matches || asked;
+    var follow = function () { fold.open = !phone.matches; };
+    if (phone.addEventListener) { phone.addEventListener("change", follow); } else if (phone.addListener) { phone.addListener(follow); }
   }
 
   /* The box filters its view as words are typed; its count line is announced. */

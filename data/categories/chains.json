@@ -927,14 +927,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "legacy_keys": {
         "label": "Retirement announced",
-        "text": "No account can migrate yet: Arc transactions are still signed with {{ecdsa|ECDSA}}, and the {{precompile}} only verifies post-quantum signatures for applications to use [[CH-0013]] [[CH-0857]]. Circle's whitepaper says the final phase “may require deprecating support for non-quantum-secure blockchains and accounts”, and that a post-quantum-only ecrecover “may break existing smart contracts and lead to stranded funds”, with no date [[CH-0012]]",
+        "text": "No account can migrate yet: Arc transactions are still signed with {{ecdsa|ECDSA}}, and the {{precompile}} only verifies post-quantum signatures for applications to use [[CH-0013]] [[CH-0857]]. Circle's whitepaper says the final phase “may require deprecating support for non-quantum-secure blockchains and accounts”, and that a post-quantum-only ecrecover “may break existing smart contracts and lead to stranded funds”, with no date [[CH-0012]]. Circle's PQ Registry lists Arc among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
         "refs": [
           "CH-0013",
           "CH-0857",
-          "CH-0012"
+          "CH-0012",
+          "CH-1254",
+          "CH-1255"
         ]
       }
     },
@@ -2956,14 +2958,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-27",
+      "as_of": "2026-12-29",
       "legacy_keys": {
         "label": "Revoked",
-        "text": "[[std:eip-7851]], a draft that All Core Devs Execution #251 scheduled into Hegotá, lets a delegated account write an ECDSA-disabled delegation after which “the original ECDSA key can no longer authorize transactions”, and states as its invariant that once that authority is disabled “it can never be restored” [[CH-1048]] [[CH-1031]]. It reaches only an account that has already delegated to wallet code under [[std:eip-7702]]; for accounts whose keys never move, the Foundation calls freezing a community governance question with no choice made [[CH-0852]]",
+        "text": "[[std:eip-7851]], a draft that All Core Devs Execution #251 scheduled into Hegotá, lets a delegated account write an ECDSA-disabled delegation after which “the original ECDSA key can no longer authorize transactions”, and states as its invariant that once that authority is disabled “it can never be restored” [[CH-1048]] [[CH-1031]]. It reaches only an account that has already delegated to wallet code under [[std:eip-7702]]; for accounts whose keys never move, the Foundation calls freezing a community governance question with no choice made [[CH-0852]]. Circle's PQ Registry lists Ethereum among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
         "refs": [
           "CH-1048",
           "CH-1031",
-          "CH-0852"
+          "CH-0852",
+          "CH-1254",
+          "CH-1255"
         ]
       }
     },
@@ -4719,12 +4723,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "legacy_keys": {
         "label": "Not stated",
-        "text": "Quill lets an existing [[std:erc-1271]] {{smart-account|smart account}} authorise with post-quantum signatures on a dedicated testnet L1, which leaves what becomes of that account's {{ecdsa|ECDSA}} owners to the account's own configuration; Ava Labs does not say, and the native P-Chain and X-Chain path has no date [[CH-0999]]",
+        "text": "Quill lets an existing [[std:erc-1271]] {{smart-account|smart account}} authorise with post-quantum signatures on a dedicated testnet L1, which leaves what becomes of that account's {{ecdsa|ECDSA}} owners to the account's own configuration; Ava Labs does not say, and the native P-Chain and X-Chain path has no date [[CH-0999]]. Circle's PQ Registry lists Avalanche among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
         "refs": [
-          "CH-0999"
+          "CH-0999",
+          "CH-1254",
+          "CH-1255"
         ]
       }
     },
@@ -4851,9 +4857,11 @@
       "params": "SLH-DSA-SHA2-128s beside ECDSA (testnet); will follow Ethereum/EVM post-quantum standards",
       "legacy_keys": {
         "label": "Both keys sign",
-        "text": "Setting the post-quantum key does not retire the classical one: once an address has registered an SLH-DSA key, \"Every action that the address signs must then be sent to /core with a signature of each key\", so both are required and the ECDSA key cannot be removed. The reference client can clear the post-quantum key, which returns the address to signing with ECDSA alone [[CH-1069]]",
+        "text": "Setting the post-quantum key does not retire the classical one: once an address has registered an SLH-DSA key, \"Every action that the address signs must then be sent to /core with a signature of each key\", so both are required and the ECDSA key cannot be removed. The reference client can clear the post-quantum key, which returns the address to signing with ECDSA alone [[CH-1069]]. Circle's PQ Registry lists HyperEVM, Hyperliquid's EVM chain, among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
         "refs": [
-          "CH-1069"
+          "CH-1069",
+          "CH-1254",
+          "CH-1255"
         ]
       },
       "milestone": {
@@ -4896,7 +4904,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-29"
     },
     {
       "id": "polygon-pos",
@@ -4981,12 +4989,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "legacy_keys": {
         "label": "Separate account",
-        "text": "Polygon says smart contracts and {{smart-account|smart accounts}} “will accept both classical and post-quantum signatures, so stablecoin issuers and payment apps can migrate users gradually”, and that users “do not need to change wallets or move funds now” [[CH-0104]]",
+        "text": "Polygon says smart contracts and {{smart-account|smart accounts}} “will accept both classical and post-quantum signatures, so stablecoin issuers and payment apps can migrate users gradually”, and that users “do not need to change wallets or move funds now” [[CH-0104]]. Circle's PQ Registry lists Polygon PoS among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
         "refs": [
-          "CH-0104"
+          "CH-0104",
+          "CH-1254",
+          "CH-1255"
         ]
       }
     },
@@ -5446,30 +5456,34 @@
       "layers": {
         "accounts": {
           "level": "planned",
-          "text": "{{slh-dsa}} as the first post-quantum signature type by January 2027; Configurable Accounts (live 8 Dec) let users add the new key without a contract or a new address [[CH-0133]] [[CH-0134]]",
-          "short": "{{slh-dsa}} as the first post-quantum signature type by January 2027; the new key is added without a new address",
+          "text": "{{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA-SHAKE-128s}} signers are planned for January 2027, SLH-DSA being the one Tempo recommends; Configurable Accounts (live 8 Dec) let users add the new key without a contract or a new address [[CH-1506]] [[CH-1505]]. The roadmap of 3 Dec named SLH-DSA alone as the first scheme [[CH-0133]] [[CH-0134]]",
+          "short": "{{ml-dsa|ML-DSA-65}} and {{slh-dsa}} signers planned for January 2027; the new key is added without a new address",
           "refs": [
             "CH-0133",
-            "CH-0134"
+            "CH-0134",
+            "CH-1506",
+            "CH-1505"
           ]
         },
         "consensus": {
           "level": "planned",
-          "text": "Post-quantum signatures for Commonware consensus by the end of Q1 2027 [[CH-0133]]",
-          "short": "Post-quantum signatures for Commonware consensus by the end of Q1 2027",
+          "text": "Post-quantum signatures for Commonware consensus by the end of Q1 2027, in the roadmap of 3 Dec [[CH-0133]]; Tempo's post-quantum page lists the consensus upgrade as planned, with its date to be announced (read 2026-12-29) [[CH-1506]]",
+          "short": "Post-quantum Commonware consensus signatures by the end of Q1 2027 in the roadmap; Tempo's page now says date to come",
           "refs": [
-            "CH-0133"
+            "CH-0133",
+            "CH-1506"
           ]
         }
       },
       "schemes": [
+        "ml-dsa",
         "slh-dsa"
       ],
       "today": [
         "ecdsa-secp256k1",
         "ecdsa-p256"
       ],
-      "params": "SLH-DSA first (parameter set not named); more schemes later",
+      "params": "SLH-DSA-SHAKE-128s, which Tempo recommends, and ML-DSA-65 signers; more schemes later",
       "milestone": {
         "text": "By the end of Q1 2027: whole chain post-quantum [[CH-0133]]",
         "date": "2027-03",
@@ -5485,17 +5499,19 @@
           ]
         },
         {
-          "text": "Accounts move in two phases: Configurable Accounts, live on 8 Dec, let users remove and add signing keys while keeping their address; then SLH-DSA support by January, with users encouraged to add an SLH-DSA key as a signer [[CH-0133]]",
+          "text": "Accounts move in two phases: Configurable Accounts, live on 8 Dec, let users remove and add signing keys while keeping their address; then post-quantum signers by January, which the roadmap gave as SLH-DSA, with users encouraged to add an SLH-DSA key as a signer [[CH-0133]]",
           "refs": [
             "CH-0133"
           ]
         },
         {
-          "text": "Tempo chose SLH-DSA first for the community's confidence in hash-based signatures, and plans to support further schemes later [[CH-0133]] [[CH-0134]] [[CH-0135]]",
+          "text": "Tempo's roadmap chose SLH-DSA as its first scheme, for the community's confidence in hash-based signatures, and planned further schemes later [[CH-0133]] [[CH-0134]] [[CH-0135]]; its post-quantum page and docs now list ML-DSA-65 beside SLH-DSA-SHAKE-128s for January, with SLH-DSA the one it recommends [[CH-1506]] [[CH-1505]]",
           "refs": [
             "CH-0133",
             "CH-0134",
-            "CH-0135"
+            "CH-0135",
+            "CH-1506",
+            "CH-1505"
           ]
         },
         {
@@ -5511,7 +5527,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "legacy_keys": {
         "label": "Valid until removed",
         "text": "A Configurable Account keeps its address while its owners change: “one owner update adds a quantum-safe owner and removes the old owners”, and until that update the secp256k1 or P-256 key still signs [[CH-1505]]. Tempo lists the {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}} signers as planned for January 2027 [[CH-1506]], and says a retired secp256k1 key “also still acts on other EVM chains, and in contracts that try ecrecover first” [[CH-1505]]",
@@ -10490,14 +10506,16 @@
           "id": "okx"
         }
       ],
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "legacy_keys": {
         "label": "Not stated",
-        "text": "An account delegated to a contract OKX has approved can switch its ECDSA key off, and the node then refuses that key's transactions [[CH-1212]] [[CH-1213]]. The account can switch it back on through its delegate. The only approved delegate's code is unverified, so what controls the account once ECDSA is off is not documented [[CH-1211]]",
+        "text": "An account delegated to a contract OKX has approved can switch its ECDSA key off, after which the node refuses that key's transactions, and can switch it back on through its delegate [[CH-1212]] [[CH-1213]]. The only approved delegate's code is unverified, so what controls the account once ECDSA is off is not documented [[CH-1211]]. Circle's PQ Registry lists X Layer among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
         "refs": [
           "CH-1212",
           "CH-1213",
-          "CH-1211"
+          "CH-1211",
+          "CH-1254",
+          "CH-1255"
         ]
       }
     }

@@ -433,18 +433,16 @@ def _row_filter_box(category_id: str, ctx: PageContext) -> str:
     """A "Filter rows" box (site.js; hidden without the script, like the filter bar): it matches the text a row shows,
     and the Search page indexes the full texts (pq-readability-hw-staking#D12, #D43).
 
-    The hint says that a match can sit in a column the list is holding (log D414). It matches `data-filter-text`,
-    which is built from the whole row, so typing "ed25519" on Blockchains returns 26 rows whose matching words are
-    in the panel: without the sentence the result reads as wrong."""
+    The hint says that a match can sit in a column the list is holding (log D414), in one sentence since log D463. It
+    matches `data-filter-text`, which is built from the whole row, so typing "ed25519" on Blockchains returns 26 rows
+    whose matching words are in the panel: without the clause the result reads as wrong."""
     box_id = f"row-filter-{esc(category_id)}"
     return (
         f'<div class="row-filter" data-row-filter-table="table-{esc(category_id)}" hidden>'
         f'<label for="{box_id}">Filter rows</label>'
         f'<input type="search" id="{box_id}" autocomplete="off" aria-describedby="{box_id}-hint" aria-controls="table-{esc(category_id)}">'
-        f'<p class="row-filter-hint" id="{box_id}-hint">Shows the rows whose text in the table holds every word typed, '
-        f'including the columns the list keeps in the panel. In the list a row can therefore match on a word that '
-        f'is not on screen until you open that row. '
-        f'The full texts are on the <a href="{ctx.link("search.html")}">Search page</a>.</p>'
+        f'<p class="row-filter-hint" id="{box_id}-hint">Shows rows holding every word typed, details included; '
+        f'full texts are on the <a href="{ctx.link("search.html")}">Search page</a>.</p>'
         f'<p class="row-filter-count" aria-live="polite"></p></div>\n'
     )
 
@@ -558,7 +556,13 @@ def _level_filter_groups(layers: list[str], category: dict, groups: dict[str, li
             label = esc(_layer_label(layer))
             out.append(f'<div class="level-filter" role="group" aria-label="{label}">'
                        f'<span class="level-filter-layer" aria-hidden="true">{label}</span>{buttons}</div>')
-    return "".join(out)
+    if not out:
+        return ""
+    # Folded on phones (the maintainer's choice, log D463): written open, so the bar looks as before at every width
+    # wider than 40rem, where the stylesheet hides the summary; site.js closes it below 40rem, where the groups stood
+    # between the reader and the first row. The whole bar is shown only by the script, so the fold needs nothing more.
+    return ('<details class="level-filters" open><summary>Filter by level</summary>'
+            f'{"".join(out)}</details>')
 
 
 def _rank_attribution(category_id: str, site: Site, ctx: PageContext) -> str:
