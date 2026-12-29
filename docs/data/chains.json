@@ -764,6 +764,7 @@
       "layers": {
         "accounts": {
           "level": "partly-live",
+          "via": "contracts",
           "text": "Arc mainnet verifies {{slh-dsa|SLH-DSA-SHA2-128s}} signatures through its PQ Signature Verify precompile, for applications to use alongside standard signatures [[CH-0857]] [[CH-0859]]. Transactions are still signed with {{ecdsa}} [[CH-0013]]; native post-quantum signing is a future milestone that will likely use [[std:eip-8141]] frame transactions, a draft, once final [[CH-0857]]. Circle plans more schemes such as {{ml-dsa|ML-DSA-65}}, and says it is building or exploring support for [[std:eip-8141]] and [[std:eip-8151]], a draft that restricts ecrecover for accounts that have left ECDSA, all subject to change (14 Dec 2026) [[CH-0856]].",
           "short": "Mainnet verifies {{slh-dsa|SLH-DSA-SHA2-128s}} for applications; transactions still sign with {{ecdsa}}; native signing likely via EIP-8141, no date",
           "refs": [
@@ -940,7 +941,7 @@
           "CH-0012"
         ]
       },
-      "usable_today": "yes"
+      "usable_today": "smart-account"
     },
     {
       "id": "solana",
@@ -1948,6 +1949,7 @@
       "layers": {
         "accounts": {
           "level": "partly-live",
+          "via": "contracts",
           "text": "{{ml-dsa|ML-DSA-44, -65 and -87}} verification in Soroban {{smart-account|smart accounts}} live on mainnet since late November (Protocol 30, still active on 28 Dec); classic accounts still {{eddsa|Ed25519}}, with post-quantum signers for them moved up to Q1 2027 [[CH-0036]] [[CH-1260]]",
           "short": "{{ml-dsa}} in Soroban {{smart-account|smart accounts}} live on mainnet (Protocol 30); classic accounts still {{eddsa|Ed25519}}, post-quantum signers due Q1 2027",
           "refs": [
@@ -2022,7 +2024,7 @@
           "CH-1260"
         ]
       },
-      "usable_today": "yes"
+      "usable_today": "smart-account"
     },
     {
       "id": "starknet",
@@ -3395,6 +3397,7 @@
       "layers": {
         "accounts": {
           "level": "testing",
+          "via": "contracts",
           "text": "Phase 0: post-quantum verification {{precompile|precompiles}} for {{smart-account|smart accounts}} (BEP-0736, still draft) went live on the Chapel testnet with the Hooke hard fork on 21 Dec 2026 at 06:30 UTC [[CH-0066]] [[CH-1025]] [[CH-0911]]. Checked the same day: 0x71 and 0x72 answer on Chapel and not on mainnet [[CH-1027]], and BNB Chain says post-quantum wallet transfers now work on the testnet [[CH-1026]]. Mainnet is targeted mid to late Jan 2027 and is not scheduled in this release [[CH-1025]] [[CH-0911]]; phase 2: opt-in post-quantum keys keeping addresses ({{hard-fork|hard fork}}) [[CH-0067]]",
           "refs": [
             "CH-0066",
@@ -3514,7 +3517,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "legacy_keys": {
         "label": "Separate account",
         "text": "“A post-quantum smart account is a new account that funds must be moved into”: BNB Chain warns that an {{ecdsa|ECDSA}} admin key, upgrade path or recovery module would be a back door, and that funds left in ordinary ECDSA accounts stay exposed [[CH-1024]]. Registering post-quantum keys on existing addresses is phase 2, which needs a {{hard-fork|hard fork}} [[CH-0067]]",
@@ -4657,6 +4660,7 @@
       "layers": {
         "accounts": {
           "level": "testing",
+          "via": "contracts",
           "text": "Quill (17 Dec): an {{ml-dsa|ML-DSA}} ([[std:fips-204]]) verification {{precompile}} and an immutable Quill Verifier contract let an existing [[std:erc-1271]] {{smart-account|smart account}}, such as a Safe v1.5.0 multisig, authorise with post-quantum signatures; it runs on a dedicated Avalanche testnet L1, is not on any mainnet, and is awaiting external audit [[CH-0999]]. On 23 Dec 2026 two drafts with status Proposed followed on the Avalanche Foundation's repository: ACP-313, a {{precompile}} for ML-DSA-44, -65 and -87 whose address is still to be set and whose implementation is \"not yet integrated into an Avalanche client\", and ACP-314, which fixes the Quill Verifier's bytecode [[CH-1256]] [[CH-1257]]. Opt-in post-quantum signing native to the P-Chain and X-Chain remains a plan with no date [[CH-0096]]",
           "refs": [
             "CH-0999",
@@ -4943,6 +4947,7 @@
         "accounts": {
           "level": "testing",
           "where": "devnet",
+          "via": "contracts",
           "text": "{{ml-dsa|ML-DSA-65}} verification live on devnet (3 Dec) for smart contracts and {{smart-account|smart accounts}}; {{slh-dsa|SLH-DSA-SHA2-128s}} follows; Amoy testnet and mainnet next ({{hard-fork|hard fork}}) [[CH-0104]]",
           "short": "{{ml-dsa|ML-DSA-65}} verification live on devnet for smart contracts and {{smart-account|smart accounts}}; Amoy testnet and mainnet next",
           "refs": [
@@ -5012,7 +5017,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-28",
       "legacy_keys": {
         "label": "Separate account",
         "text": "Polygon says smart contracts and {{smart-account|smart accounts}} “will accept both classical and post-quantum signatures, so stablecoin issuers and payment apps can migrate users gradually”, and that users “do not need to change wallets or move funds now” [[CH-0104]]",
@@ -5208,9 +5213,9 @@
           ]
         },
         "consensus": {
-          "level": "none",
-          "text": "Threshold {{bls|BLS}}, chain-key and vetKeys all need post-quantum threshold schemes [[CH-0106]]. DFINITY's founder wrote on 18 Dec 2026 that \"we are replacing the NNS key, and the subnet keys, with a double signature created by combining a post quantum threshold scheme, and the existing classical encryption threshold scheme\", and that the new signatures would be about 10 Kb each [[CH-1088]]. DFINITY's own account shared that post the same day as the explanation of its plans [[CH-1250]]. The plan still names no scheme and no date, no DFINITY blog post, roadmap item or NNS proposal describes it, and vetKeys is not addressed (searched 2026-12-28)",
-          "short": "Threshold BLS, chain-key and vetKeys all need post-quantum schemes; a founder's plan, shared by DFINITY, names no scheme or date",
+          "level": "planned",
+          "text": "Threshold {{bls|BLS}}, chain-key and vetKeys all need post-quantum threshold schemes [[CH-0106]]. DFINITY's founder wrote on 18 Dec 2026 that \"we are replacing the NNS key, and the subnet keys, with a double signature created by combining a post quantum threshold scheme, and the existing classical encryption threshold scheme\", and that the new signatures would be about 10 Kb each [[CH-1088]]. DFINITY's own account carried that post the same day, quoting it as the explanation of its plans [[CH-1250]], so the plan is the founder's, carried by the organisation's main account. The plan still names no scheme and no date, no DFINITY blog post, roadmap item or NNS proposal describes it, and vetKeys is not addressed (searched 2026-12-28)",
+          "short": "Threshold BLS, chain-key and vetKeys need post-quantum schemes; the founder's plan, carried by DFINITY, names no scheme or date",
           "refs": [
             "CH-0106",
             "CH-1088",
@@ -5218,14 +5223,15 @@
           ]
         },
         "transport": {
-          "level": "live",
-          "text": "Since 14 Dec 2026 one subnet, io67a, runs a release that turns on rustls' prefer-post-quantum feature, which puts X25519MLKEM768, X25519 with {{ml-kem|ML-KEM-768}}, first for TLS between nodes; NNS proposal 145687 elected that release and proposal 145697 deployed it [[CH-1252]] [[CH-1253]]. DFINITY wrote on 19 Dec that two subnets encrypt traffic between nodes with ML-KEM [[CH-1251]]; the NNS record shows one, and the rollout planned for this work named DFINITY's cloud engine and one canary subnet [[CH-1081]]. The other subnets run a release without it. A change merged on 17 Dec makes the same ordering the default by moving rustls to 0.23.48, but no release carrying it has been elected (searched 2026-12-28) [[CH-1081]]. This covers the links between nodes and changes nothing about the accounts and consensus cells beside it",
-          "short": "Since 14 Dec 2026 one subnet runs hybrid ML-KEM TLS between nodes; no release makes it the default yet",
+          "level": "partly-live",
+          "text": "Since 14 Dec 2026 one subnet, io67a, runs a release that turns on rustls' prefer-post-quantum feature, which puts X25519MLKEM768, X25519 with {{ml-kem|ML-KEM-768}}, first for TLS between nodes; NNS proposal 145687 elected that release and proposal 145697 deployed it [[CH-1252]] [[CH-1253]]. DFINITY wrote on 19 Dec that two subnets encrypt traffic between nodes with ML-KEM [[CH-1251]]; the NNS record shows one, and the rollout planned for this work named DFINITY's cloud engine and one canary subnet [[CH-1081]]. The other 40 of its 41 subnets run a release without it [[CH-1450]]. A change merged on 17 Dec makes the same ordering the default by moving rustls to 0.23.48, but no release carrying it has been elected (searched 2026-12-28) [[CH-1081]]. This covers the links between nodes and changes nothing about the accounts and consensus cells beside it",
+          "short": "Since 14 Dec 2026 one of 41 subnets runs hybrid ML-KEM TLS between nodes; no release makes it the default",
           "refs": [
             "CH-1252",
             "CH-1253",
             "CH-1251",
-            "CH-1081"
+            "CH-1081",
+            "CH-1450"
           ]
         }
       },
@@ -5301,6 +5307,7 @@
       "layers": {
         "accounts": {
           "level": "partly-live",
+          "via": "backup",
           "text": "TEP-0911, active since 16 Dec 2026, has a wallet derive two reserve key pairs from its existing mnemonic and record the SHA-512 hashes of the {{ml-dsa|ML-DSA-44}} and {{slh-dsa|SLH-DSA-SHA2-192s}} public keys on-chain [[CH-0989]] [[CH-0990]]. Gram Wallet and My Wallet support generating and registering these backup keys, and Tonscan shows whether an account has registered [[CH-0990]]; MyTonCtrl v2.21.0 (21 Dec) adds the same registration for validator and other node wallets [[CH-1261]]. Spends are still authorised by {{eddsa|Ed25519}}: the commitment is a hash, and TEP-0911 states that it defines no recovery protocol and guarantees no recovery [[CH-0989]]",
           "short": "ML-DSA-44 and SLH-DSA backup keys registrable on-chain from two wallets; spends still Ed25519",
           "refs": [
@@ -5391,7 +5398,7 @@
           "CH-0989"
         ]
       },
-      "usable_today": "yes"
+      "usable_today": "not-yet"
     },
     {
       "id": "plume",
@@ -8949,6 +8956,7 @@
         "accounts": {
           "level": "testing",
           "where": "released-off",
+          "via": "contracts",
           "text": "Three {{ml-dsa|ML-DSA}} ([[std:fips-204]]) verification {{precompile|precompiles}} were merged into skaled on 16 December 2026, following the interface of draft EIP-8355 at different addresses [[CH-0931]], were in the 5.4.0-develop.0 pre-release that day [[CH-0933]], and ship in the 6.0.0-beta.0 pre-release of 23 December [[CH-1258]]. They behave like empty accounts until a chain's config sets mlDsaPrecompilePatchTimestamp [[CH-0932]]. SKALE's node config for its Base testnet moves to that release and sets the timestamp for 29 December 2026; its Base mainnet config does not set it (read 28 Dec 2026) [[CH-1259]]",
           "short": "ML-DSA verification precompiles in a 6.0.0 beta pre-release, scheduled to switch on on SKALE's Base testnet on 29 December",
           "refs": [
@@ -10488,6 +10496,7 @@
       "layers": {
         "accounts": {
           "level": "partly-live",
+          "via": "contracts",
           "text": "As of 27 Dec 2026, mainnet answers calls to precompiles that verify {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA-SHA2-128s}} signatures, and has since 23 Dec, so a smart account can require one [[EX-0036]] [[EX-0037]]. Ordinary accounts still sign with {{ecdsa}}; one delegated to an approved contract can switch its ECDSA key off [[CH-1212]]. OKX's code labels the ML-DSA verifier experimental [[CH-1209]]",
           "short": "Contracts can verify ML-DSA-65 and SLH-DSA on mainnet since 23 Dec 2026; ordinary accounts still sign with ECDSA",
           "refs": [
@@ -10592,12 +10601,12 @@
           "CH-1211"
         ]
       },
-      "usable_today": "yes"
+      "usable_today": "smart-account"
     }
   ],
   "gaps": [
     {
-      "text": "No post-quantum scheme, component or date published: Litecoin, whose plan of 21 Dec 2026 defers to whatever Bitcoin settles on [[CH-1105]], and Internet Computer (ICP) and ZKsync Era (accounts), which have published nothing at all; Monero and Dogecoin have research only (each row gives its search date) [[CH-0106]] [[CH-0100]] [[CH-0091]] [[CH-0829]]",
+      "text": "No post-quantum scheme, component or date published: Litecoin, whose plan of 21 Dec 2026 defers to whatever Bitcoin settles on [[CH-1105]], and Internet Computer (ICP) and ZKsync Era, which have published nothing for accounts; Monero and Dogecoin have research only (each row gives its search date) [[CH-0106]] [[CH-0100]] [[CH-0091]] [[CH-0829]]",
       "refs": [
         "CH-1105",
         "CH-0106",

@@ -1334,9 +1334,9 @@ def _check_legacy_keys(entry: dict, where: str, site: Site) -> list[Problem]:
     least one reference. "Not stated" cites too: a source that was read and does not answer the question is worth
     showing, and without a citation a reader cannot tell it from a row nobody looked at. `old_keys` above is governed
     the same way since D15 was amended (D276), so the identical phrase now means the identical thing on both lines."""
-    if "legacy_keys" not in entry:
-        return []
     category_id = where.split("/")[-1].split(".json")[0].split("#")[0]
+    if "legacy_keys" not in entry:
+        return _legacy_keys_missing(entry, category_id, where)
     if category_id not in LEGACY_KEYS_CATEGORIES:
         return [error(where, f"legacy_keys on category {category_id!r}: only "
                              f"{', '.join(sorted(LEGACY_KEYS_CATEGORIES))} rows carry one")]
@@ -1353,6 +1353,18 @@ def _check_legacy_keys(entry: dict, where: str, site: Site) -> list[Problem]:
         problems.append(error(where, "legacy_keys text must cite at least one reference"))
     problems += _check_legacy_keys_against_today(entry, cell, where, site)
     return problems
+
+
+def _legacy_keys_missing(entry: dict, category_id: str, where: str) -> list[Problem]:
+    """Every Blockchains row answers Old keys (pq-improvement-report#D40, log D462), so "no answer" never stands in
+    for "No migration yet". The one exception is a row whose Accounts cell is n/a: it has no accounts to migrate."""
+    if category_id not in LEGACY_KEYS_CATEGORIES:
+        return []
+    accounts = (entry.get("layers") or {}).get(ACCOUNTS_VIA_LAYER) or {}
+    if accounts.get("level") == "na":
+        return []
+    return [error(where, "no legacy_keys: every Blockchains row except an n/a one answers Old keys, "
+                         "\"No migration yet\" where nothing is published")]
 
 
 def _check_legacy_keys_against_today(entry: dict, cell: dict, where: str, site: Site) -> list[Problem]:

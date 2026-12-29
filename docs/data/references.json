@@ -7133,6 +7133,16 @@
     "accessed": "2026-12-28",
     "category": "chains"
   },
+  "CH-1450": {
+    "id": "CH-1450",
+    "title": "Internet Computer dashboard API, subnets: of 41 subnets, io67a runs replica version 7a4b215 (the prefer-post-quantum release) and the other 40 run 9d7a33f, as read on 28 Dec 2026",
+    "publisher": "DFINITY (Internet Computer dashboard)",
+    "date": "",
+    "url": "https://ic-api.internetcomputer.org/api/v3/subnets",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
   "CH-1500": {
     "id": "CH-1500",
     "title": "Pi Network blog, the index of posts: the newest is of 23 December 2026, and none uses the word quantum",

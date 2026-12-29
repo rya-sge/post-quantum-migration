@@ -175,10 +175,12 @@ class OldKeysCheckTest(unittest.TestCase):
     def test_the_good_copy_passes(self):
         self.assertEqual(sitedata._check_legacy_keys(copy.deepcopy(self.near), NEAR_WHERE, self.site), [])
 
-    def test_a_row_without_the_field_passes(self):
-        # The field is optional: a chain with no migration has no answer, and that is not a fault.
-        self.assertEqual(
-            sitedata._check_legacy_keys(self.bad(lambda entry: entry.pop("legacy_keys")), NEAR_WHERE, self.site), [])
+    def test_a_row_without_the_field_is_refused(self):
+        # The field was optional until every Blockchains row answered it (pq-improvement-report#D40, log D462):
+        # a chain with no migration now says "No migration yet", and a row with no answer is a fault.
+        self.assertRejected(self.bad(lambda entry: entry.pop("legacy_keys")),
+                            "no legacy_keys: every Blockchains row except an n/a one answers Old keys, "
+                            "\"No migration yet\" where nothing is published")
 
     def test_the_field_outside_chains_is_refused(self):
         self.assertRejected(copy.deepcopy(self.near),

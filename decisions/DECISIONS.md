@@ -102,6 +102,7 @@ Each entry says who decided:
   - [D327 — Zcash accounts move to in production on a community measurement (2026-12-22)](#d327--zcash-accounts-move-to-in-production-on-a-community-measurement-2026-12-22)
   - [D338 — An upstream roadmap is not a chain's own plan, ruled once for every OP Stack row (2026-12-23)](#d338--an-upstream-roadmap-is-not-a-chains-own-plan-ruled-once-for-every-op-stack-row-2026-12-23)
   - [D448 — A chain that adopts its stack's roadmap in its own words takes that roadmap's level (2026-12-28)](#d448--a-chain-that-adopts-its-stacks-roadmap-in-its-own-words-takes-that-roadmaps-level-2026-12-28)
+  - [D460 — A repost or quote by an organisation's main official account corroborates a personal post; the Internet Computer's consensus moves to Planned and its TLS transport to Partly live (2026-12-29)](#d460--a-repost-or-quote-by-an-organisations-main-official-account-corroborates-a-personal-post-the-internet-computers-consensus-moves-to-planned-and-its-tls-transport-to-partly-live-2026-12-29)
   - [D450 — BitGo's keys and transport move to Planned, and Upbit's transport to Live, on their December statements; a move to fresh addresses moves no level (2026-12-28)](#d450--bitgos-keys-and-transport-move-to-planned-and-upbits-transport-to-live-on-their-december-statements-a-move-to-fresh-addresses-moves-no-level-2026-12-28)
   - [D335 — Five consensus cells settled: three move, and two are rewritten without moving (2026-12-23)](#d335--five-consensus-cells-settled-three-move-and-two-are-rewritten-without-moving-2026-12-23)
   - [D333 — A plan that excludes the layer is "not covered", not "no plan" (2026-12-23)](#d333--a-plan-that-excludes-the-layer-is-not-covered-not-no-plan-2026-12-23)
@@ -125,7 +126,9 @@ Each entry says who decided:
   - [D441 — Ethereum's Accounts cell moves to Testing (devnet), on hegota-devnet-0 (2026-12-27)](#d441--ethereums-accounts-cell-moves-to-testing-devnet-on-hegota-devnet-0-2026-12-27)
   - [D446 — Kaspa's Accounts cell moves to Testing (testnet), on Testnet 14 (2026-12-28)](#d446--kaspas-accounts-cell-moves-to-testing-testnet-on-testnet-14-2026-12-28)
   - [D451 — Contract-only support is a tag on the Accounts badge, and "Usable today" is derived from it (2026-12-28)](#d451--contract-only-support-is-a-tag-on-the-accounts-badge-and-usable-today-is-derived-from-it-2026-12-28)
+  - [D461 — The via tag is applied to eight Blockchains rows (2026-12-29)](#d461--the-via-tag-is-applied-to-eight-blockchains-rows-2026-12-29)
   - [D452 — Old keys gains an eleventh label, "No migration yet" (2026-12-28)](#d452--old-keys-gains-an-eleventh-label-no-migration-yet-2026-12-28)
+  - [D462 — Every Blockchains row except the n/a row must carry an Old keys answer (2026-12-29)](#d462--every-blockchains-row-except-the-na-row-must-carry-an-old-keys-answer-2026-12-29)
 - [Sources and citations](#sources-and-citations)
   - [D294 — A family is not a parameter set, and a certificate is not a product (2026-12-22)](#d294--a-family-is-not-a-parameter-set-and-a-certificate-is-not-a-product-2026-12-22)
   - [D295 — A "used by" link names a row that exists (2026-12-22)](#d295--a-used-by-link-names-a-row-that-exists-2026-12-22)
@@ -1800,6 +1803,28 @@ row by row.
 
 **Decided by:** the maintainer, on 28 December 2026, choosing the recommended option.
 
+### D460 — A repost or quote by an organisation's main official account corroborates a personal post; the Internet Computer's consensus moves to Planned and its TLS transport to Partly live (2026-12-29)
+
+**Decision:** a repost or a quote of a personal account's post by the organisation's **main official account** corroborates it, in the maintainer's words: "Planned if reposted by the main official account." This supersedes, for that one account, the clause of [D330](#d330--a-company-channel-is-the-organisation-speaking-a-personal-account-needs-corroboration-2026-12-23) that a repost, a quote or a like does not corroborate whoever owns the account.
+
+- Every other account still does not corroborate: an ecosystem, secondary or regional account, an employee's account, or a handle the project merely points to. D330's "designation is not control" stands.
+- A like corroborates nothing, from any account.
+
+**Applied to the Internet Computer** (Blockchains):
+
+- **Consensus moves from `none` to `planned`.** DFINITY's founder wrote on 18 December 2026 that the governance and subnet keys will be replaced by a double signature, a post-quantum threshold scheme combined with the classical one (CH-1088). DFINITY's main account, @dfinity, quote-posted it the same day as the explanation of its plans (CH-1250). The cell says the plan is the founder's, carried by DFINITY's own account, and that no scheme, date or NNS proposal is published.
+- **TLS transport moves from `live` to `partly-live`.** NNS proposal 145687 elected a release that turns on rustls' prefer-post-quantum feature, and proposal 145697 deployed it to one subnet, io67a, both executed on 14 December 2026 (CH-1252, CH-1253). The dashboard's subnet list, read on 28 December, shows the other 40 of 41 subnets on another release (CH-1450).
+- `live` rested on a merged change that makes the hybrid group the default for every node, and no elected release carries it (CH-1081). So the changelog records the transport move as a fix; the consensus move follows the rule change.
+- Accounts stay `none`.
+
+**Why:** not recorded beyond the maintainer's words above.
+
+**What else this reaches:** the rows judged under D330 were re-checked on 29 December 2026 for a repost or quote by the main official account (Aptos, Arweave). None was found in what could be read, which was each post's own page and the account's latest posts, since X's own search was not available. So no other level moves; a move found later is proposed to the maintainer, never applied by a seat.
+
+**Alternatives considered:** an exception for this row alone, with D330 unchanged; keeping consensus at `none`; keeping transport `live` on the grounds that a canary subnet on mainnet is a release in use.
+
+**Decided by:** the maintainer, on 2026-12-28 (both levels, plan #79 D43) and 2026-12-29 (the rule), in interview.
+
 ### D450 — BitGo's keys and transport move to Planned, and Upbit's transport to Live, on their December statements; a move to fresh addresses moves no level (2026-12-28)
 
 **Decision:** BitGo's Keys move from `research` to `planned` and its TLS transport from `none` to `planned`, on its press release of 21 December 2026 (CU-0177). Its chain support stays `research`. Upbit's TLS transport moves from `none` to `live`, on its notice and report of 16 December 2026 (EX-0041, EX-0043). MEXC's Keys stay `none` (EX-0042), and Binance's transport stays `planned` (EX-0040). Decided by the maintainer.
@@ -2541,6 +2566,25 @@ The answer and the tag are words the "Filter rows" box matches; there is no filt
 
 **Decided by:** the maintainer, in the improvement plan's interview (plan #79 D5, D6, D25, D26), with the wording of the rule chosen there; the placement, the n/a answer, the Testing boundary and the search words are assistant defaults the maintainer accepted (plan #79 D18, D29, D30, D39, D41). No row carries the tag yet: it is applied row by row at each row's sources.
 
+### D461 — The `via` tag is applied to eight Blockchains rows (2026-12-29)
+
+**Decision:** of the 32 Blockchains rows whose Accounts level is Testing or above, eight carry `via`, each decided at the row's own sources under [D451](#d451--contract-only-support-is-a-tag-on-the-accounts-badge-and-usable-today-is-derived-from-it-2026-12-28):
+
+- `contracts`: Arc, Stellar, X Layer, Avalanche, BNB Chain, Polygon PoS and SKALE. Each is a chain whose ordinary accounts are not contracts, where post-quantum verification is reachable only through a contract or smart account calling a precompile or verifier.
+- `backup`: TON, where a wallet records hashes of post-quantum reserve keys that cannot sign a spend.
+
+**The other 24 carry no tag:**
+
+- their own accounts sign post-quantum: NEAR, Bittensor, Algorand, QRL, Sui, Aptos, XRP Ledger, Cosmos, TRON, Tezos, Canton, Zcash, Hyperliquid, Quantus, Abelian, Mochimo, Cellframe and ArcBlock;
+- Ethereum: the devnet's frame transactions reach a verifier the protocol provides;
+- Starknet: its ordinary accounts are already contracts;
+- Kaspa, Pearl and Nervos: their ordinary outputs are already scripts;
+- QANplatform: a second key in the client cross-signs; no contract is involved.
+
+**Why Polygon PoS and SKALE:** the plan forecast five `contracts` rows. Applying D451's test to every row at Testing and above, as the plan asked, found two more with the same design as BNB Chain. The expected list was a forecast, not a closed list.
+
+**Decided by:** the maintainer, for Polygon PoS and SKALE on 2026-12-29; the other rows are assistant defaults applying D451's test, as the improvement plan asked (plan #79 D26, D40).
+
 ### D452 — Old keys gains an eleventh label, "No migration yet" (2026-12-28)
 
 **Decision:** `legacy_keys` gains an eleventh unranked label, "No migration yet", for a row whose project has published no plan or path. A Planned row whose published plan is silent on old keys takes "Not stated", as [D280](#d280--old-keys-are-labelled-with-ten-unranked-answers-not-a-graded-level-2026-12-21) defines it; one whose plan speaks takes the label its sources support. The n/a row (Zama) keeps no Old keys line.
@@ -2550,6 +2594,14 @@ The answer and the tag are words the "Filter rows" box matches; there is no filt
 **Alternatives considered:** Old keys on Planned rows only; dropping the step.
 
 **Decided by:** the maintainer, in the improvement plan's interview (plan #79 D12, D27), with the boundary between "Not stated" and "No migration yet" chosen there. This entry supersedes D280's scope ("each row with a published migration"); D280's ten labels and their boundaries stand. The label is added here; the rows are filled at their sources in a later change.
+
+### D462 — Every Blockchains row except the n/a row must carry an Old keys answer (2026-12-29)
+
+**Decision:** `build.py --check` refuses a Blockchains row without `legacy_keys`, except a row whose Accounts cell is `n/a`. All 101 such rows carry one; Zama, the n/a row, keeps none, as [D452](#d452--old-keys-gains-an-eleventh-label-no-migration-yet-2026-12-28) says.
+
+**Why:** the Old keys answers were filled row by row; the check keeps a new row from arriving without one, so "no answer" never stands in for "No migration yet".
+
+**Decided by:** an assistant default the maintainer accepted in the improvement plan (plan #79 D40).
 
 ## Sources and citations
 
@@ -3491,6 +3543,8 @@ That question is whether the organisation is speaking. A reader cannot tell from
 the founder speaks for the company, and a repost of that post does not resolve it — not from an ecosystem
 account, not from a company account, not from any account. What resolves it is the organisation saying the
 thing itself.
+
+**Status:** superseded for the organisation's main official account only by [D460](#d460--a-repost-or-quote-by-an-organisations-main-official-account-corroborates-a-personal-post-the-internet-computers-consensus-moves-to-planned-and-its-tls-transport-to-partly-live-2026-12-29) (2026-12-29): a repost or quote there corroborates. For every other account this clause stands.
 
 **Designation is not control.** The gap was found while re-searching Arweave on 23 December 2026 (D365):
 @ArweaveTeam, the handle in Arweave's own repository README, is dormant and its biography points readers to

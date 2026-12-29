@@ -28,6 +28,8 @@ def minimal_data_files() -> dict[str, object]:
         "schemes": ["ml-dsa"], "today": ["ecdsa-secp256k1"], "params": "ML-DSA-65",
         "milestone": {"text": "Mainnet fork", "date": "2027-03", "refs": ["CH-0002"]},
         "details": [{"text": "A detail", "refs": ["CH-0001"]}],
+        # Every Blockchains row but an n/a one answers Old keys (pq-improvement-report#D40, log D462).
+        "legacy_keys": {"label": "Not stated", "text": "The plan does not say [[CH-0001]]", "refs": ["CH-0001"]},
         "as_of": "2026-12-08",
     }
     entry_beta = {
@@ -37,6 +39,7 @@ def minimal_data_files() -> dict[str, object]:
             "consensus": {"level": "none", "text": "no published plan found (searched 2026-12-09)", "short": "None found (searched 2026-12-09)", "refs": []},
         },
         "schemes": [], "as_of": "2026-12-09",
+        "legacy_keys": {"label": "Not stated", "text": "The draft does not say [[CH-0002]]", "refs": ["CH-0002"]},
     }
     entry_gamma = {
         "id": "gamma", "name": "Gamma",
@@ -45,6 +48,7 @@ def minimal_data_files() -> dict[str, object]:
             "consensus": {"level": "na", "text": "no consensus of its own", "short": "no consensus of its own", "refs": []},
         },
         "schemes": [], "as_of": "2026-12-09",
+        "legacy_keys": {"label": "No migration yet", "text": "Nothing published [[CH-0002]]", "refs": ["CH-0002"]},
     }
     reference = {"publisher": "Example", "date": "2026-12-01", "kind": "official", "accessed": "2026-12-09"}
     return {
