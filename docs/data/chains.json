@@ -3133,7 +3133,17 @@
           ]
         }
       ],
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Valid until removed",
+        "text": "Monad's Flexible Account Authentication, a design still under review, has an owner “add a post-quantum key alongside the existing key” and then retire the existing key, after which the network would reject transactions signed with it; until then both keys sign for the same address [[CH-0177]] [[CH-0060]]. Circle's PQ Registry lists Monad among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-0177",
+          "CH-0060",
+          "CH-1254",
+          "CH-1255"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -4052,7 +4062,17 @@
           ]
         }
       ],
-      "as_of": "2026-12-16",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "OP Labs' roadmap of 16 Dec 2026 has OP Stack chains adopt Ethereum's post-quantum accounts as they ship and targets 2029 for finishing wallet migration, with migration paths still to be published; it does not say what becomes of an account's {{ecdsa|ECDSA}} key, and it replaces the January timeline that deprecated ECDSA accounts by 2036 [[CH-0903]] [[CH-0085]] (searched 2026-12-28). Circle's PQ Registry lists OP Mainnet among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-0903",
+          "CH-0085",
+          "CH-1254",
+          "CH-1255"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6137,7 +6157,17 @@
           "id": "linea"
         }
       ],
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Linea's roadmap of 17 Dec 2026 moves accounts “in step with Ethereum”, and Consensys says Lineth inherits Ethereum's post-quantum accounts through Besu; neither says what an account's {{ecdsa|ECDSA}} key can still do, and the rule that the next key is registered before the current one is retired covers sequencer, operator and governance keys only [[CH-1049]] [[CH-1050]] (searched 2026-12-28). Circle's PQ Registry lists Linea among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-1049",
+          "CH-1050",
+          "CH-1254",
+          "CH-1255"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6290,7 +6320,15 @@
           "id": "lightning"
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Blockstream's plan extends post-quantum signing to Lightning channels through a “channel commitment upgrade path” with a backward-compatible deployment, and needs BOLT-spec coordination and a post-quantum output type on Bitcoin first [[BL-0006]] [[CH-0073]]. Neither it nor any BOLT proposal says what becomes of a channel's secp256k1 keys (searched 2026-12-28)",
+        "refs": [
+          "BL-0006",
+          "CH-0073"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6374,7 +6412,17 @@
           "id": "liquid"
         }
       ],
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "The post-quantum path on Liquid is opt-in per output: coins are sent to a Simplicity contract that checks a SHRINCS signature, while outputs locked to secp256k1 keys keep working beside them [[BL-0007]] [[BL-0006]]. The contract sits in a taproot script leaf, so the new output keeps a taproot key path that a quantum computer could still spend [[BL-0023]] [[CH-0073]]",
+        "refs": [
+          "BL-0007",
+          "BL-0006",
+          "BL-0023",
+          "CH-0073"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
