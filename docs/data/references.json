@@ -7253,6 +7253,26 @@
     "accessed": "2026-12-28",
     "category": "chains"
   },
+  "CH-1511": {
+    "id": "CH-1511",
+    "title": "Consensus Layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings. From epoch 501248, 7 January 2027 at 06:27:35 UTC, EIP-8560 pauses automatic attester slashings on mainnet; \"Attester slashing will be reactivated after validator signatures are upgraded to post-quantum signatures, expected in Q1 2027.\" Its release table, last updated 29 December 2026, recommends Lighthouse v9.0.0, Lodestar v2.1.1, Teku 26.12.1, Nimbus v26.12.1 and Prysm v7.5.0, with Grandine, Ethlambda and Silver pending",
+    "publisher": "Ethereum Foundation",
+    "date": "2026-12-29",
+    "url": "https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727",
+    "kind": "official",
+    "accessed": "2026-12-29",
+    "category": "chains"
+  },
+  "CH-1512": {
+    "id": "CH-1512",
+    "title": "Ethereum's core developers agreed on a Consensus Layer upgrade for January 7, 2027 that temporarily pauses automatic attester slashings (on X)",
+    "publisher": "Ethereum Foundation (@ethereumfndn)",
+    "date": "2026-12-29",
+    "url": "https://x.com/ethereumfndn/status/2137901173965246779",
+    "kind": "x",
+    "accessed": "2026-12-29",
+    "category": "chains"
+  },
   "BL-0001": {
     "id": "BL-0001",
     "title": "BOLT #3: funding transaction output, a 2-of-2 multisig (commit 1914628)",

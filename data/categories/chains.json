@@ -2667,13 +2667,15 @@
       "path_by": "as compiled from the Ethereum Foundation's plan, draft EIPs and the consensus specifications",
       "path": [
         {
-          "text": "From epoch 501,248, which the mainnet configuration's own comment dates 7 January 2027, 06:27:35 UTC, nodes reject any block carrying an attester slashing until Izar ([[std:eip-8560]], Last Call); proposer slashings continue. It shields today's {{bls}} keys rather than adding a post-quantum signature, so it is on this path as a dated step and not as progress [[CH-1226]] [[CH-1203]].",
+          "text": "From epoch 501,248, which the mainnet configuration's own comment dates 7 January 2027, 06:27:35 UTC, nodes reject any block carrying an attester slashing until Izar ([[std:eip-8560]], Last Call); proposer slashings continue [[CH-1226]] [[CH-1203]]. It shields today's {{bls}} keys rather than adding a post-quantum signature, so it is on this path as a dated step and not as progress. The Foundation announced the same epoch and time on 29 Dec and asked node and validator operators to update their consensus clients before it [[CH-1511]] (on X [[CH-1512]]).",
           "layer": "consensus",
           "level": "not-covered",
           "date": "2027-01",
           "refs": [
             "CH-1226",
-            "CH-1203"
+            "CH-1203",
+            "CH-1511",
+            "CH-1512"
           ]
         },
         {
@@ -2710,7 +2712,7 @@
           ]
         },
         {
-          "text": "Izar: validators switch from BLS to leanXMSS, and on 22 Dec All Core Devs Consensus #194 made PQ Orbit ([[std:eip-8558]], not aggregated, a capped attester set) the lead change, over PQ Gasper ([[std:eip-8530]], aggregated with leanVM); the plan places Izar in Q1/Q2 2027, and PQ Orbit's parameters and the activation date are open [[CH-1231]] [[CH-0138]] [[CH-0161]] [[CH-1112]]. The same call agreed to stage it in two upgrades: a small fork about 1,000 epochs before Izar stops processing key registrations [[CH-1229]] [[CH-1231]]",
+          "text": "Izar: validators switch from BLS to leanXMSS, and on 22 Dec All Core Devs Consensus #194 made PQ Orbit ([[std:eip-8558]], not aggregated, a capped attester set) the lead change, over PQ Gasper ([[std:eip-8530]], aggregated with leanVM); the plan places Izar in Q1/Q2 2027, and PQ Orbit's parameters and the activation date are open [[CH-1231]] [[CH-0138]] [[CH-0161]] [[CH-1112]]. The same call agreed to stage it in two upgrades: a small fork about 1,000 epochs before Izar stops processing key registrations [[CH-1229]] [[CH-1231]]. The Foundation's announcement of 29 Dec says attester slashing returns once validator signatures are upgraded to post-quantum ones, \"expected in Q1 2027\"; that is an expectation and not a date, since the mainnet configuration still leaves Izar unscheduled [[CH-1511]] [[CH-1203]]",
           "layer": "consensus",
           "level": "planned",
           "date": "2027",
@@ -2719,7 +2721,9 @@
             "CH-0138",
             "CH-0161",
             "CH-1112",
-            "CH-1229"
+            "CH-1229",
+            "CH-1511",
+            "CH-1203"
           ]
         },
         {
@@ -2949,12 +2953,13 @@
           ]
         },
         {
-          "text": "[[std:eip-8560]] gives its reason: if {{bls}} weakens, one key recovered for the aggregate public key of an attestation could slash every validator it lists, up to 131,072 [[CH-1226]]. All Core Devs Consensus #194 scheduled it; Lighthouse v9.0.0, Lodestar v2.1.0 and Teku 26.12.1 implement it, and their release notes tell operators to upgrade before the activation epoch [[CH-1228]] [[CH-1227]] [[CH-1112]]",
+          "text": "[[std:eip-8560]] gives its reason: if {{bls}} weakens, one key recovered for the aggregate public key of an attestation could slash every validator it lists, up to 131,072 [[CH-1226]]. All Core Devs Consensus #194 scheduled it, and the release notes of Lighthouse v9.0.0, Lodestar v2.1.0 and Teku 26.12.1 call each release mandatory before the activation epoch [[CH-1112]] [[CH-1228]] [[CH-1227]]. The Foundation's release table of 29 Dec recommends Lighthouse v9.0.0, Lodestar v2.1.1, Teku 26.12.1, Nimbus v26.12.1 and Prysm v7.5.0, with Grandine, Ethlambda and Silver still pending [[CH-1511]]",
           "refs": [
             "CH-1226",
             "CH-1228",
             "CH-1227",
-            "CH-1112"
+            "CH-1112",
+            "CH-1511"
           ]
         }
       ],
