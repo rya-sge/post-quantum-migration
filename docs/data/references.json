@@ -7164,6 +7164,46 @@
     "accessed": "2026-12-28",
     "category": "chains"
   },
+  "CH-1507": {
+    "id": "CH-1507",
+    "title": "Uniswap/docs repository at its head 87ffacf (22 Dec 2026): no Unichain page carries post-quantum text",
+    "publisher": "Uniswap Labs (GitHub)",
+    "date": "2026-12-22",
+    "url": "https://github.com/Uniswap/docs/tree/87ffacf3b01ae5e6031afff049d4678b5785c451",
+    "kind": "code",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1508": {
+    "id": "CH-1508",
+    "title": "vechain/thor repository at its head 94747cd (24 Dec 2026): no post-quantum code",
+    "publisher": "VeChain (GitHub)",
+    "date": "2026-12-24",
+    "url": "https://github.com/vechain/thor/tree/94747cd1f59f51313b4810f726573e68dff36fce",
+    "kind": "code",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1509": {
+    "id": "CH-1509",
+    "title": "vechain/VIPs repository at its head b1a7f71 (7 Aug 2026): no proposal mentions quantum",
+    "publisher": "VeChain (GitHub)",
+    "date": "2026-08-07",
+    "url": "https://github.com/vechain/VIPs/tree/b1a7f7128c3010bb22ecb6ec9835a9329d3c1969",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1510": {
+    "id": "CH-1510",
+    "title": "ZKsync blog, the index of posts: the newest is “Post-Quantum Proofs Are Live on Mainnet” of 23 December 2026, and every post on post-quantum work concerns proofs",
+    "publisher": "ZKsync",
+    "date": "",
+    "url": "https://www.zksync.io/blog",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
   "BL-0001": {
     "id": "BL-0001",
     "title": "BOLT #3: funding transaction output, a 2-of-2 multisig (commit 1914628)",

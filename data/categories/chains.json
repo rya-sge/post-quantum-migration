@@ -4773,7 +4773,17 @@
           ]
         }
       ],
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path for accounts: Matter Labs' post-quantum work is the second, hash-based proof on every batch, and its announcement says transaction signatures are untouched and follow Ethereum's roadmap [[CH-1154]]. The ZKsync blog, whose newest post is that announcement of 23 Dec 2026, says nothing about accounts (searched 2026-12-28) [[CH-1510]]. Circle's PQ Registry, launched on 18 Dec 2026 on 27 EVM chains that include ZKsync Era, lets a holder record a post-quantum key against an existing address, but it verifies no signature and protects no funds, so it is not a migration path [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-1154",
+          "CH-1510",
+          "CH-1254",
+          "CH-1255"
+        ]
+      }
     },
     {
       "id": "hyperliquid",
@@ -7639,7 +7649,17 @@
           "id": "optimism"
         }
       ],
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path for accounts: the World Chain repository at its 17 Dec 2026 head mentions post-quantum only for release signing, and nothing in it adopts OP Labs' roadmap (searched 2026-12-28) [[CH-0605]] [[CH-1090]]. Circle's PQ Registry, launched on 18 Dec 2026 on 27 EVM chains that include World Chain, lets a holder record a post-quantum key against an existing address, but it verifies no signature and protects no funds, so it is not a migration path [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-0605",
+          "CH-1090",
+          "CH-1254",
+          "CH-1255"
+        ]
+      }
     },
     {
       "id": "scroll",
@@ -7785,7 +7805,17 @@
           "id": "op-stack"
         }
       ],
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path: the Uniswap documentation repository at its 22 Dec 2026 head has no post-quantum text, and nothing in it adopts OP Labs' roadmap (searched 2026-12-28) [[CH-1507]] [[CH-0903]]. Circle's PQ Registry, launched on 18 Dec 2026 on 27 EVM chains that include Unichain, lets a holder record a post-quantum key against an existing address, but it verifies no signature and protects no funds, so it is not a migration path [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-1507",
+          "CH-0903",
+          "CH-1254",
+          "CH-1255"
+        ]
+      }
     },
     {
       "id": "plasma",
@@ -8141,7 +8171,18 @@
           ]
         }
       ],
-      "as_of": "2026-12-16"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No account can migrate: XDC's claim of {{ml-dsa|ML-DSA-44}} wallets on devnets is unconfirmed at source [[CH-1077]], and XinFin's only post-quantum branches, poc_falcon and feat/pq-xmss-phase1, are scoped to consensus (branches listed 2026-12-28) [[CH-0622]] [[CH-1078]]. Circle's PQ Registry, launched on 18 Dec 2026 on 27 EVM chains that include XDC, lets a holder record a post-quantum key against an existing address, but it verifies no signature and protects no funds, so it is not a migration path [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-1077",
+          "CH-0622",
+          "CH-1078",
+          "CH-1254",
+          "CH-1255"
+        ]
+      }
     },
     {
       "id": "mantra",
@@ -8269,7 +8310,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path: the VeChainThor repository at its 24 Dec 2026 head and the VIPs repository carry no post-quantum code or proposal, so senders keep their secp256k1 keys alone (searched 2026-12-28) [[CH-1508]] [[CH-1509]]",
+        "refs": [
+          "CH-1508",
+          "CH-1509"
+        ]
+      }
     },
     {
       "id": "dash",
@@ -9091,7 +9140,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Retirement announced",
+        "text": "No API key can move yet: Lighter says it will pick a post-quantum scheme, roll out post-quantum signing for API keys and “phase out ECDSA API keys once traders have had time to move to post-quantum keys”, with no date (read 2026-12-28) [[CH-0942]]. The account itself stays tied to the owner's Ethereum wallet, whose signature registers each API key [[CH-0943]]",
+        "refs": [
+          "CH-0942",
+          "CH-0943"
+        ]
+      }
     },
     {
       "id": "pharos",
@@ -9678,7 +9735,14 @@
           "id": "thorchain"
         }
       ],
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "Open merge request 5449, still unmerged on 28 Dec 2026, adds a migration message that moves an account's RUNE, bonds, LP positions and THORNames “to ML-DSA-65 addresses”, a different address from the secp256k1 one [[CH-1132]]. Both switches that would enable it default to off, and it describes no step that retires the classical account [[CH-1132]]",
+        "refs": [
+          "CH-1132"
+        ]
+      }
     },
     {
       "id": "conflux",
