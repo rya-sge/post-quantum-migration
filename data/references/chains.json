@@ -6410,6 +6410,14 @@
     "accessed": "2026-12-28"
   },
   {
+    "id": "CH-1303",
+    "title": "Update an account: AccountUpdateTransaction changes an existing account's keys, and “If you are updating the keys on the account, the OLD KEY and NEW KEY must sign”. The page is undated",
+    "publisher": "Hedera documentation, undated",
+    "url": "https://docs.hedera.com/hedera/sdks-and-apis/sdks/accounts-and-hbar/update-an-account",
+    "kind": "official",
+    "accessed": "2026-12-28"
+  },
+  {
     "id": "CH-1500",
     "title": "Pi Network blog, the index of posts: the newest is of 23 December 2026, and none uses the word quantum",
     "publisher": "Pi Network",

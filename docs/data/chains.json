@@ -3216,7 +3216,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Replaced",
+        "text": "Hedera plans an opt-in {{ml-dsa|ML-DSA-87}} account key type on testnet by the end of Q1 2027, asks wallets to plan for key rotation, and offers hybrid threshold keys as an option, saying “The old key types all continue working” [[CH-0123]]. An account update stores the new key in place of the old one and must be signed by both, so an account rotated to an ML-DSA key alone leaves its classical key no authority, and a later update signed by both can rotate back [[CH-1303]]",
+        "refs": [
+          "CH-0123",
+          "CH-1303"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -5168,8 +5176,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-28",
       "params": "Falcon-512 (round-3 Falcon, not FN-DSA), Dilithium2, Raccoon-G-44 (draft proposal: commitments only, not checked by consensus); Falcon-512, SLH-DSA-SHA2-128s and ML-DSA-44 in the proposed OP_CHECKSIGPQVERIFY opcode",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No migration is scheduled: secp256k1 authorises every spend, and the draft commitment proposal only records a post-quantum signature in an OP_RETURN output [[CH-0829]]. The OP_CHECKSIGPQVERIFY reference implementation, posted for discussion on 3 Dec 2026, proposes no mainnet activation height and leaves “the rescue rule for already-exposed outputs” to a separate follow-up [[CH-0992]] (searched 2026-12-28)",
+        "refs": [
+          "CH-0829",
+          "CH-0992"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6845,7 +6861,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Revoked",
+        "text": "ECIP-1133, a draft with no activation scheduled, keeps every secp256k1 account's address and key and makes moving opt-in: an address that takes account code through [[std:eip-7702]] can disable its {{ecdsa|ECDSA}} key with [[std:eip-7851]], after which that key can no longer send transactions or sign delegations [[CH-1108]]. The ECIP warns that “An address that disables its ECDSA key cannot restore it”, that contracts checking ecrecover still accept the key until [[std:eip-8151]] or a similar change, and that “A protocol-wide disablement of ECDSA is not proposed” (read 2026-12-28) [[CH-1108]]",
+        "refs": [
+          "CH-1108"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6929,7 +6952,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Sunset by rule",
+        "text": "Filecoin's plan of 11 Dec 2026 introduces new accounts that pair classical and post-quantum signatures in early 2027, and for the end of 2027 plans “to retire legacy signature schemes and key types once a safe migration path is in place” [[CH-1070]]. A zero-knowledge proof of the seed is under evaluation so that legacy accounts can migrate “even after legacy signatures are disabled”; the new address type is a draft FIP that still calls itself “Still a stub” [[CH-1070]] [[CH-1071]]",
+        "refs": [
+          "CH-1070",
+          "CH-1071"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9113,7 +9144,14 @@
           "id": "ethereum"
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No migration is published: Gnosis Chain's network-upgrade specifications follow Ethereum's EIPs and list no post-quantum signatures, and no issue in its specs repository mentions quantum [[CH-0940]]. Every account keeps its secp256k1 {{ecdsa|ECDSA}} key (searched 2026-12-28)",
+        "refs": [
+          "CH-0940"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9197,7 +9235,14 @@
           "id": "optimism"
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Frax says it will adopt [[std:eip-8141]] and its companion EIPs on Fraxtal “as soon as they're ready”, and that wallets will guide users through the switch [[CH-1075]]. Its article does not say what an account's {{ecdsa|ECDSA}} key can do afterwards, and nothing later on Fraxtal's accounts was found (searched 2026-12-28)",
+        "refs": [
+          "CH-1075"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
