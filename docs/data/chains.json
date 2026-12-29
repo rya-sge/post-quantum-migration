@@ -5231,6 +5231,15 @@
         }
       ],
       "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "DFINITY has published no plan for account keys: its founder wrote on 18 Dec 2026, in a post DFINITY's account shared, that Internet Identity is “the next thing we'll get to”, with no design or date [[CH-1088]] [[CH-1250]]. The community thread of 3 Dec asking for a roadmap still has no DFINITY reply, so every account's classical key is all it has [[CH-0106]] (searched 2026-12-28)",
+        "refs": [
+          "CH-1088",
+          "CH-1250",
+          "CH-0106"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
