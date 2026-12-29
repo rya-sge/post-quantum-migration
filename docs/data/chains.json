@@ -3365,7 +3365,14 @@
           "refs": []
         }
       ],
-      "as_of": "2026-12-10",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "CHIP-2026-06, a draft at version 0.3, adds a hybrid secp256k1 + {{slh-dsa|SLH-DSA}} key that a new output must commit to, and says “Existing classical coins retain their original spending conditions until their owners move them” [[CH-1300]]. It “defines no emergency recovery, revocation or retirement rules”, leaving any to a review of their own (read 2026-12-28) [[CH-1300]]",
+        "refs": [
+          "CH-1300"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -3909,7 +3916,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "The draft Post-Quantum Credential Migration CIP makes moving payment and stake credentials voluntary: the holder moves funds to a new address under a post-quantum credential, and “No stage of this CIP prevents a legacy key from spending, withdrawing or delegating” [[CH-1301]]. Retiring {{eddsa|Ed25519}} for payments, with deadlines and the recovery of value that did not move, is left to a separate open draft, Legacy Signature Retirement [[CH-1302]]; for governance roles the same CIP lets governance retire Ed25519 by a parameter update [[CH-1301]]",
+        "refs": [
+          "CH-1301",
+          "CH-1302"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -6021,7 +6036,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Retirement announced",
+        "text": "No account can migrate yet: {{ml-dsa|ML-DSA}} for user accounts waits for a governance proposal [[CH-0250]]. Celestia Labs plans to “phase out existing ECDSA addresses” from v14 in Q3 2027, stopping new {{ecdsa|ECDSA}} accounts and adding “the ability to freeze existing ECDSA accounts”, but defers a forced migration “until we get guidance that it is necessary”; a recovery path by a proof of the seed phrase is planned for Q4 2027 [[CH-0250]]",
+        "refs": [
+          "CH-0250"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -7318,8 +7340,17 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "params": "ML-DSA-65 (validator keys, after governance)",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Cronos calls accounts “a separate track” that follows Ethereum: it will adopt [[std:eip-8141]] frame transactions as they are finalised, and says existing accounts and wallets “keep working as they are” [[CH-1101]]. What an account's {{ecdsa|ECDSA}} key can do once the account adopts a post-quantum scheme is not said (searched 2026-12-28). Circle's PQ Registry lists Cronos among its supported chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-1101",
+          "CH-1254",
+          "CH-1255"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -8508,7 +8539,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "Dash Core 25.1 adds post-quantum address types, and Dash says “moving to the new addresses is voluntary. Coins at today’s addresses keep working exactly as they do now” [[CH-0982]]. A rule that would stop the network accepting the old scheme for spending ships in 25.1 inactive, and takes effect only if the network signals for it once a break is demonstrated [[CH-0982]]",
+        "refs": [
+          "CH-0982"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9371,7 +9409,17 @@
           "id": "optimism"
         }
       ],
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No migration is published: Celo says it “will be PQAI ready by the end of H1 2027”, naming no scheme and no mechanism, and its forum's Quantum Readiness thread holds no Celo design for accounts [[CH-0946]] [[CH-0947]]. Accounts keep their secp256k1 {{ecdsa|ECDSA}} key, and Celo's documentation does not mention post-quantum signatures (searched 2026-12-28). Circle's PQ Registry lists Celo among its supported chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-0946",
+          "CH-0947",
+          "CH-1254",
+          "CH-1255"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -9910,7 +9958,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Separate account",
+        "text": "Conflux's roadmap of 9 Dec 2026 starts with post-quantum {{smart-account|smart accounts}} on eSpace, new [[std:erc-4337]] accounts that wallets will create, for mainnet users once testing and audits finish around mid-2027 [[CH-1133]]. A native account system that lets users rotate keys and change scheme is expected within 2028, and testing is to show whether users can do so “while keeping their existing account addresses”; the roadmap does not say whether the old key keeps any authority after a rotation [[CH-1133]]",
+        "refs": [
+          "CH-1133"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {
@@ -10030,7 +10085,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No migration is published: Decred's one post-quantum change protects the privacy of mixing and signs nothing [[CH-1139]], and its consensus still accepts only three classical signature types [[CH-1141]]. Every holder's classical key is all it has; Decred's news page and the dcrd repository's issues name no plan (searched 2026-12-28)",
+        "refs": [
+          "CH-1139",
+          "CH-1141"
+        ]
+      },
       "usable_today": "not-yet"
     },
     {

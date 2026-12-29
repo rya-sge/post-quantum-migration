@@ -7094,6 +7094,36 @@
     "accessed": "2026-12-28",
     "category": "chains"
   },
+  "CH-1300": {
+    "id": "CH-1300",
+    "title": "CHIP-2026-06_GS: Post-Quantum and Generic Signatures, version 0.3 (draft), at commit 25ee4f5: a hybrid secp256k1 + SLH-DSA-SHA2-128s key, proposed for mainnet on 15 May 2028; “Existing classical coins retain their original spending conditions until their owners move them”, and the proposal “defines no emergency recovery, revocation or retirement rules”",
+    "publisher": "CHIP owners (mainnet_pat, bitcoincashautist), GitLab",
+    "date": "2026-12-19",
+    "url": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/blob/25ee4f5bfefdc15ff98e374f7922cd00ad1497ca/README.md",
+    "kind": "official",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1301": {
+    "id": "CH-1301",
+    "title": "CIP-????: Post-Quantum Credential Migration, at commit d80dde2 of pull request #1346 (open): “Migration of payment and stake credentials is voluntary under this CIP”, the holder moves funds to a new address, and “No stage of this CIP prevents a legacy key from spending, withdrawing or delegating”",
+    "publisher": "cardano-foundation/CIPs (GitHub)",
+    "date": "2026-12-17",
+    "url": "https://github.com/cardano-foundation/CIPs/blob/d80dde2fd97867d62928e583d6894aec97b40830/CIP-post-quantum-migration/README.md",
+    "kind": "code",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
+  "CH-1302": {
+    "id": "CH-1302",
+    "title": "CIP-????: Legacy Signature Retirement (pull request #1347, open), the companion draft that takes on forced migration of payment and stake credentials, blocking legacy addresses from receiving funds, and the recovery of value left under legacy keys",
+    "publisher": "cardano-foundation/CIPs (GitHub)",
+    "date": "2026-12-07",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1347",
+    "kind": "code",
+    "accessed": "2026-12-28",
+    "category": "chains"
+  },
   "CH-1500": {
     "id": "CH-1500",
     "title": "Pi Network blog, the index of posts: the newest is of 23 December 2026, and none uses the word quantum",
