@@ -68,13 +68,13 @@ A hash that is not the commit that cut its release says so in a clause after it,
 
 v0.1.0 and v0.4.0 each carry one. v0.1.0 names the last commit of 22 December, the state that release records, because the changelog was written that same evening and no commit cut the version. v0.4.0 names the last commit of 25 December, the day its work was built and published, because it was written up as a release afterwards.
 
-A release cut before the branch is re-signed first names the last commit before its cut, with such a clause, because re-signing gives the cutting commit a new hash. Once the branch is re-signed, a follow-up names the cut commit and drops the clause, as it did for v0.5.0.
+A release cut before the branch is re-signed first names the last commit before its cut, with such a clause, because re-signing gives the cutting commit a new hash. Once the branch is re-signed, a follow-up names the cut commit and drops the clause, as it did for v0.5.0 and v0.6.0.
 
 ## Unreleased
 
 ## [v0.6.0] - 2026-12-29
 
-Commit: 05ed939 — the last commit before the one that cut this release: the line names the cut commit once the branch is re-signed.
+Commit: 0b072f2
 
 ### Added
 

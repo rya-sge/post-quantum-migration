@@ -7644,6 +7644,8 @@ Correction (2026-12-27): the branch was re-signed on 27 December, which gave the
 
 **The commit line names the last commit before the cut, with a clause,** for the reason D445 gives: the cut cannot name its own hash, and the branch is re-signed after a release is cut. After the re-sign, a follow-up names the cut commit's new hash and drops the clause.
 
+**Status (2026-12-29):** the branch was re-signed and pushed. v0.6.0's line now names its cut commit, `0b072f2`, with no clause.
+
 **Decided by:** the maintainer set the number in D445; the cut is the release step of plan #79, which the maintainer approved.
 
 ### D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)
