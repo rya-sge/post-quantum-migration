@@ -72,6 +72,10 @@ A release cut before the branch is re-signed first names the last commit before 
 
 ## Unreleased
 
+## [v0.6.0] - 2026-12-29
+
+Commit: 05ed939 — the last commit before the one that cut this release: the line names the cut commit once the branch is re-signed.
+
 ### Added
 
 - Blockchains — every row now answers "Old keys", what a migration does to an account's classical key, where 35 did before; Zama, the one row whose accounts are not applicable, has none. The 66 new answers were read at each project's own sources on 28 December 2026. Across all 101 rows: No migration yet 32, Not stated 17, Separate account 16, Retirement announced 7, Revoked 6, Valid until removed 5, No classical key 5, Replaced 4, and Classical key still signs, Sunset by rule and Both keys sign 3 each.
@@ -82,6 +86,7 @@ A release cut before the branch is re-signed first names the last commit before 
 - Every category page — a "Checked" line under each row's name gives the date the row was last checked, and a "Sort by" control orders the rows by the built order, by name, or by last checked, newest first (D453).
 - Data downloads — every category downloads as JSON and CSV, with the references as JSON, and a Data page in the About menu gives the licence, the files, what each field means and how the markers read (D459).
 - Changelog feed — the changelog is published as an Atom feed (D459).
+- About — corrections can be sent through a GitHub issue form that asks for the row, the claim and a primary source, linked beside X in the corrections paragraph. The site still shows no email address (D457).
 
 ### Changed
 
@@ -103,6 +108,17 @@ A release cut before the branch is re-signed first names the last commit before 
 
 - Blockchains, Internet Computer, TLS transport — from `live` to `partly-live`. The site said a merged dependency change put the hybrid group first by default on the links between nodes, but that change is in no elected release. Since 14 December 2026 one subnet of forty-one runs a release that puts X25519MLKEM768 first, elected and deployed by NNS proposals 145687 and 145697; DFINITY wrote on 19 December that two subnets do. Decided by the maintainer (D460).
 - Guidance, FINMA; Custody; Blockchains — FINMA's Guidance 05/2026 is now quoted as what it is: recommendations. The site said FINMA "expects" a board-approved roadmap by mid-2027, "requires" crypto-agility in outsourcing and recommends hybrid for critical data. The guidance recommends a PQC roadmap by mid-2027 at the latest, derived from a strategy the board adopts, and recommends crypto-agility as a prerequisite for new software and data outsourcing. On hybrid it reports other bodies' advice and takes no stance of its own. The cells now cite the guidance itself rather than the press release, which holds none of these details.
+
+### Build
+
+- A GitHub Actions workflow runs the data check, a full build and the test suite on every push and pull request, with its actions pinned by commit hash, a read-only token, and made-up rank and price fixtures in place of the live files (D456).
+- `build.py --stale` lists the rows and None cells of every category not checked for 14 days. It writes nothing and exits 0, and runs by hand only (D458).
+- The data check refuses a `via` tag outside a Blockchains Accounts cell at Testing or above (D451), a Blockchains Accounts or Consensus cell without a short line (D455), and a Blockchains row without an Old keys answer unless its accounts are not applicable (D462).
+
+### Documentation
+
+- README — sections on the data files and the feed, the CI workflow and the correction form, and the Sort by control and phone level fold among the script's jobs.
+- Decision log — D451 to D464 record this release's work, and D280, D147, D330, D397 and D414 carry notes pointing to the entries that change them.
 
 ## [v0.5.0] - 2026-12-27
 

@@ -443,6 +443,7 @@ Each entry says who decided:
   - [D427 — v0.1.0's source count corrected from 1,922 to 1,921 (2026-12-25)](#d427--v010s-source-count-corrected-from-1922-to-1921-2026-12-25)
   - [D433 — v0.4.0 is dated the day its work was done, not the day it was written up (2026-12-27)](#d433--v040-is-dated-the-day-its-work-was-done-not-the-day-it-was-written-up-2026-12-27)
   - [D445 — v0.5.0 is cut on 27 December 2026, and the next release is v0.6.0 (2026-12-27)](#d445--v050-is-cut-on-27-december-2026-and-the-next-release-is-v060-2026-12-27)
+  - [D465 — v0.6.0 is cut on 29 December 2026 (2026-12-29)](#d465--v060-is-cut-on-29-december-2026-2026-12-29)
   - [D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)](#d424--a-figures-drawing-and-its-description-must-state-the-same-magnitudes-2026-12-25)
   - [D425 — A figure is checked against its own description, not against the row it illustrates (2026-12-25)](#d425--a-figure-is-checked-against-its-own-description-not-against-the-row-it-illustrates-2026-12-25)
   - [D426 — Three figure descriptions amended so the number check runs with no allowlist (2026-12-25)](#d426--three-figure-descriptions-amended-so-the-number-check-runs-with-no-allowlist-2026-12-25)
@@ -7628,6 +7629,22 @@ Correction (2026-12-27): the branch was re-signed on 27 December, which gave the
 - dating the release 28 December, the day the cut commit was made, not chosen because the maintainer's instruction and the work it closes are of 27 December, which is D433's rule for the date.
 
 **Decided by:** the maintainer, for the cut and for v0.6.0 as the next release. The entries, their change types, the commit-line form and this wording are assistant defaults, accepted by the orchestrator.
+
+### D465 — v0.6.0 is cut on 29 December 2026 (2026-12-29)
+
+**Decision:** the entries under `## Unreleased` become `## [v0.6.0] - 2026-12-29`, and a bare `## Unreleased` stays above it, as in [D445](#d445--v050-is-cut-on-27-december-2026-and-the-next-release-is-v060-2026-12-27). The number is the one D445 set for the next release.
+
+**What it holds:** 27 entries.
+
+- 7 Added, 13 Changed, 2 Fixed, 3 Build and 2 Documentation.
+- The plan #79 work is the Added entries, the three Build entries and the two Documentation entries. The Changed and Fixed entries also hold the re-checks made since v0.5.0, among them Kaspa, Robinhood Chain, BitGo, Upbit and the Internet Computer.
+- Left out, under "What earns an entry": the phone level fold and the shorter filter hint (layout only, D463), and the as_of dates of re-checked rows whose answer did not change.
+
+**Why MINOR:** the release adds things a reader can use: the "Usable today" line, the `via` tag, the Checked line and Sort by, the downloads with their Data page, the feed, the correction form, and the eleventh Old keys label. The Versioning rules call something added MINOR, so 0.5.0 becomes 0.6.0.
+
+**The commit line names the last commit before the cut, with a clause,** for the reason D445 gives: the cut cannot name its own hash, and the branch is re-signed after a release is cut. After the re-sign, a follow-up names the cut commit's new hash and drops the clause.
+
+**Decided by:** the maintainer set the number in D445; the cut is the release step of plan #79, which the maintainer approved.
 
 ### D424 — A figure's drawing and its description must state the same magnitudes (2026-12-25)
 
