@@ -4263,13 +4263,20 @@
           ]
         }
       ],
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "see_also": [
         {
           "category": "bitcoin-layers",
           "id": "stacks"
         }
-      ]
+      ],
+      "legacy_keys": {
+        "label": "Both keys sign",
+        "text": "Native signing, targeted for 31 Mar 2027, is opt-in at first: a holder registers a post-quantum key and then signs “with both conventional and post-quantum signatures” [[CH-1051]]. Whether holders keep their address, and any deadline or restriction on conventional signatures, are still under discussion and go through the SIP process (read 2026-12-28) [[CH-1051]]",
+        "refs": [
+          "CH-1051"
+        ]
+      }
     },
     {
       "id": "zama",
@@ -5456,7 +5463,15 @@
           ]
         }
       ],
-      "as_of": "2026-12-11"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Valid until removed",
+        "text": "A Configurable Account keeps its address while its owners change: “one owner update adds a quantum-safe owner and removes the old owners”, and until that update the secp256k1 or P-256 key still signs [[CH-1505]]. Tempo lists the {{ml-dsa|ML-DSA-65}} and {{slh-dsa|SLH-DSA}} signers as planned for January 2027 [[CH-1506]], and says a retired secp256k1 key “also still acts on other EVM chains, and in contracts that try ecrecover first” [[CH-1505]]",
+        "refs": [
+          "CH-1505",
+          "CH-1506"
+        ]
+      }
     },
     {
       "id": "quantus",
@@ -6464,7 +6479,14 @@
           "id": "rootstock"
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Not stated",
+        "text": "Rootstock's roadmap plans a hybrid {{ecdsa|ECDSA}} + Dilithium {{smart-account|smart account}} in 2027 and an “assisted migration program for existing accounts” in 2028, opt-in and gradual, without saying what becomes of an account's ECDSA key (read 2026-12-28) [[BL-0012]]",
+        "refs": [
+          "BL-0012"
+        ]
+      }
     },
     {
       "id": "kaspa",
@@ -6936,7 +6958,17 @@
           ]
         }
       ],
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Sunset by rule",
+        "text": "SIP-5, Final, lets an EVM address register an {{ml-dsa|ML-DSA-44}} key and keep its address, and a cutoff height set later by governance “disables classical EOA authorization across the network”, after which an address with no registered key cannot originate transactions [[CH-1065]]. Once that height has taken effect governance may not raise it to bring classical signatures back, and none is scheduled yet (read at the head of the SIP repository, 2026-12-28) [[CH-1503]]. Circle's PQ Registry, launched on 18 Dec 2026 on 27 EVM chains that include Sei, lets a holder record a post-quantum key against an existing address, but it verifies no signature and protects no funds, so it is not a migration path [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-1065",
+          "CH-1503",
+          "CH-1254",
+          "CH-1255"
+        ]
+      }
     },
     {
       "id": "sonic",
@@ -7002,7 +7034,16 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "Revoked",
+        "text": "Sonic Labs plans, with no date, to let a holder turn an existing account into a {{smart-account|smart account}} that accepts post-quantum signatures, keep the address and “revoke their original signing key”, because new rules are not enough “if the old key can still authorize transactions” [[CH-0516]]. Circle's PQ Registry, launched on 18 Dec 2026 on 27 EVM chains that include Sonic, lets a holder record a post-quantum key against an existing address, but it verifies no signature and protects no funds, so it is not a migration path [[CH-1254]] [[CH-1255]]",
+        "refs": [
+          "CH-0516",
+          "CH-1254",
+          "CH-1255"
+        ]
+      }
     },
     {
       "id": "multiversx",
@@ -7664,7 +7705,14 @@
           "id": "scroll"
         }
       ],
-      "as_of": "2026-12-18"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path: Scroll's documentation, unchanged since 9 Jun 2026, has no post-quantum text, so an {{eoa|EOA}} keeps its secp256k1 key alone (searched 2026-12-28) [[CH-0637]]",
+        "refs": [
+          "CH-0637"
+        ]
+      }
     },
     {
       "id": "unichain",
@@ -7853,7 +7901,14 @@
           ]
         }
       ],
-      "as_of": "2026-12-13"
+      "as_of": "2026-12-28",
+      "legacy_keys": {
+        "label": "No migration yet",
+        "text": "No published plan or path: Stable's documentation index carries no occurrence of “quantum”, so an account keeps its secp256k1 {{ecdsa|ECDSA}} key alone (searched 2026-12-28) [[CH-1504]]",
+        "refs": [
+          "CH-1504"
+        ]
+      }
     },
     {
       "id": "provenance",
