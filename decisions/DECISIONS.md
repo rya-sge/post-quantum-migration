@@ -219,6 +219,7 @@ Each entry says who decided:
   - [D417 — The registration figure said 72 bytes where EIP-8483 says 80, and one claim in it is older still (2026-12-25)](#d417--the-registration-figure-said-72-bytes-where-eip-8483-says-80-and-one-claim-in-it-is-older-still-2026-12-25)
   - [D419 — The 0x02-only rule is corrected in all three places, and the consequence it carried survives it (2026-12-25)](#d419--the-0x02-only-rule-is-corrected-in-all-three-places-and-the-consequence-it-carried-survives-it-2026-12-25)
   - [D420 — A reference records that its source carries no revision date (2026-12-25)](#d420--a-reference-records-that-its-source-carries-no-revision-date-2026-12-25)
+  - [D467 — A security firm's incident report may be cited on the affected row, named and attributed; Bittensor's proof-based migration incident is recorded (2026-12-30)](#d467--a-security-firms-incident-report-may-be-cited-on-the-affected-row-named-and-attributed-bittensors-proof-based-migration-incident-is-recorded-2026-12-30)
 - [Data and categories](#data-and-categories)
   - [D299 — The exposed-keys page counts addresses, and says that one key set can stand behind several (2026-12-22)](#d299--the-exposed-keys-page-counts-addresses-and-says-that-one-key-set-can-stand-behind-several-2026-12-22)
   - [D300 — The exposure file stores all 100 addresses, not only the exposed (2026-12-22)](#d300--the-exposure-file-stores-all-100-addresses-not-only-the-exposed-2026-12-22)
@@ -4249,6 +4250,30 @@ The page's own prose lives in `data/chain-pages/<id>.json`: one lead per section
 
 **Decided by:** an assistant default, applied as a correction to a factually wrong reference.
 
+### D467 — A security firm's incident report may be cited on the affected row, named and attributed; Bittensor's proof-based migration incident is recorded (2026-12-30)
+
+**Decision:** this amends [D33](#d33--security-firms-references-no-page-2026-12-11). A security firm's incident report on a post-quantum mechanism may be cited on the affected row as a labelled third-party detail, but only when the project's own sources confirm the incident.
+
+- The detail names the firm and attributes any figure to it.
+- The project's own sources carry the facts; the firm's figure is attributed, never stated as the site's own.
+- No other content of the report goes on the row: no addresses, no sale or flow figures beyond the one attributed.
+- D33 stands for everything else: no page for a security firm, and explainers and service announcements still do not count.
+
+**Applied to Bittensor** (Blockchains), from Opentensor's own sources: subtensor pull request 3606 (merged 30 December 2026), the V607 upgrade page, the migration design document and the pallet code at tag v604.
+
+- **The migration answer stays "no", and its text is rewritten.** The proof-based route, which Bittensor's guide reserves for after the emergency brake, accepted unsigned proofs on mainnet without it, and six invalid bindings were made on 30 December 2026. Runtime 606 turns the route off, and runtime 607 clears the six bindings; binding signed by the account's own key still works.
+- **A dated detail records the incident**, with the chain's halt read from the public RPC and GoPlus Security's figure of about $37 million attributed to it.
+- **Old keys stay "Revoked"**, with one sentence added: governance cleared six invalid bindings by a runtime upgrade. A note on [D280](#d280--old-keys-are-labelled-with-ten-unranked-answers-not-a-graded-level-2026-12-21) records what this does and does not change.
+- **A timeline entry for 30 December 2026** records the route turned off and the bindings cleared.
+- **No level moves** on accounts or consensus. Nothing published touches the ML-DSA and Falcon wallets, signed bindings or the post-quantum block seals.
+- **Node upgrades are held.** No 606 or 607 entry is added until a release tag exists or the chain shows the runtime: on 30 December the public chain was still stopped on runtime 604, although the pull request says 607 is deployed.
+
+**Why:** the maintainer, 2026-12-30, in interview: "Do 2 and precise the security firm, change the rule". A firm's alert can be the first public account of an incident, and naming the firm lets a reader weigh the figure. The project's own record is still what the row states as fact.
+
+**Alternatives considered:** leaving the firm out and citing only the project's sources; citing it unnamed as "a security firm"; waiting for an Opentensor post-mortem before touching the row.
+
+**Decided by:** the maintainer, 2026-12-30 (the rule, the citation, the Old keys label and holding the node upgrades), in interview.
+
 ## Data and categories
 
 
@@ -4568,6 +4593,7 @@ and LayerZero's V1 interfaces.
 - **Decision:** security firms appear only through their own post-quantum work (research, tool, audit, finding on post-quantum code, migration guidance), as timeline entries and references, with no page of their own. Explainers and service announcements do not count.
 - **Decided by:** the maintainer ("Own PQ work"). Plan D33.
 - **Why:** the maintainer: add them "only if they bring something".
+- **Status: amended on 2026-12-30 by [D467](#d467--a-security-firms-incident-report-may-be-cited-on-the-affected-row-named-and-attributed-bittensors-proof-based-migration-incident-is-recorded-2026-12-30).** A firm's incident report on a post-quantum mechanism may now be cited on the affected row as a named, attributed detail, when the project's own sources confirm the incident.
 
 ### D34 — A Quantum computers page (2026-12-11)
 
@@ -5047,6 +5073,8 @@ stated*, which would hide the only "both signatures" case on the site.
 recommendation. The ten labels and their boundaries are that seat's work.
 
 **Status: partly superseded on 2026-12-28 by [D452](#d452--old-keys-gains-an-eleventh-label-no-migration-yet-2026-12-28).** The field now goes on every chain row except the n/a row, with an eleventh label, "No migration yet"; the ten labels and their boundaries stand.
+
+**Note (2026-12-30), on Bittensor.** The design holds: the holder still cannot undo a binding, and "Revoked" stays. But a flaw in the proof-based migration route let someone other than the holder fire one on 30 December 2026, and runtime 607 undid six such bindings by a runtime upgrade (subtensor pull request 3606). So "fire only when the holder fires them" above describes the design, not every binding made; see [D467](#d467--a-security-firms-incident-report-may-be-cited-on-the-affected-row-named-and-attributed-bittensors-proof-based-migration-incident-is-recorded-2026-12-30).
 
 ### D281 — Every row with a published path answers the old-keys question (2026-12-21)
 

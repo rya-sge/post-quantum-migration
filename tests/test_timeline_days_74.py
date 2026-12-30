@@ -193,7 +193,7 @@ class AnchorsUnchangedTest(unittest.TestCase):
 
     def test_the_day_anchors_sit_under_their_month_and_do_not_replace_it(self):
         days = [anchor for anchor in self.ids if re.fullmatch(r"m-2026-12-d\d\d", anchor)]
-        self.assertEqual(len(days), 17, "December 2026's seventeen days with entries")
+        self.assertEqual(len(days), 18, "December 2026's eighteen days with entries")
         self.assertIn("m-2026-12", self.ids)
 
 

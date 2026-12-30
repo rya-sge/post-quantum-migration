@@ -6,7 +6,7 @@
     "Most blockchains need two separate post-quantum migrations: the account (transaction) signatures that users, wallets and custodians sign with, and the {{consensus|consensus}} ({{validator|validator}}) signatures that secure block production. A chain can finish one and not the other, so each row shows both layers. Proof-of-work chains (Bitcoin, Zcash, Monero and others) have no consensus signatures, so that layer is marked not applicable.",
     "A third column, TLS transport, records a post-quantum key exchange on a chain's own connections where one has been published. It is the layer where real deployment has gone furthest, and the one easiest to misread: it protects traffic that somebody records today against decryption later, and does nothing against a forged signature. Most rows are blank there because nobody has searched them, not because nothing was found."
   ],
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-30",
   "layers": [
     "accounts",
     "consensus",
@@ -351,6 +351,15 @@
           "refs": [
             "CH-1053"
           ]
+        },
+        {
+          "text": "Update 30 Dec: six accounts were bound to one {{ml-dsa|ML-DSA-65}} key through unsigned proof-based migrations between blocks 9,832,964 and 9,833,874, with proofs Bittensor calls invalid [[CH-1517]] [[CH-1518]]. The chain stopped at block 9,833,943 that morning, and runtimes 606 and 607, published the same day, disable proof-based migration and clear the six bindings so the accounts regain classical signing [[CH-1522]] [[CH-1517]]. No cause has been published and nothing published says ML-DSA itself failed; GoPlus Security, a security firm, linked about $37 million of outflows to the bindings (third party) [[CH-1521]].",
+          "refs": [
+            "CH-1517",
+            "CH-1518",
+            "CH-1522",
+            "CH-1521"
+          ]
         }
       ],
       "ready": {
@@ -370,10 +379,14 @@
         },
         "migration": {
           "state": "no",
-          "text": "Bittensor documents a way to bind an existing Sr25519 or Ed25519 account to an ML-DSA-65, ML-DSA-44 or SLH-DSA-SHAKE-128s key (or a rolling commitment to classical P-384 keys, which is not post-quantum: it hides each key behind a hash only until it is used), after which the classical key no longer signs, but calls it a prototype; no account had used it when read.",
+          "text": "Bittensor documents a way to bind an existing Sr25519 or Ed25519 account to an ML-DSA-65, ML-DSA-44 or SLH-DSA-SHAKE-128s key, after which the classical key no longer signs, but its design calls the work a prototype, not deployable and unaudited. A proof-based route, meant for use only once the emergency brake is on, accepted unsigned proofs on mainnet without it, and six invalid bindings were made on 30 December 2026. Runtime 606 turns that route off and runtime 607 clears the six bindings; binding signed by the account's own key still works.",
           "refs": [
             "CH-0873",
-            "CH-0897"
+            "CH-0897",
+            "CH-1019",
+            "CH-1517",
+            "CH-1519",
+            "CH-1520"
           ]
         },
         "custody": {
@@ -382,13 +395,14 @@
           "searched": "2026-12-15"
         }
       },
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-30",
       "legacy_keys": {
         "label": "Revoked",
-        "text": "Binding a post-quantum key to an existing coldkey leaves only that key able to sign for it, and Bittensor's guide says the change “can't be undone” [[CH-1019]] [[CH-1016]]",
+        "text": "Binding a post-quantum key to an existing coldkey leaves only that key able to sign for it, and Bittensor's guide says the change “can't be undone” [[CH-1019]] [[CH-1016]]. Governance can still undo one: runtime 607 cleared six invalid bindings so those accounts could sign classically again [[CH-1517]]",
         "refs": [
           "CH-1019",
-          "CH-1016"
+          "CH-1016",
+          "CH-1517"
         ]
       }
     },

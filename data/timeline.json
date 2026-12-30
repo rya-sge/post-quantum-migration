@@ -2451,5 +2451,18 @@
       "chains"
     ],
     "topic": "chains"
+  },
+  {
+    "date": "2026-12-30",
+    "who": "Opentensor (Bittensor)",
+    "what": "Turns off proof-based post-quantum account migration and clears six invalid bindings made that day, after the chain stopped at block 9,833,943 [[CH-1517]] [[CH-1522]].",
+    "refs": [
+      "CH-1517",
+      "CH-1522"
+    ],
+    "categories": [
+      "chains"
+    ],
+    "topic": "chains"
   }
 ]

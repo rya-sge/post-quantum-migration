@@ -6578,5 +6578,59 @@
     "url": "https://pq.ethereum.org/updates/",
     "kind": "official",
     "accessed": "2026-12-30"
+  },
+  {
+    "id": "CH-1517",
+    "title": "Runtimes 606 and 607: post-quantum migration updates (proof-based migrations disabled; six invalid proof-based bindings from blocks 9,832,964 to 9,833,874 cleared), pull request 3606, merged",
+    "publisher": "RaoFoundation (subtensor)",
+    "date": "2026-12-30",
+    "url": "https://github.com/RaoFoundation/subtensor/pull/3606",
+    "kind": "code",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "CH-1518",
+    "title": "The V607 Upgrade: proof-based post-quantum account migrations remain turned off, and six invalid proof-based bindings are cleared (undated)",
+    "publisher": "Bittensor",
+    "date": "",
+    "url": "https://www.bittensor.com/releases/v607-upgrade",
+    "kind": "official",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "CH-1519",
+    "title": "PQ key migration design (prototype; not deployable): the RISC Zero verifier is \"Implemented and unconditionally active in the runtime; unaudited\" (docs/pq-migration/design.md at 91c0a68)",
+    "publisher": "RaoFoundation (subtensor, GitHub)",
+    "date": "",
+    "url": "https://github.com/RaoFoundation/subtensor/blob/91c0a68be700dfebb0b477b45028a508df4f0494/docs/pq-migration/design.md",
+    "kind": "code",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "CH-1520",
+    "title": "pq-keys pallet at runtime 604: migrate_with_commitment accepts an unsigned proof without checking the EC freeze, unlike the older proof calls (pallets/pq-keys/src/lib.rs, tag v604 at c8bd005)",
+    "publisher": "RaoFoundation (subtensor, GitHub)",
+    "date": "2026-12-29",
+    "url": "https://github.com/RaoFoundation/subtensor/blob/c8bd005c7df37d4144a8d11881c51f6cfd2392d1/pallets/pq-keys/src/lib.rs",
+    "kind": "code",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "CH-1521",
+    "title": "GoPlus Security Alert: Bittensor wallet outflows of about $37 million linked to the post-quantum key migration mechanism",
+    "publisher": "GoPlus Security (@GoPlusSecurity)",
+    "date": "2026-12-30",
+    "url": "https://x.com/GoPlusSecurity/status/2138237573298614708",
+    "kind": "x",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "CH-1522",
+    "title": "Bittensor mainnet head: best block 9,833,943 (06:22:48 UTC on 30 Dec 2026), finalized 9,833,941, specVersion 604, unchanged from 13:23 to 17:08 UTC; block 9,832,964 at 03:07 UTC and 9,833,874 at 06:09 UTC, read 30 Dec 2026",
+    "publisher": "Opentensor public RPC",
+    "date": "2026-12-30",
+    "url": "https://entrypoint-finney.opentensor.ai",
+    "kind": "official",
+    "accessed": "2026-12-30"
   }
 ]
