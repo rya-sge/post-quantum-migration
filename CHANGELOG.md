@@ -72,6 +72,14 @@ A release cut before the branch is re-signed first names the last commit before 
 
 ## Unreleased
 
+### Changed
+
+- Blockchains, Ethereum — the row follows the order the core developers set on 29 December 2026: validators move to post-quantum signatures before accounts. No level moves, and no fork has a mainnet date (D466).
+  - The upgrade path now reads: the 7 January attester slashing pause, Glamsterdam, Heze with key registration, Izar, then Bogotá with frame transactions. Before, frame transactions and key registration both came in Hegotá, ahead of Izar.
+  - The fork that brings frame transactions is now called Bogotá. Key registration ships earlier, with Heze, in a small execution fork of its own.
+  - The milestone reads "End of Q1 or early Q2 2027, the aim for Bogotá (frame transactions); Heze and Izar before it, dates open", where it said "Q1 2027: Hegotá on mainnet, favoured by the EF". Its March 2027 date is unchanged.
+- Bridges and Hardware wallets — the note on Ethereum's timeline adds that the validator switch now comes first, and that accounts wait for Bogotá, aimed at end of Q1 or early Q2 2027 (D466).
+
 ## [v0.6.0] - 2026-12-29
 
 Commit: 0b072f2

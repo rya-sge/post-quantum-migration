@@ -2633,8 +2633,8 @@
         "accounts": {
           "level": "testing",
           "where": "devnet",
-          "text": "hegota-devnet-0, a public ethPandaOps devnet running since 14 Dec 2026, carries [[std:eip-8141]] Frame transactions whose leanSPHINCS signatures are checked by a protocol verifier, at the earlier 5,646-byte version rather than the draft's 6,772 bytes; on 27 Dec, 346 such transactions succeeded in 20 blocks [[CH-1234]] [[CH-1235]]. Hegotá, which carries the post-quantum execution layer ([[std:eip-8141]] frames, [[std:eip-8288]]), has no activation date, and the EF's own summary says so; the EF favours releasing it on mainnet in Q1 2027, while the draft Strawmap estimates mid 2027 [[CH-0054]] [[CH-0991]] [[CH-1012]]. The Strawmap is an EF Protocol document whose own disclaimer box calls it a strawman and its EF takes \"not authoritative or representative\", so its date is an estimate and not a schedule [[CH-1012]] [[CH-1013]]. On 17 Dec 2026 All Core Devs Execution #251 scheduled two account migration proposals into Hegotá: [[std:eip-7851]], which lets an account permanently disable its {{ecdsa}} key, and [[std:eip-8151]], which limits ecRecover [[CH-1031]] [[CH-0991]]; post-quantum {{smart-account|smart accounts}} via [[std:erc-4337]] meanwhile [[CH-0054]]",
-          "short": "Frame transactions with leanSPHINCS on hegota-devnet-0 since 14 Dec; Hegotá has no activation date",
+          "text": "hegota-devnet-0, a public ethPandaOps devnet running since 14 Dec 2026, carries [[std:eip-8141]] Frame transactions whose leanSPHINCS signatures are checked by a protocol verifier, at the earlier 5,646-byte version rather than the draft's 6,772 bytes; on 27 Dec, 346 such transactions succeeded in 20 blocks [[CH-1234]] [[CH-1235]]. The post-quantum execution layer ([[std:eip-8141]] frames, [[std:eip-8288]]) ships in Bogotá, the frame-transaction fork of what was planned as Hegotá, now that Heze ships first with its own small execution companion; Bogotá has no activation date, the execution call's chair aims it at \"end of Q1, early Q2\" 2027, the EF's 8 Dec post favoured Q1 2027, and the draft Strawmap estimates mid 2027 [[CH-1513]] [[CH-1516]] [[CH-0054]] [[CH-0991]] [[CH-1012]]. The Strawmap is an EF Protocol document whose own disclaimer box calls it a strawman and its EF takes \"not authoritative or representative\", so its date is an estimate and not a schedule [[CH-1012]] [[CH-1013]]. On 17 Dec 2026 All Core Devs Execution #251 scheduled two account migration proposals into Hegotá: [[std:eip-7851]], which lets an account permanently disable its {{ecdsa}} key, and [[std:eip-8151]], which limits ecRecover [[CH-1031]] [[CH-0991]]; post-quantum {{smart-account|smart accounts}} via [[std:erc-4337]] meanwhile [[CH-0054]]",
+          "short": "Frame transactions with leanSPHINCS on hegota-devnet-0 since 14 Dec; Bogotá, the frames fork, has no activation date",
           "refs": [
             "CH-1234",
             "CH-1235",
@@ -2642,14 +2642,16 @@
             "CH-0991",
             "CH-1012",
             "CH-1013",
-            "CH-1031"
+            "CH-1031",
+            "CH-1513",
+            "CH-1516"
           ]
         },
         "consensus": {
           "level": "testing",
           "where": "devnet",
-          "text": "Two devnet families have run: the pq-devnets, which aggregated leanXMSS ({{xmss}}) signatures with leanVM until ethPandaOps archived them on 14 Dec, and orb-devnet-0, which tests PQ Orbit from genesis without leanVM and reached finalised epochs on 17 Dec 2026 [[CH-0055]] [[CH-1233]] [[CH-1009]] [[CH-1010]]; a consensus-layer path for Q1 2027 is being explored [[CH-0054]]; [[std:eip-8530]] (Draft, 3 Dec) specifies the switch from BLS to leanXMSS, with STARK proofs in place of aggregate signatures [[CH-0138]]; validator key registration ([[std:eip-8483]]) scheduled for Hegotá on 10 Dec [[CH-0141]]. Ethlabs' pq-orbit proposal of 10 Dec is now [[std:eip-8558]] (Draft, created 11 Dec), which drops proof aggregation and caps an epoch's attesters at 6,144 core seats plus 2,048 sampled ones [[CH-1008]] [[CH-0161]]. consensus-specs added Izar on 16 Dec as the shared base for both designs [[CH-1011]], and on 22 Dec All Core Devs Consensus #194 made PQ Orbit the lead change for Izar, leaving its final parameters and the Izar activation date open [[CH-1112]]",
-          "short": "pq-devnets ({{xmss}}, leanVM) and orb-devnet-0 (PQ Orbit, finalised 17 Dec); PQ Orbit is Izar's lead change, date open",
+          "text": "Two devnet families have run: the pq-devnets, which aggregated leanXMSS ({{xmss}}) signatures with leanVM until ethPandaOps archived them on 14 Dec, and orb-devnet-0, which tested PQ Orbit from genesis without leanVM, reached finalised epochs on 17 Dec 2026 and was retired on 26 Dec, two days before orb-devnet-1 launched with PQ Orbit active from genesis [[CH-0055]] [[CH-1233]] [[CH-1009]] [[CH-1010]] [[CH-1515]]; a consensus-layer path for Q1 2027 is being explored [[CH-0054]]; [[std:eip-8530]] (Draft, 3 Dec) specifies the switch from BLS to leanXMSS, with STARK proofs in place of aggregate signatures [[CH-0138]]; validator key registration ([[std:eip-8483]]), scheduled for Hegotá on 10 Dec, moved on 29 Dec to a fork that ships with Heze, before Izar [[CH-0141]] [[CH-1513]]. Ethlabs' pq-orbit proposal of 10 Dec is now [[std:eip-8558]] (Draft, created 11 Dec), which drops proof aggregation and caps an epoch's attesters at 6,144 core seats plus 2,048 sampled ones [[CH-1008]] [[CH-0161]]. consensus-specs added Izar on 16 Dec as the shared base for both designs [[CH-1011]], and on 22 Dec All Core Devs Consensus #194 made PQ Orbit the lead change for Izar, leaving its final parameters and the Izar activation date open [[CH-1112]]; on 29 Dec All Core Devs Execution #252 put Izar ahead of the frame-transaction fork [[CH-1513]]",
+          "short": "pq-devnets ({{xmss}}, leanVM), then orb-devnet-0 and orb-devnet-1 (PQ Orbit); Izar now comes before the frames fork, date open",
           "refs": [
             "CH-0055",
             "CH-0054",
@@ -2661,7 +2663,9 @@
             "CH-1010",
             "CH-1011",
             "CH-1112",
-            "CH-1233"
+            "CH-1233",
+            "CH-1515",
+            "CH-1513"
           ]
         }
       },
@@ -2674,10 +2678,11 @@
       ],
       "params": "leanSPHINCS (accounts); leanXMSS (validators), unaggregated with a capped attester set in EIP-8558, Izar's lead change since 22 Dec, rather than aggregated with leanVM in EIP-8530",
       "milestone": {
-        "text": "Q1 2027: Hegotá on mainnet, favoured by the EF [[CH-0054]]",
+        "text": "End of Q1 or early Q2 2027, the aim for Bogotá (frame transactions); Heze and Izar before it, dates open [[CH-1513]] [[CH-1515]]",
         "date": "2027-03",
         "refs": [
-          "CH-0054"
+          "CH-1513",
+          "CH-1515"
         ]
       },
       "path_by": "as compiled from the Ethereum Foundation's plan, draft EIPs and the consensus specifications",
@@ -2695,7 +2700,7 @@
           ]
         },
         {
-          "text": "Glamsterdam, named Gloas on the consensus layer, is the fork before Hegotá and carries no post-quantum change of its own; it is on this path as the date the post-quantum work waits behind, not as a step of it. The mainnet configuration schedules it at epoch 505,600, which the file's own comment dates 26 January 2027, while Heze and Izar, the forks that carry the post-quantum work, are still unscheduled [[CH-1203]].",
+          "text": "Glamsterdam, named Gloas on the consensus layer, is the fork before Heze and carries no post-quantum change of its own; it is on this path as the date the post-quantum work waits behind, not as a step of it. The mainnet configuration schedules it at epoch 505,600, which the file's own comment dates 26 January 2027, while Heze and Izar, the forks that carry the post-quantum work, are still unscheduled [[CH-1203]].",
           "layer": "other",
           "level": "not-covered",
           "date": "2027-01",
@@ -2704,42 +2709,47 @@
           ]
         },
         {
-          "text": "Hegotá: frame transactions ([[std:eip-8141]]) let an account sign with the hash-based leanSPHINCS; the EF favours Hegotá on mainnet in Q1 2027, and All Core Devs Execution #251 scheduled its account migration proposals on 17 Dec [[CH-1231]] [[CH-0054]] [[CH-1031]]. An existing address keeps its {{ecdsa}} key: the EF says frames alone do not make an account quantum-safe, and leaves retiring the key to a later upgrade (step 7) [[CH-0852]] [[CH-0851]]. The 11 Dec draft lets an account turn off ECDSA transactions, but signatures that contracts check with ecRecover, such as token permits, stay valid unless [[std:eip-8151|title]] also takes effect, which is scheduled for Hegotá but still a draft [[std:eip-8141]] [[CH-1031]].",
-          "layer": "accounts",
-          "level": "planned",
-          "date": "2027-Q1",
-          "refs": [
-            "CH-1231",
-            "CH-0054",
-            "CH-1031",
-            "CH-0852",
-            "CH-0851"
-          ]
-        },
-        {
-          "text": "Hegotá: validators register hash-based leanXMSS keys alongside their {{bls}} keys ([[std:eip-8483]], scheduled for Hegotá on 10 Dec); registering activates nothing on its own [[CH-1231]] [[CH-0142]] [[CH-0141]]. The request comes from the execution address in the validator's withdrawal credentials, so validators with 0x01 or compounding 0x02 credentials can register and the consensus layer ignores requests for 0x00 (BLS) validators. Both prefixes carry an execution address, so a stake whose withdrawal address is an {{ecdsa}} account still depends on that key [[CH-0142]].",
+          "text": "Heze, with a small execution companion fork: validators register hash-based leanXMSS keys alongside their {{bls}} keys ([[std:eip-8483]]); registering activates nothing on its own [[CH-1515]] [[CH-0142]]. All Core Devs Consensus #193 scheduled the registration for Hegotá on 10 Dec, and on 29 Dec All Core Devs Execution #252 moved it into the separate execution fork that ships with Heze, so that it comes before Izar [[CH-0141]] [[CH-1513]] [[CH-1516]]. The request comes from the execution address in the validator's withdrawal credentials, so validators with 0x01 or compounding 0x02 credentials can register and the consensus layer ignores requests for 0x00 (BLS) validators; both prefixes carry an execution address, so a stake whose withdrawal address is an {{ecdsa}} account still depends on that key [[CH-0142]].",
           "layer": "consensus",
           "level": "planned",
           "date": "2027-Q1",
           "refs": [
-            "CH-1231",
+            "CH-1515",
             "CH-0142",
-            "CH-0141"
+            "CH-0141",
+            "CH-1513",
+            "CH-1516"
           ]
         },
         {
-          "text": "Izar: validators switch from BLS to leanXMSS, and on 22 Dec All Core Devs Consensus #194 made PQ Orbit ([[std:eip-8558]], not aggregated, a capped attester set) the lead change, over PQ Gasper ([[std:eip-8530]], aggregated with leanVM); the plan places Izar in Q1/Q2 2027, and PQ Orbit's parameters and the activation date are open [[CH-1231]] [[CH-0138]] [[CH-0161]] [[CH-1112]]. The same call agreed to stage it in two upgrades: a small fork about 1,000 epochs before Izar stops processing key registrations [[CH-1229]] [[CH-1231]]. The Foundation's announcement of 29 Dec says attester slashing returns once validator signatures are upgraded to post-quantum ones, \"expected in Q1 2027\"; that is an expectation and not a date, since the mainnet configuration still leaves Izar unscheduled [[CH-1511]] [[CH-1203]]",
+          "text": "Izar: validators switch from BLS to leanXMSS, with PQ Orbit ([[std:eip-8558]], not aggregated, a capped attester set) the lead change since All Core Devs Consensus #194 on 22 Dec, over PQ Gasper ([[std:eip-8530]], aggregated with leanVM); PQ Orbit's parameters are open [[CH-0138]] [[CH-0161]] [[CH-1112]]. On 29 Dec All Core Devs Execution #252 put this switch ahead of the execution fork with frame transactions; the fastest timeline shown there placed Izar at the end of January or early February 2027, and Lido asked for mid-February at the earliest [[CH-1513]] [[CH-1516]]. No date is set: the mainnet configuration leaves Izar unscheduled, the Foundation's 29 Dec announcement calls post-quantum validator signatures \"expected in Q1 2027\", and the small fork about 1,000 epochs before Izar that #194 agreed for stopping registrations was dropped at the 28 Dec testing call, leaving the cutoff open [[CH-1203]] [[CH-1511]] [[CH-1229]] [[CH-1514]] [[CH-1515]]",
           "layer": "consensus",
           "level": "planned",
           "date": "2027",
           "refs": [
-            "CH-1231",
             "CH-0138",
             "CH-0161",
             "CH-1112",
-            "CH-1229",
+            "CH-1513",
+            "CH-1516",
+            "CH-1203",
             "CH-1511",
-            "CH-1203"
+            "CH-1229",
+            "CH-1514",
+            "CH-1515"
+          ]
+        },
+        {
+          "text": "Bogotá, the frame-transaction fork of what was planned as Hegotá, now comes after Izar: frame transactions ([[std:eip-8141]]) let an account sign with the hash-based leanSPHINCS, and the execution call's chair keeps the fork aimed at \"end of Q1, early Q2\" 2027; All Core Devs Execution #251 scheduled its account migration proposals on 17 Dec [[CH-1513]] [[CH-1515]] [[CH-1031]]. An existing address keeps its {{ecdsa}} key: the EF says frames alone do not make an account quantum-safe, and leaves retiring the key to a later upgrade, the retirement step below [[CH-0852]] [[CH-0851]]. The 11 Dec draft lets an account turn off ECDSA transactions, but signatures that contracts check with ecRecover, such as token permits, stay valid unless [[std:eip-8151|title]] also takes effect, which #251 scheduled for Hegotá and is still a draft [[std:eip-8141]] [[CH-1031]].",
+          "layer": "accounts",
+          "level": "planned",
+          "date": "2027-Q1",
+          "refs": [
+            "CH-1513",
+            "CH-1515",
+            "CH-1031",
+            "CH-0852",
+            "CH-0851"
           ]
         },
         {
@@ -2753,14 +2763,15 @@
           ]
         },
         {
-          "text": "Retiring {{ecdsa}} for every account has no fork or date: the plan's 14 Dec version put it at a placeholder fork, J*, and the plan read on 27 Dec does not place it [[CH-0851]] [[CH-1231]]. Per account, [[std:eip-7851]] and [[std:eip-8151]], both scheduled for Hegotá, would let a holder retire the key [[CH-1031]]. A draft specifies that retirement: [[std:eip-8425]] would have clients reject transactions carrying protocol-validated secp256k1 signatures, remove the ecRecover precompile, and let an owner who missed migration set an ECDSA-disabled delegation at the same address with a hash-based zero-knowledge proof of the wallet seed; it was rewritten onto [[std:eip-7851]] on 11 Dec 2026, says that whether and when to activate it \"remains a separate decision\", and no fork has adopted it [[CH-1062]]",
+          "text": "Retiring {{ecdsa}} for every account has no fork or date: the plan's 14 Dec version put it at a placeholder fork, J*, and the plan read on 27 Dec does not place it [[CH-0851]] [[CH-1231]]. Per account, [[std:eip-7851]] and [[std:eip-8151]], which #251 scheduled for Hegotá and which now sit in its frame-transaction fork, Bogotá, would let a holder retire the key [[CH-1031]] [[CH-1513]]. A draft specifies that retirement: [[std:eip-8425]] would have clients reject transactions carrying protocol-validated secp256k1 signatures, remove the ecRecover precompile, and let an owner who missed migration set an ECDSA-disabled delegation at the same address with a hash-based zero-knowledge proof of the wallet seed; it was rewritten onto [[std:eip-7851]] on 11 Dec 2026, says that whether and when to activate it \"remains a separate decision\", and no fork has adopted it [[CH-1062]]",
           "layer": "accounts",
           "level": "planned",
           "date": "",
           "refs": [
             "CH-0851",
             "CH-1231",
-            "CH-1031"
+            "CH-1031",
+            "CH-1513"
           ]
         }
       ],
@@ -2773,6 +2784,7 @@
             "The Izar development specification makes that final: at the upgrade a validator without execution credentials is given the zero execution address, and the credentials field it would be changed through is removed from the validator record [[CH-1202]].",
             "So a 0x00 validator must convert before the fork or its balance has nowhere to go afterwards, and Izar's activation date is still open [[CH-1202]].",
             "The Foundation's plan, read on 27 Dec, does not commit to that answer: what happens to the stake of 0x00 holders who do not convert \"is still open\", in its words [[CH-1231]].",
+            "At All Core Devs Execution #252 on 29 Dec, a validator that has not registered was described as exited until a post-quantum deposit contract lets it return, which the fastest timeline places in Bogotá; the plan says the cutoff and late-registration rules are not final [[CH-1513]] [[CH-1515]].",
             "For accounts whose {{ecdsa}} keys never move, the EF calls it a community governance question, with two natural options, doing nothing or freezing vulnerable coins, and no choice made [[CH-0852]]."
           ]
         ],
@@ -2781,7 +2793,9 @@
           "CH-1203",
           "CH-1202",
           "CH-0852",
-          "CH-1231"
+          "CH-1231",
+          "CH-1513",
+          "CH-1515"
         ]
       },
       "details": [
@@ -2823,18 +2837,27 @@
           ]
         },
         {
+          "text": "On 29 Dec Vitalik Buterin told All Core Devs Execution #252 that the evidence points to \"something similar to cube root attacks on regular elliptic curves, and at the same time, something significantly more serious than that for pairing-based curves\", the kind {{bls|BLS}} signatures use, which is why the consensus layer moves first, while the Foundation's updates page reports him saying the day before that his team \"had not yet created a feasible attack on the elliptic curve used in Ethereum\" [[CH-1513]] [[CH-1516]]",
+          "refs": [
+            "CH-1513",
+            "CH-1516"
+          ]
+        },
+        {
           "text": "[[std:eip-8530|title]] (Draft, 3 Dec 2026): validators and builders register XMSS keys before the fork through [[std:eip-8483]]; at the fork, those that registered switch to them and the others are exited; sync committees are removed; reusing a leaf for two messages lets anyone forge signatures at that leaf, so running a key on several machines is more dangerous than with BLS [[CH-0138]]",
           "refs": [
             "CH-0138"
           ]
         },
         {
-          "text": "[[std:eip-8483|title]] (Draft): the execution address in a validator's withdrawal credentials commits post-quantum material for the validator, a 40-byte leanXMSS public key with a 2,264-byte proof of possession, which is a leanXMSS signature, so the key is bound before BLS can no longer be trusted; All Core Devs Consensus call #193 (10 Dec) scheduled it for Hegotá, together with [[std:eip-8365]], which stops new BLS withdrawal credentials [[CH-0142]] [[CH-0141]]. Both sizes come from a draft, and leanXMSS, like the leanSPHINCS of accounts, is still under audit, so they may change [[CH-0142]] [[TE-0025]] [[CH-0835]]",
+          "text": "[[std:eip-8483|title]] (Draft): the execution address in a validator's withdrawal credentials commits post-quantum material for the validator, a 40-byte leanXMSS public key with a 2,264-byte proof of possession, which is a leanXMSS signature, so the key is bound before BLS can no longer be trusted; All Core Devs Consensus call #193 (10 Dec) scheduled it for Hegotá, together with [[std:eip-8365]], which stops new BLS withdrawal credentials; on 29 Dec the registration moved into a separate execution fork that ships with Heze, where the plan also places [[std:eip-8365]] [[CH-0142]] [[CH-0141]] [[CH-1513]] [[CH-1515]]. Both sizes come from a draft, and leanXMSS, like the leanSPHINCS of accounts, is still under audit, so they may change [[CH-0142]] [[TE-0025]] [[CH-0835]]",
           "refs": [
             "CH-0142",
             "CH-0141",
             "TE-0025",
-            "CH-0835"
+            "CH-0835",
+            "CH-1513",
+            "CH-1515"
           ]
         },
         {
@@ -2848,9 +2871,11 @@
           ]
         },
         {
-          "text": "The Foundation's plan, read on 27 Dec, targets deploying the registration contract about mid-January 2027, \"a date that is not decided yet\", and marks its diagram's dates other than Izar's as not yet checked against published sources [[CH-1231]]",
+          "text": "The Foundation's plan, read on 27 Dec, targets deploying the registration contract about mid-January 2027, \"a date that is not decided yet\", and marks its diagram's dates other than Izar's as not yet checked against published sources [[CH-1231]]. The plan read on 30 Dec gives the contract no date, while the fastest timeline shown at All Core Devs Execution #252 would deploy it on 7 Jan [[CH-1515]] [[CH-1513]]",
           "refs": [
-            "CH-1231"
+            "CH-1231",
+            "CH-1515",
+            "CH-1513"
           ]
         },
         {
@@ -2882,10 +2907,11 @@
           ]
         },
         {
-          "text": "That call set 29 December as the target for a Hegotá specification freeze, the Tuesday it moved the next ACDE to, and its chair said \"Obviously, this cannot be guaranteed\" [[CH-1031]] [[CH-0991]]",
+          "text": "That call set 29 December as the target for a Hegotá specification freeze, the Tuesday it moved the next ACDE to, and its chair said \"Obviously, this cannot be guaranteed\" [[CH-1031]] [[CH-0991]]. The specification was not frozen that day: at All Core Devs Execution #252 the chair said the last opportunity for a spec freeze \"would be, in 2 weeks\" [[CH-1513]]",
           "refs": [
             "CH-1031",
-            "CH-0991"
+            "CH-0991",
+            "CH-1513"
           ]
         },
         {
@@ -2895,7 +2921,7 @@
           ]
         },
         {
-          "text": "[[std:eip-8141]] frame transactions define two built-in verifiers, as of 2026-12-22: secp256k1 at 3,000 gas, whose key is the signer's address, and leanSPHINCS at 23,500 gas, whose key is the 40-byte public key itself, a 20-byte seed and a 20-byte tree root, checked against a 6,772-byte signature [[CH-1230]]; the 11 Dec revision removed the P-256 verifier of the earlier draft [[CH-0143]] [[CH-0160]]; meanwhile an [[std:erc-4337]] account for leanSPHINCS, ready within a month or two before Hegotá, is being explored by the EF, Ethlabs and core developers [[CH-0145]]",
+          "text": "[[std:eip-8141]] frame transactions define two built-in verifiers, as of 2026-12-22: secp256k1 at 3,000 gas, whose key is the signer's address, and leanSPHINCS at 23,500 gas, whose key is the 40-byte public key itself, a 20-byte seed and a 20-byte tree root, checked against a 6,772-byte signature [[CH-1230]]; the 11 Dec revision removed the P-256 verifier of the earlier draft [[CH-0143]] [[CH-0160]]; meanwhile an [[std:erc-4337]] account for leanSPHINCS, ready within a month or two before Bogotá, the frames fork, is being explored by the EF, Ethlabs and core developers [[CH-0145]]",
           "refs": [
             "CH-1230",
             "CH-0143",
@@ -2979,7 +3005,7 @@
           ]
         }
       ],
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-30",
       "legacy_keys": {
         "label": "Revoked",
         "text": "[[std:eip-7851]], a draft that All Core Devs Execution #251 scheduled into Hegotá, lets a delegated account write an ECDSA-disabled delegation after which “the original ECDSA key can no longer authorize transactions”, and states as its invariant that once that authority is disabled “it can never be restored” [[CH-1048]] [[CH-1031]]. It reaches only an account that has already delegated to wallet code under [[std:eip-7702]]; for accounts whose keys never move, the Foundation calls freezing a community governance question with no choice made [[CH-0852]]. Circle's PQ Registry lists Ethereum among its chains: a holder can record a post-quantum key there, but it verifies no signature and protects no funds [[CH-1254]] [[CH-1255]]",

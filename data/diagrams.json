@@ -155,7 +155,7 @@
    "The contract verifies the proof, reverts if it is invalid, and queues the request with its sender. Once [[std:eip-8483]] is active, the queued requests are passed to the consensus layer at the end of each block.",
    "The consensus layer checks that the sender is the validator's withdrawal address, that the validator has 0x01 or 0x02 (compounding) credentials, and that it has not begun an exit; it then records the key, and a later request replaces it. Requests for validators with 0x00 (BLS) credentials are ignored, so the owner must change to execution withdrawal credentials first [[CH-0142]].",
    "At the [[std:eip-8530]] fork, registered validators switch to their leanXMSS key and VRF root. Validators that did not register are exited, bypassing the exit queue, and become withdrawable only after a long delay unless they were already due to become withdrawable sooner; validators with 0x00 credentials, which have no withdrawal address, have their funds locked [[CH-0138]].",
-   "All Core Devs Consensus call #193 (10 December 2026) scheduled [[std:eip-8483]] for Hegotá [[CH-0141]]."
+   "All Core Devs Consensus call #193 (10 December 2026) scheduled [[std:eip-8483]] for Hegotá [[CH-0141]]; on 29 December All Core Devs Execution #252 moved it into a separate execution fork that ships with Heze, before Izar [[CH-1513]]."
   ],
   "placements": [
    {

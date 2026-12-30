@@ -7273,6 +7273,46 @@
     "accessed": "2026-12-29",
     "category": "chains"
   },
+  "CH-1513": {
+    "id": "CH-1513",
+    "title": "All Core Devs Execution #252 corrected transcript at commit 3507b463: the chair says the recommendation \"to pull forward the, kind of, full CL, PQI safety migration\" is \"basically now the new default\" (00:15:21), and the call moves EIP-8483 into a separate execution fork ahead of the frames fork (00:21:27), which \"would still aim at end of Q1, early Q2\" (00:21:00). The fastest timeline presented puts the registration contract at 7 January and Izar at \"end of Jan slash early Feb\" (00:23:59 to 00:25:11); Lido calls mid-February the realistic minimum (00:34:01); an unregistered validator would be exited until \"we ship the PQ deposit contract\" (00:28:09). Vitalik Buterin: \"something similar to cube root attacks on regular elliptic curves, and at the same time, something significantly more serious than that for pairing-based curves\" (00:37:13). \"Bogota remains the name for the frames fork\" (01:05:01), and the last opportunity for a spec freeze \"would be, in 2 weeks\" (01:06:52)",
+    "publisher": "ethereum/pm (GitHub)",
+    "date": "2026-12-29",
+    "url": "https://github.com/ethereum/pm/blob/3507b463e9d8102cf12f8d332511454692ec3510/.github/ACDbot/artifacts/acde/2026-12-29_252/transcript_corrected.vtt",
+    "kind": "code",
+    "accessed": "2026-12-30",
+    "category": "chains"
+  },
+  "CH-1514": {
+    "id": "CH-1514",
+    "title": "All Core Devs Testing #109, consensus-layer session transcript at commit f8d351bc: asked whether the call is moving away from the registration cutoff agreed at ACDC #194, \"1,000 epochs before the ISAR upgrade\", Justin Traglia answers \"your understanding is correct. We've… Gone a different direction\", and Ben Edgington concludes \"so we won't do a mini-fork before Izar\" (00:30:07 to 00:30:38)",
+    "publisher": "ethereum/pm (GitHub)",
+    "date": "2026-12-28",
+    "url": "https://github.com/ethereum/pm/blob/f8d351bc5d0aa4a86b008ecaac4ab5871ba652bb/.github/ACDbot/artifacts/acdt/2026-12-28_109/transcript_cl.vtt",
+    "kind": "code",
+    "accessed": "2026-12-30",
+    "category": "chains"
+  },
+  "CH-1515": {
+    "id": "CH-1515",
+    "title": "Ethereum post-quantum plan page, read on 30 Dec 2026; the page carries no date of its own, the site-wide footer reads \"Last updated: 29 Dec 2026\", and its fork note is a \"Review draft of 30 December 2026\": \"Key registration is planned for Heze and a separate execution fork, PQ Orbit for Izar and Frame transactions for Bogotá. None of these forks has a confirmed Mainnet date.\" The registration contract has \"no date\", \"The registration cutoff and late-registration rules are not final\", orb-devnet-0 \"was retired on 26 December 2026\" and \"orb-devnet-1 launched on 28 December 2026 with PQ Orbit active from genesis\"",
+    "publisher": "Ethereum Foundation",
+    "date": "",
+    "url": "https://pq.ethereum.org/plan/",
+    "kind": "official",
+    "accessed": "2026-12-30",
+    "category": "chains"
+  },
+  "CH-1516": {
+    "id": "CH-1516",
+    "title": "Ethereum post-quantum updates, entries of 28 and 29 Dec 2026: \"Key registration moves to an earlier fork\" (29 Dec), where ACDE #252 \"moved post-quantum key registration (EIP-8483) into a separate execution fork that accompanies Heze. Bogotá is the later fork for Frame transactions\", with possible dates \"around 27 January for Heze and late January or early February for Izar\" and \"Mainnet dates remain open\"; and (28 Dec) at ACDT #109 Vitalik Buterin \"said his team had not yet created a feasible attack on the elliptic curve used in Ethereum\"",
+    "publisher": "Ethereum Foundation (pq.ethereum.org)",
+    "date": "2026-12-29",
+    "url": "https://pq.ethereum.org/updates/",
+    "kind": "official",
+    "accessed": "2026-12-30",
+    "category": "chains"
+  },
   "BL-0001": {
     "id": "BL-0001",
     "title": "BOLT #3: funding transaction output, a 2-of-2 multisig (commit 1914628)",

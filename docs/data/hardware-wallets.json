@@ -12,7 +12,7 @@
     "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: those chains do not accept them yet.",
     "Chain-side limits are already visible: the Cosmos documentation states that Ledger devices sign with secp256k1 only, so Cosmos {{ml-dsa}} accounts cannot use a hardware wallet [[HW-0005]]; Bittensor's post-quantum wallets are software-only for now."
   ],
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-30",
   "layers": [
     "coin-keys",
     "integrity",
@@ -1171,14 +1171,15 @@
   },
   "gaps": [
     {
-      "text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: Ledger's ML-DSA is experimental in its SDK [[HW-0001]] and Trezor Safe 7 uses post-quantum cryptography only to check its bootloader and for attestation [[HW-0002]] [[HW-0018]]. PQ1 (Freedom Factory), announced to ship in Q4 2026, is designed to sign [[std:erc-4337]] user operations with SPHINCS+ in a compressed parameter set, verified by the smart account's own contract [[HW-0008]]. Neither chain accepts post-quantum signatures natively yet: Bitcoin's upgrade is a design under discussion [[HW-0006]], and the Ethereum Foundation's PQAI #2 (8 Dec 2026) favours the Hegotá upgrade, in Q1 2027 [[BR-0002]].",
+      "text": "No hardware wallet signs Bitcoin or Ethereum transactions with a {{nist}} post-quantum scheme today: Ledger's ML-DSA is experimental in its SDK [[HW-0001]] and Trezor Safe 7 uses post-quantum cryptography only to check its bootloader and for attestation [[HW-0002]] [[HW-0018]]. PQ1 (Freedom Factory), announced to ship in Q4 2026, is designed to sign [[std:erc-4337]] user operations with SPHINCS+ in a compressed parameter set, verified by the smart account's own contract [[HW-0008]]. Neither chain accepts post-quantum signatures natively yet: Bitcoin's upgrade is a design under discussion [[HW-0006]], and the Ethereum Foundation's PQAI #2 (8 Dec 2026) favoured the Hegotá upgrade, in Q1 2027 [[BR-0002]]; on 29 Dec core developers put the validator switch first, leaving accounts to Bogotá, the frame-transaction fork, aimed at end of Q1 or early Q2 2027 [[CH-1513]].",
       "refs": [
         "HW-0001",
         "HW-0002",
         "HW-0018",
         "HW-0008",
         "HW-0006",
-        "BR-0002"
+        "BR-0002",
+        "CH-1513"
       ]
     },
     {

@@ -320,6 +320,7 @@ Each entry says who decided:
   - [D442 — Passkey authenticators get a category of their own, under Wallets, rating the authenticator alone (2026-12-27)](#d442--passkey-authenticators-get-a-category-of-their-own-under-wallets-rating-the-authenticator-alone-2026-12-27)
   - [D443 — An upgrade path can say who ordered its steps, where no single body published them (2026-12-27)](#d443--an-upgrade-path-can-say-who-ordered-its-steps-where-no-single-body-published-them-2026-12-27)
   - [D449 — The exposed-keys comparison says what each network-wide count measures, and the DefiLlama row keeps its 17 December figure (2026-12-28)](#d449--the-exposed-keys-comparison-says-what-each-network-wide-count-measures-and-the-defillama-row-keeps-its-17-december-figure-2026-12-28)
+  - [D466 — Ethereum's 29 December fork reorder is applied: Heze and Izar come before Bogotá, the frame-transaction fork (2026-12-30)](#d466--ethereums-29-december-fork-reorder-is-applied-heze-and-izar-come-before-bogotá-the-frame-transaction-fork-2026-12-30)
 - [Design, accessibility and theme](#design-accessibility-and-theme)
   - [D292 — A category may name its own "signatures today" column (2026-12-22)](#d292--a-category-may-name-its-own-signatures-today-column-2026-12-22)
   - [D92 — A status is a shape and a word, never colour alone (2026-12-09)](#d92--a-status-is-a-shape-and-a-word-never-colour-alone-2026-12-09)
@@ -5669,6 +5670,8 @@ This was first set aside as being about a validator that is moving, while the ce
 - Add a dated timeline event for the attester slashing pause once it activates on 7 January 2027.
 - Whether leanSPHINCS and leanXMSS get algorithm entries of their own, which would allow a size table, is a scope question still to be put.
 
+**Status (2026-12-30):** the first open point is closed by [D466](#d466--ethereums-29-december-fork-reorder-is-applied-heze-and-izar-come-before-bogotá-the-frame-transaction-fork-2026-12-30). The specification was not frozen at the call of 29 December, and its chair put the last opportunity two weeks later.
+
 **Decided by:** the maintainer, on 27 December 2026, for the consensus recheck, for leaving Node upgrades out and for sizes in the details rather than a table. The corrections, the wording and the source treatment are a seat's, applied under the orchestrator's brief and accepted. The Accounts level is D441.
 
 ### D442 — Passkey authenticators get a category of their own, under Wallets, rating the authenticator alone (2026-12-27)
@@ -5743,6 +5746,28 @@ This was first set aside as being about a validator that is moving, while the ce
 **Alternatives considered:** a paragraph under the table instead of the table cells; refreshing DefiLlama's figure in the same change.
 
 **Decided by:** the maintainer asked for the explanation. The run orchestrator ruled on the fixed prose and on keeping the 17 December figure, on the seat's recommendation.
+
+### D466 — Ethereum's 29 December fork reorder is applied: Heze and Izar come before Bogotá, the frame-transaction fork (2026-12-30)
+
+**Decision:** the Ethereum row, its path and the pages that name Ethereum's next forks follow the reorder that All Core Devs Execution #252 made on 29 December 2026. Validators move to post-quantum signatures before accounts. Key registration (EIP-8483) leaves Hegotá for a small execution fork that ships with Heze, and the frame-transaction fork is Bogotá.
+
+- **Naming:** steps and cells about what comes next say Bogotá, with one clause explaining the rename. Past events keep "Hegotá", such as "#251 scheduled it into Hegotá". Reference titles, and sentences that report what a dated source said, stay as published.
+- **Path order:** the 7 January slashing pause, Glamsterdam, Heze with key registration, Izar, Bogotá with frame transactions, then the later steps. A sentence that pointed to "step 7" now names the retirement step instead (D431).
+- **Milestone:** the ruled text, "Bogotá (frame transactions) aimed at end of Q1 or early Q2 2027; Heze and Izar before it, dates open", is shown with its time phrase moved to the front, as D153 requires: "End of Q1 or early Q2 2027, the aim for Bogotá (frame transactions); Heze and Izar before it, dates open". Its date stays 2027-03, and each path step keeps its own date.
+- **A quote from Vitalik Buterin is carried:** what he told #252 about elliptic curves and pairing-based curves, attributed to him. Beside it, the Foundation's updates page reports that his team had no feasible attack, in the spirit of D460.
+- **Sources:** the corrected #252 transcript, the 28 December consensus testing call (#109) on dropping the registration cutoff fork, and the Foundation's plan and updates pages read on 30 December. No mainnet date is set: the consensus specifications still leave Heze and Izar unscheduled.
+- **Ethereum Institutional** brought the reorder to our attention and is not cited. It says it is not the Ethereum Foundation, so it is a lead only (D330), and every claim was checked at the call records and the Foundation's pages.
+
+**Why:**
+
+- Naming: "Bogotá ahead, Hegotá history".
+- Order: D167, the project's own order.
+- Milestone: kept at 2027-03, since it rests on a chair's aim and not on a scheduled fork.
+- Quote: it explains the reorder.
+
+**Alternatives considered:** renaming every mention of Hegotá, or none; keeping the old step order; moving the milestone date into Q2, or making Izar the milestone; leaving the quote out.
+
+**Decided by:** the maintainer, on 30 December 2026, on a research seat's reading of the All Core Devs transcripts and pq.ethereum.org.
 
 ## Design, accessibility and theme
 
